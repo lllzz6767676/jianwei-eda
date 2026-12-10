@@ -1,0 +1,191 @@
+const real = eda;
+const fixture = __NATIVE_FIXTURE__;
+const rawViewer = __NATIVE_VIEWER__;
+const phase = __NATIVE_PHASE__;
+const state = { views: [], frames: [], dialogs: [], confirmations: [], networkCalls: 0 };
+let nextConfirmation;
+let receive;
+let exported;
+let selectedNativePart;
+const transient = new Map();
+const listenerIds = ['reader-selection', 'reader-schematic-change'];
+const listeners = new Set();
+const insist = (value, message) => { if (!value) throw new Error(message); };
+const pause = () => new Promise(resolve => setTimeout(resolve, 90));
+async function step(label, action, ms = 6500) {
+  let timer;
+  try {
+    return await Promise.race([
+      Promise.resolve().then(action),
+      new Promise((_, reject) => { timer = setTimeout(() => reject(new Error(label + ' 超时')), ms); }),
+    ]);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+async function until(read, message) {
+  for (let i = 0; i < 55; i++) {
+    const result = await read();
+    if (result) return result;
+    await pause();
+  }
+  throw new Error(message);
+}
+async function assertFixture() {
+  const [project, page] = await step('确认当前项目和图页', () =>
+    Promise.all([real.dmt_Project.getCurrentProjectInfo(), real.dmt_Schematic.getCurrentSchematicPageInfo()]));
+  insist(project?.uuid === fixture.projectId && page?.uuid === fixture.pageId, '只允许操作测试项目与测试图页');
+}
+const adapter = {
+  sys_Storage: {
+    getExtensionUserConfig: key => transient.get(key),
+    setExtensionUserConfig: (key, value) => { transient.set(key, value); return true; },
+  },
+  sys_MessageBus: {
+    subscribe(topic, handler) {
+      insist(topic === 'schematic-reader:request', '无法识别点读消息主题');
+      receive = handler;
+      return { cancel() { receive = undefined; } };
+    },
+    publish(topic, view) { if (topic === 'schematic-reader:view') state.views.push(view); },
+  },
+  sch_Event: {
+    isEventListenerAlreadyExist: id => listeners.has(id),
+    addMouseEventListener: id => listeners.add(id),
+    addPrimitiveEventListener: id => listeners.add(id),
+    removeEventListener: id => listeners.delete(id),
+  },
+  // Native selection is separately exercised through the SDK. The CLI may have a ready
+  // canvas but still supply no selections, so dispatch the exact native component here.
+  sch_SelectControl: {
+    getAllSelectedPrimitives: async () => selectedNativePart ? [selectedNativePart] : [],
+  },
+  sys_IFrame: {
+    openIFrame(url, width, height, id) { state.frames.push({ url, width, height, id }); return true; },
+    closeIFrame: async () => true,
+    showIFrame: async () => true,
+  },
+  sys_Dialog: {
+    showInformationMessage(message) { state.dialogs.push(String(message)); },
+    showConfirmationMessage(message, title, confirm, cancel, callback) {
+      insist(typeof nextConfirmation === 'boolean', '未配置这次确认的预期选择');
+      state.confirmations.push({ message, title, confirm, cancel, proceeded: nextConfirmation });
+      const choice = nextConfirmation;
+      nextConfirmation = undefined;
+      callback(choice);
+    },
+  },
+  sys_FileSystem: {
+    getExtensionFile: file => file === '/viewer/project.html' ? new Blob([rawViewer]) : undefined,
+    async saveFile(blob, file) { exported = { file, html: await blob.text() }; return true; },
+  },
+  sys_Window: { open() { throw new Error('专项测试禁用外部窗口'); } },
+};
+const auditedNamespaces = ['dmt_Project', 'dmt_Schematic', 'dmt_EditorControl', 'sch_SelectControl', 'sch_Primitive',
+  'sch_PrimitiveComponent', 'sch_PrimitiveAttribute', 'sch_PrimitiveWire', 'sch_ManufactureData', 'sch_Net', 'sch_Netlist'];
+const guardedEda = { ...Object.fromEntries(auditedNamespaces.map(name => [name, real[name]])), ...adapter };
+const denyNetwork = () => { state.networkCalls++; throw new Error('专项测试禁用扩展 HTTP'); };
+const extension = (function (eda, fetch) {
+__NATIVE_PACKAGE_ENTRY__
+  return edaEsbuildExportName;
+})(guardedEda, denyNetwork);
+const handlers = Object.keys(extension).sort();
+insist(['activate', 'openReader', 'closeReader', 'exportProjectHtml'].every(key => typeof extension[key] === 'function'),
+  '正式包入口不完整');
+extension.activate();
+await assertFixture();
+const readParts = async () => (await step('读取原生器件', () => real.sch_PrimitiveComponent.getAll())).filter(p => p.getState_Designator());
+const selected = [];
+async function select(ref) {
+  await assertFixture();
+  await step('关闭上次点读入口', () => extension.closeReader());
+  const matches = (await readParts()).filter(p => p.getState_Designator() === ref);
+  insist(matches.length === 1 || (phase === 'uno' && matches.length > 0), '无法选中 ' + ref + '（' + matches.length + ' 个图符）');
+  selectedNativePart = matches[0];
+  const id = selectedNativePart.getState_PrimitiveId();
+  const offset = state.views.length;
+  await step('开启正式包点读 ' + ref, () => extension.openReader(), 9500);
+  const view = await until(() => state.views.slice(offset).find(v => v.analysis?.selected?.target === ref), '点读未返回 ' + ref);
+  insist(listeners.has('reader-selection'), '点读未请求注册鼠标事件');
+  const info = view.analysis.selected;
+  selected.push({
+    ref, title: view.card.title, topology: info.branchEvidence?.topology ?? null, componentCount: view.analysis.board.componentCount,
+    netCount: view.analysis.board.netCount, endpoints: view.card.endpoints, selectedPins: info.branchEvidence?.path?.pins ?? null,
+    ...(phase === 'uno' ? { engineer: view.card.engineer, beginner: view.card.beginner, evidence: view.card.evidence,
+      packageSummary: info.packageSummary, citedNets: info.nets.filter(n => /^(?:N\$3|IO[01]|M8(?:RXD|TXD)) =/.test(n.line)) } : {}),
+  });
+  return { id, view, info };
+}
+const pinNet = async (ref, pin) => {
+  const file = await step('重读真实网表', () => real.sch_ManufactureData.getNetlistFile('native-reader-fixture', 'JLCEDA'));
+  const body = JSON.parse(await file.text());
+  return Object.values(body.components).find(row => row.props?.Designator === ref)?.pinInfoMap?.[pin]?.net;
+};
+try {
+  const summary = () => ({ phase, handlers, selected, nativeDocumentReady: true,
+    extensionNetworkRequests: state.networkCalls, frames: state.frames, messages: state.dialogs });
+  if (phase === 'uno') {
+    const pack = await select('RN4');
+    insist(/A、B 通道连接串口.*保留整个 RN4/.test(pack.view.card.engineer), '实际原生入口未认出整颗排阻串口通道');
+    const lamp = await select('ON');
+    insist(/C、D 通道并联.*等效 500 Ω/.test(lamp.view.card.engineer) && /只留空 ON/.test(lamp.view.card.beginner), '实际原生入口未算出并联支路和留空范围');
+    insist(lamp.info.nets.some(n => /^N\$3 =/.test(n.line) && /TP_ONL\.X/.test(n.line) && /ON\.A/.test(n.line)), '实际原生入口未读出测试点');
+    return summary();
+  }
+  if (phase === 'inspect') {
+    const original = await select('R14');
+    insist(original.info.branchEvidence?.topology === 'gpio-source', '初始 R14 未识别为 GPIO 源电流支路');
+    insist(await pinNet('R14', '2') === 'PC13', '初始 R14.2 未接 PC13');
+    const supply = await select('R13');
+    insist(supply.info.branchEvidence?.topology === 'supply', 'R13 未识别为电源指示支路');
+    const capacitor = await select('C6');
+    insist(capacitor.info.nets.some(n => /\b3V3\b/.test(n.line)) && capacitor.info.nets.some(n => /\bGND\b/.test(n.line)),
+      'C6 网表未读出 3V3 与 GND');
+    return summary();
+  }
+  if (phase === 'rewire') {
+    await assertFixture();
+    insist(await pinNet('R14', '2') === 'PC13', '改线前 R14.2 已离开 PC13');
+    const stub = (await real.sch_PrimitiveWire.getAll()).find(wire => wire.getState_PrimitiveId() === 'e1785');
+    insist(stub?.getState_Net() === 'PC13', '未找到历史核对的 PC13 走线段 e1785');
+    const prior = await pinNet('R14', '1');
+    await real.sch_PrimitiveWire.modify(stub.getState_PrimitiveId(), { net: '3V3' });
+    await until(async () => await pinNet('R14', '2') === '3V3', '改线后宿主网表未出现预期变更');
+    insist(await pinNet('R14', '1') === prior, '改线意外变化了 R14.1');
+    const rewired = await select('R14');
+    insist(rewired.info.branchEvidence?.topology === 'supply', '改单脚后点读未更新支路用途');
+    return { ...summary(), rewire: { performed: true, from: 'PC13', to: '3V3', otherPinUnchanged: true } };
+  }
+  if (phase === 'delete') {
+    const target = await select('R14');
+    const token = target.view.assemblyReview?.token;
+    insist(token && receive, '无法定位实际菜单绑定的装配操作');
+    const before = (await readParts()).map(p => p.getState_Designator()).sort();
+    nextConfirmation = false;
+    receive({ action: 'remove', token, scope: 'part' });
+    await until(() => state.confirmations[0], '删件取消未进入确认流程');
+    await pause();
+    const cancelled = (await readParts()).map(p => p.getState_Designator()).sort();
+    insist(JSON.stringify(cancelled) === JSON.stringify(before), '取消操作意外改变器件清单');
+    await assertFixture();
+    nextConfirmation = true;
+    receive({ action: 'remove', token, scope: 'part' });
+    await until(() => state.confirmations[1], '确认删件未进入确认流程');
+    const after = await until(async () => {
+      const remaining = (await readParts()).map(p => p.getState_Designator()).sort();
+      return remaining.includes('R14') ? undefined : remaining;
+    }, '确认后实际原理图仍含 R14');
+    insist(after.includes('LED1') && JSON.stringify(after) === JSON.stringify(before.filter(ref => ref !== 'R14')), '单件删除存在旁路变化');
+    await assertFixture();
+    insist(await pinNet('R14', '2') === undefined, '实际宿主网表仍包含被删除的 R14');
+    return { ...summary(), confirmation: { dialogs: state.confirmations, unchangedWhenCancelled: true, removed: ['R14'], retained: 'LED1' } };
+  }
+  insist(phase === 'export', '未知验收环节');
+  await assertFixture();
+  await extension.exportProjectHtml();
+  insist(exported?.html?.length > 30000, '实际原理图导出未返回完整 HTML');
+  return { ...summary(), exported };
+} finally {
+  await step('释放测试点读入口', () => extension.closeReader());
+  insist(listenerIds.every(id => !listeners.has(id)), '点读退出后残留测试监听');
+}

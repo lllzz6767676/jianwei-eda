@@ -1,0 +1,26 @@
+{
+  "moonshotai/Kimi-K2.7-Code": {
+    "uno-on-serial": {
+      "signature": "af9b9415fdc4578081c9a7b05cf82d0a2cbfa8f1e8a7542aaa4c9fb3fc887212",
+      "verdict": "有误",
+      "note": "认出 C/D 并联、ON 常亮以及最后必须保留 RN4，较盲测建议省 RN4 有所纠正；同段仍建议只不焊 C/D 对应脚，和后文的单颗封装判断互相冲突。A/B 各串在两个串口信号网之间，称为上拉也未获接线支持。"
+    },
+    "uno-on-io0": {
+      "signature": "ee7b8d9e21af2b51002dbc912063ebdce0830a5bf7506fb97e58e3254d549c71",
+      "verdict": "有误",
+      "note": "正确指出 ON 阴极改到 IO0、约 500 Ω 并联限流和 ON 可以单独省装。原答只按 ZU4 主动拉低解释点亮，遗漏正常串口发送时 U3.TXD1→M8RXD→RN4B→IO0 的回流。移除 RN4 会断开实际双向通路。TP_0、TP_ONL 等是 PCB 测试焊盘，列入少焊项会虚增物料节省。"
+    }
+  },
+  "zai-org/GLM-5.3-Flash": {
+    "uno-on-serial": {
+      "signature": "08b4f8a41aaf69970364ba76c19731fa0226608d16fa641eecbaeca5347569df",
+      "verdict": "吻合",
+      "note": "+5V 经 RN4C/D 并联限流到 N$3 和 ON，ON 阴极回地，A/B 维持 ZU4 与 U3 的双向串口，因此只省 ON 本体并保留整个 RN4。正确区分 TP_ONL 为 PCB 测试焊盘，也把由 LED 压降估算的电流标作估算。"
+    },
+    "uno-on-io0": {
+      "signature": "02c1e84e6800a420734365d57af966996c2b89fd497ebae8feddc6cf659d1b5b",
+      "verdict": "需限定",
+      "note": "认出改接和只省 ON，并纠正盲测漏判的正常回流路径：U3.9(TXD1) 经 M8RXD、RN4B 与 IO0。它正确指出 RN4B 会额外串入约 1 kΩ，但‘收到低电平位时灯会闪’仍过于确定。实际电位、接收逻辑阈值、光强和是否能观察到短脉冲需结合器件及波形核验。TP_ONL 是 PCB 焊盘，其去留属于布局或测试设计。"
+    }
+  }
+}

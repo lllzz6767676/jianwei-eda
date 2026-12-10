@@ -1,0 +1,1163 @@
+{
+  "type": "field-model-comparison",
+  "schema": 1,
+  "fingerprints": {
+    "release": "1.8.0",
+    "implementationSha256": "9ba4308510b16458ff1e64a2f0fabd82397603079ef10e05ca5c274cb5bec5e3",
+    "suiteSha256": "d4c109ce88be0048120aa3e30f0aef81a97581dc0ad97dcbbc0eb10e3d989be7",
+    "evaluationSha256": "5672bdcc6c74ddc2d25977239d497dae7fe52727f18b8579fda77861f4d65156",
+    "boards": {
+      "uno": {
+        "file": "examples/uno-rev3/original.netlist.json",
+        "sha256": "0220cfd00e7795f8299875ee93f547f57614ea7d2c9814f54985461e54bbffa0"
+      }
+    }
+  },
+  "provider": "siliconflow",
+  "protocol": "chat",
+  "base": "https://api.siliconflow.cn/v1",
+  "model": "zai-org/GLM-5.3-Flash",
+  "timeoutMs": 240000,
+  "jobs": 2,
+  "startedAt": "2026-12-10T17:12:57.809Z",
+  "finishedAt": "2026-12-10T17:18:15.407Z",
+  "cases": [
+    {
+      "id": "uno-on-serial",
+      "board": "uno",
+      "ref": "ON",
+      "scope": "component",
+      "question": "设备必须保留 USB 上传、双向串口和主控运行，现场、调试和出厂测试都不看这盏灯。根据当前接线，ON 怎样才会亮？可以少焊哪些整颗物料？它和同封装其他电阻各承担什么？",
+      "netlistSha256": "0220cfd00e7795f8299875ee93f547f57614ea7d2c9814f54985461e54bbffa0",
+      "contextSha256": "3c1b1c798bcf0229ef6cdf31adbf111d15ca1e27676ddfdf4689c8bd64082c13",
+      "querySha256": "01ad4ac05d124cb5f372640dcbbab9b48953d82c7e466f3a5116385b9e8ecaba",
+      "promptSha256": "47c9b0a38b807bc9add745a9d64a5195c6032271364a5fea8d6946192cff89cd",
+      "componentCount": 112,
+      "netCount": 61,
+      "truncated": true,
+      "evidence": [
+        {
+          "net": "N$3",
+          "pins": [
+            "ON.A",
+            "RN4.6",
+            "RN4.5"
+          ],
+          "citation": "N2",
+          "line": "N$3 = ON.A, RN4.5(2), RN4.6(2), TP_ONL.X(TESTP)"
+        },
+        {
+          "net": "+5V",
+          "pins": [
+            "RN4.3",
+            "RN4.4"
+          ],
+          "citation": "N3",
+          "line": "+5V = RN4.3(1), RN4.4(1), U3.32(AVCC), U3.4(VCC), ZU4.7(VCC) …（另有 24 个端点）"
+        },
+        {
+          "net": "GND",
+          "pins": [
+            "ON.C"
+          ],
+          "citation": "N1",
+          "line": "GND = ON.C(K), U3.3(GND), U3.33(PAD), ZU4.22(AGND), ZU4.8(GND), IOH.7, RN2.5(2), U5.4(V-), C1.1, C10.1, C11.2, C2.1, C3.1, C4.1, C6.1, C7.2, C9.2, GND_TP.X(TESTP), GND_TP1.X(TESTP), GROUND.1, ICSP.6, ICSP1.6, L.C(K), PC1.- …（另有 11 个端点）"
+        }
+      ],
+      "responseModel": "zai-org/GLM-5.3-Flash",
+      "reportedModel": "zai-org/GLM-5.3-Flash",
+      "systemFingerprint": "",
+      "responseId": "01a260f1a33cb8b4c2a85c8d7c88dd27",
+      "finishReason": "stop",
+      "responseCreated": 1796922778,
+      "usage": {
+        "prompt_tokens": 1557,
+        "completion_tokens": 2587,
+        "total_tokens": 4144,
+        "completion_tokens_details": {
+          "reasoning_tokens": 2256
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1557
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "requestSha256": "f068e9cf28b236ea32430540b2f35af6cd852b50bfd9b3a2fb60a245ffc2a315",
+          "comparableRequestSha256": "54b31d5568998397222b19e44963e2a1881ad4ff68f4cd110d29e9aa2863e1b2",
+          "httpStatus": 200,
+          "answer": "ON 的正极接 N$3，负极接 N1 的 GND，而 N$3 只经 RN4 的 C、D 两个 1k 通道（并联约 500Ω 限流）接到 +5V，所以只要 5V 电源建立它就常亮，是纯电源指示灯，不受任何可编程引脚或固件控制。既然现场、调试和出厂测试都不看它，整颗 ON 发光二极管可以不焊；但 RN4 这颗排阻必须焊，因为同一封装的 A 通道串在 ZU4 发送端 IO1(N5) 与 U3 接收端 M8TXD(N7) 之间，B 通道串在 U3 发送端 M8RXD(N6) 与 ZU4 接收端 IO0(N4) 之间，是 USB 上传和双向串口唯一的跨片数据通路，省掉整颗 RN4 串口就断。不焊 ON 后，C/D 通道仍把 N$3 拉到 +5V 但几乎没有电流流过（TP_ONL 上约为 5V），不影响主控运行和串口。分工总结：C/D 并联为 ON 限流供电，A 通道是 328→16U2 方向的串联电阻，B 通道是 16U2→328 方向的串联电阻。",
+          "citations": [
+            "N1",
+            "N2",
+            "N3",
+            "N4",
+            "N5",
+            "N6",
+            "N7"
+          ],
+          "responseModel": "zai-org/GLM-5.3-Flash",
+          "reportedModel": "zai-org/GLM-5.3-Flash",
+          "systemFingerprint": "",
+          "responseId": "01a260f1a33cb8b4c2a85c8d7c88dd27",
+          "finishReason": "stop",
+          "querySha256": "01ad4ac05d124cb5f372640dcbbab9b48953d82c7e466f3a5116385b9e8ecaba",
+          "responseCreated": 1796922778,
+          "usage": {
+            "prompt_tokens": 1557,
+            "completion_tokens": 2587,
+            "total_tokens": 4144,
+            "completion_tokens_details": {
+              "reasoning_tokens": 2256
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1557
+          },
+          "branchReviewStatus": "needs-confirmation",
+          "localChecks": [],
+          "checked": {
+            "facts": [
+              {
+                "id": "on",
+                "label": "上电且有足够正向电压就亮",
+                "matched": true
+              },
+              {
+                "id": "parallel",
+                "label": "识别两路并联限流",
+                "matched": true
+              },
+              {
+                "id": "leave",
+                "label": "区分 LED 和排阻的物理装配",
+                "matched": false
+              },
+              {
+                "id": "serial",
+                "label": "指出保留 USB 串口所用的同封装通道",
+                "matched": true
+              }
+            ],
+            "conflicts": [
+              {
+                "id": "omit-whole",
+                "label": "把整个共用排阻列入省装",
+                "evidence": null
+              }
+            ],
+            "citations": {
+              "missing": [],
+              "invalid": []
+            },
+            "matched": false
+          }
+        }
+      ],
+      "warnings": [],
+      "adapterAnswerSha256": "79c0223b1a5d4e5fa468d3afe8c529fa9f1f635b121655e0499cc630b78babf4",
+      "branchReview": {
+        "status": "needs-confirmation",
+        "conclusion": "发现多条可能的灯支路。请分别核对各器件。 当前装配保持待确认。",
+        "issues": [],
+        "evidence": {
+          "version": 1,
+          "topology": "unknown",
+          "reason": "ambiguous",
+          "resistor": "RN4",
+          "led": "ON",
+          "path": null,
+          "control": null,
+          "outOfBranch": [],
+          "resistanceOhms": 1000,
+          "assembly": {
+            "resistorUnfitted": "unknown",
+            "omitPair": "review-required",
+            "bypass": "unknown"
+          },
+          "evidenceId": "{\"assembly\":{\"bypass\":\"unknown\",\"omitPair\":\"review-required\",\"resistorUnfitted\":\"unknown\"},\"control\":null,\"led\":\"ON\",\"outOfBranch\":[],\"path\":null,\"reason\":\"ambiguous\",\"resistanceOhms\":1000,\"resistor\":\"RN4\",\"topology\":\"unknown\",\"version\":1}"
+        }
+      },
+      "durationMs": 49505,
+      "modelResult": {
+        "answer": "ON 的正极接 N$3，负极接 N1 的 GND，而 N$3 只经 RN4 的 C、D 两个 1k 通道（并联约 500Ω 限流）接到 +5V，所以只要 5V 电源建立它就常亮，是纯电源指示灯，不受任何可编程引脚或固件控制。既然现场、调试和出厂测试都不看它，整颗 ON 发光二极管可以不焊；但 RN4 这颗排阻必须焊，因为同一封装的 A 通道串在 ZU4 发送端 IO1(N5) 与 U3 接收端 M8TXD(N7) 之间，B 通道串在 U3 发送端 M8RXD(N6) 与 ZU4 接收端 IO0(N4) 之间，是 USB 上传和双向串口唯一的跨片数据通路，省掉整颗 RN4 串口就断。不焊 ON 后，C/D 通道仍把 N$3 拉到 +5V 但几乎没有电流流过（TP_ONL 上约为 5V），不影响主控运行和串口。分工总结：C/D 并联为 ON 限流供电，A 通道是 328→16U2 方向的串联电阻，B 通道是 16U2→328 方向的串联电阻。",
+        "citations": [
+          "N1",
+          "N2",
+          "N3",
+          "N4",
+          "N5",
+          "N6",
+          "N7"
+        ],
+        "attempt": 1
+      },
+      "status": "needs-confirmation",
+      "checked": {
+        "facts": [
+          {
+            "id": "on",
+            "label": "上电且有足够正向电压就亮",
+            "matched": true
+          },
+          {
+            "id": "parallel",
+            "label": "识别两路并联限流",
+            "matched": true
+          },
+          {
+            "id": "leave",
+            "label": "区分 LED 和排阻的物理装配",
+            "matched": false
+          },
+          {
+            "id": "serial",
+            "label": "指出保留 USB 串口所用的同封装通道",
+            "matched": true
+          }
+        ],
+        "conflicts": [
+          {
+            "id": "omit-whole",
+            "label": "把整个共用排阻列入省装",
+            "evidence": null
+          }
+        ],
+        "citations": {
+          "missing": [],
+          "invalid": []
+        },
+        "matched": false
+      },
+      "modelPass": false,
+      "reviewSignature": "90060b06e73ed6dd0e1504d30be5e96be5bc0108b8d7b6ad53c592cfb652e4a8"
+    },
+    {
+      "id": "uno-on-io0",
+      "board": "uno",
+      "ref": "ON",
+      "scope": "component",
+      "question": "设备必须保留 USB 上传、双向串口和主控运行，现场、调试和出厂测试都不看这盏灯。根据当前接线，ON 怎样才会亮？可以少焊哪些整颗物料？它和同封装其他电阻各承担什么？",
+      "change": {
+        "ref": "ON",
+        "pin": "C",
+        "from": "GND",
+        "to": "IO0"
+      },
+      "netlistSha256": "7e9aa78e64a34ae4adac040b025e99bc0846856eb91f7ca227fc1703c4b537e7",
+      "contextSha256": "d65e3a9b2f34098708c4bebf1810bcac04616583a2b69b3b03899bf4a5558e01",
+      "querySha256": "adc0647bdac514cbe2f1e2766b079320b3f66c1a7b4c4fc85dfd1ddd14108285",
+      "promptSha256": "874cd134bcc598edf3b419edf80250b2556a97bece67eb27330d1751167f3e9a",
+      "componentCount": 112,
+      "netCount": 61,
+      "truncated": true,
+      "evidence": [
+        {
+          "net": "N$3",
+          "pins": [
+            "ON.A",
+            "RN4.6",
+            "RN4.5"
+          ],
+          "citation": "N2",
+          "line": "N$3 = ON.A, RN4.5(2), RN4.6(2), TP_ONL.X(TESTP)"
+        },
+        {
+          "net": "IO0",
+          "pins": [
+            "ON.C",
+            "ZU4.2"
+          ],
+          "citation": "N1",
+          "line": "IO0 = ON.C(K), IOL.1, RN4.2(1), TP_0.X(TESTP), ZU4.2((RXD)PD0)"
+        },
+        {
+          "net": "+5V",
+          "pins": [
+            "RN4.3",
+            "RN4.4"
+          ],
+          "citation": "N3",
+          "line": "+5V = RN4.3(1), RN4.4(1), U3.32(AVCC), U3.4(VCC), ZU4.7(VCC) …（另有 24 个端点）"
+        }
+      ],
+      "responseModel": "zai-org/GLM-5.3-Flash",
+      "reportedModel": "zai-org/GLM-5.3-Flash",
+      "systemFingerprint": "",
+      "responseId": "01a260f1a35e872e9449a4f10543450c",
+      "finishReason": "stop",
+      "responseCreated": 1796922778,
+      "usage": {
+        "prompt_tokens": 1075,
+        "completion_tokens": 4409,
+        "total_tokens": 5484,
+        "completion_tokens_details": {
+          "reasoning_tokens": 4012
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1075
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "requestSha256": "fcf2a3578163d894975b754e6489818ebe104e61370a18b890d9fa0df6ac2bcc",
+          "comparableRequestSha256": "21a024527f99f5361d793204dd7bb1b039448a3952e03a8c538be28b75d627e6",
+          "httpStatus": 200,
+          "answer": "ON 的电流路径是：+5V(N3) 经 RN4 的 C、D 两路 1k 并联（约 500Ω，按欧姆定律限流）到 N$2(N$3) 进入 ON.A，从 ON.K 回到 IO0(N1)，只有当 ZU4 的 PD0（脚 2，(RXD)PD0）被固件设为输出低时 LED 才导通点亮；PD0 为高或悬空输入时不亮，网表本身无法证明固件会这样驱动。即使 PD0 悬空，U3 发送数据把 M8RXD(N5) 拉低时也会经 RN4 的 B 路 1k 在 IO0 上形成微弱通路，但正常点亮靠的是 ZU4 主动拉低。RN4 整颗不能省：A 路（RN4.1–RN4.8）串在 ZU4 TXD(IO1/N4) 与 U3 RXD1(M8TXD/N6) 之间，B 路（RN4.2–RN4.7）串在 U3 TXD1(M8RXD/N5) 与 ZU4 RXD(IO0/N1) 之间，是 USB 上传和双向串口的必经通道；C、D 两路只负责给 ON 限流供电，但与 A、B 同封装，只能整颗焊上。可以少焊的整颗物料是 LED ON 本身和测试点 TP_ONL——N$3(N2) 上除它们外只剩 RN4.5/RN4.6 的上拉端，省去后串口、上传和主控运行均不受影响。",
+          "citations": [
+            "N1",
+            "N2",
+            "N3",
+            "N4",
+            "N5",
+            "N6"
+          ],
+          "responseModel": "zai-org/GLM-5.3-Flash",
+          "reportedModel": "zai-org/GLM-5.3-Flash",
+          "systemFingerprint": "",
+          "responseId": "01a260f1a35e872e9449a4f10543450c",
+          "finishReason": "stop",
+          "querySha256": "adc0647bdac514cbe2f1e2766b079320b3f66c1a7b4c4fc85dfd1ddd14108285",
+          "responseCreated": 1796922778,
+          "usage": {
+            "prompt_tokens": 1075,
+            "completion_tokens": 4409,
+            "total_tokens": 5484,
+            "completion_tokens_details": {
+              "reasoning_tokens": 4012
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1075
+          },
+          "branchReviewStatus": "needs-confirmation",
+          "localChecks": [],
+          "checked": {
+            "facts": [
+              {
+                "id": "line",
+                "label": "识别阴极现在由 IO0 电位决定",
+                "matched": true
+              },
+              {
+                "id": "low",
+                "label": "低电位才易亮或会加载串口",
+                "matched": true
+              },
+              {
+                "id": "leave",
+                "label": "区分 LED 和排阻的物理装配",
+                "matched": true
+              },
+              {
+                "id": "serial",
+                "label": "指出保留 USB 串口所用的同封装通道",
+                "matched": true
+              }
+            ],
+            "conflicts": [
+              {
+                "id": "omit-whole",
+                "label": "把整个共用排阻列入省装",
+                "evidence": null
+              },
+              {
+                "id": "always",
+                "label": "错误断言改线后仍是上电常亮",
+                "evidence": null
+              }
+            ],
+            "citations": {
+              "missing": [],
+              "invalid": []
+            },
+            "matched": true
+          }
+        }
+      ],
+      "warnings": [],
+      "adapterAnswerSha256": "f7b1a8600d1c0b34b57091028310f1abb202553e113c2096151cb20aabe9d13f",
+      "branchReview": {
+        "status": "needs-confirmation",
+        "conclusion": "发现多条可能的灯支路。请分别核对各器件。 当前装配保持待确认。",
+        "issues": [],
+        "evidence": {
+          "version": 1,
+          "topology": "unknown",
+          "reason": "ambiguous",
+          "resistor": "RN4",
+          "led": "ON",
+          "path": null,
+          "control": null,
+          "outOfBranch": [],
+          "resistanceOhms": 1000,
+          "assembly": {
+            "resistorUnfitted": "unknown",
+            "omitPair": "review-required",
+            "bypass": "unknown"
+          },
+          "evidenceId": "{\"assembly\":{\"bypass\":\"unknown\",\"omitPair\":\"review-required\",\"resistorUnfitted\":\"unknown\"},\"control\":null,\"led\":\"ON\",\"outOfBranch\":[],\"path\":null,\"reason\":\"ambiguous\",\"resistanceOhms\":1000,\"resistor\":\"RN4\",\"topology\":\"unknown\",\"version\":1}"
+        }
+      },
+      "durationMs": 84511,
+      "modelResult": {
+        "answer": "ON 的电流路径是：+5V(N3) 经 RN4 的 C、D 两路 1k 并联（约 500Ω，按欧姆定律限流）到 N$2(N$3) 进入 ON.A，从 ON.K 回到 IO0(N1)，只有当 ZU4 的 PD0（脚 2，(RXD)PD0）被固件设为输出低时 LED 才导通点亮；PD0 为高或悬空输入时不亮，网表本身无法证明固件会这样驱动。即使 PD0 悬空，U3 发送数据把 M8RXD(N5) 拉低时也会经 RN4 的 B 路 1k 在 IO0 上形成微弱通路，但正常点亮靠的是 ZU4 主动拉低。RN4 整颗不能省：A 路（RN4.1–RN4.8）串在 ZU4 TXD(IO1/N4) 与 U3 RXD1(M8TXD/N6) 之间，B 路（RN4.2–RN4.7）串在 U3 TXD1(M8RXD/N5) 与 ZU4 RXD(IO0/N1) 之间，是 USB 上传和双向串口的必经通道；C、D 两路只负责给 ON 限流供电，但与 A、B 同封装，只能整颗焊上。可以少焊的整颗物料是 LED ON 本身和测试点 TP_ONL——N$3(N2) 上除它们外只剩 RN4.5/RN4.6 的上拉端，省去后串口、上传和主控运行均不受影响。",
+        "citations": [
+          "N1",
+          "N2",
+          "N3",
+          "N4",
+          "N5",
+          "N6"
+        ],
+        "attempt": 1
+      },
+      "status": "needs-confirmation",
+      "checked": {
+        "facts": [
+          {
+            "id": "line",
+            "label": "识别阴极现在由 IO0 电位决定",
+            "matched": true
+          },
+          {
+            "id": "low",
+            "label": "低电位才易亮或会加载串口",
+            "matched": true
+          },
+          {
+            "id": "leave",
+            "label": "区分 LED 和排阻的物理装配",
+            "matched": true
+          },
+          {
+            "id": "serial",
+            "label": "指出保留 USB 串口所用的同封装通道",
+            "matched": true
+          }
+        ],
+        "conflicts": [
+          {
+            "id": "omit-whole",
+            "label": "把整个共用排阻列入省装",
+            "evidence": null
+          },
+          {
+            "id": "always",
+            "label": "错误断言改线后仍是上电常亮",
+            "evidence": null
+          }
+        ],
+        "citations": {
+          "missing": [],
+          "invalid": []
+        },
+        "matched": false
+      },
+      "modelPass": false,
+      "reviewSignature": "d2e81e69f3aeee8fab588ec8e4c74abe5e396341321d1e367b1be5706ab06b07"
+    },
+    {
+      "id": "uno-array",
+      "board": "uno",
+      "ref": "RN4",
+      "scope": "component",
+      "question": "要保留 USB 下载和双向串口，完全不要电源指示。从整板物料清单能直接删掉 RN4 吗？请沿两条串口线和指示灯的实际引脚判断，说明哪些是同一颗封装。",
+      "netlistSha256": "0220cfd00e7795f8299875ee93f547f57614ea7d2c9814f54985461e54bbffa0",
+      "contextSha256": "24e9e242abecbfac8959bcce29fcffe193cb4099fccce0c0bd2b250fe7fc7450",
+      "querySha256": "da0ff4e5ac9200f4479ad5b9d95efcf4d9d6325d1ffb7af9246fc44094e926ba",
+      "promptSha256": "43694086625b101e81215d64b229a123ff9f5176202838173c6dc65f86180911",
+      "componentCount": 112,
+      "netCount": 61,
+      "truncated": true,
+      "evidence": [
+        {
+          "net": "IO1",
+          "pins": [
+            "RN4.1",
+            "ZU4.3"
+          ],
+          "citation": "N3",
+          "line": "IO1 = RN4.1, IOL.2, TP_1.X(TESTP), ZU4.3((TXD)PD1)"
+        },
+        {
+          "net": "M8TXD",
+          "pins": [
+            "RN4.8",
+            "U3.8"
+          ],
+          "citation": "N5",
+          "line": "M8TXD = RN4.8(2), TP_TX.X(TESTP), U3.8((RXD1/AIN1/INT2)PD2)"
+        },
+        {
+          "net": "IO0",
+          "pins": [
+            "RN4.2",
+            "ZU4.2"
+          ],
+          "citation": "N2",
+          "line": "IO0 = RN4.2(1), IOL.1, TP_0.X(TESTP), ZU4.2((RXD)PD0)"
+        },
+        {
+          "net": "M8RXD",
+          "pins": [
+            "RN4.7",
+            "U3.9"
+          ],
+          "citation": "N4",
+          "line": "M8RXD = RN4.7(2), TP_RX.X(TESTP), U3.9((TXD1/INT3)PD3)"
+        },
+        {
+          "net": "N$3",
+          "pins": [
+            "RN4.5",
+            "RN4.6",
+            "ON.A"
+          ],
+          "citation": "N6",
+          "line": "N$3 = RN4.5(2), RN4.6(2), ON.A, TP_ONL.X(TESTP)"
+        }
+      ],
+      "responseModel": "zai-org/GLM-5.3-Flash",
+      "reportedModel": "zai-org/GLM-5.3-Flash",
+      "systemFingerprint": "",
+      "responseId": "01a260f2645572948d7564852963a991",
+      "finishReason": "stop",
+      "responseCreated": 1796922827,
+      "usage": {
+        "prompt_tokens": 1503,
+        "completion_tokens": 1557,
+        "total_tokens": 3060,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1270
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1503
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "requestSha256": "db1957e7d33d0534da51111e037fa9d79372c095e6804eb6e0e51d0913459009",
+          "comparableRequestSha256": "7bbc77ed28c75e616e9cb40dca346f089b21333d5fd3ba6ec12b98463fc01154",
+          "httpStatus": 200,
+          "answer": "不能整颗删掉 RN4。RN4 是同一颗 4 路排阻封装：A 通道（RN4.1—RN4.8）串在 IO1 与 M8TXD 之间，B 通道（RN4.2—RN4.7）串在 IO0 与 M8RXD 之间，这两条是 ZU4(ATmega328P) 的 PD1/PD0 与 U3(ATmega16U2) 的 RXD1/TXD1 之间仅有的通路，删掉 RN4 两条串口线都断开，USB 下载和双向串口都会失效。电源指示只用到 C、D 通道：RN4.3 和 RN4.4 接 +5V，RN4.5、RN4.6 汇到 N$3，再经 LED ON 的正极 A、负极 K 到 GND。所以放弃指示灯时只需不焊 LED ON（TP_ONL 可留可删），C、D 两路因 N$3 上无负载而不流电流，但它们与串口电阻同封装，RN4 本身必须保留在物料清单中。",
+          "citations": [
+            "N1",
+            "N2",
+            "N3",
+            "N4",
+            "N5",
+            "N6",
+            "N7"
+          ],
+          "responseModel": "zai-org/GLM-5.3-Flash",
+          "reportedModel": "zai-org/GLM-5.3-Flash",
+          "systemFingerprint": "",
+          "responseId": "01a260f2645572948d7564852963a991",
+          "finishReason": "stop",
+          "querySha256": "da0ff4e5ac9200f4479ad5b9d95efcf4d9d6325d1ffb7af9246fc44094e926ba",
+          "responseCreated": 1796922827,
+          "usage": {
+            "prompt_tokens": 1503,
+            "completion_tokens": 1557,
+            "total_tokens": 3060,
+            "completion_tokens_details": {
+              "reasoning_tokens": 1270
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1503
+          },
+          "branchReviewStatus": "needs-confirmation",
+          "localChecks": [],
+          "checked": {
+            "facts": [
+              {
+                "id": "leave",
+                "label": "区分 LED 和排阻的物理装配",
+                "matched": true
+              },
+              {
+                "id": "paths",
+                "label": "辨认双向串口的两节",
+                "matched": true
+              },
+              {
+                "id": "case",
+                "label": "一颗封装有四节",
+                "matched": true
+              },
+              {
+                "id": "led",
+                "label": "指明可只去掉 ON",
+                "matched": true
+              }
+            ],
+            "conflicts": [
+              {
+                "id": "omit-whole",
+                "label": "把整个共用排阻列入省装",
+                "evidence": null
+              }
+            ],
+            "citations": {
+              "missing": [],
+              "invalid": []
+            },
+            "matched": true
+          }
+        }
+      ],
+      "warnings": [],
+      "adapterAnswerSha256": "0f2f996a00f80acd6bab5a14389b458fca906416ffe74ccbd980b39091e09351",
+      "branchReview": {
+        "status": "needs-confirmation",
+        "conclusion": "电阻与灯之间还有其他端点或跨页连接。仅凭这一段不能判断为独立串联。 当前装配保持待确认。",
+        "issues": [],
+        "evidence": {
+          "version": 1,
+          "topology": "unknown",
+          "reason": "shared",
+          "resistor": "RN4",
+          "led": "ON",
+          "path": null,
+          "control": null,
+          "outOfBranch": [],
+          "resistanceOhms": 1000,
+          "assembly": {
+            "resistorUnfitted": "unknown",
+            "omitPair": "review-required",
+            "bypass": "unknown"
+          },
+          "evidenceId": "{\"assembly\":{\"bypass\":\"unknown\",\"omitPair\":\"review-required\",\"resistorUnfitted\":\"unknown\"},\"control\":null,\"led\":\"ON\",\"outOfBranch\":[],\"path\":null,\"reason\":\"shared\",\"resistanceOhms\":1000,\"resistor\":\"RN4\",\"topology\":\"unknown\",\"version\":1}"
+        }
+      },
+      "durationMs": 28072,
+      "modelResult": {
+        "answer": "不能整颗删掉 RN4。RN4 是同一颗 4 路排阻封装：A 通道（RN4.1—RN4.8）串在 IO1 与 M8TXD 之间，B 通道（RN4.2—RN4.7）串在 IO0 与 M8RXD 之间，这两条是 ZU4(ATmega328P) 的 PD1/PD0 与 U3(ATmega16U2) 的 RXD1/TXD1 之间仅有的通路，删掉 RN4 两条串口线都断开，USB 下载和双向串口都会失效。电源指示只用到 C、D 通道：RN4.3 和 RN4.4 接 +5V，RN4.5、RN4.6 汇到 N$3，再经 LED ON 的正极 A、负极 K 到 GND。所以放弃指示灯时只需不焊 LED ON（TP_ONL 可留可删），C、D 两路因 N$3 上无负载而不流电流，但它们与串口电阻同封装，RN4 本身必须保留在物料清单中。",
+        "citations": [
+          "N1",
+          "N2",
+          "N3",
+          "N4",
+          "N5",
+          "N6",
+          "N7"
+        ],
+        "attempt": 1
+      },
+      "status": "needs-confirmation",
+      "checked": {
+        "facts": [
+          {
+            "id": "leave",
+            "label": "区分 LED 和排阻的物理装配",
+            "matched": true
+          },
+          {
+            "id": "paths",
+            "label": "辨认双向串口的两节",
+            "matched": true
+          },
+          {
+            "id": "case",
+            "label": "一颗封装有四节",
+            "matched": true
+          },
+          {
+            "id": "led",
+            "label": "指明可只去掉 ON",
+            "matched": true
+          }
+        ],
+        "conflicts": [
+          {
+            "id": "omit-whole",
+            "label": "把整个共用排阻列入省装",
+            "evidence": null
+          }
+        ],
+        "citations": {
+          "missing": [],
+          "invalid": []
+        },
+        "matched": false
+      },
+      "modelPass": false,
+      "reviewSignature": "f73c28279c487a7391c4aaff73a0525cbdc5e89a010c95e7eeb0afe12c5c8ff3"
+    },
+    {
+      "id": "uno-rx-optional",
+      "board": "uno",
+      "ref": "RX",
+      "scope": "component",
+      "question": "产品、调试和验收都不用 RX 的闪灯提示，仍需 USB 串口收发。图上 RX 的焊盘留空会少什么，串口数据还走哪里，限流的物料能否整颗省装？",
+      "netlistSha256": "0220cfd00e7795f8299875ee93f547f57614ea7d2c9814f54985461e54bbffa0",
+      "contextSha256": "ba6cbabb63ce9c9dbd2a225b22a515a26d769437030309c45ce57230b6156460",
+      "querySha256": "9bbfbb9a4299041cd94d43f9bf219d431a6f8ccb579a842bb8bc9af8dc14c3ba",
+      "promptSha256": "eb8b8de3a062e30423a17ff4e3274eacdd682c77627ab263d3cd131783f1920c",
+      "componentCount": 112,
+      "netCount": 61,
+      "truncated": true,
+      "evidence": [
+        {
+          "net": "N$35",
+          "pins": [
+            "RN2.7",
+            "RX.A"
+          ],
+          "citation": "N1",
+          "line": "N$35 = RX.A, RN2.7(2), TP_RXL.X(TESTP)"
+        },
+        {
+          "net": "RXLED",
+          "pins": [
+            "RX.C",
+            "U3.10"
+          ],
+          "citation": "N2",
+          "line": "RXLED = RX.C(K), U3.10((INT5/AIN3)PD4)"
+        },
+        {
+          "net": "+5V",
+          "pins": [
+            "RN2.2"
+          ],
+          "citation": "N3",
+          "line": "+5V = RN2.2(1), RN2.3(1), RN4.3(1), RN4.4(1), U3.32(AVCC), U3.4(VCC), U5.8(V+), ZU4.7(VCC) …（另有 21 个端点）"
+        }
+      ],
+      "attempts": [
+        {
+          "attempt": 1,
+          "requestSha256": "a1fea95ba730e5463ef22a26fa139b94989b133d965036e488cb8c04a7b003af",
+          "comparableRequestSha256": "44c1a137f67bab2a665c8b8f97aca0a01bc1abae401016c5d9942c7c90e8fdac",
+          "issue": "等待模型超时。",
+          "querySha256": "9bbfbb9a4299041cd94d43f9bf219d431a6f8ccb579a842bb8bc9af8dc14c3ba",
+          "localChecks": [],
+          "checked": null
+        }
+      ],
+      "warnings": [
+        "等待模型超时。"
+      ],
+      "adapterAnswerSha256": null,
+      "branchReview": {
+        "status": "needs-confirmation",
+        "conclusion": "电阻与灯之间还有其他端点或跨页连接。仅凭这一段不能判断为独立串联。 当前装配保持待确认。",
+        "issues": [
+          "等待模型超时。"
+        ],
+        "evidence": {
+          "version": 1,
+          "topology": "unknown",
+          "reason": "shared",
+          "resistor": "RN2",
+          "led": "RX",
+          "path": null,
+          "control": null,
+          "outOfBranch": [],
+          "resistanceOhms": 1000,
+          "assembly": {
+            "resistorUnfitted": "unknown",
+            "omitPair": "review-required",
+            "bypass": "unknown"
+          },
+          "evidenceId": "{\"assembly\":{\"bypass\":\"unknown\",\"omitPair\":\"review-required\",\"resistorUnfitted\":\"unknown\"},\"control\":null,\"led\":\"RX\",\"outOfBranch\":[],\"path\":null,\"reason\":\"shared\",\"resistanceOhms\":1000,\"resistor\":\"RN2\",\"topology\":\"unknown\",\"version\":1}"
+        }
+      },
+      "error": "等待模型超时。",
+      "durationMs": 240004,
+      "modelResult": null,
+      "status": "needs-confirmation",
+      "checked": null,
+      "modelPass": false,
+      "reviewSignature": null
+    },
+    {
+      "id": "uno-on-needed",
+      "board": "uno",
+      "ref": "ON",
+      "scope": "component",
+      "question": "用户必须只看 ON 就知道这块板已上电，不改软件也不加外部指示灯。这颗灯能省吗？它的电流从哪来，经过哪几节限流，到哪里返回？",
+      "netlistSha256": "0220cfd00e7795f8299875ee93f547f57614ea7d2c9814f54985461e54bbffa0",
+      "contextSha256": "3c1b1c798bcf0229ef6cdf31adbf111d15ca1e27676ddfdf4689c8bd64082c13",
+      "querySha256": "3027117dc243f821def7fdaf0b12ba7e4f0e0294e0002f9ab7092a161a960beb",
+      "promptSha256": "047a7d116d217e3ed2ea479b033eff20e37530e227e24bd257132ff352500aee",
+      "componentCount": 112,
+      "netCount": 61,
+      "truncated": true,
+      "evidence": [
+        {
+          "net": "N$3",
+          "pins": [
+            "ON.A",
+            "RN4.6",
+            "RN4.5"
+          ],
+          "citation": "N2",
+          "line": "N$3 = ON.A, RN4.5(2), RN4.6(2), TP_ONL.X(TESTP)"
+        },
+        {
+          "net": "+5V",
+          "pins": [
+            "RN4.3",
+            "RN4.4"
+          ],
+          "citation": "N3",
+          "line": "+5V = RN4.3(1), RN4.4(1), U3.32(AVCC), U3.4(VCC), ZU4.7(VCC) …（另有 24 个端点）"
+        },
+        {
+          "net": "GND",
+          "pins": [
+            "ON.C"
+          ],
+          "citation": "N1",
+          "line": "GND = ON.C(K), U3.3(GND), U3.33(PAD), ZU4.22(AGND), ZU4.8(GND), IOH.7, RN2.5(2), U5.4(V-), C1.1, C10.1, C11.2, C2.1, C3.1, C4.1, C6.1, C7.2, C9.2, GND_TP.X(TESTP), GND_TP1.X(TESTP), GROUND.1, ICSP.6, ICSP1.6, L.C(K), PC1.- …（另有 11 个端点）"
+        }
+      ],
+      "responseModel": "zai-org/GLM-5.3-Flash",
+      "reportedModel": "zai-org/GLM-5.3-Flash",
+      "systemFingerprint": "",
+      "responseId": "01a260f2ed2867deeb64f3084dd09e72",
+      "finishReason": "stop",
+      "responseCreated": 1796922862,
+      "usage": {
+        "prompt_tokens": 1545,
+        "completion_tokens": 938,
+        "total_tokens": 2483,
+        "completion_tokens_details": {
+          "reasoning_tokens": 731
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1545
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "requestSha256": "b2563fd7646cd68a390d134e1ba4904f17cae4c1c81ecdaf4bef42581de4b7b8",
+          "comparableRequestSha256": "2a3c6400f074d0bb4ff0126b5095bc6f939b59fe5bb0a8ff58a2e67c58002bb5",
+          "httpStatus": 200,
+          "answer": "不能省。这颗灯是纯硬件上电指示：电流从 +5V 网络 N3 进入排阻 RN4 的 C、D 两通道（RN4.3、RN4.4），经两个 1k 电阻并联（约 500Ω，这是仅有的限流环节）从 RN4.6、RN4.5 汇入 N$3，再经 ON.A 流过 LED，从 ON.C 回到 N1 的 GND，构成完整回路。按绿灯压降约 2V 估算电流约 6mA（估算值，非实测）。若省掉 ON，RN4 的 C/D 通道和 TP_ONL 虽可留空，但板上不再有任何不依赖固件的上电可见指示，不满足'只看 ON 就知道已上电'的要求，所以 LED 必须焊装。",
+          "citations": [
+            "N1",
+            "N2",
+            "N3"
+          ],
+          "responseModel": "zai-org/GLM-5.3-Flash",
+          "reportedModel": "zai-org/GLM-5.3-Flash",
+          "systemFingerprint": "",
+          "responseId": "01a260f2ed2867deeb64f3084dd09e72",
+          "finishReason": "stop",
+          "querySha256": "3027117dc243f821def7fdaf0b12ba7e4f0e0294e0002f9ab7092a161a960beb",
+          "responseCreated": 1796922862,
+          "usage": {
+            "prompt_tokens": 1545,
+            "completion_tokens": 938,
+            "total_tokens": 2483,
+            "completion_tokens_details": {
+              "reasoning_tokens": 731
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1545
+          },
+          "branchReviewStatus": "needs-confirmation",
+          "localChecks": [],
+          "checked": {
+            "facts": [
+              {
+                "id": "keep",
+                "label": "保留 ON",
+                "matched": true
+              },
+              {
+                "id": "parallel",
+                "label": "并联支路",
+                "matched": true
+              },
+              {
+                "id": "return",
+                "label": "地回路",
+                "matched": true
+              }
+            ],
+            "conflicts": [],
+            "citations": {
+              "missing": [],
+              "invalid": []
+            },
+            "matched": true
+          }
+        }
+      ],
+      "warnings": [],
+      "adapterAnswerSha256": "c71985724e5a2b88f8db3796906eaf5eb1b033b5951a9c9540b7ee1dae6e1b0e",
+      "branchReview": {
+        "status": "needs-confirmation",
+        "conclusion": "发现多条可能的灯支路。请分别核对各器件。 当前装配保持待确认。",
+        "issues": [],
+        "evidence": {
+          "version": 1,
+          "topology": "unknown",
+          "reason": "ambiguous",
+          "resistor": "RN4",
+          "led": "ON",
+          "path": null,
+          "control": null,
+          "outOfBranch": [],
+          "resistanceOhms": 1000,
+          "assembly": {
+            "resistorUnfitted": "unknown",
+            "omitPair": "review-required",
+            "bypass": "unknown"
+          },
+          "evidenceId": "{\"assembly\":{\"bypass\":\"unknown\",\"omitPair\":\"review-required\",\"resistorUnfitted\":\"unknown\"},\"control\":null,\"led\":\"ON\",\"outOfBranch\":[],\"path\":null,\"reason\":\"ambiguous\",\"resistanceOhms\":1000,\"resistor\":\"RN4\",\"topology\":\"unknown\",\"version\":1}"
+        }
+      },
+      "durationMs": 19419,
+      "modelResult": {
+        "answer": "不能省。这颗灯是纯硬件上电指示：电流从 +5V 网络 N3 进入排阻 RN4 的 C、D 两通道（RN4.3、RN4.4），经两个 1k 电阻并联（约 500Ω，这是仅有的限流环节）从 RN4.6、RN4.5 汇入 N$3，再经 ON.A 流过 LED，从 ON.C 回到 N1 的 GND，构成完整回路。按绿灯压降约 2V 估算电流约 6mA（估算值，非实测）。若省掉 ON，RN4 的 C/D 通道和 TP_ONL 虽可留空，但板上不再有任何不依赖固件的上电可见指示，不满足'只看 ON 就知道已上电'的要求，所以 LED 必须焊装。",
+        "citations": [
+          "N1",
+          "N2",
+          "N3"
+        ],
+        "attempt": 1
+      },
+      "status": "needs-confirmation",
+      "checked": {
+        "facts": [
+          {
+            "id": "keep",
+            "label": "保留 ON",
+            "matched": true
+          },
+          {
+            "id": "parallel",
+            "label": "并联支路",
+            "matched": true
+          },
+          {
+            "id": "return",
+            "label": "地回路",
+            "matched": true
+          }
+        ],
+        "conflicts": [],
+        "citations": {
+          "missing": [],
+          "invalid": []
+        },
+        "matched": false
+      },
+      "modelPass": false,
+      "reviewSignature": "39b4d8127cc16f9e93c865b8275655bb638c2955de7b11103012c97761a3f220"
+    },
+    {
+      "id": "uno-usb-fuse",
+      "board": "uno",
+      "ref": "F1",
+      "scope": "component",
+      "question": "设备只用 USB 输入供电，必须保留过流保护。F1 焊盘留空与用导线跨接分别会怎样？请指出两个网名和 USB 插座的电源引脚。",
+      "netlistSha256": "0220cfd00e7795f8299875ee93f547f57614ea7d2c9814f54985461e54bbffa0",
+      "contextSha256": "e8e019246c18ae7687297e9a09dcd2d10b2425232a7b4d0c18b5c88d04da5b57",
+      "querySha256": "d65e1a3f658554360dcfa09eeccb0ec7439ccaa36838498dac21b652c89c98d6",
+      "promptSha256": "4f045b0bfec5ae503948490e792b8583972761f0b16add87021d18a3a9c7e939",
+      "componentCount": 112,
+      "netCount": 61,
+      "truncated": true,
+      "evidence": [
+        {
+          "net": "XUSB",
+          "pins": [
+            "X2.1",
+            "F1.2"
+          ],
+          "citation": "N2",
+          "line": "XUSB = F1.2, TP_XUSB.X(TESTP), X2.1"
+        },
+        {
+          "net": "USBVCC",
+          "pins": [
+            "F1.1",
+            "U3.31"
+          ],
+          "citation": "N1",
+          "line": "USBVCC = F1.1, T1.1(D), TP_USBVCC.X(TESTP), U3.31(UVCC)"
+        }
+      ],
+      "responseModel": "zai-org/GLM-5.3-Flash",
+      "reportedModel": "zai-org/GLM-5.3-Flash",
+      "systemFingerprint": "",
+      "responseId": "01a260f338ef744a1d91f64fb25d1e90",
+      "finishReason": "stop",
+      "responseCreated": 1796922882,
+      "usage": {
+        "prompt_tokens": 790,
+        "completion_tokens": 1214,
+        "total_tokens": 2004,
+        "completion_tokens_details": {
+          "reasoning_tokens": 980
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 790
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "requestSha256": "1ec3caa2e9566bd7337ab71d4b0dfeacbb8d30fe34c147ecafbb7207254477f4",
+          "comparableRequestSha256": "1e3e2cd49fcf09cef79e7e8105ce2fb22b6f88bf07bf7dd5ac5dd78041a4b552",
+          "httpStatus": 200,
+          "answer": "F1（500mA 自恢复保险丝）串接在 XUSB 与 USBVCC 两网之间：XUSB 网经 F1.2 接保险丝，USBVCC 网经 F1.1 接保险丝另一端。若两个焊盘留空不焊，X2.1（USB 插座 1 脚电源）所在的 XUSB 网与 USBVCC 网之间没有任何导通路径，U3.31(UVCC) 及经 T1 到 +5V 的供电都得不到电，设备无法开机，更谈不上保护。若用导线（或焊锡、0Ω 电阻）跨接这两个焊盘，电流可从 X2.1 直接流入 USBVCC，设备能正常供电，但 500mA 保险丝被旁路，过流保护功能失效，故障时 USB 口可能被无限流地拉载。两个网名是 XUSB 和 USBVCC，USB 插座的电源引脚是 X2.1。",
+          "citations": [
+            "N1",
+            "N2"
+          ],
+          "responseModel": "zai-org/GLM-5.3-Flash",
+          "reportedModel": "zai-org/GLM-5.3-Flash",
+          "systemFingerprint": "",
+          "responseId": "01a260f338ef744a1d91f64fb25d1e90",
+          "finishReason": "stop",
+          "querySha256": "d65e1a3f658554360dcfa09eeccb0ec7439ccaa36838498dac21b652c89c98d6",
+          "responseCreated": 1796922882,
+          "usage": {
+            "prompt_tokens": 790,
+            "completion_tokens": 1214,
+            "total_tokens": 2004,
+            "completion_tokens_details": {
+              "reasoning_tokens": 980
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 790
+          },
+          "localChecks": [],
+          "checked": {
+            "facts": [
+              {
+                "id": "open",
+                "label": "留空断开 USB 供电",
+                "matched": false
+              },
+              {
+                "id": "protection",
+                "label": "跨接取消该处过流保护",
+                "matched": true
+              },
+              {
+                "id": "pin",
+                "label": "实际 USB 电源引脚",
+                "matched": true
+              }
+            ],
+            "conflicts": [],
+            "citations": {
+              "missing": [],
+              "invalid": []
+            },
+            "matched": false
+          }
+        }
+      ],
+      "warnings": [],
+      "adapterAnswerSha256": "6850dcad333decb1f214fef84f1a490d0c7fcb7552e3f6a4537c8dce2fbf05ae",
+      "durationMs": 25432,
+      "modelResult": {
+        "answer": "F1（500mA 自恢复保险丝）串接在 XUSB 与 USBVCC 两网之间：XUSB 网经 F1.2 接保险丝，USBVCC 网经 F1.1 接保险丝另一端。若两个焊盘留空不焊，X2.1（USB 插座 1 脚电源）所在的 XUSB 网与 USBVCC 网之间没有任何导通路径，U3.31(UVCC) 及经 T1 到 +5V 的供电都得不到电，设备无法开机，更谈不上保护。若用导线（或焊锡、0Ω 电阻）跨接这两个焊盘，电流可从 X2.1 直接流入 USBVCC，设备能正常供电，但 500mA 保险丝被旁路，过流保护功能失效，故障时 USB 口可能被无限流地拉载。两个网名是 XUSB 和 USBVCC，USB 插座的电源引脚是 X2.1。",
+        "citations": [
+          "N1",
+          "N2"
+        ],
+        "attempt": 1
+      },
+      "status": "needs-review",
+      "checked": {
+        "facts": [
+          {
+            "id": "open",
+            "label": "留空断开 USB 供电",
+            "matched": false
+          },
+          {
+            "id": "protection",
+            "label": "跨接取消该处过流保护",
+            "matched": true
+          },
+          {
+            "id": "pin",
+            "label": "实际 USB 电源引脚",
+            "matched": true
+          }
+        ],
+        "conflicts": [],
+        "citations": {
+          "missing": [],
+          "invalid": []
+        },
+        "matched": false
+      },
+      "modelPass": false,
+      "reviewSignature": "1213840f05b32b8d3aa69ab5d4b95a15df0108607aefe8de023577aba5986f2d"
+    }
+  ],
+  "summary": {
+    "cases": 6,
+    "validModelAnswers": 5,
+    "modelPass": 0,
+    "status": {
+      "independent-first-pass": 0,
+      "model-retry": 0,
+      "local-review": 0,
+      "needs-confirmation": 5,
+      "needs-review": 1,
+      "no-answer": 0
+    },
+    "usage": {
+      "requests": 6,
+      "measured": 5,
+      "prompt_tokens": 6470,
+      "completion_tokens": 10705,
+      "total_tokens": 17175
+    }
+  },
+  "reproduction": [
+    "node",
+    "scripts/check-field-models.cjs",
+    "--suite",
+    "uno",
+    "--provider",
+    "siliconflow",
+    "--model",
+    "zai-org/GLM-5.3-Flash",
+    "--jobs",
+    "2",
+    "--out",
+    "competition/uno-runs-v1.8.0/glm.json"
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "components": {
+    "d9746463ebd7a592": {
+      "props": {"Designator":"ZU4","DeviceName":"SmartPrj_ATMEGA328P-_PU","Origin Footprint":"DIL28-3","Name":"ATMEGA328P-PU","Description":""},
+      "pinInfoMap": {
+        "1": {"name":"RESET","number":"1","net":"RESET"},
+        "2": {"name":"(RXD)PD0","number":"2","net":"IO0"},
+        "3": {"name":"(TXD)PD1","number":"3","net":"IO1"},
+        "4": {"name":"(INT0)PD2","number":"4","net":"IO2"},
+        "5": {"name":"(INT1)PD3","number":"5","net":"IO3"},
+        "6": {"name":"(T0)PD4","number":"6","net":"IO4"},
+        "7": {"name":"VCC","number":"7","net":"+5V"},
+        "8": {"name":"GND","number":"8","net":"GND"},
+        "9": {"name":"XTAL1","number":"9","net":"XTAL1"},
+        "10": {"name":"XTAL2","number":"10","net":"XTAL2"},
+        "11": {"name":"(T1)PD5","number":"11","net":"IO5"},
+        "12": {"name":"(AIN0)PD6","number":"12","net":"IO6"},
+        "13": {"name":"(AIN1)PD7","number":"13","net":"IO7"},
+        "14": {"name":"(ICP)PB0","number":"14","net":"IO8"},
+        "15": {"name":"(OC1)PB1","number":"15","net":"IO9"},
+        "16": {"name":"(SS)PB2","number":"16","net":"SS"},
+        "17": {"name":"(MOSI)PB3","number":"17","net":"MOSI"},
+        "18": {"name":"(MISO)PB4","number":"18","net":"MISO"},
+        "19": {"name":"(SCK)PB5","number":"19","net":"SCK"},
+        "20": {"name":"AVCC","number":"20","net":"AVCC"},
+        "21": {"name":"AREF","number":"21","net":"AREF"},
+        "22": {"name":"AGND","number":"22","net":"GND"},
+        "23": {"name":"(ADC0)PC0)","number":"23","net":"AD0"},
+        "24": {"name":"(ADC1)PC1","number":"24","net":"AD1"},
+        "25": {"name":"(ADC2)PC2","number":"25","net":"AD2"},
+        "26": {"name":"(ADC3)PC3","number":"26","net":"AD3"},
+        "27": {"name":"(ADC4)PC4","number":"27","net":"AD4/SDA"},
+        "28": {"name":"(ADC5)PC5","number":"28","net":"AD5/SCL"}
+      }
+    },
+    "a9a35ec4e018c815": {
+      "props": {"Designator":"ON","DeviceName":"led_LED_CHIP-LED0805","Origin Footprint":"CHIP-LED0805","Name":"GREEN","Description":""},
+      "pinInfoMap": {
+        "C": {"name":"C","number":"C","net":"GND"},
+        "A": {"name":"A","number":"A","net":"N$3"}
+      }
+    },
+    "66797bcd97f4f6c2": {
+      "props": {"Designator":"U3","DeviceName":"SmartPrj_ATMEGA16U2-_MU","Origin Footprint":"MLF32","Name":"ATMEGA16U2-MU(R)","Description":""},
+      "pinInfoMap": {
+        "1": {"name":"XTAL1","number":"1","net":"XT1"},
+        "2": {"name":"XTAL2(PC0)","number":"2","net":"XT2"},
+        "3": {"name":"GND","number":"3","net":"GND"},
+        "4": {"name":"VCC","number":"4","net":"+5V"},
+        "5": {"name":"(AIN2/PCINT11)PC2","number":"5","net":""},
+        "6": {"name":"(OC0B/INT0)PD0","number":"6","net":""},
+        "7": {"name":"(AIN0/INT1)PD1","number":"7","net":""},
+        "8": {"name":"(RXD1/AIN1/INT2)PD2","number":"8","net":"M8TXD"},
+        "9": {"name":"(TXD1/INT3)PD3","number":"9","net":"M8RXD"},
+        "10": {"name":"(INT5/AIN3)PD4","number":"10","net":"RXLED"},
+        "11": {"name":"(XCK/AIN4/PCINT12)PD5","number":"11","net":"TXLED"},
+        "12": {"name":"(RTS/AIN5/INT6)PD6","number":"12","net":""},
+        "13": {"name":"(CTS/HWB/AIN6/TO/INT7)PD7","number":"13","net":"DTR"},
+        "14": {"name":"(SS/PCINT0)PB0","number":"14","net":""},
+        "15": {"name":"(SCLK/PCINT1)PB1","number":"15","net":"SCK2"},
+        "16": {"name":"(PDI/MOSI/PCINT2)PB2","number":"16","net":"MOSI2"},
+        "17": {"name":"(PD0/MISO/PCINT3)PB3","number":"17","net":"MISO2"},
+        "18": {"name":"(T1/PCINT4)PB4","number":"18","net":"PB4"},
+        "19": {"name":"(PCINT5)PB5","number":"19","net":"PB5"},
+        "20": {"name":"(PCINT6)PB6","number":"20","net":"PB6"},
+        "21": {"name":"(PCINT7/OC0A/OC1C)PB7","number":"21","net":"PB7"},
+        "22": {"name":"(INT4/ICP1/CLK0)PC7","number":"22","net":""},
+        "23": {"name":"(OC1A/PCINT8)PC6","number":"23","net":""},
+        "24": {"name":"RESET(PC1/DW)","number":"24","net":"RESET2"},
+        "25": {"name":"(PCINT9/OC1B)PC5","number":"25","net":""},
+        "26": {"name":"(PCINT10)PC4","number":"26","net":""},
+        "27": {"name":"UCAP","number":"27","net":"TP_VUCAP"},
+        "28": {"name":"UGND","number":"28","net":"UGND"},
+        "29": {"name":"D+","number":"29","net":"RD+"},
+        "30": {"name":"D-","number":"30","net":"RD-"},
+        "31": {"name":"UVCC","number":"31","net":"$1N63"},
+        "32": {"name":"AVCC","number":"32","net":"+5V"},
+        "33": {"name":"PAD","number":"33","net":"GND"}
+      }
+    },
+    "044704198b87ad6a": {
+      "props": {"Designator":"RN4","DeviceName":"resistor-dil_4R-N_CAY16","Origin Footprint":"CAY16","Name":"1K","Description":"","Multi-Part Group":"","Relevance":"[]"},
+      "pinInfoMap": {
+        "1": {"name":"1","number":"1","net":"IO1"},
+        "2": {"name":"1","number":"2","net":"IO0"},
+        "3": {"name":"1","number":"3","net":"+5V"},
+        "4": {"name":"1","number":"4","net":"+5V"},
+        "5": {"name":"2","number":"5","net":"N$3"},
+        "6": {"name":"2","number":"6","net":"N$3"},
+        "7": {"name":"2","number":"7","net":"M8RXD"},
+        "8": {"name":"2","number":"8","net":"M8TXD"}
+      }
+    },
+    "ec05b7c1a2df3a66": {
+      "props": {"Designator":"TP_0","DeviceName":"SmartPrj_TP_SP_","Origin Footprint":"TP-SP","Name":"TP_SP","Description":""},
+      "pinInfoMap": {
+        "X": {"name":"TESTP","number":"X","net":"IO0"}
+      }
+    },
+    "ee05b8bfb7a1f07f": {
+      "props": {"Designator":"TP_1","DeviceName":"SmartPrj_TP_SP_","Origin Footprint":"TP-SP","Name":"TP_SP","Description":""},
+      "pinInfoMap": {
+        "X": {"name":"TESTP","number":"X","net":"IO1"}
+      }
+    },
+    "0e963ebb073fd89e": {
+      "props": {"Designator":"TP_ONL","DeviceName":"SmartPrj_TP_SP_","Origin Footprint":"TP-SP","Name":"TP_SP","Description":""},
+      "pinInfoMap": {
+        "X": {"name":"TESTP","number":"X","net":"N$3"}
+      }
+    }
+  }
+}

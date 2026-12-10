@@ -1,4 +1,5 @@
-import { parseJlcNetlist, type CircuitIndex } from './circuit';
+import type { CircuitIndex } from './circuit';
+import { parseNativeJlcNetlist } from './native-netlist';
 import type { ProjectData, ProjectPage } from './project-data';
 
 export async function readSchematicNetlist(): Promise<CircuitIndex> {
@@ -8,7 +9,7 @@ export async function readSchematicNetlist(): Promise<CircuitIndex> {
   try { text = await (await eda.sch_ManufactureData.getNetlistFile('Jianwei', format))?.text(); } catch { /* Text API on older editors. */ }
   text ||= await eda.sch_Netlist.getNetlist(format);
   if (!text) throw new Error('当前原理图未返回网表。');
-  return parseJlcNetlist(text);
+  return parseNativeJlcNetlist(text);
 }
 
 async function capturePage(page: IDMT_SchematicPageItem, index: CircuitIndex): Promise<ProjectPage> {

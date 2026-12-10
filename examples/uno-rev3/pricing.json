@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "board": {
+    "name": "Arduino UNO Rev3",
+    "sku": "A000066",
+    "design": "UNO-TH_Rev3e.sch",
+    "schematicSha256": "f44b5a90b74757e91477fb3adb776ffc556d9ea5dd8cc6ef3c79c1bbba0aee23",
+    "cadSource": "https://docs.arduino.cc/static/6bb7a3ca51ebee82a252f60c0b418787/A000066-cad-files.zip",
+    "manufacturerPartNumbersConfirmed": false
+  },
+  "quote": {
+    "supplier": "LCSC Electronics",
+    "market": "international",
+    "currency": "USD",
+    "supplierResponseTime": "2026-12-10T17:04:39Z",
+    "source": "公开商品页的数量阶梯、购买倍数及原厂整卷数量",
+    "scope": "未买入备料、无库存抵扣的三种物料同单比较。其余 BOM、贴装、损耗、配送、税费与订单优惠另计。",
+    "partStatus": "候选采购料；官方 CAD 未注明生产 MPN，定型前需要确认极性、光学参数、排阻脚位与实板版本。"
+  },
+  "parts": [
+    {
+      "sku": "C598271",
+      "mpn": "KP-2012CGCK",
+      "manufacturer": "Kingbright",
+      "schematicSpec": "GREEN CHIP-LED0805",
+      "designators": ["ON"],
+      "listedStock": 21535,
+      "minimumOrder": 5,
+      "orderMultiple": 5,
+      "fullReel": 2000,
+      "url": "https://www.lcsc.com/product-detail/C598271.html",
+      "tiers": [[5, "0.0779"], [50, "0.0683"], [150, "0.0634"], [500, "0.0598"], [2000, "0.0569"], [4000, "0.0555"]]
+    },
+    {
+      "sku": "C598287",
+      "mpn": "KP-2012SYCK",
+      "manufacturer": "Kingbright",
+      "schematicSpec": "YELLOW CHIP-LED0805",
+      "designators": ["L", "RX", "TX"],
+      "listedStock": 5995,
+      "minimumOrder": 5,
+      "orderMultiple": 5,
+      "fullReel": 2000,
+      "url": "https://www.lcsc.com/product-detail/C598287.html",
+      "tiers": [[5, "0.1461"], [50, "0.1112"], [150, "0.0938"], [500, "0.0807"], [2000, "0.0703"], [4000, "0.0650"]]
+    },
+    {
+      "sku": "C784824",
+      "mpn": "CAY16-102J4LF",
+      "manufacturer": "Bourns",
+      "schematicSpec": "1K，四组独立电阻，CAY16 八脚封装",
+      "designators": ["RN2", "RN4"],
+      "listedStock": 23000,
+      "minimumOrder": 20,
+      "orderMultiple": 20,
+      "fullReel": 5000,
+      "url": "https://www.lcsc.com/product-detail/C784824.html",
+      "tiers": [[20, "0.0248"], [200, "0.0193"], [600, "0.0163"], [5000, "0.0144"], [10000, "0.0128"], [20000, "0.0119"]]
+    }
+  ],
+  "calculation": {
+    "orderAmount": "按 SKU 合计整板仍需安装的数量，再按起购量与购买倍数向上补足。以实际购买量取得最高适用阶梯单价，各商品行金额按美分四舍五入后相加。零需求对应零采购。",
+    "theoreticalAmount": "实际装入板中的数量乘以对应方案所采购批量的阶梯单价。余料单独留存，差额包含保留物料阶梯的变化。",
+    "quantityOrder": ["C598271", "C598287", "C784824"]
+  },
+  "scenarios": [
+    {
+      "id": "populated",
+      "omitted": [],
+      "batches": [
+        {"boards": 1, "used": [1, 3, 2], "ordered": [5, 5, 20], "orderUsd": "1.62", "orderSavingsUsd": "0.00", "consumedUsd": "0.5658", "consumedSavingsUsd": "0.0000", "consumedSavingsPerBoardUsd": "0.0000"},
+        {"boards": 100, "used": [100, 300, 200], "ordered": [100, 300, 200], "orderUsd": "38.83", "orderSavingsUsd": "0.00", "consumedUsd": "38.8300", "consumedSavingsUsd": "0.0000", "consumedSavingsPerBoardUsd": "0.0000"}
+      ]
+    },
+    {
+      "id": "omit-on",
+      "omitted": ["ON"],
+      "batches": [
+        {"boards": 1, "used": [0, 3, 2], "ordered": [0, 5, 20], "orderUsd": "1.23", "orderSavingsUsd": "0.39", "consumedUsd": "0.4879", "consumedSavingsUsd": "0.0779", "consumedSavingsPerBoardUsd": "0.0779"},
+        {"boards": 100, "used": [0, 300, 200], "ordered": [0, 300, 200], "orderUsd": "32.00", "orderSavingsUsd": "6.83", "consumedUsd": "32.0000", "consumedSavingsUsd": "6.8300", "consumedSavingsPerBoardUsd": "0.0683"}
+      ]
+    },
+    {
+      "id": "omit-rx-tx",
+      "omitted": ["RX", "TX"],
+      "batches": [
+        {"boards": 1, "used": [1, 1, 2], "ordered": [5, 5, 20], "orderUsd": "1.62", "orderSavingsUsd": "0.00", "consumedUsd": "0.2736", "consumedSavingsUsd": "0.2922", "consumedSavingsPerBoardUsd": "0.2922"},
+        {"boards": 100, "used": [100, 100, 200], "ordered": [100, 100, 200], "orderUsd": "21.81", "orderSavingsUsd": "17.02", "consumedUsd": "21.8100", "consumedSavingsUsd": "17.0200", "consumedSavingsPerBoardUsd": "0.1702"}
+      ]
+    },
+    {
+      "id": "omit-on-rx-tx",
+      "omitted": ["ON", "RX", "TX"],
+      "batches": [
+        {"boards": 1, "used": [0, 1, 2], "ordered": [0, 5, 20], "orderUsd": "1.23", "orderSavingsUsd": "0.39", "consumedUsd": "0.1957", "consumedSavingsUsd": "0.3701", "consumedSavingsPerBoardUsd": "0.3701"},
+        {"boards": 100, "used": [0, 100, 200], "ordered": [0, 100, 200], "orderUsd": "14.98", "orderSavingsUsd": "23.85", "consumedUsd": "14.9800", "consumedSavingsUsd": "23.8500", "consumedSavingsPerBoardUsd": "0.2385"}
+      ]
+    }
+  ]
+}

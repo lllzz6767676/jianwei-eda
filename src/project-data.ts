@@ -6,6 +6,8 @@ export interface ProjectPage {
   id: string;
   name: string;
   svg?: string;
+  startObject?: string;
+  note?: string;
   componentIds?: Record<string, string>;
   wireIds?: Record<string, string>;
 }
@@ -16,7 +18,13 @@ export interface SchematicData {
   nets: Net[];
   pages: ProjectPage[];
   records?: RecordedQuestion[];
+  partReadings?: Record<string, { engineer: string; beginner: string; evidence?: string[] }>;
+  references?: ProjectReference[];
   assemblyChoices?: SavedAssembly[];
+}
+export interface ProjectReference {
+  title: string;
+  items: { text: string; url?: string; link?: string }[];
 }
 export interface RecordedQuestion {
   key: string;
@@ -26,7 +34,7 @@ export interface RecordedQuestion {
     review?: { verdict: string; note: string; signature?: string };
     automation?: { status: 'independent-first-pass' | 'model-retry' | 'local-review' | 'needs-confirmation' | 'needs-review' | 'no-answer';
       conclusion?: string; check?: 'single-branch'; issues?: string[];
-      presentation?: { status: 'local-review' | 'needs-confirmation'; conclusion?: string; warnings: string[] } };
+      presentation?: { status: 'local-review' | 'needs-confirmation' | 'package-review'; conclusion?: string; warnings: string[] } };
     sources: { id: string; line: string }[] }[];
 }
 export interface ProjectData {

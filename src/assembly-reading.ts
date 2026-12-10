@@ -1,9 +1,26 @@
 import type { AnalysisContext } from './analysis';
-import { branchConflicts, presentBranchReview } from './answer-evidence';
+import { branchConflicts, circuitFindings, presentBranchReview, withCircuitEvidence } from './answer-evidence';
 import { shuntConclusion, shuntIssues } from './passive-evidence';
 
 interface ModelReading { answer: string; branchReview?: unknown; shuntReview?: {status?:string}; warnings?: string[] }
-type ReadingStatus = 'verified' | 'reviewed' | 'local-review' | 'needs-confirmation';
+type ReadingStatus = 'verified' | 'reviewed' | 'local-review' | 'needs-confirmation' | 'package-review';
+
+export function assemblyReviewFindings(ctx: AnalysisContext): string[] {
+  return [...circuitFindings(ctx), ...(ctx.shunt ? [shuntConclusion(ctx.shunt)] : []), ...(ctx.packageSummary ? [ctx.packageSummary] : [])];
+}
+
+/** Only include local conclusions in a model request when the user selects that option. */
+export function withAssemblyReview(ctx: AnalysisContext): AnalysisContext {
+  const base = withCircuitEvidence(ctx);
+  const extra: string[] = [];
+  if (ctx.shunt) extra.push('本机根据当前网表复核 · ' + shuntConclusion(ctx.shunt));
+  if (ctx.packageSummary) {
+    extra.push('本机按同一封装的实际引脚复核 · ' + ctx.packageSummary);
+    extra.push('复核装配建议时请分别列出整颗物料和封装内部通道。对每节查两端实际网名，辨别信号间的串联电阻和通往电源的上拉。区分 PCB 测试焊盘与需购买的器件。涉及灯的亮度时，考虑同网上其他驱动和负载，并说明缺少的条件。');
+  }
+  if (!extra.length) return base;
+  return { ...base, anchors: [...base.anchors.slice(0, 16 - extra.length), ...extra.map(line => line.slice(0, 900))] };
+}
 
 /** The card's actionable conclusion is generated from the selected circuit. Free text is quoted separately. */
 export function assemblyReading(ctx: AnalysisContext, reply: ModelReading) {
@@ -32,7 +49,7 @@ export function assemblyReading(ctx: AnalysisContext, reply: ModelReading) {
     }
   }
   const warnings = [...new Set(issues)];
-  if (ctx.packageSummary) return {status: 'local-review' as const, warnings, conclusion: ctx.packageSummary};
+  if (ctx.packageSummary) return {status: 'package-review' as const, warnings, conclusion: ctx.packageSummary};
   let status: ReadingStatus | undefined;
   if (branch?.status === 'needs-confirmation') status = 'needs-confirmation';
   else if (branch || ctx.shunt) {

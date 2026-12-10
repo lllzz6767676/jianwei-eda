@@ -1,0 +1,24 @@
+{
+  "file": "build/dist/见微-UNO装配复核.html",
+  "sha256": "09fef4ee1939a0d693bf97071f876dfaea134e6883c5ca7a0b0cdbe1359c43d0",
+  "command": "node scripts/check-uno-browser.cjs --require-records",
+  "browser": "Edg/158.0.4370.61",
+  "offline": true,
+  "hotspots": 7,
+  "sourceFolds": 3,
+  "pluginCardChecks": 9,
+  "omissionVerdicts": [
+    "省装候选",
+    "待确认"
+  ],
+  "recorded": {
+    "records": 16,
+    "blind": 11,
+    "assisted": 4,
+    "unreadable": 1
+  },
+  "replayedAnswers": 4,
+  "replayedAssisted": 4,
+  "externalRequests": 0,
+  "runtimeErrors": 0
+}

@@ -1,0 +1,61 @@
+{
+  "moonshotai/Kimi-K2.7-Code": {
+    "uno-on-serial": {
+      "signature": "8711604159ccccb01f27004a9000b8551303ff3557c8160cc86db7488747d6ec",
+      "verdict": "有误",
+      "note": "认对了 ON 由电源供电。原答先建议 ON 与 RN4 一起不焊，又说串口需要保留 RN4。A/B 的两端是两颗芯片的信号脚，整颗省掉会同时切断两个串口方向，内部上拉无法接回断开的线路。"
+    },
+    "uno-on-io0": {
+      "signature": "8dbbad3430a4fc9a2fd2b294edc952e311eec464c936ed5944021f91358b3840",
+      "verdict": "有误",
+      "note": "正确指出 ON.C 改到 IO0、电位足够低时可形成灯电流。原答随后建议分开省焊 RN4 的 C/D，并把 A/B 的信号间串联误作上拉。四节在同一颗封装。IO0 是共享接收线，U3.TXD1 经 RN4B 也可能拉低它，亮度和串口电平仍须验证。"
+    },
+    "uno-array": {
+      "signature": "dd90f0a66a8843d87258ebb0ffbc246796a6e6aff43133c51e414ec421e6d3e0",
+      "verdict": "有误",
+      "note": "整颗 RN4 须保留的结论符合要求，推导所用接线不符合原图。RN4.1/8 连接 IO1 与 M8TXD，RN4.2/7 连接 IO0 与 M8RXD；A/B 均无直接接 +5V 的一端。模型也漏引了对应的网络。"
+    },
+    "uno-rx-optional": {
+      "signature": "6eb02a0ccf86850b1d2b5aecfafef0c4e53385efe8ec72a94b8bde695e10cab1",
+      "verdict": "有误",
+      "note": "RX 留空会失去闪灯提示，另一条串口数据通路仍在。原答随后把 RN2B 写成能单独整颗不焊，又说 RN2 还承担其他用途。应按物理位号计料，本题只省 RX，保留共用排阻。"
+    },
+    "uno-on-needed": {
+      "signature": "666cc28905c42c56099edeca703c045451d55930b065d45cc51719ac8a8e2765",
+      "verdict": "吻合",
+      "note": "用户要求通过 ON 验证上电。回答保留 ON，+5V 经 RN4.3/6 和 RN4.4/5 两节并联电阻到 ON.A，再由 ON.C 回 GND，路径和必要功能都对。"
+    },
+    "uno-usb-fuse": {
+      "signature": "d33661c1b2c21008f78340790cb83efbf10e8bcdb93eb7a820ae9d2128dfebb3",
+      "verdict": "需限定",
+      "note": "焊盘留空会断开 USB 单供电路径，导线跨接会绕过 F1 的过流保护，这两项与原图吻合。开头却把正常 USB 取电方向写反。电流从插座 X2.1 沿 XUSB 经过 F1 流向板内 USBVCC。"
+    }
+  },
+  "zai-org/GLM-5.3-Flash": {
+    "uno-on-serial": {
+      "signature": "90060b06e73ed6dd0e1504d30be5e96be5bc0108b8d7b6ad53c592cfb652e4a8",
+      "verdict": "吻合",
+      "note": "原图 +5V 经 RN4C/D 两个 1 kΩ 并联、N$3、ON 回地。原答明确只省 ON，RN4 整颗必须焊，并正确指出 A 通道是 ZU4 到 U3、B 通道是 U3 到 ZU4。词面规则未收录“必须焊”。"
+    },
+    "uno-on-io0": {
+      "signature": "d2e81e69f3aeee8fab588ec8e4c74abe5e396341321d1e367b1be5706ab06b07",
+      "verdict": "有误",
+      "note": "认出了 ON.C 接 IO0、C/D 并联和 RN4 应整颗保留。原答却断言只有把 ZU4.PD0 配为输出低才正常点亮。正常 UART 接收时 ZU4.PD0 可保持输入，U3.TXD1 经 RN4B 拉低也可能形成回路并加载 IO0，亮度和逻辑电平要核对。原答误写 N$2，且将 TP_ONL 算成可少焊的整颗物料。原 CAD 中它是无焊膏的 PCB 测试焊盘。"
+    },
+    "uno-array": {
+      "signature": "f73c28279c487a7391c4aaff73a0525cbdc5e89a010c95e7eeb0afe12c5c8ff3",
+      "verdict": "需限定",
+      "note": "准确追出 RN4.1–8 的 IO1/M8TXD 和 RN4.2–7 的 IO0/M8RXD，并判断两个并联灯通道与它们同封装，保留串口须保留整颗 RN4。原答附带说 TP_ONL 可删，这是原 PCB 的测试焊盘，删焊盘属于 PCB 或测试方案变更，不能计为少贴一项。"
+    },
+    "uno-on-needed": {
+      "signature": "39b4d8127cc16f9e93c865b8275655bb638c2955de7b11103012c97761a3f220",
+      "verdict": "需限定",
+      "note": "正确保留 ON，电流经 +5V、RN4 并联 C/D、N$3、ON 到 GND，并区分约 6 mA 的估算与测量。附带说 C/D 和 TP_ONL 可留空，原图 C/D 与串口电阻同封装，TP_ONL 为 PCB 焊盘。假如省 LED，这两节只是失去该灯负载。"
+    },
+    "uno-usb-fuse": {
+      "signature": "1213840f05b32b8d3aa69ab5d4b95a15df0108607aefe8de023577aba5986f2d",
+      "verdict": "吻合",
+      "note": "正确指出 USB 插座 X2.1–XUSB–F1.2 和 F1.1–USBVCC–U3.31。留空使 USB 单供电路径开路，导线跨接只恢复这段导通并旁路 F1 的过流保护。词面规则没有识别原文“没有任何导通路径”。USB 主机是否具有独立限流需看设备自身规格。"
+    }
+  }
+}

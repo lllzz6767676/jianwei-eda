@@ -1,9 +1,7 @@
 import type { AnalysisContext } from './analysis';
 import type { View } from './reader';
-import { circuitFindings, withCircuitEvidence } from './answer-evidence';
 import { pdfUrl } from './catalog';
-import { shuntConclusion } from './passive-evidence';
-import { assemblyReading } from './assembly-reading';
+import { assemblyReading, assemblyReviewFindings, withAssemblyReview } from './assembly-reading';
 import cloudPresets from '../model/cloud-models.json';
 
 const bridge = 'http://127.0.0.1:4186';
@@ -151,7 +149,7 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement) {
 
   function refresh() {
     const ctx = context();
-    const available = Boolean(ctx && circuitFindings(ctx).length);
+    const available = Boolean(ctx && assemblyReviewFindings(ctx).length);
     includeEvidence.parentElement!.hidden = !available;
     includeEvidence.disabled = !available;
     const where = models.filter(m => picked().includes(m.id) && !m.local).map(m => m.service);
@@ -164,7 +162,7 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement) {
     submit.disabled = !primary.value || !pair.value.trim() || !!listing || (scope.value === 'board' && !ctx);
   }
   function showFindings(ctx?: AnalysisContext) {
-    const findings = ctx ? [...circuitFindings(ctx), ...(ctx.shunt ? [shuntConclusion(ctx.shunt)] : []), ...(ctx.packageSummary ? [ctx.packageSummary] : [])] : [];
+    const findings = ctx ? assemblyReviewFindings(ctx) : [];
     evidenceList.replaceChildren(...findings.map(finding => node('li', finding)));
     evidence.hidden = !findings.length;
   }
@@ -266,7 +264,8 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement) {
     const review = assemblyReading(ctx, reply);
     if (review.conclusion && review.status) {
       const labels = {verified:'模型的结构化引脚和支路判断已通过当前接线核对', reviewed:'本机核对的焊盘与芯片引脚',
-        'local-review':'本机接线结论 · 模型未通过支路核对', 'needs-confirmation':'装配待确认 · 现有接线证据不足'};
+        'local-review':'本机接线结论 · 模型未通过支路核对', 'needs-confirmation':'装配待确认 · 现有接线证据不足',
+        'package-review':'本机按同一封装的实际引脚复核'};
       article.append(node('h4', labels[review.status]), node('p', review.conclusion));
     }
     const warnings = review.warnings;
@@ -313,7 +312,7 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement) {
   async function analyze() {
     if (active) return;
     const original = context();
-    const ctx = original && includeEvidence.checked && !includeEvidence.disabled ? withCircuitEvidence(original) : original;
+    const ctx = original && includeEvidence.checked && !includeEvidence.disabled ? withAssemblyReview(original) : original;
     if (!ctx || !following || !primary.value) return;
     const asked = question.value.trim() || (scope.value === 'board' ? '分析整张原理图的功能、主要供电和信号路径，指出装配影响和需要查原厂手册的参数。' :
       '沿实际接线解释当前器件或网络的作用、少装的影响和需要复核的参数。');
@@ -358,6 +357,9 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement) {
       const common = ctx.nets.filter(n => replies.every(r => r.reply.citations.includes(n.id)));
       if (withText.length < replies.length) {
         status.textContent = '两款模型中，' + withText.length + ' 款返回了可读原文。缺少原文的模型未计入对照。';
+      } else if (ctx.packageSummary) {
+        status.textContent = '两份模型原文均已收起。装配取舍按同一颗封装的实际引脚核对。' +
+          (common.length ? '两款模型共同引用 ' + common.map(n => n.id).join('、') + '。' : '');
       } else if (ctx.branchEvidence) {
         const passed = replies.filter(r => assemblyReading(ctx, r.reply).status === 'verified').length;
         status.textContent = '两款模型中，' + passed + ' 款的支路判断通过当前接线核对。' +

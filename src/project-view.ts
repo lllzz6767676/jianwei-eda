@@ -1,5 +1,5 @@
 import { CircuitIndex } from './circuit';
-import { encodeProjectData, type ProjectData, type RecordedQuestion, type SchematicData } from './project-data';
+import { encodeProjectData, type ProjectData, type ProjectReference, type RecordedQuestion, type SchematicData } from './project-data';
 import { componentCard, netCard, netTitle, readMode, readings, type Card, type Mode } from './reader';
 import { makeAnalysisContext } from './analysis';
 import { questionWidget } from './question-widget';
@@ -99,6 +99,29 @@ function showDetails(parent: HTMLElement, title: string, items: string[]) {
   details.append(element('summary', title), list); parent.append(details);
 }
 
+function showReferences(parent: HTMLElement, references: ProjectReference[]) {
+  for (const reference of references) {
+    const details = element('details', undefined, 'selection-details');
+    const list = element('ul');
+    for (const item of reference.items) {
+      const line = element('li', item.text);
+      if (item.url) {
+        try {
+          const url = new URL(item.url);
+          if (url.protocol === 'https:' && !url.username && !url.password) {
+            const anchor = element('a', item.link ?? '查看来源');
+            anchor.href = url.href; anchor.target = '_blank'; anchor.rel = 'noopener noreferrer';
+            line.append(' ', anchor);
+          }
+        } catch { /* Keep the text when a source link is invalid. */ }
+      }
+      list.append(line);
+    }
+    details.append(element('summary', reference.title), list);
+    parent.append(details);
+  }
+}
+
 function showRecords(records: RecordedQuestion[]) {
   const root = get('records');
   root.replaceChildren(); root.hidden = !records.length;
@@ -118,7 +141,9 @@ function showRecords(records: RecordedQuestion[]) {
         if (a.automation.check === 'single-branch') row.append(element('p', '实测时的单边接线核对未发现冲突。'));
         const presentation = a.automation.presentation;
         if (presentation) {
-          row.append(element('p', '当前点读页采用本机结论' + (presentation.status === 'needs-confirmation' ? ' · 装配待确认' : ''), 'record-presentation'));
+          const label = presentation.status === 'package-review' ? '本机按同一封装的实际引脚复核' :
+            '当前点读页采用本机结论' + (presentation.status === 'needs-confirmation' ? ' · 装配待确认' : '');
+          row.append(element('p', label, 'record-presentation'));
         }
         const conclusion = presentation?.conclusion || a.automation.conclusion;
         if (conclusion) row.append(element('p', conclusion));
@@ -155,7 +180,7 @@ function nodeForChoice(plan: AssemblyPlan, saved: SavedAssembly, status: string)
   });
   return go;
 }
-function renderCard(card: Card) {
+function renderCard(card: Card, references: ProjectReference[]) {
   selection.replaceChildren(element('h2', card.title, 'part-title'));
   if (card.detail) selection.append(element('div', card.detail, 'detail'));
   for (const reading of readings) {
@@ -167,6 +192,7 @@ function renderCard(card: Card) {
   const market = catalog.render(card);
   sources.append(market.manuals);
   selection.append(market.price);
+  showReferences(selection, references);
   const plan = card.assembly;
   if (plan) {
     const choices = currentChoices(), partId = picker.value.slice('component:'.length);
@@ -191,8 +217,10 @@ function select() {
   const i = key.indexOf(':'), kind = key.slice(0, i), id = key.slice(i + 1);
   const part = kind === 'component' ? index.components.get(id) : undefined;
   const net = kind === 'net' ? index.nets.get(id) : undefined;
+  const schematic = pages[Number(pagesMenu.value)].schematic;
   const card = part ? componentCard(index, part) : net ? netCard(index, net) : undefined;
-  if (card) renderCard(card);
+  const custom = part && schematic.partReadings?.[part.id];
+  if (card) renderCard(custom ? { ...card, ...custom } : card, schematic.references ?? []);
   else {
     selection.replaceChildren(element('p', '这张图还没有可点读的网表对象。'));
     reviewPanel.mount(selection, 'no-selection');
@@ -200,7 +228,7 @@ function select() {
   if (art) highlightArt(art, key, card?.assembly);
   else for (const button of drawing.querySelectorAll<HTMLElement>('[data-key]')) button.setAttribute('aria-pressed', String(button.dataset.key === key));
   reviewPanel.update({ board, boardManuals, pages:segments,selectedManuals:card?.handbook?.materials, selected: part || net ? makeAnalysisContext(index, part ? 'component' : 'net', id) : undefined });
-  showRecords((pages[Number(pagesMenu.value)].schematic.records ?? []).filter(r => r.key === key || r.key === 'board'));
+  showRecords((schematic.records ?? []).filter(r => r.key === key || r.key === 'board'));
 }
 function openPage() {
   calculationCards.clear();
@@ -222,12 +250,13 @@ function openPage() {
   else showConnections();
   get('zoom').hidden = !art;
   get('drawing-title').textContent = art ? page.name + ' · 原理图' : '网表连接视图';
-  get('drawing-note').textContent = art ? '点图上的元件或导线查看接线。也可以在右侧按位号和网名选择。' :
-    '此图页没有可显示的原始图形。每行是一条网表网络，点网名或引脚可查看作用和判断依据。';
+  get('drawing-note').textContent = page.note ?? (art ? '点图上的元件或导线查看接线。也可以在右侧按位号和网名选择。' :
+    '此图页没有可显示的原始图形。每行是一条网表网络，点网名或引脚可查看作用和判断依据。');
   const first = art?.querySelector<SVGElement>('[data-key^="component:"]')?.dataset.key;
   if (first) picker.value = first;
   const recorded = schematic.records?.find(r => r.key !== 'board');
   if (recorded) picker.value = recorded.key;
+  if (page.startObject && [...picker.options].some(option => option.value === page.startObject)) picker.value = page.startObject;
   const reviewed = [...currentChoices().values()][0];
   if (reviewed) picker.value = 'component:' + reviewed.saved.partId;
   if (opening && [...picker.options].some(option => option.value === opening!.object)) picker.value = opening.object;
