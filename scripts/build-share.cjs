@@ -1,0 +1,59 @@
+const { spawnSync } = require('node:child_process');
+const { mkdir, readFile, writeFile } = require('node:fs/promises');
+const path = require('node:path');
+const esbuild = require('esbuild');
+
+const root = path.resolve(__dirname, '..');
+const intermediate = path.join(root, 'build', 'share');
+const destination = path.join(root, 'build', 'dist', 'STM32-原理图点读.html');
+
+function safeText(content) {
+  return content.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+}
+
+async function build() {
+  await mkdir(intermediate, { recursive: true });
+  const generator = spawnSync(process.env.READER_PYTHON || 'python', ['scripts/share-geometry.py'], { cwd: root, stdio: 'inherit' });
+  if (generator.error) throw generator.error;
+  if (generator.status !== 0) throw new Error('未能导出原理图与点击坐标。');
+
+  const [template, styles, fixture, license, geometryText, drawing, bundle] = await Promise.all([
+    readFile(path.join(root, 'share', 'index.html'), 'utf8'),
+    readFile(path.join(root, 'share', 'share.css'), 'utf8'),
+    readFile(path.join(root, 'tests', 'fixtures', 'sample.json'), 'utf8'),
+    readFile(path.join(root, 'upstream', 'LICENSE'), 'utf8'),
+    readFile(path.join(intermediate, 'geometry.json'), 'utf8'),
+    readFile(path.join(intermediate, 'schematic.svg')),
+    esbuild.build({
+      absWorkingDir: root,
+      entryPoints: ['src/share.ts'],
+      platform: 'browser',
+      target: 'es2022',
+      format: 'iife',
+      bundle: true,
+      write: false,
+    }),
+  ]);
+  const { components, nets } = JSON.parse(fixture);
+  const geometry = JSON.parse(geometryText);
+  for (const { id, ref } of components) {
+    if (!geometry.components[id]?.rects.length) throw new Error(`图纸上找不到 ${ref}。`);
+  }
+  for (const { id, name } of nets) {
+    if (!geometry.nets[id]?.rects.length && !geometry.nets[id]?.segments?.length) {
+      throw new Error(`图纸上找不到线路 ${name || id}。`);
+    }
+  }
+  const artwork = `data:image/svg+xml;base64,${drawing.toString('base64')}`;
+  const data = JSON.stringify({ components, nets, geometry, artwork }).replaceAll('<', '\\u003c');
+  const script = bundle.outputFiles[0].text.replace(/<\/script/gi, '<\\/script');
+  const html = template.replace('/* SHARE_CSS */', () => styles)
+    .replace('<!-- SHARE_LICENSE -->', () => safeText(license.trimEnd()))
+    .replace('<!-- SHARE_DATA -->', () => data)
+    .replace('/* SHARE_SCRIPT */', () => script);
+  await mkdir(path.dirname(destination), { recursive: true });
+  await writeFile(destination, html, 'utf8');
+  console.log(`已生成 ${path.relative(root, destination)}（${Buffer.byteLength(html)} 字节）`);
+}
+
+build().catch(error => { console.error(error); process.exitCode = 1; });

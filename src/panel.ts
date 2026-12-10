@@ -1,0 +1,212 @@
+import { CircuitIndex } from './circuit';
+import type { Component, Net } from './circuit';
+import { PriceBook } from './pricing';
+import { componentCard, MODE_KEY, netCard, netTitle, product, readMode, REQUEST_TOPIC, VIEW_TOPIC } from './reader';
+import type { Request, View } from './reader';
+
+const selection = document.querySelector<HTMLElement>('#selection')!;
+const modeButtons = [...document.querySelectorAll<HTMLButtonElement>('button[data-mode]')];
+const notice = document.querySelector<HTMLElement>('#notice')!;
+const form = document.querySelector<HTMLFormElement>('#quote-form')!;
+const priceStatus = {
+  live: '立创商城实时报价', cached: '已缓存报价', 'missing-code': '缺少立创 C 编号',
+  'no-quote': '暂无报价，可导入立创商城报价单',
+  offline: '当前离线，暂无缓存报价', unavailable: '商城查询不可用，可导入报价单',
+  'model-mismatch': '商品型号与工程记录无法核对',
+};
+let send: (request: Request) => void = () => undefined;
+let activeTitle: string | undefined;
+
+function element<K extends keyof HTMLElementTagNameMap>(tag: K, text?: string, className?: string): HTMLElementTagNameMap[K] {
+  const node = document.createElement(tag);
+  if (text) node.textContent = text;
+  if (className) node.className = className;
+  return node;
+}
+
+function list(items: string[], className?: string): HTMLUListElement {
+  const group = element('ul', undefined, className);
+  for (const item of items) group.append(element('li', item));
+  return group;
+}
+
+function render(view: View): void {
+  for (const button of modeButtons) button.setAttribute('aria-pressed', String(button.dataset.mode === view.mode));
+  notice.textContent = view.notice ?? '';
+  notice.hidden = !view.notice;
+  const card = view.card;
+  if (!card) {
+    activeTitle = undefined;
+    selection.replaceChildren(element('p', view.hint, 'empty'));
+    return;
+  }
+
+  const oldDetails = new Set(activeTitle === card.title ? [...selection.querySelectorAll('details[open]')].map(node => node.id) : []);
+  activeTitle = card.title;
+  const article = element('article', undefined, 'card');
+  const top = element('div', undefined, 'card-top');
+  const title = element('h1', card.title);
+  const price = card.price;
+  if (price?.tier) title.append(element('span', `（¥${price.tier.unitPrice}/颗）`, 'quote'));
+  top.append(title);
+  const beginner = view.mode === 'beginner';
+  if (card.detail) top.append(element('p', beginner && card.kind === 'net' ? `连着 ${card.endpoints.length} 个引脚` : card.detail, 'sub'));
+  if (card.kind === 'component') {
+    const quantity = price?.tier;
+    const status = price ? priceStatus[price.status] : '正在读取报价…';
+    const detail = quantity ? ` · ${quantity.kind === 'order' ? '报价数量' : '适用数量'} ${quantity.quantity} 颗` : '';
+    top.append(element('p', status + detail, 'price-status'));
+  }
+  article.append(top);
+
+  const explanations = [
+    { mode: 'beginner', title: card.kind === 'component' ? '入门 · 要不要装' : '入门 · 这根线做什么', content: card.beginner },
+    { mode: 'engineer', title: '工程师', content: card.engineer },
+  ];
+  for (const explanation of explanations) {
+    if (view.mode !== 'both' && view.mode !== explanation.mode) continue;
+    const section = element('div');
+    section.append(element('h2', explanation.title), element('p', explanation.content));
+    article.append(section);
+  }
+
+  const keyEndpoints = card.mainEndpoints?.length ? card.mainEndpoints : card.endpoints.slice(0, 6);
+  if (card.kind === 'net' && keyEndpoints.length) {
+    const section = element('div');
+    section.append(element('h2', beginner ? '这根线接到哪些脚' : '关键端点'), list(keyEndpoints, 'endpoints'));
+    article.append(section);
+  }
+
+  for (const group of [
+    { id: 'evidence', title: beginner ? '对照图上的接线' : '连接依据', items: card.evidence },
+    { id: 'endpoints', title: `${beginner ? '查看全部接线' : '完整端点'}（${card.endpoints.length}）`, items: card.endpoints },
+  ]) {
+    if (!group.items.length || (group.id === 'endpoints' && card.kind === 'net' && keyEndpoints.length === card.endpoints.length)) continue;
+    const details = element('details');
+    details.id = group.id;
+    details.open = oldDetails.has(group.id);
+    details.append(element('summary', group.title), list(group.items, group.id === 'endpoints' ? 'endpoints' : undefined));
+    article.append(details);
+  }
+
+  if (price?.code) {
+    const details = element('details');
+    details.id = 'price';
+    details.open = oldDetails.has('price');
+    details.append(element('summary', '商城报价详情'));
+    const quote = price.quote;
+    const facts: string[] = [`立创编号 ${price.code}`];
+    if (quote) {
+      const time = quote.quotedAt.includes('T') ? new Date(quote.quotedAt).toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai' }) : quote.quotedAt;
+      facts.push(`商品型号 ${quote.model}`, `报价时间 ${time}`, `来源 ${quote.source}`, `状态 ${priceStatus[price.status]}`);
+      for (const tier of quote.tiers) facts.push(`${tier.kind === 'order' ? '报价数量' : '数量档'} ${tier.quantity} 颗 · ¥${tier.unitPrice}/颗`);
+      if (price.reason === 'offline') facts.push('当前离线');
+    } else if (price.reason === 'unavailable') {
+      facts.push('当前没有可用的商城在线报价接口');
+    }
+    details.append(list(facts));
+    if (price.url) {
+      const link = element('a', '在立创商城查看', 'product');
+      link.href = price.url;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      if (typeof eda !== 'undefined') link.addEventListener('click', event => {
+        event.preventDefault();
+        send({ action: 'open-product' });
+      });
+      details.append(link);
+    }
+    article.append(details);
+  }
+  selection.replaceChildren(article);
+}
+
+for (const button of modeButtons) button.addEventListener('click', () => send({ action: 'mode', mode: readMode(button.dataset.mode) }));
+
+form.addEventListener('submit', async event => {
+  event.preventDefault();
+  const data = new FormData(form);
+  const file = data.get('sheet');
+  const date = data.get('quotedAt');
+  if (!(file instanceof File) || !file.size || typeof date !== 'string' || !date) return;
+  try {
+    if (file.size > 5_000_000) throw new Error('请选择 5 MB 以内的报价单。');
+    const text = new TextDecoder('utf-8', { fatal: true }).decode(await file.arrayBuffer());
+    send({ action: 'import', text, quotedAt: date, filename: file.name });
+  } catch (error) {
+    notice.textContent = error instanceof TypeError ? '请将报价单另存为 UTF-8 CSV 或 TSV 后再导入。' : String(error);
+    notice.hidden = false;
+  }
+});
+
+async function preview(): Promise<void> {
+  const response = await fetch('/sample.json');
+  if (!response.ok) throw new Error('样板预览数据无法读取。');
+  const fixture: { components: Component[]; nets: Net[] } = await response.json();
+  const index = new CircuitIndex(fixture.components, fixture.nets);
+  const area = document.querySelector<HTMLElement>('#sample')!;
+  const name = element('h2', 'STM32 最小系统板 · 浏览器预览');
+  const label = element('label', '样板对象');
+  const picker = element('select');
+  const components = element('optgroup');
+  const nets = element('optgroup');
+  components.label = '器件';
+  nets.label = '网络';
+  for (const component of fixture.components) components.append(new Option(`${component.ref} ${component.value || component.model}`, `component:${component.id}`));
+  for (const net of fixture.nets) nets.append(new Option(netTitle(index, net), `net:${net.id}`));
+  picker.append(components, nets);
+  label.append(picker);
+  area.append(name, label);
+  area.hidden = false;
+
+  const prices = new PriceBook({
+    async read() { return JSON.parse(localStorage.getItem('reader-preview-quotes') ?? '[]'); },
+    async write(quotes) { localStorage.setItem('reader-preview-quotes', JSON.stringify(quotes)); },
+  });
+  let view: View = { mode: readMode(localStorage.getItem(MODE_KEY)) };
+  let generation = 0;
+  async function update() {
+    const ticket = ++generation;
+    const [kind, ...parts] = picker.value.split(':');
+    const id = parts.join(':');
+    const component = index.components.get(id);
+    const net = index.nets.get(id);
+    view.card = kind === 'component' && component ? componentCard(index, component) : net ? netCard(index, net) : undefined;
+    render(view);
+    if (kind === 'component' && component) {
+      const price = await prices.resolve(product(component), { online: navigator.onLine });
+      if (ticket === generation && view.card) {
+        view.card.price = price;
+        render(view);
+      }
+    }
+  }
+  send = request => {
+    if (request.action === 'mode') {
+      view.mode = request.mode;
+      localStorage.setItem(MODE_KEY, request.mode);
+      render(view);
+    } else if (request.action === 'import') {
+      void prices.importSheet(request.text, { quotedAt: request.quotedAt, source: `立创商城报价单 · ${request.filename}` })
+        .then(count => { view.notice = `已读取 ${count} 种商品的报价。`; return update(); })
+        .catch(error => { view.notice = error.message; render(view); });
+    }
+  };
+  picker.addEventListener('change', () => void update());
+  window.addEventListener('online', () => void update());
+  window.addEventListener('offline', () => void update());
+  await update();
+}
+
+if (document.body.dataset.preview === 'true') {
+  void preview().catch(error => selection.replaceChildren(element('p', error.message, 'empty')));
+} else if (typeof eda !== 'undefined') {
+  send = request => eda.sys_MessageBus.publish(REQUEST_TOPIC, { ...request, online: navigator.onLine });
+  const subscription = eda.sys_MessageBus.subscribe(VIEW_TOPIC, render);
+  window.addEventListener('pagehide', () => subscription.cancel(), { once: true });
+  window.addEventListener('online', () => send({ action: 'ready' }));
+  window.addEventListener('offline', () => send({ action: 'ready' }));
+  send({ action: 'ready' });
+} else {
+  selection.replaceChildren(element('p', '无法连接 EDA 扩展接口。请关闭窗口后重新开启点读。', 'empty'));
+}

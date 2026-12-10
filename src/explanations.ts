@@ -1,0 +1,531 @@
+import type { CircuitIndex, Component, Endpoint, Net } from './circuit';
+
+interface Explanation {
+  engineer: string;
+  beginner: string;
+  evidence: string[];
+}
+
+interface NetExplanation extends Explanation {
+  keyEndpoints?: Endpoint[];
+}
+
+type PartKind = 'resistor' | 'capacitor' | 'led' | 'switch' | 'crystal' | 'regulator' | 'mcu' | 'usb' | 'header' | 'unknown';
+type PinRole = 'reset' | 'boot' | 'swdio' | 'swclk' | 'hse' | 'lse' | 'dp' | 'dm' | 'cc' | 'vin' | 'vout' | 'enable' | 'supply' | 'gpio';
+type ConnectedPin = { net: Net; endpoint: Endpoint };
+
+const partPatterns: [PartKind, RegExp][] = [
+  ['usb', /\btype[-_ ]?c\b|\b(?:micro|mini)[-_ ]usb\b|\busb[-_ ](?:a|b|connector|receptacle)\b|USB接口/i],
+  ['switch', /(?:tactile|push[ -]?button|\bswitch\b|按键|开关|^TS[-_]\d)/i],
+  ['led', /(?:\bled\b|light emitting diode|发光二极管|^NCD0603)/i],
+  ['regulator', /(?:\bldo\b|linear (?:voltage )?regulator|线性稳压|^ME6211|^AMS1117|^AP2112)/i],
+  ['mcu', /(?:^STM32|^ATmega|^RP20(?:40|50)|microcontroller|微控制器|\bMCU\b)/i],
+  ['crystal', /(?:\bcrystal\b|\bxtal\b|晶振|晶体|\d(?:\.\d+)?\s*[kM]Hz\b)/i],
+  ['header', /(?:pin header|\bconnector\b|排针|排母|(?:^|\s)(?:PZ|DZ)254\w*[-_]|2\.54[-_ ]\d+\s*[*xX])/i],
+  ['capacitor', /(?:\bcapacitor\b|陶瓷电容|电解电容|\d(?:\.\d+)?\s*[pnumμµ]F\b|^CL\d{2}[A-Z]\d{3}|^GRM\d)/i],
+  ['resistor', /(?:\bresistor\b|电阻|[ΩΩ]|\b\d+(?:\.\d+)?\s*[kKmM]?ohms?\b|\b\d+[RKM]\d*\b|^(?:RC\d{4}|\d{4}WGF))/i],
+];
+
+const groundName = /^(?:gnd|[adp]gnd|vss|vssa|0v|地)(?:[-_]\w+)?$/i;
+const supplyName = /^(?:\+?\d+(?:\.\d+)?V\d*|V(?:CC|DD|BAT|BUS|DDA|REF\+))(?:[-_]\w+)?$/i;
+const gpioName = /(?:^|[^A-Z0-9])P[A-K]\d{1,2}(?=$|[^A-Z0-9])/i;
+const pinPatterns: [PinRole, RegExp][] = [
+  ['reset', /\b(?:NRST|NRESET|RESET_N|RESET#|RST_N)\b/i],
+  ['boot', /\bBOOT[01]?\b/i],
+  ['swdio', /\bSWDIO\b/i],
+  ['swclk', /\bSWCLK\b/i],
+  ['hse', /\b(?:OSC_(?:IN|OUT)|HSE_(?:IN|OUT))\b/i],
+  ['lse', /\b(?:OSC32_(?:IN|OUT)|LSE_(?:IN|OUT))\b/i],
+  ['dp', /\b(?:USB[_-]?DP|DP[12]?)\b|(?:^|[/ ])(?:USB[_-]?)?D\+(?:$|[/ _])/i],
+  ['dm', /\b(?:USB[_-]?DM|D[MN][12]?)\b|(?:^|[/ ])(?:USB[_-]?)?D-(?:$|[/ _])/i],
+  ['cc', /\bCC[12]\b/i],
+  ['vin', /^(?:IN|VIN|VI)$/i],
+  ['vout', /^(?:OUT|VOUT|VO)$/i],
+  ['enable', /^(?:CE|EN|ENABLE)$/i],
+  ['supply', /^(?:VBAT|VBUS|VCC|VDD|VDDA)(?:_?\d+)?$/i],
+  ['gpio', gpioName],
+];
+
+// STM32F103x8/xB LQFP48 and ME6211 M5 pin roles for symbols with abbreviated or missing pin names.
+const stm32Pins: Record<string, PinRole> = {
+  1: 'supply', 2: 'gpio', 3: 'lse', 4: 'lse', 5: 'hse', 6: 'hse', 7: 'reset', 9: 'supply',
+  20: 'boot', 24: 'supply', 32: 'dm', 33: 'dp', 34: 'swdio', 36: 'supply', 37: 'swclk', 44: 'boot', 48: 'supply',
+};
+const me6211Pins: Record<string, PinRole> = { 1: 'vin', 3: 'enable', 5: 'vout' };
+
+function kind(component?: Component): PartKind {
+  if (!component) return 'unknown';
+  const properties = [component.model, component.value ?? '', component.description ?? ''];
+  return partPatterns.find(([, pattern]) => properties.some(property => pattern.test(property)))?.[0] ?? 'unknown';
+}
+
+function pinRole(component: Component, endpoint: Endpoint): PinRole | undefined {
+  const symbolRole = pinPatterns.find(([, pattern]) => pattern.test(endpoint.pinName ?? ''))?.[0];
+  if (symbolRole && symbolRole !== 'gpio') return symbolRole;
+  if (/^STM32F103C[8B]T\d/i.test(component.model)) return stm32Pins[endpoint.pin] ?? symbolRole;
+  if (/^ME6211[\w-]*M5/i.test(component.model)) return me6211Pins[endpoint.pin] ?? symbolRole;
+  return symbolRole;
+}
+
+function connections(index: CircuitIndex, component: Component): ConnectedPin[] {
+  return index.netsFor(component.id).flatMap(net => net.endpoints
+    .filter(endpoint => endpoint.componentId === component.id).map(endpoint => ({ net, endpoint })));
+}
+
+function neighbor(index: CircuitIndex, net: Net, partKind: PartKind, role?: PinRole): Endpoint | undefined {
+  return net.endpoints.find(endpoint => {
+    const component = index.components.get(endpoint.componentId);
+    return component && kind(component) === partKind && (!role || pinRole(component, endpoint) === role);
+  });
+}
+
+function partRef(index: CircuitIndex, endpoint: Endpoint): string {
+  return index.components.get(endpoint.componentId)?.ref ?? endpoint.componentId;
+}
+
+function pinText(index: CircuitIndex, endpoint: Endpoint): string {
+  const name = endpoint.pinName && endpoint.pinName !== endpoint.pin ? `/${endpoint.pinName}` : '';
+  return `${partRef(index, endpoint)} · ${endpoint.pin}${name}`;
+}
+
+function netName(net: Net): string {
+  return net.name || '未命名网络';
+}
+
+function trace(index: CircuitIndex, net: Net, endpoints: Endpoint[]): string {
+  return `${endpoints.map(endpoint => pinText(index, endpoint)).join(' ↔ ')}（${netName(net)}）`;
+}
+
+function evidenceFor(index: CircuitIndex, pins: ConnectedPin[], preferred: Endpoint[] = []): string[] {
+  return pins.slice(0, 8).map(({ net, endpoint }) => {
+    const peers = net.endpoints.filter(peer => peer.componentId !== endpoint.componentId);
+    const main = [...new Set([...preferred.filter(peer => peers.includes(peer)), ...peers])].slice(0, 2);
+    return trace(index, net, [endpoint, ...main]);
+  });
+}
+
+function endpointNames(index: CircuitIndex, endpoints: Endpoint[]): string {
+  return endpoints.map(endpoint => pinText(index, endpoint)).join('、');
+}
+
+function resetSwitch(index: CircuitIndex, net: Net): Endpoint | undefined {
+  const endpoint = neighbor(index, net, 'switch');
+  const component = endpoint && index.components.get(endpoint.componentId);
+  return component && index.netsFor(component.id).some(other => groundName.test(other.name)) ? endpoint : undefined;
+}
+
+function resistorPaths(index: CircuitIndex, net: Net): { local: Endpoint; remote: ConnectedPin }[] {
+  return net.endpoints.flatMap(local => {
+    const component = index.components.get(local.componentId);
+    if (!component || kind(component) !== 'resistor') return [];
+    const pins = connections(index, component);
+    const remote = pins.length === 2 && pins.find(pin => pin.net.id !== net.id);
+    return remote ? [{ local, remote }] : [];
+  });
+}
+
+function isZeroOhm(component: Component): boolean {
+  return /^0+(?:[.,]0+)?\s*(?:[ΩΩ]|ohms?|R0*)?$/i.test((component.value || component.model).trim());
+}
+
+function isBootSelector(pins: ConnectedPin[]): boolean {
+  return pins.length === 3 && new Set(pins.map(pin => pin.net.id)).size === 3
+    && pins.some(pin => groundName.test(pin.net.name)) && pins.some(pin => supplyName.test(pin.net.name));
+}
+
+function ledBranch(index: CircuitIndex, component: Component, pins: ConnectedPin[]): Explanation | undefined {
+  const selfKind = kind(component);
+  const baseKind = selfKind === 'resistor' ? 'led' : 'resistor';
+  if (pins.length !== 2 || pins[0].net.id === pins[1].net.id) return undefined;
+  for (const junction of pins) {
+    if (supplyName.test(junction.net.name) || groundName.test(junction.net.name)
+      || junction.net.scope === 'global' || junction.net.scope === 'cross-page') continue;
+    const partnerPin = neighbor(index, junction.net, baseKind);
+    const partner = partnerPin && index.components.get(partnerPin.componentId);
+    if (!partner || !partnerPin || junction.net.endpoints.length !== 2) continue;
+    const partnerPins = connections(index, partner);
+    const partnerOuter = partnerPins.find(pin => pin.net.id !== junction.net.id);
+    const selfOuter = pins.find(pin => pin !== junction)!;
+    if (!partnerOuter || partnerPins.length !== 2 || selfOuter.net.id === partnerOuter.net.id) continue;
+
+    const outer = [selfOuter, partnerOuter];
+    const gpioPins = outer.filter(pin => neighbor(index, pin.net, 'mcu', 'gpio'));
+    const gpio = gpioPins[0];
+    const power = outer.find(pin => supplyName.test(pin.net.name));
+    const ground = outer.find(pin => groundName.test(pin.net.name));
+    if (gpioPins.length > 1 || (gpio && (gpio === power || gpio === ground))) continue;
+    if ((!gpio || (!power && !ground)) && (!power || !ground)) continue;
+
+    const led = selfKind === 'led' ? component : partner;
+    const resistor = selfKind === 'resistor' ? component : partner;
+    if (isZeroOhm(resistor)) continue;
+    const ledPin = selfKind === 'led' ? junction.endpoint : partnerPin;
+    const ledOuter = selfKind === 'led' ? selfOuter : partnerOuter;
+    const ledOuterPolarity = ledOuter.endpoint.pinName?.toUpperCase();
+    if ((ledOuter === ground && ledOuterPolarity === 'A') || (ledOuter === power && ledOuterPolarity === 'K')) continue;
+    const control = gpio ? `由主控 ${gpio.net.name} 控制的指示灯` : `${power!.net.name} 电源指示灯`;
+    const limited = `${resistor.ref} 与 ${led.ref} 串联在 ${netName(selfOuter.net)} 和 ${netName(partnerOuter.net)} 之间。支路导通时，电阻给${control}限流。`;
+    const purpose = gpio ? `程序通过 ${netName(gpio.net)} 让 ${led.ref} 亮或灭。` : `${led.ref} 用来显示 ${netName(power!.net)} 这一路有没有电。`;
+    const omission = gpio
+      ? `如果调试和使用都用不到这盏灯，可把 ${led.ref} 和 ${resistor.ref} 一起留空。`
+      : `如果用不到电源指示，可把 ${led.ref} 和 ${resistor.ref} 一起留空，用万用表测 ${power!.net.name} 对 ${ground!.net.name} 的电压。`;
+    const polarized = [ledPin.pinName?.toUpperCase(), ledOuterPolarity].sort().join('') === 'AK';
+    const beginner = selfKind === 'resistor'
+      ? `${purpose}${resistor.ref} 让流过灯的电流别太大。要用这盏灯，就把电阻也装上。${omission}`
+      : `${purpose}装灯时要一起装 ${resistor.ref}，让流过灯的电流别太大。${polarized ? '焊接前对准正负极，A 是正极，K 是负极。' : ''}${omission}`;
+    return { engineer: limited, beginner, evidence: [trace(index, junction.net, [junction.endpoint, partnerPin]), ...evidenceFor(index, outer)] };
+  }
+  return undefined;
+}
+
+function explainResistor(index: CircuitIndex, component: Component, pins: ConnectedPin[]): Explanation | undefined {
+  const led = ledBranch(index, component, pins);
+  if (led || pins.length !== 2) return led;
+  const bootPin = pins.find(pin => neighbor(index, pin.net, 'mcu', 'boot'));
+  const headerPin = pins.find(pin => pin !== bootPin && !supplyName.test(pin.net.name) && !groundName.test(pin.net.name));
+  const strap = headerPin && neighbor(index, headerPin.net, 'header');
+  const selector = strap && index.components.get(strap.componentId);
+  if (bootPin && headerPin && strap && selector && isBootSelector(connections(index, selector))) return {
+    engineer: `${component.ref} 串接 ${netName(bootPin.net)} 和 ${pinText(index, strap)}。启动输入可经此电阻读取跳线设置的电平。`,
+    beginner: `把 ${partRef(index, strap)} 的小帽套在不同针脚上，${netName(bootPin.net)} 就会通过这颗电阻接到电源或地。芯片开机时根据这只脚的电压决定怎么启动。要用跳线帽就装这颗电阻。想固定开机方式，先确认有别的接法能给启动脚正确的电压。`,
+    evidence: evidenceFor(index, [bootPin, headerPin]),
+  };
+  const rail = pins.find(pin => supplyName.test(pin.net.name) || groundName.test(pin.net.name));
+  const signal = pins.find(pin => pin !== rail);
+  if (!rail || !signal || rail.net.id === signal.net.id || isZeroOhm(component)) return undefined;
+  const reset = neighbor(index, signal.net, 'mcu', 'reset');
+  const boot = neighbor(index, signal.net, 'mcu', 'boot');
+  const up = supplyName.test(rail.net.name);
+  const action = up ? '上拉' : '下拉';
+  if (reset || boot) {
+    const pin = reset ?? boot!;
+    const subject = reset ? '复位信号' : '启动配置输入';
+    const control = resetSwitch(index, signal.net);
+    return {
+      engineer: `${component.ref} 将 ${signal.net.name} ${action}至 ${rail.net.name}，给 ${pinText(index, pin)} 的${subject}提供默认电平。${control && up ? `按下 ${partRef(index, control)} 时，该网络接地并进入复位。` : '外部驱动或跳线可改变信号电平。'}`,
+      beginner: reset && up
+        ? `芯片上有个管重启的脚，图上叫 ${netName(signal.net)}。平时这颗电阻让它保持接近供电电压，芯片就不容易意外重启。第一次装板建议保留。想省掉它，先确认芯片自己也能稳住这个脚的电压，再试试开机和重启。`
+        : `平时，这颗电阻让 ${netName(signal.net)} 的电压接近 ${netName(rail.net)}。第一次装板先保留。想省掉时，先确认还有别的接法能给这只脚正确的电压。`,
+      evidence: evidenceFor(index, [rail, signal], [pin, ...(control ? [control] : [])]),
+    };
+  }
+  const cc = !up && neighbor(index, signal.net, 'usb', 'cc');
+  if (cc) return {
+    engineer: `${component.ref} 将 ${pinText(index, cc)} 的配置通道经电阻接到 ${rail.net.name}。符合受电端 Rd 要求的阻值会让对端识别受电端。`,
+    beginner: `这颗电阻接在 ${partRef(index, cc)} 的 ${cc.pinName ?? 'CC'} 脚，告诉充电器或电脑这块板需要供电。少装一颗，插头朝某个方向插时可能没电。要从 USB-C 取电，就按图装上。`,
+    evidence: evidenceFor(index, [rail, signal], [cc]),
+  };
+  const dp = up && neighbor(index, signal.net, 'usb', 'dp');
+  if (dp && neighbor(index, signal.net, 'mcu', 'dp')) return {
+    engineer: `${component.ref} 把 ${signal.net.name}（USB D+）上拉至 ${rail.net.name}。符合 USB 满速规范的阻值和供电可让主机检测满速设备，枚举仍依赖主控和固件。`,
+    beginner: `这颗电阻把 ${rail.net.name} 的电压送到 USB 的 D+ 线上，让电脑发现有设备插上。要传数据就装。如果只用 USB 取电，且这条数据线没有别的用途，可留空这颗。负责让充电器供电的 CC 电阻还要装。`,
+    evidence: evidenceFor(index, [rail, signal], [dp]),
+  };
+  const enable = up && neighbor(index, signal.net, 'regulator', 'enable');
+  if (enable) return {
+    engineer: `${component.ref} 将 ${pinText(index, enable)} 的使能脚拉向 ${rail.net.name}。稳压器在使能极性和输入条件满足时工作。`,
+    beginner: `这颗电阻给 ${partRef(index, enable)} 控制开关的那只脚提供电压。用这颗芯片给电路供电，就先装上电阻。想省掉时，先确认有别的办法让这颗芯片正常打开。`,
+    evidence: evidenceFor(index, [rail, signal], [enable]),
+  };
+  const input = neighbor(index, signal.net, 'mcu', 'gpio');
+  if (input) return {
+    engineer: `${component.ref} 在 ${signal.net.name} 和 ${rail.net.name} 间提供${action}路径。${pinText(index, input)} 处于高阻输入时，该路径可建立默认电平。`,
+    beginner: `芯片从 ${netName(signal.net)} 读信号时，如果外部暂时没有信号，这颗电阻让它保持接近 ${netName(rail.net)} 的电压。这个输入还要用，就先保留电阻。想省掉时，先确认有别的电路能稳住它的电压。`,
+    evidence: evidenceFor(index, [rail, signal], [input]),
+  };
+  return undefined;
+}
+
+function explainCapacitor(index: CircuitIndex, pins: ConnectedPin[]): Explanation | undefined {
+  const ground = pins.find(pin => groundName.test(pin.net.name));
+  const signal = pins.find(pin => !groundName.test(pin.net.name));
+  if (pins.length !== 2 || !ground || !signal) return undefined;
+  const { net } = signal;
+  const clock = neighbor(index, net, 'mcu', 'hse') ?? neighbor(index, net, 'mcu', 'lse');
+  const crystal = clock && neighbor(index, net, 'crystal');
+  const reset = neighbor(index, net, 'mcu', 'reset');
+  const mcuSupply = neighbor(index, net, 'mcu', 'supply');
+  const regulatorOutput = neighbor(index, net, 'regulator', 'vout');
+  const regulatorInput = neighbor(index, net, 'regulator', 'vin');
+  const preferred = [crystal, clock, reset, regulatorOutput, regulatorInput, mcuSupply]
+    .filter((endpoint): endpoint is Endpoint => Boolean(endpoint));
+  const evidence = evidenceFor(index, [ground, signal], preferred);
+  if (crystal) return {
+    engineer: `该电容由 ${net.name} 接地，为 ${partRef(index, crystal)} 所在的振荡支路提供负载电容。实际负载还受寄生电容和另一端负载影响。`,
+    beginner: `晶体 ${partRef(index, crystal)} 有规律地振动，能给芯片提供节拍。这颗电容帮它按设计的频率振动。只要还用 ${partRef(index, crystal)}，就按图装这颗电容。如果程序已改用别的节拍，试过板子也能正常工作，这一组才可以一起省掉。`, evidence,
+  };
+  if (reset) return {
+    engineer: `该电容由复位网 ${net.name} 接地，和支路的等效电阻形成 RC 响应，抑制短干扰并影响复位释放时间。`,
+    beginner: `电容充放电需要时间。有短暂干扰时，这颗电容让重启线 ${netName(net)} 的电压不容易突然变化，减少意外重启。第一次装板先保留。想省掉时，先在试装板上多试几次上电和按键重启。`, evidence,
+  };
+  const regulator = regulatorOutput ?? regulatorInput;
+  if (regulator) {
+    const side = regulatorOutput ? '输出' : '输入';
+    const ref = partRef(index, regulator);
+    return {
+      engineer: `该电容跨接 ${netName(net)} 和 ${netName(ground.net)}，为 ${ref} 的${side}端提供电源旁路。稳压器所需的有效电容及布局以器件规格为准。`,
+      beginner: `这颗电容靠充放电减小 ${ref} 的${side}电压波动。第一次装板先按图装。想少用几颗电容，先按芯片手册核对留下的电容有多大、焊在哪里，再实测电压${mcuSupply ? '，确认给主控的电也稳' : ''}。`, evidence,
+    };
+  }
+  if (mcuSupply || supplyName.test(net.name)) return {
+    engineer: `该电容跨接 ${netName(net)} 和 ${netName(ground.net)}，为本电源网提供旁路，有助于降低电压扰动。${mcuSupply ? `同网供电端包括 ${pinText(index, mcuSupply)}。` : ''}`,
+    beginner: mcuSupply
+      ? `芯片突然需要更多电流时，这颗电容会放电，让 ${netName(net)} 这条电源线的电压不容易一下子掉下去。第一次装板建议保留。几颗电容即使接在同一条线上，也可能各自给附近的芯片脚补电。想少装，先在试板上确认那些位置的电压也能保持稳定。`
+      : `这颗电容能存一点电荷。${netName(net)} 的电压短暂下降时，它能放电缓解波动。想省掉时，先查这条线给哪些零件供电，再核对这些零件对电容的要求。`, evidence,
+  };
+  return undefined;
+}
+
+function explainHeader(index: CircuitIndex, pins: ConnectedPin[]): Explanation | undefined {
+  if (!pins.length) return undefined;
+  const data = pins.find(pin => neighbor(index, pin.net, 'mcu', 'swdio'));
+  const clock = pins.find(pin => neighbor(index, pin.net, 'mcu', 'swclk'));
+  const signalPins = pins.filter(pin => !supplyName.test(pin.net.name) && !groundName.test(pin.net.name));
+  const directBoot = signalPins.filter(pin => neighbor(index, pin.net, 'mcu', 'boot'));
+  const indirectBoot = signalPins.flatMap(pin => resistorPaths(index, pin.net)
+    .filter(path => neighbor(index, path.remote.net, 'mcu', 'boot')).map(path => ({ ...path, pin })));
+  const bootNets = [...new Set([...directBoot.map(pin => pin.net.name), ...indirectBoot.map(path => path.remote.net.name)])];
+  if (data && clock && data.net.id !== clock.net.id) return {
+    engineer: `此排针把 ${netName(data.net)}、${netName(clock.net)} 引出，为外部 SWD 调试器提供数据与时钟连接。使用时需要共同的地和匹配的信号电平。`,
+    beginner: '把专用的小工具接到这排针上，电脑就能把程序写进芯片，也能检查程序运行到哪一步。需要这样做就装这排针。如果已经试过别的办法能写程序，也用不到这里的其他针脚，可以不装。',
+    evidence: evidenceFor(index, [data, clock, ...pins.filter(pin => pin !== data && pin !== clock)]),
+  };
+  if (bootNets.length === 1 && isBootSelector(pins)) return {
+    engineer: `排针${indirectBoot.length ? '经串联电阻' : ''}引出 ${bootNets.join('、')}，另两脚接电源和地。使用跳线帽可设定上电或复位时采样的电平。`,
+    beginner: `把小帽套在相邻的两根针上，这两根针就接通了。芯片开机时会看 ${bootNets[0]} 这个脚的电压，决定从哪里读程序。要用小帽切换就装这排针。只用一种启动方式时，确认别的接线能把这个脚的电压固定好，才可以不装。`,
+    evidence: [...evidenceFor(index, pins), ...evidenceFor(index, indirectBoot.map(path => path.remote))],
+  };
+  const powerExample = pins.find(pin => supplyName.test(pin.net.name));
+  const example = powerExample ?? signalPins.find(pin => pin.net.name);
+  const pinExample = example
+    ? `比如第 ${example.endpoint.pin} 根针，连着图上标为 ${netName(example.net)} 的${powerExample ? '电源线' : '线'}。`
+    : '';
+  return {
+    engineer: `此排针引出 ${new Set(pins.map(pin => pin.net.id)).size} 个原理图网络。具体 GPIO 的程序功能由固件决定。`,
+    beginner: `这排金属针是留给外面接线用的。${pinExample}如果成品和测试时都用不到这里的接线，可以不焊这排针。`, evidence: evidenceFor(index, pins),
+  };
+}
+
+export function explainComponent(index: CircuitIndex, component: Component): Explanation {
+  const pins = connections(index, component);
+  const evidence = evidenceFor(index, pins);
+  const type = kind(component);
+  const roleOf = (pin: ConnectedPin) => pinRole(component, pin.endpoint);
+  if (type === 'resistor') {
+    const explanation = explainResistor(index, component, pins);
+    if (explanation) return explanation;
+  } else if (type === 'led') {
+    const explanation = ledBranch(index, component, pins);
+    if (explanation) return explanation;
+  } else if (type === 'capacitor') {
+    const explanation = explainCapacitor(index, pins);
+    if (explanation) return explanation;
+  } else if (type === 'regulator') {
+    const input = pins.find(pin => roleOf(pin) === 'vin');
+    const output = pins.find(pin => roleOf(pin) === 'vout');
+    const enable = pins.find(pin => roleOf(pin) === 'enable');
+    const bias = enable && resistorPaths(index, enable.net).find(path => supplyName.test(path.remote.net.name));
+    const enableText = bias ? `使能脚经 ${partRef(index, bias.local)} 上拉至 ${bias.remote.net.name}。` : enable ? `使能脚接 ${netName(enable.net)}。` : '';
+    if (input && output && input.net.id !== output.net.id) return {
+      engineer: `线性稳压器的输入 ${input.endpoint.pin} 脚接 ${netName(input.net)}，输出 ${output.endpoint.pin} 脚接 ${netName(output.net)}。${enableText}稳压成立需要合适的输入压差、负载及电容。`,
+      beginner: `这颗芯片从 ${netName(input.net)} 取电，把电压稳住后送到 ${netName(output.net)} 这条线。靠它供电的零件还要用，就保留它。要省掉它，得先确认另一个电源能给这条线提供合适的电压和足够的电流。`,
+      evidence: evidenceFor(index, [input, output, ...(enable ? [enable] : []), ...(bias ? [bias.remote] : [])]),
+    };
+  } else if (type === 'switch') {
+    const reset = pins.find(pin => neighbor(index, pin.net, 'mcu', 'reset'));
+    const ground = pins.find(pin => groundName.test(pin.net.name));
+    const resetPin = reset && neighbor(index, reset.net, 'mcu', 'reset');
+    if (reset && ground && reset.net.id !== ground.net.id) return {
+      engineer: `按键导通时，把 ${reset.net.name} 短接到 ${ground.net.name}，将主控保持在低电平复位状态。释放后，电平由外围偏置决定。`,
+      beginner: '这是重启键。按住它，芯片暂停运行。松开后，芯片就能从头运行程序。如果用不到手动重启，可以只省这个按键。这根线上帮助芯片正常启动的其他零件仍要保留。',
+      evidence: evidenceFor(index, [reset, ground], resetPin ? [resetPin] : []),
+    };
+  } else if (type === 'crystal') {
+    for (const [role, clock] of [['hse', '高速外部时钟'], ['lse', '低速外部时钟']] as const) {
+      const clockPins = pins.flatMap(pin => {
+        const controller = neighbor(index, pin.net, 'mcu', role);
+        return controller ? [{ ...pin, controller }] : [];
+      });
+      if (new Set(clockPins.map(pin => pin.net.id)).size !== 2
+        || new Set(clockPins.map(pin => pin.controller.componentId)).size !== 1) continue;
+      return {
+        engineer: `此晶体接在 ${clockPins.map(pin => pin.net.name).join(' 与 ')} 之间，为主控的${clock}振荡器提供频率基准。起振需要合适的负载，并由主控启用对应振荡器。`,
+        beginner: role === 'hse'
+          ? '这颗晶体振动得很有规律，芯片可以跟着它的节拍运行。如果程序要用这个节拍，晶体和旁边配套的电容都要装，少了可能开不了机。程序改用别的节拍后，确认速度和准确度够用，才可以一起省掉。'
+          : '芯片可以数这颗晶体振动了多少次，算出过了多少秒。如果程序靠它计时，晶体和配套电容都要装。想省下这组零件，先确认程序用不到它，或者换了计时办法也能走得足够准。',
+        evidence: clockPins.map(({ net, endpoint, controller }) => trace(index, net, [endpoint, controller])),
+      };
+    }
+  } else if (type === 'mcu' && pins.length) {
+    const roles: [PinRole, string][] = [['supply', '供电'], ['reset', '复位'], ['hse', '高速外部时钟'], ['lse', '低速外部时钟'], ['swdio', '调试数据'], ['swclk', '调试时钟'], ['boot', '启动配置']];
+    const supply = pins.find(pin => /^VDD(?:_?\d+)?$/i.test(pin.endpoint.pinName ?? ''));
+    const main = roles.flatMap(([role, label]) => {
+      const connected = (role === 'supply' && supply) || pins.find(pin => roleOf(pin) === role);
+      return connected ? [{ ...connected, label }] : [];
+    });
+    return {
+      engineer: `此器件运行固件并控制板上的输入输出。${main.length ? `图上可确认${main.map(pin => ` ${pin.net.name}（${pin.label}）`).join('、')}。` : ''}应用逻辑需查阅固件。`,
+      beginner: '板上的程序就在这颗芯片里运行。少了它，即使接上电，板子也做不了程序安排的事，所以必须装。焊之前，看清芯片上哪个角是第 1 脚，对准电路板上的标记。',
+      evidence: evidenceFor(index, main.length ? main : pins),
+    };
+  } else if (type === 'usb' && pins.length) {
+    const power = pins.find(pin => /^VBUS$/i.test(pin.endpoint.pinName ?? '') || supplyName.test(pin.net.name));
+    const data = pins.filter(pin => ['dp', 'dm'].includes(roleOf(pin) ?? '') && pin.net.endpoints.some(peer => peer.componentId !== component.id));
+    const cc = pins.filter(pin => roleOf(pin) === 'cc');
+    const regulator = power && neighbor(index, power.net, 'regulator', 'vin');
+    const sink = power && cc.some(pin => resistorPaths(index, pin.net).some(path => {
+      const resistor = index.components.get(path.local.componentId);
+      const value = resistor?.value || resistor?.model || '';
+      return groundName.test(path.remote.net.name) && /^5(?:[.,]1\s*k|k1)\s*(?:[ΩΩ]|ohms?)?$/i.test(value);
+    }));
+    const supplyDetail = power ? `供电脚接 ${netName(power.net)}${regulator ? `，并连到 ${partRef(index, regulator)} 的电源输入` : ''}` : '供电路径见端点';
+    return {
+      engineer: `USB 接口${supplyDetail}。${cc.length ? `配置脚 ${cc.map(pin => pin.endpoint.pinName).join('、')} 的接线见下方。` : ''}${data.length ? `数据脚引出到 ${[...new Set(data.map(pin => netName(pin.net)))].join('、')}，通信功能取决于连接和固件。` : '当前连接记录中，USB 数据脚未接到其他器件。'}`,
+      beginner: sink
+        ? `插上能供电的 USB 线，电就能沿着 ${netName(power.net)} 这条线${regulator ? `送到调节电压的芯片 ${partRef(index, regulator)}` : '送进板子'}。要从这里取电${data.length ? '或传数据' : ''}就装这个插座。如果有其他电源${data.length ? '，也用不到这个口传数据' : ''}，就可以省掉它。`
+        : '这是插 USB 线的地方。要用这个插口就装。如果想省掉它，先确认板子供电和传数据都用不到它。',
+      evidence: evidenceFor(index, [...new Set([...(power ? [power] : []), ...cc, ...data, ...pins])], regulator ? [regulator] : []),
+    };
+  } else if (type === 'header') {
+    const explanation = explainHeader(index, pins);
+    if (explanation) return explanation;
+  }
+  const label = component.model || component.value || '图上器件';
+  return pins.length ? {
+    engineer: `${label} 接到 ${[...new Set(pins.map(pin => netName(pin.net)))].slice(0, 6).join('、')}。板上用途待确认。`,
+    beginner: '图上能看出这个零件连到了哪里，还看不出拿掉它会影响什么。先按图装，确认它负责什么之后再决定能不能省。', evidence,
+  } : {
+    engineer: `${label} 的连网引脚未出现在当前网表。`, beginner: '这里没有读到这个零件的接线。先核对图纸上它接在哪里、有没有写明要不要装，再决定能不能省。', evidence,
+  };
+}
+
+function powerEndpoints(index: CircuitIndex, net: Net): Endpoint[] {
+  const priority = { regulator: 0, mcu: 1, usb: 2, header: 4, capacitor: 5, switch: 6, led: 7, resistor: 8, crystal: 9, unknown: 10 };
+  const biasPins = new Set(resistorPaths(index, net).filter(path => neighbor(index, path.remote.net, 'mcu', 'reset')
+    || neighbor(index, path.remote.net, 'mcu', 'boot')).map(path => path.local));
+  const rank = (endpoint: Endpoint) => biasPins.has(endpoint) ? 3 : priority[kind(index.components.get(endpoint.componentId))];
+  const ranked = [...net.endpoints].sort((left, right) => rank(left) - rank(right));
+  const unique = [...new Map(ranked.map(endpoint => [endpoint.componentId, endpoint])).values()];
+  return [...unique, ...ranked.filter(endpoint => !unique.includes(endpoint))].slice(0, 6);
+}
+
+export function explainNet(index: CircuitIndex, net: Net): NetExplanation {
+  const reset = neighbor(index, net, 'mcu', 'reset');
+  if (reset) {
+    const button = resetSwitch(index, net);
+    const ground = button && index.netsFor(button.componentId).find(candidate => groundName.test(candidate.name));
+    const groundPin = ground?.endpoints.find(endpoint => endpoint.componentId === button?.componentId);
+    const keyEndpoints = [reset, ...(button ? [button] : []), ...net.endpoints.filter(endpoint => endpoint !== reset && endpoint !== button)].slice(0, 6);
+    return {
+      engineer: `${net.name} 连到主控的低电平复位脚 ${pinText(index, reset)}。${button ? `按下 ${partRef(index, button)} 会将 ${net.name} 拉到地，主控保持复位。` : '当该端点被拉低时，主控进入复位。'}`,
+      beginner: button
+        ? `按住按钮 ${partRef(index, button)}，这条线的电压会降到接近 0 伏，芯片就停下来。松开按钮后，等电压回到平时较高的值，芯片会重新启动。`
+        : '这条线用来让芯片重启。外部电路让它的电压降得足够低时，芯片会停下来。电压升回平时较高的值，芯片就会重新启动。',
+      evidence: [trace(index, net, keyEndpoints), ...(ground && groundPin ? evidenceFor(index, [{ net: ground, endpoint: groundPin }]) : [])], keyEndpoints,
+    };
+  }
+  const header = neighbor(index, net, 'header');
+  const debugData = neighbor(index, net, 'mcu', 'swdio');
+  const debugClock = neighbor(index, net, 'mcu', 'swclk');
+  const debug = debugData ?? debugClock;
+  if (debug && header) return {
+    engineer: debugData
+      ? `${net.name} 是调试器与主控交换数据的 SWD 双向线，连接 ${endpointNames(index, [header, debug])}。`
+      : `${net.name} 是 SWD 调试时钟线，连接 ${endpointNames(index, [header, debug])}。调试器提供时钟来同步通信。`,
+    beginner: debugData
+      ? `给板子写入新程序时，接在 ${partRef(index, header)} 的调试工具可以用这条线发送数据，芯片也能用同一条线回答。要能收发，板子得通电，调试线也得接齐。`
+      : `接在 ${partRef(index, header)} 的调试工具用这条线打拍子。就像按拍子齐步走，芯片靠一连串电脉冲判断什么时候该读数据。`,
+    evidence: [trace(index, net, [header, debug])], keyEndpoints: [header, debug],
+  };
+  if (supplyName.test(net.name) || groundName.test(net.name)) {
+    const isGround = groundName.test(net.name);
+    const keyEndpoints = powerEndpoints(index, net);
+    const output = neighbor(index, net, 'regulator', 'vout');
+    const usbPower = neighbor(index, net, 'usb', 'supply');
+    const regulatorInput = neighbor(index, net, 'regulator', 'vin');
+    const mcuSupply = neighbor(index, net, 'mcu', 'supply');
+    let beginner = '图上把这条线标作供电线。下方列出了它接到的地方，可以顺着这些接点看电从哪里来。';
+    if (isGround) {
+      beginner = '板子用这条地线作为 0 伏的参照。用万用表量某个点的电压时，黑表笔接地，红表笔碰要测的点。地线也是电流返回电源的通路。';
+    } else if (output) {
+      beginner = `${partRef(index, output)} 是帮电路稳住电压的零件。它通电并开启后，板上这一段就能从这条线得到电压较稳定的电源。`;
+    } else if (usbPower && regulatorInput) {
+      beginner = `从 USB 插座 ${partRef(index, usbPower)} 给板子供电时，电沿这条线送到 ${partRef(index, regulatorInput)}，供这个零件稳住电压。`;
+    } else if (mcuSupply && /^VBAT$/i.test(mcuSupply.pinName ?? '')) {
+      beginner = `这条线连到芯片 ${partRef(index, mcuSupply)} 接备用电源的地方。若接上合适的备用电池，平时用的电源关掉后，电池还能给芯片这个脚供电。`;
+    } else if (mcuSupply) {
+      beginner = `芯片 ${partRef(index, mcuSupply)} 从这条线取电。如果板子接了电、芯片却没反应，可以先量一量这条线和地线之间的电压。`;
+    }
+    return {
+      engineer: `${net.name} 是${isGround ? '接地参考和电流回流网络' : '电源网络'}，当前有 ${net.endpoints.length} 个端点。${output ? `稳压输出来自 ${pinText(index, output)}。` : ''}`,
+      beginner,
+      evidence: keyEndpoints.length ? [trace(index, net, keyEndpoints)] : [], keyEndpoints,
+    };
+  }
+  const boot = neighbor(index, net, 'mcu', 'boot');
+  if (boot) {
+    const path = resistorPaths(index, net).find(candidate => neighbor(index, candidate.remote.net, 'header'));
+    const bootHeader = path && neighbor(index, path.remote.net, 'header');
+    const keyEndpoints = [boot, ...net.endpoints.filter(endpoint => endpoint !== boot)].slice(0, 6);
+    return {
+      engineer: `${net.name} 接到 ${pinText(index, boot)} 的启动配置输入。${path && bootHeader ? `此网经 ${partRef(index, path.local)} 引到排针 ${pinText(index, bootHeader)}。` : ''}复位时采样的电平与其他启动脚共同决定启动模式。`,
+      beginner: bootHeader
+        ? `芯片刚通电或重新启动时，会看这条线和其他启动线的电压是高还是低，再决定从哪里开始运行。这条线经过一颗电阻接到 ${partRef(index, bootHeader)} 这组接线针。`
+        : '芯片刚通电或重新启动时，会看这条线的电压是高还是低。这个结果和其他启动线一起决定它从哪里开始运行。',
+      evidence: [trace(index, net, keyEndpoints), ...(path && bootHeader ? [trace(index, path.remote.net, [path.remote.endpoint, bootHeader])] : [])], keyEndpoints,
+    };
+  }
+  const highSpeedClock = neighbor(index, net, 'mcu', 'hse');
+  const clock = highSpeedClock ?? neighbor(index, net, 'mcu', 'lse');
+  const crystal = neighbor(index, net, 'crystal');
+  if (clock && crystal) return {
+    engineer: `${net.name} 属于外部晶体振荡回路，连接 ${endpointNames(index, [clock, crystal])}。主控启用对应振荡器后，这条连接参与产生时钟。`,
+    beginner: highSpeedClock
+      ? `这条线把晶体 ${partRef(index, crystal)} 的一个脚接到芯片。晶体电路接齐并开启后，它能像节拍器那样提供规律的节拍，芯片可以用来安排操作的时间。`
+      : `这条线把晶体 ${partRef(index, crystal)} 的一个脚接到芯片。晶体电路接齐并开启后，芯片可以像电子表一样，通过数晶体的振动次数来计时。`,
+    evidence: [trace(index, net, [clock, crystal])], keyEndpoints: [clock, crystal],
+  };
+  const usbCC = neighbor(index, net, 'usb', 'cc');
+  const usbPositive = neighbor(index, net, 'usb', 'dp');
+  const usbData = usbPositive ?? neighbor(index, net, 'usb', 'dm');
+  const usb = usbCC ?? usbData;
+  if (usb) {
+    const controller = usbCC ? undefined : neighbor(index, net, 'mcu', usbPositive ? 'dp' : 'dm');
+    const keyEndpoints = [usb, ...net.endpoints.filter(endpoint => endpoint !== usb)].slice(0, 6);
+    return {
+      engineer: `${net.name} 连到 USB 接口的${usbCC ? '配置通道' : '差分数据脚'} ${pinText(index, usb)}${controller ? ` 与主控 ${pinText(index, controller)}` : ''}。`,
+      beginner: usbCC
+        ? '插入 USB-C 线时，两边的设备可以用这条线判断有没有接上。能不能识别，还要看两边的线路接法。'
+        : controller
+          ? `这根数据线叫 ${usbPositive ? 'D+' : 'D−'}，从 USB 插口通到芯片。要让电脑和板子传数据，还得接好另一根数据线，并在板子的程序里打开 USB 功能。`
+          : '这是 USB 插口上的一根数据线。看下面的接点，可以确认图上它连到了哪里。',
+      evidence: [trace(index, net, keyEndpoints)], keyEndpoints,
+    };
+  }
+  const gpio = neighbor(index, net, 'mcu', 'gpio');
+  const ledPath = gpio && resistorPaths(index, net).find(path => neighbor(index, path.remote.net, 'led'));
+  const led = ledPath && neighbor(index, ledPath.remote.net, 'led');
+  const keyEndpoints = [...new Set([...(gpio ? [gpio] : []), ...(header ? [header] : []), ...net.endpoints])].slice(0, 6);
+  if (gpio && ledPath && led) return {
+    engineer: `${net.name} 将主控 ${pinText(index, gpio)} 经 ${partRef(index, ledPath.local)} 接到 ${partRef(index, led)} 指示灯。${header ? `该网也引出到 ${pinText(index, header)}。` : ''}点亮逻辑取决于固件。`,
+    beginner: `这条线把芯片接到小灯 ${partRef(index, led)} 的电路里。小灯电路接齐后，芯片可以通过这条线开关小灯，什么时候亮由程序决定。`,
+    evidence: [trace(index, net, keyEndpoints), trace(index, ledPath.remote.net, [ledPath.remote.endpoint, led])], keyEndpoints,
+  };
+  let beginner = '下面能看到这条线接到了哪里。要知道它传什么，还得看相连的零件和板上的程序怎么使用它。';
+  if (gpio && header) {
+    const serial = /(?:^|\/)USART\d+_(TX|RX)$/i.exec(net.name)?.[1].toUpperCase();
+    if (serial) {
+      const direction = serial === 'TX' ? '发送' : '接收';
+      beginner = `这条线接到 ${partRef(index, header)} 这组接线针。图上标明它用来${direction}数据，板上的程序设好这个功能后才能用。`;
+    } else {
+      beginner = `这条线把芯片的一个脚接到 ${partRef(index, header)} 这组接线针。外面要接按钮或其他零件时，可以从这里找到这个接点。怎么用还要看板上的程序。`;
+    }
+  }
+  return {
+    engineer: gpio && header
+      ? `此网将主控 GPIO ${pinText(index, gpio)} 引到 ${pinText(index, header)}。程序赋予的用途仍待固件确认。`
+      : `当前网表记录 ${net.endpoints.length} 个端点。${gpio ? `此网接到主控 GPIO ${pinText(index, gpio)}，用途仍待固件确认。` : '具体信号用途待确认。'}`,
+    beginner,
+    evidence: keyEndpoints.length ? [trace(index, net, keyEndpoints)] : [], keyEndpoints,
+  };
+}

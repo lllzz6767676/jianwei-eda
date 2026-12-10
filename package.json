@@ -1,0 +1,20 @@
+{
+  "name": "schematic-reader",
+  "version": "1.1.1",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc --noEmit && node scripts/build.cjs",
+    "test": "tsc -p tsconfig.test.json && node --test tests/*.test.cjs",
+    "preview": "node scripts/preview.cjs",
+    "share": "node scripts/build-share.cjs"
+  },
+  "devDependencies": {
+    "@jlceda/pro-api-types": "0.4.33",
+    "esbuild": "0.28.2",
+    "jszip": "3.10.1",
+    "typescript": "5.9.3"
+  }
+}

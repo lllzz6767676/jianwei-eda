@@ -1,0 +1,120 @@
+const assert = require('node:assert/strict');
+const test = require('node:test');
+const { CircuitIndex, parseJlcNetlist } = require('../build/test/src/circuit.js');
+const { explainComponent } = require('../build/test/src/explanations.js');
+const fixture = require('./fixtures/sample.json');
+const host = require('./fixtures/host-netlist.json');
+
+const board = parseJlcNetlist(JSON.stringify(host));
+const omit = /(?:只省|省装|省略|省去|省掉|省下|不装|不焊|留空|暂缓|暂不焊)/;
+const keep = /(?:保留|装齐|装上|要装|应装|必(?:须)?装|建议装|按[^。]{0,15}装|别省|不要省|不能省|不要删|不能删|别删)/;
+const depends = /(?:如果|若|仅当|只在|除非|取决|需要|要用|不用|用不到|用不上|不需要|不要求|无需|无须|接受)/;
+
+function explain(ref, index = board) {
+  const component = [...index.components.values()].find(part => part.ref === ref);
+  assert.ok(component, ref);
+  return explainComponent(index, component);
+}
+
+function reads(ref, ...features) {
+  const result = explain(ref);
+  for (const feature of features) assert.match(result.beginner, feature, ref);
+  return result;
+}
+
+test('指示灯支路按实际用途说明省装条件和失去的指示', () => {
+  const power = reads('R13', /电源指示|通电指示|电源灯/, depends, omit);
+  const gpio = reads('R14', /PC13|主控|程序|GPIO/, /灯|指示/, depends, omit);
+  assert.ok(power.evidence.some(link => link.includes('LED2')));
+  assert.ok(gpio.evidence.some(link => link.includes('LED1')));
+  assert.notEqual(power.beginner, gpio.beginner);
+  reads('LED2', /电源指示|通电指示|电源灯/, depends, omit);
+  reads('LED1', /PC13|主控|程序|GPIO/, depends, omit);
+});
+
+test('复位上拉和手动复位按键各自说明省装后的效果', () => {
+  reads('R15', /复位|NRST|重启|重新(?:开始|启动|运行)/, /3\s*[.．]\s*3\s*(?:V|伏)|3V3|供电电压|上拉|高电平|保持高/, keep);
+  const button = reads('SW1', /按键|按钮|手动/, /复位|重启|重新(?:开始|启动|运行)/, depends, omit, keep);
+  assert.ok(button.evidence.some(link => link.includes('NRST')));
+});
+
+test('USB-C 两个 CC 下拉及 D+ 上拉分别说明该功能所需的装配条件', () => {
+  for (const ref of ['R9', 'R10']) {
+    const cc = reads(ref, /供电|取电|受电/, /方向|正反|翻转|两只|两颗|另一侧/, keep);
+    assert.match(cc.engineer, /CC[12]|Rd/);
+  }
+  const dplus = reads('R11', /数据|通信|识别|枚举/, /USB/, depends);
+  assert.match(dplus.engineer, /D[+＋]/);
+  assert.ok(dplus.evidence.some(link => link.includes('3.3V')));
+});
+
+test('稳压器的输入输出与主控和稳压输出的电容分别给出装配理由', () => {
+  const regulator = reads('LDO1', /5\s*(?:V|伏)/, /3\s*[.．]\s*3\s*(?:V|伏)/, /供电|稳压/, keep);
+  assert.ok(regulator.evidence.some(link => link.includes('LDO1 · 1') && link.includes('+5V')));
+  assert.ok(regulator.evidence.some(link => link.includes('LDO1 · 5') && link.includes('3.3V')));
+  const enable = reads('R12', /启动|使能|开启|打开|开工/, /稳压|LDO/, keep);
+  assert.ok(enable.evidence.some(link => link.includes('LDO1')));
+  const outputCap = reads('C2', /稳压|LDO/, /输出|3\s*[.．]\s*3\s*(?:V|伏)/, keep);
+  const mcuCap = reads('C6', /主控|3V3/, /供电|电源|电流|电压|去耦|旁路/, keep);
+  assert.ok(outputCap.evidence.some(link => link.includes('LDO1')));
+  assert.ok(mcuCap.evidence.some(link => link.includes('U1')));
+  reads('U1', /主控|程序|固件/, /运行|控制/, keep, /[1一]\s*(?:号)?脚/);
+});
+
+test('主控供电电容的入门说明讲清短时用电变化和电压稳定的关系', () => {
+  const capacitor = reads('C6', /主控|芯片/, /电压/, /突然|短时|短暂|瞬间|变化|起伏/,
+    /放电|补(?:一点)?电|临时供电|释放.{0,4}(?:电荷|电能)/,
+    /稳|减[少小].{0,16}(?:波动|起伏)|少.{0,4}(?:掉|降)|缓冲/, keep);
+  assert.match(capacitor.engineer, /旁路|去耦/);
+  assert.ok(capacitor.evidence.some(link => link.includes('U1') && link.includes('3V3')));
+});
+
+test('外部时钟和调试口的取舍受实际固件配置及操作方式约束', () => {
+  for (const ref of ['X1', 'X2']) {
+    const clock = reads(ref, /时钟|晶体|晶振/, /固件|程序|配置/, /确认|核对|依赖|需要|启用|取决/, keep);
+    assert.ok(clock.evidence.some(link => link.includes('U1')));
+  }
+  const debug = reads('H5', /SWD|下载|烧录|调试|把程序写|向芯片写/, depends, omit);
+  assert.ok(debug.evidence.some(link => link.includes('PA13/SWDIO')));
+  assert.ok(debug.evidence.some(link => link.includes('PA14/SWCLK')));
+  reads('H3', /跳线|启动/, /默认|电平|电压|悬空|固定|接地/, /装|焊|省|确认/);
+});
+
+test('支路多出其他端点或器件用途未知时，证据不足不支持省装', () => {
+  const components = structuredClone(fixture.components);
+  const nets = structuredClone(fixture.nets);
+  const resistor = components.find(part => part.ref === 'R14');
+  const extra = { id: 'extra-device', ref: 'Z21', model: 'UNVERIFIED' };
+  components.push(extra);
+  const branch = nets.find(net => net.endpoints.some(pin => pin.componentId === resistor.id && pin.pin === '1'));
+  branch.endpoints.push({ componentId: extra.id, pin: '1' });
+
+  const changed = new CircuitIndex(components, nets);
+  for (const ref of ['R14', 'Z21']) {
+    const result = explain(ref, changed);
+    assert.match(result.beginner, /确认|核对|检查|无法判断|待查|不足|取决/, ref);
+    assert.doesNotMatch(result.beginner, /可以省|可省略|可以不装|可以不焊|可以留空/, ref);
+    assert.ok(result.evidence.some(link => link.includes(ref)), ref);
+  }
+});
+
+test('零欧姆跨接件和极性反接的 LED 不被当作常规限流指示支路', () => {
+  const zeroOhm = fixture.components.map(component => component.ref === 'R14'
+    ? { ...component, model: '0 Ω', value: '0 Ω', description: '零欧姆电阻' }
+    : component);
+  const withLink = new CircuitIndex(zeroOhm, fixture.nets);
+  const led = fixture.components.find(component => component.ref === 'LED1');
+  const reversedNets = fixture.nets.map(net => ({
+    ...net,
+    endpoints: net.endpoints.map(pin => pin.componentId === led.id
+      ? { ...pin, pinName: pin.pinName === 'K' ? 'A' : 'K' }
+      : pin),
+  }));
+  const reversed = new CircuitIndex(fixture.components, reversedNets);
+
+  for (const circuit of [withLink, reversed]) {
+    for (const ref of ['R14', 'LED1']) {
+      assert.doesNotMatch(explain(ref, circuit).engineer, /(?:指示灯限流|限制[^。]{0,12}灯[^。]{0,8}电流)/, ref);
+    }
+  }
+});

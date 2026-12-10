@@ -1,0 +1,29 @@
+{
+  "name": "schematic-reader",
+  "uuid": "bd507936888e443db324bd5c52dc9af1",
+  "displayName": "原理图点读",
+  "description": "点击原理图元件或网络标签，查看本板连接、器件装配建议和立创商城报价。",
+  "version": "1.1.1",
+  "publisher": "原理图点读项目组",
+  "engines": { "eda": "^4.1.0" },
+  "license": "UNLICENSED",
+  "repository": { "type": "extension-store", "url": "" },
+  "categories": "Schematic",
+  "keywords": ["原理图", "点读", "BOM"],
+  "images": {},
+  "homepage": "",
+  "bugs": "",
+  "activationEvents": {},
+  "entry": "./dist/index",
+  "dependentExtensions": {},
+  "headerMenus": {
+    "sch": [{
+      "id": "schematic-reader",
+      "title": "原理图点读",
+      "menuItems": [
+        { "id": "reader-open", "title": "开启点读", "registerFn": "openReader" },
+        { "id": "reader-close", "title": "关闭点读", "registerFn": "closeReader" }
+      ]
+    }]
+  }
+}

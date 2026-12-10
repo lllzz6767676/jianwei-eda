@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>原理图点读</title>
+  <link rel="stylesheet" href="/iframe/panel.css">
+</head>
+<body>
+  <main class="reader">
+    <header class="toolbar">
+      <div class="mode" role="group" aria-label="讲解模式">
+        <button type="button" data-mode="engineer">工程师</button>
+        <button type="button" data-mode="beginner">入门</button>
+        <button type="button" data-mode="both" aria-pressed="true">双版同显</button>
+      </div>
+    </header>
+    <section id="sample" hidden aria-label="样板预览"></section>
+    <section id="selection" aria-label="选中对象">
+      <p class="empty">正在连接点读扩展…</p>
+    </section>
+    <details class="import">
+      <summary>导入立创商城报价单</summary>
+      <form id="quote-form">
+        <label>报价日期 <input type="date" name="quotedAt" required></label>
+        <label>报价文件 <input type="file" name="sheet" accept=".csv,.tsv,text/csv,text/tab-separated-values" required></label>
+        <small>UTF-8 CSV 或 TSV。含商品编号、型号、数量和人民币单价。</small>
+        <button type="submit" class="action">导入并更新缓存</button>
+      </form>
+    </details>
+    <p id="notice" role="status" hidden></p>
+  </main>
+  <script src="/iframe/panel.js"></script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>STM32 原理图点读</title>
+  <style>/* SHARE_CSS */</style>
+</head>
+<body>
+  <main>
+    <header class="page-header">
+      <p class="board-name">STM32F103C8T6 最小系统板</p>
+      <h1>STM32 原理图点读</h1>
+      <p class="instructions">点一下元件或连线，看看它有什么用、能不能省。</p>
+    </header>
+    <div class="workspace">
+      <section class="diagram" aria-labelledby="drawing-heading">
+        <div class="diagram-controls">
+          <h2 id="drawing-heading">P1 原理图</h2>
+          <div class="zoom" role="group" aria-label="图纸缩放">
+            <button type="button" id="zoom-out" aria-label="缩小">−</button>
+            <button type="button" id="zoom-in" aria-label="放大">+</button>
+            <button type="button" id="zoom-fit">全图</button>
+            <button type="button" id="locate">定位选中项</button>
+          </div>
+        </div>
+        <div id="drawing-view" tabindex="0" aria-label="可滚动的原理图">
+          <svg id="schematic" role="img" aria-label="STM32 最小系统板原理图" xmlns="http://www.w3.org/2000/svg"></svg>
+        </div>
+      </section>
+      <section class="reader" aria-label="点读讲解">
+        <label class="picker-label" for="object-picker">选择元件或线路</label>
+        <select id="object-picker"></select>
+        <div id="mode" class="mode" role="group" aria-label="讲解模式">
+          <button type="button" data-mode="beginner" aria-pressed="true">入门版</button>
+          <button type="button" data-mode="engineer" aria-pressed="false">工程师版</button>
+          <button type="button" data-mode="both" aria-pressed="false">双版同显</button>
+        </div>
+        <p id="selection-status" class="sr-only" role="status"></p>
+        <div id="selection" aria-label="所选对象的讲解"></div>
+        <a href="#drawing-heading" class="back-to-diagram">返回原理图</a>
+      </section>
+    </div>
+    <noscript><p class="instructions">请用支持 JavaScript 的浏览器打开这个文件，才能点图看讲解。</p></noscript>
+    <footer>
+      <details>
+        <summary>原理图来源与许可证</summary>
+        <p>样板 © 2025 Kurisu，按 MIT 许可证分发。 <a href="https://github.com/Kurisu-g/STM32F103-Minimal-System-PCB-/tree/a70700ad2be9c5f96b5c2774294fa48912a5d35d" target="_blank" rel="noopener noreferrer">查看原始工程</a></p>
+        <pre><!-- SHARE_LICENSE --></pre>
+      </details>
+    </footer>
+  </main>
+  <script type="application/json" id="board-data"><!-- SHARE_DATA --></script>
+  <script>/* SHARE_SCRIPT */</script>
+</body>
+</html>
