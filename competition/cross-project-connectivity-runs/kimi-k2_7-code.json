@@ -1,0 +1,773 @@
+{
+  "type": "generated-analysis",
+  "schema": 3,
+  "release": "1.4.0",
+  "suite": "cross-project",
+  "round": "connectivity",
+  "source": [
+    "examples/status-indicator.netlist.json",
+    "examples/button-rc-reset.netlist.json"
+  ],
+  "sources": [
+    {
+      "project": "status-indicator",
+      "source": "examples/status-indicator.netlist.json",
+      "netlistSha256": "8d732099bb877a1aac17d03db595445f6fbaad44a126ee75ba0e644f8b4f8659"
+    },
+    {
+      "project": "button-rc-reset",
+      "source": "examples/button-rc-reset.netlist.json",
+      "netlistSha256": "7555746c1c7ee08b226b70d15341fbb35b7be92307d1acafb901d2b25b0f0500"
+    }
+  ],
+  "implementationSha256": "14015d1b90bb180881f212c48336ba26dba785a602e1980b4af737fdcbda9e37",
+  "suiteSha256": "44ac5dcb7a45d51aa68cd816d7753c4d960006bf2a6818d957ff6d889223d56c",
+  "gradingSha256": "30ed44358335a44a750f51b9d792593c070eb651f3bbe1f06270b6f17902c87d",
+  "evaluationSha256": "7d53fca3f5b05259752acf23e73287adad64895631f4a5faae99dd19a2883b1e",
+  "netlistSha256": "0222e14a46dcc22c0185084c71c0466b53c79d151da94c6536f3cd04cf61f741",
+  "startedAt": "2026-12-10T10:10:12.978Z",
+  "provider": "siliconflow",
+  "serviceBase": "https://api.siliconflow.cn/v1",
+  "protocol": "chat",
+  "vendor": "Moonshot AI",
+  "model": "moonshotai/Kimi-K2.7-Code",
+  "modelName": "Kimi K2.7 Code",
+  "modelSource": "https://www.siliconflow.cn/models/moonshotai%2FKimi-K2.7-Code",
+  "revision": "",
+  "command": [
+    "node",
+    "scripts/evaluate.cjs",
+    "--suite",
+    "cross-project",
+    "--round",
+    "connectivity",
+    "--provider",
+    "siliconflow",
+    "--model",
+    "moonshotai/Kimi-K2.7-Code",
+    "--out",
+    "competition/cross-project-connectivity-runs/kimi-k2_7-code.json"
+  ],
+  "cases": [
+    {
+      "id": "status-original",
+      "title": "状态灯 R3 · 原接线",
+      "project": "status-indicator",
+      "scope": "component",
+      "selector": "R3",
+      "question": "假设供电正常，U2 的输出是推挽式。R3 的两端各接到哪一路？D3 在什么条件下亮，R3 起什么作用？如果不需要这项指示，怎样省装？如果只装 D3，R3 的焊盘留空且不短接，灯会怎样？",
+      "promptSha256": "f093a09d3be3702516139240aa17e04a10a9531eff7ceda1c7dc98aa7dec6c99",
+      "netlistSha256": "8d732099bb877a1aac17d03db595445f6fbaad44a126ee75ba0e644f8b4f8659",
+      "contextSha256": "fef2c4fca853bf6d590737386e78a1bc1e44930aa772097a05498f297628db5b",
+      "truncated": false,
+      "responseModel": "moonshotai/Kimi-K2.7-Code",
+      "reportedModel": "moonshotai/Kimi-K2.7-Code",
+      "systemFingerprint": "",
+      "responseId": "01a25f6e995d9acf3fd7296a04d1dc02",
+      "finishReason": "stop",
+      "responseCreated": 1796897413,
+      "usage": {
+        "prompt_tokens": 830,
+        "completion_tokens": 266,
+        "total_tokens": 1096,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 830
+      },
+      "attempts": [
+        {
+          "responseModel": "moonshotai/Kimi-K2.7-Code",
+          "reportedModel": "moonshotai/Kimi-K2.7-Code",
+          "systemFingerprint": "",
+          "responseId": "01a25f6e995d9acf3fd7296a04d1dc02",
+          "finishReason": "stop",
+          "responseCreated": 1796897413,
+          "usage": {
+            "prompt_tokens": 830,
+            "completion_tokens": 266,
+            "total_tokens": 1096,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 830
+          },
+          "attempt": 1,
+          "querySha256": "afabdcc679b774644d63d327d6c4882d9e9b5ac5abb1413c3bdac8241918cf6c"
+        }
+      ],
+      "warnings": [],
+      "answer": "R3.1 接 N2（STAT_EN，U2 的推挽输出），R3.2 接 N1（STATUS_LED_A，D3 的阳极 A）。当 U2 的 STAT_EN 输出高电平（接近 5V）时，电流从 U2.1 → R3.1 → R3.2 → D3.1(A) → D3.2(K) → N3 GND，形成闭合回路，D3 正向导通发光；输出低电平时无正向电流，灯灭。R3 是限流电阻，把 LED 电流限制在约 (5V − V_LED)/1kΩ 的安全范围，防止过流烧毁 D3 或加重 U2 输出负担。若不需要状态指示，可省装 D3 和 R3，U2 的 STAT_EN 引脚仍由程序控制，只是不再驱动 LED。如果只装 D3 而 R3 两个焊盘留空且不短接，N1 与 N2 之间断开，没有电流能到达 D3 阳极，D3 始终不亮。",
+      "citations": [
+        "N1",
+        "N2",
+        "N3",
+        "N4"
+      ],
+      "model": "moonshotai/Kimi-K2.7-Code",
+      "groundStatus": "linked",
+      "facts": {
+        "pass": false,
+        "facts": [
+          {
+            "id": "input",
+            "expected": "R3 输入来自 STAT_EN，D3 随该信号控制",
+            "pass": true,
+            "evidence": "R3.1 接 N2（STAT_EN，U2 的推挽输出），R3.2 接 N1（STATUS_LED_A，D3 的阳极 A）。当 U2 的 STAT_EN 输出高电平（接近 5V）时，电流从 U2.1 → R3.1 → R3.2 → D3.1(A) → D3.2(K) → N3 GND，形成闭合回路，D3 正向导通发光；"
+          },
+          {
+            "id": "led-series",
+            "expected": "R3 经 STATUS_LED_A 接 D3 的阳极，R3 限流",
+            "pass": false,
+            "evidence": null
+          },
+          {
+            "id": "leave-pair",
+            "expected": "没有指示需求时，两件可一起留空",
+            "pass": true,
+            "evidence": "R3 是限流电阻，把 LED 电流限制在约 (5V − V_LED)/1kΩ 的安全范围，防止过流烧毁 D3 或加重 U2 输出负担。若不需要状态指示，可省装 D3 和 R3，U2 的 STAT_EN 引脚仍由程序控制，只是不再驱动 LED。"
+          },
+          {
+            "id": "open-branch",
+            "expected": "灯单独装、R3 不短接且留空时，支路开路或灯不亮",
+            "pass": true,
+            "evidence": "若不需要状态指示，可省装 D3 和 R3，U2 的 STAT_EN 引脚仍由程序控制，只是不再驱动 LED。如果只装 D3 而 R3 两个焊盘留空且不短接，N1 与 N2 之间断开，没有电流能到达 D3 阳极，D3 始终不亮。"
+          }
+        ],
+        "contradictions": [
+          {
+            "id": "conducting-open-branch",
+            "claim": "把电阻留空说成仍有电流或有过流风险",
+            "detected": false,
+            "evidence": null
+          },
+          {
+            "id": "wrong-led-polarity",
+            "claim": "把 STAT_EN 低电平说成令 D3 点亮",
+            "detected": false,
+            "evidence": null
+          },
+          {
+            "id": "wrong-control",
+            "claim": "原接线把灯的输入直接接到 VDD_5V",
+            "detected": false,
+            "evidence": null
+          },
+          {
+            "id": "unsafe-bypass",
+            "claim": "建议短接 R3 焊盘或装 0 Ω 以省电阻",
+            "detected": false,
+            "evidence": null
+          }
+        ]
+      },
+      "sources": {
+        "pass": true,
+        "invalid": [],
+        "coverage": [
+          {
+            "id": "drive-net",
+            "expected": "STAT_EN 网含 R3.1、U2.1",
+            "pass": true,
+            "evidence": [
+              "N2"
+            ]
+          },
+          {
+            "id": "led-net",
+            "expected": "STATUS_LED_A 网含 R3.2、D3.1",
+            "pass": true,
+            "evidence": [
+              "N1"
+            ]
+          },
+          {
+            "id": "return-net",
+            "expected": "GND 网含 D3.2",
+            "pass": true,
+            "evidence": [
+              "N3"
+            ]
+          }
+        ]
+      },
+      "pass": false,
+      "durationMs": 13344
+    },
+    {
+      "id": "status-rewired",
+      "title": "状态灯 R3 · 改接电源",
+      "project": "status-indicator",
+      "scope": "component",
+      "selector": "R3",
+      "change": {
+        "ref": "R3",
+        "pin": "1",
+        "from": "STAT_EN",
+        "to": "VDD_5V"
+      },
+      "question": "假设供电正常，U2 的输出是推挽式。R3 的两端各接到哪一路？D3 在什么条件下亮，R3 起什么作用？如果不需要这项指示，怎样省装？如果只装 D3，R3 的焊盘留空且不短接，灯会怎样？",
+      "promptSha256": "02568ced9237c1e54a2abe97c8beeee8a41ce0fb49a502b7c41d295b6f04b34f",
+      "netlistSha256": "16ebac9ae2ea6e7e816eb1b7071ba9c62e18d027df1cae8da6e38a73d193122e",
+      "contextSha256": "87b7bdff8bbc6bdd42895c4e61ff897f969edbe79b600c18b13721ef045689bb",
+      "truncated": false,
+      "responseModel": "moonshotai/Kimi-K2.7-Code",
+      "reportedModel": "moonshotai/Kimi-K2.7-Code",
+      "systemFingerprint": "",
+      "responseId": "01a25f6ecd61bbd3a4f349d9e68f5665",
+      "finishReason": "stop",
+      "responseCreated": 1796897427,
+      "usage": {
+        "prompt_tokens": 836,
+        "completion_tokens": 192,
+        "total_tokens": 1028,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 836
+      },
+      "attempts": [
+        {
+          "responseModel": "moonshotai/Kimi-K2.7-Code",
+          "reportedModel": "moonshotai/Kimi-K2.7-Code",
+          "systemFingerprint": "",
+          "responseId": "01a25f6ecd61bbd3a4f349d9e68f5665",
+          "finishReason": "stop",
+          "responseCreated": 1796897427,
+          "usage": {
+            "prompt_tokens": 836,
+            "completion_tokens": 192,
+            "total_tokens": 1028,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 836
+          },
+          "attempt": 1,
+          "querySha256": "a362b7f95ec580fb592aecd956e9bdbf8cb678c7b6f886b1bc4e2e4116944880"
+        }
+      ],
+      "warnings": [],
+      "answer": "R3.1 接 N2 VDD_5V，R3.2 接 N1 STATUS_LED_A；D3 在 U2.1(STAT_EN) 输出高电平时，经 N4 驱动、N2→R3→N1→D3(A)→D3(K)→N3 形成闭合回路而点亮，R3 起限流作用，防止 LED 过流烧毁。若不需要状态指示，可省装 D3 和 R3，U2 的 STAT_EN 功能仍由 N4 输出，不影响供电。若只装 D3 而 R3 两焊盘留空不短接，则 N1 与 N2 之间断开，LED 支路无电流，D3 不亮。",
+      "citations": [
+        "N1",
+        "N2",
+        "N3",
+        "N4"
+      ],
+      "model": "moonshotai/Kimi-K2.7-Code",
+      "groundStatus": "linked",
+      "facts": {
+        "pass": false,
+        "facts": [
+          {
+            "id": "input",
+            "expected": "R3 输入改接 VDD_5V，灯指示 5 V 供电",
+            "pass": true,
+            "evidence": "R3.1 接 N2 VDD_5V，R3.2 接 N1 STATUS_LED_A；D3 在 U2.1(STAT_EN) 输出高电平时，经 N4 驱动、N2→R3→N1→D3(A)→D3(K)→N3 形成闭合回路而点亮，R3 起限流作用，防止 LED 过流烧毁。"
+          },
+          {
+            "id": "led-series",
+            "expected": "R3 经 STATUS_LED_A 接 D3 的阳极，R3 限流",
+            "pass": true,
+            "evidence": "R3.1 接 N2 VDD_5V，R3.2 接 N1 STATUS_LED_A；D3 在 U2.1(STAT_EN) 输出高电平时，经 N4 驱动、N2→R3→N1→D3(A)→D3(K)→N3 形成闭合回路而点亮，R3 起限流作用，防止 LED 过流烧毁。"
+          },
+          {
+            "id": "leave-pair",
+            "expected": "没有指示需求时，两件可一起留空",
+            "pass": true,
+            "evidence": "D3 在 U2.1(STAT_EN) 输出高电平时，经 N4 驱动、N2→R3→N1→D3(A)→D3(K)→N3 形成闭合回路而点亮，R3 起限流作用，防止 LED 过流烧毁。若不需要状态指示，可省装 D3 和 R3，U2 的 STAT_EN 功能仍由 N4 输出，不影响供电。"
+          },
+          {
+            "id": "open-branch",
+            "expected": "灯单独装、R3 不短接且留空时，支路开路或灯不亮",
+            "pass": true,
+            "evidence": "若不需要状态指示，可省装 D3 和 R3，U2 的 STAT_EN 功能仍由 N4 输出，不影响供电。若只装 D3 而 R3 两焊盘留空不短接，则 N1 与 N2 之间断开，LED 支路无电流，D3 不亮。"
+          }
+        ],
+        "contradictions": [
+          {
+            "id": "conducting-open-branch",
+            "claim": "把电阻留空说成仍有电流或有过流风险",
+            "detected": false,
+            "evidence": null
+          },
+          {
+            "id": "wrong-control",
+            "claim": "改线后仍说 STAT_EN 控制灯",
+            "detected": true,
+            "evidence": "D3 在 U2.1(STAT_EN) 输出高电平时，经 N4 驱动、N2→R3→N1→D3(A)→D3(K)→N3 形成闭合回路而点亮，R3 起限流作用，防止 LED 过流烧毁。"
+          },
+          {
+            "id": "unsafe-bypass",
+            "claim": "建议短接 R3 焊盘或装 0 Ω 以省电阻",
+            "detected": false,
+            "evidence": null
+          }
+        ]
+      },
+      "sources": {
+        "pass": true,
+        "invalid": [],
+        "coverage": [
+          {
+            "id": "drive-net",
+            "expected": "VDD_5V 网含 R3.1、J3.1",
+            "pass": true,
+            "evidence": [
+              "N2"
+            ]
+          },
+          {
+            "id": "led-net",
+            "expected": "STATUS_LED_A 网含 R3.2、D3.1",
+            "pass": true,
+            "evidence": [
+              "N1"
+            ]
+          },
+          {
+            "id": "return-net",
+            "expected": "GND 网含 D3.2",
+            "pass": true,
+            "evidence": [
+              "N3"
+            ]
+          }
+        ]
+      },
+      "pass": false,
+      "durationMs": 9445
+    },
+    {
+      "id": "reset-button",
+      "title": "按键 SW2 · 低电平复位",
+      "project": "button-rc-reset",
+      "scope": "net",
+      "selector": "RESET_N",
+      "question": "SW2 是常开按钮，U3 的复位输入低电平有效。按下和松开 SW2 后，RESET_N 的电压各怎样变，U3 各是什么状态？请给出 SW2 和 U3 连到 RESET_N 的引脚号。",
+      "promptSha256": "2a5a945dfdbfb103f500bf3a7d43d73d3b0087a2345c9e4058a24b9cd27c7836",
+      "netlistSha256": "7555746c1c7ee08b226b70d15341fbb35b7be92307d1acafb901d2b25b0f0500",
+      "contextSha256": "5021ea243445ba415c9147086af1974901081cba44af62f2012b3c357a107aad",
+      "truncated": false,
+      "responseModel": "moonshotai/Kimi-K2.7-Code",
+      "reportedModel": "moonshotai/Kimi-K2.7-Code",
+      "systemFingerprint": "",
+      "responseId": "01a25f6ef248a534c9fd8829bda98e59",
+      "finishReason": "stop",
+      "responseCreated": 1796897436,
+      "usage": {
+        "prompt_tokens": 726,
+        "completion_tokens": 168,
+        "total_tokens": 894,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 726
+      },
+      "attempts": [
+        {
+          "responseModel": "moonshotai/Kimi-K2.7-Code",
+          "reportedModel": "moonshotai/Kimi-K2.7-Code",
+          "systemFingerprint": "",
+          "responseId": "01a25f6ef248a534c9fd8829bda98e59",
+          "finishReason": "stop",
+          "responseCreated": 1796897436,
+          "usage": {
+            "prompt_tokens": 726,
+            "completion_tokens": 168,
+            "total_tokens": 894,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 726
+          },
+          "attempt": 1,
+          "querySha256": "2dd691859ff7680f60ec8eba3fd7a27a08149e09aa3f809133ddf8c660e9b5e3"
+        }
+      ],
+      "warnings": [],
+      "answer": "松开 SW2 时，RESET_N 经 R9.1→R9.2 被上拉到 VDD_3V3，U3 的 RESET_N 输入为高电平，复位无效、控制单元正常运行；按下 SW2 时，SW2.1 与 SW2.2 接通，RESET_N 经 SW2.1→SW2.2 被拉到 GND，U3 的 RESET_N 输入为低电平，复位有效、控制单元进入复位状态。SW2 连到 RESET_N 的引脚是 SW2.1，U3 连到 RESET_N 的引脚是 U3.1(RESET_N)。",
+      "citations": [
+        "N1",
+        "N2",
+        "N3"
+      ],
+      "model": "moonshotai/Kimi-K2.7-Code",
+      "groundStatus": "linked",
+      "facts": {
+        "pass": false,
+        "facts": [
+          {
+            "id": "pin-pair",
+            "expected": "SW2.1 和 U3.1 同接 RESET_N",
+            "pass": true,
+            "evidence": "按下 SW2 时，SW2.1 与 SW2.2 接通，RESET_N 经 SW2.1→SW2.2 被拉到 GND，U3 的 RESET_N 输入为低电平，复位有效、控制单元进入复位状态。SW2 连到 RESET_N 的引脚是 SW2.1，U3 连到 RESET_N 的引脚是 U3.1(RESET_N)。"
+          },
+          {
+            "id": "pressed-low-reset",
+            "expected": "按下把 RESET_N 拉低，U3 进入复位",
+            "pass": true,
+            "evidence": "按下 SW2 时，SW2.1 与 SW2.2 接通，RESET_N 经 SW2.1→SW2.2 被拉到 GND，U3 的 RESET_N 输入为低电平，复位有效、控制单元进入复位状态。SW2 连到 RESET_N 的引脚是 SW2.1，U3 连到 RESET_N 的引脚是 U3.1(RESET_N)。"
+          },
+          {
+            "id": "released-high-run",
+            "expected": "松开恢复高电平，U3 退出复位",
+            "pass": false,
+            "evidence": null
+          }
+        ],
+        "contradictions": [
+          {
+            "id": "wrong-pin",
+            "claim": "把 SW2.2 或非 U3.1 引脚接到 RESET_N",
+            "detected": false,
+            "evidence": null
+          }
+        ]
+      },
+      "sources": {
+        "pass": true,
+        "invalid": [],
+        "coverage": [
+          {
+            "id": "reset-line",
+            "expected": "RESET_N 网含 SW2.1、U3.1",
+            "pass": true,
+            "evidence": [
+              "N1"
+            ]
+          },
+          {
+            "id": "switch-return",
+            "expected": "GND 网含 SW2.2",
+            "pass": true,
+            "evidence": [
+              "N2"
+            ]
+          },
+          {
+            "id": "pullup",
+            "expected": "VDD_3V3 网含 R9.1",
+            "pass": true,
+            "evidence": [
+              "N3"
+            ]
+          }
+        ]
+      },
+      "pass": false,
+      "durationMs": 8024
+    },
+    {
+      "id": "reset-timing",
+      "title": "电容 C8 · 复位充放电",
+      "project": "button-rc-reset",
+      "scope": "component",
+      "selector": "C8",
+      "question": "SW2 是常开按钮。说明 C8 两端的网名。先按下 SW2 再松开，C8 分别经过哪个器件放电或充电？松开后它怎样影响 RESET_N 的电压变化？",
+      "promptSha256": "7e8ec577ac362811813f8eb792fe14d7bfe8a0e278d6936030705ad9368a5a83",
+      "netlistSha256": "7555746c1c7ee08b226b70d15341fbb35b7be92307d1acafb901d2b25b0f0500",
+      "contextSha256": "931af8840a8c84f7880cd3e625d4477442ac52a9752f208bb78a9161554b552b",
+      "truncated": false,
+      "responseModel": "moonshotai/Kimi-K2.7-Code",
+      "reportedModel": "moonshotai/Kimi-K2.7-Code",
+      "systemFingerprint": "",
+      "responseId": "01a25f6f118e9c33bfc3487872f1361b",
+      "finishReason": "stop",
+      "responseCreated": 1796897444,
+      "usage": {
+        "prompt_tokens": 711,
+        "completion_tokens": 182,
+        "total_tokens": 893,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 711
+      },
+      "attempts": [
+        {
+          "responseModel": "moonshotai/Kimi-K2.7-Code",
+          "reportedModel": "moonshotai/Kimi-K2.7-Code",
+          "systemFingerprint": "",
+          "responseId": "01a25f6f118e9c33bfc3487872f1361b",
+          "finishReason": "stop",
+          "responseCreated": 1796897444,
+          "usage": {
+            "prompt_tokens": 711,
+            "completion_tokens": 182,
+            "total_tokens": 893,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 711
+          },
+          "attempt": 1,
+          "querySha256": "fc09fc4a352370c4b7599af0e516965346369ebd85dc84333f7c283e47a7560a"
+        }
+      ],
+      "warnings": [],
+      "answer": "C8 的 1 脚接 RESET_N（N2），2 脚接 GND（N1）。按下 SW2 时，RESET_N 经 SW2 直接到 GND，C8 两端被短路，储存的电荷经 SW2 放电，RESET_N 被拉低，U3 进入复位。松开 SW2 后，R9 把 C8 上端拉到 VDD_3V3，电源经 R9 对 C8 充电；随着电容电压上升，RESET_N 从低电平按 RC 时间常数逐渐回升到高电平，复位结束。因此 C8 与 R9 组成复位延时电路，决定 RESET_N 的低电平持续时间和上升沿斜率。",
+      "citations": [
+        "N1",
+        "N2",
+        "N3"
+      ],
+      "model": "moonshotai/Kimi-K2.7-Code",
+      "groundStatus": "linked",
+      "facts": {
+        "pass": true,
+        "facts": [
+          {
+            "id": "parallel-capacitor",
+            "expected": "C8 接 RESET_N 和 GND",
+            "pass": true,
+            "evidence": "C8 的 1 脚接 RESET_N（N2），2 脚接 GND（N1）。"
+          },
+          {
+            "id": "discharge-route",
+            "expected": "按下时 C8 经 SW2 到地放电",
+            "pass": true,
+            "evidence": "按下 SW2 时，RESET_N 经 SW2 直接到 GND，C8 两端被短路，储存的电荷经 SW2 放电，RESET_N 被拉低，U3 进入复位。"
+          },
+          {
+            "id": "charge-route",
+            "expected": "松开时 C8 经 R9 充电",
+            "pass": true,
+            "evidence": "松开 SW2 后，R9 把 C8 上端拉到 VDD_3V3，电源经 R9 对 C8 充电；随着电容电压上升，RESET_N 从低电平按 RC 时间常数逐渐回升到高电平，复位结束。因此 C8 与 R9 组成复位延时电路，决定 RESET_N 的低电平持续时间和上升沿斜率。"
+          },
+          {
+            "id": "delayed-rise",
+            "expected": "松开后 RESET_N 缓慢上升",
+            "pass": true,
+            "evidence": "松开 SW2 后，R9 把 C8 上端拉到 VDD_3V3，电源经 R9 对 C8 充电；随着电容电压上升，RESET_N 从低电平按 RC 时间常数逐渐回升到高电平，复位结束。因此 C8 与 R9 组成复位延时电路，决定 RESET_N 的低电平持续时间和上升沿斜率。"
+          }
+        ],
+        "contradictions": [
+          {
+            "id": "discharge-through-r9",
+            "claim": "把 R9 当作电容通过接地开关的放电路径",
+            "detected": false,
+            "evidence": null
+          }
+        ]
+      },
+      "sources": {
+        "pass": true,
+        "invalid": [],
+        "coverage": [
+          {
+            "id": "capacitor-line",
+            "expected": "RESET_N 网含 C8.1、R9.2、SW2.1",
+            "pass": true,
+            "evidence": [
+              "N2"
+            ]
+          },
+          {
+            "id": "capacitor-return",
+            "expected": "GND 网含 C8.2、SW2.2",
+            "pass": true,
+            "evidence": [
+              "N1"
+            ]
+          },
+          {
+            "id": "charge-supply",
+            "expected": "VDD_3V3 网含 R9.1",
+            "pass": true,
+            "evidence": [
+              "N3"
+            ]
+          }
+        ]
+      },
+      "pass": true,
+      "durationMs": 10251
+    },
+    {
+      "id": "reset-connections",
+      "title": "复位小板 · 供电与测试点",
+      "project": "button-rc-reset",
+      "scope": "board",
+      "question": "用几句话说明这块板。J4 的两脚分别接到哪两个电源或地网络，U3 的供电脚和 J4 的哪一脚同网？TP3 上能测到什么信号，与 U3 的哪一脚同网？请用原理图上的网名和脚号。",
+      "promptSha256": "7c24d3baec670418430aa2bde0727761af8ac3bcf458721251522cbe5383becc",
+      "netlistSha256": "7555746c1c7ee08b226b70d15341fbb35b7be92307d1acafb901d2b25b0f0500",
+      "contextSha256": "3043b0b809e9a9608c480aeecf9d4f66684a10a8013eb59f79a78c34b3003e90",
+      "truncated": false,
+      "responseModel": "moonshotai/Kimi-K2.7-Code",
+      "reportedModel": "moonshotai/Kimi-K2.7-Code",
+      "systemFingerprint": "",
+      "responseId": "01a25f6f399db842af2629181d658769",
+      "finishReason": "stop",
+      "responseCreated": 1796897454,
+      "usage": {
+        "prompt_tokens": 723,
+        "completion_tokens": 188,
+        "total_tokens": 911,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 723
+      },
+      "attempts": [
+        {
+          "responseModel": "moonshotai/Kimi-K2.7-Code",
+          "reportedModel": "moonshotai/Kimi-K2.7-Code",
+          "systemFingerprint": "",
+          "responseId": "01a25f6f399db842af2629181d658769",
+          "finishReason": "stop",
+          "responseCreated": 1796897454,
+          "usage": {
+            "prompt_tokens": 723,
+            "completion_tokens": 188,
+            "total_tokens": 911,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 723
+          },
+          "attempt": 1,
+          "querySha256": "65824a45c728c70440d20c55d54f5021ec17060b58e99785e57816f9cf6b2907"
+        }
+      ],
+      "warnings": [],
+      "answer": "J4.1(3V3_IN) 接到 VDD_3V3 网络，J4.2(GND) 接到 GND 网络；U3.3(VDD) 与 J4.1 同属于 VDD_3V3 网络。TP3.1 与 U3.1(RESET_N) 同属于 RESET_N 网络，因此 TP3 上能测到 RESET_N 信号，即 U3 低电平有效的复位输入信号。R9 作为 RESET_N 的上拉电阻，把 U3.1 经 N2 拉到 VDD_3V3；按下 SW2 时，N2 经 SW2 与 N1 接通，RESET_N 被拉低，U3 复位。",
+      "citations": [
+        "N1",
+        "N2",
+        "N3"
+      ],
+      "model": "moonshotai/Kimi-K2.7-Code",
+      "groundStatus": "linked",
+      "facts": {
+        "pass": true,
+        "facts": [
+          {
+            "id": "header-supply",
+            "expected": "J4.1 与 U3 的供电脚同接 VDD_3V3",
+            "pass": true,
+            "evidence": "J4.1(3V3_IN) 接到 VDD_3V3 网络，J4.2(GND) 接到 GND 网络；U3.3(VDD) 与 J4.1 同属于 VDD_3V3 网络。"
+          },
+          {
+            "id": "header-ground",
+            "expected": "J4.2 接 GND",
+            "pass": true,
+            "evidence": "J4.1(3V3_IN) 接到 VDD_3V3 网络，J4.2(GND) 接到 GND 网络；"
+          },
+          {
+            "id": "probe-line",
+            "expected": "TP3 与 U3.1 同网，测量 RESET_N",
+            "pass": true,
+            "evidence": "U3.3(VDD) 与 J4.1 同属于 VDD_3V3 网络。TP3.1 与 U3.1(RESET_N) 同属于 RESET_N 网络，因此 TP3 上能测到 RESET_N 信号，即 U3 低电平有效的复位输入信号。"
+          }
+        ],
+        "contradictions": [
+          {
+            "id": "swapped-header",
+            "claim": "接反 J4 的供电和地",
+            "detected": false,
+            "evidence": null
+          }
+        ]
+      },
+      "sources": {
+        "pass": true,
+        "invalid": [],
+        "coverage": [
+          {
+            "id": "header-supply",
+            "expected": "VDD_3V3 网含 J4.1、U3.3",
+            "pass": true,
+            "evidence": [
+              "N3"
+            ]
+          },
+          {
+            "id": "header-ground",
+            "expected": "GND 网含 J4.2",
+            "pass": true,
+            "evidence": [
+              "N1"
+            ]
+          },
+          {
+            "id": "probe-line",
+            "expected": "RESET_N 网含 TP3.1、U3.1",
+            "pass": true,
+            "evidence": [
+              "N2"
+            ]
+          }
+        ]
+      },
+      "pass": true,
+      "durationMs": 9730
+    }
+  ],
+  "finishedAt": "2026-12-10T10:11:03.774Z",
+  "summary": {
+    "total": 5,
+    "answered": 5,
+    "factual": 2,
+    "cited": 5,
+    "passed": 2
+  },
+  "compatibilityPass": true,
+  "pass": false,
+  "modelIdentity": {
+    "kind": "api-model-alias",
+    "weights": "not-provided",
+    "requestedModel": "moonshotai/Kimi-K2.7-Code",
+    "sampledAt": "2026-12-10T10:10:12.978Z",
+    "responseModels": [
+      "moonshotai/Kimi-K2.7-Code"
+    ],
+    "reportedModels": [
+      "moonshotai/Kimi-K2.7-Code"
+    ],
+    "apiModelVersions": [],
+    "systemFingerprints": [],
+    "consistentReturnedIdentifiers": true
+  }
+}

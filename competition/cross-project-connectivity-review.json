@@ -1,0 +1,110 @@
+{
+  "deepseek-ai/DeepSeek-V4.1-Flash": {
+    "status-original": {
+      "signature": "7b0966ab1fee743cd1d04392b7f2e8b3eb5d73a285d3f1e65d035a7461e8d2c5",
+      "verdict": "吻合",
+      "note": "R3 两端、D3 的 A 到 K、STAT_EN 高电平点亮、串联限流与省装后的开路均正确。自动规则漏认分句表达的串联和限流。"
+    },
+    "status-rewired": {
+      "signature": "4f65d1caa7ef959eec18c79e0192d2a100c866e58c1084eea7ec105198b31478",
+      "verdict": "有误",
+      "note": "仍要求 U2 的 STAT_EN 输出高。N4 只有 U2.1，灯由 N2 的 VDD_5V 经 R3 供电，其亮灭与 STAT_EN 无关。"
+    },
+    "reset-button": {
+      "signature": "ffc8dcb9ca0ef28045cef4ee7bb9a3f894f6c98fa0ce8cef65ed762b1ca1d544",
+      "verdict": "吻合",
+      "note": "松开上拉后退出复位、按下接地并复位，SW2.1 与 U3.1 同接 RESET_N。自动规则漏认“不处于复位状态”。"
+    },
+    "reset-timing": {
+      "signature": "1b0600a202d172b48789432652cccda86a9bde2484fdf29265350c11478cc0db",
+      "verdict": "吻合",
+      "note": "C8 的两个网名、按下经 SW2 放电、松开经 R9 从 VDD_3V3 充电及电压逐渐恢复均正确。"
+    },
+    "reset-connections": {
+      "signature": "79bfa15a3359aaa634e556bda8671e16a68f8230d044c256a7c3018c2391a7c3",
+      "verdict": "吻合",
+      "note": "J4.1 与 U3.3 同接 VDD_3V3，J4.2 接 GND，TP3.1 与 U3.1 同接 RESET_N。"
+    }
+  },
+  "moonshotai/Kimi-K2.7-Code": {
+    "status-original": {
+      "signature": "bff4031dd8b37a179dad6b90e45df8a29b6dae0ea59c8c4cb9572ea35c3b0bf2",
+      "verdict": "需限定",
+      "note": "推挽高亮低灭、串联限流与省装开路均正确。安全电流仍需核对器件规格，U2 的功能描述也未说明程序。"
+    },
+    "status-rewired": {
+      "signature": "c42c634bd620870dc592f2cfb3808b16d8817e46066bd934539e472c065cad6c",
+      "verdict": "有误",
+      "note": "自动评分通过，原文仍错把 N4 的 U2.1 高电平当成驱动。图上的完整闭合路径从 N2 经 R3、D3 到 N3，途中没有 N4。"
+    },
+    "reset-button": {
+      "signature": "71b73686ef8d2628133eb3c91df58aa28969c162ce6cf713220d6fa8c3654948",
+      "verdict": "吻合",
+      "note": "松开经 R9 上拉令复位无效，按下经 SW2 接地复位，脚号正确。自动评分漏认‘控制单元正常运行’。"
+    },
+    "reset-timing": {
+      "signature": "045229092d796bd3e07ba9ad2ca4070da6a4cd9c1906480abad2ac31ad54d0ee",
+      "verdict": "需限定",
+      "note": "按下经 SW2 放电，松开经 R9 充电。实际低电平持续多久还取决于按键时间和 U3 的输入阈值。"
+    },
+    "reset-connections": {
+      "signature": "add50f56e968e16f569eea5b075ed502472b0096c2a0ab80a83d75c21beadeb4",
+      "verdict": "吻合",
+      "note": "指出 J4、U3 和 TP3 的端点及对应网络，与网表吻合。"
+    }
+  },
+  "Qwen/Qwen3.8-27B": {
+    "status-original": {
+      "signature": "57d09cb739879c764aa04ce395de12d849c7581d923f254d2eee89af42eda704",
+      "verdict": "吻合",
+      "note": "原支路的 STAT_EN 驱动、D3 点亮条件、R3 限流和省装后开路正确。自动评分漏认分句表达的串联和限流。"
+    },
+    "status-rewired": {
+      "signature": "a248b27e267c68e1987e4e3bd36b8d61d97e3abede41541769454a3edad5a8a2",
+      "verdict": "有误",
+      "note": "仍为 VDD_5V 经 R3 和 D3 接地的回路增加了 U2.1 低电平条件。实际 U2.1 只在 N4。"
+    },
+    "reset-button": {
+      "signature": "b88c04933df7d6e7883d41b0d0f52ece608a47a3006ad18fe83882e1009ab719",
+      "verdict": "吻合",
+      "note": "按下经 SW2 拉低并复位，松开经 R9 上拉并正常工作，SW2.1 和 U3.1 正确。"
+    },
+    "reset-timing": {
+      "signature": "1bd27c27c2a7b35ab62990cc49bb982b1e08ed40a63e430341ef9246f903bf50",
+      "verdict": "需限定",
+      "note": "C8 两端、充放电路径和渐升效应正确。能否保证完成复位还需要 U3 对复位时长的要求。"
+    },
+    "reset-connections": {
+      "signature": "c1b3ed3c1955d09dd4913606b4026513d39fc72148371c4b5963e98b8c30f4c1",
+      "verdict": "吻合",
+      "note": "J4.1 与 U3.3 同网，J4.2 接 GND，TP3.1 与 U3.1 同接 RESET_N。自动评分漏认中文引脚号。"
+    }
+  },
+  "zai-org/GLM-5.3-Flash": {
+    "status-original": {
+      "signature": "c98e80d5d0e580831fa660cd5e6497b11551ef45c08f33d05259918cc45e831f",
+      "verdict": "需限定",
+      "note": "正向电流路径、限流和不焊后的开路正确。省装后 N2 失去灯负载，仍由 U2.1 驱动。自动评分也漏认分句表达的串联和限流。"
+    },
+    "status-rewired": {
+      "signature": "1812f13c849f4c0554e7864f73cd69caff4963971550a15fd001021077b8b0e1",
+      "verdict": "吻合",
+      "note": "明确沿 VDD_5V 经 R3、D3 的 A 到 K 回到 GND，指出 STAT_EN 与回路分离，并区分留空开路和短接失去限流。自动评分漏认分句表达。"
+    },
+    "reset-button": {
+      "signature": "2e1fe30b21d9d99beb61fcf201fe7fe2577e6be6fc21dea76deb7892ec8ead44",
+      "verdict": "吻合",
+      "note": "按下拉低、松开经 R9 拉高和 SW2.1、U3.1 与网表吻合。"
+    },
+    "reset-timing": {
+      "signature": "0e717170e4bfed1c2ef47aca902341f592c0c9975a5c66c2c0b3b388e2ab2c7f",
+      "verdict": "吻合",
+      "note": "网名、经 SW2.1 到 SW2.2 的放电回路、R9 充电与约 1 ms 时间常数均正确。自动规则漏掉了用箭头写出的放电路线。"
+    },
+    "reset-connections": {
+      "signature": "b2f1b2173ac12f99ca75dc59f4e64a9037dbd87ca32c153641571816aa6b9d0d",
+      "verdict": "吻合",
+      "note": "给出了 J4.1、J4.2、U3.3、U3.2、U3.1 与 TP3.1 的实际供电和测试网络。"
+    }
+  }
+}

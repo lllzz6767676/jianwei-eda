@@ -11,6 +11,7 @@ const release = require('../extension.json').version;
 
 const root = path.resolve(__dirname, '..');
 const suiteName = 'cross-project';
+const roundName = 'connectivity';
 const suitePath = 'model/cross-project-cases.json';
 const type = 'generated-analysis';
 const schema = 3;
@@ -58,7 +59,8 @@ async function loadEvaluationInputs(loadedCore) {
   const fingerprints = { implementationSha256, suiteSha256: hash(suite), gradingSha256: hash(gradingSource),
     evaluationSha256: hash(evaluation), netlistSha256: hash(JSON.stringify(sources)) };
   return {
-    schema, release, suite: suiteName, source: sources.map(({ source }) => source), sources, ...fingerprints, grading, scenarios,
+    schema, release, suite: suiteName, round: roundName, source: sources.map(({ source }) => source), sources,
+    ...fingerprints, grading, scenarios,
   };
 }
 
@@ -177,7 +179,7 @@ async function auditRun(report, inputs = undefined) {
   const errors = [];
   if (!report || report.type !== type || report.schema !== inputs.schema) return { valid: false, errors: ['独立解读报告格式与题集不一致'] };
   if (report.release !== inputs.release) errors.push('发行版本不一致');
-  for (const field of ['suite', 'source', 'sources']) {
+  for (const field of ['suite', 'round', 'source', 'sources']) {
     if (JSON.stringify(report[field]) !== JSON.stringify(inputs[field])) errors.push('公开题集来源不一致 ' + field);
   }
   for (const field of ['implementationSha256', 'suiteSha256', 'gradingSha256', 'evaluationSha256', 'netlistSha256']) {
@@ -216,14 +218,17 @@ async function auditRun(report, inputs = undefined) {
 }
 
 async function evaluateMain(argv = process.argv.slice(2), { env = process.env, generate = analyze } = {}) {
-  const opts = Object.fromEntries(['suite', 'provider', 'model', 'protocol', 'base', 'vendor', 'revision', 'model-source', 'model-name', 'timeout', 'out']
+  const opts = Object.fromEntries(['suite', 'round', 'provider', 'model', 'protocol', 'base', 'vendor', 'revision', 'model-source', 'model-name', 'timeout', 'out']
     .map(key => [key, { type: 'string' }]));
   const { values: args } = parseArgs({ args: argv, options: opts });
   if (args.suite && args.suite !== suiteName) throw new Error('当前公开题集为 ' + suiteName + '。历史成绩用 npm run matrix 复核。');
-  const historicalReports = path.join(root, 'competition', 'cloud-runs');
+  if (args.round && args.round !== roundName) throw new Error('当前评测轮次为 ' + roundName + '。历史成绩用 npm run matrix 复核。');
   const output = args.out ? path.resolve(args.out) : undefined;
-  if (output && (output === historicalReports || output.startsWith(historicalReports + path.sep))) {
-    throw new Error('v1.3.1 原报告目录已归档。新报告请存入 competition/cross-project-runs。');
+  if (output && ['cloud-runs', 'cross-project-runs'].some(folder => {
+    const relative = path.relative(path.join(root, 'competition', folder), output);
+    return !path.isAbsolute(relative) && relative !== '..' && !relative.startsWith('..' + path.sep);
+  })) {
+    throw new Error('原报告目录已归档。新报告请存入 competition/cross-project-connectivity-runs。');
   }
   const cfg = config(args, env);
   const local = cfg.protocol === 'ollama' ? vendors[cfg.model] : undefined;
@@ -239,7 +244,7 @@ async function evaluateMain(argv = process.argv.slice(2), { env = process.env, g
   const inputs = await loadEvaluationInputs();
   const identity = cfg.protocol === 'ollama' ? await ollamaIdentity(cfg) : {};
   const { scenarios, grading: grader, ...provenance } = inputs;
-  const command = ['node', 'scripts/evaluate.cjs', '--suite', suiteName, '--provider', cfg.profile, '--model', cfg.model];
+  const command = ['node', 'scripts/evaluate.cjs', '--suite', suiteName, '--round', roundName, '--provider', cfg.profile, '--model', cfg.model];
   if (!known) command.push('--vendor', vendor);
   if (cfg.protocol !== profiles[cfg.profile][0]) command.push('--protocol', cfg.protocol);
   if (cfg.base !== profiles[cfg.profile][1]) command.push('--base', cfg.base);

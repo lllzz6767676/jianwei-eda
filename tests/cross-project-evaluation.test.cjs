@@ -2,7 +2,8 @@ const assert = require('node:assert/strict');
 const { readFile } = require('node:fs/promises');
 const test = require('node:test');
 const { applyConnectionChange, auditRun, loadEvaluationInputs } = require('../scripts/evaluate.cjs');
-const { loadHistoricalInputs } = require('../scripts/evaluate-history.cjs');
+const { loadCrossProjectBaseline, loadHistoricalInputs } = require('../scripts/evaluate-history.cjs');
+const { loadCore } = require('../scripts/model.cjs');
 const { gradeAnswer, gradeCitations } = require('../model/cross-project-grading.cjs');
 
 const original = 'R3.1 接 STAT_EN，输出高电平时 D3 亮。R3.2 经 STATUS_LED_A 接 D3 阳极并限流。不需要指示时 R3 和 D3 一起留空。只焊 D3 而让 R3 空着时，灯不会发光。';
@@ -55,4 +56,38 @@ test('档案原始报告仅接受对应的历史实现、网表与题集', async
   assert.equal((await auditRun(archive)).valid, false);
   const relabelled = { ...archive, release: '1.4.0' };
   assert.equal((await auditRun(relabelled, historical)).valid, false);
+});
+
+test('支路阅读方向由引脚名决定，与网名和符号引脚编号无关', async () => {
+  const core = await loadCore();
+  const fixture = JSON.parse(await readFile('examples/status-indicator.netlist.json', 'utf8'));
+  const part = ref => Object.values(fixture.components).find(part => part.props.Designator === ref);
+  part('R3').props.Designator = 'R42';
+  part('D3').props.Designator = 'D71';
+  const make = () => core.makeAnalysisContext(core.parseJlcNetlist(JSON.stringify(fixture)), 'component', 'R42');
+  const direct = make();
+  assert.match(direct.anchors[0], /STAT_EN → R42\.1 → R42\.2.*D71\.1\(A\) → D71\.2\(K\).*GND/);
+  assert.match(core.analysisQuery(direct, '灯亮吗？'), /只能|才能把该信号列入点亮条件/);
+  assert.match(core.analysisQuery(direct, '灯亮吗？'), /逐个检查.*闭合路径/);
+  part('D71').pinInfoMap['1'].name = '阴极';
+  part('D71').pinInfoMap['2'].name = '阳极';
+  assert.match(make().anchors[0], /GND → D71\.2\(阳极\) → D71\.1\(阴极\).*R42\.2 → R42\.1.*STAT_EN/);
+  part('D71').pinInfoMap['2'].name = '2';
+  assert.match(make().anchors[0], /未标明完整极性/);
+  assert.doesNotMatch(make().anchors[0], /→/);
+});
+
+test('第二轮只更换支路网表提示，首轮原文和所有冻结输入仍可独立复算', async () => {
+  const [before, after] = await Promise.all([loadCrossProjectBaseline(), loadEvaluationInputs()]);
+  assert.equal(after.round, 'connectivity');
+  for (const key of ['suiteSha256', 'gradingSha256', 'netlistSha256']) assert.equal(before[key], after[key], key);
+  assert.notEqual(before.implementationSha256, after.implementationSha256);
+  assert.deepEqual(before.scenarios.map(s => s.scenario), after.scenarios.map(s => s.scenario));
+  assert.deepEqual(before.scenarios.map(s => s.netlistSha256), after.scenarios.map(s => s.netlistSha256));
+  for (const [i, scenario] of after.scenarios.entries()) {
+    assert.equal(scenario.promptSha256 === before.scenarios[i].promptSha256, !scenario.context.series, scenario.scenario.id);
+  }
+  const saved = require('../competition/cross-project-runs/deepseek-v4_1-flash.json');
+  assert.equal((await auditRun(saved, before)).valid, true);
+  assert.equal((await auditRun(saved, after)).valid, false);
 });

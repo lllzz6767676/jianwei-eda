@@ -7,10 +7,8 @@ const esbuild = require('esbuild');
 const exec = promisify(execFile);
 const root = path.resolve(__dirname, '..');
 // The final v1.3.1 commit also contains the archived HTML's separate evidence renderer.
-const commit = 'f81f0f9aa33da32cdb05d74bcf53090e7709115a';
-const source = 'tests/fixtures/host-netlist.json';
-const suitePath = 'model/analysis-cases.json';
-const gradingPath = 'model/grading.cjs';
+const sampleCommit = 'f81f0f9aa33da32cdb05d74bcf53090e7709115a';
+const baselineCommit = '8da4437bbf140819934efef9903b5be2f5d6a00b';
 const evaluationPath = 'scripts/evaluate.cjs';
 const implementationFiles = [
   'extension.json', 'src/circuit.ts', 'src/analysis.ts', 'model/providers.cjs',
@@ -18,7 +16,12 @@ const implementationFiles = [
 ];
 const hash = text => createHash('sha256').update(text).digest('hex');
 
-function fileReader() {
+async function fileReader(commit, description) {
+  try {
+    await exec('git', ['cat-file', '-e', commit + '^{commit}'], { cwd: root });
+  } catch (cause) {
+    throw new Error('缺少 ' + description + ' 的 Git 提交 ' + commit + '。请在包含该提交的仓库中复算历史报告。', { cause });
+  }
   const reads = new Map();
   return file => {
     if (!reads.has(file)) {
@@ -30,7 +33,7 @@ function fileReader() {
   };
 }
 
-async function archivedCore(read) {
+async function archivedCore(read, gradingPath) {
   const entry = 'archive-entry.js';
   const namespace = 'historical-repository';
   const bundled = await esbuild.build({
@@ -48,7 +51,7 @@ async function archivedCore(read) {
           if (args.path === entry) {
             return {
               loader: 'js',
-              contents: "export * from './src/model-core.ts';\nexport { default as grading } from './model/grading.cjs';",
+              contents: "export * from './src/model-core.ts';\nexport { default as grading } from './" + gradingPath + "';",
             };
           }
           return { loader: args.path.endsWith('.ts') ? 'ts' : 'js', contents: await read(args.path) };
@@ -72,45 +75,68 @@ function archivedConnectionChange(netlist, change) {
   return JSON.stringify(copy) + '\n';
 }
 
+function implementationDigest(texts) {
+  const digest = createHash('sha256');
+  for (const [index, file] of implementationFiles.entries()) digest.update(file + '\0').update(texts[index] + '\0');
+  return digest.digest('hex');
+}
+
+function caseInput(scenario, fixture, core) {
+  const caseNetlist = scenario.change ? archivedConnectionChange(fixture.netlist, scenario.change) : fixture.netlist;
+  const caseIndex = scenario.change ? core.parseJlcNetlist(caseNetlist) : fixture.index;
+  const context = core.makeAnalysisContext(caseIndex, scenario.scope, scenario.selector ?? '');
+  return {
+    scenario, context, review: core.reviewAnalysis, netlistSha256: hash(caseNetlist),
+    contextSha256: hash(JSON.stringify(context)),
+    promptSha256: hash(JSON.stringify([core.analysisInstruction, core.analysisQuery(context, scenario.question)])),
+  };
+}
+
 async function readHistoricalInputs() {
-  try {
-    await exec('git', ['cat-file', '-e', commit + '^{commit}'], { cwd: root });
-  } catch (cause) {
-    throw new Error('缺少 v1.3.1 的 Git 提交 ' + commit + '。请在包含该提交的仓库中复算历史报告。', { cause });
-  }
-  const read = fileReader();
+  const source = 'tests/fixtures/host-netlist.json';
+  const suitePath = 'model/analysis-cases.json';
+  const gradingPath = 'model/grading.cjs';
+  const read = await fileReader(sampleCommit, 'v1.3.1 样板');
   const [core, netlist, suite, gradingText, evaluationText, implementationTexts] = await Promise.all([
-    archivedCore(read), read(source), read(suitePath), read(gradingPath), read(evaluationPath),
+    archivedCore(read, gradingPath), read(source), read(suitePath), read(gradingPath), read(evaluationPath),
     Promise.all(implementationFiles.map(read)),
   ]);
-  const implementation = createHash('sha256');
-  for (const [index, file] of implementationFiles.entries()) {
-    implementation.update(file + '\0').update(implementationTexts[index] + '\0');
-  }
-  const index = core.parseJlcNetlist(netlist);
-  const scenarios = JSON.parse(suite).map(scenario => {
-    const caseNetlist = scenario.change ? archivedConnectionChange(netlist, scenario.change) : netlist;
-    const caseIndex = scenario.change ? core.parseJlcNetlist(caseNetlist) : index;
-    const context = core.makeAnalysisContext(caseIndex, scenario.scope, scenario.selector ?? '');
-    return {
-      scenario, context, review: core.reviewAnalysis,
-      netlistSha256: hash(caseNetlist),
-      contextSha256: hash(JSON.stringify(context)),
-      promptSha256: hash(JSON.stringify([core.analysisInstruction, core.analysisQuery(context, scenario.question)])),
-    };
-  });
+  const fixture = { netlist, index: core.parseJlcNetlist(netlist) };
   return {
     release: JSON.parse(implementationTexts[0]).version,
     schema: 2,
     source,
     grading: core.grading,
     findings: core.circuitFindings,
-    implementationSha256: implementation.digest('hex'),
+    implementationSha256: implementationDigest(implementationTexts),
     suiteSha256: hash(suite),
     gradingSha256: hash(gradingText),
     evaluationSha256: hash(evaluationText),
     netlistSha256: hash(netlist),
-    scenarios,
+    scenarios: JSON.parse(suite).map(scenario => caseInput(scenario, fixture, core)),
+  };
+}
+
+async function readCrossProjectBaseline() {
+  const gradingPath = 'model/cross-project-grading.cjs';
+  const read = await fileReader(baselineCommit, 'v1.4.0 跨工程首轮');
+  const [core, suite, gradingText, evaluationText, implementationTexts] = await Promise.all([
+    archivedCore(read, gradingPath), read('model/cross-project-cases.json'), read(gradingPath), read(evaluationPath),
+    Promise.all(implementationFiles.map(read)),
+  ]);
+  const { projects, cases } = JSON.parse(suite);
+  const fixtures = new Map(await Promise.all(Object.entries(projects).map(async ([project, source]) => {
+    const netlist = await read(source);
+    return [project, { source, netlist, index: core.parseJlcNetlist(netlist) }];
+  })));
+  const sources = [...fixtures].map(([project, { source, netlist }]) => ({ project, source, netlistSha256: hash(netlist) }));
+  return {
+    schema: 3, release: JSON.parse(implementationTexts[0]).version, suite: 'cross-project',
+    source: sources.map(({ source }) => source), sources, grading: core.grading,
+    implementationSha256: implementationDigest(implementationTexts),
+    suiteSha256: hash(suite), gradingSha256: hash(gradingText), evaluationSha256: hash(evaluationText),
+    netlistSha256: hash(JSON.stringify(sources)),
+    scenarios: cases.map(scenario => caseInput(scenario, fixtures.get(scenario.project), core)),
   };
 }
 
@@ -119,4 +145,9 @@ function loadHistoricalInputs() {
   return historicalInputs ??= readHistoricalInputs();
 }
 
-module.exports = { loadHistoricalInputs };
+let crossProjectBaseline;
+function loadCrossProjectBaseline() {
+  return crossProjectBaseline ??= readCrossProjectBaseline();
+}
+
+module.exports = { loadHistoricalInputs, loadCrossProjectBaseline };

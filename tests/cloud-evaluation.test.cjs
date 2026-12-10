@@ -81,6 +81,7 @@ test('云端动态别名没有权重摘要也可通过，保存实际模型、�
   assert.equal(sequence, 5);
   assert.equal(stored.schema, 3);
   assert.equal(stored.suite, 'cross-project');
+  assert.equal(stored.round, 'connectivity');
   assert.equal(stored.sources.length, 2);
   assert.equal(new Set(stored.cases.map(row => row.netlistSha256)).size, 3);
   assert.equal(stored.vendor, configuredModel.vendor);

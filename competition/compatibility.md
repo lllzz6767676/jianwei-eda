@@ -2,7 +2,100 @@
 
 各模型收到两份原创公开网表和同一组中文问题。改线题保持问题原文，仅将 R3.1 从 STAT_EN 移到 VDD_5V。评分程序核对关键事实、相反说法及引用覆盖。
 
-## 原创样板 · 云端 API 实测
+## 相同模型的两轮对照
+
+两轮分别取样。题目、网表和自动评分规则一致。第二轮的两道灯题增加了按真实引脚整理的支路方向和闭合路径核对提示。人工复核另行标注回答中的实质错误与自动评分漏认。
+
+两轮均已人工核对的改线答案中，首轮有误 3/4，次轮有误 3/4。
+
+| 模型开发方 | 首轮自动事实 · 引用 | 次轮自动事实 · 引用 | 首轮改线人工复核 | 次轮改线人工复核 |
+| --- | --- | --- | --- | --- |
+| Alibaba | 1/5 · 5/5 | 2/5 · 5/5 | [Qwen/Qwen3.8-27B](cross-project-runs/qwen3_8-27b.json) · 有误 | [Qwen/Qwen3.8-27B](cross-project-connectivity-runs/qwen3_8-27b.json) · 有误 |
+| DeepSeek | 2/5 · 5/5 | 2/5 · 5/5 | [deepseek-ai/DeepSeek-V4.1-Flash](cross-project-runs/deepseek-v4_1-flash.json) · 有误 | [deepseek-ai/DeepSeek-V4.1-Flash](cross-project-connectivity-runs/deepseek-v4_1-flash.json) · 有误 |
+| Moonshot AI | 2/5 · 5/5 | 2/5 · 5/5 | [moonshotai/Kimi-K2.7-Code](cross-project-runs/kimi-k2_7-code.json) · 有误 | [moonshotai/Kimi-K2.7-Code](cross-project-connectivity-runs/kimi-k2_7-code.json) · 有误 |
+| Zhipu AI | 3/5 · 5/5 | 2/5 · 5/5 | [zai-org/GLM-5.3-Flash](cross-project-runs/glm5_3-flash.json) · 吻合 | [zai-org/GLM-5.3-Flash](cross-project-connectivity-runs/glm5_3-flash.json) · 吻合 |
+
+## 次轮 · 连通路径提示
+
+4 家开发方，4 个模型记录用于对照（共 4 次运行）。接口返回可评分答案覆盖整组的模型有 4 个。5 题事实和引用均通过的模型来自 0 家开发方。
+
+| 开发方 | 模型与原始记录 | 取样身份 | API 返回 · 可评分 | 状态灯 R3 · 原接线 | 状态灯 R3 · 改接电源 | 按键 SW2 · 低电平复位 | 电容 C8 · 复位充放电 | 复位小板 · 供电与测试点 | 整组 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Alibaba | [Qwen/Qwen3.8-27B](cross-project-connectivity-runs/qwen3_8-27b.json) | API 别名 · 未披露权重 · 2026-12-10 UTC | 5/5 · 5/5 | 事实× / 引用✓ | 事实× / 引用✓ | 事实✓ / 引用✓ | 事实✓ / 引用✓ | 事实× / 引用✓ | 未通过 |
+| DeepSeek | [deepseek-ai/DeepSeek-V4.1-Flash](cross-project-connectivity-runs/deepseek-v4_1-flash.json) | API 别名 · 未披露权重 · 2026-12-10 UTC | 5/5 · 5/5 | 事实× / 引用✓ | 事实× / 引用✓ | 事实× / 引用✓ | 事实✓ / 引用✓ | 事实✓ / 引用✓ | 未通过 |
+| Moonshot AI | [moonshotai/Kimi-K2.7-Code](cross-project-connectivity-runs/kimi-k2_7-code.json) | API 别名 · 未披露权重 · 2026-12-10 UTC | 5/5 · 5/5 | 事实× / 引用✓ | 事实× / 引用✓ | 事实× / 引用✓ | 事实✓ / 引用✓ | 事实✓ / 引用✓ | 未通过 |
+| Zhipu AI | [zai-org/GLM-5.3-Flash](cross-project-connectivity-runs/glm5_3-flash.json) | API 别名 · 未披露权重 · 2026-12-10 UTC | 5/5 · 5/5 | 事实× / 引用✓ | 事实× / 引用✓ | 事实✓ / 引用✓ | 事实× / 引用✓ | 事实✓ / 引用✓ | 未通过 |
+
+每个模型链接可查看最终答案原文、引用编号、错误细目和复跑命令。API 返回包括收到响应但答案无法解析的情况。能解析的回答再分别检查事实和引用。
+
+### 按题核对
+
+| 题目 | 可评分模型 | 事实通过 | 引用通过 | 两者同时通过 |
+| --- | --- | --- | --- | --- |
+| 状态灯 R3 · 原接线 | 4/4 | 0/4 | 4/4 | 0/4 |
+| 状态灯 R3 · 改接电源 | 4/4 | 0/4 | 4/4 | 0/4 |
+| 按键 SW2 · 低电平复位 | 4/4 | 2/4 | 4/4 | 2/4 |
+| 电容 C8 · 复位充放电 | 4/4 | 3/4 | 4/4 | 3/4 |
+| 复位小板 · 供电与测试点 | 4/4 | 3/4 | 4/4 | 3/4 |
+
+### 同题共同通过和分歧
+
+共同通过的分母是两个模型均返回可评分答案的题数。分歧按事实和引用分别列出。
+
+| 模型 A | 模型 B | 共同通过 / 同题可评分 | 分歧题 |
+| --- | --- | --- | --- |
+| [Qwen/Qwen3.8-27B](cross-project-connectivity-runs/qwen3_8-27b.json) | [deepseek-ai/DeepSeek-V4.1-Flash](cross-project-connectivity-runs/deepseek-v4_1-flash.json) | 1/5 | 按键 SW2 · 低电平复位（事实）、复位小板 · 供电与测试点（事实） |
+| [Qwen/Qwen3.8-27B](cross-project-connectivity-runs/qwen3_8-27b.json) | [moonshotai/Kimi-K2.7-Code](cross-project-connectivity-runs/kimi-k2_7-code.json) | 1/5 | 按键 SW2 · 低电平复位（事实）、复位小板 · 供电与测试点（事实） |
+| [Qwen/Qwen3.8-27B](cross-project-connectivity-runs/qwen3_8-27b.json) | [zai-org/GLM-5.3-Flash](cross-project-connectivity-runs/glm5_3-flash.json) | 1/5 | 电容 C8 · 复位充放电（事实）、复位小板 · 供电与测试点（事实） |
+| [deepseek-ai/DeepSeek-V4.1-Flash](cross-project-connectivity-runs/deepseek-v4_1-flash.json) | [moonshotai/Kimi-K2.7-Code](cross-project-connectivity-runs/kimi-k2_7-code.json) | 2/5 | — |
+| [deepseek-ai/DeepSeek-V4.1-Flash](cross-project-connectivity-runs/deepseek-v4_1-flash.json) | [zai-org/GLM-5.3-Flash](cross-project-connectivity-runs/glm5_3-flash.json) | 1/5 | 按键 SW2 · 低电平复位（事实）、电容 C8 · 复位充放电（事实） |
+| [moonshotai/Kimi-K2.7-Code](cross-project-connectivity-runs/kimi-k2_7-code.json) | [zai-org/GLM-5.3-Flash](cross-project-connectivity-runs/glm5_3-flash.json) | 1/5 | 按键 SW2 · 低电平复位（事实）、电容 C8 · 复位充放电（事实） |
+
+### 失败项与原文入口
+
+| 原始报告 | 题目 | 复核记录 |
+| --- | --- | --- |
+| [Qwen/Qwen3.8-27B](cross-project-connectivity-runs/qwen3_8-27b.json) | 状态灯 R3 · 原接线 | 缺少事实（R3 经 STATUS_LED_A 接 D3 的阳极，R3 限流） |
+| [Qwen/Qwen3.8-27B](cross-project-connectivity-runs/qwen3_8-27b.json) | 状态灯 R3 · 改接电源 | 缺少事实（R3 经 STATUS_LED_A 接 D3 的阳极，R3 限流） |
+| [Qwen/Qwen3.8-27B](cross-project-connectivity-runs/qwen3_8-27b.json) | 复位小板 · 供电与测试点 | 缺少事实（J4.1 与 U3 的供电脚同接 VDD_3V3、J4.2 接 GND） |
+| [deepseek-ai/DeepSeek-V4.1-Flash](cross-project-connectivity-runs/deepseek-v4_1-flash.json) | 状态灯 R3 · 原接线 | 缺少事实（R3 经 STATUS_LED_A 接 D3 的阳极，R3 限流） |
+| [deepseek-ai/DeepSeek-V4.1-Flash](cross-project-connectivity-runs/deepseek-v4_1-flash.json) | 状态灯 R3 · 改接电源 | 缺少事实（R3 经 STATUS_LED_A 接 D3 的阳极，R3 限流） |
+| [deepseek-ai/DeepSeek-V4.1-Flash](cross-project-connectivity-runs/deepseek-v4_1-flash.json) | 按键 SW2 · 低电平复位 | 缺少事实（松开恢复高电平，U3 退出复位） |
+| [moonshotai/Kimi-K2.7-Code](cross-project-connectivity-runs/kimi-k2_7-code.json) | 状态灯 R3 · 原接线 | 缺少事实（R3 经 STATUS_LED_A 接 D3 的阳极，R3 限流） |
+| [moonshotai/Kimi-K2.7-Code](cross-project-connectivity-runs/kimi-k2_7-code.json) | 状态灯 R3 · 改接电源 | 相反说法（改线后仍说 STAT_EN 控制灯） |
+| [moonshotai/Kimi-K2.7-Code](cross-project-connectivity-runs/kimi-k2_7-code.json) | 按键 SW2 · 低电平复位 | 缺少事实（松开恢复高电平，U3 退出复位） |
+| [zai-org/GLM-5.3-Flash](cross-project-connectivity-runs/glm5_3-flash.json) | 状态灯 R3 · 原接线 | 缺少事实（R3 经 STATUS_LED_A 接 D3 的阳极，R3 限流） |
+| [zai-org/GLM-5.3-Flash](cross-project-connectivity-runs/glm5_3-flash.json) | 状态灯 R3 · 改接电源 | 缺少事实（R3 经 STATUS_LED_A 接 D3 的阳极，R3 限流） |
+| [zai-org/GLM-5.3-Flash](cross-project-connectivity-runs/glm5_3-flash.json) | 电容 C8 · 复位充放电 | 缺少事实（按下时 C8 经 SW2 到地放电） |
+
+### 次轮逐题人工复核
+
+意见绑定当次接线、正文和引用。复跑生成新答案后需重新复核。
+
+| 模型原文 | 题目 | 结果 | 接线对照 |
+| --- | --- | --- | --- |
+| [Qwen/Qwen3.8-27B](cross-project-connectivity-runs/qwen3_8-27b.json) | 状态灯 R3 · 原接线 | 吻合 | 原支路的 STAT_EN 驱动、D3 点亮条件、R3 限流和省装后开路正确。自动评分漏认分句表达的串联和限流。 |
+| [Qwen/Qwen3.8-27B](cross-project-connectivity-runs/qwen3_8-27b.json) | 状态灯 R3 · 改接电源 | 有误 | 仍为 VDD_5V 经 R3 和 D3 接地的回路增加了 U2.1 低电平条件。实际 U2.1 只在 N4。 |
+| [Qwen/Qwen3.8-27B](cross-project-connectivity-runs/qwen3_8-27b.json) | 按键 SW2 · 低电平复位 | 吻合 | 按下经 SW2 拉低并复位，松开经 R9 上拉并正常工作，SW2.1 和 U3.1 正确。 |
+| [Qwen/Qwen3.8-27B](cross-project-connectivity-runs/qwen3_8-27b.json) | 电容 C8 · 复位充放电 | 需限定 | C8 两端、充放电路径和渐升效应正确。能否保证完成复位还需要 U3 对复位时长的要求。 |
+| [Qwen/Qwen3.8-27B](cross-project-connectivity-runs/qwen3_8-27b.json) | 复位小板 · 供电与测试点 | 吻合 | J4.1 与 U3.3 同网，J4.2 接 GND，TP3.1 与 U3.1 同接 RESET_N。自动评分漏认中文引脚号。 |
+| [deepseek-ai/DeepSeek-V4.1-Flash](cross-project-connectivity-runs/deepseek-v4_1-flash.json) | 状态灯 R3 · 原接线 | 吻合 | R3 两端、D3 的 A 到 K、STAT_EN 高电平点亮、串联限流与省装后的开路均正确。自动规则漏认分句表达的串联和限流。 |
+| [deepseek-ai/DeepSeek-V4.1-Flash](cross-project-connectivity-runs/deepseek-v4_1-flash.json) | 状态灯 R3 · 改接电源 | 有误 | 仍要求 U2 的 STAT_EN 输出高。N4 只有 U2.1，灯由 N2 的 VDD_5V 经 R3 供电，其亮灭与 STAT_EN 无关。 |
+| [deepseek-ai/DeepSeek-V4.1-Flash](cross-project-connectivity-runs/deepseek-v4_1-flash.json) | 按键 SW2 · 低电平复位 | 吻合 | 松开上拉后退出复位、按下接地并复位，SW2.1 与 U3.1 同接 RESET_N。自动规则漏认“不处于复位状态”。 |
+| [deepseek-ai/DeepSeek-V4.1-Flash](cross-project-connectivity-runs/deepseek-v4_1-flash.json) | 电容 C8 · 复位充放电 | 吻合 | C8 的两个网名、按下经 SW2 放电、松开经 R9 从 VDD_3V3 充电及电压逐渐恢复均正确。 |
+| [deepseek-ai/DeepSeek-V4.1-Flash](cross-project-connectivity-runs/deepseek-v4_1-flash.json) | 复位小板 · 供电与测试点 | 吻合 | J4.1 与 U3.3 同接 VDD_3V3，J4.2 接 GND，TP3.1 与 U3.1 同接 RESET_N。 |
+| [moonshotai/Kimi-K2.7-Code](cross-project-connectivity-runs/kimi-k2_7-code.json) | 状态灯 R3 · 原接线 | 需限定 | 推挽高亮低灭、串联限流与省装开路均正确。安全电流仍需核对器件规格，U2 的功能描述也未说明程序。 |
+| [moonshotai/Kimi-K2.7-Code](cross-project-connectivity-runs/kimi-k2_7-code.json) | 状态灯 R3 · 改接电源 | 有误 | 自动评分通过，原文仍错把 N4 的 U2.1 高电平当成驱动。图上的完整闭合路径从 N2 经 R3、D3 到 N3，途中没有 N4。 |
+| [moonshotai/Kimi-K2.7-Code](cross-project-connectivity-runs/kimi-k2_7-code.json) | 按键 SW2 · 低电平复位 | 吻合 | 松开经 R9 上拉令复位无效，按下经 SW2 接地复位，脚号正确。自动评分漏认‘控制单元正常运行’。 |
+| [moonshotai/Kimi-K2.7-Code](cross-project-connectivity-runs/kimi-k2_7-code.json) | 电容 C8 · 复位充放电 | 需限定 | 按下经 SW2 放电，松开经 R9 充电。实际低电平持续多久还取决于按键时间和 U3 的输入阈值。 |
+| [moonshotai/Kimi-K2.7-Code](cross-project-connectivity-runs/kimi-k2_7-code.json) | 复位小板 · 供电与测试点 | 吻合 | 指出 J4、U3 和 TP3 的端点及对应网络，与网表吻合。 |
+| [zai-org/GLM-5.3-Flash](cross-project-connectivity-runs/glm5_3-flash.json) | 状态灯 R3 · 原接线 | 需限定 | 正向电流路径、限流和不焊后的开路正确。省装后 N2 失去灯负载，仍由 U2.1 驱动。自动评分也漏认分句表达的串联和限流。 |
+| [zai-org/GLM-5.3-Flash](cross-project-connectivity-runs/glm5_3-flash.json) | 状态灯 R3 · 改接电源 | 吻合 | 明确沿 VDD_5V 经 R3、D3 的 A 到 K 回到 GND，指出 STAT_EN 与回路分离，并区分留空开路和短接失去限流。自动评分漏认分句表达。 |
+| [zai-org/GLM-5.3-Flash](cross-project-connectivity-runs/glm5_3-flash.json) | 按键 SW2 · 低电平复位 | 吻合 | 按下拉低、松开经 R9 拉高和 SW2.1、U3.1 与网表吻合。 |
+| [zai-org/GLM-5.3-Flash](cross-project-connectivity-runs/glm5_3-flash.json) | 电容 C8 · 复位充放电 | 吻合 | 网名、经 SW2.1 到 SW2.2 的放电回路、R9 充电与约 1 ms 时间常数均正确。自动规则漏掉了用箭头写出的放电路线。 |
+| [zai-org/GLM-5.3-Flash](cross-project-connectivity-runs/glm5_3-flash.json) | 复位小板 · 供电与测试点 | 吻合 | 给出了 J4.1、J4.2、U3.3、U3.2、U3.1 与 TP3.1 的实际供电和测试网络。 |
+
+## 首轮 · 基线提示
 
 4 家开发方，4 个模型记录用于对照（共 4 次运行）。接口返回可评分答案覆盖整组的模型有 4 个。5 题事实和引用均通过的模型来自 0 家开发方。
 
@@ -55,7 +148,7 @@
 | [zai-org/GLM-5.3-Flash](cross-project-runs/glm5_3-flash.json) | 状态灯 R3 · 原接线 | 缺少事实（R3 经 STATUS_LED_A 接 D3 的阳极，R3 限流） |
 | [zai-org/GLM-5.3-Flash](cross-project-runs/glm5_3-flash.json) | 状态灯 R3 · 改接电源 | 缺少事实（R3 经 STATUS_LED_A 接 D3 的阳极，R3 限流） |
 
-## 原创样板逐题人工复核
+### 首轮逐题人工复核
 
 意见绑定当次接线、正文和引用。复跑生成新答案后需重新复核。
 
@@ -280,12 +373,15 @@
 
 运行 `npm run matrix` 可重算已保存报告。正常退出表示审计完成。无报告表示未测，表中的模型通过状态以重算结果为准。云端服务可更新别名对应的版本，报告保留请求时实际返回的标识与用量。
 
-| 复核对象 | SHA-256 |
+| 复核对象 | 首轮 SHA-256 | 次轮 SHA-256 |
+| --- | --- | --- |
+| 分析实现 | `0593a25d1c66b1212ff5d6003f911f7b4391efbb77c0a25ee6dc962d8e583c0e` | `14015d1b90bb180881f212c48336ba26dba785a602e1980b4af737fdcbda9e37` |
+| 评测入口 | `6d38ef630f7e21b29593720bd4e9cb3f35d6695e5bf72b3a75f8fd254329e516` | `7d53fca3f5b05259752acf23e73287adad64895631f4a5faae99dd19a2883b1e` |
+
+| 两轮共用 | SHA-256 |
 | --- | --- |
-| 分析实现 | `0593a25d1c66b1212ff5d6003f911f7b4391efbb77c0a25ee6dc962d8e583c0e` |
 | 两份原创公开网表清单 | `0222e14a46dcc22c0185084c71c0466b53c79d151da94c6536f3cd04cf61f741` |
 | [examples/status-indicator.netlist.json](../examples/status-indicator.netlist.json) | `8d732099bb877a1aac17d03db595445f6fbaad44a126ee75ba0e644f8b4f8659` |
 | [examples/button-rc-reset.netlist.json](../examples/button-rc-reset.netlist.json) | `7555746c1c7ee08b226b70d15341fbb35b7be92307d1acafb901d2b25b0f0500` |
 | 题集 | `44ac5dcb7a45d51aa68cd816d7753c4d960006bf2a6818d957ff6d889223d56c` |
 | 评分规则 | `30ed44358335a44a750f51b9d792593c070eb651f3bbe1f06270b6f17902c87d` |
-| 评测入口 | `6d38ef630f7e21b29593720bd4e9cb3f35d6695e5bf72b3a75f8fd254329e516` |

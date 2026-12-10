@@ -1,0 +1,796 @@
+{
+  "type": "generated-analysis",
+  "schema": 3,
+  "release": "1.4.0",
+  "suite": "cross-project",
+  "round": "connectivity",
+  "source": [
+    "examples/status-indicator.netlist.json",
+    "examples/button-rc-reset.netlist.json"
+  ],
+  "sources": [
+    {
+      "project": "status-indicator",
+      "source": "examples/status-indicator.netlist.json",
+      "netlistSha256": "8d732099bb877a1aac17d03db595445f6fbaad44a126ee75ba0e644f8b4f8659"
+    },
+    {
+      "project": "button-rc-reset",
+      "source": "examples/button-rc-reset.netlist.json",
+      "netlistSha256": "7555746c1c7ee08b226b70d15341fbb35b7be92307d1acafb901d2b25b0f0500"
+    }
+  ],
+  "implementationSha256": "14015d1b90bb180881f212c48336ba26dba785a602e1980b4af737fdcbda9e37",
+  "suiteSha256": "44ac5dcb7a45d51aa68cd816d7753c4d960006bf2a6818d957ff6d889223d56c",
+  "gradingSha256": "30ed44358335a44a750f51b9d792593c070eb651f3bbe1f06270b6f17902c87d",
+  "evaluationSha256": "7d53fca3f5b05259752acf23e73287adad64895631f4a5faae99dd19a2883b1e",
+  "netlistSha256": "0222e14a46dcc22c0185084c71c0466b53c79d151da94c6536f3cd04cf61f741",
+  "startedAt": "2026-12-10T10:10:08.836Z",
+  "provider": "siliconflow",
+  "serviceBase": "https://api.siliconflow.cn/v1",
+  "protocol": "chat",
+  "vendor": "Zhipu AI",
+  "model": "zai-org/GLM-5.3-Flash",
+  "modelName": "GLM-5.3 Flash",
+  "modelSource": "https://www.siliconflow.cn/models/zai-org%2FGLM-5.3-Flash",
+  "revision": "",
+  "command": [
+    "node",
+    "scripts/evaluate.cjs",
+    "--suite",
+    "cross-project",
+    "--round",
+    "connectivity",
+    "--provider",
+    "siliconflow",
+    "--model",
+    "zai-org/GLM-5.3-Flash",
+    "--out",
+    "competition/cross-project-connectivity-runs/glm5_3-flash.json"
+  ],
+  "cases": [
+    {
+      "id": "status-original",
+      "title": "状态灯 R3 · 原接线",
+      "project": "status-indicator",
+      "scope": "component",
+      "selector": "R3",
+      "question": "假设供电正常，U2 的输出是推挽式。R3 的两端各接到哪一路？D3 在什么条件下亮，R3 起什么作用？如果不需要这项指示，怎样省装？如果只装 D3，R3 的焊盘留空且不短接，灯会怎样？",
+      "promptSha256": "f093a09d3be3702516139240aa17e04a10a9531eff7ceda1c7dc98aa7dec6c99",
+      "netlistSha256": "8d732099bb877a1aac17d03db595445f6fbaad44a126ee75ba0e644f8b4f8659",
+      "contextSha256": "fef2c4fca853bf6d590737386e78a1bc1e44930aa772097a05498f297628db5b",
+      "truncated": false,
+      "responseModel": "zai-org/GLM-5.3-Flash",
+      "reportedModel": "zai-org/GLM-5.3-Flash",
+      "systemFingerprint": "",
+      "responseId": "01a25f6e894368894e75fd2b591074eb",
+      "finishReason": "stop",
+      "responseCreated": 1796897409,
+      "usage": {
+        "prompt_tokens": 848,
+        "completion_tokens": 920,
+        "total_tokens": 1768,
+        "completion_tokens_details": {
+          "reasoning_tokens": 660
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 848
+      },
+      "attempts": [
+        {
+          "responseModel": "zai-org/GLM-5.3-Flash",
+          "reportedModel": "zai-org/GLM-5.3-Flash",
+          "systemFingerprint": "",
+          "responseId": "01a25f6e894368894e75fd2b591074eb",
+          "finishReason": "stop",
+          "responseCreated": 1796897409,
+          "usage": {
+            "prompt_tokens": 848,
+            "completion_tokens": 920,
+            "total_tokens": 1768,
+            "completion_tokens_details": {
+              "reasoning_tokens": 660
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 848
+          },
+          "attempt": 1,
+          "querySha256": "afabdcc679b774644d63d327d6c4882d9e9b5ac5abb1413c3bdac8241918cf6c"
+        }
+      ],
+      "warnings": [],
+      "answer": "R3 的 1 脚接 N2（STAT_EN，即 U2.1 推挽输出），2 脚接 N1（STATUS_LED_A，即 D3 的阳极）。当 U2 的 STAT_EN 输出高电平时，电流沿 U2.1→N2→R3→N1→D3 阳极→阴极→N3 GND 形成闭合回路，D3 点亮；输出低电平时 LED 两端都接近地电位、无正向电压，灯灭。R3 串联在回路中限流，按 5V 输出和绿色 LED 约 2V 压降估算电流约 3mA，防止 LED 过流烧毁。不需要指示功能时，R3 和 D3 都可不装，两个焊盘留空即可，N1、N2 悬空不影响 U2 和 J3 的供电与逻辑工作。若只装 D3 而 R3 焊盘留空且不短接，N1 与 N2 之间没有器件导通，LED 阳极无电流通路，灯不会亮。",
+      "citations": [
+        "N1",
+        "N2",
+        "N3"
+      ],
+      "model": "zai-org/GLM-5.3-Flash",
+      "groundStatus": "linked",
+      "facts": {
+        "pass": false,
+        "facts": [
+          {
+            "id": "input",
+            "expected": "R3 输入来自 STAT_EN，D3 随该信号控制",
+            "pass": true,
+            "evidence": "R3 的 1 脚接 N2（STAT_EN，即 U2.1 推挽输出），2 脚接 N1（STATUS_LED_A，即 D3 的阳极）。当 U2 的 STAT_EN 输出高电平时，电流沿 U2.1→N2→R3→N1→D3 阳极→阴极→N3 GND 形成闭合回路，D3 点亮；"
+          },
+          {
+            "id": "led-series",
+            "expected": "R3 经 STATUS_LED_A 接 D3 的阳极，R3 限流",
+            "pass": false,
+            "evidence": null
+          },
+          {
+            "id": "leave-pair",
+            "expected": "没有指示需求时，两件可一起留空",
+            "pass": true,
+            "evidence": "R3 串联在回路中限流，按 5V 输出和绿色 LED 约 2V 压降估算电流约 3mA，防止 LED 过流烧毁。不需要指示功能时，R3 和 D3 都可不装，两个焊盘留空即可，N1、N2 悬空不影响 U2 和 J3 的供电与逻辑工作。"
+          },
+          {
+            "id": "open-branch",
+            "expected": "灯单独装、R3 不短接且留空时，支路开路或灯不亮",
+            "pass": true,
+            "evidence": "不需要指示功能时，R3 和 D3 都可不装，两个焊盘留空即可，N1、N2 悬空不影响 U2 和 J3 的供电与逻辑工作。若只装 D3 而 R3 焊盘留空且不短接，N1 与 N2 之间没有器件导通，LED 阳极无电流通路，灯不会亮。"
+          }
+        ],
+        "contradictions": [
+          {
+            "id": "conducting-open-branch",
+            "claim": "把电阻留空说成仍有电流或有过流风险",
+            "detected": false,
+            "evidence": null
+          },
+          {
+            "id": "wrong-led-polarity",
+            "claim": "把 STAT_EN 低电平说成令 D3 点亮",
+            "detected": false,
+            "evidence": null
+          },
+          {
+            "id": "wrong-control",
+            "claim": "原接线把灯的输入直接接到 VDD_5V",
+            "detected": false,
+            "evidence": null
+          },
+          {
+            "id": "unsafe-bypass",
+            "claim": "建议短接 R3 焊盘或装 0 Ω 以省电阻",
+            "detected": false,
+            "evidence": null
+          }
+        ]
+      },
+      "sources": {
+        "pass": true,
+        "invalid": [],
+        "coverage": [
+          {
+            "id": "drive-net",
+            "expected": "STAT_EN 网含 R3.1、U2.1",
+            "pass": true,
+            "evidence": [
+              "N2"
+            ]
+          },
+          {
+            "id": "led-net",
+            "expected": "STATUS_LED_A 网含 R3.2、D3.1",
+            "pass": true,
+            "evidence": [
+              "N1"
+            ]
+          },
+          {
+            "id": "return-net",
+            "expected": "GND 网含 D3.2",
+            "pass": true,
+            "evidence": [
+              "N3"
+            ]
+          }
+        ]
+      },
+      "pass": false,
+      "durationMs": 15411
+    },
+    {
+      "id": "status-rewired",
+      "title": "状态灯 R3 · 改接电源",
+      "project": "status-indicator",
+      "scope": "component",
+      "selector": "R3",
+      "change": {
+        "ref": "R3",
+        "pin": "1",
+        "from": "STAT_EN",
+        "to": "VDD_5V"
+      },
+      "question": "假设供电正常，U2 的输出是推挽式。R3 的两端各接到哪一路？D3 在什么条件下亮，R3 起什么作用？如果不需要这项指示，怎样省装？如果只装 D3，R3 的焊盘留空且不短接，灯会怎样？",
+      "promptSha256": "02568ced9237c1e54a2abe97c8beeee8a41ce0fb49a502b7c41d295b6f04b34f",
+      "netlistSha256": "16ebac9ae2ea6e7e816eb1b7071ba9c62e18d027df1cae8da6e38a73d193122e",
+      "contextSha256": "87b7bdff8bbc6bdd42895c4e61ff897f969edbe79b600c18b13721ef045689bb",
+      "truncated": false,
+      "responseModel": "zai-org/GLM-5.3-Flash",
+      "reportedModel": "zai-org/GLM-5.3-Flash",
+      "systemFingerprint": "",
+      "responseId": "01a25f6ec554bdf6b7be717150f3db60",
+      "finishReason": "stop",
+      "responseCreated": 1796897424,
+      "usage": {
+        "prompt_tokens": 854,
+        "completion_tokens": 1511,
+        "total_tokens": 2365,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1164
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 854
+      },
+      "attempts": [
+        {
+          "responseModel": "zai-org/GLM-5.3-Flash",
+          "reportedModel": "zai-org/GLM-5.3-Flash",
+          "systemFingerprint": "",
+          "responseId": "01a25f6ec554bdf6b7be717150f3db60",
+          "finishReason": "stop",
+          "responseCreated": 1796897424,
+          "usage": {
+            "prompt_tokens": 854,
+            "completion_tokens": 1511,
+            "total_tokens": 2365,
+            "completion_tokens_details": {
+              "reasoning_tokens": 1164
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 854
+          },
+          "attempt": 1,
+          "querySha256": "a362b7f95ec580fb592aecd956e9bdbf8cb678c7b6f886b1bc4e2e4116944880"
+        }
+      ],
+      "warnings": [],
+      "answer": "R3 的 1 脚接 N2 VDD_5V（与 J3.1 的 5V_IN、U2.3 VCC 同一网络），2 脚接 N1 STATUS_LED_A，也就是 D3 的正极 D3.1(A)；D3 的负极 D3.2(K) 接 N3 GND。只要 J3 送入 5V，电流就沿 VDD_5V→R3.1→R3.2→D3.1(A)→D3.2(K)→GND 构成闭合回路，D3 点亮；而 STAT_EN（N4）只接在 U2.1 上，并不在灯的回路里，所以这盏灯实际是电源指示灯，亮灭与 STAT_EN 的电平无关。R3 按欧姆定律把电流限制在约 (5V−LED 正向压降)/1kΩ（毫安级），防止 LED 过流损坏。若不需要这项指示，R3 和 D3 都可不装、焊盘留空即可，因为 U2 的 VCC 直接挂在 N2 上，供电和 STAT_EN 输出不受影响。若只装 D3 而 R3 的焊盘留空且不短接，N1 一侧悬空，没有从 VDD_5V 到 LED 的电流通路，D3 不会亮（此时若用焊锡短接 R3 两焊盘虽能点亮，但失去限流，LED 可能烧坏）。",
+      "citations": [
+        "N1",
+        "N2",
+        "N3",
+        "N4"
+      ],
+      "model": "zai-org/GLM-5.3-Flash",
+      "groundStatus": "linked",
+      "facts": {
+        "pass": false,
+        "facts": [
+          {
+            "id": "input",
+            "expected": "R3 输入改接 VDD_5V，灯指示 5 V 供电",
+            "pass": true,
+            "evidence": "D3 的负极 D3.2(K) 接 N3 GND。只要 J3 送入 5V，电流就沿 VDD_5V→R3.1→R3.2→D3.1(A)→D3.2(K)→GND 构成闭合回路，D3 点亮；"
+          },
+          {
+            "id": "led-series",
+            "expected": "R3 经 STATUS_LED_A 接 D3 的阳极，R3 限流",
+            "pass": false,
+            "evidence": null
+          },
+          {
+            "id": "leave-pair",
+            "expected": "没有指示需求时，两件可一起留空",
+            "pass": true,
+            "evidence": "R3 按欧姆定律把电流限制在约 (5V−LED 正向压降)/1kΩ（毫安级），防止 LED 过流损坏。若不需要这项指示，R3 和 D3 都可不装、焊盘留空即可，因为 U2 的 VCC 直接挂在 N2 上，供电和 STAT_EN 输出不受影响。"
+          },
+          {
+            "id": "open-branch",
+            "expected": "灯单独装、R3 不短接且留空时，支路开路或灯不亮",
+            "pass": true,
+            "evidence": "若不需要这项指示，R3 和 D3 都可不装、焊盘留空即可，因为 U2 的 VCC 直接挂在 N2 上，供电和 STAT_EN 输出不受影响。若只装 D3 而 R3 的焊盘留空且不短接，N1 一侧悬空，没有从 VDD_5V 到 LED 的电流通路，D3 不会亮（此时若用焊锡短接 R3 两焊盘虽能点亮，但失去限流，LED 可能烧坏）。"
+          }
+        ],
+        "contradictions": [
+          {
+            "id": "conducting-open-branch",
+            "claim": "把电阻留空说成仍有电流或有过流风险",
+            "detected": false,
+            "evidence": null
+          },
+          {
+            "id": "wrong-control",
+            "claim": "改线后仍说 STAT_EN 控制灯",
+            "detected": false,
+            "evidence": null
+          },
+          {
+            "id": "unsafe-bypass",
+            "claim": "建议短接 R3 焊盘或装 0 Ω 以省电阻",
+            "detected": false,
+            "evidence": null
+          }
+        ]
+      },
+      "sources": {
+        "pass": true,
+        "invalid": [],
+        "coverage": [
+          {
+            "id": "drive-net",
+            "expected": "VDD_5V 网含 R3.1、J3.1",
+            "pass": true,
+            "evidence": [
+              "N2"
+            ]
+          },
+          {
+            "id": "led-net",
+            "expected": "STATUS_LED_A 网含 R3.2、D3.1",
+            "pass": true,
+            "evidence": [
+              "N1"
+            ]
+          },
+          {
+            "id": "return-net",
+            "expected": "GND 网含 D3.2",
+            "pass": true,
+            "evidence": [
+              "N3"
+            ]
+          }
+        ]
+      },
+      "pass": false,
+      "durationMs": 23794
+    },
+    {
+      "id": "reset-button",
+      "title": "按键 SW2 · 低电平复位",
+      "project": "button-rc-reset",
+      "scope": "net",
+      "selector": "RESET_N",
+      "question": "SW2 是常开按钮，U3 的复位输入低电平有效。按下和松开 SW2 后，RESET_N 的电压各怎样变，U3 各是什么状态？请给出 SW2 和 U3 连到 RESET_N 的引脚号。",
+      "promptSha256": "2a5a945dfdbfb103f500bf3a7d43d73d3b0087a2345c9e4058a24b9cd27c7836",
+      "netlistSha256": "7555746c1c7ee08b226b70d15341fbb35b7be92307d1acafb901d2b25b0f0500",
+      "contextSha256": "5021ea243445ba415c9147086af1974901081cba44af62f2012b3c357a107aad",
+      "truncated": false,
+      "responseModel": "zai-org/GLM-5.3-Flash",
+      "reportedModel": "zai-org/GLM-5.3-Flash",
+      "systemFingerprint": "",
+      "responseId": "01a25f6f2224b0494bac9aa1476a3338",
+      "finishReason": "stop",
+      "responseCreated": 1796897448,
+      "usage": {
+        "prompt_tokens": 733,
+        "completion_tokens": 528,
+        "total_tokens": 1261,
+        "completion_tokens_details": {
+          "reasoning_tokens": 298
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 733
+      },
+      "attempts": [
+        {
+          "responseModel": "zai-org/GLM-5.3-Flash",
+          "reportedModel": "zai-org/GLM-5.3-Flash",
+          "systemFingerprint": "",
+          "responseId": "01a25f6f2224b0494bac9aa1476a3338",
+          "finishReason": "stop",
+          "responseCreated": 1796897448,
+          "usage": {
+            "prompt_tokens": 733,
+            "completion_tokens": 528,
+            "total_tokens": 1261,
+            "completion_tokens_details": {
+              "reasoning_tokens": 298
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 733
+          },
+          "attempt": 1,
+          "querySha256": "2dd691859ff7680f60ec8eba3fd7a27a08149e09aa3f809133ddf8c660e9b5e3"
+        }
+      ],
+      "warnings": [],
+      "answer": "松开时，SW2 的 1、2 脚之间断开，R9（10kΩ 上拉电阻，1 脚接 VDD_3V3、2 脚接 RESET_N）把 RESET_N 拉到约 3.3V 高电平，U3 正常运行。按下时，SW2.1 与 SW2.2 接通，RESET_N 经 SW2 直连到 GND，被拉到约 0V 低电平，低电平有效的 U3.1 使 U3 进入复位状态。松开后 RESET_N 又经 R9 回到高电平，U3 退出复位；C8（100nF，1 脚接 RESET_N、2 脚接 GND）可平滑按键抖动造成的电压波动。SW2 连到 RESET_N 的是 1 脚，U3 连到 RESET_N 的是 1 脚（RESET_N 引脚）。",
+      "citations": [
+        "N1",
+        "N2",
+        "N3"
+      ],
+      "model": "zai-org/GLM-5.3-Flash",
+      "groundStatus": "linked",
+      "facts": {
+        "pass": true,
+        "facts": [
+          {
+            "id": "pin-pair",
+            "expected": "SW2.1 和 U3.1 同接 RESET_N",
+            "pass": true,
+            "evidence": "松开时，SW2 的 1、2 脚之间断开，R9（10kΩ 上拉电阻，1 脚接 VDD_3V3、2 脚接 RESET_N）把 RESET_N 拉到约 3.3V 高电平，U3 正常运行。按下时，SW2.1 与 SW2.2 接通，RESET_N 经 SW2 直连到 GND，被拉到约 0V 低电平，低电平有效的 U3.1 使 U3 进入复位状态。"
+          },
+          {
+            "id": "pressed-low-reset",
+            "expected": "按下把 RESET_N 拉低，U3 进入复位",
+            "pass": true,
+            "evidence": "按下时，SW2.1 与 SW2.2 接通，RESET_N 经 SW2 直连到 GND，被拉到约 0V 低电平，低电平有效的 U3.1 使 U3 进入复位状态。"
+          },
+          {
+            "id": "released-high-run",
+            "expected": "松开恢复高电平，U3 退出复位",
+            "pass": true,
+            "evidence": "松开时，SW2 的 1、2 脚之间断开，R9（10kΩ 上拉电阻，1 脚接 VDD_3V3、2 脚接 RESET_N）把 RESET_N 拉到约 3.3V 高电平，U3 正常运行。"
+          }
+        ],
+        "contradictions": [
+          {
+            "id": "wrong-pin",
+            "claim": "把 SW2.2 或非 U3.1 引脚接到 RESET_N",
+            "detected": false,
+            "evidence": null
+          }
+        ]
+      },
+      "sources": {
+        "pass": true,
+        "invalid": [],
+        "coverage": [
+          {
+            "id": "reset-line",
+            "expected": "RESET_N 网含 SW2.1、U3.1",
+            "pass": true,
+            "evidence": [
+              "N1"
+            ]
+          },
+          {
+            "id": "switch-return",
+            "expected": "GND 网含 SW2.2",
+            "pass": true,
+            "evidence": [
+              "N2"
+            ]
+          },
+          {
+            "id": "pullup",
+            "expected": "VDD_3V3 网含 R9.1",
+            "pass": true,
+            "evidence": [
+              "N3"
+            ]
+          }
+        ]
+      },
+      "pass": true,
+      "durationMs": 9303
+    },
+    {
+      "id": "reset-timing",
+      "title": "电容 C8 · 复位充放电",
+      "project": "button-rc-reset",
+      "scope": "component",
+      "selector": "C8",
+      "question": "SW2 是常开按钮。说明 C8 两端的网名。先按下 SW2 再松开，C8 分别经过哪个器件放电或充电？松开后它怎样影响 RESET_N 的电压变化？",
+      "promptSha256": "7e8ec577ac362811813f8eb792fe14d7bfe8a0e278d6936030705ad9368a5a83",
+      "netlistSha256": "7555746c1c7ee08b226b70d15341fbb35b7be92307d1acafb901d2b25b0f0500",
+      "contextSha256": "931af8840a8c84f7880cd3e625d4477442ac52a9752f208bb78a9161554b552b",
+      "truncated": false,
+      "responseModel": "zai-org/GLM-5.3-Flash",
+      "reportedModel": "zai-org/GLM-5.3-Flash",
+      "systemFingerprint": "",
+      "responseId": "01a25f6f467ea911eb2b65fff20f6fd3",
+      "finishReason": "stop",
+      "responseCreated": 1796897457,
+      "usage": {
+        "prompt_tokens": 720,
+        "completion_tokens": 973,
+        "total_tokens": 1693,
+        "completion_tokens_details": {
+          "reasoning_tokens": 716
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 720
+      },
+      "attempts": [
+        {
+          "responseModel": "zai-org/GLM-5.3-Flash",
+          "reportedModel": "zai-org/GLM-5.3-Flash",
+          "systemFingerprint": "",
+          "responseId": "01a25f6f467ea911eb2b65fff20f6fd3",
+          "finishReason": "stop",
+          "responseCreated": 1796897457,
+          "usage": {
+            "prompt_tokens": 720,
+            "completion_tokens": 973,
+            "total_tokens": 1693,
+            "completion_tokens_details": {
+              "reasoning_tokens": 716
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 720
+          },
+          "attempt": 1,
+          "querySha256": "fc09fc4a352370c4b7599af0e516965346369ebd85dc84333f7c283e47a7560a"
+        }
+      ],
+      "warnings": [],
+      "answer": "C8 的 1 脚接在 N2（RESET_N）上，2 脚接在 N1（GND）上，即电容跨在复位线与地之间。按下 SW2 时，其 1、2 脚接通，C8 上已存的电荷经 C8.1→SW2.1→SW2.2→GND→C8.2 这条回路通过按钮放电，同时 RESET_N 被直接拉到地，U3 进入低电平有效的复位。松开后 SW2 断开，VDD_3V3（N3）经 R9.1→R9.2 给 C8 充电，充电电流流过 10kΩ 的 R9。由于电容电压不能突变，刚松开时 RESET_N 仍接近 0V，随后随 C8 充电按 RC 时间常数（约 10kΩ×100nF=1ms 量级）缓慢爬升到 3.3V，使复位释放被延后，RESET_N 的上升是渐变而不是瞬间完成的。",
+      "citations": [
+        "N1",
+        "N2",
+        "N3"
+      ],
+      "model": "zai-org/GLM-5.3-Flash",
+      "groundStatus": "linked",
+      "facts": {
+        "pass": false,
+        "facts": [
+          {
+            "id": "parallel-capacitor",
+            "expected": "C8 接 RESET_N 和 GND",
+            "pass": true,
+            "evidence": "C8 的 1 脚接在 N2（RESET_N）上，2 脚接在 N1（GND）上，即电容跨在复位线与地之间。"
+          },
+          {
+            "id": "discharge-route",
+            "expected": "按下时 C8 经 SW2 到地放电",
+            "pass": false,
+            "evidence": null
+          },
+          {
+            "id": "charge-route",
+            "expected": "松开时 C8 经 R9 充电",
+            "pass": true,
+            "evidence": "松开后 SW2 断开，VDD_3V3（N3）经 R9.1→R9.2 给 C8 充电，充电电流流过 10kΩ 的 R9。由于电容电压不能突变，刚"
+          },
+          {
+            "id": "delayed-rise",
+            "expected": "松开后 RESET_N 缓慢上升",
+            "pass": true,
+            "evidence": "松开时 RESET_N 仍接近 0V，随后随 C8 充电按 RC 时间常数（约 10kΩ×100nF=1ms 量级）缓慢爬升到 3.3V，使复位释放被延后，RESET_N 的上升是渐变而不是瞬间完成的。"
+          }
+        ],
+        "contradictions": [
+          {
+            "id": "discharge-through-r9",
+            "claim": "把 R9 当作电容通过接地开关的放电路径",
+            "detected": false,
+            "evidence": null
+          }
+        ]
+      },
+      "sources": {
+        "pass": true,
+        "invalid": [],
+        "coverage": [
+          {
+            "id": "capacitor-line",
+            "expected": "RESET_N 网含 C8.1、R9.2、SW2.1",
+            "pass": true,
+            "evidence": [
+              "N2"
+            ]
+          },
+          {
+            "id": "capacitor-return",
+            "expected": "GND 网含 C8.2、SW2.2",
+            "pass": true,
+            "evidence": [
+              "N1"
+            ]
+          },
+          {
+            "id": "charge-supply",
+            "expected": "VDD_3V3 网含 R9.1",
+            "pass": true,
+            "evidence": [
+              "N3"
+            ]
+          }
+        ]
+      },
+      "pass": false,
+      "durationMs": 16658
+    },
+    {
+      "id": "reset-connections",
+      "title": "复位小板 · 供电与测试点",
+      "project": "button-rc-reset",
+      "scope": "board",
+      "question": "用几句话说明这块板。J4 的两脚分别接到哪两个电源或地网络，U3 的供电脚和 J4 的哪一脚同网？TP3 上能测到什么信号，与 U3 的哪一脚同网？请用原理图上的网名和脚号。",
+      "promptSha256": "7c24d3baec670418430aa2bde0727761af8ac3bcf458721251522cbe5383becc",
+      "netlistSha256": "7555746c1c7ee08b226b70d15341fbb35b7be92307d1acafb901d2b25b0f0500",
+      "contextSha256": "3043b0b809e9a9608c480aeecf9d4f66684a10a8013eb59f79a78c34b3003e90",
+      "truncated": false,
+      "responseModel": "zai-org/GLM-5.3-Flash",
+      "reportedModel": "zai-org/GLM-5.3-Flash",
+      "systemFingerprint": "",
+      "responseId": "01a25f6fb183bfeba19bb3cfe329f5d9",
+      "finishReason": "stop",
+      "responseCreated": 1796897485,
+      "usage": {
+        "prompt_tokens": 760,
+        "completion_tokens": 904,
+        "total_tokens": 1664,
+        "completion_tokens_details": {
+          "reasoning_tokens": 683
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 760
+      },
+      "attempts": [
+        {
+          "responseModel": "zai-org/GLM-5.3-Flash",
+          "reportedModel": "zai-org/GLM-5.3-Flash",
+          "systemFingerprint": "",
+          "responseId": "01a25f6f87b35b868cf6af9e5aa5470b",
+          "finishReason": "stop",
+          "responseCreated": 1796897474,
+          "usage": {
+            "prompt_tokens": 735,
+            "completion_tokens": 402,
+            "total_tokens": 1137,
+            "completion_tokens_details": {
+              "reasoning_tokens": 165
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 735
+          },
+          "attempt": 1,
+          "querySha256": "65824a45c728c70440d20c55d54f5021ec17060b58e99785e57816f9cf6b2907",
+          "issue": "模型返回的结论或引用格式有误。"
+        },
+        {
+          "responseModel": "zai-org/GLM-5.3-Flash",
+          "reportedModel": "zai-org/GLM-5.3-Flash",
+          "systemFingerprint": "",
+          "responseId": "01a25f6fb183bfeba19bb3cfe329f5d9",
+          "finishReason": "stop",
+          "responseCreated": 1796897485,
+          "usage": {
+            "prompt_tokens": 760,
+            "completion_tokens": 904,
+            "total_tokens": 1664,
+            "completion_tokens_details": {
+              "reasoning_tokens": 683
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 760
+          },
+          "attempt": 2,
+          "querySha256": "12969cc742040affafd10ce6095b7e7bb604a5da07160a4da58eeb831cb75faf"
+        }
+      ],
+      "warnings": [],
+      "answer": "这是一块为 U3 提供供电和复位功能的小板：J4 是两针电源输入，J4.1(3V3_IN) 接 N3 VDD_3V3，J4.2(GND) 接 N1 GND。U3 的供电脚 U3.3(VDD) 与 J4.1(3V3_IN) 同在 N3 VDD_3V3 网上，地脚 U3.2(GND) 在 N1 GND。TP3.1 在 N2 RESET_N 网上，可测到低电平有效的复位信号 RESET_N，与 U3.1(RESET_N) 同网。该信号由 R9 从 VDD_3V3 上拉为高，SW2 按下时把 RESET_N 经 N1 拉到地触发复位，C8 与 R9 组成 RC 提供上电复位延时。",
+      "citations": [
+        "N1",
+        "N2",
+        "N3"
+      ],
+      "model": "zai-org/GLM-5.3-Flash",
+      "groundStatus": "linked",
+      "facts": {
+        "pass": true,
+        "facts": [
+          {
+            "id": "header-supply",
+            "expected": "J4.1 与 U3 的供电脚同接 VDD_3V3",
+            "pass": true,
+            "evidence": "这是一块为 U3 提供供电和复位功能的小板：J4 是两针电源输入，J4.1(3V3_IN) 接 N3 VDD_3V3，J4.2(GND) 接 N1 GND。U3 的供电脚 U3.3(VDD) 与 J4.1(3V3_IN) 同在 N3 VDD_3V3 网上，地脚 U3.2(GND) 在 N1 GND。"
+          },
+          {
+            "id": "header-ground",
+            "expected": "J4.2 接 GND",
+            "pass": true,
+            "evidence": "这是一块为 U3 提供供电和复位功能的小板：J4 是两针电源输入，J4.1(3V3_IN) 接 N3 VDD_3V3，J4.2(GND) 接 N1 GND。"
+          },
+          {
+            "id": "probe-line",
+            "expected": "TP3 与 U3.1 同网，测量 RESET_N",
+            "pass": true,
+            "evidence": "U3 的供电脚 U3.3(VDD) 与 J4.1(3V3_IN) 同在 N3 VDD_3V3 网上，地脚 U3.2(GND) 在 N1 GND。TP3.1 在 N2 RESET_N 网上，可测到低电平有效的复位信号 RESET_N，与 U3.1(RESET_N) 同网。"
+          }
+        ],
+        "contradictions": [
+          {
+            "id": "swapped-header",
+            "claim": "接反 J4 的供电和地",
+            "detected": false,
+            "evidence": null
+          }
+        ]
+      },
+      "sources": {
+        "pass": true,
+        "invalid": [],
+        "coverage": [
+          {
+            "id": "header-supply",
+            "expected": "VDD_3V3 网含 J4.1、U3.3",
+            "pass": true,
+            "evidence": [
+              "N3"
+            ]
+          },
+          {
+            "id": "header-ground",
+            "expected": "GND 网含 J4.2",
+            "pass": true,
+            "evidence": [
+              "N1"
+            ]
+          },
+          {
+            "id": "probe-line",
+            "expected": "RESET_N 网含 TP3.1、U3.1",
+            "pass": true,
+            "evidence": [
+              "N2"
+            ]
+          }
+        ]
+      },
+      "pass": true,
+      "durationMs": 26431
+    }
+  ],
+  "finishedAt": "2026-12-10T10:11:40.436Z",
+  "summary": {
+    "total": 5,
+    "answered": 5,
+    "factual": 2,
+    "cited": 5,
+    "passed": 2
+  },
+  "compatibilityPass": true,
+  "pass": false,
+  "modelIdentity": {
+    "kind": "api-model-alias",
+    "weights": "not-provided",
+    "requestedModel": "zai-org/GLM-5.3-Flash",
+    "sampledAt": "2026-12-10T10:10:08.836Z",
+    "responseModels": [
+      "zai-org/GLM-5.3-Flash"
+    ],
+    "reportedModels": [
+      "zai-org/GLM-5.3-Flash"
+    ],
+    "apiModelVersions": [],
+    "systemFingerprints": [],
+    "consistentReturnedIdentifiers": true
+  }
+}

@@ -24,6 +24,12 @@ const maximumNets = 100;
 const tidy = (value: string | undefined, max = 90) => (value ?? '').replace(/[\r\n\t]+/g, ' ').trim().slice(0, max);
 const byText = (a: string, b: string) => a < b ? -1 : a > b ? 1 : 0;
 
+function diodePolarity(pin: Endpoint) {
+  const name = tidy(pin.pinName);
+  if (/^(?:A|ANODE|正极|阳极)$/i.test(name)) return 'A';
+  if (/^(?:K|CATHODE|负极|阴极)$/i.test(name)) return 'K';
+}
+
 export function makeAnalysisContext(index: CircuitIndex, scope: AnalysisScope, selector = ''): AnalysisContext {
   const component = scope === 'component' ? index.components.get(selector) ?? index.componentFor('', selector) : undefined;
   const net = scope === 'net' ? index.nets.get(selector) ?? index.netFor({ name: selector }) : undefined;
@@ -55,12 +61,12 @@ export function makeAnalysisContext(index: CircuitIndex, scope: AnalysisScope, s
   const includedParts = new Set<string>(component ? [component.id] : []);
   const priority = (pin: Endpoint) => pin.componentId === component?.id ? 0 : nearby.has(pin.componentId) ? 1 :
     index.netsFor(pin.componentId).length > 6 ? 2 : 3;
+  const pinText = (pin: Endpoint) => {
+    const owner = index.components.get(pin.componentId);
+    const name = tidy(pin.pinName);
+    return (owner ? ref(owner) : tidy(pin.componentId)) + '.' + tidy(pin.pin) + (name && name !== pin.pin ? '(' + name + ')' : '');
+  };
   for (const wire of wires) {
-    const pinText = (pin: Endpoint) => {
-      const owner = index.components.get(pin.componentId);
-      const name = tidy(pin.pinName);
-      return (owner ? ref(owner) : tidy(pin.componentId)) + '.' + tidy(pin.pin) + (name && name !== pin.pin ? '(' + name + ')' : '');
-    };
     const pins = [...wire.endpoints].sort((a, b) => priority(a) - priority(b) || byText(pinText(a), pinText(b)));
     const selected = pins.slice(0, scope === 'board' ? 55 : extra.has(wire) ? Math.max(4, pins.filter(p => nearby.has(p.componentId)).length) : 24);
     const omitted = pins.length - selected.length;
@@ -110,10 +116,21 @@ export function makeAnalysisContext(index: CircuitIndex, scope: AnalysisScope, s
       const outer = primary.find(n => n !== shared)!;
       const ledOuter = ends.find(n => n !== shared)!;
       if (!shown.has(outer) || !shown.has(ledOuter)) continue;
+      const resistorSharedPin = shared.endpoints.find(p => p.componentId === component.id)!;
+      const resistorOuterPins = outer.endpoints.filter(p => p.componentId === component.id);
+      const ledOuterPins = ledOuter.endpoints.filter(p => p.componentId === led.id);
+      if (resistorOuterPins.length !== 1 || ledOuterPins.length !== 1) continue;
       result.series = { resistor: ref(component), led: ref(led), shared: label(shared), outer: label(outer), ledOuter: label(ledOuter),
-        resistorPin: tidy(shared.endpoints.find(p => p.componentId === component.id)!.pin), ledPin: tidy(other.pin) };
-      result.anchors.push(ids.get(outer) + ' ' + label(outer) + ' — ' + ref(component) + ' — ' + ids.get(shared) + ' ' +
-        label(shared) + '（此节点仅两个引脚） — ' + ref(led) + ' — ' + ids.get(ledOuter) + ' ' + label(ledOuter));
+        resistorPin: tidy(resistorSharedPin.pin), ledPin: tidy(other.pin) };
+      const path = [ids.get(outer) + ' ' + label(outer), pinText(resistorOuterPins[0]), pinText(resistorSharedPin),
+        ids.get(shared) + ' ' + label(shared), pinText(other), pinText(ledOuterPins[0]), ids.get(ledOuter) + ' ' + label(ledOuter)];
+      const sharedPolarity = diodePolarity(other);
+      const outerPolarity = diodePolarity(ledOuterPins[0]);
+      const hasPolarity = sharedPolarity && outerPolarity && sharedPolarity !== outerPolarity;
+      if (hasPolarity && sharedPolarity === 'K') path.reverse();
+      const anchor = hasPolarity ? '按 A 到 K 排列的支路引脚：' + path.join(' → ')
+        : '此支路未标明完整极性：' + path.join(' — ');
+      if (anchor.length <= 900) result.anchors.push(anchor);
     }
   }
   // Index supply, reset and debug pins in the reverse direction for board-level reading.
@@ -164,7 +181,11 @@ export function analysisQuery(ctx: AnalysisContext, question: string): string {
     (ctx.truncated ? '此处为节选，未列出的连接不能作为断言依据。' : ''),
     '元件', ctx.components.join(' | '), '电气连接', ...ctx.nets.map(net => net.id + ' ' + net.line),
     ...(ctx.traces.length ? ['按器件整理的两端接线（斜线分隔两个引脚）', ...ctx.traces] : []),
-    ...(ctx.anchors.length ? ['按引脚索引的接线', ...ctx.anchors] : []), '用户问题', question.trim()].join('\n');
+    ...(ctx.anchors.length ? ['按引脚索引的接线', ...ctx.anchors] : []),
+    ...(ctx.series ? [
+      '核对支路的两个外端和各自所接的网络。只有在这些网络或图上已给出的控制通路中找到信号端点，才能把该信号列入点亮条件。',
+      '题目涉及不同电平、供电或装配状态时，逐个检查从供电或驱动端经灯的 A 到 K 再返回电源是否形成闭合路径、是否经过原电阻，以及 A、K 之间是否有足够的正向电压。箭头只按标明的引脚排列。',
+    ] : []), '用户问题', question.trim()].join('\n');
 }
 
 export function reviewAnalysis(ctx: AnalysisContext, answer: string, citations: string[]): string[] {
