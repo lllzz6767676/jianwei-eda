@@ -81,7 +81,14 @@ npm run preview
 
 [STM32 原理图点读 HTML](build/dist/STM32-原理图点读.html) 可以单独转发。用浏览器打开即可离线点选图纸上的元件或线路，体验三种讲解模式。要重新生成，安装 Python 3 和 PyMuPDF（`python -m pip install PyMuPDF`），再运行 `npm run share`。商城链接在联网时打开。
 
-运行 `python scripts/extract-sample.py` 可用固定版工程和 BOM 重新生成样板 JSON。`tests/fixtures/host-netlist.json` 留存 V4.1.126 导出的网表字段，用于对比原始工程的全部连接分组。宿主端可通过官方 CLI 运行 `scripts/capture-host-netlist.js`，将返回的 `value` 导出为 JSON。 [EDA CLI 文档](https://prodocs.lceda.cn/cn/api/guide/cli.html)
+运行 `python scripts/extract-sample.py` 可用固定版工程和 BOM 重新生成样板 JSON。`tests/fixtures/host-netlist.json` 留存 V4.1.126 导出的网表字段，用于对比原始工程的全部连接分组。
+
+要从实际工程重走一遍，请在专业版中打开本仓库的 `stm32.eprj3`，运行以下两行。第一行调用官方 CLI 读取该工程，第二行对刚导出的网表验收。CLI 未加入 PATH 时，给第一行加 `--eda "专业版可执行文件的完整路径"`。[EDA CLI 文档](https://prodocs.lceda.cn/cn/api/guide/cli.html)
+
+```powershell
+node scripts/export-sample.cjs --out build/model-runs/eda-live.json
+npm run examples -- --netlist build/model-runs/eda-live.json
+```
 
 运行 `node scripts/check-browser.cjs` 可用 Edge 验证桌面点击、键盘和 390 像素宽的触摸界面。脚本会在断网条件下逐一点击全部 87 个图元。其他 Chromium 浏览器可通过 `READER_BROWSER` 指定可执行文件位置。
 

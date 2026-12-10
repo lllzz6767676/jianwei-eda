@@ -25,7 +25,7 @@ async function build() {
   ]);
   const zip = new JSZip();
   for (const [entry, source] of entries) {
-    zip.file(entry, await readFile(path.join(root, source)), { date: new Date('2025-01-01T00:00:00Z') });
+    zip.file(entry, await readFile(path.join(root, source)), { date: new Date('2025-01-01T00:00:00Z'), createFolders: false });
   }
   const outputDir = path.join(root, 'build', 'dist');
   await mkdir(outputDir, { recursive: true });

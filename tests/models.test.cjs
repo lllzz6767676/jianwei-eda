@@ -48,6 +48,9 @@ test('只接受单个栏目，保留完整网表和报价来源', () => {
     assert.equal(checkCase(core, card, s, 'UNKNOWN').pass, false);
   }
   assert.equal(core.readTopic('<think>private</think>\n"PINS"'), 'PINS');
+  assert.equal(core.readTopic('"FUNCTION"[UNUSED_TOKEN_145]'), 'FUNCTION');
+  assert.equal(core.readTopic('"FIT"<|im_end|>'), 'FIT');
+  assert.equal(core.readTopic('"FIT" plus more[UNUSED_TOKEN_145]'), undefined);
   assert.equal(core.readTopic('FIT or PRICE'), undefined);
   const card = core.lookupCard(index, 'component:R14');
   assert.match(core.answerFromCard(card, 'PRICE').text, /没有可核对/);

@@ -11,3 +11,5 @@
 在本地源码仓库运行 `git log --reverse --oneline`，可以检查基线之后的实际提交。首个提交 `5cf944d` 保存现有源码，`9c36c51` 接入模型问答，`3883828` 增加协议、浏览器回归和固定权重复现。之后的验收材料包含实际运行时的权重清单、原始结果和演示视频。
 
 v1.2.0 在嘉立创 EDA V4.1.128 和 Edge 158 上验证。模型批测使用 Ollama 0.40.21 和 RTX 4060 Laptop 8 GB。开发环境为 Node.js 24.15.0、npm 11.12.1。重建分享图纸时使用 PyMuPDF 1.28.2。Windows 版 Ollama 发布包的 SHA-256 为 `fa72024c5efea1161a595d09838e045f2a100feb8ab0c01f4d5b3c9d92c64130`。[Ollama 官方校验文件](https://github.com/ollama/ollama/releases/download/v0.40.21/sha256sum.txt)
+
+复核过程中修正了 ZIP 自动创建目录时写入当前时间的问题，并适配了实测遇到的 InternLM 结束标记。交付包的哈希列在[文件校验表](checksums.txt)。从干净源码重建时，可用它逐字节对照 EDA 插件和单文件 HTML。

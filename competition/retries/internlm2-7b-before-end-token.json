@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "release": "1.2.0",
+  "implementationSha256": "2401d98fd6dd722821e31cfaa79ce2b702041bbd7d9adcf6d9c9defc85516dd9",
+  "suiteSha256": "c55056ce894bbd8723d8be5e1f1fc9c0df43f59092a2b1d44d1d753e797efbb8",
+  "netlistSha256": "c6ec380f40e6bca98ad3c984f1a36093bcb3991e2f1e94d68fbab60b0e605497",
+  "startedAt": "2026-12-10T07:45:09.168Z",
+  "provider": "ollama",
+  "protocol": "ollama",
+  "vendor": "Shanghai AI Laboratory",
+  "model": "internlm2:7b",
+  "modelName": "internlm2:7b",
+  "revision": "5050e36678abc59da7cfdfd29744f2c45acf3ca21e58c106220e84ba06d36747",
+  "digest": "5050e36678abc59da7cfdfd29744f2c45acf3ca21e58c106220e84ba06d36747",
+  "runtime": "Ollama 0.40.21",
+  "parameters": "7.7B",
+  "quantization": "Q4_0",
+  "cases": [
+    {
+      "id": "indicator",
+      "select": "component:R14",
+      "question": "如果产品上用不到这盏小灯，这颗电阻也可以空着不焊吗？",
+      "expected": "FIT",
+      "contains": [
+        "LED1",
+        "R14",
+        "一起留空",
+        "PC13"
+      ],
+      "promptSha256": "198ff571f150aa8834f4f47e6b2e9dda9e99cf6416dacf1524ec3761ad4ad0d6",
+      "pass": false,
+      "error": "模型没有返回约定的资料栏目。"
+    },
+    {
+      "id": "reset",
+      "select": "net:NRST",
+      "question": "复位按钮和芯片分别是第几脚接到这根线上？",
+      "expected": "PINS",
+      "contains": [
+        "SW1 · 2",
+        "U1 · 7/NRST",
+        "R15 · 1",
+        "C5 · 2"
+      ],
+      "promptSha256": "1a2af7830f5142c83409425862df777a6540c2678c4e3562290a91bc7771510e",
+      "pass": false,
+      "error": "模型没有返回约定的资料栏目。"
+    },
+    {
+      "id": "supply",
+      "select": "component:C6",
+      "question": "这颗电容是怎样帮助芯片稳定供电的？",
+      "expected": "FUNCTION",
+      "contains": [
+        "3V3",
+        "GND",
+        "U1",
+        "旁路"
+      ],
+      "promptSha256": "a3d90d7d68399fbb4b4281048c22196286c804461199ea77365ec9cdaae6d14d",
+      "pass": false,
+      "error": "模型没有返回约定的资料栏目。"
+    }
+  ],
+  "command": [
+    "node",
+    "scripts/model.cjs",
+    "verify",
+    "--provider",
+    "ollama",
+    "--model",
+    "internlm2:7b",
+    "--vendor",
+    "Shanghai AI Laboratory"
+  ],
+  "finishedAt": "2026-12-10T07:45:43.316Z",
+  "pass": false
+}

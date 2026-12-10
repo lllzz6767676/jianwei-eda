@@ -1,8 +1,10 @@
 // Run via the official lceda-pro invoke --code-file command with the sample project open.
-const [page] = await eda.dmt_Schematic.getAllSchematicPagesInfo();
-const tab = await eda.dmt_EditorControl.openDocument(page.uuid);
-if (!await eda.dmt_EditorControl.waitForDocumentReady(tab)) {
-  throw new Error('样板原理图未就绪');
+const current = await eda.dmt_Schematic.getCurrentSchematicPageInfo();
+if (!current?.uuid) {
+  const [page] = await eda.dmt_Schematic.getAllSchematicPagesInfo();
+  if (!page?.uuid) throw new Error('请先打开 STM32 样板的 P1 图页');
+  const tab = await eda.dmt_EditorControl.openDocument(page.uuid);
+  if (!await eda.dmt_EditorControl.waitForDocumentReady(tab)) throw new Error('样板原理图未就绪');
 }
 
 const file = await eda.sch_ManufactureData.getNetlistFile('stm32', 'JLCEDA');

@@ -54,3 +54,9 @@ python scripts/restore-model.py competition/runs/qwen2_5-1_5b.json --cache "./bu
 ```
 
 在启动 Ollama 服务的终端将 `OLLAMA_MODELS` 指向该目录，再运行报告内的验证命令。清单能核验版本，权重下载取决于上游是否仍提供对应文件。
+
+### 两次故障的复核记录
+
+在一轮加载模型时，Gemma 3 4B 的第一题收到 HTTP 500。保留该轮原始报告后，重新执行了全部三题。另一轮诊断发现，InternLM2.5 7B 在合法栏目之后附带了聊天模板的结束标记。解析器现在可剥离该标记，再严格校验整个栏目。附带其他说明或多个栏目的回答依然会报错。早期记录保留下来供追溯，最终表格统一使用当前源码的推理结果。[服务异常原件](retries/gemma3-4b-http500.json) · [兼容修复前的原件](retries/internlm2-7b-before-end-token.json)
+
+补测中的两份社区 GGUF 均记录了开发方和量化来源。SmolLM3 的权重由 Hugging Face 发布，量化来自 ggml-org；MiniCPM4 的权重由 OpenBMB／面壁智能发布，Q8_0 量化来自 mradermacher。同一份量化模型只归属一个开发方。[SmolLM3 固定量化版本](https://huggingface.co/ggml-org/SmolLM3-3B-GGUF/tree/4965cb60b150737b68a0408c36aeefb65078f894) · [MiniCPM4 量化来源](https://huggingface.co/mradermacher/MiniCPM4-0.5B-GGUF)
