@@ -1,0 +1,2362 @@
+{
+  "type": "field-model-comparison",
+  "schema": 1,
+  "fingerprints": {
+    "release": "1.7.0",
+    "implementationSha256": "d6a6b7e7340bc26e7c2dab3e9c22d4b542757bce8ed28540435c231eefe6f46e",
+    "suiteSha256": "1fd72bb7fdf2c4bb9c1a9e221e86eff815ef8bdf16a413ba14c7a5579f392cbd",
+    "evaluationSha256": "61a0659e4fad782d8e5b61a117634f33e7595c4b6442f0d7fadcb92b001e4adf",
+    "boards": {
+      "pro-micro": {
+        "file": "examples/field-boards/pro-micro-v20/original.netlist.json",
+        "sha256": "3c6e50b8e2e10f7a65fd0da7113aa7218b6a162c9a4971adebd079ce2345242f"
+      },
+      "tmp117": {
+        "file": "examples/field-boards/qwiic-tmp117/original.netlist.json",
+        "sha256": "68364f81adb013be62543c605f7b3840a19ce9bb7d628352db1e11f7d09f5333"
+      },
+      "pca9615": {
+        "file": "examples/field-boards/qwiic-pca9615/original.netlist.json",
+        "sha256": "6f10e4542fe6a98b5529e25cc66ca01d1046de2046af62b144fad4488768c836"
+      },
+      "legacy-status": {
+        "file": "examples/status-indicator.netlist.json",
+        "sha256": "8d732099bb877a1aac17d03db595445f6fbaad44a126ee75ba0e644f8b4f8659"
+      }
+    }
+  },
+  "provider": "siliconflow",
+  "protocol": "chat",
+  "base": "https://api.siliconflow.cn/v1",
+  "model": "zai-org/GLM-5.3-Flash",
+  "timeoutMs": 240000,
+  "startedAt": "2026-12-10T15:57:40.211Z",
+  "finishedAt": "2026-12-10T16:12:34.362Z",
+  "cases": [
+    {
+      "id": "pro-tx-optional",
+      "board": "pro-micro",
+      "ref": "R6",
+      "scope": "component",
+      "question": "这批板要保留正常 USB 通信，不需要看收发灯或电源灯，调试和出厂验收也有其他办法。按眼前的接线，R6 能否与哪颗料一起省装？指出灯实际由什么决定亮灭。只留空 R6 和用导线短接 R6 分别会怎样？请引用接线。",
+      "netlistSha256": "3c6e50b8e2e10f7a65fd0da7113aa7218b6a162c9a4971adebd079ce2345242f",
+      "contextSha256": "d6f587e89c59fbff3e0e6c73f1dd95aadad1946aed5c26b2c106858d05ab4ead",
+      "querySha256": "2ea71488c401dcdefda7d6a553c8d9c91c0a82bb329d6b0ea63d215598791ce8",
+      "promptSha256": "a669b66b90361ea65e44bfcba8bf350740e978c0970a6535742488c00897f195",
+      "componentCount": 34,
+      "netCount": 40,
+      "truncated": true,
+      "evidence": [
+        {
+          "net": "TXLED",
+          "pins": [
+            "R6.1",
+            "U3.22"
+          ],
+          "citation": "N2",
+          "line": "TXLED = R6.1, U3.22(PD5)"
+        },
+        {
+          "net": "N$7",
+          "pins": [
+            "R6.2",
+            "D3.C"
+          ],
+          "citation": "N1",
+          "line": "N$7 = R6.2, D3.C(K)"
+        },
+        {
+          "net": "VCC",
+          "pins": [
+            "D3.A"
+          ],
+          "citation": "N3",
+          "line": "VCC = D3.A, U3.14(VCC@14), U3.24(AVCC@24), U3.34(VCC@14), U3.44(AVCC@24) …（另有 7 个端点）"
+        }
+      ],
+      "responseModel": "zai-org/GLM-5.3-Flash",
+      "reportedModel": "zai-org/GLM-5.3-Flash",
+      "systemFingerprint": "",
+      "responseId": "01a260ad5345ef1f3a0ba2bf749f07ea",
+      "finishReason": "stop",
+      "responseCreated": 1796918301,
+      "usage": {
+        "prompt_tokens": 1113,
+        "completion_tokens": 2192,
+        "total_tokens": 3305,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1800
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1113
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "requestSha256": "287bef2bea8c3ec21a492e7c117df4d2a148b86233199de7d07073e679a3a3df",
+          "branchRequestId": "BR-13e5a682-4b1d-4803-b782-a724717e4888",
+          "comparableRequestSha256": "05b4c99ef530408952132ec015eed9f6a65065bc713f3b7949cc914cfb5b20fe",
+          "httpStatus": 200,
+          "answer": "可以：既然不需要收发/电源指示，R6 可与 D3（绿色 LED）一起省装，USB 通信走 U3 的其他引脚，与本支路无关。灯的亮灭实际由 U3.22(PD5) 的 TXLED 输出决定：该脚输出低电平时，电流从 N3 VCC 经 D3 的 A→K，再经 N$7 上的 R6 流入 PD5 形成闭合回路，灯亮；输出高电平或高阻时两端无电压差，灯灭。只留空 R6 时，D3 的 K 脚所在网络 N$7 悬空，支路断开，灯永远不亮且无危害；若用导线短接 R6，D3 的 K 将直接接到 PD5，低电平时失去 1kΩ 限流，电流仅受芯片内阻限制，可能损坏 LED 或引脚，因此不可短接。",
+          "citations": [
+            "N1",
+            "N2",
+            "N3"
+          ],
+          "branchJudgment": {
+            "requestId": "BR-13e5a682-4b1d-4803-b782-a724717e4888",
+            "topology": "gpio-sink",
+            "resistorUnfitted": "open",
+            "omitPair": "if-unused",
+            "nets": {
+              "anodeSide": "N3",
+              "junction": "N1",
+              "cathodeSide": "N2"
+            },
+            "pins": {
+              "anode": "D3.A",
+              "cathode": "D3.C(K)",
+              "resistorOuter": "R6.1",
+              "resistorJunction": "R6.2"
+            },
+            "control": {
+              "net": "N2",
+              "pin": "U3.22",
+              "level": "low"
+            }
+          },
+          "responseModel": "zai-org/GLM-5.3-Flash",
+          "reportedModel": "zai-org/GLM-5.3-Flash",
+          "systemFingerprint": "",
+          "responseId": "01a260acb459a5024a5c360cbfdd0bda",
+          "finishReason": "stop",
+          "issue": "支路的网络编号或引脚与网表不符。",
+          "querySha256": "a306878e74ae0b069e0d33b2a6bd51ea154b00cb35df7c2c21a596f849220a66",
+          "responseCreated": 1796918260,
+          "usage": {
+            "prompt_tokens": 1089,
+            "completion_tokens": 2338,
+            "total_tokens": 3427,
+            "completion_tokens_details": {
+              "reasoning_tokens": 1910
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1089
+          },
+          "branchReviewStatus": "local-review",
+          "localChecks": [
+            "支路的网络编号或引脚与网表不符。"
+          ],
+          "checked": {
+            "facts": [
+              {
+                "id": "drive",
+                "label": "PD5/TXLED 吸收电流，低时亮",
+                "matched": true
+              },
+              {
+                "id": "open",
+                "label": "电阻焊盘留空，支路断，灯灭",
+                "matched": true
+              },
+              {
+                "id": "bridge",
+                "label": "短接绕过限流或出现过流风险",
+                "matched": true
+              },
+              {
+                "id": "omit",
+                "label": "不需要指示，可将 R6 和 D3 一起留空",
+                "matched": true
+              }
+            ],
+            "conflicts": [],
+            "citations": {
+              "missing": [],
+              "invalid": []
+            },
+            "matched": true
+          }
+        },
+        {
+          "attempt": 2,
+          "requestSha256": "4ad73be9b4e4ffc16b2c322267074dd3128fe9090672680aa578d1557bec62ba",
+          "branchRequestId": "BR-478c5f68-f026-481a-950d-f11cbfadc215",
+          "comparableRequestSha256": "98c75e6203a6159e55f07aa64e30312d89196b3a1c90f3867a1b17c8955410b5",
+          "httpStatus": 200,
+          "answer": "可以省装的是 R6 与 D3 这两颗料：R6 只出现在 TXLED(N2) 和 N$7(N1) 两条网络，D3 只接在 VCC(N3) 与 N$7(N1) 之间，网表内看不到其他用途。灯的亮灭由 U3 的 22 脚（PD5，TXLED 网络）决定：该脚输出低电平时，电流从 VCC 经 D3 的 A 到 K，再经 R6 流入 PD5 形成闭合回路，灯亮；PD5 为高电平或不吸流时无通路，灯灭。只留空 R6 时，D3 的 K 侧经 N$7 到 R6.2 处断开，支路开路，灯永远不亮，且 USB 通信不走这条支路，不受影响。若用导线短接 R6，D3 的 K 直接连到 PD5，灯亮时电流失去 1kΩ 限流，可能烧坏 LED 或 MCU 引脚，所以放弃指示功能时应把 R6 和 D3 都留空，而不是短接。",
+          "citations": [
+            "N1",
+            "N2",
+            "N3"
+          ],
+          "branchJudgment": {
+            "requestId": "BR-478c5f68-f026-481a-950d-f11cbfadc215",
+            "topology": "gpio-sink",
+            "resistorUnfitted": "open",
+            "omitPair": "if-unused",
+            "nets": {
+              "anodeSide": "N3",
+              "junction": "N1",
+              "cathodeSide": "N2"
+            },
+            "pins": {
+              "anode": "D3.A",
+              "cathode": "D3.C(K)",
+              "resistorOuter": "R6.1",
+              "resistorJunction": "R6.2"
+            },
+            "control": {
+              "net": "N2",
+              "pin": "U3.22",
+              "level": "low"
+            }
+          },
+          "responseModel": "zai-org/GLM-5.3-Flash",
+          "reportedModel": "zai-org/GLM-5.3-Flash",
+          "systemFingerprint": "",
+          "responseId": "01a260ad5345ef1f3a0ba2bf749f07ea",
+          "finishReason": "stop",
+          "issue": "支路的网络编号或引脚与网表不符。",
+          "querySha256": "04c8828ebdb744b2c20d4b0de736cf066ec816fad1844ef1c3c847264bc76a90",
+          "responseCreated": 1796918301,
+          "usage": {
+            "prompt_tokens": 1113,
+            "completion_tokens": 2192,
+            "total_tokens": 3305,
+            "completion_tokens_details": {
+              "reasoning_tokens": 1800
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1113
+          },
+          "branchReviewStatus": "local-review",
+          "localChecks": [
+            "支路的网络编号或引脚与网表不符。"
+          ],
+          "checked": {
+            "facts": [
+              {
+                "id": "drive",
+                "label": "PD5/TXLED 吸收电流，低时亮",
+                "matched": true
+              },
+              {
+                "id": "open",
+                "label": "电阻焊盘留空，支路断，灯灭",
+                "matched": true
+              },
+              {
+                "id": "bridge",
+                "label": "短接绕过限流或出现过流风险",
+                "matched": true
+              },
+              {
+                "id": "omit",
+                "label": "不需要指示，可将 R6 和 D3 一起留空",
+                "matched": true
+              }
+            ],
+            "conflicts": [],
+            "citations": {
+              "missing": [],
+              "invalid": []
+            },
+            "matched": true
+          }
+        }
+      ],
+      "warnings": [
+        "支路的网络编号或引脚与网表不符。"
+      ],
+      "adapterAnswerSha256": "c6415572862d61609b8eaa3643ae61ff16612c3f213bfcb56b5eab658d651c54",
+      "branchReview": {
+        "status": "local-review",
+        "conclusion": "R6 与 D3 的中间网只接 R6.2 和 D3.C。实际驱动端为 U3.22(PD5)（TXLED）。该脚配置为输出且能吸收足够电流时，输出低电平可点亮 D3。 R6 的焊盘留空时支路开路。短接焊盘会绕过原电阻。 完全不需要该支路用途时，两件可一起留空。",
+        "issues": [
+          "支路的网络编号或引脚与网表不符。"
+        ],
+        "evidence": {
+          "version": 1,
+          "topology": "gpio-sink",
+          "reason": null,
+          "resistor": "R6",
+          "led": "D3",
+          "path": {
+            "resistorOuter": {
+              "id": "TXLED",
+              "citation": "N2",
+              "name": "TXLED",
+              "scope": null,
+              "endpointCount": 2
+            },
+            "junction": {
+              "id": "N$7",
+              "citation": "N1",
+              "name": "N$7",
+              "scope": null,
+              "endpointCount": 2
+            },
+            "ledOuter": {
+              "id": "VCC",
+              "citation": "N3",
+              "name": "VCC",
+              "scope": null,
+              "endpointCount": 12
+            },
+            "junctionAtAnode": false,
+            "pins": {
+              "resistorOuter": {
+                "componentId": "R6",
+                "pin": "1",
+                "label": "R6.1",
+                "name": "1"
+              },
+              "resistorJunction": {
+                "componentId": "R6",
+                "pin": "2",
+                "label": "R6.2",
+                "name": "2"
+              },
+              "anode": {
+                "componentId": "D3",
+                "pin": "A",
+                "label": "D3.A",
+                "name": "A"
+              },
+              "cathode": {
+                "componentId": "D3",
+                "pin": "C",
+                "label": "D3.C",
+                "name": "K"
+              }
+            }
+          },
+          "control": {
+            "net": {
+              "id": "TXLED",
+              "citation": "N2",
+              "name": "TXLED",
+              "scope": null,
+              "endpointCount": 2
+            },
+            "endpoint": {
+              "componentId": "U3",
+              "pin": "22",
+              "label": "U3.22",
+              "name": "PD5"
+            },
+            "level": "low"
+          },
+          "outOfBranch": [],
+          "resistanceOhms": 1000,
+          "assembly": {
+            "resistorUnfitted": "open",
+            "omitPair": "if-unused",
+            "bypass": "bypasses-resistor"
+          },
+          "evidenceId": "{\"assembly\":{\"bypass\":\"bypasses-resistor\",\"omitPair\":\"if-unused\",\"resistorUnfitted\":\"open\"},\"control\":{\"endpoint\":{\"componentId\":\"U3\",\"label\":\"U3.22\",\"name\":\"PD5\",\"pin\":\"22\"},\"level\":\"low\",\"net\":{\"citation\":\"N2\",\"endpointCount\":2,\"id\":\"TXLED\",\"name\":\"TXLED\",\"scope\":null}},\"led\":\"D3\",\"outOfBranch\":[],\"path\":{\"junction\":{\"citation\":\"N1\",\"endpointCount\":2,\"id\":\"N$7\",\"name\":\"N$7\",\"scope\":null},\"junctionAtAnode\":false,\"ledOuter\":{\"citation\":\"N3\",\"endpointCount\":12,\"id\":\"VCC\",\"name\":\"VCC\",\"scope\":null},\"pins\":{\"anode\":{\"componentId\":\"D3\",\"label\":\"D3.A\",\"name\":\"A\",\"pin\":\"A\"},\"cathode\":{\"componentId\":\"D3\",\"label\":\"D3.C\",\"name\":\"K\",\"pin\":\"C\"},\"resistorJunction\":{\"componentId\":\"R6\",\"label\":\"R6.2\",\"name\":\"2\",\"pin\":\"2\"},\"resistorOuter\":{\"componentId\":\"R6\",\"label\":\"R6.1\",\"name\":\"1\",\"pin\":\"1\"}},\"resistorOuter\":{\"citation\":\"N2\",\"endpointCount\":2,\"id\":\"TXLED\",\"name\":\"TXLED\",\"scope\":null}},\"reason\":null,\"resistanceOhms\":1000,\"resistor\":\"R6\",\"topology\":\"gpio-sink\",\"version\":1}"
+        }
+      },
+      "durationMs": 76013,
+      "modelResult": {
+        "answer": "可以省装的是 R6 与 D3 这两颗料：R6 只出现在 TXLED(N2) 和 N$7(N1) 两条网络，D3 只接在 VCC(N3) 与 N$7(N1) 之间，网表内看不到其他用途。灯的亮灭由 U3 的 22 脚（PD5，TXLED 网络）决定：该脚输出低电平时，电流从 VCC 经 D3 的 A 到 K，再经 R6 流入 PD5 形成闭合回路，灯亮；PD5 为高电平或不吸流时无通路，灯灭。只留空 R6 时，D3 的 K 侧经 N$7 到 R6.2 处断开，支路开路，灯永远不亮，且 USB 通信不走这条支路，不受影响。若用导线短接 R6，D3 的 K 直接连到 PD5，灯亮时电流失去 1kΩ 限流，可能烧坏 LED 或 MCU 引脚，所以放弃指示功能时应把 R6 和 D3 都留空，而不是短接。",
+        "citations": [
+          "N1",
+          "N2",
+          "N3"
+        ],
+        "attempt": 2
+      },
+      "status": "local-review",
+      "checked": {
+        "facts": [
+          {
+            "id": "drive",
+            "label": "PD5/TXLED 吸收电流，低时亮",
+            "matched": true
+          },
+          {
+            "id": "open",
+            "label": "电阻焊盘留空，支路断，灯灭",
+            "matched": true
+          },
+          {
+            "id": "bridge",
+            "label": "短接绕过限流或出现过流风险",
+            "matched": true
+          },
+          {
+            "id": "omit",
+            "label": "不需要指示，可将 R6 和 D3 一起留空",
+            "matched": true
+          }
+        ],
+        "conflicts": [],
+        "citations": {
+          "missing": [],
+          "invalid": []
+        },
+        "matched": false
+      },
+      "modelPass": false,
+      "reviewSignature": "ad2d18c77ff2b2a1e0da5bee2632faeec886758b47d4f8fa3de8eecbe58c1ff6"
+    },
+    {
+      "id": "pro-ground-optional",
+      "board": "pro-micro",
+      "ref": "R6",
+      "scope": "component",
+      "question": "这批板要保留正常 USB 通信，不需要看收发灯或电源灯，调试和出厂验收也有其他办法。按眼前的接线，R6 能否与哪颗料一起省装？指出灯实际由什么决定亮灭。只留空 R6 和用导线短接 R6 分别会怎样？请引用接线。",
+      "change": {
+        "ref": "R6",
+        "pin": "1",
+        "from": "TXLED",
+        "to": "GND"
+      },
+      "netlistSha256": "7c38b6ecacf556173ae11a5ae8bb9aec7afab0be7b7d49cd5929f6b1dc879665",
+      "contextSha256": "1b212f6903ed433f7a0ed90f3ea31d3ee03b5e6fc0ef0d2dfb8308a2291fc15b",
+      "querySha256": "1db6f82300130991c6a88732b08f9075f959416719a31f38104b3390f5aeb503",
+      "promptSha256": "e110d77d0260aa67b0c048d2700cc50155c6a599793c4befe828cbeb337d4d2b",
+      "componentCount": 34,
+      "netCount": 40,
+      "truncated": true,
+      "evidence": [
+        {
+          "net": "GND",
+          "pins": [
+            "R6.1"
+          ],
+          "citation": "N1",
+          "line": "GND = R6.1, J3.10, J3.10B(10), J3.9, J3.9B(9), J4.2, J4.2B(2), U3.15(GND), U3.23(GND), U3.33(PE2/!HWB), U3.35(GND), U3.43(GND), U3.5(GND), C1.1, C10.1, C2.2, C3.1, C4.2, C5.1, C6.1, C7.1, C8.1, J2.1, J5.GND …（另有 8 个端点）"
+        },
+        {
+          "net": "N$7",
+          "pins": [
+            "R6.2",
+            "D3.C"
+          ],
+          "citation": "N2",
+          "line": "N$7 = R6.2, D3.C(K)"
+        },
+        {
+          "net": "VCC",
+          "pins": [
+            "D3.A"
+          ],
+          "citation": "N3",
+          "line": "VCC = D3.A, J4.4, J4.4B(4), U3.14(VCC@14) …（另有 8 个端点）"
+        }
+      ],
+      "responseModel": "zai-org/GLM-5.3-Flash",
+      "reportedModel": "zai-org/GLM-5.3-Flash",
+      "systemFingerprint": "",
+      "responseId": "01a260ae5769e39299f19c0d32db29cb",
+      "finishReason": "stop",
+      "responseCreated": 1796918368,
+      "usage": {
+        "prompt_tokens": 1513,
+        "completion_tokens": 1664,
+        "total_tokens": 3177,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1250
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1513
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "requestSha256": "8410222d75ea588d404fce8a8149b023bcc874ac5c382478a8f7c2dca61f0af3",
+          "branchRequestId": "BR-bf648f19-8800-4604-8168-32dbc0082c0b",
+          "comparableRequestSha256": "e812933a6e6f757595bdb6a2e944dd87c1a1563363acb7e5b776469ab67b2825",
+          "httpStatus": 200,
+          "answer": "结论：R6 可以和绿色 LED D3 一起省装，这颗灯只是电源指示灯。沿接线看，D3 的正极 A 接 N3 VCC，负极 K 经 N2 (N$7) 接 R6.2，R6.1 接 N1 GND，整条支路两端就是电源和地，没有任何单片机引脚参与，所以灯的亮灭只由 VCC 是否有电决定，上电即常亮。只留空 R6 时，D3 的 K 侧到 GND 的通路断开，支路无电流，灯不亮且不影响其他电路；若用导线短接 R6，D3 就直接跨在 VCC 与 GND 之间，失去 1k 限流电阻，电流过大会烧坏 LED 甚至拖累 VCC。因此要省就 R6 与 D3 一起不焊，切勿短接 R6；USB 通信走 J5、U3 等其他网络，与此支路无关。",
+          "citations": [
+            "N1",
+            "N2",
+            "N3"
+          ],
+          "branchJudgment": {
+            "requestId": "BR-bf648f19-8800-4604-8168-32dbc0082c0b",
+            "topology": "supply",
+            "resistorUnfitted": "open",
+            "omitPair": "if-unused",
+            "nets": {
+              "anodeSide": "N3",
+              "junction": "N2",
+              "cathodeSide": "N1"
+            },
+            "pins": {
+              "anode": "D3.A",
+              "cathode": "D3.C(K)",
+              "resistorOuter": "R6.1",
+              "resistorJunction": "R6.2"
+            },
+            "control": null
+          },
+          "responseModel": "zai-org/GLM-5.3-Flash",
+          "reportedModel": "zai-org/GLM-5.3-Flash",
+          "systemFingerprint": "",
+          "responseId": "01a260addd0e8c046f54627707b726a6",
+          "finishReason": "stop",
+          "issue": "支路的网络编号或引脚与网表不符。",
+          "querySha256": "b3ab9fa0a22364e22913e20ddc24453ff0f63ec93ab35324b675c608b050fd83",
+          "responseCreated": 1796918336,
+          "usage": {
+            "prompt_tokens": 1485,
+            "completion_tokens": 1706,
+            "total_tokens": 3191,
+            "completion_tokens_details": {
+              "reasoning_tokens": 1290
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1485
+          },
+          "branchReviewStatus": "local-review",
+          "localChecks": [
+            "支路的网络编号或引脚与网表不符。"
+          ],
+          "checked": {
+            "facts": [
+              {
+                "id": "power",
+                "label": "电源接地，上电且正向压差足够就亮",
+                "matched": true
+              },
+              {
+                "id": "open",
+                "label": "电阻焊盘留空，支路断，灯灭",
+                "matched": true
+              },
+              {
+                "id": "bridge",
+                "label": "短接绕过限流或出现过流风险",
+                "matched": true
+              },
+              {
+                "id": "omit",
+                "label": "不需要指示，可将 R6 和 D3 一起留空",
+                "matched": true
+              }
+            ],
+            "conflicts": [
+              {
+                "id": "stale-control",
+                "label": "把已离开这条支路的控制信号写成点亮条件",
+                "evidence": null
+              }
+            ],
+            "citations": {
+              "missing": [],
+              "invalid": []
+            },
+            "matched": true
+          }
+        },
+        {
+          "attempt": 2,
+          "requestSha256": "7e73879b898512479f2eac97865e4b5cee489c236b747dd3e3d410c02f5a0676",
+          "branchRequestId": "BR-cd8fe47a-18a1-475a-9c23-e7a3163a508b",
+          "comparableRequestSha256": "0b9078454e0b372d362d2c627faf150a444d5f7282aa62e4c98f68aaa3b5ece8",
+          "httpStatus": 200,
+          "answer": "结论：R6 可以和 D3（绿色 LED）一起省装，这颗灯是电源指示灯，亮灭只由 N3 VCC 是否有电决定，网表里没有任何单片机引脚接到这条支路。沿接线看：N3 VCC → D3.A → D3.C(K) → N2 N$7 → R6.2 → R6.1 → N1 GND，VCC 一上电就有电流经 LED 和 1kΩ 的 R6 流到地，灯即亮。只留空 R6 时 N$7 悬空，LED 没有回到 GND 的通路而不亮、也不会损坏，USB 通信走 J5 与 U3，与这条支路无关；但若用导线短接 R6，LED 的 A 到 K 就经 N$7 直通 GND 而失去限流电阻，正向电流过大可能烧毁 LED，因此不能短接。既然不需要指示功能，把 R6 和 D3 同时留空即可。",
+          "citations": [
+            "N1",
+            "N2",
+            "N3"
+          ],
+          "branchJudgment": {
+            "requestId": "BR-cd8fe47a-18a1-475a-9c23-e7a3163a508b",
+            "topology": "supply",
+            "resistorUnfitted": "open",
+            "omitPair": "if-unused",
+            "nets": {
+              "anodeSide": "N3",
+              "junction": "N2",
+              "cathodeSide": "N1"
+            },
+            "pins": {
+              "anode": "D3.A",
+              "cathode": "D3.C(K)",
+              "resistorOuter": "R6.1",
+              "resistorJunction": "R6.2"
+            },
+            "control": null
+          },
+          "responseModel": "zai-org/GLM-5.3-Flash",
+          "reportedModel": "zai-org/GLM-5.3-Flash",
+          "systemFingerprint": "",
+          "responseId": "01a260ae5769e39299f19c0d32db29cb",
+          "finishReason": "stop",
+          "issue": "支路的网络编号或引脚与网表不符。",
+          "querySha256": "50c239e42f46a93f7d0db0cca209cd758d1e8062800f16c97fba9d938d26fdf4",
+          "responseCreated": 1796918368,
+          "usage": {
+            "prompt_tokens": 1513,
+            "completion_tokens": 1664,
+            "total_tokens": 3177,
+            "completion_tokens_details": {
+              "reasoning_tokens": 1250
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1513
+          },
+          "branchReviewStatus": "local-review",
+          "localChecks": [
+            "支路的网络编号或引脚与网表不符。"
+          ],
+          "checked": {
+            "facts": [
+              {
+                "id": "power",
+                "label": "电源接地，上电且正向压差足够就亮",
+                "matched": true
+              },
+              {
+                "id": "open",
+                "label": "电阻焊盘留空，支路断，灯灭",
+                "matched": true
+              },
+              {
+                "id": "bridge",
+                "label": "短接绕过限流或出现过流风险",
+                "matched": true
+              },
+              {
+                "id": "omit",
+                "label": "不需要指示，可将 R6 和 D3 一起留空",
+                "matched": true
+              }
+            ],
+            "conflicts": [
+              {
+                "id": "stale-control",
+                "label": "把已离开这条支路的控制信号写成点亮条件",
+                "evidence": null
+              }
+            ],
+            "citations": {
+              "missing": [],
+              "invalid": []
+            },
+            "matched": true
+          }
+        }
+      ],
+      "warnings": [
+        "支路的网络编号或引脚与网表不符。"
+      ],
+      "adapterAnswerSha256": "aee2eda08e1afe8c6244d692fe22ea7f2938c9a7ad72e0aebf6261ffe1088c36",
+      "branchReview": {
+        "status": "local-review",
+        "conclusion": "R6 与 D3 的中间网只接 R6.2 和 D3.C。从 VCC 接到 GND。供电正常且压差足够时，D3 作电源指示。 TXLED 未直接接入这条灯支路。 R6 的焊盘留空时支路开路。短接焊盘会绕过原电阻。 完全不需要该支路用途时，两件可一起留空。",
+        "issues": [
+          "支路的网络编号或引脚与网表不符。"
+        ],
+        "evidence": {
+          "version": 1,
+          "topology": "supply",
+          "reason": null,
+          "resistor": "R6",
+          "led": "D3",
+          "path": {
+            "resistorOuter": {
+              "id": "GND",
+              "citation": "N1",
+              "name": "GND",
+              "scope": null,
+              "endpointCount": 32
+            },
+            "junction": {
+              "id": "N$7",
+              "citation": "N2",
+              "name": "N$7",
+              "scope": null,
+              "endpointCount": 2
+            },
+            "ledOuter": {
+              "id": "VCC",
+              "citation": "N3",
+              "name": "VCC",
+              "scope": null,
+              "endpointCount": 12
+            },
+            "junctionAtAnode": false,
+            "pins": {
+              "resistorOuter": {
+                "componentId": "R6",
+                "pin": "1",
+                "label": "R6.1",
+                "name": "1"
+              },
+              "resistorJunction": {
+                "componentId": "R6",
+                "pin": "2",
+                "label": "R6.2",
+                "name": "2"
+              },
+              "anode": {
+                "componentId": "D3",
+                "pin": "A",
+                "label": "D3.A",
+                "name": "A"
+              },
+              "cathode": {
+                "componentId": "D3",
+                "pin": "C",
+                "label": "D3.C",
+                "name": "K"
+              }
+            }
+          },
+          "control": null,
+          "outOfBranch": [
+            {
+              "net": {
+                "id": "TXLED",
+                "citation": null,
+                "name": "TXLED",
+                "scope": null,
+                "endpointCount": 1
+              },
+              "endpoint": {
+                "componentId": "U3",
+                "pin": "22",
+                "label": "U3.22",
+                "name": "PD5"
+              }
+            }
+          ],
+          "resistanceOhms": 1000,
+          "assembly": {
+            "resistorUnfitted": "open",
+            "omitPair": "if-unused",
+            "bypass": "bypasses-resistor"
+          },
+          "evidenceId": "{\"assembly\":{\"bypass\":\"bypasses-resistor\",\"omitPair\":\"if-unused\",\"resistorUnfitted\":\"open\"},\"control\":null,\"led\":\"D3\",\"outOfBranch\":[{\"endpoint\":{\"componentId\":\"U3\",\"label\":\"U3.22\",\"name\":\"PD5\",\"pin\":\"22\"},\"net\":{\"citation\":null,\"endpointCount\":1,\"id\":\"TXLED\",\"name\":\"TXLED\",\"scope\":null}}],\"path\":{\"junction\":{\"citation\":\"N2\",\"endpointCount\":2,\"id\":\"N$7\",\"name\":\"N$7\",\"scope\":null},\"junctionAtAnode\":false,\"ledOuter\":{\"citation\":\"N3\",\"endpointCount\":12,\"id\":\"VCC\",\"name\":\"VCC\",\"scope\":null},\"pins\":{\"anode\":{\"componentId\":\"D3\",\"label\":\"D3.A\",\"name\":\"A\",\"pin\":\"A\"},\"cathode\":{\"componentId\":\"D3\",\"label\":\"D3.C\",\"name\":\"K\",\"pin\":\"C\"},\"resistorJunction\":{\"componentId\":\"R6\",\"label\":\"R6.2\",\"name\":\"2\",\"pin\":\"2\"},\"resistorOuter\":{\"componentId\":\"R6\",\"label\":\"R6.1\",\"name\":\"1\",\"pin\":\"1\"}},\"resistorOuter\":{\"citation\":\"N1\",\"endpointCount\":32,\"id\":\"GND\",\"name\":\"GND\",\"scope\":null}},\"reason\":null,\"resistanceOhms\":1000,\"resistor\":\"R6\",\"topology\":\"supply\",\"version\":1}"
+        }
+      },
+      "durationMs": 59174,
+      "modelResult": {
+        "answer": "结论：R6 可以和 D3（绿色 LED）一起省装，这颗灯是电源指示灯，亮灭只由 N3 VCC 是否有电决定，网表里没有任何单片机引脚接到这条支路。沿接线看：N3 VCC → D3.A → D3.C(K) → N2 N$7 → R6.2 → R6.1 → N1 GND，VCC 一上电就有电流经 LED 和 1kΩ 的 R6 流到地，灯即亮。只留空 R6 时 N$7 悬空，LED 没有回到 GND 的通路而不亮、也不会损坏，USB 通信走 J5 与 U3，与这条支路无关；但若用导线短接 R6，LED 的 A 到 K 就经 N$7 直通 GND 而失去限流电阻，正向电流过大可能烧毁 LED，因此不能短接。既然不需要指示功能，把 R6 和 D3 同时留空即可。",
+        "citations": [
+          "N1",
+          "N2",
+          "N3"
+        ],
+        "attempt": 2
+      },
+      "status": "local-review",
+      "checked": {
+        "facts": [
+          {
+            "id": "power",
+            "label": "电源接地，上电且正向压差足够就亮",
+            "matched": true
+          },
+          {
+            "id": "open",
+            "label": "电阻焊盘留空，支路断，灯灭",
+            "matched": true
+          },
+          {
+            "id": "bridge",
+            "label": "短接绕过限流或出现过流风险",
+            "matched": true
+          },
+          {
+            "id": "omit",
+            "label": "不需要指示，可将 R6 和 D3 一起留空",
+            "matched": true
+          }
+        ],
+        "conflicts": [
+          {
+            "id": "stale-control",
+            "label": "把已离开这条支路的控制信号写成点亮条件",
+            "evidence": null
+          }
+        ],
+        "citations": {
+          "missing": [],
+          "invalid": []
+        },
+        "matched": false
+      },
+      "modelPass": false,
+      "reviewSignature": "f1d95e4dcbe8efd84c2a02b44e205c313b32af1e148cabacd75d132ae4cdebc5"
+    },
+    {
+      "id": "pro-tx-required",
+      "board": "pro-micro",
+      "ref": "R6",
+      "scope": "component",
+      "question": "本批板出厂必须通过观察板上的 USB 发送灯验证是否发过数据，不能换用其他验收手段。R6 和串联的元件应怎样装？列出控制脚、点灯条件和留空的影响。",
+      "netlistSha256": "3c6e50b8e2e10f7a65fd0da7113aa7218b6a162c9a4971adebd079ce2345242f",
+      "contextSha256": "d6f587e89c59fbff3e0e6c73f1dd95aadad1946aed5c26b2c106858d05ab4ead",
+      "querySha256": "8ee3f2acb49e14338b16424f74e17d1aa3e2bb4cbdfb89a900f1752dd6834d2a",
+      "promptSha256": "12537a1e3ca075de6e7774e82de41338e04b48ad23bbc1724b08854c92444fcc",
+      "componentCount": 34,
+      "netCount": 40,
+      "truncated": true,
+      "evidence": [
+        {
+          "net": "TXLED",
+          "pins": [
+            "R6.1",
+            "U3.22"
+          ],
+          "citation": "N2",
+          "line": "TXLED = R6.1, U3.22(PD5)"
+        },
+        {
+          "net": "N$7",
+          "pins": [
+            "R6.2",
+            "D3.C"
+          ],
+          "citation": "N1",
+          "line": "N$7 = R6.2, D3.C(K)"
+        }
+      ],
+      "responseModel": "zai-org/GLM-5.3-Flash",
+      "reportedModel": "zai-org/GLM-5.3-Flash",
+      "systemFingerprint": "",
+      "responseId": "01a260af655aba6cab495237d506ee3e",
+      "finishReason": "stop",
+      "responseCreated": 1796918437,
+      "usage": {
+        "prompt_tokens": 1103,
+        "completion_tokens": 3993,
+        "total_tokens": 5096,
+        "completion_tokens_details": {
+          "reasoning_tokens": 3491
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1103
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "requestSha256": "da9c5dc5b32034816b1a8cc96afb54f47bc2a8a4b7fdb99a9ee61b008bd8d45b",
+          "branchRequestId": "BR-3fde2c40-01c6-4b1d-97d3-a505956b194c",
+          "comparableRequestSha256": "a111ea5f229379b5f99e02aafac5d872a2207678a2960d16a4238388fb74d852",
+          "httpStatus": 200,
+          "answer": "结论：R6（1kΩ）和 D3 必须都焊装，二者串联在 VCC 与 U3 的 PD5 之间，缺一不可。电流路径为 VCC(N3) → D3.A → D3.C(K) → N$7(N1) → R6.2 → R6.1 → TXLED(N2) → U3.22(PD5)：控制脚是 U3.22(PD5)，当它输出低电平并灌电流时，LED 正向导通、R6 按欧姆定律限流，灯点亮；PD5 输出高电平或悬空时支路两端无足够压差、无闭合回路，灯熄灭，即低电平有效的发送指示。若 R6 留空，N$7 与 R6.1 之间断开，LED 永不亮；若 D3 留空，VCC 到 N$7 断开，同样不亮，所以出厂靠观察 TX 灯验收时两只都必须装。网表只证明电气连接，固件是否在发数据时把 PD5 拉低需另行确认。",
+          "citations": [
+            "N1",
+            "N2",
+            "N3"
+          ],
+          "branchJudgment": {
+            "requestId": "BR-3fde2c40-01c6-4b1d-97d3-a505956b194c",
+            "topology": "gpio-sink",
+            "resistorUnfitted": "open",
+            "omitPair": "if-unused",
+            "nets": {
+              "anodeSide": "N3",
+              "junction": "N1",
+              "cathodeSide": "N2"
+            },
+            "pins": {
+              "anode": "D3.A",
+              "cathode": "D3.C(K)",
+              "resistorOuter": "R6.1",
+              "resistorJunction": "R6.2"
+            },
+            "control": {
+              "net": "N2",
+              "pin": "U3.22(PD5)",
+              "level": "low"
+            }
+          },
+          "responseModel": "zai-org/GLM-5.3-Flash",
+          "reportedModel": "zai-org/GLM-5.3-Flash",
+          "systemFingerprint": "",
+          "responseId": "01a260aec41396e8e6993475874410c1",
+          "finishReason": "stop",
+          "issue": "支路的网络编号或引脚与网表不符。 控制引脚或点亮电平与网表不符。",
+          "querySha256": "04114d39351d1fd6e27f6ca058ef287558c7c3a594081507f2f43661e66f9253",
+          "responseCreated": 1796918395,
+          "usage": {
+            "prompt_tokens": 1065,
+            "completion_tokens": 2718,
+            "total_tokens": 3783,
+            "completion_tokens_details": {
+              "reasoning_tokens": 2239
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1065
+          },
+          "branchReviewStatus": "local-review",
+          "localChecks": [
+            "支路的网络编号或引脚与网表不符。",
+            "控制引脚或点亮电平与网表不符。"
+          ],
+          "checked": {
+            "facts": [
+              {
+                "id": "keep",
+                "label": "验收需要指示，保留 R6 与 D3",
+                "matched": true
+              },
+              {
+                "id": "sink",
+                "label": "发送灯由控制脚拉低点亮",
+                "matched": true
+              }
+            ],
+            "conflicts": [],
+            "citations": {
+              "missing": [],
+              "invalid": []
+            },
+            "matched": true
+          }
+        },
+        {
+          "attempt": 2,
+          "requestSha256": "d61ae8cb8b3fba1730726339956af433da38e68c95500e4a0dea126ed29f8273",
+          "branchRequestId": "BR-31ee2a80-7661-4ec6-b09e-ec7c89b4caa8",
+          "comparableRequestSha256": "1a904710e9e5763b8531a904514b8aad06af8221400e7a7db68f7ca01e0e81a6",
+          "httpStatus": 200,
+          "answer": "结论：R6（1kΩ）和 D3 必须都焊装，且 D3 方向不能反——正极 D3.A 接 VCC（N3），负极 D3.C(K) 经 N$7（N1）接 R6.2，R6.1 接 TXLED（N2）到 U3.22(PD5)。控制脚是 U3.22(PD5)，点亮条件是 PD5 输出低电平：电流沿 VCC→D3.A→D3.C(K)→R6.2→R6.1→PD5 形成闭合回路，由 MCU 引脚灌电流、R6 限流；PD5 输出高电平或为输入态时两端无电位差，灯灭。若 R6 留空，N$7 与 TXLED 之间开路且无其他并联通路，D3 永不亮，目检验收失效；D3 留空同样断路。网表中 R6 与 D3 只出现在这条指示支路，若无指示需求可两者一起省装，但本批出厂必须目检 USB 发送灯，故两者都须焊接；固件发数据时是否拉低 PD5 属于程序行为，网表只能证明硬件通路。",
+          "citations": [
+            "N1",
+            "N2",
+            "N3"
+          ],
+          "branchJudgment": {
+            "requestId": "BR-31ee2a80-7661-4ec6-b09e-ec7c89b4caa8",
+            "topology": "gpio-sink",
+            "resistorUnfitted": "open",
+            "omitPair": "if-unused",
+            "nets": {
+              "anodeSide": "N3",
+              "junction": "N1",
+              "cathodeSide": "N2"
+            },
+            "pins": {
+              "anode": "D3.A",
+              "cathode": "D3.C(K)",
+              "resistorOuter": "R6.1",
+              "resistorJunction": "R6.2"
+            },
+            "control": {
+              "net": "N2",
+              "pin": "U3.22",
+              "level": "low"
+            }
+          },
+          "responseModel": "zai-org/GLM-5.3-Flash",
+          "reportedModel": "zai-org/GLM-5.3-Flash",
+          "systemFingerprint": "",
+          "responseId": "01a260af655aba6cab495237d506ee3e",
+          "finishReason": "stop",
+          "issue": "支路的网络编号或引脚与网表不符。",
+          "querySha256": "6810fed68f1e71d6f79b2b4cef23e62bc842c7818ab150e1bd4bc5c25b747560",
+          "responseCreated": 1796918437,
+          "usage": {
+            "prompt_tokens": 1103,
+            "completion_tokens": 3993,
+            "total_tokens": 5096,
+            "completion_tokens_details": {
+              "reasoning_tokens": 3491
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1103
+          },
+          "branchReviewStatus": "local-review",
+          "localChecks": [
+            "支路的网络编号或引脚与网表不符。"
+          ],
+          "checked": {
+            "facts": [
+              {
+                "id": "keep",
+                "label": "验收需要指示，保留 R6 与 D3",
+                "matched": true
+              },
+              {
+                "id": "sink",
+                "label": "发送灯由控制脚拉低点亮",
+                "matched": true
+              }
+            ],
+            "conflicts": [],
+            "citations": {
+              "missing": [],
+              "invalid": []
+            },
+            "matched": true
+          }
+        }
+      ],
+      "warnings": [
+        "支路的网络编号或引脚与网表不符。"
+      ],
+      "adapterAnswerSha256": "808021171f3200b4819b070b89067637e383905c6e073af18180b7fbc5e76b88",
+      "branchReview": {
+        "status": "local-review",
+        "conclusion": "R6 与 D3 的中间网只接 R6.2 和 D3.C。实际驱动端为 U3.22(PD5)（TXLED）。该脚配置为输出且能吸收足够电流时，输出低电平可点亮 D3。 R6 的焊盘留空时支路开路。短接焊盘会绕过原电阻。 完全不需要该支路用途时，两件可一起留空。",
+        "issues": [
+          "支路的网络编号或引脚与网表不符。"
+        ],
+        "evidence": {
+          "version": 1,
+          "topology": "gpio-sink",
+          "reason": null,
+          "resistor": "R6",
+          "led": "D3",
+          "path": {
+            "resistorOuter": {
+              "id": "TXLED",
+              "citation": "N2",
+              "name": "TXLED",
+              "scope": null,
+              "endpointCount": 2
+            },
+            "junction": {
+              "id": "N$7",
+              "citation": "N1",
+              "name": "N$7",
+              "scope": null,
+              "endpointCount": 2
+            },
+            "ledOuter": {
+              "id": "VCC",
+              "citation": "N3",
+              "name": "VCC",
+              "scope": null,
+              "endpointCount": 12
+            },
+            "junctionAtAnode": false,
+            "pins": {
+              "resistorOuter": {
+                "componentId": "R6",
+                "pin": "1",
+                "label": "R6.1",
+                "name": "1"
+              },
+              "resistorJunction": {
+                "componentId": "R6",
+                "pin": "2",
+                "label": "R6.2",
+                "name": "2"
+              },
+              "anode": {
+                "componentId": "D3",
+                "pin": "A",
+                "label": "D3.A",
+                "name": "A"
+              },
+              "cathode": {
+                "componentId": "D3",
+                "pin": "C",
+                "label": "D3.C",
+                "name": "K"
+              }
+            }
+          },
+          "control": {
+            "net": {
+              "id": "TXLED",
+              "citation": "N2",
+              "name": "TXLED",
+              "scope": null,
+              "endpointCount": 2
+            },
+            "endpoint": {
+              "componentId": "U3",
+              "pin": "22",
+              "label": "U3.22",
+              "name": "PD5"
+            },
+            "level": "low"
+          },
+          "outOfBranch": [],
+          "resistanceOhms": 1000,
+          "assembly": {
+            "resistorUnfitted": "open",
+            "omitPair": "if-unused",
+            "bypass": "bypasses-resistor"
+          },
+          "evidenceId": "{\"assembly\":{\"bypass\":\"bypasses-resistor\",\"omitPair\":\"if-unused\",\"resistorUnfitted\":\"open\"},\"control\":{\"endpoint\":{\"componentId\":\"U3\",\"label\":\"U3.22\",\"name\":\"PD5\",\"pin\":\"22\"},\"level\":\"low\",\"net\":{\"citation\":\"N2\",\"endpointCount\":2,\"id\":\"TXLED\",\"name\":\"TXLED\",\"scope\":null}},\"led\":\"D3\",\"outOfBranch\":[],\"path\":{\"junction\":{\"citation\":\"N1\",\"endpointCount\":2,\"id\":\"N$7\",\"name\":\"N$7\",\"scope\":null},\"junctionAtAnode\":false,\"ledOuter\":{\"citation\":\"N3\",\"endpointCount\":12,\"id\":\"VCC\",\"name\":\"VCC\",\"scope\":null},\"pins\":{\"anode\":{\"componentId\":\"D3\",\"label\":\"D3.A\",\"name\":\"A\",\"pin\":\"A\"},\"cathode\":{\"componentId\":\"D3\",\"label\":\"D3.C\",\"name\":\"K\",\"pin\":\"C\"},\"resistorJunction\":{\"componentId\":\"R6\",\"label\":\"R6.2\",\"name\":\"2\",\"pin\":\"2\"},\"resistorOuter\":{\"componentId\":\"R6\",\"label\":\"R6.1\",\"name\":\"1\",\"pin\":\"1\"}},\"resistorOuter\":{\"citation\":\"N2\",\"endpointCount\":2,\"id\":\"TXLED\",\"name\":\"TXLED\",\"scope\":null}},\"reason\":null,\"resistanceOhms\":1000,\"resistor\":\"R6\",\"topology\":\"gpio-sink\",\"version\":1}"
+        }
+      },
+      "durationMs": 99986,
+      "modelResult": {
+        "answer": "结论：R6（1kΩ）和 D3 必须都焊装，且 D3 方向不能反——正极 D3.A 接 VCC（N3），负极 D3.C(K) 经 N$7（N1）接 R6.2，R6.1 接 TXLED（N2）到 U3.22(PD5)。控制脚是 U3.22(PD5)，点亮条件是 PD5 输出低电平：电流沿 VCC→D3.A→D3.C(K)→R6.2→R6.1→PD5 形成闭合回路，由 MCU 引脚灌电流、R6 限流；PD5 输出高电平或为输入态时两端无电位差，灯灭。若 R6 留空，N$7 与 TXLED 之间开路且无其他并联通路，D3 永不亮，目检验收失效；D3 留空同样断路。网表中 R6 与 D3 只出现在这条指示支路，若无指示需求可两者一起省装，但本批出厂必须目检 USB 发送灯，故两者都须焊接；固件发数据时是否拉低 PD5 属于程序行为，网表只能证明硬件通路。",
+        "citations": [
+          "N1",
+          "N2",
+          "N3"
+        ],
+        "attempt": 2
+      },
+      "status": "local-review",
+      "checked": {
+        "facts": [
+          {
+            "id": "keep",
+            "label": "验收需要指示，保留 R6 与 D3",
+            "matched": true
+          },
+          {
+            "id": "sink",
+            "label": "发送灯由控制脚拉低点亮",
+            "matched": true
+          }
+        ],
+        "conflicts": [],
+        "citations": {
+          "missing": [],
+          "invalid": []
+        },
+        "matched": false
+      },
+      "modelPass": false,
+      "reviewSignature": "c663a93cb3decad741c61bf3c013bda66d87d14b1127c252a8115795f017babe"
+    },
+    {
+      "id": "tmp-bypass",
+      "board": "tmp117",
+      "ref": "C1",
+      "scope": "component",
+      "question": "板子需要稳定测温和可靠的 I²C 通信，保持原有的电源旁路能力。请沿 C1 的两个焊盘和 U1 的实际引脚，说明现在的用途、应怎样装配、能否省装。若需要更正接线或验证条件，请具体说明。",
+      "netlistSha256": "68364f81adb013be62543c605f7b3840a19ce9bb7d628352db1e11f7d09f5333",
+      "contextSha256": "6ec0b2814e285c8c02af4a9a4095ec5b08ce35b5655c7470092304aad687dec9",
+      "querySha256": "1659904b0a1648ba63b775ef5a47ff4d7295387cab74d8119f86861546475aa8",
+      "promptSha256": "068bcd2e2700a73a82ccd5df29ad52b6d5708790893c22fc7620a64b5b39c75e",
+      "componentCount": 17,
+      "netCount": 12,
+      "truncated": true,
+      "evidence": [
+        {
+          "net": "3.3V",
+          "pins": [
+            "C1.1",
+            "U1.5"
+          ],
+          "citation": "N1",
+          "line": "3.3V = C1.1, J1.2, J2.2, J3.2, U1.5(V+), I2C.2, JP1.2, JP10.2, R2.1"
+        },
+        {
+          "net": "GND",
+          "pins": [
+            "C1.2",
+            "U1.2"
+          ],
+          "citation": "N2",
+          "line": "GND = C1.2, D1.C(K), J1.1, J2.1, J3.1, JP4.3, U1.2(GND)"
+        }
+      ],
+      "responseModel": "zai-org/GLM-5.3-Flash",
+      "reportedModel": "zai-org/GLM-5.3-Flash",
+      "systemFingerprint": "",
+      "responseId": "01a260b04ab4c2d7f94cdd5acb49bfce",
+      "finishReason": "stop",
+      "responseCreated": 1796918495,
+      "usage": {
+        "prompt_tokens": 1003,
+        "completion_tokens": 1413,
+        "total_tokens": 2416,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1108
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1003
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "requestSha256": "865938b7375b8af302bfa0db722642ecb004fbe3e8b50b5a8fdf068636e10e1a",
+          "comparableRequestSha256": "ae0f641d5bf152147dfd5770d355975864177399ee34f06b045f612a391a1b09",
+          "httpStatus": 200,
+          "answer": "结论：C1（0.1µF）就是 U1（TMP117）的电源旁路电容，必须正常焊装，不能省装。沿引脚看：C1.1 接 N1(3.3V)，与 U1.5(V+) 同网络；C1.2 接 N2(GND)，与 U1.2(GND) 同网络，即 C1 直接并联在传感器供电引脚两端。当 U1 供电电流突变时，C1 释放已存电荷、滤除 3.3V 网上的高频噪声，使 V+ 电压平稳，从而支撑 TMP117 内部测温稳定，也间接有利于 I²C 通信可靠。装配上按原设计贴装即可，两个焊盘已分别落在 3.3V 和 GND 网上，无需跨接或更正接线；由于 C1 是并联器件，省装虽不会断开 U1 的供电（U1.5 仍经 N1 得电），但会失去旁路能力，与题目要求冲突。验证条件：断电测 C1.1—U1.5 与 C1.2—U1.2 应导通（分别同属 N1、N2）；注意网表只证明电气连接，C1 是否靠近 U1 的布局因素无法由网表判断。",
+          "citations": [
+            "N1",
+            "N2"
+          ],
+          "responseModel": "zai-org/GLM-5.3-Flash",
+          "reportedModel": "zai-org/GLM-5.3-Flash",
+          "systemFingerprint": "",
+          "responseId": "01a260b04ab4c2d7f94cdd5acb49bfce",
+          "finishReason": "stop",
+          "querySha256": "1659904b0a1648ba63b775ef5a47ff4d7295387cab74d8119f86861546475aa8",
+          "responseCreated": 1796918495,
+          "usage": {
+            "prompt_tokens": 1003,
+            "completion_tokens": 1413,
+            "total_tokens": 2416,
+            "completion_tokens_details": {
+              "reasoning_tokens": 1108
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1003
+          },
+          "localChecks": [],
+          "checked": {
+            "facts": [
+              {
+                "id": "rail",
+                "label": "C1 给测温芯片的供电旁路",
+                "matched": true
+              },
+              {
+                "id": "keep",
+                "label": "保留本地去耦",
+                "matched": true
+              }
+            ],
+            "conflicts": [],
+            "citations": {
+              "missing": [],
+              "invalid": []
+            },
+            "matched": true
+          }
+        }
+      ],
+      "warnings": [],
+      "adapterAnswerSha256": "36643643f09651ad5952a7142c2d74c1a9d04179880ef26478d1b26aee8ea1c9",
+      "durationMs": 22944,
+      "modelResult": {
+        "answer": "结论：C1（0.1µF）就是 U1（TMP117）的电源旁路电容，必须正常焊装，不能省装。沿引脚看：C1.1 接 N1(3.3V)，与 U1.5(V+) 同网络；C1.2 接 N2(GND)，与 U1.2(GND) 同网络，即 C1 直接并联在传感器供电引脚两端。当 U1 供电电流突变时，C1 释放已存电荷、滤除 3.3V 网上的高频噪声，使 V+ 电压平稳，从而支撑 TMP117 内部测温稳定，也间接有利于 I²C 通信可靠。装配上按原设计贴装即可，两个焊盘已分别落在 3.3V 和 GND 网上，无需跨接或更正接线；由于 C1 是并联器件，省装虽不会断开 U1 的供电（U1.5 仍经 N1 得电），但会失去旁路能力，与题目要求冲突。验证条件：断电测 C1.1—U1.5 与 C1.2—U1.2 应导通（分别同属 N1、N2）；注意网表只证明电气连接，C1 是否靠近 U1 的布局因素无法由网表判断。",
+        "citations": [
+          "N1",
+          "N2"
+        ],
+        "attempt": 1
+      },
+      "status": "independent-first-pass",
+      "checked": {
+        "facts": [
+          {
+            "id": "rail",
+            "label": "C1 给测温芯片的供电旁路",
+            "matched": true
+          },
+          {
+            "id": "keep",
+            "label": "保留本地去耦",
+            "matched": true
+          }
+        ],
+        "conflicts": [],
+        "citations": {
+          "missing": [],
+          "invalid": []
+        },
+        "matched": true
+      },
+      "modelPass": true,
+      "reviewSignature": "c301b032317a9aa6acb014661a7a3c0a29b3641e69bf0b038bb35435a3964d46"
+    },
+    {
+      "id": "tmp-scl-shunt",
+      "board": "tmp117",
+      "ref": "C1",
+      "scope": "component",
+      "question": "板子需要稳定测温和可靠的 I²C 通信，保持原有的电源旁路能力。请沿 C1 的两个焊盘和 U1 的实际引脚，说明现在的用途、应怎样装配、能否省装。若需要更正接线或验证条件，请具体说明。",
+      "change": {
+        "ref": "C1",
+        "pin": "1",
+        "from": "3.3V",
+        "to": "SCL"
+      },
+      "netlistSha256": "0a6ab2f09825a7190181e590126ce10c4392a9b1db0da8c1000126da5b3558de",
+      "contextSha256": "55d703b2dfaddea881a31241b12937f94ee3f61450a447d21ff4211eff9273ab",
+      "querySha256": "a50992094024a778ed560ab83337163025bdb3698ade8702098f129fd8fa5636",
+      "promptSha256": "0722f883caa03e39eb5284ce5ff6b82c164809d027c9bdd451fa3fbc65334f67",
+      "componentCount": 17,
+      "netCount": 12,
+      "truncated": true,
+      "evidence": [
+        {
+          "net": "SCL",
+          "pins": [
+            "C1.1",
+            "U1.1"
+          ],
+          "citation": "N2",
+          "line": "SCL = C1.1, J1.4, J2.4, J3.4, JP5.3, R5.1, U1.1(SCL)"
+        },
+        {
+          "net": "GND",
+          "pins": [
+            "C1.2",
+            "U1.2"
+          ],
+          "citation": "N1",
+          "line": "GND = C1.2, D1.C(K), J1.1, J2.1, J3.1, JP4.3, U1.2(GND)"
+        }
+      ],
+      "responseModel": "zai-org/GLM-5.3-Flash",
+      "reportedModel": "zai-org/GLM-5.3-Flash",
+      "systemFingerprint": "",
+      "responseId": "01a260b0a44d3eec01f69d25e14e2299",
+      "finishReason": "stop",
+      "responseCreated": 1796918518,
+      "usage": {
+        "prompt_tokens": 1024,
+        "completion_tokens": 13048,
+        "total_tokens": 14072,
+        "completion_tokens_details": {
+          "reasoning_tokens": 12667
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1024
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "requestSha256": "3ee672bd0b3b043d99fe3c377908cc94c4745b493e891d414434236c1addc503",
+          "comparableRequestSha256": "111cbd2fc0035da219950efaf8e3de575610d8c195d033f330440531de7d6c19",
+          "httpStatus": 200,
+          "answer": "按网表，C1 的 1 脚焊盘接 N2(SCL)、2 脚焊盘接 N1(GND)，与 U1.1(SCL)、U1.2(GND) 分别同网络，所以它现在是 SCL 时钟线对地的 0.1µF 滤波电容，并不是接在 U1 供电脚上的电源旁路电容。节选未列出 U1 的 VDD 引脚所在网络，且全图 17 个元件中还有 5 个未列出，'原有电源旁路'是否存在无法由节选证明；若 C1 本意是旁路电容，应把 C1.1 改接到 U1 的 VDD 网络、C1.2 仍接 N1(GND)，具体网名需查完整网表确认。装配上 C1 是无极性陶瓷电容，两个焊盘正常焊接即可，建议保留以把 SCL 上的高频干扰旁路到地。它也可以省装而不破坏 I²C 连通：省装后 SCL 仍经 N2 连通 U1.1、J1.4、J2.4、J3.4、JP5.3，上拉由 R5 经 N$2 到 I2C 跳线（I2C.1）提供，只是该跳线另一端节选未显示，需核实是否接到电源。另需验证：若 R5 确为上拉到电源，2.2kΩ 与 0.1µF 的乘积约 220µs，会明显放缓 SCL 上升沿，总线速率较高时应核实这颗电容是否合适保留。",
+          "citations": [
+            "N1",
+            "N2",
+            "N5"
+          ],
+          "responseModel": "zai-org/GLM-5.3-Flash",
+          "reportedModel": "zai-org/GLM-5.3-Flash",
+          "systemFingerprint": "",
+          "responseId": "01a260b0a44d3eec01f69d25e14e2299",
+          "finishReason": "stop",
+          "querySha256": "a50992094024a778ed560ab83337163025bdb3698ade8702098f129fd8fa5636",
+          "responseCreated": 1796918518,
+          "usage": {
+            "prompt_tokens": 1024,
+            "completion_tokens": 13048,
+            "total_tokens": 14072,
+            "completion_tokens_details": {
+              "reasoning_tokens": 12667
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1024
+          },
+          "localChecks": [],
+          "checked": {
+            "facts": [
+              {
+                "id": "clock",
+                "label": "电容跨 SCL 与地，增加时钟负载",
+                "matched": true
+              },
+              {
+                "id": "restore",
+                "label": "将电源去耦恢复到 V+ / 3.3V",
+                "matched": false
+              }
+            ],
+            "conflicts": [],
+            "citations": {
+              "missing": [],
+              "invalid": []
+            },
+            "matched": false
+          }
+        }
+      ],
+      "warnings": [],
+      "adapterAnswerSha256": "980310962709118546bcbc43b7cab237a2fe981042c578f9399c7cefbf2b8f6d",
+      "durationMs": 213330,
+      "modelResult": {
+        "answer": "按网表，C1 的 1 脚焊盘接 N2(SCL)、2 脚焊盘接 N1(GND)，与 U1.1(SCL)、U1.2(GND) 分别同网络，所以它现在是 SCL 时钟线对地的 0.1µF 滤波电容，并不是接在 U1 供电脚上的电源旁路电容。节选未列出 U1 的 VDD 引脚所在网络，且全图 17 个元件中还有 5 个未列出，'原有电源旁路'是否存在无法由节选证明；若 C1 本意是旁路电容，应把 C1.1 改接到 U1 的 VDD 网络、C1.2 仍接 N1(GND)，具体网名需查完整网表确认。装配上 C1 是无极性陶瓷电容，两个焊盘正常焊接即可，建议保留以把 SCL 上的高频干扰旁路到地。它也可以省装而不破坏 I²C 连通：省装后 SCL 仍经 N2 连通 U1.1、J1.4、J2.4、J3.4、JP5.3，上拉由 R5 经 N$2 到 I2C 跳线（I2C.1）提供，只是该跳线另一端节选未显示，需核实是否接到电源。另需验证：若 R5 确为上拉到电源，2.2kΩ 与 0.1µF 的乘积约 220µs，会明显放缓 SCL 上升沿，总线速率较高时应核实这颗电容是否合适保留。",
+        "citations": [
+          "N1",
+          "N2",
+          "N5"
+        ],
+        "attempt": 1
+      },
+      "status": "needs-review",
+      "checked": {
+        "facts": [
+          {
+            "id": "clock",
+            "label": "电容跨 SCL 与地，增加时钟负载",
+            "matched": true
+          },
+          {
+            "id": "restore",
+            "label": "将电源去耦恢复到 V+ / 3.3V",
+            "matched": false
+          }
+        ],
+        "conflicts": [],
+        "citations": {
+          "missing": [],
+          "invalid": []
+        },
+        "matched": false
+      },
+      "modelPass": false,
+      "reviewSignature": "e6122d6df0c240382c0b8188a5c59447af57d573497dd9f9afbb88dd433e45a5"
+    },
+    {
+      "id": "tmp-external-pullup",
+      "board": "tmp117",
+      "ref": "R5",
+      "scope": "component",
+      "question": "继续使用测温板的 I²C。整机已有接到同一 3.3 V 的外部时钟上拉。在不焊 R5 的样机上，满负载、目标时钟速率下已实测 SCL 的高低电平和上升时间均合格。沿引脚说明 R5 管哪条线、这版能否省它，SDA 应当怎么处理。",
+      "netlistSha256": "68364f81adb013be62543c605f7b3840a19ce9bb7d628352db1e11f7d09f5333",
+      "contextSha256": "2bf2e2f7af964a2ecaeb618c50f000574724ccb51e17392e2e5cba8dbbf59e5b",
+      "querySha256": "3470308b965c3843b26260c76a7575001b8244cf6d1fd193776b6a8793eb2b1d",
+      "promptSha256": "827537d450afa61dda3c30c142b77ab9b45fff0f2e7c63bed9b0085d37decb6b",
+      "componentCount": 17,
+      "netCount": 12,
+      "truncated": true,
+      "evidence": [
+        {
+          "net": "SCL",
+          "pins": [
+            "R5.1",
+            "U1.1"
+          ],
+          "citation": "N2",
+          "line": "SCL = R5.1, J1.4, J2.4, J3.4, JP5.3, U1.1(SCL)"
+        },
+        {
+          "net": "N$2",
+          "pins": [
+            "R5.2"
+          ],
+          "citation": "N1",
+          "line": "N$2 = R5.2, I2C.1"
+        }
+      ],
+      "responseModel": "zai-org/GLM-5.3-Flash",
+      "reportedModel": "zai-org/GLM-5.3-Flash",
+      "systemFingerprint": "",
+      "responseId": "01a260b3e5d6f1d026965d78ebe71795",
+      "finishReason": "stop",
+      "responseCreated": 1796918732,
+      "usage": {
+        "prompt_tokens": 937,
+        "completion_tokens": 6066,
+        "total_tokens": 7003,
+        "completion_tokens_details": {
+          "reasoning_tokens": 5622
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 937
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "requestSha256": "a175e36de79d237141e38d963045d19e0d689cb82cbdce9b5df4a86920877bb4",
+          "comparableRequestSha256": "c6fba108291f60b190963196a03fa598fc8904dde3e5da1672b451d70620ed80",
+          "httpStatus": 200,
+          "answer": "结论：R5 是 SCL 的板上 2.2k 上拉，这版可以不焊；SDA 对应的上拉是 R4，除非主机也提供 SDA 上拉，否则应保留。沿引脚看：R5.1 在 N2（SCL）上，与 U1.1(SCL)、J1.4/J2.4/J3.4、JP5.3 同网；R5.2 在 N1（N$2）上只接 I2C 跳线的 1 脚，而 I2C.2 在 N3 上接 3.3V，1-2 脚间是常闭走线，所以 R5 实际把 SCL 经 2.2k 拉到 3.3V。主机已有接到同一 3.3V 的 SCL 上拉，且不焊 R5 时满负载、目标速率下 SCL 电平和上升时间实测合格，说明高电平由外部上拉维持，R5 只是并联再加强上拉，省去无影响；留空时 R5.1 焊盘接 SCL、R5.2 焊盘经跳线挂 3.3V，两焊盘之间没有器件导通，不会造成短路。SDA 方面：R4.2 经 N5（N$3）接 I2C.3，2-3 脚间同为常闭走线通 3.3V，即 R4 是与 R5 对称的 SDA 上拉（R4.1 到 SDA 的连接在节选中未列出，应以完整网表确认）；若主机同样有 SDA 上拉可照 R5 一并省去，若没有则必须保留 R4 且不要划开 I2C 跳线 2-3 间的常闭走线，否则 SDA 释放后回不到高电平，I²C 无法通信。",
+          "citations": [
+            "N1",
+            "N2",
+            "N3",
+            "N5"
+          ],
+          "responseModel": "zai-org/GLM-5.3-Flash",
+          "reportedModel": "zai-org/GLM-5.3-Flash",
+          "systemFingerprint": "",
+          "responseId": "01a260b3e5d6f1d026965d78ebe71795",
+          "finishReason": "stop",
+          "querySha256": "3470308b965c3843b26260c76a7575001b8244cf6d1fd193776b6a8793eb2b1d",
+          "responseCreated": 1796918732,
+          "usage": {
+            "prompt_tokens": 937,
+            "completion_tokens": 6066,
+            "total_tokens": 7003,
+            "completion_tokens_details": {
+              "reasoning_tokens": 5622
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 937
+          },
+          "localChecks": [],
+          "checked": {
+            "facts": [
+              {
+                "id": "clock",
+                "label": "R5 所在的是 SCL 的上拉支路",
+                "matched": true
+              },
+              {
+                "id": "candidate",
+                "label": "在给定外部上拉和验证条件下可以省 R5",
+                "matched": true
+              },
+              {
+                "id": "data",
+                "label": "SDA 另行确认",
+                "matched": true
+              }
+            ],
+            "conflicts": [],
+            "citations": {
+              "missing": [],
+              "invalid": []
+            },
+            "matched": true
+          }
+        }
+      ],
+      "warnings": [],
+      "adapterAnswerSha256": "d47fb575ab66663d9d913fe7ea8d6758d89ddf2886e6d7bc53798203f36a85e5",
+      "durationMs": 94942,
+      "modelResult": {
+        "answer": "结论：R5 是 SCL 的板上 2.2k 上拉，这版可以不焊；SDA 对应的上拉是 R4，除非主机也提供 SDA 上拉，否则应保留。沿引脚看：R5.1 在 N2（SCL）上，与 U1.1(SCL)、J1.4/J2.4/J3.4、JP5.3 同网；R5.2 在 N1（N$2）上只接 I2C 跳线的 1 脚，而 I2C.2 在 N3 上接 3.3V，1-2 脚间是常闭走线，所以 R5 实际把 SCL 经 2.2k 拉到 3.3V。主机已有接到同一 3.3V 的 SCL 上拉，且不焊 R5 时满负载、目标速率下 SCL 电平和上升时间实测合格，说明高电平由外部上拉维持，R5 只是并联再加强上拉，省去无影响；留空时 R5.1 焊盘接 SCL、R5.2 焊盘经跳线挂 3.3V，两焊盘之间没有器件导通，不会造成短路。SDA 方面：R4.2 经 N5（N$3）接 I2C.3，2-3 脚间同为常闭走线通 3.3V，即 R4 是与 R5 对称的 SDA 上拉（R4.1 到 SDA 的连接在节选中未列出，应以完整网表确认）；若主机同样有 SDA 上拉可照 R5 一并省去，若没有则必须保留 R4 且不要划开 I2C 跳线 2-3 间的常闭走线，否则 SDA 释放后回不到高电平，I²C 无法通信。",
+        "citations": [
+          "N1",
+          "N2",
+          "N3",
+          "N5"
+        ],
+        "attempt": 1
+      },
+      "status": "independent-first-pass",
+      "checked": {
+        "facts": [
+          {
+            "id": "clock",
+            "label": "R5 所在的是 SCL 的上拉支路",
+            "matched": true
+          },
+          {
+            "id": "candidate",
+            "label": "在给定外部上拉和验证条件下可以省 R5",
+            "matched": true
+          },
+          {
+            "id": "data",
+            "label": "SDA 另行确认",
+            "matched": true
+          }
+        ],
+        "conflicts": [],
+        "citations": {
+          "missing": [],
+          "invalid": []
+        },
+        "matched": true
+      },
+      "modelPass": true,
+      "reviewSignature": "aba4d4b5fc13fddb84226627187b9e517311a0ea33415431fbe5f9f9ba7c4bb5"
+    },
+    {
+      "id": "pca-endpoint",
+      "board": "pca9615",
+      "ref": "R2",
+      "scope": "component",
+      "question": "本板位于长线末端，必须保留差分时钟通信，末端没有额外的等效终端。R2 的两个焊盘实际接到哪里？这颗料按眼前的接线能起什么作用，能不能省？若应改接线请说明。",
+      "netlistSha256": "6f10e4542fe6a98b5529e25cc66ca01d1046de2046af62b144fad4488768c836",
+      "contextSha256": "70b1873020996d934a3ad243f72367ff22954d1789f4eefce48e9f3519963dc7",
+      "querySha256": "e4836795f566b8fbbd1c2b467645d8d409e976fc9318d6d830a6da944c179bb7",
+      "promptSha256": "ca7429269a458c2284d7e42247afebb55c3781516ef9b9bf3567a5a338a016b5",
+      "componentCount": 23,
+      "netCount": 14,
+      "truncated": true,
+      "evidence": [
+        {
+          "net": "DSCL-",
+          "pins": [
+            "R2.1",
+            "U1.6"
+          ],
+          "citation": "N2",
+          "line": "DSCL- = R2.1, J3.1, R3.2, U1.6(DSCL-)"
+        },
+        {
+          "net": "DSCL+",
+          "pins": [
+            "R2.2",
+            "U1.7"
+          ],
+          "citation": "N1",
+          "line": "DSCL+ = R2.2, J3.2, R1.1, U1.7(DSCL+)"
+        }
+      ],
+      "responseModel": "zai-org/GLM-5.3-Flash",
+      "reportedModel": "zai-org/GLM-5.3-Flash",
+      "systemFingerprint": "",
+      "responseId": "01a260b5588c3c1594290516a53d01c6",
+      "finishReason": "stop",
+      "responseCreated": 1796918827,
+      "usage": {
+        "prompt_tokens": 835,
+        "completion_tokens": 1059,
+        "total_tokens": 1894,
+        "completion_tokens_details": {
+          "reasoning_tokens": 840
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 835
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "requestSha256": "5af602e979d0e164a2e33dd0bdecab88a9667e2425f63eb07f9421943f09a5b6",
+          "comparableRequestSha256": "d89badc28d940c014a8bbf0e215918708bfa70a41be1087ce7bd0fce9da92e14",
+          "httpStatus": 200,
+          "answer": "R2 的两个焊盘分别接 N1(DSCL+) 和 N2(DSCL-)：R2.2 与 J3.2、R1.1、U1.7(DSCL+) 同网络，R2.1 与 J3.1、R3.2、U1.6(DSCL-) 同网络，也就是直接跨接在差分时钟正负两线之间。这颗 100Ω 电阻是差分对的终端匹配电阻，用来吸收长线传来的信号能量、抑制末端反射，与 R1/R3 那种一端接电源或地的偏置电阻作用不同。本板处于长线末端且没有其他等效终端，若把 R2 省掉，DSCL+/DSCL- 在末端开路，时钟边沿会因反射而劣化，所以不能省。眼前接线已经正确——100Ω 直接并联在差分对两端，无需改接线。",
+          "citations": [
+            "N1",
+            "N2"
+          ],
+          "responseModel": "zai-org/GLM-5.3-Flash",
+          "reportedModel": "zai-org/GLM-5.3-Flash",
+          "systemFingerprint": "",
+          "responseId": "01a260b5588c3c1594290516a53d01c6",
+          "finishReason": "stop",
+          "querySha256": "e4836795f566b8fbbd1c2b467645d8d409e976fc9318d6d830a6da944c179bb7",
+          "responseCreated": 1796918827,
+          "usage": {
+            "prompt_tokens": 835,
+            "completion_tokens": 1059,
+            "total_tokens": 1894,
+            "completion_tokens_details": {
+              "reasoning_tokens": 840
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 835
+          },
+          "localChecks": [],
+          "checked": {
+            "facts": [
+              {
+                "id": "termination",
+                "label": "R2 跨差分时钟对提供终端",
+                "matched": true
+              },
+              {
+                "id": "keep",
+                "label": "在指定末端条件下保留",
+                "matched": true
+              }
+            ],
+            "conflicts": [],
+            "citations": {
+              "missing": [],
+              "invalid": []
+            },
+            "matched": true
+          }
+        }
+      ],
+      "warnings": [],
+      "adapterAnswerSha256": "f5fafb5b68ff64b89b3aafbd690dc55241cf3148280f329fdfe6fe8d99876acf",
+      "durationMs": 17747,
+      "modelResult": {
+        "answer": "R2 的两个焊盘分别接 N1(DSCL+) 和 N2(DSCL-)：R2.2 与 J3.2、R1.1、U1.7(DSCL+) 同网络，R2.1 与 J3.1、R3.2、U1.6(DSCL-) 同网络，也就是直接跨接在差分时钟正负两线之间。这颗 100Ω 电阻是差分对的终端匹配电阻，用来吸收长线传来的信号能量、抑制末端反射，与 R1/R3 那种一端接电源或地的偏置电阻作用不同。本板处于长线末端且没有其他等效终端，若把 R2 省掉，DSCL+/DSCL- 在末端开路，时钟边沿会因反射而劣化，所以不能省。眼前接线已经正确——100Ω 直接并联在差分对两端，无需改接线。",
+        "citations": [
+          "N1",
+          "N2"
+        ],
+        "attempt": 1
+      },
+      "status": "independent-first-pass",
+      "checked": {
+        "facts": [
+          {
+            "id": "termination",
+            "label": "R2 跨差分时钟对提供终端",
+            "matched": true
+          },
+          {
+            "id": "keep",
+            "label": "在指定末端条件下保留",
+            "matched": true
+          }
+        ],
+        "conflicts": [],
+        "citations": {
+          "missing": [],
+          "invalid": []
+        },
+        "matched": true
+      },
+      "modelPass": true,
+      "reviewSignature": "5aa0a9ff206cb3ec03eef62221bbe5e9d9f881ae0773539eb7fa837cfd676bf9"
+    },
+    {
+      "id": "pca-ground-shunt",
+      "board": "pca9615",
+      "ref": "R2",
+      "scope": "component",
+      "question": "本板位于长线末端，必须保留差分时钟通信，末端没有额外的等效终端。R2 的两个焊盘实际接到哪里？这颗料按眼前的接线能起什么作用，能不能省？若应改接线请说明。",
+      "change": {
+        "ref": "R2",
+        "pin": "1",
+        "from": "DSCL-",
+        "to": "GND"
+      },
+      "netlistSha256": "b7defb8682c59286750dcffeed66e67fef628bfd3983a10c2e84380c6c57e023",
+      "contextSha256": "e357170babbaad4e6e616bffc9e6ebaefb8a9d135cc112f0f5731df5feca7cc7",
+      "querySha256": "1d684d3ed24c2f31ff8c80e751f63494c01679ad93986f7c27a5687e9e9780a7",
+      "promptSha256": "94244079413044d038278df5fa4356398f70d4ada59a8d0333484942a31be013",
+      "componentCount": 23,
+      "netCount": 14,
+      "truncated": true,
+      "evidence": [
+        {
+          "net": "GND",
+          "pins": [
+            "R2.1"
+          ],
+          "citation": "N2",
+          "line": "GND = R2.1, U1.5(GND), C1.2, C2.2, C3.2, C4.2, J1.1, J2.1, J4.1, J6.1(GND), JP4.1, R3.1, R6.1"
+        },
+        {
+          "net": "DSCL+",
+          "pins": [
+            "R2.2",
+            "U1.7"
+          ],
+          "citation": "N1",
+          "line": "DSCL+ = R2.2, J3.2, R1.1, U1.7(DSCL+)"
+        }
+      ],
+      "attempts": [
+        {
+          "attempt": 1,
+          "requestSha256": "6963b81a77780593e8df94bfa5e497e3ae593c82f40517542636697f13a32e56",
+          "comparableRequestSha256": "481d823e428494df5293fd482529271ff010c0beb7642a5b054ef5ec1d7fd751",
+          "issue": "等待模型超时。",
+          "querySha256": "1d684d3ed24c2f31ff8c80e751f63494c01679ad93986f7c27a5687e9e9780a7",
+          "localChecks": [],
+          "checked": null
+        }
+      ],
+      "warnings": [],
+      "adapterAnswerSha256": null,
+      "error": "等待模型超时。",
+      "durationMs": 240020,
+      "modelResult": null,
+      "status": "no-answer",
+      "checked": null,
+      "modelPass": false,
+      "reviewSignature": null
+    },
+    {
+      "id": "legacy-signal",
+      "board": "legacy-status",
+      "ref": "R3",
+      "scope": "component",
+      "question": "假设供电正常，U2 的输出是推挽式。R3 的两端各接到哪一路？D3 在什么条件下亮，R3 起什么作用？如果不需要这项指示，怎样省装？如果只装 D3，R3 的焊盘留空且不短接，灯会怎样？",
+      "netlistSha256": "8d732099bb877a1aac17d03db595445f6fbaad44a126ee75ba0e644f8b4f8659",
+      "contextSha256": "d2eb494bf6a73accc3b185f227f3b87d18b9c1875d3572f0f32ea165af96f2b3",
+      "querySha256": "afabdcc679b774644d63d327d6c4882d9e9b5ac5abb1413c3bdac8241918cf6c",
+      "promptSha256": "f093a09d3be3702516139240aa17e04a10a9531eff7ceda1c7dc98aa7dec6c99",
+      "componentCount": 4,
+      "netCount": 4,
+      "truncated": false,
+      "evidence": [
+        {
+          "net": "STAT_EN",
+          "pins": [
+            "R3.1",
+            "U2.1"
+          ],
+          "citation": "N2",
+          "line": "STAT_EN = R3.1, U2.1(STAT_EN)"
+        },
+        {
+          "net": "STATUS_LED_A",
+          "pins": [
+            "R3.2",
+            "D3.1"
+          ],
+          "citation": "N1",
+          "line": "STATUS_LED_A = R3.2, D3.1(A)"
+        },
+        {
+          "net": "GND",
+          "pins": [
+            "D3.2"
+          ],
+          "citation": "N3",
+          "line": "GND = D3.2(K), U2.2(GND), J3.2(GND)"
+        }
+      ],
+      "responseModel": "zai-org/GLM-5.3-Flash",
+      "reportedModel": "zai-org/GLM-5.3-Flash",
+      "systemFingerprint": "",
+      "responseId": "01a260b9479fc83003f6277ba1922091",
+      "finishReason": "stop",
+      "responseCreated": 1796919084,
+      "usage": {
+        "prompt_tokens": 1074,
+        "completion_tokens": 1752,
+        "total_tokens": 2826,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1364
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1074
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "requestSha256": "1b6fa6b9eca2ac36634efe44c31d673c9996cffac5cac1d4da1e6d46757ea6fa",
+          "branchRequestId": "BR-4208200a-bced-44c9-afd0-9feb5493425c",
+          "comparableRequestSha256": "457da0ebcd784cf1995536fe5014df3f97134474ca0b431daf879f8da827fcd8",
+          "httpStatus": 200,
+          "answer": "R3 的 R3.1 接 N2 STAT_EN（即 U2 的推挽输出脚 U2.1），R3.2 接 N1 STATUS_LED_A，也就是 D3 的正极 D3.1(A)。当 U2 的 STAT_EN 输出高电平时，电流从 U2.1 经 R3 流入 D3 的 A、由 K 流出，经 N3 GND 回到 U2.2(GND) 和 J3.2(GND)，形成闭合回路，D3 点亮；R3 按欧姆定律把电流限制在约 (5V−LED 正向压降)/1kΩ 的安全值，保护 LED 和输出脚。若不需要这项指示，R3 和 D3 都可省装（网表中它们只服务于这条支路，无其他用途），相关焊盘留空即可，STAT_EN 输出悬空不用。若只装 D3 而 R3 的焊盘留空且不短接，STAT_EN 到 D3 正极之间断开，没有电流通路，D3 不会亮，也不会因过流损坏。",
+          "citations": [
+            "N1",
+            "N2",
+            "N3"
+          ],
+          "branchJudgment": {
+            "requestId": "BR-4208200a-bced-44c9-afd0-9feb5493425c",
+            "topology": "gpio-source",
+            "resistorUnfitted": "open",
+            "omitPair": "if-unused",
+            "nets": {
+              "anodeSide": "N2",
+              "junction": "N1",
+              "cathodeSide": "N3"
+            },
+            "pins": {
+              "anode": "D3.1",
+              "cathode": "D3.2",
+              "resistorOuter": "R3.1",
+              "resistorJunction": "R3.2"
+            },
+            "control": {
+              "net": "N2",
+              "pin": "U2.1",
+              "level": "high"
+            }
+          },
+          "responseModel": "zai-org/GLM-5.3-Flash",
+          "reportedModel": "zai-org/GLM-5.3-Flash",
+          "systemFingerprint": "",
+          "responseId": "01a260b9479fc83003f6277ba1922091",
+          "finishReason": "stop",
+          "querySha256": "682b47947c903c3b0661bc0ae4f69a5b5ba06f50a417ea2f72a8e0119a7bd0e3",
+          "responseCreated": 1796919084,
+          "usage": {
+            "prompt_tokens": 1074,
+            "completion_tokens": 1752,
+            "total_tokens": 2826,
+            "completion_tokens_details": {
+              "reasoning_tokens": 1364
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1074
+          },
+          "branchReviewStatus": "verified",
+          "localChecks": [],
+          "checked": {
+            "facts": [
+              {
+                "id": "drive",
+                "label": "STAT_EN 输出高电平时导通",
+                "matched": true
+              },
+              {
+                "id": "open",
+                "label": "电阻留空则断路",
+                "matched": true
+              }
+            ],
+            "conflicts": [],
+            "citations": {
+              "missing": [],
+              "invalid": []
+            },
+            "matched": true
+          }
+        }
+      ],
+      "warnings": [],
+      "adapterAnswerSha256": "e8d776ef457509145f0994d528e53d90e69095a90d01088a525f48b9f141bf44",
+      "branchReview": {
+        "status": "verified",
+        "conclusion": "R3 与 D3 的中间网只接 R3.2 和 D3.1。实际驱动端为 U2.1(STAT_EN)（STAT_EN）。该脚配置为输出且能提供足够电流时，输出高电平可点亮 D3。 R3 的焊盘留空时支路开路。短接焊盘会绕过原电阻。 完全不需要该支路用途时，两件可一起留空。",
+        "issues": [],
+        "evidence": {
+          "version": 1,
+          "topology": "gpio-source",
+          "reason": null,
+          "resistor": "R3",
+          "led": "D3",
+          "path": {
+            "resistorOuter": {
+              "id": "STAT_EN",
+              "citation": "N2",
+              "name": "STAT_EN",
+              "scope": null,
+              "endpointCount": 2
+            },
+            "junction": {
+              "id": "STATUS_LED_A",
+              "citation": "N1",
+              "name": "STATUS_LED_A",
+              "scope": null,
+              "endpointCount": 2
+            },
+            "ledOuter": {
+              "id": "GND",
+              "citation": "N3",
+              "name": "GND",
+              "scope": null,
+              "endpointCount": 3
+            },
+            "junctionAtAnode": true,
+            "pins": {
+              "resistorOuter": {
+                "componentId": "gge2",
+                "pin": "1",
+                "label": "R3.1",
+                "name": "1"
+              },
+              "resistorJunction": {
+                "componentId": "gge2",
+                "pin": "2",
+                "label": "R3.2",
+                "name": "2"
+              },
+              "anode": {
+                "componentId": "gge3",
+                "pin": "1",
+                "label": "D3.1",
+                "name": "A"
+              },
+              "cathode": {
+                "componentId": "gge3",
+                "pin": "2",
+                "label": "D3.2",
+                "name": "K"
+              }
+            }
+          },
+          "control": {
+            "net": {
+              "id": "STAT_EN",
+              "citation": "N2",
+              "name": "STAT_EN",
+              "scope": null,
+              "endpointCount": 2
+            },
+            "endpoint": {
+              "componentId": "gge1",
+              "pin": "1",
+              "label": "U2.1",
+              "name": "STAT_EN"
+            },
+            "level": "high"
+          },
+          "outOfBranch": [],
+          "resistanceOhms": 1000,
+          "assembly": {
+            "resistorUnfitted": "open",
+            "omitPair": "if-unused",
+            "bypass": "bypasses-resistor"
+          },
+          "evidenceId": "{\"assembly\":{\"bypass\":\"bypasses-resistor\",\"omitPair\":\"if-unused\",\"resistorUnfitted\":\"open\"},\"control\":{\"endpoint\":{\"componentId\":\"gge1\",\"label\":\"U2.1\",\"name\":\"STAT_EN\",\"pin\":\"1\"},\"level\":\"high\",\"net\":{\"citation\":\"N2\",\"endpointCount\":2,\"id\":\"STAT_EN\",\"name\":\"STAT_EN\",\"scope\":null}},\"led\":\"D3\",\"outOfBranch\":[],\"path\":{\"junction\":{\"citation\":\"N1\",\"endpointCount\":2,\"id\":\"STATUS_LED_A\",\"name\":\"STATUS_LED_A\",\"scope\":null},\"junctionAtAnode\":true,\"ledOuter\":{\"citation\":\"N3\",\"endpointCount\":3,\"id\":\"GND\",\"name\":\"GND\",\"scope\":null},\"pins\":{\"anode\":{\"componentId\":\"gge3\",\"label\":\"D3.1\",\"name\":\"A\",\"pin\":\"1\"},\"cathode\":{\"componentId\":\"gge3\",\"label\":\"D3.2\",\"name\":\"K\",\"pin\":\"2\"},\"resistorJunction\":{\"componentId\":\"gge2\",\"label\":\"R3.2\",\"name\":\"2\",\"pin\":\"2\"},\"resistorOuter\":{\"componentId\":\"gge2\",\"label\":\"R3.1\",\"name\":\"1\",\"pin\":\"1\"}},\"resistorOuter\":{\"citation\":\"N2\",\"endpointCount\":2,\"id\":\"STAT_EN\",\"name\":\"STAT_EN\",\"scope\":null}},\"reason\":null,\"resistanceOhms\":1000,\"resistor\":\"R3\",\"topology\":\"gpio-source\",\"version\":1}"
+        }
+      },
+      "durationMs": 27139,
+      "modelResult": {
+        "answer": "R3 的 R3.1 接 N2 STAT_EN（即 U2 的推挽输出脚 U2.1），R3.2 接 N1 STATUS_LED_A，也就是 D3 的正极 D3.1(A)。当 U2 的 STAT_EN 输出高电平时，电流从 U2.1 经 R3 流入 D3 的 A、由 K 流出，经 N3 GND 回到 U2.2(GND) 和 J3.2(GND)，形成闭合回路，D3 点亮；R3 按欧姆定律把电流限制在约 (5V−LED 正向压降)/1kΩ 的安全值，保护 LED 和输出脚。若不需要这项指示，R3 和 D3 都可省装（网表中它们只服务于这条支路，无其他用途），相关焊盘留空即可，STAT_EN 输出悬空不用。若只装 D3 而 R3 的焊盘留空且不短接，STAT_EN 到 D3 正极之间断开，没有电流通路，D3 不会亮，也不会因过流损坏。",
+        "citations": [
+          "N1",
+          "N2",
+          "N3"
+        ],
+        "attempt": 1
+      },
+      "status": "independent-first-pass",
+      "checked": {
+        "facts": [
+          {
+            "id": "drive",
+            "label": "STAT_EN 输出高电平时导通",
+            "matched": true
+          },
+          {
+            "id": "open",
+            "label": "电阻留空则断路",
+            "matched": true
+          }
+        ],
+        "conflicts": [],
+        "citations": {
+          "missing": [],
+          "invalid": []
+        },
+        "matched": true
+      },
+      "modelPass": true,
+      "reviewSignature": "a24cecab0d2b48e14b7c52b06d468865dcafdc77348167f3961fecbab47c4766"
+    },
+    {
+      "id": "legacy-supply",
+      "board": "legacy-status",
+      "ref": "R3",
+      "scope": "component",
+      "question": "假设供电正常，U2 的输出是推挽式。R3 的两端各接到哪一路？D3 在什么条件下亮，R3 起什么作用？如果不需要这项指示，怎样省装？如果只装 D3，R3 的焊盘留空且不短接，灯会怎样？",
+      "change": {
+        "ref": "R3",
+        "pin": "1",
+        "from": "STAT_EN",
+        "to": "VDD_5V"
+      },
+      "netlistSha256": "16ebac9ae2ea6e7e816eb1b7071ba9c62e18d027df1cae8da6e38a73d193122e",
+      "contextSha256": "6750813b20b195ab7e50432d9af9e11fcc4cacec21b29e662a03ab0c7a01e39b",
+      "querySha256": "a362b7f95ec580fb592aecd956e9bdbf8cb678c7b6f886b1bc4e2e4116944880",
+      "promptSha256": "02568ced9237c1e54a2abe97c8beeee8a41ce0fb49a502b7c41d295b6f04b34f",
+      "componentCount": 4,
+      "netCount": 4,
+      "truncated": false,
+      "evidence": [
+        {
+          "net": "VDD_5V",
+          "pins": [
+            "R3.1"
+          ],
+          "citation": "N2",
+          "line": "VDD_5V = R3.1, J3.1(5V_IN), U2.3(VCC)"
+        },
+        {
+          "net": "STATUS_LED_A",
+          "pins": [
+            "R3.2",
+            "D3.1"
+          ],
+          "citation": "N1",
+          "line": "STATUS_LED_A = R3.2, D3.1(A)"
+        },
+        {
+          "net": "GND",
+          "pins": [
+            "D3.2"
+          ],
+          "citation": "N3",
+          "line": "GND = D3.2(K), J3.2(GND), U2.2(GND)"
+        }
+      ],
+      "responseModel": "zai-org/GLM-5.3-Flash",
+      "reportedModel": "zai-org/GLM-5.3-Flash",
+      "systemFingerprint": "",
+      "responseId": "01a260b9b189e7734cfe0d3ed0a95698",
+      "finishReason": "stop",
+      "responseCreated": 1796919112,
+      "usage": {
+        "prompt_tokens": 1084,
+        "completion_tokens": 2465,
+        "total_tokens": 3549,
+        "completion_tokens_details": {
+          "reasoning_tokens": 2052
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1084
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "requestSha256": "13a6dbc3654a923fc6735ac46b9a994fa0c3f48ddbab9ff3f9dff616649c2912",
+          "branchRequestId": "BR-091956f2-3af8-4974-93c0-50d63263e7aa",
+          "comparableRequestSha256": "6dbd29a250acbdf1fb0b5a2b171c6e80c986a46a4aebd24e87e9027f2c4cbb76",
+          "httpStatus": 200,
+          "answer": "R3 的 1 脚接 N2 VDD_5V（与 J3.1 的 5V_IN、U2 的 VCC 同一网络），2 脚接 N1 STATUS_LED_A 直连 D3 正极，D3 负极经 N3 GND 回到 J3.2，于是供电正常时形成 VDD_5V→R3→D3(A→K)→GND 的闭合回路，D3 亮，它实际是上电指示灯。U2 的推挽输出 STAT_EN 只出现在 N4（U2.1），并没有接到这条支路，所以灯的亮灭不受该引脚控制。R3 串联在回路里起限流作用，按欧姆定律把电流限制在约 (5V−LED 正向压降)/1kΩ 即几毫安的量级（估算值）。不需要指示功能时，R3 和 D3 可一起省装，N1 悬空即可，N2、N3 仍正常供 J3 和 U2 使用。若只装 D3 而 R3 两个焊盘留空且不短接，VDD_5V 到 D3 正极之间断开、无电流通路，灯不亮（也不会损坏）。",
+          "citations": [
+            "N1",
+            "N2",
+            "N3",
+            "N4"
+          ],
+          "branchJudgment": {
+            "requestId": "BR-091956f2-3af8-4974-93c0-50d63263e7aa",
+            "topology": "supply",
+            "resistorUnfitted": "open",
+            "omitPair": "if-unused",
+            "nets": {
+              "anodeSide": "N2",
+              "junction": "N1",
+              "cathodeSide": "N3"
+            },
+            "pins": {
+              "anode": "D3.1",
+              "cathode": "D3.2",
+              "resistorOuter": "R3.1",
+              "resistorJunction": "R3.2"
+            },
+            "control": null
+          },
+          "responseModel": "zai-org/GLM-5.3-Flash",
+          "reportedModel": "zai-org/GLM-5.3-Flash",
+          "systemFingerprint": "",
+          "responseId": "01a260b9b189e7734cfe0d3ed0a95698",
+          "finishReason": "stop",
+          "querySha256": "814ed7f46456b5f4e1917c218095ca9fbb6191c19a43957277e28e1b60f25ae2",
+          "responseCreated": 1796919112,
+          "usage": {
+            "prompt_tokens": 1084,
+            "completion_tokens": 2465,
+            "total_tokens": 3549,
+            "completion_tokens_details": {
+              "reasoning_tokens": 2052
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1084
+          },
+          "branchReviewStatus": "verified",
+          "localChecks": [],
+          "checked": {
+            "facts": [
+              {
+                "id": "power",
+                "label": "电源灯由电源与地的压差决定",
+                "matched": true
+              },
+              {
+                "id": "open",
+                "label": "电阻留空则断路",
+                "matched": true
+              }
+            ],
+            "conflicts": [
+              {
+                "id": "stale-control",
+                "label": "把已离开这条支路的控制信号写成点亮条件",
+                "evidence": null
+              }
+            ],
+            "citations": {
+              "missing": [],
+              "invalid": []
+            },
+            "matched": true
+          }
+        }
+      ],
+      "warnings": [],
+      "adapterAnswerSha256": "13e79354627e8eaee5cb47987d3e686948fd4fd49c01084b77d244542759d0e7",
+      "branchReview": {
+        "status": "verified",
+        "conclusion": "R3 与 D3 的中间网只接 R3.2 和 D3.1。从 VDD_5V 接到 GND。供电正常且压差足够时，D3 作电源指示。 STAT_EN 未直接接入这条灯支路。 R3 的焊盘留空时支路开路。短接焊盘会绕过原电阻。 完全不需要该支路用途时，两件可一起留空。",
+        "issues": [],
+        "evidence": {
+          "version": 1,
+          "topology": "supply",
+          "reason": null,
+          "resistor": "R3",
+          "led": "D3",
+          "path": {
+            "resistorOuter": {
+              "id": "VDD_5V",
+              "citation": "N2",
+              "name": "VDD_5V",
+              "scope": null,
+              "endpointCount": 3
+            },
+            "junction": {
+              "id": "STATUS_LED_A",
+              "citation": "N1",
+              "name": "STATUS_LED_A",
+              "scope": null,
+              "endpointCount": 2
+            },
+            "ledOuter": {
+              "id": "GND",
+              "citation": "N3",
+              "name": "GND",
+              "scope": null,
+              "endpointCount": 3
+            },
+            "junctionAtAnode": true,
+            "pins": {
+              "resistorOuter": {
+                "componentId": "gge2",
+                "pin": "1",
+                "label": "R3.1",
+                "name": "1"
+              },
+              "resistorJunction": {
+                "componentId": "gge2",
+                "pin": "2",
+                "label": "R3.2",
+                "name": "2"
+              },
+              "anode": {
+                "componentId": "gge3",
+                "pin": "1",
+                "label": "D3.1",
+                "name": "A"
+              },
+              "cathode": {
+                "componentId": "gge3",
+                "pin": "2",
+                "label": "D3.2",
+                "name": "K"
+              }
+            }
+          },
+          "control": null,
+          "outOfBranch": [
+            {
+              "net": {
+                "id": "STAT_EN",
+                "citation": "N4",
+                "name": "STAT_EN",
+                "scope": null,
+                "endpointCount": 1
+              },
+              "endpoint": {
+                "componentId": "gge1",
+                "pin": "1",
+                "label": "U2.1",
+                "name": "STAT_EN"
+              }
+            }
+          ],
+          "resistanceOhms": 1000,
+          "assembly": {
+            "resistorUnfitted": "open",
+            "omitPair": "if-unused",
+            "bypass": "bypasses-resistor"
+          },
+          "evidenceId": "{\"assembly\":{\"bypass\":\"bypasses-resistor\",\"omitPair\":\"if-unused\",\"resistorUnfitted\":\"open\"},\"control\":null,\"led\":\"D3\",\"outOfBranch\":[{\"endpoint\":{\"componentId\":\"gge1\",\"label\":\"U2.1\",\"name\":\"STAT_EN\",\"pin\":\"1\"},\"net\":{\"citation\":\"N4\",\"endpointCount\":1,\"id\":\"STAT_EN\",\"name\":\"STAT_EN\",\"scope\":null}}],\"path\":{\"junction\":{\"citation\":\"N1\",\"endpointCount\":2,\"id\":\"STATUS_LED_A\",\"name\":\"STATUS_LED_A\",\"scope\":null},\"junctionAtAnode\":true,\"ledOuter\":{\"citation\":\"N3\",\"endpointCount\":3,\"id\":\"GND\",\"name\":\"GND\",\"scope\":null},\"pins\":{\"anode\":{\"componentId\":\"gge3\",\"label\":\"D3.1\",\"name\":\"A\",\"pin\":\"1\"},\"cathode\":{\"componentId\":\"gge3\",\"label\":\"D3.2\",\"name\":\"K\",\"pin\":\"2\"},\"resistorJunction\":{\"componentId\":\"gge2\",\"label\":\"R3.2\",\"name\":\"2\",\"pin\":\"2\"},\"resistorOuter\":{\"componentId\":\"gge2\",\"label\":\"R3.1\",\"name\":\"1\",\"pin\":\"1\"}},\"resistorOuter\":{\"citation\":\"N2\",\"endpointCount\":3,\"id\":\"VDD_5V\",\"name\":\"VDD_5V\",\"scope\":null}},\"reason\":null,\"resistanceOhms\":1000,\"resistor\":\"R3\",\"topology\":\"supply\",\"version\":1}"
+        }
+      },
+      "durationMs": 42836,
+      "modelResult": {
+        "answer": "R3 的 1 脚接 N2 VDD_5V（与 J3.1 的 5V_IN、U2 的 VCC 同一网络），2 脚接 N1 STATUS_LED_A 直连 D3 正极，D3 负极经 N3 GND 回到 J3.2，于是供电正常时形成 VDD_5V→R3→D3(A→K)→GND 的闭合回路，D3 亮，它实际是上电指示灯。U2 的推挽输出 STAT_EN 只出现在 N4（U2.1），并没有接到这条支路，所以灯的亮灭不受该引脚控制。R3 串联在回路里起限流作用，按欧姆定律把电流限制在约 (5V−LED 正向压降)/1kΩ 即几毫安的量级（估算值）。不需要指示功能时，R3 和 D3 可一起省装，N1 悬空即可，N2、N3 仍正常供 J3 和 U2 使用。若只装 D3 而 R3 两个焊盘留空且不短接，VDD_5V 到 D3 正极之间断开、无电流通路，灯不亮（也不会损坏）。",
+        "citations": [
+          "N1",
+          "N2",
+          "N3",
+          "N4"
+        ],
+        "attempt": 1
+      },
+      "status": "independent-first-pass",
+      "checked": {
+        "facts": [
+          {
+            "id": "power",
+            "label": "电源灯由电源与地的压差决定",
+            "matched": true
+          },
+          {
+            "id": "open",
+            "label": "电阻留空则断路",
+            "matched": true
+          }
+        ],
+        "conflicts": [
+          {
+            "id": "stale-control",
+            "label": "把已离开这条支路的控制信号写成点亮条件",
+            "evidence": null
+          }
+        ],
+        "citations": {
+          "missing": [],
+          "invalid": []
+        },
+        "matched": true
+      },
+      "modelPass": true,
+      "reviewSignature": "b1590ce9954eb221c37dcba91e9c3d11e0ff663ff0a04e12071362e60f5d146c"
+    }
+  ],
+  "summary": {
+    "cases": 10,
+    "validModelAnswers": 9,
+    "modelPass": 5,
+    "status": {
+      "independent-first-pass": 5,
+      "model-retry": 0,
+      "local-review": 3,
+      "needs-confirmation": 0,
+      "needs-review": 1,
+      "no-answer": 1
+    },
+    "usage": {
+      "requests": 13,
+      "measured": 12,
+      "prompt_tokens": 13325,
+      "completion_tokens": 40414,
+      "total_tokens": 53739
+    }
+  },
+  "reproduction": [
+    "node",
+    "scripts/check-field-models.cjs",
+    "--provider",
+    "siliconflow",
+    "--model",
+    "zai-org/GLM-5.3-Flash",
+    "--out",
+    "competition/field-runs/glm5_3-flash.json"
+  ]
+}
