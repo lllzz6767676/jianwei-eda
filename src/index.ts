@@ -1,6 +1,6 @@
 import { CircuitIndex, type Net } from './circuit';
 import { PriceBook } from './pricing';
-import { componentCard, MODE_KEY, netCard, product, readMode, REQUEST_TOPIC, VIEW_TOPIC } from './reader';
+import { componentCard, MODE_KEY, netCard, product, readMode, READER_FRAME_ID as frameId, REQUEST_TOPIC, VIEW_TOPIC } from './reader';
 import type { Request, View } from './reader';
 import type { ProductIdentity } from './pricing';
 import { readSelection } from './selection';
@@ -17,7 +17,6 @@ import { boardHandbooks, handbookFor } from './handbook';
 import { boardPages } from './board-pages';
 const catalogRecords=new Map<string,CatalogItem>();
 
-const frameId = 'reader-panel';
 const selectionListener = 'reader-selection';
 const changeListener = 'reader-schematic-change';
 const quoteKey = 'szlcsc-quotes-v1';

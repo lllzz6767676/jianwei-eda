@@ -8,6 +8,7 @@ import { handbookFor } from './handbook';
 
 export const REQUEST_TOPIC = 'schematic-reader:request';
 export const VIEW_TOPIC = 'schematic-reader:view';
+export const READER_FRAME_ID = 'reader-panel';
 export const MODE_KEY = 'reading-mode';
 export const modes = ['engineer', 'beginner', 'both'] as const;
 export const readings = [{ mode: 'beginner', title: '入门' }, { mode: 'engineer', title: '工程师' }] as const;

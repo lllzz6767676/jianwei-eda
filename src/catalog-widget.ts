@@ -1,4 +1,4 @@
-import { CatalogCache, catalogFetch, lookupCatalog, pdfUrl, type CatalogItem } from './catalog';
+import { CatalogCache, catalogFetch, lookupCatalog, minimumPurchaseText, pdfUrl, type CatalogItem } from './catalog';
 import { itemUrl, mallLink, type ProductIdentity } from './pricing';
 import { pairedCatalog } from './question-widget';
 import type { Card } from './reader';
@@ -29,11 +29,14 @@ export function catalogWidgets(initial: CatalogItem[] = [], onRecord?: (record: 
     else {
       try {
         row = await pairedCatalog('/catalog', { product: p });
+        if (!row?.minimum) {
+          // Older paired services only return full-reel pricing.
+          try { row = await lookupCatalog(p, catalogFetch); } catch { /* Keep the matched datasheet. */ }
+        }
       } catch {
         row = await lookupCatalog(p, catalogFetch);
       }
     }
-    onRecord?.(row);
     return row;
   }, initial);
   function render(card: Card) {
@@ -49,12 +52,10 @@ export function catalogWidgets(initial: CatalogItem[] = [], onRecord?: (record: 
         button = el('button', '查商城价格与手册');
       button.type = 'button';
       function display(row?: CatalogItem) {
-        line.textContent = row?.price
-          ? '商城公开价 ¥' +
-            row.price +
-            '/颗' +
-            (row.quantity ? ' · ' + row.quantity + ' 颗整包装，共 ¥' + row.packPrice : ' · 页面未注明适用数量')
-          : identity!.code + ' · 暂无已核实的价格';
+        line.textContent = minimumPurchaseText(row);
+        line.title = row?.minimum?.unitPrice
+          ? '起购档单价 ¥' + row.minimum.unitPrice + '/' + row.minimum.unit + '。商品小计，未含运费和订单优惠。'
+          : '';
         links.replaceChildren(source('商城商品页', itemUrl(row?.url) || mallLink(identity!)!));
         manualLink.replaceChildren();
         if (pdfUrl(row?.pdf)) manualLink.append(source('原厂数据手册 PDF', row!.pdf!));
@@ -65,10 +66,13 @@ export function catalogWidgets(initial: CatalogItem[] = [], onRecord?: (record: 
         button.disabled = true;
         state.textContent = '正在按料号和型号核对商城商品…';
         try {
-          display(await cache.read(identity!, refresh));
+          const row = await cache.read(identity!, refresh);
+          display(row);
+          onRecord?.(row);
         } catch (error) {
           const known = cache.get(identity!);
           display(known);
+          if (known) onRecord?.(known);
           state.textContent =
             (known
               ? '上次查询 ' + new Date(known.checkedAt).toLocaleString('zh-CN', { hour12: false }) + '。'

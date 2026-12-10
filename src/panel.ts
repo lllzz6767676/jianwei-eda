@@ -1,7 +1,7 @@
 import { CircuitIndex } from './circuit';
 import type { Component, Net } from './circuit';
 import { PriceBook } from './pricing';
-import { componentCard, MODE_KEY, netCard, netTitle, product, readMode, readings, REQUEST_TOPIC, VIEW_TOPIC } from './reader';
+import { componentCard, MODE_KEY, netCard, netTitle, product, readMode, readings, READER_FRAME_ID, REQUEST_TOPIC, VIEW_TOPIC } from './reader';
 import type { Request, View } from './reader';
 import { questionWidget } from './question-widget';
 import { makeAnalysisContext } from './analysis';
@@ -11,6 +11,8 @@ import { readIntent, type AssemblyIntent } from './assembly';
 import { catalogWidgets } from './catalog-widget';
 import { boardPages } from './board-pages';
 import { boardHandbooks } from './handbook';
+import { enableReaderDrag } from './floating-reader';
+import catalogSnapshot from '../examples/catalog-snapshot.json';
 
 const selection = document.querySelector<HTMLElement>('#selection')!;
 const reviewPanel = questionWidget(document.querySelector<HTMLElement>('#ask')!);
@@ -24,7 +26,7 @@ const priceStatus = {
   'model-mismatch': '商品型号与工程记录无法核对',
 };
 let send: (request: Request) => void = () => undefined;
-const catalog = catalogWidgets([], record=>send({action:'catalog-record',record}));
+const catalog = catalogWidgets(catalogSnapshot.rows, record => send({ action: 'catalog-record', record }));
 let marketCard: {key:string; sections:ReturnType<typeof catalog.render>} | undefined;
 let activeTitle: string | undefined;
 let calculationCache: { key: string; widget: HTMLDetailsElement } | undefined;
@@ -65,16 +67,9 @@ function render(view: View): void {
   const top = element('div', undefined, 'card-top');
   const title = element('h1', card.title);
   const price = card.price;
-  if (price?.tier) title.append(element('span', `（¥${price.tier.unitPrice}/颗）`, 'quote'));
   top.append(title);
   const beginner = view.mode === 'beginner';
   if (card.detail) top.append(element('p', beginner && card.kind === 'net' ? `连着 ${card.endpoints.length} 个引脚` : card.detail, 'sub'));
-  if (card.kind === 'component' && price?.tier) {
-    const quantity = price?.tier;
-    const status = price ? priceStatus[price.status] : '正在读取报价…';
-    const detail = quantity ? ` · ${quantity.kind === 'order' ? '报价数量' : '适用数量'} ${quantity.quantity} 颗` : '';
-    top.append(element('p', status + detail, 'price-status'));
-  }
   article.append(top);
   for (const reading of readings) {
     if (view.mode !== 'both' && view.mode !== reading.mode) continue;
@@ -247,6 +242,7 @@ async function preview(): Promise<void> {
 if (document.body.dataset.preview === 'true') {
   void preview().catch(error => selection.replaceChildren(element('p', error.message, 'empty')));
 } else if (typeof eda !== 'undefined') {
+  enableReaderDrag(READER_FRAME_ID);
   send = request => eda.sys_MessageBus.publish(REQUEST_TOPIC, { ...request, online: navigator.onLine });
   const subscription = eda.sys_MessageBus.subscribe(VIEW_TOPIC, render);
   window.addEventListener('pagehide', () => subscription.cancel(), { once: true });

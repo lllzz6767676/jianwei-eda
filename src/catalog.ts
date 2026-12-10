@@ -6,9 +6,7 @@ export interface CatalogItem {
   url: string;
   checkedAt: string;
   pdf?: string;
-  price?: number;
-  quantity?: number;
-  packPrice?: number;
+  minimum?: { quantity: number; increment: number; unit: string; unitPrice?: number; available?: boolean };
 }
 export type CatalogRead = (url: string) => Promise<string>;
 const normalized = (s: unknown) => (typeof s === 'string' ? s.trim().normalize('NFKC').toUpperCase() : '');
@@ -51,24 +49,66 @@ export function parseCatalog(html: string, identity: ProductIdentity, url: strin
     checkedAt: date.toISOString(),
     pdf: pdfUrl(p.subjectOf?.url),
   };
-  const offer = p.offers;
-  if (
-    offer?.['@type'] === 'Offer' &&
-    offer.priceCurrency === 'CNY' &&
-    Number.isFinite(Number(offer.price)) &&
-    Number(offer.price) > 0
-  ) {
-    row.price = Number(offer.price);
-    if (sameProduct(identity, { code: rec?.productCode, model: rec?.productModel })) {
-      const qty = Number(rec.minWholeNumber),
-        total = Number(rec.encaptionPrice);
-      if (Number.isSafeInteger(qty) && qty > 0 && total > 0 && Math.abs(total - qty * row.price!) < 0.005) {
-        row.quantity = qty;
-        row.packPrice = total;
-      }
+  if (sameProduct(identity, { code: rec?.productCode, model: rec?.productModel })) {
+    // The domestic storefront expresses its order minimum and price breaks in selling lots.
+    // For selfProductCode items only the minimum itself is already in individual units.
+    const increment = Number(rec.theRatio), minLots = Number(rec.minBuyNumber);
+    const quantity = rec.selfProductCode ? minLots : minLots * increment;
+    const unit = rec.productUnit || rec.unit;
+    if ([minLots, increment, quantity].every(n => Number.isSafeInteger(n) && n > 0) &&
+        typeof unit === 'string' && /^[\u4e00-\u9fffA-Za-z]{1,8}$/.test(unit)) {
+      row.minimum = { quantity, increment, unit };
     }
   }
   return row;
+}
+
+function itemId(row: CatalogItem) {
+  return itemUrl(row.url)?.match(/\/(\d+)\.html$/)?.[1];
+}
+
+interface StoreTier { startPurchasedNumber: number; endPurchasedNumber: number; productPrice: number }
+interface StorePrices {
+  productId: number; productCode: string; productModel: string; productUnit: string; convesionRatio: number;
+  productPriceList?: StoreTier[]; currency?: string; status?: number; isGuidePrice?: boolean; validStockNumber?: number;
+}
+
+export function withMinimumPrice(row: CatalogItem, response: { code?: number; result?: StorePrices } | null): CatalogItem {
+  const m = row.minimum, data = response?.result;
+  if (!m || response?.code !== 200 || !data || String(data.productId) !== itemId(row) ||
+      !sameProduct(row, { code: data.productCode, model: data.productModel }) ||
+      data.productUnit !== m.unit || Number(data.convesionRatio) !== m.increment) return row;
+  if ((data.status != null && [0, 1, 2, 4].includes(Number(data.status))) ||
+      (typeof data.validStockNumber === 'number' && data.validStockNumber < m.quantity))
+    return { ...row, minimum: { ...m, available: false } };
+  if (data.isGuidePrice || (data.currency && !['CNY', 'RMB'].includes(data.currency)) ||
+      !Array.isArray(data.productPriceList)) return row;
+  // productPriceList is the mainland RMB list. Its bounds are lots, its price is per individual unit.
+  const lots = m.quantity / m.increment;
+  const matches = data.productPriceList.filter(t => t && Number.isSafeInteger(t.startPurchasedNumber) &&
+    t.startPurchasedNumber >= 1 && t.startPurchasedNumber <= lots && Number.isSafeInteger(t.endPurchasedNumber) &&
+    (t.endPurchasedNumber === -1 || t.endPurchasedNumber >= lots));
+  if (matches.length !== 1 || purchaseTotal(m.quantity, matches[0].productPrice) === undefined) return row;
+  return { ...row, minimum: { ...m, unitPrice: matches[0].productPrice } };
+}
+
+// Round once on the merchandise total, including prices smaller than one fen.
+function purchaseTotal(quantity: number, unitPrice?: number): string | undefined {
+  if (!Number.isSafeInteger(quantity) || quantity < 1 || typeof unitPrice !== 'number' || !(unitPrice > 0)) return;
+  const decimal = /^(\d{1,9})(?:\.(\d{1,8}))?$/.exec(String(unitPrice));
+  if (!decimal) return;
+  const fraction = decimal[2] || '', scale = 10n ** BigInt(fraction.length);
+  const raw = BigInt(decimal[1] + fraction) * BigInt(quantity) * 100n;
+  const cents = (raw * 2n + scale) / (2n * scale);
+  return String(cents / 100n) + '.' + String(cents % 100n).padStart(2, '0');
+}
+
+export function minimumPurchaseText(row?: CatalogItem): string {
+  const m = row?.minimum;
+  if (!m || !Number.isSafeInteger(m.quantity) || m.quantity < 1 || !m.unit) return '起购数量和金额待商城确认';
+  if (m.available === false) return '当前无法按起购数量购买';
+  const total = purchaseTotal(m.quantity, m.unitPrice);
+  return '最少买 ' + m.quantity + ' ' + m.unit + (total === undefined ? '，金额待商城确认' : '，合计 ¥' + total);
 }
 
 export async function lookupCatalog(identity: ProductIdentity, read: CatalogRead): Promise<CatalogItem> {
@@ -95,24 +135,36 @@ export async function lookupCatalog(identity: ProductIdentity, read: CatalogRead
     if (ids.size !== 1) throw new Error('未找到可核对的商城商品页。可在元件属性填写商城商品链接。');
     url = 'https://item.szlcsc.com/' + [...ids][0] + '.html';
   }
-  return parseCatalog(await read(url), { code, model }, url);
+  const row = parseCatalog(await read(url), { code, model }, url);
+  const id = itemId(row);
+  if (row.minimum && id) {
+    try {
+      const prices = await read('https://cart-api.szlcsc.com/check/status?productId=' + id);
+      return withMinimumPrice(row, JSON.parse(prices));
+    } catch { /* A price outage does not invalidate the product match, order minimum or datasheet. */ }
+  }
+  return row;
 }
 
 export async function catalogFetch(url: string): Promise<string> {
-  const signal = AbortSignal.timeout(14000);
-  const response =
-    typeof eda !== 'undefined' && eda.sys_ClientUrl
-      ? await Promise.race([
-          eda.sys_ClientUrl.request(url, 'GET'),
-          new Promise<never>((_, reject) =>
-            signal.addEventListener('abort', () => reject(new Error('商城连接超时。')), { once: true }),
-          ),
-        ])
-      : await fetch(url, { signal, credentials: 'omit', referrerPolicy: 'no-referrer' });
-  if (response.status !== 200) throw new Error('商城暂时没有返回商品资料。');
-  const body = await response.text();
-  if (body.length > 5_000_000) throw new Error('商品资料过大。');
-  return body;
+  const controller = new AbortController();
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const read = async () => {
+    const response = typeof eda !== 'undefined' && eda.sys_ClientUrl
+      ? await eda.sys_ClientUrl.request(url, 'GET')
+      : await fetch(url, { signal: controller.signal, credentials: 'omit', referrerPolicy: 'no-referrer' });
+    if (response.status !== 200) throw new Error('商城暂时没有返回商品资料。');
+    const body = await response.text();
+    if (body.length > 5_000_000) throw new Error('商品资料过大。');
+    return body;
+  };
+  try {
+    return await Promise.race([read(), new Promise<never>((_, reject) => {
+      timer = setTimeout(() => { reject(new Error('商城连接超时。')); controller.abort(); }, 14000);
+    })]);
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 export class CatalogCache {
@@ -133,12 +185,19 @@ export class CatalogCache {
     const current = this.get(identity),
       code = normalized(identity.code),
       key = JSON.stringify([code, normalized(identity.model)]);
-    if (!refresh && current && Date.now() - Date.parse(current.checkedAt) < 900000) return current;
+    if (!refresh && current?.minimum && (current.minimum.unitPrice || current.minimum.available === false) &&
+        Date.now() - Date.parse(current.checkedAt) < 900000) return current;
     const running = this.pending.get(key);
     if (running) return running;
-    const task = this.load(identity)
+    const task = this.load(current && !itemUrl(identity.url) ? { ...identity, url: current.url } : identity)
       .then((row) => {
         if (!sameProduct(identity, row)) throw new Error('返回的料号与当前器件不符。');
+        const old = current?.minimum, fresh = row.minimum;
+        if (old && !fresh && ('price' in row || 'packPrice' in row))
+          throw new Error('本机服务返回的是旧版报价，沿用上次核实的起购信息。');
+        if (old?.unitPrice && fresh && fresh.available !== false && !fresh.unitPrice &&
+            old.quantity === fresh.quantity && old.unit === fresh.unit && old.increment === fresh.increment)
+          throw new Error('商城暂未返回这个数量的单价，显示上次核实的金额。');
         this.rows.set(code, row);
         return row;
       })

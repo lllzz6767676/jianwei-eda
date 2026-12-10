@@ -4,181 +4,235 @@
       "code": "C1547",
       "model": "0402CG120J500NT",
       "url": "https://item.szlcsc.com/1899.html",
-      "checkedAt": "2026-12-10T12:14:26.849Z",
+      "checkedAt": "2026-12-10T13:58:46.172Z",
       "pdf": "https://atta.szlcsc.com/upload/public/pdf/source/20260730/02F3503A6D76391150EDFB346112EFA5.pdf",
-      "price": 0.0049,
-      "quantity": 10000,
-      "packPrice": 49
+      "minimum": {
+        "quantity": 100,
+        "increment": 100,
+        "unit": "个",
+        "unitPrice": 0.0114
+      }
     },
     {
       "code": "C8734",
       "model": "STM32F103C8T6",
       "url": "https://item.szlcsc.com/9243.html",
-      "checkedAt": "2026-12-10T12:14:26.311Z",
+      "checkedAt": "2026-12-10T13:58:45.324Z",
       "pdf": "https://atta.szlcsc.com/upload/public/pdf/source/20220812/8363ACEC51AD55ECEB84799464F7CB85.pdf",
-      "price": 5.51,
-      "quantity": 250,
-      "packPrice": 1377.5
+      "minimum": {
+        "quantity": 1,
+        "increment": 1,
+        "unit": "个",
+        "unitPrice": 8.83
+      }
     },
     {
       "code": "C11702",
       "model": "0402WGF1001TCE",
       "url": "https://item.szlcsc.com/12256.html",
-      "checkedAt": "2026-12-10T12:14:24.151Z",
+      "checkedAt": "2026-12-10T13:58:42.455Z",
       "pdf": "https://atta.szlcsc.com/upload/public/pdf/source/20200306/C422600_1E6D84923E4A46A82E41ADD87F860B5C.pdf",
-      "price": 0.0029,
-      "quantity": 10000,
-      "packPrice": 29
+      "minimum": {
+        "quantity": 100,
+        "increment": 100,
+        "unit": "个",
+        "unitPrice": 0.0058
+      }
     },
     {
       "code": "C14445",
       "model": "CL05A105KP5NNNC",
       "url": "https://item.szlcsc.com/15107.html",
-      "checkedAt": "2026-12-10T12:14:23.701Z",
+      "checkedAt": "2026-12-10T13:58:41.428Z",
       "pdf": "https://atta.szlcsc.com/upload/public/pdf/source/20160218/1457707763339.pdf",
-      "price": 0.0071,
-      "quantity": 10000,
-      "packPrice": 71
+      "minimum": {
+        "quantity": 50,
+        "increment": 50,
+        "unit": "个",
+        "unitPrice": 0.0163
+      }
     },
     {
       "code": "C21190",
       "model": "0603WAF1001T5E",
       "url": "https://item.szlcsc.com/21904.html",
-      "checkedAt": "2026-12-10T12:14:23.385Z",
+      "checkedAt": "2026-12-10T13:58:40.953Z",
       "pdf": "https://atta.szlcsc.com/upload/public/pdf/source/20200306/C422600_1E6D84923E4A46A82E41ADD87F860B5C.pdf",
-      "price": 0.004,
-      "quantity": 5000,
-      "packPrice": 20
+      "minimum": {
+        "quantity": 100,
+        "increment": 100,
+        "unit": "个",
+        "unitPrice": 0.0087
+      }
     },
     {
       "code": "C25867",
       "model": "0402WGF1501TCE",
       "url": "https://item.szlcsc.com/26610.html",
-      "checkedAt": "2026-12-10T12:14:22.692Z",
+      "checkedAt": "2026-12-10T14:01:00.175Z",
       "pdf": "https://atta.szlcsc.com/upload/public/pdf/source/20200306/C422600_1E6D84923E4A46A82E41ADD87F860B5C.pdf",
-      "price": 0.005,
-      "quantity": 10000,
-      "packPrice": 50
+      "minimum": {
+        "quantity": 100,
+        "increment": 100,
+        "unit": "个",
+        "unitPrice": 0.0105
+      }
     },
     {
       "code": "C25905",
       "model": "0402WGF5101TCE",
       "url": "https://item.szlcsc.com/26648.html",
-      "checkedAt": "2026-12-10T12:14:19.550Z",
+      "checkedAt": "2026-12-10T13:58:25.974Z",
       "pdf": "https://atta.szlcsc.com/upload/public/pdf/source/20200306/C422600_1E6D84923E4A46A82E41ADD87F860B5C.pdf",
-      "price": 0.0022,
-      "quantity": 10000,
-      "packPrice": 22
+      "minimum": {
+        "quantity": 100,
+        "increment": 100,
+        "unit": "个",
+        "unitPrice": 0.0046
+      }
     },
     {
       "code": "C50981",
       "model": "2.54-1*20P直针",
       "url": "https://item.szlcsc.com/51993.html",
-      "checkedAt": "2026-12-10T12:14:26.627Z",
+      "checkedAt": "2026-12-10T13:58:45.681Z",
       "pdf": "https://atta.szlcsc.com/upload/public/pdf/source/20260721/E7540ED2577845F588072F15E3E6E319.pdf",
-      "price": 0.4218,
-      "quantity": 500,
-      "packPrice": 210.9
+      "minimum": {
+        "quantity": 5,
+        "increment": 5,
+        "unit": "个",
+        "unitPrice": 1.0341
+      }
     },
     {
       "code": "C60490",
       "model": "RC0402FR-0710KL",
       "url": "https://item.szlcsc.com/61542.html",
-      "checkedAt": "2026-12-10T12:14:25.202Z",
+      "checkedAt": "2026-12-10T13:58:43.887Z",
       "pdf": "https://atta.szlcsc.com/upload/public/pdf/source/20250610/89E4D743C004A82A45145C7A2CC3A578.pdf",
-      "price": 0.0034,
-      "quantity": 10000,
-      "packPrice": 34
+      "minimum": {
+        "quantity": 100,
+        "increment": 100,
+        "unit": "个",
+        "unitPrice": 0.0064
+      }
     },
     {
       "code": "C77020",
       "model": "GRM155R71H104KE14D",
       "url": "https://item.szlcsc.com/78147.html",
-      "checkedAt": "2026-12-10T12:14:24.130Z",
+      "checkedAt": "2026-12-10T13:58:41.969Z",
       "pdf": "https://atta.szlcsc.com/upload/public/pdf/source/20180326/C77020_39BD49C951FF1AF0DB1F1FAC5AC1E401.pdf",
-      "price": 0.0271,
-      "quantity": 10000,
-      "packPrice": 271
+      "minimum": {
+        "quantity": 100,
+        "increment": 100,
+        "unit": "个",
+        "unitPrice": 0.0456
+      }
     },
     {
       "code": "C82942",
       "model": "ME6211C33M5G-N",
       "url": "https://item.szlcsc.com/84106.html",
-      "checkedAt": "2026-12-10T12:14:23.018Z",
+      "checkedAt": "2026-12-10T13:58:40.517Z",
       "pdf": "https://atta.szlcsc.com/upload/public/pdf/source/20260922/E09393D8C99FBF717FF626B0B8E00241.pdf",
-      "price": 0.1723,
-      "quantity": 3000,
-      "packPrice": 516.9
+      "minimum": {
+        "quantity": 10,
+        "increment": 10,
+        "unit": "个",
+        "unitPrice": 0.3297
+      }
     },
     {
       "code": "C84263",
       "model": "NCD0603R1",
       "url": "https://item.szlcsc.com/85432.html",
-      "checkedAt": "2026-12-10T12:14:24.484Z",
+      "checkedAt": "2026-12-10T13:58:42.932Z",
       "pdf": "https://atta.szlcsc.com/upload/public/pdf/source/20260421/138E9BB83AF96951B666A4DAAECE0173.pdf",
-      "price": 0.0303,
-      "quantity": 4000,
-      "packPrice": 121.2
+      "minimum": {
+        "quantity": 50,
+        "increment": 50,
+        "unit": "个",
+        "unitPrice": 0.0628
+      }
     },
     {
       "code": "C500065",
       "model": "TS-1101-B-W",
       "url": "https://item.szlcsc.com/512191.html",
-      "checkedAt": "2026-12-10T12:14:24.848Z",
+      "checkedAt": "2026-12-10T13:58:43.552Z",
       "pdf": "https://atta.szlcsc.com/upload/public/pdf/source/20260728/A95206E83221981286451DFEB9048EE9.pdf",
-      "price": 0.1582,
-      "quantity": 3000,
-      "packPrice": 474.6
+      "minimum": {
+        "quantity": 10,
+        "increment": 10,
+        "unit": "个",
+        "unitPrice": 0.3231
+      }
     },
     {
       "code": "C620155",
       "model": "X321532768KGD2SI",
       "url": "https://item.szlcsc.com/649983.html",
-      "checkedAt": "2026-12-10T12:14:27.431Z",
+      "checkedAt": "2026-12-10T13:58:47.079Z",
       "pdf": "https://atta.szlcsc.com/upload/public/pdf/source/20260907/3A9FA176138B7CE17C068D66971A9EF1.pdf",
-      "price": 0.7077,
-      "quantity": 3000,
-      "packPrice": 2123.1
+      "minimum": {
+        "quantity": 5,
+        "increment": 5,
+        "unit": "个",
+        "unitPrice": 1.4744
+      }
     },
     {
       "code": "C2765186",
       "model": "TYPE-C 16PIN 2MD(073)",
       "url": "https://item.szlcsc.com/2901843.html",
-      "checkedAt": "2026-12-10T12:14:19.216Z",
+      "checkedAt": "2026-12-10T13:58:25.423Z",
       "pdf": "https://atta.szlcsc.com/upload/public/pdf/source/20250731/03E07DD077C195BB97A9E6FB70E47FA1.pdf",
-      "price": 0.253,
-      "quantity": 1000,
-      "packPrice": 253
+      "minimum": {
+        "quantity": 20,
+        "increment": 20,
+        "unit": "个",
+        "unitPrice": 0.4591
+      }
     },
     {
       "code": "C2935929",
       "model": "DZ254W-11-04-65",
       "url": "https://item.szlcsc.com/3287507.html",
-      "checkedAt": "2026-12-10T12:14:25.975Z",
+      "checkedAt": "2026-12-10T13:58:44.803Z",
       "pdf": "https://atta.szlcsc.com/upload/public/pdf/source/20211231/CEC96EEC99F3217E207F74B399519373.pdf",
-      "price": 0.1027,
-      "quantity": 1500,
-      "packPrice": 154.05
+      "minimum": {
+        "quantity": 20,
+        "increment": 20,
+        "unit": "个",
+        "unitPrice": 0.218
+      }
     },
     {
       "code": "C2937625",
       "model": "PZ254V-11-03P",
       "url": "https://item.szlcsc.com/3293280.html",
-      "checkedAt": "2026-12-10T12:14:25.644Z",
+      "checkedAt": "2026-12-10T13:58:44.338Z",
       "pdf": "https://atta.szlcsc.com/upload/public/pdf/source/20260728/FCDE680580DD89D896389311C7AED201.pdf",
-      "price": 0.0556,
-      "quantity": 2000,
-      "packPrice": 111.2
+      "minimum": {
+        "quantity": 20,
+        "increment": 20,
+        "unit": "个",
+        "unitPrice": 0.1162
+      }
     },
     {
       "code": "C2973805",
       "model": "XL2EL89COI-111YLC-8M",
       "url": "https://item.szlcsc.com/3371202.html",
-      "checkedAt": "2026-12-10T12:14:27.071Z",
+      "checkedAt": "2026-12-10T13:58:46.650Z",
       "pdf": "https://atta.szlcsc.com/upload/public/pdf/source/20260902/947A720B86DE7E804BE20268F3861ED7.pdf",
-      "price": 0.5229,
-      "quantity": 3000,
-      "packPrice": 1568.7
+      "minimum": {
+        "quantity": 5,
+        "increment": 5,
+        "unit": "个",
+        "unitPrice": 1.0602
+      }
     }
   ],
   "failures": []
