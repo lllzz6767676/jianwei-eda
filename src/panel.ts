@@ -6,6 +6,8 @@ import type { Request, View } from './reader';
 import { questionWidget } from './question-widget';
 import { makeAnalysisContext } from './analysis';
 import { calculationWidget } from './calculation-widget';
+import { assemblyWidget } from './assembly-widget';
+import { readIntent, type AssemblyIntent } from './assembly';
 
 const selection = document.querySelector<HTMLElement>('#selection')!;
 const updateQuestion = questionWidget(document.querySelector<HTMLElement>('#ask')!);
@@ -21,6 +23,7 @@ const priceStatus = {
 let send: (request: Request) => void = () => undefined;
 let activeTitle: string | undefined;
 let calculationCache: { key: string; widget: HTMLDetailsElement } | undefined;
+let assemblyCache: { token: string; intent: string; widget: HTMLElement } | undefined;
 
 function element<K extends keyof HTMLElementTagNameMap>(tag: K, text?: string, className?: string): HTMLElementTagNameMap[K] {
   const node = document.createElement(tag);
@@ -43,6 +46,7 @@ function render(view: View): void {
   updateQuestion(view.analysis);
   if (!card) {
     calculationCache = undefined;
+    assemblyCache = undefined;
     activeTitle = undefined;
     selection.replaceChildren(element('p', view.hint, 'empty'));
     return;
@@ -66,6 +70,18 @@ function render(view: View): void {
     top.append(element('p', status + detail, 'price-status'));
   }
   article.append(top);
+  const review = view.assemblyReview;
+  if (review && card.assembly) {
+    if (!assemblyCache || assemblyCache.token !== review.token || assemblyCache.intent !== JSON.stringify(review.intent)) {
+      const widget = assemblyWidget(card.assembly, review.intent, intent => {
+        if (assemblyCache?.token !== review.token) return;
+        assemblyCache.intent = JSON.stringify(intent);
+        send({ action: 'assembly', token: review.token, intent });
+      });
+      assemblyCache = { token: review.token, intent: JSON.stringify(review.intent), widget };
+    }
+    article.append(assemblyCache.widget);
+  } else assemblyCache = undefined;
 
   const explanations = [
     { mode: 'beginner', title: card.kind === 'component' ? '入门 · 要不要装' : '入门 · 这根线做什么', content: card.beginner },
@@ -178,6 +194,7 @@ async function preview(): Promise<void> {
     async write(quotes) { localStorage.setItem('reader-preview-quotes', JSON.stringify(quotes)); },
   });
   let view: View = { mode: readMode(localStorage.getItem(MODE_KEY)) };
+  const previewIntents = new Map<string, AssemblyIntent>();
   let generation = 0;
   async function update() {
     const ticket = ++generation;
@@ -186,6 +203,8 @@ async function preview(): Promise<void> {
     const component = index.components.get(id);
     const net = index.nets.get(id);
     view.card = kind === 'component' && component ? componentCard(index, component) : net ? netCard(index, net) : undefined;
+    const plan = view.card?.assembly;
+    view.assemblyReview = plan ? { token: plan.signature, intent: readIntent(previewIntents.get(plan.signature)) } : undefined;
     view.analysis = { board, selected: makeAnalysisContext(index, kind === 'component' ? 'component' : 'net', id) };
     render(view);
     if (kind === 'component' && component) {
@@ -200,6 +219,11 @@ async function preview(): Promise<void> {
     if (request.action === 'mode') {
       view.mode = request.mode;
       localStorage.setItem(MODE_KEY, request.mode);
+      render(view);
+    } else if (request.action === 'assembly' && view.assemblyReview?.token === request.token) {
+      const intent = readIntent(request.intent);
+      previewIntents.set(request.token, intent);
+      view.assemblyReview.intent = intent;
       render(view);
     } else if (request.action === 'import') {
       void prices.importSheet(request.text, { quotedAt: request.quotedAt, source: `立创商城报价单 · ${request.filename}` })

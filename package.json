@@ -1,6 +1,6 @@
 {
   "name": "schematic-reader",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "private": true,
   "license": "MIT",
   "engines": {
@@ -12,6 +12,7 @@
     "preview": "node scripts/preview.cjs",
     "share": "node scripts/build-share.cjs",
     "export": "node scripts/export-project.cjs",
+    "demos": "node scripts/build-demos.cjs",
     "ai": "node scripts/model.cjs",
     "examples": "node scripts/model.cjs examples",
     "matrix": "node scripts/matrix.cjs"

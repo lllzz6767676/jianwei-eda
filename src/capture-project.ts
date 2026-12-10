@@ -88,7 +88,7 @@ export async function captureProject(): Promise<ProjectData> {
     if (await currentPage() !== expected) throw new Error('导出时活动图页发生变化。请回到目标工程重新导出。');
   };
   const schematics = (await eda.dmt_Schematic.getAllSchematicsInfo()).filter(s => s.parentProjectUuid === project.uuid);
-  const output: ProjectData = { title: project.friendlyName || project.name, schematics: [] };
+  const output: ProjectData = { id: project.uuid, title: project.friendlyName || project.name, schematics: [] };
   try {
     for (const schematic of schematics) {
       if (!schematic.page.length) continue;

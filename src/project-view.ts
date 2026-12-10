@@ -1,10 +1,12 @@
 import { CircuitIndex } from './circuit';
-import type { ProjectData, RecordedQuestion } from './project-data';
+import { encodeProjectData, type ProjectData, type RecordedQuestion, type SchematicData } from './project-data';
 import { componentCard, netCard, netTitle, readMode, type Card, type Mode } from './reader';
 import { makeAnalysisContext } from './analysis';
 import { questionWidget } from './question-widget';
 import { calculationWidget } from './calculation-widget';
 import { schematicArt, highlightArt } from './project-art';
+import { assemblyWidget } from './assembly-widget';
+import { assemblyPlan, assemblyVerdict, savedAssembly, validAssembly, type AssemblyPlan, type SavedAssembly } from './assembly';
 
 const get = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 function element<K extends keyof HTMLElementTagNameMap>(tag: K, text?: string, cls?: string) {
@@ -13,13 +15,33 @@ function element<K extends keyof HTMLElementTagNameMap>(tag: K, text?: string, c
   if (cls) node.className = cls;
   return node;
 }
+// Capture the original viewer before any form values, model answers or visual selections enter the DOM.
+const shell = document.documentElement.cloneNode(true) as HTMLElement;
+shell.querySelector('#project-data')!.textContent = '';
 const project: ProjectData = JSON.parse(get('project-data').textContent!);
 const pages = project.schematics.flatMap(s => s.pages.map(p => ({ schematic: s, page: p })));
 const pagesMenu = get<HTMLSelectElement>('page-picker'), picker = get<HTMLSelectElement>('object-picker');
 const drawing = get('drawing'), selection = get('selection');
 const updateQuestions = questionWidget(get('ask'));
 let index: CircuitIndex, board: ReturnType<typeof makeAnalysisContext>;
-let mode: Mode = 'both', zoom = 1, art: SVGSVGElement | undefined;
+let opening = project.start;
+let mode: Mode = readMode(opening?.mode), zoom = 1, art: SVGSVGElement | undefined;
+type Choice = { plan: AssemblyPlan; saved: SavedAssembly };
+const decisions = new Map<SchematicData, Map<string, Choice>>();
+function choicesFor(s: SchematicData, circuit: CircuitIndex) {
+  const known = decisions.get(s);
+  if (known) return known;
+  const choices = new Map<string, Choice>();
+  for (const entry of Array.isArray(s.assemblyChoices) ? s.assemblyChoices : []) {
+    const part = entry && circuit.components.get(entry.partId);
+    if (!part) continue;
+    const plan = assemblyPlan(circuit, part), saved = validAssembly(plan, entry);
+    if (saved) choices.set(plan.key, { plan, saved });
+  }
+  decisions.set(s, choices);
+  return choices;
+}
+function currentChoices() { return choicesFor(pages[Number(pagesMenu.value)].schematic, index); }
 const calculationCards = new Map<string, HTMLDetailsElement>();
 const sort = new Intl.Collator('zh-CN', { numeric: true });
 document.title = project.title + ' · 见微原理图点读';
@@ -29,6 +51,13 @@ if (project.notice) {
   get('project-notice').hidden = false;
 }
 for (const [i, row] of pages.entries()) pagesMenu.add(new Option(row.schematic.name + ' / ' + row.page.name, String(i)));
+const initialPage = opening && pages.findIndex(p => p.schematic.id === opening!.schematic && p.page.id === opening!.page);
+if (typeof initialPage === 'number' && initialPage >= 0) pagesMenu.value = String(initialPage);
+else opening = undefined;
+function paintMode() {
+  for (const b of get('mode').querySelectorAll<HTMLButtonElement>('button')) b.setAttribute('aria-pressed', String(b.dataset.mode === mode));
+}
+paintMode();
 
 function link(key: string, title: string, cls: string) {
   const node = element('button', title, cls);
@@ -82,9 +111,41 @@ function showRecords(records: RecordedQuestion[]) {
     root.append(group);
   }
 }
+function showPlan() {
+  const list = get('assembly-list'), choices = currentChoices();
+  const candidates = new Set<string>();
+  list.replaceChildren();
+  for (const { plan, saved } of choices.values()) {
+    const { status } = assemblyVerdict(plan, saved);
+    if (status === '省装候选') for (const part of plan.parts) candidates.add(part.id);
+    const go = nodeForChoice(plan, saved, status);
+    list.append(go);
+  }
+  get('assembly-summary').textContent = choices.size ? '已记录 ' + choices.size + ' 项功能需求，省装候选 ' + candidates.size + ' 个装配位。' :
+    '点图上的元件，选出这次装板需要的功能。';
+}
+function nodeForChoice(plan: AssemblyPlan, saved: SavedAssembly, status: string) {
+  const go = link('component:' + saved.partId, plan.parts.map(p => p.ref).join('、') + ' · ' + status, 'plan-entry');
+  go.addEventListener('click', () => {
+    picker.value = go.dataset.key!; select();
+    selection.scrollIntoView({ block: 'nearest' });
+  });
+  return go;
+}
 function renderCard(card: Card) {
   selection.replaceChildren(element('h2', card.title, 'part-title'));
   if (card.detail) selection.append(element('div', card.detail, 'detail'));
+  const plan = card.assembly;
+  if (plan) {
+    const choices = currentChoices(), partId = picker.value.slice('component:'.length);
+    const widget = assemblyWidget(plan, choices.get(plan.key)?.saved, intent => {
+      const saved = savedAssembly(plan, partId, intent);
+      if (saved) choices.set(plan.key, { plan, saved });
+      else choices.delete(plan.key);
+      showPlan();
+    });
+    selection.append(widget);
+  }
   for (const [type, title, text] of [['beginner', card.kind === 'component' ? '入门 · 要不要装' : '入门 · 这根线做什么', card.beginner],
     ['engineer', '工程师 · 作用与依据', card.engineer]]) {
     if (mode !== 'both' && mode !== type) continue;
@@ -104,10 +165,10 @@ function select() {
   const i = key.indexOf(':'), kind = key.slice(0, i), id = key.slice(i + 1);
   const part = kind === 'component' ? index.components.get(id) : undefined;
   const net = kind === 'net' ? index.nets.get(id) : undefined;
-  if (part) renderCard(componentCard(index, part));
-  else if (net) renderCard(netCard(index, net));
+  const card = part ? componentCard(index, part) : net ? netCard(index, net) : undefined;
+  if (card) renderCard(card);
   else selection.replaceChildren(element('p', '这张图还没有可点读的网表对象。'));
-  if (art) highlightArt(art, key);
+  if (art) highlightArt(art, key, card?.assembly);
   else for (const button of drawing.querySelectorAll<HTMLElement>('[data-key]')) button.setAttribute('aria-pressed', String(button.dataset.key === key));
   updateQuestions({ board, selected: part || net ? makeAnalysisContext(index, part ? 'component' : 'net', id) : undefined });
   showRecords((pages[Number(pagesMenu.value)].schematic.records ?? []).filter(r => r.key === key || r.key === 'board'));
@@ -136,17 +197,25 @@ function openPage() {
   if (first) picker.value = first;
   const recorded = schematic.records?.find(r => r.key !== 'board');
   if (recorded) picker.value = recorded.key;
+  const reviewed = [...currentChoices().values()][0];
+  if (reviewed) picker.value = 'component:' + reviewed.saved.partId;
+  if (opening && [...picker.options].some(option => option.value === opening!.object)) picker.value = opening.object;
+  opening = undefined;
+  showPlan();
   select();
 }
 drawing.addEventListener('click', event => {
   const target = (event.target as Element).closest<HTMLElement>('[data-key]');
-  if (target?.dataset.key) { picker.value = target.dataset.key; select(); }
+  if (target?.dataset.key) {
+    picker.value = target.dataset.key; select();
+    if (matchMedia('(max-width: 850px)').matches) picker.scrollIntoView({ block: 'start' });
+  }
 });
 get('mode').addEventListener('click', event => {
   const button = (event.target as Element).closest<HTMLButtonElement>('button[data-mode]');
   if (!button || button.dataset.mode === mode) return;
   mode = readMode(button.dataset.mode);
-  for (const b of get('mode').querySelectorAll<HTMLButtonElement>('button')) b.setAttribute('aria-pressed', String(b === button));
+  paintMode();
   select();
 });
 get('zoom').addEventListener('click', event => {
@@ -157,4 +226,18 @@ get('zoom').addEventListener('click', event => {
 });
 pagesMenu.addEventListener('change', openPage);
 picker.addEventListener('change', select);
+get('save-plan').addEventListener('click', () => {
+  const { schematic, page } = pages[Number(pagesMenu.value)];
+  const data: ProjectData = { ...project, start: { schematic: schematic.id, page: page.id, object: picker.value, mode },
+    schematics: project.schematics.map(s => {
+      const choices = decisions.get(s) ?? choicesFor(s, new CircuitIndex(s.components, s.nets));
+      return { ...s, assemblyChoices: [...choices.values()].map(c => c.saved) };
+    }) };
+  shell.querySelector('#project-data')!.textContent = encodeProjectData(data);
+  const url = URL.createObjectURL(new Blob(['<!doctype html>\n', shell.outerHTML], { type: 'text/html;charset=utf-8' }));
+  const download = element('a'); download.href = url;
+  download.download = (project.title.replace(/[<>:"/\\|?*\u0000-\u001f]/g, '_').slice(0, 92) || '工程') + '-装配方案.html';
+  document.body.append(download); download.click(); download.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 10000);
+});
 openPage();

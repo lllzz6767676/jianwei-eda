@@ -187,9 +187,12 @@ export function ledPath(index: CircuitIndex, component: Component, pins = connec
     const led = selfKind === 'led' ? component : partner;
     const resistor = selfKind === 'resistor' ? component : partner;
     if (isZeroOhm(resistor)) continue;
+    const use = [led.model, led.value, led.description, ...outer.map(p => p.net.name), junction.net.name].join(' ');
+    if (/红外|紫外|背光|光耦|光反馈|光通信|照明|infrared|ultraviolet|backlight|optocoupl|opto.?isolat|illumination|(?:^|[^a-z])ir[_ -]?(?:tx|led|emit)/i.test(use)) continue;
     const ledPin = selfKind === 'led' ? junction.endpoint : partnerPin;
     const ledOuter = selfKind === 'led' ? selfOuter : partnerOuter;
     const ledOuterPolarity = ledOuter.endpoint.pinName?.toUpperCase();
+    if ([ledPin.pinName?.toUpperCase(), ledOuterPolarity].sort().join('') !== 'AK') continue;
     const positive = power ?? gpio;
     // The outside LED pin is the anode on the high side and the cathode on the low side.
     if (ledOuterPolarity === 'A' && ledOuter !== positive || ledOuterPolarity === 'K' && ledOuter === positive) continue;
@@ -558,13 +561,16 @@ export function explainNet(index: CircuitIndex, net: Net): NetExplanation {
     };
   }
   const gpio = neighbor(index, net, 'mcu', 'gpio');
-  const ledPath = gpio && resistorPaths(index, net).find(path => neighbor(index, path.remote.net, 'led'));
-  const led = ledPath && neighbor(index, ledPath.remote.net, 'led');
+  const indicator = gpio && resistorPaths(index, net).find(path => {
+    const resistor = index.components.get(path.local.componentId);
+    return resistor && ledPath(index, resistor)?.gpio?.net.id === net.id;
+  });
+  const led = indicator && neighbor(index, indicator.remote.net, 'led');
   const keyEndpoints = [...new Set([...(gpio ? [gpio] : []), ...(header ? [header] : []), ...net.endpoints])].slice(0, 6);
-  if (gpio && ledPath && led) return {
-    engineer: `${net.name} 将主控 ${pinText(index, gpio)} 经 ${partRef(index, ledPath.local)} 接到 ${partRef(index, led)} 指示灯。${header ? `该网也引出到 ${pinText(index, header)}。` : ''}点亮逻辑取决于固件。`,
+  if (gpio && indicator && led) return {
+    engineer: `${net.name} 将主控 ${pinText(index, gpio)} 经 ${partRef(index, indicator.local)} 接到 ${partRef(index, led)} 指示灯。${header ? `该网也引出到 ${pinText(index, header)}。` : ''}点亮逻辑取决于固件。`,
     beginner: `这条线把芯片接到小灯 ${partRef(index, led)} 的电路里。小灯电路接齐后，芯片可以通过这条线开关小灯，什么时候亮由程序决定。`,
-    evidence: [trace(index, net, keyEndpoints), trace(index, ledPath.remote.net, [ledPath.remote.endpoint, led])], keyEndpoints,
+    evidence: [trace(index, net, keyEndpoints), trace(index, indicator.remote.net, [indicator.remote.endpoint, led])], keyEndpoints,
   };
   let beginner = '下面能看到这条线接到了哪里。要知道它传什么，还得看相连的零件和板上的程序怎么使用它。';
   if (gpio && header) {

@@ -1,5 +1,6 @@
 import type { CircuitIndex } from './circuit';
 import type { ProjectPage } from './project-data';
+import type { AssemblyPlan } from './assembly';
 
 const ns = 'http://www.w3.org/2000/svg';
 const elements = new Set('svg g defs pattern mask clipPath rect line polyline polygon path circle ellipse text tspan image use title desc'.split(' '));
@@ -95,23 +96,29 @@ export function schematicArt(page: ProjectPage, index: CircuitIndex): SVGSVGElem
   return svg;
 }
 
-export function highlightArt(svg: SVGSVGElement, key: string) {
-  svg.querySelectorAll('.selected-part,.selected-wire').forEach(node => node.remove());
+export function highlightArt(svg: SVGSVGElement, key: string, plan?: AssemblyPlan) {
+  svg.querySelectorAll('.selected-part,.selected-wire,.branch-part,.branch-wire').forEach(node => node.remove());
+  const branch = new Set<string>();
+  if (plan?.branch?.junction) {
+    for (const p of plan.parts) branch.add('component:' + p.id);
+    branch.add('net:' + plan.branch.junction);
+  }
   for (const match of svg.querySelectorAll<SVGGraphicsElement>('[data-key]')) {
-    if (match.dataset.key !== key) continue;
-    if (key.startsWith('net:')) {
+    const identity = match.dataset.key!, selected = identity === key;
+    if (!selected && !branch.has(identity)) continue;
+    if (identity.startsWith('net:')) {
       const shape = match.localName === 'g' ? match.lastElementChild : match;
       if (!shape || !/^(?:path|polyline|line)$/.test(shape.localName)) continue;
       const mark = shape.cloneNode(false) as SVGElement;
       mark.removeAttribute('id'); mark.removeAttribute('data-key');
-      mark.classList.add('selected-wire');
+      mark.classList.add(selected ? 'selected-wire' : 'branch-wire');
       shape.after(mark);
     } else {
       const box = match.getBBox();
       const mark = document.createElementNS(ns, 'rect');
       mark.setAttribute('x', String(box.x - 2)); mark.setAttribute('y', String(box.y - 2));
       mark.setAttribute('width', String(box.width + 4)); mark.setAttribute('height', String(box.height + 4));
-      mark.classList.add('selected-part');
+      mark.classList.add(selected ? 'selected-part' : 'branch-part');
       if (match.localName === 'g') match.append(mark);
       else { if (match.hasAttribute('transform')) mark.setAttribute('transform', match.getAttribute('transform')!); match.after(mark); }
     }

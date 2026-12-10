@@ -49,9 +49,10 @@ async function main() {
     else {
       const [text, svg] = await Promise.all([fs.readFile(values.netlist, 'utf8'), values.svg && fs.readFile(values.svg, 'utf8')]);
       const index = parseJlcNetlist(text);
-      const name = path.basename(values.netlist).replace(/(?:\.netlist)?\.json$/i, '');
+      const name = values.title || path.basename(values.netlist).replace(/(?:\.netlist)?\.json$/i, '');
+      const pageName = values.svg ? (values.title ? '图页 1' : path.parse(values.svg).name) : '连接视图';
       project = { title: name, schematics: [{ id: 'schematic', name, components: [...index.components.values()], nets: [...index.nets.values()],
-        pages: [{ id: 'page', name: values.svg ? path.parse(values.svg).name : '连接视图', svg }] }] };
+        pages: [{ id: 'page', name: pageName, svg }] }] };
       if (values['with-reports']) project.schematics[0].records = await require('./project-records.cjs').projectRecords(text, index);
     }
     if (values.title) project.title = values.title;

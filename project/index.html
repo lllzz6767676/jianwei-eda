@@ -2,19 +2,21 @@
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>见微 · 原理图点读</title><style>/*PROJECT_STYLE*/</style></head>
 <body>
-<header class="top"><strong><span class="brandmark" aria-hidden="true">∿</span> 见微</strong><span>原理图点读</span></header>
+<header class="top"><strong><span class="brandmark" aria-hidden="true">∿</span> 见微</strong><span>原理图点读与装配取舍</span></header>
 <main>
   <div class="heading"><div><h1 id="project-title"></h1><p id="counts"></p></div><label class="page-label" for="page-picker">图页 <select id="page-picker"></select></label></div>
   <div class="workspace">
     <section class="sheet" aria-label="图纸"><div class="sheet-head"><h2 id="drawing-title">原理图</h2><div id="zoom"><button data-factor="0.8" aria-label="缩小">−</button><button id="fit">适应图页</button><button data-factor="1.25" aria-label="放大">＋</button></div></div>
       <div id="drawing"></div><p id="drawing-note"></p>
+      <section class="plan-sheet"><div class="plan-actions"><h2>本图装配方案</h2><button type="button" id="save-plan">保存带方案的 HTML</button></div>
+        <p id="assembly-summary" role="status"></p><div id="assembly-list"></div></section>
     </section>
     <aside><label class="pick-label" for="object-picker">点读对象</label><select id="object-picker"></select>
       <div id="mode" role="group" aria-label="讲解模式"><button data-mode="both" aria-pressed="true">双版同显</button><button data-mode="beginner">入门</button><button data-mode="engineer">工程师</button></div>
       <section id="selection" aria-live="polite"></section><section id="records" hidden></section><div id="ask" hidden></div>
     </aside>
   </div>
-  <details class="license"><summary>关于与许可</summary><p>见微 · 原理图智能解读与设计复核</p><pre id="project-notice" hidden></pre><pre>PROJECT_LICENSE_TEXT</pre></details>
+  <details class="license"><summary>关于与许可</summary><p>见微｜原理图点读与装配取舍</p><pre id="project-notice" hidden></pre><pre>PROJECT_LICENSE_TEXT</pre></details>
 </main>
 <script type="application/json" id="project-data"><!--PROJECT_JSON--></script><script>/*PROJECT_SCRIPT*/</script>
 </body></html>

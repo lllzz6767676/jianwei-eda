@@ -1,4 +1,4 @@
-import type { CircuitIndex, Net } from './circuit';
+import { CircuitIndex, type Net } from './circuit';
 import { PriceBook } from './pricing';
 import { componentCard, MODE_KEY, netCard, product, readMode, REQUEST_TOPIC, VIEW_TOPIC } from './reader';
 import type { Request, View } from './reader';
@@ -8,11 +8,18 @@ import type { Selection } from './selection';
 import { makeAnalysisContext } from './analysis';
 import { captureProject, readSchematicNetlist } from './capture-project';
 import { projectHtml } from './project-data';
+import { AssemblyStore, assemblyScope } from './assembly-store';
+import { readIntent } from './assembly';
 
 const frameId = 'reader-panel';
 const selectionListener = 'reader-selection';
 const changeListener = 'reader-schematic-change';
 const quoteKey = 'szlcsc-quotes-v1';
+const assemblyChoices = new AssemblyStore({
+  read: key => eda.sys_Storage.getExtensionUserConfig(key),
+  write: (key, value) => eda.sys_Storage.setExtensionUserConfig(key, value),
+});
+let assemblySelection: { scope: string; id: string; token: string } | undefined;
 const prices = new PriceBook({
   async read() { return eda.sys_Storage.getExtensionUserConfig(quoteKey); },
   async write(quotes) {
@@ -67,6 +74,8 @@ async function matchNet(index: CircuitIndex, choice: Extract<Selection, { kind: 
 async function refreshSelection(): Promise<void> {
   const ticket = ++revision;
   selectedProduct = undefined;
+  assemblySelection = undefined;
+  view.assemblyReview = undefined;
   try {
     const page = await eda.dmt_Schematic.getCurrentSchematicPageInfo();
     if (!active || ticket !== revision) return;
@@ -96,7 +105,8 @@ async function refreshSelection(): Promise<void> {
     if (!active || ticket !== revision) return;
     const index = await readSchematicNetlist();
     const net = choice?.kind === 'net' ? await matchNet(index, choice) : undefined;
-    const current = await eda.dmt_Schematic.getCurrentSchematicPageInfo();
+    const [current, schematic] = await Promise.all([eda.dmt_Schematic.getCurrentSchematicPageInfo(),
+      choice?.kind === 'component' ? eda.dmt_Schematic.getCurrentSchematicInfo?.() : undefined]);
     if (!active || ticket !== revision || page.uuid !== current?.uuid) return;
     const board = makeAnalysisContext(index, 'board');
     if (!choice) {
@@ -114,8 +124,15 @@ async function refreshSelection(): Promise<void> {
       return;
     }
     const identity = product(component);
+    const card = componentCard(index, component);
+    if (card.assembly && schematic?.uuid === page.parentSchematicUuid && schematic.parentProjectUuid) {
+      const scope = assemblyScope(schematic.parentProjectUuid, schematic.uuid);
+      const token = JSON.stringify([scope, component.id, card.assembly.signature]);
+      assemblySelection = { scope, id: component.id, token };
+      view.assemblyReview = { token, intent: readIntent(assemblyChoices.read(scope, card.assembly)) };
+    }
     selectedProduct = identity;
-    publish({ card: componentCard(index, component), analysis: { selected: makeAnalysisContext(index, 'component', component.id), board }, hint: undefined });
+    publish({ card, analysis: { selected: makeAnalysisContext(index, 'component', component.id), board }, hint: undefined });
     await refreshPrice(ticket, identity);
   } catch (error) {
     if (active && ticket === revision) {
@@ -138,6 +155,13 @@ async function onRequest(message: Request & { online?: boolean }): Promise<void>
   } else if (message.action === 'open-product') {
     const url = view.card?.price?.url;
     if (url) eda.sys_Window.open(url);
+  } else if (message.action === 'assembly') {
+    const current = assemblySelection, plan = view.card?.assembly;
+    if (!current || !plan || current.token !== message.token) return;
+    const intent = readIntent(message.intent);
+    const writing = assemblyChoices.put(current.scope, plan, current.id, intent);
+    publish({ assemblyReview: { token: current.token, intent } });
+    if (!await writing && active && current.token === assemblySelection?.token) publish({ notice: '方案已在本次会话中保留。写入扩展配置失败，可导出 HTML 保存。' });
   } else if (message.action === 'import') {
     try {
       const count = await prices.importSheet(message.text, {
@@ -157,6 +181,7 @@ function stopListening(): void {
   active = false;
   ++revision;
   selectedProduct = undefined;
+  assemblySelection = undefined;
   messages?.cancel();
   messages = undefined;
   for (const id of [selectionListener, changeListener]) {
@@ -219,6 +244,10 @@ export async function exportProjectHtml(): Promise<void> {
     const file = await eda.sys_FileSystem.getExtensionFile('/viewer/project.html');
     if (!file) throw new Error('扩展缺少导出模板，请重新安装扩展。');
     const project = await captureProject();
+    if (project.id) for (const s of project.schematics) {
+      const choices = assemblyChoices.collect(assemblyScope(project.id, s.id), new CircuitIndex(s.components, s.nets));
+      if (choices.length) s.assemblyChoices = choices;
+    }
     const html = projectHtml(await file.text(), project);
     const safeName = project.title.replace(/[<>:"/\\|?*\u0000-\u001f]/g, '_').slice(0, 100) || '工程';
     await eda.sys_FileSystem.saveFile(new Blob([html], { type: 'text/html;charset=utf-8' }), safeName + '-见微点读.html');

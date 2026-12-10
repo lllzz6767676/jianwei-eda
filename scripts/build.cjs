@@ -22,6 +22,7 @@ async function build() {
     ['dist/index.js', 'dist/index.js'],
     ['iframe/index.html', 'iframe/index.html'],
     ['iframe/panel.css', 'iframe/panel.css'],
+    ['iframe/assembly.css', 'iframe/assembly.css'],
     ['iframe/questions.css', 'iframe/questions.css'],
     ['viewer/project.html', 'dist/project-template.html'],
     ['iframe/panel.js', 'dist/panel.js'],
