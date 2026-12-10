@@ -16,4 +16,6 @@
 python scripts/uno-board.py --check
 ```
 
+要在嘉立创 EDA 专业版里编辑这张图，可导入压缩包内的 `UNO-TH_Rev3e.sch`。原理图与 PCB 的原始 EAGLE 文件均在包中。运行原生验收命令会在本机新建独立的 `.eprj3` 原理图工程，保留现有工程。4.1.128 导入器输出 116 个器件项、62 条网，点读验收逐脚核对了 ON、RN4、测试焊盘与两颗芯片的串口。官方 CAD 提取器与 EDA 导入器的计数分别保留。[原生复验命令](../../competition/native-acceptance-v1.8.0.md) · [原生读图记录](../../competition/native-uno-v1.8.0.json)
+
 原图、PCB、原图节选、两份派生网表及其中的图纸内容按 Arduino 的 CC BY-SA 4.0 分发。原作者为 Arduino。见微对原图做了节选、添加点击区域、转换网表，并另外制作了清楚标注的改线副本。阅读器和脚本使用项目根目录的 MIT 许可。DefProc 的文字、照片与完整测试过程可在原文查看。[Arduino 官方设计](https://docs.arduino.cc/hardware/uno-rev3/) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans)
