@@ -1,6 +1,7 @@
 import { CircuitIndex, Component, Endpoint, Net } from './circuit';
 import { explainComponent, explainNet } from './explanations';
 import type { PriceResult, ProductIdentity } from './pricing';
+import type { AnalysisContext } from './analysis';
 
 export const REQUEST_TOPIC = 'schematic-reader:request';
 export const VIEW_TOPIC = 'schematic-reader:view';
@@ -33,6 +34,7 @@ export interface Card {
 export interface View {
   mode: Mode;
   card?: Card;
+  analysis?: { selected?: AnalysisContext; board: AnalysisContext };
   hint?: string;
   notice?: string;
 }

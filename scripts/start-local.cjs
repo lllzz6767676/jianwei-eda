@@ -3,7 +3,7 @@ const path = require('node:path');
 const { spawn } = require('node:child_process');
 const { setTimeout: delay } = require('node:timers/promises');
 const root = path.resolve(__dirname, '..');
-const model = process.argv[2] || 'qwen2.5:1.5b';
+const model = process.argv[2] || process.env.READER_MODEL || 'qwen2.5:7b';
 const api = 'http://127.0.0.1:11434';
 
 async function installed() {

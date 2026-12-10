@@ -11,6 +11,25 @@ function safeText(content) {
   return content.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 }
 
+async function buildAnalysisData(components, nets) {
+  const { loadCore, readCircuit } = require('./model.cjs');
+  const core = await loadCore();
+  const host = await readCircuit();
+  const partRefs = new Map(components.map(part => [part.id, part.ref]));
+  const hostRefs = new Map([...host.components.values()].map(part => [part.id, part.ref]));
+  const signature = (wire, refs) => JSON.stringify(wire.endpoints.map(p => [refs.get(p.componentId), p.pin]).sort());
+  const byPins = new Map([...host.nets.values()].map(wire => [signature(wire, hostRefs), wire]));
+  if (byPins.size !== host.nets.size || host.nets.size !== nets.length) throw new Error('样板与宿主网表的连接组无法一一对应。');
+  const objects = {};
+  for (const part of components) objects['component:' + part.id] = core.makeAnalysisContext(host, 'component', part.ref);
+  for (const wire of nets) {
+    const target = byPins.get(signature(wire, partRefs));
+    if (!target) throw new Error('宿主网表未找到图纸线路的对应引脚组 ' + wire.id);
+    objects['net:' + wire.id] = core.makeAnalysisContext(host, 'net', target.id);
+  }
+  return { board: core.makeAnalysisContext(host, 'board'), objects };
+}
+
 async function build() {
   await mkdir(intermediate, { recursive: true });
   const generator = spawnSync(process.env.READER_PYTHON || 'python', ['scripts/share-geometry.py'], { cwd: root, stdio: 'inherit' });
@@ -46,7 +65,8 @@ async function build() {
     }
   }
   const artwork = `data:image/svg+xml;base64,${drawing.toString('base64')}`;
-  const data = JSON.stringify({ components, nets, geometry, artwork }).replaceAll('<', '\\u003c');
+  const analysis = await buildAnalysisData(components, nets);
+  const data = JSON.stringify({ components, nets, geometry, artwork, analysis }).replaceAll('<', '\\u003c');
   const pluginLicense = await readFile(path.join(root, 'LICENSE'), 'utf8');
   const script = bundle.outputFiles[0].text.replace(/<\/script/gi, '<\\/script');
   const html = template.replace('/* SHARE_CSS */', () => styles + '\n' + questionStyles)

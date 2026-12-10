@@ -269,6 +269,49 @@ async function main() {
   await until(async () => (await getDiagramWidth()) > mobileBaseWidth, 'mobile touch zoom');
   await clickHotspot(byRef.get('R14'), /^R14\b/, { touch: true });
 
+  // Exercise the paid-API controls without making a billable request. The model protocol tests run separately.
+  const comparison = await evaluate(async () => {
+    const form = document.querySelector('#ask form');
+    const named = key => form.elements.namedItem(key);
+    const calls = [];
+    const realFetch = window.fetch;
+    window.fetch = async (url, init) => {
+      if (new URL(url).pathname === '/models') return Response.json({ defaultModel: 'first', models: ['first','second'].map(id =>
+        ({ id, label: id, local: false, service: 'test.invalid' })) });
+      const payload = JSON.parse(init.body);
+      calls.push(payload);
+      return Response.json({ model: payload.model, answer: payload.model + ' 的独立模拟回复', citations: ['N1'] });
+    };
+    try {
+      document.querySelector('#ask details').open = true;
+      named('pair').value = 'test-pair';
+      named('load').click();
+      for (let i = 0; i < 50 && named('primary').disabled; i++) await new Promise(resolve => setTimeout(resolve, 10));
+      named('second').value = 'second';
+      named('second').dispatchEvent(new Event('change'));
+      named('question').value = '这颗电阻接到哪里？';
+      form.requestSubmit();
+      for (let i = 0; i < 50 && !document.querySelector('.ask-status').textContent.includes('共同引用'); i++) await new Promise(resolve => setTimeout(resolve, 10));
+      const outputs = document.querySelector('.ask-answer').textContent;
+      const common = document.querySelector('.ask-status').textContent;
+      const destination = document.querySelector('.ask-destination').textContent;
+      named('scope').value = 'board';
+      named('scope').dispatchEvent(new Event('change'));
+      return { calls, outputs, common, destination, clearedAfterSwitch: !document.querySelector('.ask-answer').textContent };
+    } finally { window.fetch = realFetch; }
+  });
+  const { loadCore, readCircuit } = require('./model.cjs');
+  const core = await loadCore();
+  assert.deepEqual(comparison.calls.map(c => c.model), ['first', 'second']);
+  assert.deepEqual(comparison.calls[0].context, core.makeAnalysisContext(await readCircuit(), 'component', 'R14'));
+  assert.deepEqual(comparison.calls[0].context, comparison.calls[1].context);
+  assert.equal(comparison.calls[0].question, comparison.calls[1].question);
+  assert.ok(!JSON.stringify(comparison.calls[1]).includes('独立模拟回复'));
+  assert.match(comparison.outputs, /first 的独立模拟回复.*second 的独立模拟回复/s);
+  assert.match(comparison.common, /共同引用 N1/);
+  assert.match(comparison.destination, /test\.invalid/);
+  assert.ok(comparison.clearedAfterSwitch);
+
   assert.deepEqual(errors, [], 'page runtime exceptions');
   const dependentFiles = [...new Set(loading)].filter(url => url !== fileUrl && !/^(data:|blob:|about:)/.test(url));
   assert.deepEqual(dependentFiles, [], 'single file must not load another file or remote request');
@@ -276,7 +319,7 @@ async function main() {
     browser: info.Browser, offline: true, desktop: 'physical rect/line click', keyboard: 'native select ArrowUp',
     componentChoices: byRef.size, netChoices: fixture.nets.length, componentHotspots: wiring.keys.filter(key => key.startsWith('component:')).length,
     paperLandmarks: landmarkResults.length, netHotspots: wiring.keys.filter(key => key.startsWith('net:')).length, resetHit, allComponentAndNetHotspotsClicked: checkAll,
-    mobile, independentResources: dependentFiles.length, runtimeErrors: errors.length, screenshotDir,
+    mobile, comparisonWithSimulatedResponses: true, independentResources: dependentFiles.length, runtimeErrors: errors.length, screenshotDir,
   }, null, 2));
 }
 

@@ -4,6 +4,7 @@ import { mallLink } from './pricing';
 import { componentCard, netCard, netTitle, product, readMode } from './reader';
 import type { Mode } from './reader';
 import { questionWidget } from './question-widget';
+import type { AnalysisContext } from './analysis';
 
 type Box = [number, number, number, number];
 type Segment = [number, number, number, number];
@@ -16,6 +17,7 @@ interface Board {
   nets: Net[];
   geometry: { width: number; height: number; components: Record<string, Geometry>; nets: Record<string, Geometry> };
   artwork: string;
+  analysis: { board: AnalysisContext; objects: Record<string, AnalysisContext> };
 }
 
 const board: Board = JSON.parse(document.querySelector('#board-data')!.textContent!);
@@ -155,7 +157,7 @@ function render(): void {
   const entry = current && objects.get(current);
   if (!entry) return;
   const { card, code, href } = entry;
-  updateQuestion(card);
+  updateQuestion({ selected: board.analysis.objects[current!], board: board.analysis.board });
   for (const button of modeButtons) button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
   const article = element('article');
   const head = element('div', undefined, 'part-head');

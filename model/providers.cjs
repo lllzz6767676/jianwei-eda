@@ -23,7 +23,7 @@ const protocols = ['chat', 'responses', 'anthropic', 'gemini', 'ollama', 'cohere
 const loopback = host => ['127.0.0.1', 'localhost', '[::1]'].includes(host);
 
 function config(options = {}, env = process.env) {
-  const profile = options.provider || env.READER_PROVIDER || 'ollama';
+  const profile = options.provider || env.READER_PROVIDER || (env.SILICONFLOW_API_KEY ? 'siliconflow' : 'ollama');
   if (!Object.hasOwn(profiles, profile)) throw new Error('未知接入配置。运行 npm run ai -- list 查看名称。');
   const [defaultProtocol, defaultUrl, keyName] = profiles[profile];
   const protocol = options.protocol || env.READER_PROTOCOL || defaultProtocol;
@@ -35,23 +35,28 @@ function config(options = {}, env = process.env) {
     throw new Error('模型基址须为 HTTPS 或本机 HTTP 地址，且只包含主机与路径。');
   }
   const base = url.href.replace(/\/+$/, '');
-  const model = options.model || env.READER_MODEL || (profile === 'ollama' ? 'qwen2.5:1.5b' : '');
+  const model = options.model || env.READER_MODEL || (profile === 'siliconflow' ? require('./cloud-models.json')[0].id :
+    profile === 'ollama' ? 'qwen2.5:7b' : '');
   if (!model || model.length > 240 || /[\r\n]/.test(model)) throw new Error('请通过 --model 指定供应商实际提供的模型 ID。');
-  const key = env.READER_API_KEY || (keyName && base === defaultUrl ? env[keyName] : '');
+  const key = (keyName && base === defaultUrl ? env[keyName] : '') || env.READER_API_KEY || '';
   if (!key && keyName && !loopback(url.hostname)) throw new Error(`未设置模型密钥。请设置 ${base === defaultUrl ? keyName : 'READER_API_KEY'} 环境变量。`);
   const timeout = Number(options.timeout || env.READER_TIMEOUT_MS || 90000);
   if (!Number.isInteger(timeout) || timeout < 100 || timeout > 600000) throw new Error('超时毫秒值应在 100 到 600000 之间。');
   return { profile, protocol, base, model, key, timeout };
 }
 
-function requestFor(cfg, instruction, question, topics) {
+const answerSchema = { type: 'object', required: ['answer', 'citations'], properties: {
+  answer: { type: 'string' }, citations: { type: 'array', items: { type: 'string' } },
+} };
+
+function requestFor(cfg, instruction, question) {
   const { protocol, model, key } = cfg;
   const headers = { 'Content-Type': 'application/json' };
   const messages = [{ role: 'user', content: instruction + '\n\n' + question }];
   if (protocol === 'anthropic') {
     headers['anthropic-version'] = '2023-06-01';
     if (key) headers['x-api-key'] = key;
-    return { path: '/messages', headers, body: { model, max_tokens: 512, system: instruction, messages: [{ role: 'user', content: question }] } };
+    return { path: '/messages', headers, body: { model, max_tokens: 1200, system: instruction, messages: [{ role: 'user', content: question }] } };
   }
   if (protocol === 'gemini') {
     if (key) headers['x-goog-api-key'] = key;
@@ -61,8 +66,11 @@ function requestFor(cfg, instruction, question, topics) {
   if (key) headers.Authorization = 'Bearer ' + key;
   if (protocol === 'cohere') return { path: '/chat', headers, body: { model, messages, stream: false } };
   if (protocol === 'ollama') return { path: '/api/chat', headers, body: { model, stream: false, messages,
-    format: { type: 'string', enum: topics }, options: { temperature: 0, seed: 42, num_predict: 512 } } };
+    format: answerSchema, options: { temperature: 0, seed: 42, num_predict: 1200, num_ctx: 8192 } } };
   if (protocol === 'responses') return { path: '/responses', headers, body: { model, instructions: instruction, input: question, store: false } };
+  if (cfg.profile === 'siliconflow') return { path: '/chat/completions', headers, body: { model, messages: [
+    { role: 'system', content: instruction }, { role: 'user', content: question },
+  ], stream: false, max_tokens: 1600, temperature: 0, response_format: { type: 'json_object' } } };
   return { path: '/chat/completions', headers, body: { model, messages, stream: false } };
 }
 
@@ -79,12 +87,30 @@ function readReply(protocol, data) {
     const content = data.choices?.[0]?.message?.content;
     text = typeof content === 'string' ? content : textBlocks(content?.filter(part => part.type === 'text'));
   }
-  if (typeof text !== 'string' || !text.trim()) throw new Error('模型没有返回可读取的答案。');
-  return { text, reportedModel: data.modelVersion || data.model || '' };
+  const reportedModel = [data.modelVersion, data.model].find(s => typeof s === 'string') || '';
+  const metadata = { responseModel: typeof data.model === 'string' ? data.model : '' };
+  for (const [target, source] of [['systemFingerprint', 'system_fingerprint'], ['responseId', 'id'], ['apiModelVersion', 'modelVersion']]) {
+    if (typeof data[source] === 'string' && data[source].length <= 250) metadata[target] = data[source];
+  }
+  if (Number.isSafeInteger(data.created)) metadata.responseCreated = data.created;
+  // Only token counters belong in run records, never provider-specific reasoning blocks.
+  const counts = (obj, depth = 0) => {
+    const pairs = Object.entries(obj || {}).filter(([k]) => /^[a-z_]+$/i.test(k)).map(([k,v]) => [k,
+      Number.isSafeInteger(v) && v >= 0 ? v : depth === 0 && v && typeof v === 'object' && !Array.isArray(v) ? counts(v, 1) : undefined])
+      .filter(([,v]) => v !== undefined);
+    return Object.fromEntries(pairs);
+  };
+  if (data.usage || data.usageMetadata) metadata.usage = counts(data.usage || data.usageMetadata);
+  if (typeof text !== 'string' || !text.trim()) {
+    const error = new Error('模型没有返回可读取的答案。');
+    error.apiMetadata = { ...metadata, reportedModel };
+    throw error;
+  }
+  return { text, reportedModel, ...metadata };
 }
 
-async function infer(cfg, instruction, question, topics, transport = fetch) {
-  const req = requestFor(cfg, instruction, question, topics);
+async function infer(cfg, instruction, question, transport = fetch) {
+  const req = requestFor(cfg, instruction, question);
   const signal = AbortSignal.timeout(cfg.timeout);
   let data;
   try {

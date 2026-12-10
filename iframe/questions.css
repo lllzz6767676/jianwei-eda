@@ -2,10 +2,17 @@
 .questions summary { cursor: pointer; font-weight: 650; }
 .questions form, .questions label { display: grid; gap: 5px; }
 .questions form { gap: 9px; margin-top: 10px; }
-.questions input { width: 100%; min-width: 0; box-sizing: border-box; padding: 7px; border: 1px solid var(--line); border-radius: 5px; color: var(--ink); background: var(--paper); font: inherit; }
+.questions input, .questions textarea, .questions select { width: 100%; min-width: 0; box-sizing: border-box; padding: 7px; border: 1px solid var(--line); border-radius: 5px; color: var(--ink); background: var(--paper); font: inherit; }
+.questions textarea { resize: vertical; }
+.model-choices { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,150px),1fr)); gap: 8px; }
+.model-choices label { min-width: 0; }
 .questions button { justify-self: start; padding: 6px 12px; border: 1px solid var(--accent); border-radius: 5px; background: var(--accent); color: var(--paper); font: inherit; cursor: pointer; }
 .questions small, .ask-status { color: var(--muted); font-size: 12px; }
 .questions code { overflow-wrap: anywhere; }
 .questions button:disabled { opacity: .65; }
 .ask-status:not(:empty), .ask-answer:not(:empty) { margin-top: 10px; }
 .ask-answer ul { padding-left: 20px; margin: 5px 0; overflow-wrap: anywhere; }
+.ask-answer article { border-top: 1px solid var(--line); padding: 9px 0; overflow-wrap: anywhere; }
+.ask-answer article p { white-space: pre-line; line-height: 1.55; margin: 5px 0; }
+.ask-answer details { font-size: .9em; }
+.ask-warning { border-left: 3px solid #b56720; padding-left: 8px; }

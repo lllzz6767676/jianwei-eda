@@ -1,67 +1,234 @@
 const { readdir, readFile, writeFile } = require('node:fs/promises');
 const path = require('node:path');
 const { createHash } = require('node:crypto');
-const { revision, loadCore, checkCase } = require('./model.cjs');
-const cases = require('../model/cases.json');
+const { loadEvaluationInputs, auditRun } = require('./evaluate.cjs');
+const cloudModels = require('../model/cloud-models.json');
 const vendors = require('../model/vendors.json');
 const release = require('../extension.json').version;
-const root = path.resolve(__dirname, '..');
-const dir = path.join(root, 'competition');
-const hash = data => createHash('sha256').update(data).digest('hex');
 
-async function main() {
-  const implementation = await revision();
-  const netlist = (await readFile(path.join(root, 'tests/fixtures/host-netlist.json'), 'utf8')).replaceAll('\r\n', '\n');
-  const core = await loadCore();
-  const index = core.parseJlcNetlist(netlist);
-  const rows = [];
-  const wireRows = [];
-  const passed = new Set();
-  const entries = [];
-  for (const group of ['runs', 'protocol-runs']) {
-    for (const file of (await readdir(path.join(dir, group))).filter(f => f.endsWith('.json')).sort()) entries.push({ group, file });
+const competition = path.resolve(__dirname, '../competition');
+const titles = {
+  indicator: 'R14 原图', reset: 'NRST 复位', supply: 'C6 供电',
+  'rewired-indicator': 'R14 改线', board: '整板概览',
+};
+
+const date = value => Date.parse(value);
+const hash = data => createHash('sha256').update(data).digest('hex');
+const cell = value => String(value ?? '').replace(/[\r\n]+/g, ' ').replaceAll('&', '&amp;')
+  .replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('|', '\\|');
+const label = value => cell(value).replace(/[\[\]]/g, '\\$&');
+const toggle = pass => pass ? '✓' : '×';
+const vendorKey = vendor => vendor.normalize('NFKC').trim().toLowerCase();
+
+async function filesIn(folder) {
+  try {
+    const files = await readdir(path.join(competition, folder), { withFileTypes: true });
+    return files.filter(file => file.isFile() && file.name.endsWith('.json')).map(file => file.name).sort();
+  } catch (error) {
+    if (error.code === 'ENOENT') return [];
+    throw error;
   }
-  for (const {group, file} of entries) {
-    const run = JSON.parse(await readFile(path.join(dir, group, file), 'utf8'));
-    if (run.release !== release || run.implementationSha256 !== implementation || run.netlistSha256 !== hash(netlist) || run.suiteSha256 !== hash(JSON.stringify(cases))) {
-      throw new Error(file + ' 的版本或样例指纹与当前仓库不一致，请复跑。');
-    }
-    if (!run.vendor || !Array.isArray(run.command) || run.cases.length !== cases.length) throw new Error(file + ' 记录不全。');
-    const source = run.protocol === 'ollama' && vendors[run.model];
-    if (source && (run.vendor !== source[0] || run.modelName !== source[1] || run.modelSource !== source[2])) throw new Error(file + ' 的模型来源与厂商目录不一致。');
-    const labels = [];
-    for (const [i, scenario] of cases.entries()) {
-      const got = run.cases[i];
-      const card = core.lookupCard(index, scenario.select);
-      if (got.id !== scenario.id || got.select !== scenario.select || got.question !== scenario.question || got.expected !== scenario.expected ||
-          got.promptSha256 !== hash(core.routeInstruction + '\n' + core.routeQuery(card.kind, scenario.question))) throw new Error(file + ' 的输入不一致。');
-      const checked = core.topics.includes(got.topic) ? checkCase(core, card, scenario, got.topic) : undefined;
-      if (Boolean(checked?.pass) !== got.pass || (checked && JSON.stringify(checked.answer) !== JSON.stringify(got.answer))) throw new Error(file + ' 的输出与原始网表不符。');
-      labels.push(got.topic ? (got.pass ? '✓ ' : '× ') + got.topic : '× 服务错误');
-    }
-    const models = new Set(run.cases.map(c => c.reportedModel).filter(Boolean));
-    const ok = run.cases.every(c => c.pass) && Boolean(run.revision) && models.size <= 1;
-    if (run.pass !== ok || (run.protocol === 'ollama' && (!/^[a-f0-9]{64}$/.test(run.revision) || run.digest !== run.revision))) throw new Error(file + ' 版本或结论异常。');
-    if (run.protocol === 'ollama' && hash(await readFile(path.join(dir, 'manifests', run.digest + '.json'))) !== run.digest) throw new Error(file + ' 权重清单摘要不符。');
-    if (group === 'protocol-runs') {
-      if (hash(await readFile(path.join(dir, 'manifests', run.revision + '.json'))) !== run.revision) throw new Error(file + ' 对照模型的权重不一致。');
-      wireRows.push(`| ${run.protocol} | [${run.model}](protocol-runs/${file}) | ${labels.join(' · ')} |`);
-      continue;
-    }
-    if (ok) passed.add(run.vendor);
-    rows.push({ vendor: run.vendor, model: run.model, file, labels, ok });
-  }
-  if (!rows.length) throw new Error('尚无运行记录。');
-  rows.sort((a,b) => a.vendor.localeCompare(b.vendor, 'en') || a.model.localeCompare(b.model, 'en'));
-  const table = rows.map(row => `| ${row.vendor} | [${row.model}](runs/${row.file}) | ${row.labels.join(' | ')} | ${row.ok ? '通过' : '未通过'} |`);
-  const tested = new Set(rows.map(row => row.vendor)).size;
-  const doc = [`# v${release} 模型实测记录`, '', `本次测试覆盖 ${tested} 家模型开发方、${rows.length} 个模型版本。其中 ${rows.filter(row => row.ok).length} 个版本在同一版作品的三道中文题上全部通过，按开发方去重后为 ${passed.size} 家。`, '',
-    '每个模型名链接到原始 JSON，内含运行命令、权重摘要或版本、输入、预期、实际栏目、网表证据与用时。Ollama 是本地推理工具。结果描述这些版本在本题组上的表现，赛事计分以主办方复核为准。', '',
-    '| 模型开发方 | 模型和记录 | R14 装配 | NRST 引脚 | C6 原理 | 整组 |', '| --- | --- | --- | --- | --- | --- |', ...table, '',
-    '## 同一模型的接口对照', '', '以下记录通过本机 Ollama 的兼容接口运行。同一组权重按三种协议各跑一遍，供复核接入代码。', '',
-    '| 接口 | 模型和原始记录 | 三题实际结果 |', '| --- | --- | --- |', ...wireRows, '',
-    `实现 SHA-256 为 \`${implementation}\`。可用 \`npm run matrix\` 重新核对报告与当前源码、输入及预期结果。`, ''].join('\n');
-  if (process.argv.includes('--write')) await writeFile(path.join(dir, 'compatibility.md'), doc);
-  console.log(doc);
 }
-main().catch(e => { console.error(e.message); process.exitCode = 1; });
+
+function reportLink(folder, file, text) {
+  return '[' + label(text) + '](' + folder + '/' + encodeURIComponent(file) + ')';
+}
+
+function validateProvenance(run, folder) {
+  if (!run.vendor || !run.model || !run.modelName || !run.modelSource || run.source !== 'tests/fixtures/host-netlist.json') {
+    throw new Error('缺少开发方、模型来源或原理图输入出处');
+  }
+  const source = new URL(run.modelSource);
+  if (source.protocol !== 'https:' || source.username || source.password) throw new Error('模型来源须为公开的 HTTPS 链接');
+  if (!Number.isFinite(date(run.startedAt)) || !Number.isFinite(date(run.finishedAt)) || date(run.finishedAt) < date(run.startedAt)) {
+    throw new Error('缺少有效的推理时间');
+  }
+  if (folder === 'cloud-runs') {
+    const origin = new URL(run.serviceBase);
+    if (run.modelIdentity.kind !== 'api-model-alias' || run.modelIdentity.weights !== 'not-provided'
+      || origin.protocol !== 'https:' || ['localhost', '[::1]'].includes(origin.hostname) || origin.hostname.startsWith('127.')) {
+      throw new Error('云端目录需要远程 API 报告与可核对的别名说明');
+    }
+  }
+  const known = run.provider === 'siliconflow' ? cloudModels.find(model => model.id === run.model) : undefined;
+  const cached = run.protocol === 'ollama' ? vendors[run.model] : undefined;
+  if (known && (known.vendor !== run.vendor || known.source !== run.modelSource || known.name !== run.modelName)
+    || cached && (cached[0] !== run.vendor || cached[1] !== run.modelName || cached[2] !== run.modelSource)) {
+    throw new Error('报告与登记的模型出处不符');
+  }
+}
+
+async function loadRuns(folder, inputs) {
+  const reports = [];
+  for (const file of await filesIn(folder)) {
+    try {
+      const run = JSON.parse(await readFile(path.join(competition, folder, file), 'utf8'));
+      if (folder === 'analysis-runs' && run.schema !== 2) continue;
+      const audit = await auditRun(run, inputs);
+      if (!audit.valid) throw new Error(audit.errors.join('，'));
+      validateProvenance(run, folder);
+      if (run.protocol === 'ollama') {
+        const manifest = await readFile(path.join(competition, 'manifests', run.digest + '.json'));
+        if (hash(manifest) !== run.digest) throw new Error('模型清单 SHA-256 与报告不一致');
+      }
+      reports.push({ run, audit, link: reportLink(folder, file, run.model) });
+    } catch (error) {
+      throw new Error(folder + '/' + file + ' ' + error.message, { cause: error });
+    }
+  }
+  return reports.sort((a, b) => a.run.vendor.localeCompare(b.run.vendor, 'en')
+    || a.run.model.localeCompare(b.run.model, 'en') || date(a.run.finishedAt) - date(b.run.finishedAt));
+}
+
+function latestPerModel(reports) {
+  const latest = new Map();
+  for (const record of reports) {
+    const { run } = record;
+    const key = JSON.stringify([vendorKey(run.vendor), run.provider, run.serviceBase, run.model, run.digest ?? '']);
+    const previous = latest.get(key);
+    if (!previous || date(run.finishedAt) >= date(previous.run.finishedAt)) latest.set(key, record);
+  }
+  return [...latest.values()];
+}
+
+function vendorCount(records) {
+  return new Set(records.map(({ run }) => vendorKey(run.vendor))).size;
+}
+
+function table(headings, rows) {
+  return ['| ' + headings.join(' | ') + ' |', '| ' + headings.map(() => '---').join(' | ') + ' |',
+    ...rows.map(row => '| ' + row.join(' | ') + ' |')];
+}
+
+function caseStatus(row) {
+  if (row.error) return '无可评分回答';
+  return '事实' + toggle(row.facts.pass) + ' / 引用' + toggle(row.sources.pass);
+}
+
+function apiResponses(run) {
+  const responded = row => Boolean(row.responseId || row.responseModel || row.responseCreated || row.usage);
+  return run.cases.filter(row => typeof row.answer === 'string' || responded(row)
+    || Array.isArray(row.attempts) && row.attempts.some(responded)).length;
+}
+
+function identityText(run) {
+  const identity = run.modelIdentity;
+  if (identity.kind === 'ollama-manifest') return '[模型清单](manifests/' + run.digest + '.json)';
+  const parts = ['API 别名', '未披露权重', identity.sampledAt.slice(0, 10) + ' UTC'];
+  if (identity.consistentReturnedIdentifiers === false) parts.push('返回标识有变化');
+  if (identity.consistentReturnedIdentifiers === null) parts.push('未返回可用的模型标识或指纹');
+  return cell(parts.join(' · '));
+}
+
+function details(row) {
+  if (row.error) return '无可评分回答（' + cell(row.error) + '）';
+  const issues = [];
+  const missing = row.facts.facts.filter(fact => !fact.pass).map(fact => fact.expected);
+  const opposite = row.facts.contradictions.filter(claim => claim.detected).map(claim => claim.claim);
+  const uncited = row.sources.coverage.filter(source => !source.pass).map(source => source.expected);
+  if (missing.length) issues.push('缺少事实（' + missing.join('、') + '）');
+  if (opposite.length) issues.push('相反说法（' + opposite.join('、') + '）');
+  if (uncited.length) issues.push('引用未覆盖（' + uncited.join('、') + '）');
+  if (row.sources.invalid.length) issues.push('未知引用（' + row.sources.invalid.join('、') + '）');
+  return cell(issues.join(' · '));
+}
+
+function modelPairs(records, scenarios) {
+  const pairs = [];
+  for (const [index, left] of records.entries()) {
+    for (const right of records.slice(index + 1)) {
+      let comparable = 0;
+      let both = 0;
+      const split = [];
+      for (const [i, input] of scenarios.entries()) {
+        const a = left.audit.cases[i];
+        const b = right.audit.cases[i];
+        if (a.error || b.error) continue;
+        comparable++;
+        if (a.pass && b.pass) both++;
+        const dimensions = [];
+        if (a.facts.pass !== b.facts.pass) dimensions.push('事实');
+        if (a.sources.pass !== b.sources.pass) dimensions.push('引用');
+        if (dimensions.length) split.push(titles[input.scenario.id] + '（' + dimensions.join('/') + '）');
+      }
+      pairs.push([left.link, right.link, comparable ? both + '/' + comparable : '无同题可评分', split.length ? split.join('、') : '—']);
+    }
+  }
+  return pairs;
+}
+
+function modelSection(title, reports, scenarios) {
+  const header = ['## ' + title, ''];
+  if (!reports.length) return [...header, '0 家开发方，0 个模型，未测。', ''];
+  const compared = latestPerModel(reports);
+  const passedVendors = vendorCount(compared.filter(record => record.audit.pass));
+  const compatible = compared.filter(record => record.audit.compatibilityPass).length;
+  const lines = [...header,
+    `${vendorCount(compared)} 家开发方，${compared.length} 个模型记录用于对照（共 ${reports.length} 次运行）。接口返回可评分答案覆盖整组的模型有 ${compatible} 个。五题事实和引用均通过的模型来自 ${passedVendors} 家开发方。`,
+    '',
+    ...table(['开发方', '模型与原始记录', '取样身份', 'API 返回 · 可评分', ...scenarios.map(input => titles[input.scenario.id]), '整组'],
+      reports.map(({ run, link, audit }) => [cell(run.vendor), link, identityText(run),
+        apiResponses(run) + '/' + audit.summary.total + ' · ' + audit.summary.answered + '/' + audit.summary.total,
+        ...audit.cases.map(caseStatus), audit.pass ? '通过' : '未通过'])), '',
+    '每个模型链接可查看最终答案原文、引用编号、错误细目和复跑命令。API 返回包括收到响应但答案无法解析的情况。能解析的回答再分别检查事实和引用。', ''];
+  if (compared.length < reports.length) lines.push('同一开发方、服务、模型和权重摘要的多次运行均保留。下方对照使用其中最新一次。', '');
+
+  const questionRows = scenarios.map((input, index) => {
+    const answered = compared.map(record => record.audit.cases[index]).filter(row => !row.error);
+    const denom = answered.length;
+    const correct = predicate => denom ? answered.filter(predicate).length + '/' + denom : '—';
+    return [titles[input.scenario.id], denom + '/' + compared.length, correct(row => row.facts.pass),
+      correct(row => row.sources.pass), correct(row => row.pass)];
+  });
+  lines.push('### 按题核对', '', ...table(['题目', '可评分模型', '事实通过', '引用通过', '两者同时通过'], questionRows), '');
+
+  const pairs = modelPairs(compared, scenarios);
+  if (pairs.length) lines.push('### 同题共同通过和分歧', '',
+    '共同通过的分母是两个模型均返回可评分答案的题数。分歧按事实和引用分别列出。', '',
+    ...table(['模型 A', '模型 B', '共同通过 / 同题可评分', '分歧题'], pairs), '');
+
+  const failures = reports.flatMap(({ link, audit }) => audit.cases.filter(row => !row.pass).map(row => [link, titles[row.id], details(row)]));
+  if (failures.length) lines.push('### 失败项与原文入口', '', ...table(['原始报告', '题目', '复核记录'], failures), '');
+  return lines;
+}
+
+async function historicalSection() {
+  const pilotFolder = 'history/analysis-pilot';
+  const rows = [];
+  for (const file of await filesIn(pilotFolder)) {
+    const pilot = JSON.parse(await readFile(path.join(competition, pilotFolder, file), 'utf8'));
+    if (pilot.type === 'generated-analysis' && pilot.schema === 1) rows.push([
+      cell(pilot.vendor), reportLink(pilotFolder, file, pilot.model), '早期独立生成试验原文',
+    ]);
+  }
+  return ['## 历史记录', '',
+    '早期本地试验保留当时的 JSON 和评分。v1.2 分类实测另用三道题统计模型选对点读栏目，所列数字适用于当时的分类测试。', '',
+    ...(rows.length ? [...table(['开发方', '模型和原文', '用途'], rows), ''] : []),
+    '[v1.2 分类实测表](compatibility-v1.2.md)', ''];
+}
+
+async function main(argv = process.argv.slice(2)) {
+  if (argv.some(option => option !== '--write')) throw new Error('用法 npm run matrix -- [--write]');
+  const inputs = await loadEvaluationInputs();
+  const [cloud, local, history] = await Promise.all([
+    loadRuns('cloud-runs', inputs), loadRuns('analysis-runs', inputs), historicalSection(),
+  ]);
+  const lines = ['# v' + release + ' 原理图独立解读实测', '',
+    '每个模型使用同一份公开 STM32 宿主网表及同一组中文问题。改线题只在内存副本里把 R14 的 2 脚从 PC13 接到 3V3。评分程序根据模型最终原文逐条核对事实，再验证引用编号与关键端点。', '',
+    ...modelSection('云端 API 实测', cloud, inputs.scenarios),
+    ...modelSection('本地独立解读实测', local, inputs.scenarios),
+    ...history,
+    '## 复核方式', '',
+    '运行 `npm run matrix` 可重算已保存报告。正常退出表示审计完成。无报告表示未测，表中的模型通过状态以重算结果为准。云端服务可更新别名对应的版本，报告保留请求时实际返回的标识与用量。', '',
+    ...table(['复核对象', 'SHA-256'], [
+      ['分析实现', '`' + inputs.implementationSha256 + '`'], ['原始宿主网表', '`' + inputs.netlistSha256 + '`'],
+      ['题集', '`' + inputs.suiteSha256 + '`'], ['评分规则', '`' + inputs.gradingSha256 + '`'],
+      ['评测入口', '`' + inputs.evaluationSha256 + '`'],
+    ]), ''];
+  const output = lines.join('\n');
+  if (argv.includes('--write')) await writeFile(path.join(competition, 'compatibility.md'), output);
+  console.log(output);
+}
+
+if (require.main === module) main().catch(error => { console.error(error.message); process.exitCode = 1; });
+module.exports = { main, latestPerModel, modelPairs, modelSection };

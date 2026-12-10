@@ -1,59 +1,91 @@
-const { readFile, mkdir, rename, writeFile } = require('node:fs/promises');
+const { readFile } = require('node:fs/promises');
 const path = require('node:path');
-const { createHash, randomUUID } = require('node:crypto');
+const { createHash } = require('node:crypto');
 const { parseArgs } = require('node:util');
 const esbuild = require('esbuild');
 const { config, infer, profiles } = require('../model/providers.cjs');
 const { createBridge } = require('../model/bridge.cjs');
 const cases = require('../model/cases.json');
-const vendors = require('../model/vendors.json');
-const release = require('../extension.json').version;
+const cloudModels = require('../model/cloud-models.json');
 const root = path.resolve(__dirname, '..');
-const sample = 'tests/fixtures/host-netlist.json';
-const hash = data => createHash('sha256').update(data).digest('hex');
+const sample = path.join(root, 'tests/fixtures/host-netlist.json');
 const help = `npm run ai -- list
 npm run examples -- [indicator|reset|supply]
-npm run ai -- ask --select component:R14 --question "如果不用指示灯，还要焊它吗？"
-npm run ai -- verify --provider ollama --model qwen2.5:1.5b --out build/model-runs/qwen.json
-npm run ai -- serve --provider ollama --model qwen2.5:1.5b
-云端可用 --provider / --model，自建服务可加 --protocol / --base。密钥由环境变量读取。
-ask 和 examples 可用 --netlist 指向嘉立创 EDA 导出的 JLCEDA JSON 网表。`;
+npm run ai -- ask --select component:R14 --question "这颗电阻接到哪里？不用这盏灯时能省吗？"
+npm run ai -- ask --select board --question "这块板怎样供电、调试和复位？"
+npm run ai -- serve --provider siliconflow
+npm run ai -- verify --provider siliconflow --model deepseek-ai/DeepSeek-V4.1-Flash --out competition/cloud-runs/deepseek.json
+ask 支持 --netlist 指定 JLCEDA JSON 网表。自建服务可指定 --protocol / --base，密钥从环境变量读取。`;
 
-async function loadCore() {
-  const built = await esbuild.build({ absWorkingDir: root, entryPoints: ['src/model-core.ts'], bundle: true,
-    platform: 'node', format: 'esm', target: 'node22', write: false });
-  return import('data:text/javascript;base64,' + Buffer.from(built.outputFiles[0].contents).toString('base64'));
+let corePromise;
+function loadCore() {
+  corePromise ??= esbuild.build({ absWorkingDir: root, entryPoints: ['src/model-core.ts'], bundle: true,
+    platform: 'node', format: 'esm', target: 'node22', write: false })
+    .then(built => import('data:text/javascript;base64,' + Buffer.from(built.outputFiles[0].contents).toString('base64')));
+  return corePromise;
 }
 
-async function classify(core, cfg, kind, question) {
+async function readCircuit(file = sample) {
+  const core = await loadCore();
+  return core.parseJlcNetlist(await readFile(file, 'utf8'));
+}
+
+async function analyze(cfg, context, question, transport = fetch) {
+  const core = await loadCore();
+  if (!core.validAnalysisContext(context)) throw new Error('原理图接线数据不完整或超出范围。');
   if (typeof question !== 'string' || !question.trim() || question.length > 480) throw new Error('请提供 1 到 480 字的问题。');
-  const input = core.routeQuery(kind, question.trim());
+  const input = core.analysisQuery(context, question);
   const start = performance.now();
-  const response = await infer(cfg, core.routeInstruction, input, core.topics);
-  const topic = core.readTopic(response.text);
-  if (!topic) throw new Error('模型没有返回约定的资料栏目。');
-  return { topic, model: response.reportedModel || cfg.model, reportedModel: response.reportedModel, durationMs: Math.round(performance.now() - start) };
+  const attempts = [];
+  let feedback = '';
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    const query = feedback ? input + '\n请独立复核后重新给出完整 JSON。上次回答需要核对的问题：' + feedback : input;
+    let response;
+    try { response = await infer(cfg, core.analysisInstruction, query, transport); }
+    catch (error) {
+      attempts.push({ attempt, querySha256: createHash('sha256').update(query).digest('hex'), ...error.apiMetadata, issue: error.message });
+      error.apiMetadata = { ...error.apiMetadata, attempts };
+      throw error;
+    }
+    const { text, ...metadata } = response;
+    const info = { attempt, querySha256: createHash('sha256').update(query).digest('hex'), ...metadata };
+    attempts.push(info);
+    let parsed;
+    try { parsed = core.readAnalysis(text, context); }
+    catch (error) {
+      info.issue = error.message;
+      if (attempt === 1) { feedback = error.message; continue; }
+      error.apiMetadata = { ...metadata, attempts };
+      throw error;
+    }
+    const warnings = core.reviewAnalysis(context, parsed.answer, parsed.citations);
+    if (warnings.length && attempt === 1) {
+      feedback = warnings.join(' ');
+      info.issue = feedback;
+      continue;
+    }
+    return { ...parsed, ...metadata, model: response.reportedModel || cfg.model, warnings, attempts,
+      durationMs: Math.round(performance.now() - start) };
+  }
+}
+
+async function ollamaGet(cfg, suffix) {
+  const response = await fetch(cfg.base + suffix, { redirect: 'error', signal: AbortSignal.timeout(cfg.timeout),
+    headers: cfg.key ? { Authorization: 'Bearer ' + cfg.key } : {} });
+  if (!response.ok) throw new Error('无法从 Ollama 读取已安装模型。');
+  return response.json();
 }
 
 async function ollamaIdentity(cfg) {
-  const get = async suffix => {
-    const response = await fetch(cfg.base + suffix, { redirect: 'error', signal: AbortSignal.timeout(cfg.timeout),
-      headers: cfg.key ? { Authorization: 'Bearer ' + cfg.key } : {} });
-    if (!response.ok) throw new Error('无法读取 Ollama 运行版本。');
-    return response.json();
-  };
-  const [tags, runtime] = await Promise.all([get('/api/tags'), get('/api/version')]);
+  const [tags, runtime] = await Promise.all([ollamaGet(cfg, '/api/tags'), ollamaGet(cfg, '/api/version')]);
   const tag = tags.models?.find(item => item.name === cfg.model || item.name === cfg.model + ':latest');
   if (!tag || !/^[a-f0-9]{64}$/i.test(tag.digest)) throw new Error('没有找到已安装模型的完整摘要。请先 ollama pull 对应模型。');
   return { digest: tag.digest, runtime: 'Ollama ' + runtime.version, parameters: tag.details?.parameter_size, quantization: tag.details?.quantization_level };
 }
 
 async function revision() {
-  // Fingerprint executable sources, packaged user interfaces, the acceptance suite and reference data independently.
-  const files = ['extension.json', 'package.json', 'package-lock.json', 'scripts/model.cjs', 'scripts/build.cjs', 'scripts/build-share.cjs',
-    'model/providers.cjs', 'model/bridge.cjs', 'model/vendors.json', 'iframe/index.html', 'iframe/panel.css', 'iframe/questions.css',
-    'share/index.html', 'share/share.css', 'src/circuit.ts', 'src/explanations.ts', 'src/index.ts', 'src/panel.ts', 'src/pricing.ts',
-    'src/reader.ts', 'src/selection.ts', 'src/share.ts', 'src/questions.ts', 'src/question-widget.ts', 'src/model-core.ts'];
+  // The same electrical parser, prompt, inference adapter and release must be used for all models.
+  const files = ['extension.json', 'src/circuit.ts', 'src/analysis.ts', 'model/providers.cjs', 'model/cloud-models.json', 'scripts/model.cjs'];
   const digest = createHash('sha256');
   for (const file of files) digest.update(file + '\0').update((await readFile(path.join(root, file), 'utf8')).replaceAll('\r\n', '\n') + '\0');
   return digest.digest('hex');
@@ -65,83 +97,84 @@ function checkCase(core, card, scenario, topic) {
   return { answer, pass: topic === scenario.expected && scenario.contains.every(term => content.includes(term)) };
 }
 
-async function verify(core, cfg, args, netlist, index) {
-  const identity = cfg.protocol === 'ollama' ? await ollamaIdentity(cfg) : {};
-  const known = cfg.protocol === 'ollama' && vendors[cfg.model];
-  const report = {
-    schema: 1, release, implementationSha256: await revision(),
-    suiteSha256: hash(JSON.stringify(cases)), netlistSha256: hash(netlist.replaceAll('\r\n', '\n')),
-    startedAt: new Date().toISOString(), provider: cfg.profile, protocol: cfg.protocol,
-    vendor: known?.[0] || args.vendor || '', model: cfg.model, modelName: known?.[1] || cfg.model, modelSource: known?.[2],
-    revision: identity.digest || args.revision || '', ...identity, cases: [],
-  };
-  if (!report.vendor) throw new Error('请用 --vendor 指定模型开发厂商。');
-  const commandArgs = ['verify', '--provider', cfg.profile, '--model', cfg.model];
-  if (!known) commandArgs.push('--vendor', report.vendor);
-  if (args.revision) commandArgs.push('--revision', args.revision);
-  if (cfg.protocol !== profiles[cfg.profile][0]) commandArgs.push('--protocol', cfg.protocol);
-  if (cfg.base !== profiles[cfg.profile][1]) commandArgs.push('--base', cfg.base);
-  if (args.timeout) commandArgs.push('--timeout', args.timeout);
-  report.command = ['node', 'scripts/model.cjs', ...commandArgs];
-  for (const scenario of cases) {
-    const card = core.lookupCard(index, scenario.select);
-    const row = { id: scenario.id, select: scenario.select, question: scenario.question, expected: scenario.expected, contains: scenario.contains,
-      promptSha256: hash(core.routeInstruction + '\n' + core.routeQuery(card.kind, scenario.question)) };
-    try {
-      const picked = await classify(core, cfg, card.kind, scenario.question);
-      Object.assign(row, picked, checkCase(core, card, scenario, picked.topic));
-    } catch (error) { Object.assign(row, { pass: false, error: error.message }); }
-    report.cases.push(row);
+function modelCatalog(primary, env = process.env, transport = fetch) {
+  const peers = new Map();
+  const peerEnv = Object.fromEntries(Object.entries(env).filter(([key]) => !['READER_PROVIDER', 'READER_MODEL', 'READER_BASE_URL', 'READER_API_KEY', 'READER_PROTOCOL'].includes(key)));
+  for (const entry of (env.READER_PEERS || '').split(',').map(s => s.trim()).filter(Boolean)) {
+    const split = entry.indexOf('/');
+    if (split < 1) throw new Error('READER_PEERS 每项请使用 接入配置/模型ID。');
+    peers.set(entry, config({ provider: entry.slice(0, split), model: entry.slice(split + 1) }, peerEnv));
   }
-  if (identity.digest && (await ollamaIdentity(cfg)).digest !== identity.digest) throw new Error('验证途中模型版本发生变化，请重新运行。');
-  const reported = [...new Set(report.cases.map(item => item.reportedModel).filter(Boolean))];
-  if (!report.revision && reported.length === 1 && /\d{4}[-.]?\d{2}[-.]?\d{2}/.test(reported[0])) report.revision = reported[0];
-  report.finishedAt = new Date().toISOString();
-  report.pass = report.cases.every(row => row.pass) && reported.length <= 1 && Boolean(report.revision);
-  if (args.out) {
-    const out = path.resolve(args.out);
-    await mkdir(path.dirname(out), { recursive: true });
-    const temp = out + '.' + randomUUID() + '.tmp';
-    await writeFile(temp, JSON.stringify(report, null, 2) + '\n');
-    await rename(temp, out);
-    console.log(`${report.vendor} · ${cfg.model} · ${report.cases.map(c => c.id + '=' + (c.topic || '错误')).join(' ')} · ${report.pass ? '通过' : '未通过'}`);
-  } else console.log(JSON.stringify(report, null, 2));
-  if (!report.pass) process.exitCode = 1;
+  let available = new Map();
+  async function list() {
+    const choices = new Map();
+    if (primary.protocol === 'ollama') {
+      const data = await ollamaGet(primary, '/api/tags');
+      for (const { name } of data.models ?? []) if (name) choices.set(name, { ...primary, model: name });
+    } else if (primary.profile === 'siliconflow') {
+      const url = primary.base + '/models?type=text&sub_type=chat';
+      const res = await transport(url, { redirect: 'error', signal: AbortSignal.timeout(primary.timeout), headers: { Authorization: 'Bearer ' + primary.key } });
+      if (!res.ok) throw new Error('读取云端模型失败，HTTP ' + res.status + '。请检查国内站 API 密钥和账户。');
+      const { data } = await res.json();
+      if (!Array.isArray(data)) throw new Error('云端没有返回模型列表。');
+      const supported = new Set(data.map(entry => entry?.id).filter(id => typeof id === 'string' && id.length <= 240));
+      for (const name of new Set([...cloudModels.map(m => m.id), ...supported])) {
+        if (supported.has(name)) choices.set(name, { ...primary, model: name });
+      }
+    } else choices.set(primary.model, primary);
+    for (const [id, peer] of peers) choices.set(id, peer);
+    available = choices;
+    return { defaultModel: choices.has(primary.model) ? primary.model : choices.keys().next().value, models: [...choices].map(([id, cfg]) => {
+      const host = new URL(cfg.base).hostname;
+      const local = ['localhost', '127.0.0.1', '[::1]'].includes(host);
+      return { id, label: cfg.model, service: local ? '本机 ' + cfg.profile : host, local };
+    }) };
+  }
+  function resolve(id) {
+    const cfg = available.get(id);
+    if (!cfg) throw new Error('请先读取模型列表，并选择服务提供的模型。');
+    return cfg;
+  }
+  return { list, resolve };
 }
 
 async function main(argv = process.argv.slice(2)) {
   const [command, ...rest] = argv;
   if (!command || command === 'help' || command === '--help') return console.log(help);
   if (command === 'list') return console.table(Object.entries(profiles).map(([provider, [protocol, base, key]]) => ({ provider, protocol, base, key: key || '' })));
-  const opts = Object.fromEntries(['provider', 'model', 'protocol', 'base', 'vendor', 'revision', 'out', 'select', 'question', 'netlist', 'timeout'].map(key => [key, { type: 'string' }]));
+  if (command === 'verify') return require('./evaluate.cjs').evaluateMain(rest);
+  const opts = Object.fromEntries(['provider', 'model', 'protocol', 'base', 'select', 'question', 'netlist', 'timeout'].map(key => [key, { type: 'string' }]));
   const { values: args, positionals } = parseArgs({ args: rest, options: opts, allowPositionals: command === 'examples' });
   const core = await loadCore();
   if (command === 'serve') {
     const cfg = config(args);
-    const { server, token } = createBridge((kind, question) => classify(core, cfg, kind, question));
+    const catalog = modelCatalog(cfg);
+    const { server, token } = createBridge({ list: catalog.list, validate: core.validAnalysisContext,
+      analyze: (model, context, question) => analyze(catalog.resolve(model), context, question) });
     server.on('error', () => { console.error('无法启动配对服务，请检查本机 4186 端口。'); process.exitCode = 1; });
-    server.listen(4186, '127.0.0.1', () => console.log(`模型 ${cfg.model} · 本机配对码 ${token}\n在点读卡下展开「问当前元件或线路」。Ctrl+C 可关闭服务。`));
+    server.listen(4186, '127.0.0.1', () => console.log('模型服务 ' + new URL(cfg.base).host + ' · 本机配对码 ' + token + '\n在点读卡展开「用模型分析原理图」，读取模型后提问。Ctrl+C 关闭。'));
     return;
   }
-  if (!['examples', 'ask', 'verify'].includes(command)) throw new Error(help);
-  if (command === 'verify' && args.netlist) throw new Error('跨厂商验证统一使用仓库内的宿主网表。自选网表请使用 ask 或 examples。');
-  const netlist = await readFile(args.netlist ? path.resolve(args.netlist) : path.join(root, sample), 'utf8');
-  const index = core.parseJlcNetlist(netlist);
-  if (command === 'verify') return verify(core, config(args), args, netlist, index);
+  if (!['examples', 'ask'].includes(command)) throw new Error(help);
+  const index = await readCircuit(args.netlist);
   if (command === 'ask') {
-    const card = core.lookupCard(index, args.select || '');
-    const picked = await classify(core, config(args), card.kind, args.question);
-    return console.log(JSON.stringify({ object: card.title, ...picked, ...core.answerFromCard(card, picked.topic) }, null, 2));
+    const selector = args.select || 'board';
+    const split = selector.indexOf(':');
+    const scope = split < 0 ? selector : selector.slice(0, split);
+    if (!['board', 'component', 'net'].includes(scope)) throw new Error('请指定 board、component:位号 或 net:网名。');
+    const ctx = core.makeAnalysisContext(index, scope, split < 0 ? '' : selector.slice(split + 1));
+    const result = await analyze(config(args), ctx, args.question);
+    return console.log(JSON.stringify({ object: ctx.target, ...result, evidence: ctx.nets.filter(n => result.citations.includes(n.id)) }, null, 2));
   }
   const selected = cases.filter(s => !positionals.length || positionals.includes(s.id));
   if (selected.length !== new Set(positionals).size && positionals.length) throw new Error('样例名可选 indicator、reset、supply。');
   for (const s of selected) {
     const card = core.lookupCard(index, s.select);
     const { answer, pass } = checkCase(core, card, s, s.expected);
-    console.log(`[${pass ? '通过' : '失败'}] ${s.id} · ${card.title}\n${s.question}\n${answer.text}\n${answer.evidence.join('\n')}\n`);
+    console.log('[' + (pass ? '通过' : '失败') + '] 离线点读 ' + s.id + ' · ' + card.title + '\n' + s.question + '\n' + answer.text + '\n' + answer.evidence.join('\n') + '\n');
     if (!pass) process.exitCode = 1;
   }
 }
 
+module.exports = { loadCore, readCircuit, analyze, revision, ollamaIdentity, checkCase, modelCatalog };
 if (require.main === module) main().catch(error => { console.error(error.message); process.exitCode = 1; });
-module.exports = { classify, loadCore, revision, checkCase };

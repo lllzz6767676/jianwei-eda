@@ -4,84 +4,121 @@ const { once } = require('node:events');
 const { readFileSync } = require('node:fs');
 const { config, infer, protocols } = require('../model/providers.cjs');
 const { createBridge } = require('../model/bridge.cjs');
+const { analyze, modelCatalog } = require('../scripts/model.cjs');
 const core = require('../build/test/src/model-core.js');
-const { checkCase } = require('../scripts/model.cjs');
-const cases = require('../model/cases.json');
-const index = core.parseJlcNetlist(readFileSync('tests/fixtures/host-netlist.json', 'utf8'));
 
-const wires = {
-  chat: ['/chat/completions', { model: 'v1', choices: [{ message: { content: 'PINS' } }] }],
-  responses: ['/responses', { model: 'v1', output: [{ type: 'reasoning' }, { type: 'message', content: [{ type: 'output_text', text: 'PINS' }] }] }],
-  anthropic: ['/messages', { model: 'v1', content: [{ type: 'thinking', thinking: 'ignored' }, { type: 'text', text: 'PINS' }] }],
-  gemini: ['/models/unit:generateContent', { modelVersion: 'v1', candidates: [{ content: { parts: [{ thought: true, text: 'ignored' }, { text: 'PINS' }] } }] }],
-  ollama: ['/api/chat', { model: 'v1', message: { content: '"PINS"' } }],
-  cohere: ['/chat', { message: { content: [{ type: 'text', text: 'PINS' }] } }],
+const host = readFileSync('tests/fixtures/host-netlist.json', 'utf8');
+const index = core.parseJlcNetlist(host);
+const ctx = core.makeAnalysisContext(index, 'component', 'R14');
+const answer = 'R14 与 LED1 串联在 PC13 上，限制灯的电流。';
+const final = JSON.stringify({ answer, citations: ['N1', 'N2'] });
+const examples = {
+  chat: ['/chat/completions', { model: 'demo', choices: [{ message: { reasoning_content: 'private', content: final } }] }],
+  responses: ['/responses', { model: 'demo', output: [{ type: 'reasoning' }, { type: 'message', content: [{ type: 'output_text', text: final }] }] }],
+  anthropic: ['/messages', { model: 'demo', content: [{ type: 'thinking', thinking: 'private' }, { type: 'text', text: final }] }],
+  gemini: ['/models/unit:generateContent', { modelVersion: 'demo', candidates: [{ content: { parts: [{ thought: true, text: 'private' }, { text: final }] } }] }],
+  ollama: ['/api/chat', { model: 'demo', message: { content: final } }],
+  cohere: ['/chat', { message: { content: [{ type: 'text', text: final }] } }],
 };
-
-for (const protocol of protocols) test('模拟 HTTP 协议收发 · ' + protocol, async () => {
+for (const protocol of protocols) test('六协议模拟收发，传入真实接线并显示模型原文 · ' + protocol, async () => {
   const cfg = config({ provider: 'custom', base: 'http://127.0.0.1:80', protocol, model: 'unit' }, { READER_API_KEY: 'test-value' });
-  const [suffix, fixture] = wires[protocol];
-  const result = await infer(cfg, core.routeInstruction, 'question', core.topics, async (url, req) => {
+  const [suffix, fixture] = examples[protocol];
+  const result = await analyze(cfg, ctx, '电阻接哪儿？', async (url, req) => {
     assert.equal(url, cfg.base + suffix);
     assert.equal(req.headers[protocol === 'anthropic' ? 'x-api-key' : protocol === 'gemini' ? 'x-goog-api-key' : 'Authorization'],
       ['anthropic', 'gemini'].includes(protocol) ? 'test-value' : 'Bearer test-value');
-    assert.ok(req.body.includes('question'));
+    assert.match(req.body, /PC13.+R14\.2/);
+    assert.match(req.body, /LED1\.2/);
+    assert.ok(!req.body.includes(core.lookupCard(index, 'component:R14').beginner));
     assert.ok(!req.body.includes('test-value'));
     return Response.json(fixture);
   });
-  assert.equal(core.readTopic(result.text), 'PINS');
-  assert.equal(result.reportedModel, protocol === 'cohere' ? '' : 'v1');
+  assert.equal(result.answer, answer);
+  assert.deepEqual(result.citations, ['N1', 'N2']);
+  assert.deepEqual(result.warnings, []);
+  assert.ok(!JSON.stringify(result).includes('private'));
 });
 
-test('自定义域名不会继承原供应商密钥，异常内容不会回显', async () => {
-  assert.throws(() => config({ provider: 'openai', model: 'm', base: 'https://another.example/v1' }, { OPENAI_API_KEY: 'secret' }), /未设置/);
-  assert.throws(() => config({ provider: 'custom', base: 'https://example.invalid?key=private', model: 'm' }, {}), /基址/);
+test('不同问法收到模型当次回答，接线冲突要求重新作答，仍有问题时保留警示', async () => {
+  const bad = JSON.stringify({ answer: 'R14作为下拉电阻，灯可以直接接电源。', citations: ['N1'] });
+  const texts = [bad, final];
   const cfg = config({}, {});
-  await assert.rejects(infer(cfg, '', '', core.topics, async () => new Response('private content', { status: 401 })), e => e.message.includes('401') && !e.message.includes('private'));
-  await assert.rejects(infer(cfg, '', '', core.topics, async () => Response.json({})), /可读取/);
+  const result = await analyze(cfg, ctx, '它可以省吗？', async (_, opt) => {
+    if (texts.length === 1) assert.match(opt.body, /上次回答/);
+    return Response.json({ message: { content: texts.shift() } });
+  });
+  assert.equal(result.answer, answer);
+  assert.equal(result.attempts.length, 2);
+  assert.equal(result.warnings.length, 0);
+  const flagged = await analyze(cfg, ctx, '它可以省吗？', async () => Response.json({ message: { content: bad } }));
+  assert.equal(flagged.answer, JSON.parse(bad).answer);
+  assert.ok(flagged.warnings.length > 0);
+  assert.deepEqual(core.reviewAnalysis(ctx, 'LED1 不可以直接接电源。', ['N1']), []);
 });
 
-test('只接受单个栏目，保留完整网表和报价来源', () => {
-  for (const s of cases) {
-    const card = core.lookupCard(index, s.select);
-    assert.equal(checkCase(core, card, s, s.expected).pass, true);
-    assert.equal(checkCase(core, card, s, 'UNKNOWN').pass, false);
-  }
-  assert.equal(core.readTopic('<think>private</think>\n"PINS"'), 'PINS');
-  assert.equal(core.readTopic('"FUNCTION"[UNUSED_TOKEN_145]'), 'FUNCTION');
-  assert.equal(core.readTopic('"FIT"<|im_end|>'), 'FIT');
-  assert.equal(core.readTopic('"FIT" plus more[UNUSED_TOKEN_145]'), undefined);
-  assert.equal(core.readTopic('FIT or PRICE'), undefined);
-  const card = core.lookupCard(index, 'component:R14');
-  assert.match(core.answerFromCard(card, 'PRICE').text, /没有可核对/);
-  card.price = { quote: { code: 'C1', model: 'test', quotedAt: '2026-01-01', source: '合成样例' }, tier: { unitPrice: .2, quantity: 100, kind: 'tier' } };
-  const price = core.answerFromCard(card, 'PRICE');
-  assert.match(price.text, /0\.2.*100/);
-  assert.match(price.evidence.join(''), /2026-01-01.*合成样例/);
-  assert.throws(() => core.lookupCard(index, 'net:missing'), /定位/);
+test('接线变动会改变真实输入，整板可直接核对供电、复位、调试并排除已有解释', () => {
+  const revised = JSON.parse(host);
+  Object.values(revised.components).find(c => c.props.Designator === 'R14').pinInfoMap['2'].net = '3V3';
+  const next = core.makeAnalysisContext(core.parseJlcNetlist(JSON.stringify(revised)), 'component', 'R14');
+  assert.equal(ctx.series.outer, 'PC13');
+  assert.equal(next.series.outer, '3V3');
+  assert.notEqual(core.analysisQuery(ctx, '接哪里？'), core.analysisQuery(next, '接哪里？'));
+  const board = core.makeAnalysisContext(index, 'board');
+  assert.equal(board.components.length, 36);
+  assert.equal(board.nets.length, 51);
+  assert.ok(board.anchors.some(row => /H5.*SWDIO/.test(row)));
+  assert.ok(board.anchors.some(row => /LDO1\.5\(VOUT\).*3\.3V/.test(row)));
+  assert.ok(!core.analysisQuery(board, '整板怎样工作？').includes('报价单'));
+  assert.equal(core.validAnalysisContext({ ...ctx, nets: [{ id: 'N999', line: 'forced' }] }), false);
+  assert.throws(() => core.readAnalysis('FIT', ctx), /约定/);
+  assert.throws(() => core.readAnalysis('<think>unfinished', ctx), /最终/);
+  assert.equal(core.readAnalysis(JSON.stringify({ answer, citations: ['N888'] }), ctx).groundStatus, 'unverified');
 });
 
-test('本机配对、并发保护、失败恢复和切换对象', async t => {
+test('云端只列账户支持的对话模型，API Key 仅发至配置的服务', async () => {
+  const cfg = config({ provider: 'siliconflow' }, { SILICONFLOW_API_KEY: 'test-value' });
+  assert.equal(config({}, { SILICONFLOW_API_KEY: 'test-value' }).profile, 'siliconflow');
+  const catalog = modelCatalog(cfg, {}, async (url, options) => {
+    assert.equal(url, 'https://api.siliconflow.cn/v1/models?type=text&sub_type=chat');
+    assert.equal(options.headers.Authorization, 'Bearer test-value');
+    return Response.json({ data: [{ id: 'zai-org/GLM-5.3-Flash' }, { id: 'Other/Available' }] });
+  });
+  const list = await catalog.list();
+  assert.deepEqual(list.models.map(m => m.id), ['zai-org/GLM-5.3-Flash', 'Other/Available']);
+  assert.equal(list.defaultModel, list.models[0].id);
+  assert.ok(list.models.every(m => !m.local && m.service === 'api.siliconflow.cn'));
+  assert.ok(!JSON.stringify(list).includes('test-value'));
+  assert.throws(() => catalog.resolve('Unlisted'));
+  assert.throws(() => config({ provider: 'siliconflow', base: 'https://another.example/v1' }, { SILICONFLOW_API_KEY: 'test-value' }), /密钥/);
+  await assert.rejects(infer(cfg, '', '', async () => new Response('test-value', { status: 401 })), e => e.message.includes('401') && !e.message.includes('test-value'));
+  await assert.rejects(infer(cfg, '', '', async () => Response.json({})), /可读取/);
+});
+
+test('本机配对、并发保护、校验、模型列表和失败恢复', async t => {
   let release, entered;
   const busy = new Promise(resolve => { entered = resolve; });
   const wait = new Promise(resolve => { release = resolve; });
-  const { server, token } = createBridge(async (kind, question) => {
-    if (question === 'wait') { entered(); await wait; }
-    if (question === 'error') throw new Error('服务异常');
-    return { topic: kind === 'net' ? 'PINS' : 'FIT' };
-  });
+  const { server, token } = createBridge({ list: async () => ({ models: [{ id: 'one' }] }), validate: core.validAnalysisContext,
+    analyze: async (model, context, question) => {
+      if (question === 'wait') { entered(); await wait; }
+      if (question === 'error') throw new Error('服务异常');
+      return { answer: context.target, model };
+    } });
   server.listen(0, '127.0.0.1');
   await once(server, 'listening');
   t.after(() => { server.closeAllConnections(); server.close(); });
-  const url = 'http://127.0.0.1:' + server.address().port + '/route';
-  const post = (kind, question, auth = token) => fetch(url, { method: 'POST', headers: { Authorization: 'Bearer ' + auth }, body: JSON.stringify({ kind, question }) });
-  assert.equal((await post('component', 'hello', 'bad')).status, 401);
-  assert.equal((await post('net', 'a'.repeat(481))).status, 400);
-  const pending = post('component', 'wait');
+  const base = 'http://127.0.0.1:' + server.address().port;
+  const post = (path, data, auth = token) => fetch(base + path, { method: 'POST', headers: { Authorization: 'Bearer ' + auth }, body: JSON.stringify(data) });
+  const ask = q => post('/analyze', { context: ctx, model: 'one', question: q });
+  assert.equal((await post('/models', {}, 'bad')).status, 401);
+  assert.equal((await (await post('/models', {})).json()).models[0].id, 'one');
+  assert.equal((await post('/route', {})).status, 404);
+  assert.equal((await ask('x'.repeat(481))).status, 400);
+  const pending = ask('wait');
   await busy;
-  assert.equal((await post('net', 'second')).status, 429);
+  assert.equal((await ask('again')).status, 429);
   release();
-  assert.equal((await (await pending).json()).topic, 'FIT');
-  assert.equal((await post('net', 'error')).status, 502);
-  assert.equal((await (await post('net', 'new')).json()).topic, 'PINS');
+  assert.equal((await (await pending).json()).answer, 'R14');
+  assert.equal((await ask('error')).status, 502);
+  assert.equal((await ask('new')).status, 200);
 });

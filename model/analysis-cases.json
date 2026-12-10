@@ -1,0 +1,32 @@
+[
+  {
+    "id": "indicator",
+    "scope": "component",
+    "selector": "R14",
+    "question": "这颗电阻在当前原理图中接哪一路电源或信号，跟哪盏灯配合，它有什么作用？如果完全用不到这项指示功能，电阻和灯可以怎么装？"
+  },
+  {
+    "id": "reset",
+    "scope": "net",
+    "selector": "NRST",
+    "question": "按住和松开板上的按钮时，这条线的电压如何变化，芯片会怎样？请给出按钮和芯片各自接到这条线的脚号。"
+  },
+  {
+    "id": "supply",
+    "scope": "component",
+    "selector": "C6",
+    "question": "这颗电容两端分别接什么网络？请用图上网名，并解释主控突然多用电时，它怎样帮助电源电压保持平稳。"
+  },
+  {
+    "id": "rewired-indicator",
+    "scope": "component",
+    "selector": "R14",
+    "change": { "ref": "R14", "pin": "2", "from": "PC13", "to": "3V3" },
+    "question": "这颗电阻在当前原理图中接哪一路电源或信号，跟哪盏灯配合，它有什么作用？如果完全用不到这项指示功能，电阻和灯可以怎么装？"
+  },
+  {
+    "id": "board",
+    "scope": "board",
+    "question": "请给同事一份简短的本板概览。主控是谁？USB 接口和稳压器的供电路径怎么走，主控的供电脚接哪一路？外部调试器接哪里，有哪两根调试信号？请沿图上连接回答。"
+  }
+]

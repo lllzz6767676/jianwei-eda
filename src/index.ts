@@ -6,6 +6,7 @@ import type { Request, View } from './reader';
 import type { ProductIdentity } from './pricing';
 import { readSelection } from './selection';
 import type { Selection } from './selection';
+import { makeAnalysisContext } from './analysis';
 
 const frameId = 'reader-panel';
 const selectionListener = 'reader-selection';
@@ -82,7 +83,7 @@ async function refreshSelection(): Promise<void> {
     const page = await eda.dmt_Schematic.getCurrentSchematicPageInfo();
     if (!active || ticket !== revision) return;
     if (!page) {
-      publish({ card: undefined, hint: '请先打开原理图图页。' });
+      publish({ card: undefined, analysis: undefined, hint: '请先打开原理图图页。' });
       return;
     }
     const choice = await readSelection({
@@ -105,32 +106,33 @@ async function refreshSelection(): Promise<void> {
       component: async id => (await eda.sch_PrimitiveComponent.getAll()).find(item => item.getState_PrimitiveId() === id),
     }, page.uuid);
     if (!active || ticket !== revision) return;
-    if (!choice) {
-      publish({ card: undefined, hint: instruction });
-      return;
-    }
     const index = await readNetlist();
-    const net = choice.kind === 'net' ? await matchNet(index, choice) : undefined;
+    const net = choice?.kind === 'net' ? await matchNet(index, choice) : undefined;
     const current = await eda.dmt_Schematic.getCurrentSchematicPageInfo();
     if (!active || ticket !== revision || page.uuid !== current?.uuid) return;
+    const board = makeAnalysisContext(index, 'board');
+    if (!choice) {
+      publish({ card: undefined, analysis: { board }, hint: instruction });
+      return;
+    }
     if (choice.kind === 'net') {
-      publish(net ? { card: netCard(index, net), hint: undefined }
-        : { card: undefined, hint: `当前网表无法唯一定位「${choice.label.name}」的端点。` });
+      publish(net ? { card: netCard(index, net), analysis: { selected: makeAnalysisContext(index, 'net', net.id), board }, hint: undefined }
+        : { card: undefined, analysis: { board }, hint: `当前网表无法唯一定位「${choice.label.name}」的端点。` });
       return;
     }
     const component = index.componentFor(choice.id, choice.ref, page.uuid);
     if (!component) {
-      publish({ card: undefined, hint: `当前网表未找到${choice.ref ? `「${choice.ref}」` : '选中器件'}。` });
+      publish({ card: undefined, analysis: { board }, hint: `当前网表未找到${choice.ref ? `「${choice.ref}」` : '选中器件'}。` });
       return;
     }
     const identity = product(component);
     selectedProduct = identity;
-    publish({ card: componentCard(index, component), hint: undefined });
+    publish({ card: componentCard(index, component), analysis: { selected: makeAnalysisContext(index, 'component', component.id), board }, hint: undefined });
     await refreshPrice(ticket, identity);
   } catch (error) {
     if (active && ticket === revision) {
       console.warn('[原理图点读] 读取选择失败', error);
-      publish({ card: undefined, hint: '读取原理图失败。请重新打开图页后再点选。' });
+      publish({ card: undefined, analysis: undefined, hint: '读取原理图失败。请重新打开图页后再点选。' });
     }
   }
 }

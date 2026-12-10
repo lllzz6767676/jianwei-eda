@@ -1,93 +1,202 @@
-import type { Card } from './reader';
-import { answerFromCard, topics } from './questions';
-import type { Topic } from './questions';
+import type { AnalysisContext } from './analysis';
+import type { View } from './reader';
 
-const routeUrl = 'http://127.0.0.1:4186/route';
+const bridge = 'http://127.0.0.1:4186';
+interface ModelChoice { id: string; label: string; service: string; local: boolean }
+interface Reply { model: string; answer: string; citations: string[]; warnings?: string[] }
+
+function node<K extends keyof HTMLElementTagNameMap>(tag: K, text: string) {
+  const item = document.createElement(tag);
+  item.textContent = text;
+  return item;
+}
+
+async function post(path: string, payload: object, pair: string, signal: AbortSignal) {
+  const headers = { Authorization: 'Bearer ' + pair, 'Content-Type': 'application/json' };
+  const body = JSON.stringify(payload);
+  const url = bridge + path;
+  const aborted = new Promise<never>((_, reject) => {
+    if (signal.aborted) return reject(new Error('等待已结束。'));
+    signal.addEventListener('abort', () => reject(new Error('等待已结束。')), { once: true });
+  });
+  const request = typeof eda !== 'undefined' && eda.sys_ClientUrl ? eda.sys_ClientUrl.request(url, 'POST', body, { headers })
+    : fetch(url, { method: 'POST', headers, body, signal, credentials: 'omit', redirect: 'error' });
+  const response = await Promise.race([request, aborted]);
+  const data = await response.json();
+  if (!response.ok) throw new Error(typeof data.error === 'string' ? data.error : '本机服务未能处理此次请求。');
+  return data;
+}
+
+function printable(error: unknown): string {
+  if (error instanceof Error && /[\u4e00-\u9fff]/.test(error.message)) return error.message;
+  return '未能连接本机服务。请检查启动窗口；使用 EDA 时请在扩展配置中允许外部交互。';
+}
 
 export function questionWidget(root: HTMLElement) {
-  root.innerHTML = `<details class="questions"><summary>问当前元件或线路</summary>
-    <form><label>你的问题<input name="question" maxlength="480" required placeholder="例如：不用这盏灯，还要焊这颗电阻吗？"></label>
+  root.innerHTML = `<details class="questions"><summary>用模型分析原理图</summary><form>
+    <small>使用 API 请在电脑上运行「启动云端问答.cmd」，把窗口的配对码填在这里。本地模型可用「启动本机问答.cmd」。</small>
     <label>本机服务配对码<input name="pair" type="password" required autocomplete="off" spellcheck="false"></label>
-    <small>在电脑上运行 <code>npm run ai -- serve</code> 可取得配对码。模型只接收问题文字和对象类型，接线与报价由本机读取。</small>
-    <button type="submit">查找对应资料</button></form>
-    <p role="status" class="ask-status"></p><div class="ask-answer"></div></details>`;
+    <button type="button" name="load">读取模型</button>
+    <div class="model-choices"><label>主模型<select name="primary" disabled></select></label>
+    <label>对照模型<select name="second" disabled></select></label></div>
+    <label>分析范围<select name="scope"><option value="selected">当前元件或线路</option><option value="board">整张原理图</option></select></label>
+    <small class="ask-scope"></small>
+    <label>你的问题<textarea name="question" maxlength="480" rows="2" required placeholder="这颗元件有什么用？在什么条件下可以省装？"></textarea></label>
+    <small class="ask-destination"></small><button type="submit" disabled>开始分析</button></form>
+    <p role="status" class="ask-status"></p><div class="ask-answer" aria-live="polite"></div></details>`;
   const form = root.querySelector('form')!;
-  const question = form.elements.namedItem('question') as HTMLInputElement;
-  const pairing = form.elements.namedItem('pair') as HTMLInputElement;
-  const button = form.querySelector('button')!;
+  const field = (name: string) => form.elements.namedItem(name)!;
+  const pair = field('pair') as HTMLInputElement;
+  const question = field('question') as HTMLTextAreaElement;
+  const load = field('load') as HTMLButtonElement;
+  const primary = field('primary') as HTMLSelectElement;
+  const second = field('second') as HTMLSelectElement;
+  const scope = field('scope') as HTMLSelectElement;
+  const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
   const status = root.querySelector<HTMLElement>('.ask-status')!;
   const result = root.querySelector<HTMLElement>('.ask-answer')!;
-  let card: Card | undefined;
-  let fingerprint = '';
-  let generation = 0;
-  let selectedTopic: Topic | undefined;
-  let controller: AbortController | undefined;
+  const scopeNote = root.querySelector<HTMLElement>('.ask-scope')!;
+  const destination = root.querySelector<HTMLElement>('.ask-destination')!;
+  let snapshot: View['analysis'];
+  let key = '';
+  let preferBoard = false;
+  let models: ModelChoice[] = [];
+  let active: AbortController | undefined;
+  let listing: AbortController | undefined;
+  const context = () => scope.value === 'board' ? snapshot?.board : snapshot?.selected;
+  const picked = () => [primary.value, second.value].filter((v, i, a) => v && a.indexOf(v) === i);
 
-  function showAnswer() {
-    if (!card || !selectedTopic) return;
-    const answer = answerFromCard(card, selectedTopic);
-    const heading = document.createElement('strong');
-    heading.textContent = answer.heading + ' · ' + card.title;
-    const copy = document.createElement('p');
-    copy.textContent = answer.text;
-    result.replaceChildren(heading, copy);
-    if (answer.evidence.length) {
-      const links = document.createElement('ul');
-      for (const evidence of answer.evidence) {
-        const item = document.createElement('li');
-        item.textContent = evidence;
-        links.append(item);
-      }
-      result.append(links);
-    }
+  function refresh() {
+    const ctx = context();
+    const where = models.filter(m => picked().includes(m.id) && !m.local).map(m => m.service);
+    scopeNote.textContent = ctx ? ctx.target + ' · 下方问题将附上 ' + ctx.components.length + ' 个元件、' + ctx.nets.length + ' 条网络的接线资料。' +
+      (ctx.truncated ? '部分端点或网络已节选。' : '') : '';
+    destination.textContent = where.length ? '点击后，问题和所选接线将发送至 ' + [...new Set(where)].join('、') + '。' :
+      models.length ? '已选模型在本机读取这些接线；报价单和图纸文件不随请求发送。' : '';
+    submit.disabled = !ctx || !primary.value || !models.length || Boolean(active);
   }
-  form.addEventListener('submit', async event => {
-    event.preventDefault();
-    if (!card || button.disabled || !question.value.trim()) return;
-    const current = ++generation;
-    const pending = new AbortController();
-    controller = pending;
-    const timeout = setTimeout(() => pending.abort(), 100000);
-    const headers = { Authorization: 'Bearer ' + pairing.value.trim(), 'Content-Type': 'application/json' };
-    const body = JSON.stringify({ kind: card.kind, question: question.value.trim() });
-    selectedTopic = undefined;
-    result.replaceChildren();
-    status.textContent = '正在查找与问题相关的资料…';
-    button.disabled = true;
-    try {
-      const request = typeof eda !== 'undefined' && eda.sys_ClientUrl
-        ? eda.sys_ClientUrl.request(routeUrl, 'POST', body, { headers })
-        : fetch(routeUrl, { method: 'POST', headers, body, signal: pending.signal, credentials: 'omit', redirect: 'error' });
-      const response = await Promise.race([request, new Promise<never>((_, reject) =>
-        pending.signal.addEventListener('abort', () => reject(new Error('等待结束')), { once: true }))]);
-      const data = await response.json();
-      if (generation !== current) return;
-      if (!response.ok || !topics.includes(data.topic)) {
-        status.textContent = typeof data.error === 'string' ? data.error : '模型返回的栏目无法识别。';
-        return;
-      }
-      selectedTopic = data.topic;
-      status.textContent = '模型选取栏目 · ' + data.model;
-      showAnswer();
-    } catch {
-      if (generation === current) status.textContent = '没有收到本机服务的回答。请检查服务是否启动；在 EDA 中还需允许扩展的外部交互。仍可直接阅读上方点读卡。';
-    } finally {
-      clearTimeout(timeout);
-      if (generation === current) button.disabled = false;
-    }
-  });
-  return (next?: Card) => {
-    const key = next ? JSON.stringify([next.kind, next.title, next.beginner, next.engineer, next.evidence, next.endpoints]) : '';
-    card = next;
-    root.hidden = !next;
-    if (key === fingerprint) { showAnswer(); return; }
-    fingerprint = key;
-    ++generation;
-    controller?.abort();
-    selectedTopic = undefined;
-    question.value = '';
+  function clearAnswers() {
+    active?.abort();
+    active = undefined;
     result.replaceChildren();
     status.textContent = '';
-    button.disabled = false;
+    refresh();
+  }
+  function clearModels() {
+    listing?.abort();
+    listing = undefined;
+    models = [];
+    primary.replaceChildren();
+    second.replaceChildren(new Option('只问主模型', ''));
+    primary.disabled = second.disabled = true;
+    load.disabled = false;
+    clearAnswers();
+  }
+  pair.addEventListener('input', clearModels);
+  scope.addEventListener('change', () => {
+    preferBoard = scope.value === 'board';
+    key = JSON.stringify(context()) || '';
+    clearAnswers();
+  });
+  primary.addEventListener('change', () => {
+    for (const option of second.options) option.disabled = option.value === primary.value;
+    if (second.value === primary.value) second.value = '';
+    clearAnswers();
+  });
+  second.addEventListener('change', clearAnswers);
+  question.addEventListener('input', () => { if (active || result.childElementCount) clearAnswers(); });
+
+  load.addEventListener('click', async () => {
+    if (!pair.value.trim()) { pair.reportValidity(); return; }
+    clearModels();
+    const pending = listing = new AbortController();
+    const timer = setTimeout(() => pending.abort(), 18000);
+    load.disabled = true;
+    status.textContent = '正在读取可用模型…';
+    try {
+      const data = await post('/models', {}, pair.value.trim(), pending.signal);
+      if (pending !== listing) return;
+      if (!Array.isArray(data.models) || !data.models.length) throw new Error('本机服务没有列出可用模型。');
+      models = data.models;
+      for (const m of models) {
+        const label = m.label + ' · ' + m.service;
+        primary.append(new Option(label, m.id));
+        second.append(new Option(label, m.id));
+      }
+      primary.value = data.defaultModel;
+      primary.disabled = false;
+      second.disabled = models.length < 2;
+      for (const option of second.options) option.disabled = option.value === primary.value;
+      status.textContent = '已读取 ' + models.length + ' 个模型。选第二个模型可对照同一道题的回答。';
+    } catch (error) { if (pending === listing) status.textContent = printable(error); }
+    finally { clearTimeout(timer); if (pending === listing) { listing = undefined; load.disabled = false; refresh(); } }
+  });
+
+  function showReply(reply: Reply, ctx: AnalysisContext) {
+    const article = document.createElement('article');
+    article.append(node('strong', reply.model));
+    if (reply.warnings?.length) {
+      const warning = node('p', '接线复核 · ' + reply.warnings.join(' '));
+      warning.className = 'ask-warning';
+      article.append(warning);
+    }
+    article.append(node('p', reply.answer));
+    const ids = new Set(reply.citations);
+    const linked = ctx.nets.filter(n => ids.has(n.id));
+    if (linked.length) {
+      const details = document.createElement('details');
+      details.append(node('summary', '核对引用的接线（' + linked.length + '）'));
+      const list = document.createElement('ul');
+      for (const net of linked) list.append(node('li', net.id + '　' + net.line));
+      details.append(list);
+      article.append(details);
+    }
+    if (!linked.length || linked.length !== ids.size) article.append(node('small', '部分判断缺少可定位的网络引用，请对照原图。'));
+    result.append(article);
+  }
+
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    const ctx = context();
+    const asked = question.value.trim();
+    if (!ctx || !asked || submit.disabled) return;
+    clearAnswers();
+    const pending = active = new AbortController();
+    const choices = picked();
+    const replies: Reply[] = [];
+    refresh();
+    for (const [i, id] of choices.entries()) {
+      status.textContent = '正在分析 ' + (i + 1) + '/' + choices.length + ' · ' + id;
+      const deadline = new AbortController();
+      const abort = () => deadline.abort();
+      pending.signal.addEventListener('abort', abort, { once: true });
+      const timer = setTimeout(abort, 605000);
+      try {
+        const data = await post('/analyze', { model: id, context: ctx, question: asked }, pair.value.trim(), deadline.signal);
+        if (pending !== active) return;
+        if (typeof data.answer !== 'string' || !Array.isArray(data.citations)) throw new Error('模型回答格式有误。');
+        replies.push(data);
+        showReply(data, ctx);
+      } catch (error) {
+        if (pending !== active) return;
+        result.append(node('p', id + ' · ' + printable(error)));
+      } finally { clearTimeout(timer); pending.signal.removeEventListener('abort', abort); }
+    }
+    if (active !== pending) return;
+    active = undefined;
+    if (replies.length === 2) {
+      const common = ctx.nets.filter(n => replies.every(r => r.citations.includes(n.id)));
+      status.textContent = common.length ? '两份回答共同引用 ' + common.map(n => n.id).join('、') + '。可展开接线核对各自的结论。' :
+        '两份回答引用了不同的网络，可展开接线逐项核对。';
+    } else status.textContent = '已收到 ' + replies.length + '/' + choices.length + ' 份分析。';
+    refresh();
+  });
+  return (next?: View['analysis']) => {
+    snapshot = next;
+    root.hidden = !next;
+    scope.options[0].disabled = !next?.selected;
+    scope.value = next?.selected && !preferBoard ? 'selected' : 'board';
+    const updated = next ? JSON.stringify(context()) : '';
+    if (key !== updated) { key = updated; clearAnswers(); } else refresh();
   };
 }

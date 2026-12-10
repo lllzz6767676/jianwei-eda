@@ -1,6 +1,7 @@
 import { parseJlcNetlist } from './circuit';
 import { componentCard, netCard } from './reader';
 export * from './questions';
+export * from './analysis';
 export { parseJlcNetlist };
 
 export function lookupCard(index: ReturnType<typeof parseJlcNetlist>, selector: string) {

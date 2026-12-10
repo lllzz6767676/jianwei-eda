@@ -4,6 +4,7 @@ import { PriceBook } from './pricing';
 import { componentCard, MODE_KEY, netCard, netTitle, product, readMode, REQUEST_TOPIC, VIEW_TOPIC } from './reader';
 import type { Request, View } from './reader';
 import { questionWidget } from './question-widget';
+import { makeAnalysisContext } from './analysis';
 
 const selection = document.querySelector<HTMLElement>('#selection')!;
 const updateQuestion = questionWidget(document.querySelector<HTMLElement>('#ask')!);
@@ -37,7 +38,7 @@ function render(view: View): void {
   notice.textContent = view.notice ?? '';
   notice.hidden = !view.notice;
   const card = view.card;
-  updateQuestion(card);
+  updateQuestion(view.analysis);
   if (!card) {
     activeTitle = undefined;
     selection.replaceChildren(element('p', view.hint, 'empty'));
@@ -147,6 +148,7 @@ async function preview(): Promise<void> {
   if (!response.ok) throw new Error('样板预览数据无法读取。');
   const fixture: { components: Component[]; nets: Net[] } = await response.json();
   const index = new CircuitIndex(fixture.components, fixture.nets);
+  const board = makeAnalysisContext(index, 'board');
   const area = document.querySelector<HTMLElement>('#sample')!;
   const name = element('h2', 'STM32 最小系统板 · 浏览器预览');
   const label = element('label', '样板对象');
@@ -175,6 +177,7 @@ async function preview(): Promise<void> {
     const component = index.components.get(id);
     const net = index.nets.get(id);
     view.card = kind === 'component' && component ? componentCard(index, component) : net ? netCard(index, net) : undefined;
+    view.analysis = { board, selected: makeAnalysisContext(index, kind === 'component' ? 'component' : 'net', id) };
     render(view);
     if (kind === 'component' && component) {
       const price = await prices.resolve(product(component), { online: navigator.onLine });
