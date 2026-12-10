@@ -76,7 +76,7 @@ export function makeAnalysisContext(index: CircuitIndex, scope: AnalysisScope, s
   const parts = [...includedParts].map(id => index.components.get(id)).filter((part): part is Component => Boolean(part))
     .sort((a, b) => Number(b.id === component?.id) - Number(a.id === component?.id) || byText(ref(a), ref(b)));
   for (const part of parts) {
-    const info = [...new Set([part.value, part.model].map(value => tidy(value)).filter(Boolean))];
+    const info = [...new Set([part.value, part.model, part.description].map(value => tidy(value)).filter(Boolean))];
     const line = [ref(part), ...info].join(' ');
     if (result.components.length === 150 || size + line.length > maxCharacters) { result.truncated = true; break; }
     result.components.push(line);
@@ -105,7 +105,8 @@ export function makeAnalysisContext(index: CircuitIndex, scope: AnalysisScope, s
       const other = shared.endpoints.find(p => p.componentId !== component.id);
       const led = other && index.components.get(other.componentId);
       const ends = led && index.netsFor(led.id);
-      if (!other || !led || !ends || ends.length !== 2 || !(/^LED\d/i.test(led.ref) || /发光二极管|light.emitting diode/i.test(led.description ?? ''))) continue;
+      if (!other || !led || !ends || ends.length !== 2 || !(/^LED\d/i.test(led.ref) ||
+        [led.model, led.value, led.description].some(text => /\bLED\b|发光二极管|light.emitting diode/i.test(text ?? '')))) continue;
       const outer = primary.find(n => n !== shared)!;
       const ledOuter = ends.find(n => n !== shared)!;
       if (!shown.has(outer) || !shown.has(ledOuter)) continue;

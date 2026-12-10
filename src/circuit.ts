@@ -120,7 +120,8 @@ export function parseJlcNetlist(text: string): CircuitIndex {
       const electricalId = firstText(pin.netId, signal.id);
       const pinNumber = firstText(pin.number, pin.pinNumber, record(pin.props)['Pin Number'], Array.isArray(pins) ? undefined : pinKey);
       if ((!electricalName && !electricalId) || !pinNumber) continue;
-      const scope = firstText(pin.netScope, signal.scope);
+      const declaredScope = firstText(pin.netScope, signal.scope);
+      const scope = sheetId && /^(local|sheet)$/i.test(declaredScope ?? '') ? 'sheet:' + sheetId : declaredScope;
       const netId = electricalId || (scope ? `${scope}:${electricalName}` : electricalName!);
       const net = nets.get(netId) ?? { id: netId, name: electricalName ?? '', scope, endpoints: [] };
       if (!net.endpoints.some(endpoint => endpoint.componentId === id && endpoint.pin === pinNumber)) {

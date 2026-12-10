@@ -1,9 +1,9 @@
 {
   "name": "schematic-reader",
   "uuid": "bd507936888e443db324bd5c52dc9af1",
-  "displayName": "原理图点读",
-  "description": "点读元件与线路，查看装配取舍和报价，选择不同模型独立分析同一份原理图并核对引脚依据。",
-  "version": "1.3.1",
+  "displayName": "见微 · 原理图智能解读与设计复核",
+  "description": "沿实际接线解读元器件，比较装配方案，复核电流与复位时间，导出可离线点读的工程图纸。",
+  "version": "1.4.0",
   "publisher": "原理图点读项目组",
   "engines": { "eda": "^4.1.0" },
   "license": "MIT",
@@ -19,9 +19,10 @@
   "headerMenus": {
     "sch": [{
       "id": "schematic-reader",
-      "title": "原理图点读",
+      "title": "见微 · 原理图点读",
       "menuItems": [
         { "id": "reader-open", "title": "开启点读", "registerFn": "openReader" },
+        { "id": "reader-export", "title": "导出工程点读 HTML", "registerFn": "exportProjectHtml" },
         { "id": "reader-close", "title": "关闭点读", "registerFn": "closeReader" }
       ]
     }]
