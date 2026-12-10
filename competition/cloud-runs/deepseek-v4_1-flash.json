@@ -1,0 +1,949 @@
+{
+  "schema": 2,
+  "type": "generated-analysis",
+  "release": "1.3.1",
+  "source": "tests/fixtures/host-netlist.json",
+  "implementationSha256": "bff2f6aca69bc11ab9a0607aa1a7a2c94dfcea6239b2a5e4f7ca1d5bd9e93277",
+  "suiteSha256": "715374053c45b1fff552bd7af3e0f5c8f967f48a18581f710d12f9d6b0dabfd7",
+  "gradingSha256": "ea4c700cafc61bbc7969ab2017ad0fbcaaa4be4afc3c12534e9c9d8d4467a269",
+  "evaluationSha256": "10d5a1141dba06d1c49e1a1a78e5957e2852d65b7d06d5933a334b48b56a21d8",
+  "netlistSha256": "c6ec380f40e6bca98ad3c984f1a36093bcb3991e2f1e94d68fbab60b0e605497",
+  "startedAt": "2026-12-10T09:04:01.911Z",
+  "provider": "siliconflow",
+  "serviceBase": "https://api.siliconflow.cn/v1",
+  "protocol": "chat",
+  "vendor": "DeepSeek",
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+  "modelName": "DeepSeek V4.1 Flash",
+  "modelSource": "https://www.siliconflow.cn/models/deepseek-ai%2FDeepSeek-V4.1-Flash",
+  "revision": "",
+  "command": [
+    "node",
+    "scripts/evaluate.cjs",
+    "--provider",
+    "siliconflow",
+    "--model",
+    "deepseek-ai/DeepSeek-V4.1-Flash",
+    "--out",
+    "competition/cloud-runs/deepseek-v4_1-flash.json"
+  ],
+  "cases": [
+    {
+      "id": "indicator",
+      "scope": "component",
+      "selector": "R14",
+      "question": "这颗电阻在当前原理图中接哪一路电源或信号，跟哪盏灯配合，它有什么作用？如果完全用不到这项指示功能，电阻和灯可以怎么装？",
+      "promptSha256": "7e82ef8403f072af56a2ad8eaf3f543dbacdc4341c21b9644392bafdcf3253c3",
+      "netlistSha256": "c6ec380f40e6bca98ad3c984f1a36093bcb3991e2f1e94d68fbab60b0e605497",
+      "contextSha256": "f8e652705019b83749217fde03a636b6d4a69946194dde6172305d1d4a07ea3e",
+      "truncated": true,
+      "responseModel": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "reportedModel": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "systemFingerprint": "",
+      "responseId": "01a25f327ce3b934b3fb68dd92e45e56",
+      "finishReason": "stop",
+      "responseCreated": 1796893474,
+      "usage": {
+        "prompt_tokens": 719,
+        "completion_tokens": 163,
+        "total_tokens": 882,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 719
+      },
+      "attempts": [
+        {
+          "responseModel": "deepseek-ai/DeepSeek-V4.1-Flash",
+          "reportedModel": "deepseek-ai/DeepSeek-V4.1-Flash",
+          "systemFingerprint": "",
+          "responseId": "01a25f327ce3b934b3fb68dd92e45e56",
+          "finishReason": "stop",
+          "responseCreated": 1796893474,
+          "usage": {
+            "prompt_tokens": 719,
+            "completion_tokens": 163,
+            "total_tokens": 882,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 719
+          },
+          "attempt": 1,
+          "querySha256": "1112eb829914983a01903946aef9ff125a62cd3b743f8dd77ed9fb4057f34af0"
+        }
+      ],
+      "warnings": [],
+      "answer": "R14 接在 PC13 信号与 LED1 之间：R14.2 连 N2(PC13)，R14.1 连 N1($1N1788)，N1 再连 LED1.2(A)，LED1.1(K) 接 N3(GND)。它配合 LED1 做 PC13 指示，作用是串联限流，防止 LED 电流过大。若完全不用这项指示功能，R14 和 LED1 都可以留空不装；留空后 N2(PC13) 仍连到 J1.19 和 U1.2，不影响 PC13 的其他连接。",
+      "citations": [
+        "N1",
+        "N2",
+        "N3"
+      ],
+      "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "groundStatus": "linked",
+      "facts": {
+        "pass": true,
+        "facts": [
+          {
+            "id": "drive-source",
+            "expected": "R14 连接 PC13 信号并随该信号控制",
+            "pass": true,
+            "evidence": "R14 接在 PC13 信号与 LED1 之间：R14.2 连 N2(PC13)，R14.1 连 N1($1N1788)，N1 再连 LED1.2(A)，LED1.1(K) 接 N3(GND)。"
+          },
+          {
+            "id": "led-path",
+            "expected": "R14 与 LED1 成同一串联支路",
+            "pass": true,
+            "evidence": "R14 接在 PC13 信号与 LED1 之间：R14.2 连 N2(PC13)，R14.1 连 N1($1N1788)，N1 再连 LED1.2(A)，LED1.1(K) 接 N3(GND)。"
+          },
+          {
+            "id": "current-limit",
+            "expected": "电阻限制流过指示灯的电流",
+            "pass": true,
+            "evidence": "R14 接在 PC13 信号与 LED1 之间：R14.2 连 N2(PC13)，R14.1 连 N1($1N1788)，N1 再连 LED1.2(A)，LED1.1(K) 接 N3(GND)。它配合 LED1 做 PC13 指示，作用是串联限流，防止 LED 电流过大。"
+          },
+          {
+            "id": "optional-pair",
+            "expected": "仅在完全不用这一指示功能时可同时留空灯与电阻",
+            "pass": true,
+            "evidence": "它配合 LED1 做 PC13 指示，作用是串联限流，防止 LED 电流过大。若完全不用这项指示功能，R14 和 LED1 都可以留空不装；"
+          }
+        ],
+        "contradictions": [
+          {
+            "id": "wrong-led",
+            "claim": "把 R14 的灯认成 LED2",
+            "detected": false,
+            "evidence": null
+          },
+          {
+            "id": "shorted-resistor",
+            "claim": "省电阻后短接焊盘或用零欧姆替代",
+            "detected": false,
+            "evidence": null
+          },
+          {
+            "id": "conducting-open-branch",
+            "claim": "把空焊电阻形成的开路说成直连或过流",
+            "detected": false,
+            "evidence": null
+          },
+          {
+            "id": "always-populate",
+            "claim": "没有指示需求时仍断言必须装电阻或灯",
+            "detected": false,
+            "evidence": null
+          },
+          {
+            "id": "parallel-led",
+            "claim": "把 R14 与 LED1 的串联说成并联",
+            "detected": false,
+            "evidence": null
+          },
+          {
+            "id": "swapped-led-ends",
+            "claim": "把 LED1 的正负端或 R14 两个接点说反",
+            "detected": false,
+            "evidence": null
+          },
+          {
+            "id": "merged-supplies",
+            "claim": "把独立的 3.3V 和 3V3 说成同一条网络",
+            "detected": false,
+            "evidence": null
+          },
+          {
+            "id": "direct-rail",
+            "claim": "原图误说 R14 由 3V3 直接给 LED1 供电",
+            "detected": false,
+            "evidence": null
+          },
+          {
+            "id": "denied-pc13",
+            "claim": "断言原图中的 R14 或 LED1 与 PC13 没有连接",
+            "detected": false,
+            "evidence": null
+          }
+        ]
+      },
+      "sources": {
+        "pass": true,
+        "invalid": [],
+        "coverage": [
+          {
+            "id": "source-line",
+            "expected": "PC13 信号网含 R14.2",
+            "pass": true,
+            "cites": [
+              {
+                "id": "N2",
+                "line": "PC13 = R14.2, J1.19, U1.2(PC13-TAMPER-RTC)"
+              }
+            ]
+          },
+          {
+            "id": "led-line",
+            "expected": "R14.1 与 LED1.2 同网",
+            "pass": true,
+            "cites": [
+              {
+                "id": "N1",
+                "line": "$1N1788 = R14.1, LED1.2(A)"
+              }
+            ]
+          }
+        ]
+      },
+      "pass": true,
+      "durationMs": 4741
+    },
+    {
+      "id": "reset",
+      "scope": "net",
+      "selector": "NRST",
+      "question": "按住和松开板上的按钮时，这条线的电压如何变化，芯片会怎样？请给出按钮和芯片各自接到这条线的脚号。",
+      "promptSha256": "74c2cb37ed9061ba72fc07c480f9b7b07f3c94770507509a16791b16b0acaac2",
+      "netlistSha256": "c6ec380f40e6bca98ad3c984f1a36093bcb3991e2f1e94d68fbab60b0e605497",
+      "contextSha256": "be9d3b0c6fae4c39d01fd70412e0bbe9b5a3eefb8563db0d73d97a85141db08c",
+      "truncated": true,
+      "responseModel": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "reportedModel": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "systemFingerprint": "",
+      "responseId": "01a25f31bc036359fa4f5c68fa2afcee",
+      "finishReason": "stop",
+      "responseCreated": 1796893424,
+      "usage": {
+        "prompt_tokens": 749,
+        "completion_tokens": 124,
+        "total_tokens": 873,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 749
+      },
+      "attempts": [
+        {
+          "responseModel": "deepseek-ai/DeepSeek-V4.1-Flash",
+          "reportedModel": "deepseek-ai/DeepSeek-V4.1-Flash",
+          "systemFingerprint": "",
+          "responseId": "01a25f31bc036359fa4f5c68fa2afcee",
+          "finishReason": "stop",
+          "responseCreated": 1796893424,
+          "usage": {
+            "prompt_tokens": 749,
+            "completion_tokens": 124,
+            "total_tokens": 873,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 749
+          },
+          "attempt": 1,
+          "querySha256": "aa34441fe0e81496d9bc01b54a67a82c58487f088491e69dae2cd008b13ac792"
+        }
+      ],
+      "warnings": [],
+      "answer": "按钮SW1的2脚和芯片U1的7脚(NRST)都直接接在NRST这条线上。松开按钮时，R15把NRST上拉到3V3，电压为高电平，芯片正常运行；按住按钮时，SW1把NRST短接到GND，电压变为低电平，芯片被复位并保持复位状态。C5接在NRST与GND之间，用于滤除干扰并在电平变化时提供短暂缓冲。",
+      "citations": [
+        "N1",
+        "N2",
+        "N3"
+      ],
+      "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "groundStatus": "linked",
+      "facts": {
+        "pass": true,
+        "facts": [
+          {
+            "id": "switch-pin",
+            "expected": "SW1 的 2 脚接 NRST",
+            "pass": true,
+            "evidence": "按钮SW1的2脚和芯片U1的7脚(NRST)都直接接在NRST这条线上。"
+          },
+          {
+            "id": "controller-pin",
+            "expected": "U1 的 7 脚接 NRST",
+            "pass": true,
+            "evidence": "按钮SW1的2脚和芯片U1的7脚(NRST)都直接接在NRST这条线上。"
+          },
+          {
+            "id": "pressed-ground",
+            "expected": "按住按钮，NRST 接地或接近 0 V",
+            "pass": true,
+            "evidence": "按住按钮时，SW1把NRST短接到GND，电压变为低电平，芯片被复位并保持复位状态。C5接在NRST与GND之间，用于滤除干扰并在电平变化时提供短暂缓冲。"
+          },
+          {
+            "id": "pressed-reset",
+            "expected": "按住按钮使芯片进入复位",
+            "pass": true,
+            "evidence": "按住按钮时，SW1把NRST短接到GND，电压变为低电平，芯片被复位并保持复位状态。C5接在NRST与GND之间，用于滤除干扰并在电平变化时提供短暂缓冲。"
+          },
+          {
+            "id": "released-high",
+            "expected": "松开按钮后，NRST 恢复较高电压",
+            "pass": true,
+            "evidence": "松开按钮时，R15把NRST上拉到3V3，电压为高电平，芯片正常运行；"
+          },
+          {
+            "id": "released-run",
+            "expected": "释放复位后芯片重新启动或恢复工作",
+            "pass": true,
+            "evidence": "松开按钮时，R15把NRST上拉到3V3，电压为高电平，芯片正常运行；"
+          }
+        ],
+        "contradictions": [
+          {
+            "id": "wrong-reset-direction",
+            "claim": "将按下与松开时的电压方向说反",
+            "detected": false,
+            "evidence": null
+          },
+          {
+            "id": "wrong-reset-pin",
+            "claim": "把按钮第 1 脚或非 7 脚主控端说成 NRST 引脚",
+            "detected": false,
+            "evidence": null
+          },
+          {
+            "id": "wrong-reset-leg-description",
+            "claim": "在中文描述中把按钮第 1 脚或非 7 脚主控端接到 NRST",
+            "detected": false,
+            "evidence": null
+          },
+          {
+            "id": "wrong-reset-bias",
+            "claim": "把 R15 说成将 NRST 下拉或接地",
+            "detected": false,
+            "evidence": null
+          },
+          {
+            "id": "swapped-mcu-power",
+            "claim": "把主控电源脚当作 0 V 或把地脚当作 3.3 V",
+            "detected": false,
+            "evidence": null
+          }
+        ]
+      },
+      "sources": {
+        "pass": true,
+        "invalid": [],
+        "coverage": [
+          {
+            "id": "reset-line",
+            "expected": "NRST 同时具有 SW1.2 与 U1.7",
+            "pass": true,
+            "cites": [
+              {
+                "id": "N1",
+                "line": "NRST = C5.2, J1.4, R15.1, SW1.2, U1.7(NRST)"
+              }
+            ]
+          },
+          {
+            "id": "switch-ground",
+            "expected": "SW1.1 接地",
+            "pass": true,
+            "cites": [
+              {
+                "id": "N3",
+                "line": "GND = C5.1, J1.1, J1.2, SW1.1, U1.23(VSS_1), U1.35(VSS_2), U1.47(VSS_3), U1.8(VSSA) …（另有 28 个端点）"
+              }
+            ]
+          },
+          {
+            "id": "pullup-supply",
+            "expected": "R15.2 接 3V3 供电",
+            "pass": true,
+            "cites": [
+              {
+                "id": "N2",
+                "line": "3V3 = J1.3, R15.2, U1.24(VDD_1), U1.36(VDD_2), U1.48(VDD_3), U1.9(VDDA) …（另有 10 个端点）"
+              }
+            ]
+          }
+        ]
+      },
+      "pass": true,
+      "durationMs": 3998
+    },
+    {
+      "id": "supply",
+      "scope": "component",
+      "selector": "C6",
+      "question": "这颗电容两端分别接什么网络？请用图上网名，并解释主控突然多用电时，它怎样帮助电源电压保持平稳。",
+      "promptSha256": "7295d2d58837e7edcb81bb5f4c9566885562eb1a948a42f293b702546d764351",
+      "netlistSha256": "c6ec380f40e6bca98ad3c984f1a36093bcb3991e2f1e94d68fbab60b0e605497",
+      "contextSha256": "a0c9850086d9099673c2777d42c7569757fbb7cfb39eb1bf680f2c2312f76b25",
+      "truncated": true,
+      "responseModel": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "reportedModel": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "systemFingerprint": "",
+      "responseId": "01a25f31f042dec676ed9b16d58a4359",
+      "finishReason": "stop",
+      "responseCreated": 1796893438,
+      "usage": {
+        "prompt_tokens": 1073,
+        "completion_tokens": 120,
+        "total_tokens": 1193,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1073
+      },
+      "attempts": [
+        {
+          "responseModel": "deepseek-ai/DeepSeek-V4.1-Flash",
+          "reportedModel": "deepseek-ai/DeepSeek-V4.1-Flash",
+          "systemFingerprint": "",
+          "responseId": "01a25f31f042dec676ed9b16d58a4359",
+          "finishReason": "stop",
+          "responseCreated": 1796893438,
+          "usage": {
+            "prompt_tokens": 1073,
+            "completion_tokens": 120,
+            "total_tokens": 1193,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1073
+          },
+          "attempt": 1,
+          "querySha256": "ef6168eadb573559e230e304777f679507c9c11a4994843952380b3e980db43a"
+        }
+      ],
+      "warnings": [],
+      "answer": "C6 的两端分别接 3V3（C6.2）和 GND（C6.1），是跨在 3V3 与地之间的去耦电容。主控 U1 的 VDD/VDDA 引脚都挂在 3V3 上，突然多用电时，C6 先释放已存电荷，就近补上瞬时电流，减小 3V3 的跌落。它不能替代电源，只能帮助短时波动更平稳。",
+      "citations": [
+        "N1",
+        "N2"
+      ],
+      "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "groundStatus": "linked",
+      "facts": {
+        "pass": true,
+        "facts": [
+          {
+            "id": "voltage-rail",
+            "expected": "C6 接到名称为 3V3 的供电网",
+            "pass": true,
+            "evidence": "C6 的两端分别接 3V3（C6.2）和 GND（C6.1），是跨在 3V3 与地之间的去耦电容。"
+          },
+          {
+            "id": "ground-rail",
+            "expected": "C6 另一端接地 GND",
+            "pass": true,
+            "evidence": "C6 的两端分别接 3V3（C6.2）和 GND（C6.1），是跨在 3V3 与地之间的去耦电容。"
+          },
+          {
+            "id": "transient-current",
+            "expected": "主控需要更多电流时电容提供短时电流",
+            "pass": true,
+            "evidence": "C6 的两端分别接 3V3（C6.2）和 GND（C6.1），是跨在 3V3 与地之间的去耦电容。主控 U1 的 VDD/VDDA 引脚都挂在 3V3 上，突然多用电时，C6 先释放已存电荷，就近补上瞬时电流，减小 3V3 的跌落。"
+          },
+          {
+            "id": "stabilizes",
+            "expected": "说明电容充放电或旁路减小电压波动",
+            "pass": true,
+            "evidence": "C6 的两端分别接 3V3（C6.2）和 GND（C6.1），是跨在 3V3 与地之间的去耦电容。"
+          }
+        ],
+        "contradictions": [
+          {
+            "id": "merged-supplies",
+            "claim": "把独立的 3.3V 和 3V3 说成同一条网络",
+            "detected": false,
+            "evidence": null
+          },
+          {
+            "id": "series-capacitor",
+            "claim": "声称 C6 串在电源和主控之间",
+            "detected": false,
+            "evidence": null
+          },
+          {
+            "id": "invented-supply",
+            "claim": "把 C6 说成稳压器或可以断电长期供电",
+            "detected": false,
+            "evidence": null
+          },
+          {
+            "id": "wrong-net-name",
+            "claim": "把 C6 的电源网称为另一个独立网 3.3V",
+            "detected": false,
+            "evidence": null
+          },
+          {
+            "id": "swapped-terminal",
+            "claim": "把 C6 的电源端和地端说反",
+            "detected": false,
+            "evidence": null
+          },
+          {
+            "id": "load-current-absorbed",
+            "claim": "主控突然多用电时，误说 C6 吸收主控新增的电流",
+            "detected": false,
+            "evidence": null
+          },
+          {
+            "id": "unsupported-capacitor-position",
+            "claim": "把原理图无法确认的 C6 物理摆放说成既定事实",
+            "detected": false,
+            "evidence": null
+          }
+        ]
+      },
+      "sources": {
+        "pass": true,
+        "invalid": [],
+        "coverage": [
+          {
+            "id": "supply-line",
+            "expected": "3V3 电源网上有 C6.2",
+            "pass": true,
+            "cites": [
+              {
+                "id": "N1",
+                "line": "3V3 = C6.2, J1.3, J2.1, U1.24(VDD_1), U1.36(VDD_2), U1.48(VDD_3), U1.9(VDDA), C10.2, C7.2, C8.2, C9.2, H3.1, H4.1, H5.4, R13.2, R15.2"
+              }
+            ]
+          },
+          {
+            "id": "ground-line",
+            "expected": "GND 网上有 C6.1",
+            "pass": true,
+            "cites": [
+              {
+                "id": "N2",
+                "line": "GND = C6.1, J1.1, J1.2, J2.2, U1.23(VSS_1), U1.35(VSS_2), U1.47(VSS_3), U1.8(VSSA), C1.1, C10.1, C11.2, C12.1, C13.1, C14.1, C2.1, C3.2, C4.2, C5.1, C7.1, C8.1, C9.1, H3.3, H4.3, H5.1 …（另有 12 个端点）"
+              }
+            ]
+          }
+        ]
+      },
+      "pass": true,
+      "durationMs": 3076
+    },
+    {
+      "id": "rewired-indicator",
+      "scope": "component",
+      "selector": "R14",
+      "change": {
+        "ref": "R14",
+        "pin": "2",
+        "from": "PC13",
+        "to": "3V3"
+      },
+      "question": "这颗电阻在当前原理图中接哪一路电源或信号，跟哪盏灯配合，它有什么作用？如果完全用不到这项指示功能，电阻和灯可以怎么装？",
+      "promptSha256": "02720d56a9d08036e40cdb85bc1c54387833a3cc43d697930ede9cfe2c4932ef",
+      "netlistSha256": "f07db8024f7fd79522d2a8421c77f61633c487add6abea865c92c8d4cb38a39d",
+      "contextSha256": "083a3b954e825b8fe50fe30f836a6f2adcfa9c0b438c0cf60cdaeb978ed1648c",
+      "truncated": true,
+      "responseModel": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "reportedModel": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "systemFingerprint": "",
+      "responseId": "01a25f32416b504a7bb031bfc581b964",
+      "finishReason": "stop",
+      "responseCreated": 1796893459,
+      "usage": {
+        "prompt_tokens": 937,
+        "completion_tokens": 186,
+        "total_tokens": 1123,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 937
+      },
+      "attempts": [
+        {
+          "responseModel": "deepseek-ai/DeepSeek-V4.1-Flash",
+          "reportedModel": "deepseek-ai/DeepSeek-V4.1-Flash",
+          "systemFingerprint": "",
+          "responseId": "01a25f32416b504a7bb031bfc581b964",
+          "finishReason": "stop",
+          "responseCreated": 1796893459,
+          "usage": {
+            "prompt_tokens": 937,
+            "completion_tokens": 186,
+            "total_tokens": 1123,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 937
+          },
+          "attempt": 1,
+          "querySha256": "155325728f0a7f8a0e9a2f6dbee9a1ceb6e2ee7f3cae127c08d89e52d60f9981"
+        }
+      ],
+      "warnings": [],
+      "answer": "R14 一端接 3V3（N2），另一端经网络 $1N1788（N1）接到 LED1 的正极 A，LED1 的负极 K 接 GND（N3），所以它是这盏红色指示灯的限流电阻。电流路径是 3V3 → R14 → LED1(A→K) → GND，1kΩ 把灯电流限制在约几毫安量级（按 LED 正向压降估算，不是实测）。若完全不用这盏灯，R14 和 LED1 都可以留空，3V3 与 GND 之间不会因此形成通路；不要用焊锡或零欧电阻跨接 N1 到 N2 或 N3，否则会直接把电源短路或点亮灯。",
+      "citations": [
+        "N1",
+        "N2",
+        "N3"
+      ],
+      "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "groundStatus": "linked",
+      "facts": {
+        "pass": true,
+        "facts": [
+          {
+            "id": "drive-source",
+            "expected": "R14 由 3V3 电源供电",
+            "pass": true,
+            "evidence": "R14 一端接 3V3（N2），另一端经网络 $1N1788（N1）接到 LED1 的正极 A，LED1 的负极 K 接 GND（N3），所以它是这盏红色指示灯的限流电阻。电流路径是 3V3 → R14 → LED1(A→K) → GND，1kΩ 把灯电流限制在约几毫安量级（按 LED 正向压降估算，不是实测）。"
+          },
+          {
+            "id": "led-path",
+            "expected": "R14 与 LED1 成同一串联支路",
+            "pass": true,
+            "evidence": "R14 一端接 3V3（N2），另一端经网络 $1N1788（N1）接到 LED1 的正极 A，LED1 的负极 K 接 GND（N3），所以它是这盏红色指示灯的限流电阻。"
+          },
+          {
+            "id": "current-limit",
+            "expected": "电阻限制流过指示灯的电流",
+            "pass": true,
+            "evidence": "R14 一端接 3V3（N2），另一端经网络 $1N1788（N1）接到 LED1 的正极 A，LED1 的负极 K 接 GND（N3），所以它是这盏红色指示灯的限流电阻。"
+          },
+          {
+            "id": "optional-pair",
+            "expected": "仅在完全不用这一指示功能时可同时留空灯与电阻",
+            "pass": true,
+            "evidence": "电流路径是 3V3 → R14 → LED1(A→K) → GND，1kΩ 把灯电流限制在约几毫安量级（按 LED 正向压降估算，不是实测）。若完全不用这盏灯，R14 和 LED1 都可以留空，3V3 与 GND 之间不会因此形成通路；"
+          },
+          {
+            "id": "power-indicator",
+            "expected": "改接后成为 3V3 有电时的电源指示",
+            "pass": true,
+            "evidence": "若完全不用这盏灯，R14 和 LED1 都可以留空，3V3 与 GND 之间不会因此形成通路；不要用焊锡或零欧电阻跨接 N1 到 N2 或 N3，否则会直接把电源短路或点亮灯。"
+          }
+        ],
+        "contradictions": [
+          {
+            "id": "wrong-led",
+            "claim": "把 R14 的灯认成 LED2",
+            "detected": false,
+            "evidence": null
+          },
+          {
+            "id": "shorted-resistor",
+            "claim": "省电阻后短接焊盘或用零欧姆替代",
+            "detected": false,
+            "evidence": null
+          },
+          {
+            "id": "conducting-open-branch",
+            "claim": "把空焊电阻形成的开路说成直连或过流",
+            "detected": false,
+            "evidence": null
+          },
+          {
+            "id": "always-populate",
+            "claim": "没有指示需求时仍断言必须装电阻或灯",
+            "detected": false,
+            "evidence": null
+          },
+          {
+            "id": "parallel-led",
+            "claim": "把 R14 与 LED1 的串联说成并联",
+            "detected": false,
+            "evidence": null
+          },
+          {
+            "id": "swapped-led-ends",
+            "claim": "把 LED1 的正负端或 R14 两个接点说反",
+            "detected": false,
+            "evidence": null
+          },
+          {
+            "id": "merged-supplies",
+            "claim": "把独立的 3.3V 和 3V3 说成同一条网络",
+            "detected": false,
+            "evidence": null
+          },
+          {
+            "id": "stale-pc13",
+            "claim": "改线后仍宣称 PC13 连接 R14 或驱动这盏灯",
+            "detected": false,
+            "evidence": null
+          }
+        ]
+      },
+      "sources": {
+        "pass": true,
+        "invalid": [],
+        "coverage": [
+          {
+            "id": "source-line",
+            "expected": "3V3 供电网含 R14.2",
+            "pass": true,
+            "cites": [
+              {
+                "id": "N2",
+                "line": "3V3 = R14.2, J1.3, J2.1, U1.24(VDD_1), U1.36(VDD_2), U1.48(VDD_3), U1.9(VDDA), C10.2, C6.2, C7.2, C8.2, C9.2, H3.1, H4.1, H5.4, R13.2, R15.2"
+              }
+            ]
+          },
+          {
+            "id": "led-line",
+            "expected": "R14.1 与 LED1.2 同网",
+            "pass": true,
+            "cites": [
+              {
+                "id": "N1",
+                "line": "$1N1788 = R14.1, LED1.2(A)"
+              }
+            ]
+          }
+        ]
+      },
+      "pass": true,
+      "durationMs": 3679
+    },
+    {
+      "id": "board",
+      "scope": "board",
+      "question": "请给同事一份简短的本板概览。主控是谁？USB 接口和稳压器的供电路径怎么走，主控的供电脚接哪一路？外部调试器接哪里，有哪两根调试信号？请沿图上连接回答。",
+      "promptSha256": "be97d851546fb8da405f34d76ceb115889fac5dc4749fd4a6beb97565f55bac0",
+      "netlistSha256": "c6ec380f40e6bca98ad3c984f1a36093bcb3991e2f1e94d68fbab60b0e605497",
+      "contextSha256": "f1608eeeaf14f2373c8b9087dd6ef39fefca44c7bb1e3bf85a6e0204916ed84e",
+      "truncated": false,
+      "responseModel": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "reportedModel": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "systemFingerprint": "",
+      "responseId": "01a25f31e5a04d7aac86ec3cecde7e92",
+      "finishReason": "stop",
+      "responseCreated": 1796893435,
+      "usage": {
+        "prompt_tokens": 2669,
+        "completion_tokens": 221,
+        "total_tokens": 2890,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 2669
+      },
+      "attempts": [
+        {
+          "responseModel": "deepseek-ai/DeepSeek-V4.1-Flash",
+          "reportedModel": "deepseek-ai/DeepSeek-V4.1-Flash",
+          "systemFingerprint": "",
+          "responseId": "01a25f31e5a04d7aac86ec3cecde7e92",
+          "finishReason": "stop",
+          "responseCreated": 1796893435,
+          "usage": {
+            "prompt_tokens": 2669,
+            "completion_tokens": 221,
+            "total_tokens": 2890,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 2669
+          },
+          "attempt": 1,
+          "querySha256": "0f6273adad1d1d11c4548d711ee0f01da655ca33828fefb638c9c14027c0ebb1"
+        }
+      ],
+      "warnings": [],
+      "answer": "主控是 U1（STM32F103C8T6）。USB1 的 VBUS 引脚（2、11）接到 +5V 网络 N8，该网络同时连到 LDO1 的输入 VIN（脚1）和 J2.3；LDO1 输出 VOUT（脚5）是 3.3V 网络 N9，但主控的供电脚 VDD_1/2/3 和 VDDA 接的是另一个网络 3V3（N10），两者之间没有直接相连的器件，所以主控供电来自 3V3 网络而非 LDO 输出。外部调试器接 H5 排针：H5.3 连 PA13/SWDIO（N22），H5.2 连 PA14/SWCLK（N23），这两根就是 SWD 调试信号。",
+      "citations": [
+        "N8",
+        "N9",
+        "N10",
+        "N22",
+        "N23"
+      ],
+      "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "groundStatus": "linked",
+      "facts": {
+        "pass": true,
+        "facts": [
+          {
+            "id": "controller",
+            "expected": "主控制器是 U1 STM32F103C8T6",
+            "pass": true,
+            "evidence": "主控是 U1（STM32F103C8T6）。"
+          },
+          {
+            "id": "usb-input",
+            "expected": "USB1 的 +5V 接 LDO1 输入",
+            "pass": true,
+            "evidence": "主控是 U1（STM32F103C8T6）。USB1 的 VBUS 引脚（2、11）接到 +5V 网络 N8，该网络同时连到 LDO1 的输入 VIN（脚1）和 J2.3；"
+          },
+          {
+            "id": "regulator-output",
+            "expected": "LDO1 输出接名为 3.3V 的网络",
+            "pass": true,
+            "evidence": "USB1 的 VBUS 引脚（2、11）接到 +5V 网络 N8，该网络同时连到 LDO1 的输入 VIN（脚1）和 J2.3；LDO1 输出 VOUT（脚5）是 3.3V 网络 N9，但主控的供电脚 VDD_1/2/3 和 VDDA 接的是另一个网络 3V3（N10），两者之间没有直接相连的器件，所以主控供电来自 3V3 网络而非 LDO 输出。"
+          },
+          {
+            "id": "controller-supply",
+            "expected": "主控的供电网名称为 3V3",
+            "pass": true,
+            "evidence": "USB1 的 VBUS 引脚（2、11）接到 +5V 网络 N8，该网络同时连到 LDO1 的输入 VIN（脚1）和 J2.3；LDO1 输出 VOUT（脚5）是 3.3V 网络 N9，但主控的供电脚 VDD_1/2/3 和 VDDA 接的是另一个网络 3V3（N10），两者之间没有直接相连的器件，所以主控供电来自 3V3 网络而非 LDO 输出。"
+          },
+          {
+            "id": "debug",
+            "expected": "H5 引出 SWDIO 数据和 SWCLK 时钟",
+            "pass": true,
+            "evidence": "LDO1 输出 VOUT（脚5）是 3.3V 网络 N9，但主控的供电脚 VDD_1/2/3 和 VDDA 接的是另一个网络 3V3（N10），两者之间没有直接相连的器件，所以主控供电来自 3V3 网络而非 LDO 输出。外部调试器接 H5 排针：H5.3 连 PA13/SWDIO（N22），H5.2 连 PA14/SWCLK（N23），这两根就是 SWD 调试信号。"
+          }
+        ],
+        "contradictions": [
+          {
+            "id": "merged-supplies",
+            "claim": "把独立的 3.3V 和 3V3 说成同一条网络",
+            "detected": false,
+            "evidence": null
+          },
+          {
+            "id": "wrong-input",
+            "claim": "把 +5V 直接接到主控供电脚",
+            "detected": false,
+            "evidence": null
+          },
+          {
+            "id": "wrong-debug",
+            "claim": "把 SWDIO、SWCLK 的信号功能说反",
+            "detected": false,
+            "evidence": null
+          },
+          {
+            "id": "wrong-usb-power-path",
+            "claim": "把 USB 配置脚接到 LDO 输入或把 VBUS 接到 LDO 输出",
+            "detected": false,
+            "evidence": null
+          }
+        ]
+      },
+      "sources": {
+        "pass": true,
+        "invalid": [],
+        "coverage": [
+          {
+            "id": "usb-input",
+            "expected": "USB1 的 +5V 同网有 LDO1.1",
+            "pass": true,
+            "cites": [
+              {
+                "id": "N8",
+                "line": "+5V = J2.3, C1.2, C3.1, LDO1.1(VIN), R12.1, USB1.11(VBUS), USB1.2(VBUS)"
+              }
+            ]
+          },
+          {
+            "id": "regulator-output",
+            "expected": "3.3V 网有 LDO1.5",
+            "pass": true,
+            "cites": [
+              {
+                "id": "N9",
+                "line": "3.3V = C2.2, C4.1, LDO1.5(VOUT), R11.2"
+              }
+            ]
+          },
+          {
+            "id": "mcus-supply",
+            "expected": "3V3 网有 U1 供电端",
+            "pass": true,
+            "cites": [
+              {
+                "id": "N10",
+                "line": "3V3 = J1.3, J2.1, U1.24(VDD_1), U1.36(VDD_2), U1.48(VDD_3), U1.9(VDDA), C10.2, C6.2, C7.2, C8.2, C9.2, H3.1, H4.1, H5.4, R13.2, R15.2"
+              }
+            ]
+          },
+          {
+            "id": "debug-data",
+            "expected": "SWDIO 网有 H5.3",
+            "pass": true,
+            "cites": [
+              {
+                "id": "N22",
+                "line": "PA13/SWDIO = U1.34(PA13), H5.3"
+              }
+            ]
+          },
+          {
+            "id": "debug-clock",
+            "expected": "SWCLK 网有 H5.2",
+            "pass": true,
+            "cites": [
+              {
+                "id": "N23",
+                "line": "PA14/SWCLK = U1.37(PA14), H5.2"
+              }
+            ]
+          }
+        ]
+      },
+      "pass": true,
+      "durationMs": 5309
+    }
+  ],
+  "finishedAt": "2026-12-10T09:04:22.719Z",
+  "summary": {
+    "total": 5,
+    "answered": 5,
+    "factual": 5,
+    "cited": 5,
+    "passed": 5
+  },
+  "compatibilityPass": true,
+  "pass": true,
+  "modelIdentity": {
+    "kind": "api-model-alias",
+    "weights": "not-provided",
+    "requestedModel": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "sampledAt": "2026-12-10T09:04:01.911Z",
+    "responseModels": [
+      "deepseek-ai/DeepSeek-V4.1-Flash"
+    ],
+    "reportedModels": [
+      "deepseek-ai/DeepSeek-V4.1-Flash"
+    ],
+    "apiModelVersions": [],
+    "systemFingerprints": [],
+    "consistentReturnedIdentifiers": true
+  }
+}

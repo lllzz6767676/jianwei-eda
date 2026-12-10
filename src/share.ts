@@ -12,12 +12,23 @@ interface Geometry {
   rects: Box[];
   segments?: Segment[];
 }
+interface RecordedCase {
+  id: string;
+  target: string;
+  question: string;
+  change?: { ref: string; pin: string; from: string; to: string };
+  nets: AnalysisContext['nets'];
+  findings: string[];
+  replies: { model: string; service: string; date: string; answer?: string; error?: string; citations: string[]; warnings: string[];
+    review?: { verdict: string; note: string } }[];
+}
 interface Board {
   components: Component[];
   nets: Net[];
   geometry: { width: number; height: number; components: Record<string, Geometry>; nets: Record<string, Geometry> };
   artwork: string;
   analysis: { board: AnalysisContext; objects: Record<string, AnalysisContext> };
+  recorded: RecordedCase[];
 }
 
 const board: Board = JSON.parse(document.querySelector('#board-data')!.textContent!);
@@ -153,6 +164,48 @@ function evidence(title: string, items: string[]): HTMLDetailsElement | undefine
   return details;
 }
 
+const recordPanel = document.querySelector<HTMLDetailsElement>('#recorded')!;
+const recordPicker = document.querySelector<HTMLSelectElement>('#recorded-case')!;
+const recordTitles: Record<string,string> = {
+  indicator: 'R14 · 原图的程序指示灯', 'rewired-indicator': 'R14 · 改接到 3V3 的副本',
+  reset: 'NRST · 按住和松开按钮', supply: 'C6 · 芯片突然多用电', board: '整板 · 供电和调试',
+};
+for (const item of board.recorded) recordPicker.add(new Option(recordTitles[item.id] || item.target, item.id));
+recordPanel.hidden = !board.recorded.length;
+
+function renderRecord() {
+  const item = board.recorded.find(row => row.id === recordPicker.value);
+  if (!item) return;
+  const change = item.change;
+  document.querySelector('#recorded-scope')!.textContent = change
+    ? '此题使用改接副本。' + change.ref + '.' + change.pin + ' 从 ' + change.from + ' 改到 ' + change.to + '。左侧图纸显示原图。'
+    : '以下原文来自对这张 STM32 原图的 API 实测，可离线阅读。';
+  document.querySelector('#recorded-question')!.textContent = item.question;
+  const facts = document.querySelector<HTMLElement>('#recorded-findings')!;
+  facts.hidden = !item.findings.length;
+  facts.replaceChildren(element('strong', '由本题网表核对'), ...item.findings.map(line => element('p', line)));
+  const container = document.querySelector<HTMLElement>('#recorded-replies')!;
+  const replies = item.replies.map(reply => {
+    const details = element('details');
+    details.append(element('summary', reply.model), element('small', reply.date + ' · ' + reply.service + ' API'));
+    for (const warning of reply.warnings) details.append(element('p', warning, 'ask-warning'));
+    if (reply.review) {
+      const aside = element('aside', undefined, 'record-review');
+      aside.dataset.verdict = reply.review.verdict;
+      aside.append(element('strong', '原文复核 · ' + reply.review.verdict), element('p', reply.review.note));
+      details.append(aside);
+    }
+    details.append(element('p', reply.answer || '未取得可核对的回答。' + (reply.error || '')));
+    const pins = evidence('核对这份回答引用的接线', item.nets.filter(net => reply.citations.includes(net.id)).map(net => net.id + '　' + net.line));
+    if (pins) details.append(pins);
+    return details;
+  });
+  const firstAvailable = item.replies.findIndex(reply => Boolean(reply.answer));
+  if (firstAvailable >= 0) replies[firstAvailable].open = true;
+  container.replaceChildren(...replies);
+}
+recordPicker.addEventListener('change', renderRecord);
+
 function render(): void {
   const entry = current && objects.get(current);
   if (!entry) return;
@@ -189,6 +242,11 @@ function render(): void {
 function choose(key: string, reveal = false): void {
   const entry = objects.get(key);
   if (!entry) return;
+  if (key !== current && board.recorded.length) {
+    const record = board.recorded.find(item => item.target === board.analysis.objects[key].target && !item.change);
+    recordPicker.value = record?.id ?? 'board';
+    renderRecord();
+  }
   current = key;
   picker.value = key;
   const matches = [...drawing.querySelectorAll<SVGGElement>('.hotspot')].filter(group => group.dataset.key === key);

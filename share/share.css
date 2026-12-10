@@ -71,6 +71,17 @@ select { width: 100%; padding: 6px 8px; }
 .evidence ul { padding-left: 20px; margin-top: 6px; font-size: 12px; }
 .evidence li + li { margin-top: 4px; }
 .back-to-diagram { display: none; }
+#recorded .recorded-label { margin-top: 12px; font-size: 13px; }
+#recorded-scope { margin-top: 7px; color: var(--muted); font-size: 12px; }
+#recorded-question { margin-top: 9px; font-weight: 650; }
+#recorded-findings:not([hidden]), .record-review { margin: 8px 0; padding: 7px 10px; border-left: 3px solid var(--accent); background: var(--paper); font-size: .91em; }
+#recorded-findings p { margin: 4px 0; }
+.record-review[data-verdict="需限定"] { border-color: #b4741c; }
+.record-review[data-verdict="有误"] { border-color: #b84532; }
+#recorded-replies > details { padding: 8px 0; border-top: 1px solid var(--line); }
+#recorded-replies > details > summary { overflow-wrap: anywhere; }
+#recorded-replies p { white-space: pre-line; overflow-wrap: anywhere; margin: 6px 0; }
+#recorded-replies .evidence { margin-top: 4px; padding-top: 4px; border: 0; }
 footer { margin-top: 15px; color: var(--muted); font-size: 12px; }
 footer p { margin-top: 5px; }
 pre { margin: 8px 0 0; max-width: 85ch; white-space: pre-wrap; overflow-wrap: anywhere; }

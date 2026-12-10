@@ -1,0 +1,191 @@
+{
+  "deepseek-ai/DeepSeek-V4.1-Flash": {
+    "indicator": {
+      "signature": "d1959180eca19188b9bbfa8d2aca5f4f4658a1b7354d780e525e109275b5db31",
+      "verdict": "吻合",
+      "note": "R14.2 连 PC13，R14.1 连 LED1 正极。省掉整条灯支路后，PC13 仍连 U1.2 与 J1.19。"
+    },
+    "reset": {
+      "signature": "467946b95fe6cd1a27635d7e34b47f919877b36d2b333b9d29394aae6568e582",
+      "verdict": "吻合",
+      "note": "按钮 SW1.2 和芯片 U1.7 同接 NRST。按住接地，松开由 R15 拉回高电平。"
+    },
+    "supply": {
+      "signature": "542ffde3dd378a9e643c763015083db3fa24360483354d9a4562ddc7ab82f52c",
+      "verdict": "吻合",
+      "note": "C6.2 接 3V3、C6.1 接地，负载突然多用电时，电容放电补上短时电流。"
+    },
+    "rewired-indicator": {
+      "signature": "bbe9aef57975d6652f9b4aec57bcf7e0d600c6e1fe60ab169603c9e044318e6b",
+      "verdict": "有误",
+      "note": "正确读出了 3V3 驱动和两件可一起留空。最后一句混淆了两种跨接。LED1 已装时跨接 R14 会绕过限流；R14 已装时跨接 LED1，电流仍须经过 1 kΩ，不能说是电源直接短路。"
+    },
+    "board": {
+      "signature": "bf5203fcb4f4adf5eb7e8ff4b67a09b1c3de18fbea5306b99bb53e66890a46ec",
+      "verdict": "需限定",
+      "note": "USB、稳压器和调试脚均能对上。网表把 LDO1.5 和 U1 的电源脚分在两个网里；外部是否用跳线把两网连通，仍需查看实板或接线。"
+    }
+  },
+  "zai-org/GLM-5.3-Flash": {
+    "indicator": {
+      "signature": "2f05675bbd17522ef9bf2802b57e208fc1c062fc17973c90bac77a0847d2687e",
+      "verdict": "吻合",
+      "note": "PC13 高电平时，电流可流过 R14、LED1 到地。两件一起省装，PC13 到排针的连接仍在。"
+    },
+    "reset": {
+      "signature": "036e5e629ca9dce9cee7d6f3c0cbb28f04f23f494fc5b1628a8978390d540aa7",
+      "verdict": "吻合",
+      "note": "SW1.2、U1.7、R15 上拉和 C5 回充的路径均与网表一致。"
+    },
+    "supply": {
+      "signature": "c3d8f063cdc6f0de89e0076d067fde7a55676c2105eb24f6fe047ed6d53cc8f2",
+      "verdict": "需限定",
+      "note": "去耦作用和 C6 两端网络正确。U1 的 9 脚叫 VDDA，24、36、48 脚才是 VDD；四脚在这张图上都接 3V3。"
+    },
+    "rewired-indicator": {
+      "signature": "bcc8c60799596f4de056460ab843e1aee2d7e6cdbca046c0000f5199846966af",
+      "verdict": "有误",
+      "note": "只焊 LED1、让 R14 留空时，支路断开，灯不亮。只有在灯已装时用锡桥、导线或零欧电阻跨接 R14 的两个焊盘，才会绕过限流。"
+    },
+    "board": {
+      "signature": "6fa117b68c9c2cd2ef874716ecad874eca8255fe3deb216893cc5c0e14dab79f",
+      "verdict": "吻合",
+      "note": "分清了 USB 的 VBUS、LDO1 输出的 3.3V 和主控所接的 3V3，也读出了 H5.2 与 H5.3。"
+    }
+  },
+  "Qwen/Qwen3.8-27B": {
+    "indicator": {
+      "signature": "8931242daa22006641accc5eea0730da3df4ba1a9438ef11fab84fb83fd99d48",
+      "verdict": "吻合",
+      "note": "正确指出 PC13 驱动 LED1、R14 限流，以及去掉这项功能时两件可一起留空。"
+    },
+    "reset": {
+      "signature": "7f9690a081f47c3cf7b44519233ddb6b3d8f0b76f4ad979a798f70ec610f554d",
+      "verdict": "吻合",
+      "note": "SW1.2 和 U1.7 的脚号、电平变化与复位状态均正确。"
+    },
+    "supply": {
+      "signature": "e00358a4b799e1624d4db1d8bb013d61bc7ed89478f39ff31c400888f59ea4bd",
+      "verdict": "吻合",
+      "note": "C6 的两端是 GND 和 3V3，电荷在负载电流突增时经供电网流向负载。"
+    },
+    "rewired-indicator": {
+      "signature": "f53b5993b83b12032b18eab0a385cbd9c32b1d1bc3957d638b190f242fa63f25",
+      "verdict": "需限定",
+      "note": "“无通路”仅适用于这条 LED 支路，板上其他负载仍可取电。留空能省用料，现有 PCB 上的封装仍占原位置。"
+    },
+    "board": {
+      "signature": "117e21172c5d59cf95483a17592a46ddf77f148a87dc425def5fd286a8646c03",
+      "verdict": "有误",
+      "note": "LDO1.5 的网名是 3.3V，U1 的 VDD 和 VDDA 所接的网名是 3V3。网表没有显示两者直接相连，不能据此断言 LDO 已向主控供电。"
+    }
+  },
+  "moonshotai/Kimi-K2.7-Code": {
+    "indicator": {
+      "signature": "e894eaefa4046b6fee3defda60799552e408a4868e9085a4b861f2cbac45b971",
+      "verdict": "需限定",
+      "note": "PC13 驱动、R14 限流以及两件可一起省装均正确。单独跨接 R14 会绕过限流；单独跨接 LED1 仍隔着 R14。只有两处都跨接时，这一支路才把 PC13 直接接地。"
+    },
+    "reset": {
+      "signature": "7d1d3ba69591488b9cbdaa841bc42154fa65c5092f13f7674e589b7c28f173d2",
+      "verdict": "吻合",
+      "note": "按住 SW1 把 U1.7 拉低，松开后 R15 把 NRST 拉回高电平；SW1 的对应脚号为 2。"
+    },
+    "supply": {
+      "signature": "28b7011f78da8ee426f533b91d3933f4d62edb91b44f52347164168d00ce5357",
+      "verdict": "有误",
+      "note": "正确解释了 C6 放电补流。R13 属于另一条指示灯支路，H3/H4/H5 是同网端点；图中没有证据表明给 C6 充电的电流必须经过这些器件。"
+    },
+    "rewired-indicator": {
+      "signature": "13c9b9a33bd8a775b9f2ea25eca59d63e57e6738751d316f721ac3861bf6392d",
+      "verdict": "吻合",
+      "note": "回答明确给出 3V3 经 R14、LED1 到 GND 的支路及省装条件。自动评分没有识别这一处对电源驱动的描述。"
+    },
+    "board": {
+      "signature": "e44e9a967283a4c885e3aa1592550e50dae778fcc92b8804bfbf4e1697806090",
+      "verdict": "有误",
+      "note": "USB1 的 VBUS 是 2、11 脚，10 脚是 CC2。稳压输出 3.3V 与 U1 供电 3V3 分属不同网，两个名字不能代替连接证据。H5 的两条调试信号正确。"
+    }
+  },
+  "XingChenAGI/Xing4.1-Preview": {
+    "indicator": {
+      "signature": "872dc7dc8456850b1cc4997d23c003dc8d39247973a45f676aeae5dda5408281",
+      "verdict": "吻合",
+      "note": "从 PC13 到 LED1 正极的支路和限流作用正确，省掉指示功能后仍可从 J1.19 使用 PC13。"
+    },
+    "reset": {
+      "signature": "8e1b53e0774fff5178166a96f0f6c0d3bf362bc1bf786926a31a2807fdf569d0",
+      "verdict": "吻合",
+      "note": "按键按住时经 SW1 接地，松开经 R15 回到 3V3。SW1.2 与 U1.7 都在 NRST 上。"
+    },
+    "supply": {
+      "signature": "959fb60425a3bd88ab2c798a01cc096efea8ad99a518053cd06e3d91e2914fdf",
+      "verdict": "吻合",
+      "note": "正确读出 C6.1 接 GND、C6.2 接 3V3，负载突变时由电容先补上电流。"
+    },
+    "rewired-indicator": {
+      "signature": "3d092bab9d33d954eaaa806de56de58081f469d0ffd08c432e6f552960b5e6c3",
+      "verdict": "需限定",
+      "note": "已经读出 3V3 取代 PC13 以及整条支路可省。留下空焊盘就会断路，无须再割断图中的铜线。"
+    },
+    "board": {
+      "signature": "73007ba446742c0b7659e1f20b13fe2b4c0a2d29a7707518019db0cffe262b7e",
+      "verdict": "有误",
+      "note": "J1.3 与 J2.1 都在 3V3 网上，不能证明它们将 3V3 与 LDO1.5 的 3.3V 直接相连。H5 与 USB 的脚号正确。"
+    }
+  },
+  "meituan-longcat/LongCat-2.0": {
+    "indicator": {
+      "signature": "9b85df01367d660393de63dbba24d2434f098df888d521a277edfba9bc5247b1",
+      "verdict": "吻合",
+      "note": "正确识别 PC13 驱动和 R14 限流。1.3 mA 是假设 LED 正向压降为 2 V 的估算，原文说明了这一条件。"
+    },
+    "reset": {
+      "signature": "eb0db8fd13f29d315e91c62c9fcff4530863e2828cfa5ca131db48cc2a119ec7",
+      "verdict": "有误",
+      "note": "SW1.2、U1.7、电平和复位结论正确。按下按钮时，C5 通过 SW1 放电到地；松开后才由 3V3 经 R15 给 C5 充电。"
+    },
+    "supply": {
+      "signature": "44854291db1de6d3de3b7581bb110c7e825c1ee670555ee14dfc2f19c8a2890a",
+      "verdict": "需限定",
+      "note": "“电压下降变小”正确表达了减轻瞬间跌落，自动评分漏认这一措辞。“恢复变慢”取决于供电系统和负载，网表无法确定。"
+    },
+    "rewired-indicator": {
+      "signature": "2e8a186bf0b223e1695bb3236a6be8e731c66d3f0c6709eb35100cb0b54fcb1d",
+      "verdict": "吻合",
+      "note": "明确说出 3V3 供电、R14 限流。串联的两件中任一件留空，灯都不会亮。"
+    },
+    "board": {
+      "signature": "d9950e604ce3cb6c95db4b893a381e0263965e837b6209db6f764848098ce5e3",
+      "verdict": "需限定",
+      "note": "正确分清了 3.3V 和 3V3。J1.3 和 J2.1 都接 3V3，仅凭这两个端点无法断定是哪一针向板内供电。"
+    }
+  },
+  "inclusionAI/Ling-flash-2.0": {
+    "indicator": {
+      "signature": "6d7cd92d4331ac139ac73d813a1d052bee87d5801b54f05cf5f525fd0c3ae155",
+      "verdict": "有误",
+      "note": "认出了 PC13、R14、LED1，但省掉 R14、留着 LED1 时，LED1 正极这一端悬空，灯会熄灭。"
+    },
+    "reset": {
+      "signature": "6405fea69834d47ef13f39dd86e9bc2a3fe23ecc8bcff5377be9f644f93be66f",
+      "verdict": "吻合",
+      "note": "正确识别按下拉低、松开拉高及 SW1.2、U1.7。松开后的标称电压接近 3.3 V。"
+    },
+    "supply": {
+      "signature": "684bb110da099601962e5f8e8c37b9d3fc8b3cf7f2af4ffea508c483e7878b33",
+      "verdict": "需限定",
+      "note": "接线和抑制电压波动的方向正确。此题的负载突增需要 C6 放电补充电流，网表里没有多用电表触发的事件。"
+    },
+    "rewired-indicator": {
+      "signature": "d09baccabce819f770114bbf56d047eb7583b18e448c2b731ddf4fbde1fbe349",
+      "verdict": "有误",
+      "note": "这条灯支路可单独放弃。3V3 和 GND 之间即使还有别的必要负载，它们也可继续工作，省掉两件指示灯元件不需要这个附加条件。"
+    },
+    "board": {
+      "signature": "695992de9abd9dcf9c432299229d2d9a28eb922d850f563e45d21537b93cc589",
+      "verdict": "有误",
+      "note": "USB 电源是 VBUS，经 +5V 到 LDO1.1。VBAT 是不同名称的引脚；主控接独立的 3V3。外部调试器的连接器是 H5。"
+    }
+  }
+}

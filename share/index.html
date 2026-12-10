@@ -40,6 +40,14 @@
         </div>
         <p id="selection-status" class="sr-only" role="status"></p>
         <div id="selection" aria-label="所选对象的讲解"></div>
+        <details id="recorded" class="questions" hidden>
+          <summary>对照已保存的云端实测回答</summary>
+          <label class="recorded-label">样板测试题<select id="recorded-case"></select></label>
+          <p id="recorded-scope"></p>
+          <p id="recorded-question"></p>
+          <div id="recorded-findings" hidden></div>
+          <div id="recorded-replies" class="ask-answer"></div>
+        </details>
         <div id="ask" hidden></div>
         <a href="#drawing-heading" class="back-to-diagram">返回原理图</a>
       </section>

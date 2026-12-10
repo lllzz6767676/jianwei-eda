@@ -1,5 +1,6 @@
 import type { AnalysisContext } from './analysis';
 import type { View } from './reader';
+import { circuitFindings } from './answer-evidence';
 
 const bridge = 'http://127.0.0.1:4186';
 interface ModelChoice { id: string; label: string; service: string; local: boolean }
@@ -43,7 +44,8 @@ export function questionWidget(root: HTMLElement) {
     <small class="ask-scope"></small>
     <label>你的问题<textarea name="question" maxlength="480" rows="2" required placeholder="这颗元件有什么用？在什么条件下可以省装？"></textarea></label>
     <small class="ask-destination"></small><button type="submit" disabled>开始分析</button></form>
-    <p role="status" class="ask-status"></p><div class="ask-answer" aria-live="polite"></div></details>`;
+    <p role="status" class="ask-status"></p><div class="ask-answer" aria-live="polite"></div>
+    <section class="ask-evidence" hidden><h3>本机网表核对</h3><ul></ul></section></details>`;
   const form = root.querySelector('form')!;
   const field = (name: string) => form.elements.namedItem(name)!;
   const pair = field('pair') as HTMLInputElement;
@@ -55,6 +57,8 @@ export function questionWidget(root: HTMLElement) {
   const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
   const status = root.querySelector<HTMLElement>('.ask-status')!;
   const result = root.querySelector<HTMLElement>('.ask-answer')!;
+  const evidence = root.querySelector<HTMLElement>('.ask-evidence')!;
+  const evidenceList = evidence.querySelector('ul')!;
   const scopeNote = root.querySelector<HTMLElement>('.ask-scope')!;
   const destination = root.querySelector<HTMLElement>('.ask-destination')!;
   let snapshot: View['analysis'];
@@ -79,6 +83,8 @@ export function questionWidget(root: HTMLElement) {
     active?.abort();
     active = undefined;
     result.replaceChildren();
+    evidenceList.replaceChildren();
+    evidence.hidden = true;
     status.textContent = '';
     refresh();
   }
@@ -161,6 +167,9 @@ export function questionWidget(root: HTMLElement) {
     const asked = question.value.trim();
     if (!ctx || !asked || submit.disabled) return;
     clearAnswers();
+    const findings = circuitFindings(ctx);
+    evidenceList.replaceChildren(...findings.map(finding => node('li', finding)));
+    evidence.hidden = !findings.length;
     const pending = active = new AbortController();
     const choices = picked();
     const replies: Reply[] = [];

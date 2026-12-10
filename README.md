@@ -4,13 +4,13 @@
 
 **工具生态赛道 · #嘉立创EDA AI生态热身赛**
 
-v1.3.0 可以让两个模型独立分析同一份真实接线。提问范围可选当前元件、网络或整板。每份回答分别显示模型自己的解释，以及可以回到网表核对的引脚。跨厂商评测还会改动一根线，检查模型能否跟随设计变化。
+v1.3.1 可以让两个模型独立解读同一份接线。打开下方 HTML，点 R14，展开 **对照已保存的云端实测回答**。切到“改接到 3V3 的副本”，就能看到同样的问题只改一根线后，各模型怎样改判。转发这一个文件就能离线看到原图、回答、引脚和逐条复核意见。
 
-[打开可转发的离线 HTML](build/dist/STM32-原理图点读.html) · [安装 EDA 扩展](build/dist/schematic-reader_v1.3.0.eext) · [模型实测记录](competition/compatibility.md) · [目标验收表](competition/acceptance.md) · [演示与版本](competition/video.md)
+[打开可转发的离线 HTML](build/dist/STM32-原理图点读.html) · [安装 EDA 扩展](build/dist/schematic-reader_v1.3.1.eext) · [模型实测与逐题复核](competition/compatibility.md) · [目标验收表](competition/acceptance.md) · [演示视频](competition/video.md)
 
 ## 安装与点读
 
-1. 在嘉立创 EDA 专业版中，选择 **高级 → 扩展管理器 → 导入**，导入上方 v1.3.0 的 `.eext`，并在「已安装」确认已启用。
+1. 在嘉立创 EDA 专业版中，选择 **高级 → 扩展管理器 → 导入**，导入上方 v1.3.1 的 `.eext`，并在「已安装」确认已启用。
 2. 选择 **文件 → 打开工程**，打开 [STM32 文件夹工程](sample/cli-converted/stm32/stm32.eprj3)。保留 `stm32` 文件夹中的配套文件，然后在工程树双击原理图图页 **P1**。 [第三方原始工程](upstream/Hardware/ProPrj_stm32_2025-12-13.epro)
 3. 在原理图顶部菜单或 **高级 → 原理图点读** 中选择 **开启点读**。单击 R13 或 R14 的本体或位号，再单击 NRST 或 PA13/SWDIO 标签。入门模式可展开「对照图上的接线」查看说明用到的引脚。工程师模式可展开「连接依据」或「完整端点」。
 4. 可随时切换 **工程师、入门、双版同显**。切换后保留当前对象，扩展会保存阅读偏好。用窗口关闭按钮或扩展菜单 **关闭点读** 结束监听。
@@ -25,6 +25,8 @@ v1.3.0 可以让两个模型独立分析同一份真实接线。提问范围可�
 
 在 Windows 上安装 Node.js 22 或更高版本，双击 **启动云端问答.cmd**。第一次使用时，在窗口粘贴硅基流动国内站 API 密钥。输入会隐藏，并写入当前 Windows 用户的 `SILICONFLOW_API_KEY`。窗口随后显示供 EDA 和 HTML 使用的临时配对码。[云端启动器](启动云端问答.cmd) · [创建 API 密钥](https://cloud.siliconflow.cn/account/ak)
 
+更换密钥时，关闭旧的配对窗口，在项目根目录的 PowerShell 运行 `.\启动云端问答.cmd -ReplaceKey`，按提示隐藏输入新密钥。
+
 ```powershell
 npm ci
 npm run ai -- serve --provider siliconflow
@@ -35,6 +37,14 @@ npm run ai -- serve --provider siliconflow
 选择云端时，界面会显示目的域名及将发送的接线范围。发送内容包括问题、位号、型号或参数、网名、引脚和由连接计算的支路。报价单由本机读取，API 密钥只作为模型服务的鉴权请求头使用。大图的节选会注明范围。每份回答都能展开所引网络，两份回答下方还会显示共同引用的网络。遇到引用缺失、串联灯与电阻的明显接线冲突或格式错误时，服务至多请同一模型重新分析一次，仍有疑点会在回答前标出。
 
 [云端、自建和本地模型配置](competition/models.md) · [逐模型实测结果与完整记录](competition/compatibility.md)
+
+### 同一道题，各模型答得有多像
+
+2026 年 12 月 10 日用硅基流动国内站实测八家开发方。其中 DeepSeek V4.1 Flash、Qwen3.8-27B、GLM-5.3-Flash、Kimi K2.7 Code、Xing4.1 Preview、LongCat 2.0 是本轮主测，另测 Ling-flash-2.0 和 Seed-OSS-36B-Instruct。七款模型答齐五题，共取得 35 份正文。Seed 五题经重试仍无可读正文。
+
+七款有正文的模型都认出了原图由 PC13 驱动 LED1，改接后由 3V3 供电，也都找对了复位按钮和芯片脚号。后续推断出现分歧。例如 GLM 认出了改线后的电源灯，却误称只焊灯、让串联电阻留空会使灯过流。图上两个空焊盘之间没有导体，实际结果是灯不亮。整板题还有模型把标作 `3.3V` 和 `3V3` 的两条网误说成直接相通。
+
+五题的事实和引用均通过自动评分的是 DeepSeek V4.1 Flash，其改线回答还有一句超出接线证据的跨接推断。分享页保留模型原文，在旁边给出逐条复核和图上引脚。动态问答也会根据当前网表提示串联支路、电容或同电压不同网名的对应关系。[五题评分和逐条复核](competition/compatibility.md#对照接线复核模型原文) · [第一轮暴露的问题](competition/history/cloud-v1.3.0/README.md)
 
 ## 三个可直接复现的案例
 
@@ -91,7 +101,7 @@ node scripts/export-sample.cjs --out build/model-runs/eda-live.json
 npm run examples -- --netlist build/model-runs/eda-live.json
 ```
 
-运行 `node scripts/check-browser.cjs` 可用 Edge 验证桌面点击、键盘和 390 像素宽的触摸界面。脚本会在断网条件下逐一点击全部 87 个图元。其他 Chromium 浏览器可通过 `READER_BROWSER` 指定可执行文件位置。
+运行 `node scripts/check-browser.cjs --require-records` 可用 Edge 验证正式 HTML。脚本会在断网条件下点击全部 87 个图元，逐份比对实测原文和引用，并切换桌面、键盘和 390 像素宽的触摸界面。其他 Chromium 浏览器可通过 `READER_BROWSER` 指定可执行文件位置。
 
 ### 当前验证记录
 

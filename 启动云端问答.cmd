@@ -5,7 +5,7 @@ if not exist "node_modules\esbuild\package.json" (
   call npm ci
   if errorlevel 1 goto failed
 )
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0scripts\cloud-service.ps1"
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0scripts\cloud-service.ps1" %*
 if errorlevel 1 goto failed
 exit /b 0
 :failed

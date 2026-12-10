@@ -1,6 +1,7 @@
 const { readdir, readFile, writeFile } = require('node:fs/promises');
 const path = require('node:path');
 const { createHash } = require('node:crypto');
+const { reviewSection } = require('./review.cjs');
 const { loadEvaluationInputs, auditRun } = require('./evaluate.cjs');
 const cloudModels = require('../model/cloud-models.json');
 const vendors = require('../model/vendors.json');
@@ -127,6 +128,7 @@ function details(row) {
   const opposite = row.facts.contradictions.filter(claim => claim.detected).map(claim => claim.claim);
   const uncited = row.sources.coverage.filter(source => !source.pass).map(source => source.expected);
   if (missing.length) issues.push('缺少事实（' + missing.join('、') + '）');
+  if (row.facts.connectionWarnings?.length) issues.push('接线复核（' + row.facts.connectionWarnings.join('、') + '）');
   if (opposite.length) issues.push('相反说法（' + opposite.join('、') + '）');
   if (uncited.length) issues.push('引用未覆盖（' + uncited.join('、') + '）');
   if (row.sources.invalid.length) issues.push('未知引用（' + row.sources.invalid.join('、') + '）');
@@ -204,6 +206,7 @@ async function historicalSection() {
   return ['## 历史记录', '',
     '早期本地试验保留当时的 JSON 和评分。v1.2 分类实测另用三道题统计模型选对点读栏目，所列数字适用于当时的分类测试。', '',
     ...(rows.length ? [...table(['开发方', '模型和原文', '用途'], rows), ''] : []),
+    '[v1.3.0 首轮云端实测、失败原文和装配复核](history/cloud-v1.3.0/README.md)', '',
     '[v1.2 分类实测表](compatibility-v1.2.md)', ''];
 }
 
@@ -215,7 +218,9 @@ async function main(argv = process.argv.slice(2)) {
   ]);
   const lines = ['# v' + release + ' 原理图独立解读实测', '',
     '每个模型使用同一份公开 STM32 宿主网表及同一组中文问题。改线题只在内存副本里把 R14 的 2 脚从 PC13 接到 3V3。评分程序根据模型最终原文逐条核对事实，再验证引用编号与关键端点。', '',
+    '[查看逐题原文复核、错在哪里及图上依据](#对照接线复核模型原文)', '',
     ...modelSection('云端 API 实测', cloud, inputs.scenarios),
+    ...reviewSection(latestPerModel(cloud), inputs.scenarios, titles, table),
     ...modelSection('本地独立解读实测', local, inputs.scenarios),
     ...history,
     '## 复核方式', '',
@@ -231,4 +236,4 @@ async function main(argv = process.argv.slice(2)) {
 }
 
 if (require.main === module) main().catch(error => { console.error(error.message); process.exitCode = 1; });
-module.exports = { main, latestPerModel, modelPairs, modelSection };
+module.exports = { main, loadRuns, latestPerModel, modelPairs, modelSection };

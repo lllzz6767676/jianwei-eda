@@ -5,6 +5,19 @@ const os = require('node:os');
 const path = require('node:path');
 const catalog = require('../model/cloud-models.json');
 const { auditRun, evaluateMain } = require('../scripts/evaluate.cjs');
+const { reviewFor } = require('../scripts/review.cjs');
+
+test('复核意见只随同一份回答、网表上下文和引用交付', () => {
+  const { createHash } = require('node:crypto');
+  const row = { id: 'case', contextSha256: 'original-netlist-context', answer: '只焊灯而将它串联的电阻留空时，灯熄灭。', citations: ['N1'] };
+  const signature = createHash('sha256').update(JSON.stringify([row.contextSha256, row.answer, row.citations])).digest('hex');
+  const notes = { Demo: { case: { signature, verdict: '吻合', note: '两个空焊盘之间没有导体。' } } };
+  assert.equal(reviewFor('Demo', row, notes).verdict, '吻合');
+  for (const edit of [{ contextSha256: 'different-netlist' }, { answer: row.answer + '新回答。' }, { citations: ['N2'] }]) {
+    assert.equal(reviewFor('Demo', { ...row, ...edit }, notes), undefined);
+  }
+  assert.equal(reviewFor('Other', row, notes), undefined);
+});
 
 const configuredModel = catalog[0];
 const key = 'sk-local-test-only-should-never-be-written';

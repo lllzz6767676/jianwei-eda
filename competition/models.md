@@ -74,8 +74,15 @@ npm run ai -- serve --provider siliconflow --model 'deepseek-ai/DeepSeek-V4.1-Fl
 | 阿里巴巴通义千问 | `Qwen/Qwen3.8-27B` | 平台标注发布日期 2026-08-14。 [模型卡](https://www.siliconflow.cn/models/Qwen%2FQwen3.8-27B) |
 | 月之暗面 | `moonshotai/Kimi-K2.7-Code` | 平台标注发布日期 2026-06-12。 [模型卡](https://www.siliconflow.cn/models/moonshotai%2FKimi-K2.7-Code) |
 | 美团 | `meituan-longcat/LongCat-2.0` | 平台标注发布日期 2026-06-30。 [模型卡](https://www.siliconflow.cn/models/meituan-longcat%2FLongCat-2.0) |
+| 中国电信人工智能研究院 | `XingChenAGI/Xing4.1-Preview` | 本次接口返回了 Preview 别名，详细权重修订未披露。[模型卡](https://www.siliconflow.cn/models/XingChenAGI%2FXing4.1-Preview) |
+| 蚂蚁集团 | `inclusionAI/Ling-flash-2.0` | 作为额外开发方进行同题补测。[开发方模型卡](https://huggingface.co/inclusionAI/Ling-flash-2.0) |
+| 字节跳动 Seed | `ByteDance-Seed/Seed-OSS-36B-Instruct` | 本轮五题均收到 API 响应，但两次尝试后仍缺少可读正文。[开发方模型卡](https://huggingface.co/ByteDance-Seed/Seed-OSS-36B-Instruct) |
 
 云端报告分别填写模型开发方、平台、实际请求及返回的模型 ID。平台公布了实际部署的具体版本时，可以将该版本和公告链接记录为复核依据。账号只返回模型 ID 时，保留当时的 ID 和时间，精确部署修订待平台确认。
+
+本轮从账户目录读到 58 个对话模型标识，其中包括不同规格、别名、翻译和专用模型。实际提交同一组五题的只有八款。硅基流动请求使用 `temperature=0`、`max_tokens=4096`、`enable_thinking=false`、JSON 输出和 240 秒超时。若服务明确拒绝一个可选参数，程序可省去该参数再试一次。回答格式错误、无正文或明显接线冲突也最多复答一次，最终原文和缺失都会记录。[硅基流动 API 参数](https://api-docs.siliconflow.cn/docs/api/chat-completions-post) · [五题的模型原文](compatibility.md)
+
+本轮正式评测按每次请求（含重试）的 API 用量相加，共 48 次，输入 62,993 token，输出 10,998 token。这里的统计覆盖本目录八份报告，首轮开发试跑和视频中的现场请求另计。实际扣款以平台账单为准。
 
 ## 复现真实分析评测
 

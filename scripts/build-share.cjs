@@ -30,6 +30,26 @@ async function buildAnalysisData(components, nets) {
   return { board: core.makeAnalysisContext(host, 'board'), objects };
 }
 
+async function readRecordedAnswers() {
+  const { loadEvaluationInputs } = require('./evaluate.cjs');
+  const { loadRuns, latestPerModel } = require('./matrix.cjs');
+  const { reviewFor } = require('./review.cjs');
+  const core = await require('./model.cjs').loadCore();
+  const inputs = await loadEvaluationInputs(core);
+  const runs = latestPerModel(await loadRuns('cloud-runs', inputs));
+  if (!runs.length) return [];
+  return inputs.scenarios.map(({ scenario, context }, i) => ({
+    id: scenario.id, target: scenario.selector || '', question: scenario.question, change: scenario.change, nets: context.nets,
+    findings: core.circuitFindings(context),
+    replies: runs.map(({ run }) => {
+      const row = run.cases[i];
+      return { model: run.model, service: run.provider === 'siliconflow' ? '硅基流动' : new URL(run.serviceBase).hostname,
+        date: new Date(run.finishedAt).toLocaleDateString('sv-SE', { timeZone: 'Asia/Shanghai' }),
+        answer: row.answer, error: row.error, citations: row.citations || [], warnings: row.warnings || [], review: reviewFor(run.model, row) };
+    }),
+  }));
+}
+
 async function build() {
   await mkdir(intermediate, { recursive: true });
   const generator = spawnSync(process.env.READER_PYTHON || 'python', ['scripts/share-geometry.py'], { cwd: root, stdio: 'inherit' });
@@ -65,8 +85,8 @@ async function build() {
     }
   }
   const artwork = `data:image/svg+xml;base64,${drawing.toString('base64')}`;
-  const analysis = await buildAnalysisData(components, nets);
-  const data = JSON.stringify({ components, nets, geometry, artwork, analysis }).replaceAll('<', '\\u003c');
+  const [analysis, recorded] = await Promise.all([buildAnalysisData(components, nets), readRecordedAnswers()]);
+  const data = JSON.stringify({ components, nets, geometry, artwork, analysis, recorded }).replaceAll('<', '\\u003c');
   const pluginLicense = await readFile(path.join(root, 'LICENSE'), 'utf8');
   const script = bundle.outputFiles[0].text.replace(/<\/script/gi, '<\\/script');
   const html = template.replace('/* SHARE_CSS */', () => styles + '\n' + questionStyles)

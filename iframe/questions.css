@@ -16,3 +16,6 @@
 .ask-answer article p { white-space: pre-line; line-height: 1.55; margin: 5px 0; }
 .ask-answer details { font-size: .9em; }
 .ask-warning { border-left: 3px solid #b56720; padding-left: 8px; }
+.ask-evidence { margin-top: 10px; padding: 9px 0; border-top: 1px solid var(--line); font-size: .9em; overflow-wrap: anywhere; }
+.ask-evidence h3 { margin: 0; font-size: 1em; }
+.ask-evidence ul { margin: 5px 0 0; padding-inline-start: 20px; }

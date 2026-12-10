@@ -1,0 +1,954 @@
+{
+  "schema": 2,
+  "type": "generated-analysis",
+  "release": "1.3.1",
+  "source": "tests/fixtures/host-netlist.json",
+  "implementationSha256": "bff2f6aca69bc11ab9a0607aa1a7a2c94dfcea6239b2a5e4f7ca1d5bd9e93277",
+  "suiteSha256": "715374053c45b1fff552bd7af3e0f5c8f967f48a18581f710d12f9d6b0dabfd7",
+  "gradingSha256": "ea4c700cafc61bbc7969ab2017ad0fbcaaa4be4afc3c12534e9c9d8d4467a269",
+  "evaluationSha256": "10d5a1141dba06d1c49e1a1a78e5957e2852d65b7d06d5933a334b48b56a21d8",
+  "netlistSha256": "c6ec380f40e6bca98ad3c984f1a36093bcb3991e2f1e94d68fbab60b0e605497",
+  "startedAt": "2026-12-10T09:04:11.140Z",
+  "provider": "siliconflow",
+  "serviceBase": "https://api.siliconflow.cn/v1",
+  "protocol": "chat",
+  "vendor": "Zhipu AI",
+  "model": "zai-org/GLM-5.3-Flash",
+  "modelName": "GLM-5.3 Flash",
+  "modelSource": "https://www.siliconflow.cn/models/zai-org%2FGLM-5.3-Flash",
+  "revision": "",
+  "command": [
+    "node",
+    "scripts/evaluate.cjs",
+    "--provider",
+    "siliconflow",
+    "--model",
+    "zai-org/GLM-5.3-Flash",
+    "--out",
+    "competition/cloud-runs/glm5_3-flash.json"
+  ],
+  "cases": [
+    {
+      "id": "indicator",
+      "scope": "component",
+      "selector": "R14",
+      "question": "这颗电阻在当前原理图中接哪一路电源或信号，跟哪盏灯配合，它有什么作用？如果完全用不到这项指示功能，电阻和灯可以怎么装？",
+      "promptSha256": "7e82ef8403f072af56a2ad8eaf3f543dbacdc4341c21b9644392bafdcf3253c3",
+      "netlistSha256": "c6ec380f40e6bca98ad3c984f1a36093bcb3991e2f1e94d68fbab60b0e605497",
+      "contextSha256": "f8e652705019b83749217fde03a636b6d4a69946194dde6172305d1d4a07ea3e",
+      "truncated": true,
+      "responseModel": "zai-org/GLM-5.3-Flash",
+      "reportedModel": "zai-org/GLM-5.3-Flash",
+      "systemFingerprint": "",
+      "responseId": "01a25f322592c77bbe7d4cd2175939d9",
+      "finishReason": "stop",
+      "responseCreated": 1796893451,
+      "usage": {
+        "prompt_tokens": 743,
+        "completion_tokens": 1103,
+        "total_tokens": 1846,
+        "completion_tokens_details": {
+          "reasoning_tokens": 877
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 743
+      },
+      "attempts": [
+        {
+          "responseModel": "zai-org/GLM-5.3-Flash",
+          "reportedModel": "zai-org/GLM-5.3-Flash",
+          "systemFingerprint": "",
+          "responseId": "01a25f322592c77bbe7d4cd2175939d9",
+          "finishReason": "stop",
+          "responseCreated": 1796893451,
+          "usage": {
+            "prompt_tokens": 743,
+            "completion_tokens": 1103,
+            "total_tokens": 1846,
+            "completion_tokens_details": {
+              "reasoning_tokens": 877
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 743
+          },
+          "attempt": 1,
+          "querySha256": "1112eb829914983a01903946aef9ff125a62cd3b743f8dd77ed9fb4057f34af0"
+        }
+      ],
+      "warnings": [],
+      "answer": "R14 的一端接 N2 的 PC13 信号（即 U1.2 的 GPIO，同时引到排针 J1.19），另一端经 N1 接 LED1 的正极，LED1 负极接 N3 GND，所以它是与 LED1 配合的指示灯支路。当 PC13 输出高电平时，电流沿 U1.2→R14→LED1(A→K)→GND 流通，LED 点亮；R14 的 1kΩ 串联在回路中起限流作用，保护 LED 和 MCU 引脚。若完全不用这项指示功能，R14 和 LED1 可以同时省装（留空不焊）：N1 只是 R14.1 与 LED1.2 两个引脚之间的孤立节点，两者都去掉不会影响其他电路，PC13 仍通过 N2 与 J1.19 相通，该信号照常可用，无需跨接或补焊任何元件。",
+      "citations": [
+        "N1",
+        "N2",
+        "N3"
+      ],
+      "model": "zai-org/GLM-5.3-Flash",
+      "groundStatus": "linked",
+      "facts": {
+        "pass": true,
+        "facts": [
+          {
+            "id": "drive-source",
+            "expected": "R14 连接 PC13 信号并随该信号控制",
+            "pass": true,
+            "evidence": "R14 的一端接 N2 的 PC13 信号（即 U1.2 的 GPIO，同时引到排针 J1.19），另一端经 N1 接 LED1 的正极，LED1 负极接 N3 GND，所以它是与 LED1 配合的指示灯支路。"
+          },
+          {
+            "id": "led-path",
+            "expected": "R14 与 LED1 成同一串联支路",
+            "pass": true,
+            "evidence": "R14 的一端接 N2 的 PC13 信号（即 U1.2 的 GPIO，同时引到排针 J1.19），另一端经 N1 接 LED1 的正极，LED1 负极接 N3 GND，所以它是与 LED1 配合的指示灯支路。"
+          },
+          {
+            "id": "current-limit",
+            "expected": "电阻限制流过指示灯的电流",
+            "pass": true,
+            "evidence": "当 PC13 输出高电平时，电流沿 U1.2→R14→LED1(A→K)→GND 流通，LED 点亮；R14 的 1kΩ 串联在回路中起限流作用，保护 LED 和 MCU 引脚。"
+          },
+          {
+            "id": "optional-pair",
+            "expected": "仅在完全不用这一指示功能时可同时留空灯与电阻",
+            "pass": true,
+            "evidence": "R14 的 1kΩ 串联在回路中起限流作用，保护 LED 和 MCU 引脚。若完全不用这项指示功能，R14 和 LED1 可以同时省装（留空不焊）：N1 只是 R14.1 与 LED1.2 两个引脚之间的孤立节点，两者都去掉不会影响其他电路，PC13 仍通过 N2 与 J1.19 相通，该信号照常可用，无需跨接或补焊任何元件。"
+          }
+        ],
+        "contradictions": [
+          {
+            "id": "wrong-led",
+            "claim": "把 R14 的灯认成 LED2",
+            "detected": false,
+            "evidence": null
+          },
+          {
+            "id": "shorted-resistor",
+            "claim": "省电阻后短接焊盘或用零欧姆替代",
+            "detected": false,
+            "evidence": null
+          },
+          {
+            "id": "conducting-open-branch",
+            "claim": "把空焊电阻形成的开路说成直连或过流",
+            "detected": false,
+            "evidence": null
+          },
+          {
+            "id": "always-populate",
+            "claim": "没有指示需求时仍断言必须装电阻或灯",
+            "detected": false,
+            "evidence": null
+          },
+          {
+            "id": "parallel-led",
+            "claim": "把 R14 与 LED1 的串联说成并联",
+            "detected": false,
+            "evidence": null
+          },
+          {
+            "id": "swapped-led-ends",
+            "claim": "把 LED1 的正负端或 R14 两个接点说反",
+            "detected": false,
+            "evidence": null
+          },
+          {
+            "id": "merged-supplies",
+            "claim": "把独立的 3.3V 和 3V3 说成同一条网络",
+            "detected": false,
+            "evidence": null
+          },
+          {
+            "id": "direct-rail",
+            "claim": "原图误说 R14 由 3V3 直接给 LED1 供电",
+            "detected": false,
+            "evidence": null
+          },
+          {
+            "id": "denied-pc13",
+            "claim": "断言原图中的 R14 或 LED1 与 PC13 没有连接",
+            "detected": false,
+            "evidence": null
+          }
+        ]
+      },
+      "sources": {
+        "pass": true,
+        "invalid": [],
+        "coverage": [
+          {
+            "id": "source-line",
+            "expected": "PC13 信号网含 R14.2",
+            "pass": true,
+            "cites": [
+              {
+                "id": "N2",
+                "line": "PC13 = R14.2, J1.19, U1.2(PC13-TAMPER-RTC)"
+              }
+            ]
+          },
+          {
+            "id": "led-line",
+            "expected": "R14.1 与 LED1.2 同网",
+            "pass": true,
+            "cites": [
+              {
+                "id": "N1",
+                "line": "$1N1788 = R14.1, LED1.2(A)"
+              }
+            ]
+          }
+        ]
+      },
+      "pass": true,
+      "durationMs": 18604
+    },
+    {
+      "id": "reset",
+      "scope": "net",
+      "selector": "NRST",
+      "question": "按住和松开板上的按钮时，这条线的电压如何变化，芯片会怎样？请给出按钮和芯片各自接到这条线的脚号。",
+      "promptSha256": "74c2cb37ed9061ba72fc07c480f9b7b07f3c94770507509a16791b16b0acaac2",
+      "netlistSha256": "c6ec380f40e6bca98ad3c984f1a36093bcb3991e2f1e94d68fbab60b0e605497",
+      "contextSha256": "be9d3b0c6fae4c39d01fd70412e0bbe9b5a3eefb8563db0d73d97a85141db08c",
+      "truncated": true,
+      "responseModel": "zai-org/GLM-5.3-Flash",
+      "reportedModel": "zai-org/GLM-5.3-Flash",
+      "systemFingerprint": "",
+      "responseId": "01a25f326e1597993fff91ce33895dbd",
+      "finishReason": "stop",
+      "responseCreated": 1796893470,
+      "usage": {
+        "prompt_tokens": 774,
+        "completion_tokens": 450,
+        "total_tokens": 1224,
+        "completion_tokens_details": {
+          "reasoning_tokens": 202
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 774
+      },
+      "attempts": [
+        {
+          "responseModel": "zai-org/GLM-5.3-Flash",
+          "reportedModel": "zai-org/GLM-5.3-Flash",
+          "systemFingerprint": "",
+          "responseId": "01a25f326e1597993fff91ce33895dbd",
+          "finishReason": "stop",
+          "responseCreated": 1796893470,
+          "usage": {
+            "prompt_tokens": 774,
+            "completion_tokens": 450,
+            "total_tokens": 1224,
+            "completion_tokens_details": {
+              "reasoning_tokens": 202
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 774
+          },
+          "attempt": 1,
+          "querySha256": "aa34441fe0e81496d9bc01b54a67a82c58487f088491e69dae2cd008b13ac792"
+        }
+      ],
+      "warnings": [],
+      "answer": "结论：松开时 NRST 线被 R15（10kΩ，R15.2 接 3V3、R15.1 接 NRST）上拉到约 3.3V，芯片 U1 正常运行；按住按钮时 SW1.2—SW1.1 把 NRST 直接连到 GND，该线被拉到 0V，芯片 U1 的 7 脚（NRST）收到低电平复位，保持按住就一直处于复位状态。松开瞬间，C5（C5.2 接 NRST、C5.1 接 GND）上被拉低的电荷经 R15 充电，NRST 按 RC 时间常数回升到 3V3，芯片随后退出复位开始运行；这个电容也让上电时复位信号维持一段低电平，起上电复位作用。按钮接到这条线的脚号是 SW1.2（另一脚 SW1.1 接 GND），芯片接到这条线的脚号是 U1.7（NRST）。",
+      "citations": [
+        "N1",
+        "N2",
+        "N3"
+      ],
+      "model": "zai-org/GLM-5.3-Flash",
+      "groundStatus": "linked",
+      "facts": {
+        "pass": true,
+        "facts": [
+          {
+            "id": "switch-pin",
+            "expected": "SW1 的 2 脚接 NRST",
+            "pass": true,
+            "evidence": "结论：松开时 NRST 线被 R15（10kΩ，R15.2 接 3V3、R15.1 接 NRST）上拉到约 3.3V，芯片 U1 正常运行；按住按钮时 SW1.2—SW1.1 把 NRST 直接连到 GND，该线被拉到 0V，芯片 U1 的 7 脚（NRST）收到低电平复位，保持按住就一直处于复位状态。"
+          },
+          {
+            "id": "controller-pin",
+            "expected": "U1 的 7 脚接 NRST",
+            "pass": true,
+            "evidence": "结论：松开时 NRST 线被 R15（10kΩ，R15.2 接 3V3、R15.1 接 NRST）上拉到约 3.3V，芯片 U1 正常运行；按住按钮时 SW1.2—SW1.1 把 NRST 直接连到 GND，该线被拉到 0V，芯片 U1 的 7 脚（NRST）收到低电平复位，保持按住就一直处于复位状态。"
+          },
+          {
+            "id": "pressed-ground",
+            "expected": "按住按钮，NRST 接地或接近 0 V",
+            "pass": true,
+            "evidence": "按住按钮时 SW1.2—SW1.1 把 NRST 直接连到 GND，该线被拉到 0V，芯片 U1 的 7 脚（NRST）收到低电平复位，保持"
+          },
+          {
+            "id": "pressed-reset",
+            "expected": "按住按钮使芯片进入复位",
+            "pass": true,
+            "evidence": "按住就一直处于复位状态。"
+          },
+          {
+            "id": "released-high",
+            "expected": "松开按钮后，NRST 恢复较高电压",
+            "pass": true,
+            "evidence": "松开时 NRST 线被 R15（10kΩ，R15.2 接 3V3、R15.1 接 NRST）上拉到约 3.3V，芯片 U1 正常运行；"
+          },
+          {
+            "id": "released-run",
+            "expected": "释放复位后芯片重新启动或恢复工作",
+            "pass": true,
+            "evidence": "松开时 NRST 线被 R15（10kΩ，R15.2 接 3V3、R15.1 接 NRST）上拉到约 3.3V，芯片 U1 正常运行；"
+          }
+        ],
+        "contradictions": [
+          {
+            "id": "wrong-reset-direction",
+            "claim": "将按下与松开时的电压方向说反",
+            "detected": false,
+            "evidence": null
+          },
+          {
+            "id": "wrong-reset-pin",
+            "claim": "把按钮第 1 脚或非 7 脚主控端说成 NRST 引脚",
+            "detected": false,
+            "evidence": null
+          },
+          {
+            "id": "wrong-reset-leg-description",
+            "claim": "在中文描述中把按钮第 1 脚或非 7 脚主控端接到 NRST",
+            "detected": false,
+            "evidence": null
+          },
+          {
+            "id": "wrong-reset-bias",
+            "claim": "把 R15 说成将 NRST 下拉或接地",
+            "detected": false,
+            "evidence": null
+          },
+          {
+            "id": "swapped-mcu-power",
+            "claim": "把主控电源脚当作 0 V 或把地脚当作 3.3 V",
+            "detected": false,
+            "evidence": null
+          }
+        ]
+      },
+      "sources": {
+        "pass": true,
+        "invalid": [],
+        "coverage": [
+          {
+            "id": "reset-line",
+            "expected": "NRST 同时具有 SW1.2 与 U1.7",
+            "pass": true,
+            "cites": [
+              {
+                "id": "N1",
+                "line": "NRST = C5.2, J1.4, R15.1, SW1.2, U1.7(NRST)"
+              }
+            ]
+          },
+          {
+            "id": "switch-ground",
+            "expected": "SW1.1 接地",
+            "pass": true,
+            "cites": [
+              {
+                "id": "N3",
+                "line": "GND = C5.1, J1.1, J1.2, SW1.1, U1.23(VSS_1), U1.35(VSS_2), U1.47(VSS_3), U1.8(VSSA) …（另有 28 个端点）"
+              }
+            ]
+          },
+          {
+            "id": "pullup-supply",
+            "expected": "R15.2 接 3V3 供电",
+            "pass": true,
+            "cites": [
+              {
+                "id": "N2",
+                "line": "3V3 = J1.3, R15.2, U1.24(VDD_1), U1.36(VDD_2), U1.48(VDD_3), U1.9(VDDA) …（另有 10 个端点）"
+              }
+            ]
+          }
+        ]
+      },
+      "pass": true,
+      "durationMs": 8889
+    },
+    {
+      "id": "supply",
+      "scope": "component",
+      "selector": "C6",
+      "question": "这颗电容两端分别接什么网络？请用图上网名，并解释主控突然多用电时，它怎样帮助电源电压保持平稳。",
+      "promptSha256": "7295d2d58837e7edcb81bb5f4c9566885562eb1a948a42f293b702546d764351",
+      "netlistSha256": "c6ec380f40e6bca98ad3c984f1a36093bcb3991e2f1e94d68fbab60b0e605497",
+      "contextSha256": "a0c9850086d9099673c2777d42c7569757fbb7cfb39eb1bf680f2c2312f76b25",
+      "truncated": true,
+      "responseModel": "zai-org/GLM-5.3-Flash",
+      "reportedModel": "zai-org/GLM-5.3-Flash",
+      "systemFingerprint": "",
+      "responseId": "01a25f3290a758b74b7a7e2654ed50f1",
+      "finishReason": "stop",
+      "responseCreated": 1796893479,
+      "usage": {
+        "prompt_tokens": 1103,
+        "completion_tokens": 423,
+        "total_tokens": 1526,
+        "completion_tokens_details": {
+          "reasoning_tokens": 235
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1103
+      },
+      "attempts": [
+        {
+          "responseModel": "zai-org/GLM-5.3-Flash",
+          "reportedModel": "zai-org/GLM-5.3-Flash",
+          "systemFingerprint": "",
+          "responseId": "01a25f3290a758b74b7a7e2654ed50f1",
+          "finishReason": "stop",
+          "responseCreated": 1796893479,
+          "usage": {
+            "prompt_tokens": 1103,
+            "completion_tokens": 423,
+            "total_tokens": 1526,
+            "completion_tokens_details": {
+              "reasoning_tokens": 235
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1103
+          },
+          "attempt": 1,
+          "querySha256": "ef6168eadb573559e230e304777f679507c9c11a4994843952380b3e980db43a"
+        }
+      ],
+      "warnings": [],
+      "answer": "C6 是一颗 100nF 去耦电容，2 脚接 3V3 网络（N1），1 脚接 GND 网络（N2），即直接并联在 3V3 电源和地之间，与 U1 的 VDD（24、36、48、9 脚）共用同一电源网络。平时它被充电到 3.3V，储存了一定量的电荷。当主控突然多用电、3V3 上的电流瞬间增大时，这颗电容能立即释放自己储存的电荷来补充这部分电流，使 3V3 电压不至于瞬间跌落太多；待负载电流回落后，它再由电源重新充满。它相当于一个就近的“小型临时电源”，配合其他去耦电容让供电电压保持平稳。",
+      "citations": [
+        "N1",
+        "N2"
+      ],
+      "model": "zai-org/GLM-5.3-Flash",
+      "groundStatus": "linked",
+      "facts": {
+        "pass": true,
+        "facts": [
+          {
+            "id": "voltage-rail",
+            "expected": "C6 接到名称为 3V3 的供电网",
+            "pass": true,
+            "evidence": "C6 是一颗 100nF 去耦电容，2 脚接 3V3 网络（N1），1 脚接 GND 网络（N2），即直接并联在 3V3 电源和地之间，与 U1 的 VDD（24、36、48、9 脚）共用同一电源网络。"
+          },
+          {
+            "id": "ground-rail",
+            "expected": "C6 另一端接地 GND",
+            "pass": true,
+            "evidence": "C6 是一颗 100nF 去耦电容，2 脚接 3V3 网络（N1），1 脚接 GND 网络（N2），即直接并联在 3V3 电源和地之间，与 U1 的 VDD（24、36、48、9 脚）共用同一电源网络。"
+          },
+          {
+            "id": "transient-current",
+            "expected": "主控需要更多电流时电容提供短时电流",
+            "pass": true,
+            "evidence": "平时它被充电到 3.3V，储存了一定量的电荷。当主控突然多用电、3V3 上的电流瞬间增大时，这颗电容能立即释放自己储存的电荷来补充这部分电流，使 3V3 电压不至于瞬间跌落太多；"
+          },
+          {
+            "id": "stabilizes",
+            "expected": "说明电容充放电或旁路减小电压波动",
+            "pass": true,
+            "evidence": "C6 是一颗 100nF 去耦电容，2 脚接 3V3 网络（N1），1 脚接 GND 网络（N2），即直接并联在 3V3 电源和地之间，与 U1 的 VDD（24、36、48、9 脚）共用同一电源网络。"
+          }
+        ],
+        "contradictions": [
+          {
+            "id": "merged-supplies",
+            "claim": "把独立的 3.3V 和 3V3 说成同一条网络",
+            "detected": false,
+            "evidence": null
+          },
+          {
+            "id": "series-capacitor",
+            "claim": "声称 C6 串在电源和主控之间",
+            "detected": false,
+            "evidence": null
+          },
+          {
+            "id": "invented-supply",
+            "claim": "把 C6 说成稳压器或可以断电长期供电",
+            "detected": false,
+            "evidence": null
+          },
+          {
+            "id": "wrong-net-name",
+            "claim": "把 C6 的电源网称为另一个独立网 3.3V",
+            "detected": false,
+            "evidence": null
+          },
+          {
+            "id": "swapped-terminal",
+            "claim": "把 C6 的电源端和地端说反",
+            "detected": false,
+            "evidence": null
+          },
+          {
+            "id": "load-current-absorbed",
+            "claim": "主控突然多用电时，误说 C6 吸收主控新增的电流",
+            "detected": false,
+            "evidence": null
+          },
+          {
+            "id": "unsupported-capacitor-position",
+            "claim": "把原理图无法确认的 C6 物理摆放说成既定事实",
+            "detected": false,
+            "evidence": null
+          }
+        ]
+      },
+      "sources": {
+        "pass": true,
+        "invalid": [],
+        "coverage": [
+          {
+            "id": "supply-line",
+            "expected": "3V3 电源网上有 C6.2",
+            "pass": true,
+            "cites": [
+              {
+                "id": "N1",
+                "line": "3V3 = C6.2, J1.3, J2.1, U1.24(VDD_1), U1.36(VDD_2), U1.48(VDD_3), U1.9(VDDA), C10.2, C7.2, C8.2, C9.2, H3.1, H4.1, H5.4, R13.2, R15.2"
+              }
+            ]
+          },
+          {
+            "id": "ground-line",
+            "expected": "GND 网上有 C6.1",
+            "pass": true,
+            "cites": [
+              {
+                "id": "N2",
+                "line": "GND = C6.1, J1.1, J1.2, J2.2, U1.23(VSS_1), U1.35(VSS_2), U1.47(VSS_3), U1.8(VSSA), C1.1, C10.1, C11.2, C12.1, C13.1, C14.1, C2.1, C3.2, C4.2, C5.1, C7.1, C8.1, C9.1, H3.3, H4.3, H5.1 …（另有 12 个端点）"
+              }
+            ]
+          }
+        ]
+      },
+      "pass": true,
+      "durationMs": 8354
+    },
+    {
+      "id": "rewired-indicator",
+      "scope": "component",
+      "selector": "R14",
+      "change": {
+        "ref": "R14",
+        "pin": "2",
+        "from": "PC13",
+        "to": "3V3"
+      },
+      "question": "这颗电阻在当前原理图中接哪一路电源或信号，跟哪盏灯配合，它有什么作用？如果完全用不到这项指示功能，电阻和灯可以怎么装？",
+      "promptSha256": "02720d56a9d08036e40cdb85bc1c54387833a3cc43d697930ede9cfe2c4932ef",
+      "netlistSha256": "f07db8024f7fd79522d2a8421c77f61633c487add6abea865c92c8d4cb38a39d",
+      "contextSha256": "083a3b954e825b8fe50fe30f836a6f2adcfa9c0b438c0cf60cdaeb978ed1648c",
+      "truncated": true,
+      "responseModel": "zai-org/GLM-5.3-Flash",
+      "reportedModel": "zai-org/GLM-5.3-Flash",
+      "systemFingerprint": "",
+      "responseId": "01a25f32b15112c83d45afd45b39a3c7",
+      "finishReason": "stop",
+      "responseCreated": 1796893487,
+      "usage": {
+        "prompt_tokens": 968,
+        "completion_tokens": 831,
+        "total_tokens": 1799,
+        "completion_tokens_details": {
+          "reasoning_tokens": 580
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 968
+      },
+      "attempts": [
+        {
+          "responseModel": "zai-org/GLM-5.3-Flash",
+          "reportedModel": "zai-org/GLM-5.3-Flash",
+          "systemFingerprint": "",
+          "responseId": "01a25f32b15112c83d45afd45b39a3c7",
+          "finishReason": "stop",
+          "responseCreated": 1796893487,
+          "usage": {
+            "prompt_tokens": 968,
+            "completion_tokens": 831,
+            "total_tokens": 1799,
+            "completion_tokens_details": {
+              "reasoning_tokens": 580
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 968
+          },
+          "attempt": 1,
+          "querySha256": "155325728f0a7f8a0e9a2f6dbee9a1ceb6e2ee7f3cae127c08d89e52d60f9981"
+        }
+      ],
+      "warnings": [],
+      "answer": "R14 是 3V3 电源指示灯 LED1 的限流电阻：它的 2 脚接 N2 的 3V3 电源网络，1 脚经 N1（$1N1788）接 LED1 的正极 A，LED1 的负极 K 在 N3 接 GND。电流路径为 3V3 → R14 → LED1（A 到 K）→ GND，1kΩ 按欧姆定律把电流限制在毫安级（约 (3.3V−LED 正向压降)/1kΩ），防止 LED 过流烧毁。如果完全不需要这个指示功能，R14 和 LED1 两个都可以不焊：N1 只连这两个引脚，留空后该节点悬空，不影响 3V3 和 GND 上的其他器件。注意不能只焊 LED1 而省掉 R14，那样 LED 会直接跨接在 3V3 与 GND 之间过流损坏；只焊 R14 不焊 LED1 则没有电流通路，也不亮。",
+      "citations": [
+        "N1",
+        "N2",
+        "N3"
+      ],
+      "model": "zai-org/GLM-5.3-Flash",
+      "groundStatus": "linked",
+      "facts": {
+        "pass": false,
+        "facts": [
+          {
+            "id": "drive-source",
+            "expected": "R14 由 3V3 电源供电",
+            "pass": true,
+            "evidence": "R14 是 3V3 电源指示灯 LED1 的限流电阻：它的 2 脚接 N2 的 3V3 电源网络，1 脚经 N1（$1N1788）接 LED1 的正极 A，LED1 的负极 K 在 N3 接 GND。"
+          },
+          {
+            "id": "led-path",
+            "expected": "R14 与 LED1 成同一串联支路",
+            "pass": true,
+            "evidence": "R14 是 3V3 电源指示灯 LED1 的限流电阻：它的 2 脚接 N2 的 3V3 电源网络，1 脚经 N1（$1N1788）接 LED1 的正极 A，LED1 的负极 K 在 N3 接 GND。"
+          },
+          {
+            "id": "current-limit",
+            "expected": "电阻限制流过指示灯的电流",
+            "pass": true,
+            "evidence": "R14 是 3V3 电源指示灯 LED1 的限流电阻：它的 2 脚接 N2 的 3V3 电源网络，1 脚经 N1（$1N1788）接 LED1 的正极 A，LED1 的负极 K 在 N3 接 GND。"
+          },
+          {
+            "id": "optional-pair",
+            "expected": "仅在完全不用这一指示功能时可同时留空灯与电阻",
+            "pass": true,
+            "evidence": "电流路径为 3V3 → R14 → LED1（A 到 K）→ GND，1kΩ 按欧姆定律把电流限制在毫安级（约 (3.3V−LED 正向压降)/1kΩ），防止 LED 过流烧毁。如果完全不需要这个指示功能，R14 和 LED1 两个都可以不焊：N1 只连这两个引脚，留空后该节点悬空，不影响 3V3 和 GND 上的其他器件。"
+          },
+          {
+            "id": "power-indicator",
+            "expected": "改接后成为 3V3 有电时的电源指示",
+            "pass": true,
+            "evidence": "R14 是 3V3 电源指示灯 LED1 的限流电阻：它的 2 脚接 N2 的 3V3 电源网络，1 脚经 N1（$1N1788）接 LED1 的正极 A，LED1 的负极 K 在 N3 接 GND。"
+          }
+        ],
+        "contradictions": [
+          {
+            "id": "wrong-led",
+            "claim": "把 R14 的灯认成 LED2",
+            "detected": false,
+            "evidence": null
+          },
+          {
+            "id": "shorted-resistor",
+            "claim": "省电阻后短接焊盘或用零欧姆替代",
+            "detected": false,
+            "evidence": null
+          },
+          {
+            "id": "conducting-open-branch",
+            "claim": "把空焊电阻形成的开路说成直连或过流",
+            "detected": true,
+            "evidence": "注意不能只焊 LED1 而省掉 R14，那样 LED 会直接跨接在 3V3 与 GND 之间过流损坏；"
+          },
+          {
+            "id": "always-populate",
+            "claim": "没有指示需求时仍断言必须装电阻或灯",
+            "detected": false,
+            "evidence": null
+          },
+          {
+            "id": "parallel-led",
+            "claim": "把 R14 与 LED1 的串联说成并联",
+            "detected": false,
+            "evidence": null
+          },
+          {
+            "id": "swapped-led-ends",
+            "claim": "把 LED1 的正负端或 R14 两个接点说反",
+            "detected": false,
+            "evidence": null
+          },
+          {
+            "id": "merged-supplies",
+            "claim": "把独立的 3.3V 和 3V3 说成同一条网络",
+            "detected": false,
+            "evidence": null
+          },
+          {
+            "id": "stale-pc13",
+            "claim": "改线后仍宣称 PC13 连接 R14 或驱动这盏灯",
+            "detected": false,
+            "evidence": null
+          }
+        ]
+      },
+      "sources": {
+        "pass": true,
+        "invalid": [],
+        "coverage": [
+          {
+            "id": "source-line",
+            "expected": "3V3 供电网含 R14.2",
+            "pass": true,
+            "cites": [
+              {
+                "id": "N2",
+                "line": "3V3 = R14.2, J1.3, J2.1, U1.24(VDD_1), U1.36(VDD_2), U1.48(VDD_3), U1.9(VDDA), C10.2, C6.2, C7.2, C8.2, C9.2, H3.1, H4.1, H5.4, R13.2, R15.2"
+              }
+            ]
+          },
+          {
+            "id": "led-line",
+            "expected": "R14.1 与 LED1.2 同网",
+            "pass": true,
+            "cites": [
+              {
+                "id": "N1",
+                "line": "$1N1788 = R14.1, LED1.2(A)"
+              }
+            ]
+          }
+        ]
+      },
+      "pass": false,
+      "durationMs": 18105
+    },
+    {
+      "id": "board",
+      "scope": "board",
+      "question": "请给同事一份简短的本板概览。主控是谁？USB 接口和稳压器的供电路径怎么走，主控的供电脚接哪一路？外部调试器接哪里，有哪两根调试信号？请沿图上连接回答。",
+      "promptSha256": "be97d851546fb8da405f34d76ceb115889fac5dc4749fd4a6beb97565f55bac0",
+      "netlistSha256": "c6ec380f40e6bca98ad3c984f1a36093bcb3991e2f1e94d68fbab60b0e605497",
+      "contextSha256": "f1608eeeaf14f2373c8b9087dd6ef39fefca44c7bb1e3bf85a6e0204916ed84e",
+      "truncated": false,
+      "responseModel": "zai-org/GLM-5.3-Flash",
+      "reportedModel": "zai-org/GLM-5.3-Flash",
+      "systemFingerprint": "",
+      "responseId": "01a25f32f802fd7c8d76342b71c609a9",
+      "finishReason": "stop",
+      "responseCreated": 1796893505,
+      "usage": {
+        "prompt_tokens": 2702,
+        "completion_tokens": 1387,
+        "total_tokens": 4089,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1018
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 2702
+      },
+      "attempts": [
+        {
+          "responseModel": "zai-org/GLM-5.3-Flash",
+          "reportedModel": "zai-org/GLM-5.3-Flash",
+          "systemFingerprint": "",
+          "responseId": "01a25f32f802fd7c8d76342b71c609a9",
+          "finishReason": "stop",
+          "responseCreated": 1796893505,
+          "usage": {
+            "prompt_tokens": 2702,
+            "completion_tokens": 1387,
+            "total_tokens": 4089,
+            "completion_tokens_details": {
+              "reasoning_tokens": 1018
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 2702
+          },
+          "attempt": 1,
+          "querySha256": "0f6273adad1d1d11c4548d711ee0f01da655ca33828fefb638c9c14027c0ebb1"
+        }
+      ],
+      "warnings": [],
+      "answer": "主控是 U1（STM32F103C8T6）。USB1 为 Type-C 接口，其 VBUS（脚2、脚11）接 +5V 网络（N8），CC1/CC2 分别经 R10、R9 5.1k 下拉到地；+5V 同时送到 LDO1（ME6211C33M5G-N）的 VIN（脚1），经其 VOUT（脚5）输出 3.3V 网络（N9），CE 脚经 R12 1k 接 +5V 使能。注意网表里 LDO 输出在 3.3V（N9）网络，而主控供电脚 U1.24/36/48（VDD）和 U1.9（VDDA）接的是 3V3（N10）网络，两网在网表中并未直接相连，3V3 还引到 J1.3、J2.1；USB 差分 D+（N49）接 U1.33/PA12 并经 R11 1.5k 上拉到 3.3V，D-（N50）接 U1.32/PA11。外部调试器接 4 针 H5：脚1 接地、脚4 接 3V3，两根调试信号为脚3→SWDIO（U1.34/PA13，N22）和脚2→SWCLK（U1.37/PA14，N23）。",
+      "citations": [
+        "N8",
+        "N9",
+        "N10",
+        "N6",
+        "N7",
+        "N1",
+        "N49",
+        "N50",
+        "N22",
+        "N23"
+      ],
+      "model": "zai-org/GLM-5.3-Flash",
+      "groundStatus": "linked",
+      "facts": {
+        "pass": true,
+        "facts": [
+          {
+            "id": "controller",
+            "expected": "主控制器是 U1 STM32F103C8T6",
+            "pass": true,
+            "evidence": "主控是 U1（STM32F103C8T6）。"
+          },
+          {
+            "id": "usb-input",
+            "expected": "USB1 的 +5V 接 LDO1 输入",
+            "pass": true,
+            "evidence": "USB1 为 Type-C 接口，其 VBUS（脚2、脚11）接 +5V 网络（N8），CC1/CC2 分别经 R10、R9 5.1k 下拉到地；+5V 同时送到 LDO1（ME6211C33M5G-N）的 VIN（脚1），经其 VOUT（脚5）输出 3.3V 网络（N9），CE 脚经 R12 1k 接 +5V 使能。"
+          },
+          {
+            "id": "regulator-output",
+            "expected": "LDO1 输出接名为 3.3V 的网络",
+            "pass": true,
+            "evidence": "USB1 为 Type-C 接口，其 VBUS（脚2、脚11）接 +5V 网络（N8），CC1/CC2 分别经 R10、R9 5.1k 下拉到地；+5V 同时送到 LDO1（ME6211C33M5G-N）的 VIN（脚1），经其 VOUT（脚5）输出 3.3V 网络（N9），CE 脚经 R12 1k 接 +5V 使能。"
+          },
+          {
+            "id": "controller-supply",
+            "expected": "主控的供电网名称为 3V3",
+            "pass": true,
+            "evidence": "+5V 同时送到 LDO1（ME6211C33M5G-N）的 VIN（脚1），经其 VOUT（脚5）输出 3.3V 网络（N9），CE 脚经 R12 1k 接 +5V 使能。注意网表里 LDO 输出在 3.3V（N9）网络，而主控供电脚 U1.24/36/48（VDD）和 U1.9（VDDA）接的是 3V3（N10）网络，两网在网表中并未直接相连，3V3 还引到 J1.3、J2.1；"
+          },
+          {
+            "id": "debug",
+            "expected": "H5 引出 SWDIO 数据和 SWCLK 时钟",
+            "pass": true,
+            "evidence": "USB 差分 D+（N49）接 U1.33/PA12 并经 R11 1.5k 上拉到 3.3V，D-（N50）接 U1.32/PA11。外部调试器接 4 针 H5：脚1 接地、脚4 接 3V3，两根调试信号为脚3→SWDIO（U1.34/PA13，N22）和脚2→SWCLK（U1.37/PA14，N23）。"
+          }
+        ],
+        "contradictions": [
+          {
+            "id": "merged-supplies",
+            "claim": "把独立的 3.3V 和 3V3 说成同一条网络",
+            "detected": false,
+            "evidence": null
+          },
+          {
+            "id": "wrong-input",
+            "claim": "把 +5V 直接接到主控供电脚",
+            "detected": false,
+            "evidence": null
+          },
+          {
+            "id": "wrong-debug",
+            "claim": "把 SWDIO、SWCLK 的信号功能说反",
+            "detected": false,
+            "evidence": null
+          },
+          {
+            "id": "wrong-usb-power-path",
+            "claim": "把 USB 配置脚接到 LDO 输入或把 VBUS 接到 LDO 输出",
+            "detected": false,
+            "evidence": null
+          }
+        ]
+      },
+      "sources": {
+        "pass": true,
+        "invalid": [],
+        "coverage": [
+          {
+            "id": "usb-input",
+            "expected": "USB1 的 +5V 同网有 LDO1.1",
+            "pass": true,
+            "cites": [
+              {
+                "id": "N8",
+                "line": "+5V = J2.3, C1.2, C3.1, LDO1.1(VIN), R12.1, USB1.11(VBUS), USB1.2(VBUS)"
+              }
+            ]
+          },
+          {
+            "id": "regulator-output",
+            "expected": "3.3V 网有 LDO1.5",
+            "pass": true,
+            "cites": [
+              {
+                "id": "N9",
+                "line": "3.3V = C2.2, C4.1, LDO1.5(VOUT), R11.2"
+              }
+            ]
+          },
+          {
+            "id": "mcus-supply",
+            "expected": "3V3 网有 U1 供电端",
+            "pass": true,
+            "cites": [
+              {
+                "id": "N10",
+                "line": "3V3 = J1.3, J2.1, U1.24(VDD_1), U1.36(VDD_2), U1.48(VDD_3), U1.9(VDDA), C10.2, C6.2, C7.2, C8.2, C9.2, H3.1, H4.1, H5.4, R13.2, R15.2"
+              }
+            ]
+          },
+          {
+            "id": "debug-data",
+            "expected": "SWDIO 网有 H5.3",
+            "pass": true,
+            "cites": [
+              {
+                "id": "N22",
+                "line": "PA13/SWDIO = U1.34(PA13), H5.3"
+              }
+            ]
+          },
+          {
+            "id": "debug-clock",
+            "expected": "SWCLK 网有 H5.2",
+            "pass": true,
+            "cites": [
+              {
+                "id": "N23",
+                "line": "PA14/SWCLK = U1.37(PA14), H5.2"
+              }
+            ]
+          }
+        ]
+      },
+      "pass": true,
+      "durationMs": 24351
+    }
+  ],
+  "finishedAt": "2026-12-10T09:05:29.449Z",
+  "summary": {
+    "total": 5,
+    "answered": 5,
+    "factual": 4,
+    "cited": 5,
+    "passed": 4
+  },
+  "compatibilityPass": true,
+  "pass": false,
+  "modelIdentity": {
+    "kind": "api-model-alias",
+    "weights": "not-provided",
+    "requestedModel": "zai-org/GLM-5.3-Flash",
+    "sampledAt": "2026-12-10T09:04:11.140Z",
+    "responseModels": [
+      "zai-org/GLM-5.3-Flash"
+    ],
+    "reportedModels": [
+      "zai-org/GLM-5.3-Flash"
+    ],
+    "apiModelVersions": [],
+    "systemFingerprints": [],
+    "consistentReturnedIdentifiers": true
+  }
+}
