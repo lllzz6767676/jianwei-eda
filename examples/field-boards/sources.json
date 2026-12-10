@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "hardwareLicense": "CC-BY-SA-4.0",
+  "hardwareLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "upstreamLicenseSha256": "6532771f09b24eadc3e75b9c2ecb035c38ebea295542833e892fab9018c678da",
+  "boards": [
+    {
+      "id": "pro-micro-v20",
+      "title": "SparkFun Qwiic Pro Micro USB-C v20 (DEV-15795)",
+      "author": "SparkFun Electronics",
+      "repository": "https://github.com/sparkfun/Pro_Micro",
+      "commit": "df836f3bf2955c4f1199a852f618d2ac80866d47",
+      "schematic": "Hardware/v20/SparkFun_Pro_Micro.sch",
+      "sha256": "8d2216c7db7a6a0f8ab52a60c391fea019b9bb8a63198b5907ff0033aa4ecbeb",
+      "artwork": {
+        "url": "https://cdn.sparkfun.com/assets/4/4/f/2/a/Qwiic_Pro_Micro_V2_0_USB_C_Schematic.pdf",
+        "file": "Qwiic_Pro_Micro_V2_0_USB_C_Schematic.pdf",
+        "sha256": "d2cfac7792352bead32e10a08b895aa06fe3b80b8bbf4c14c14baa28f0206903",
+        "clip": [600, 286, 751, 398],
+        "components": { "R6": [675, 315, 693, 338], "D3": [674, 351, 700, 367] },
+        "wires": {
+          "TXLED": [[673.32, 305.52, 680.52, 305.52], [680.52, 305.52, 680.52, 312.72]],
+          "N$7": [[680.52, 341.52, 680.52, 348.72]],
+          "VCC": [[680.52, 370.32, 680.52, 377.52]]
+        }
+      },
+      "variant": { "file": "r6-to-ground.netlist.json", "ref": "R6", "pin": "1", "from": "TXLED", "to": "GND" }
+    },
+    {
+      "id": "qwiic-tmp117",
+      "title": "SparkFun High Precision Temperature Sensor TMP117 (SEN-15805)",
+      "author": "SparkFun Electronics",
+      "repository": "https://github.com/sparkfun/SparkFun_High_Precision_Temperature_Sensor_TMP117_Qwiic",
+      "commit": "aa763eaee71d9245e5c31daa6883f6f5c6186f16",
+      "schematic": "Hardware/Sparkfun_TMP117_Qwiic.sch",
+      "sha256": "5e3cf56fdfcc25a93e8df168ca9120950517c5294b5f28dfadacdc029c0724b5"
+    },
+    {
+      "id": "qwiic-pca9615",
+      "title": "SparkFun Differential I2C Breakout PCA9615 (BOB-14589)",
+      "author": "SparkFun Electronics",
+      "repository": "https://github.com/sparkfun/SparkFun_Differential_I2C_Breakout_PCA9615_Qwiic",
+      "commit": "49600312278fdb7ca43ea27716a2875781affc55",
+      "schematic": "Hardware/SparkFun_Differential_I2C_Breakout_PCA9615_Qwiic.sch",
+      "sha256": "616db35210abfca8f2e8247a85f148357c47b9ff6e8894b729c98ab2f94771cc"
+    }
+  ]
+}

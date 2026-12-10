@@ -1,6 +1,6 @@
 import type { AnalysisContext } from './analysis';
 import type { View } from './reader';
-import { branchConflicts, circuitFindings, withCircuitEvidence } from './answer-evidence';
+import { branchConflicts, circuitFindings, presentBranchReview, withCircuitEvidence } from './answer-evidence';
 import { pdfUrl } from './catalog';
 import cloudPresets from '../model/cloud-models.json';
 
@@ -12,6 +12,7 @@ export const pairedCatalog = (path: string, payload: object) => {
 };
 interface ModelChoice { id: string; label: string; service: string; local: boolean }
 interface Reply { model: string; answer: string; citations: string[]; warnings?: string[];
+  branchReview?: unknown; error?: string; attempts?: {attempt:number; answer?:string; issue?:string}[];
   handbooks?: {ref:string; model:string; pdf:string; pages:number[]}[]; manualFailures?:string[] }
 
 function node<K extends keyof HTMLElementTagNameMap>(tag: K, text: string) {
@@ -123,7 +124,6 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement) {
   let key = '';
   let following = false;
   let generation = 0;
-  let waiting = false;
   let debounce: ReturnType<typeof setTimeout> | undefined;
   type LocatedReply = {reply:Reply; ctx:AnalysisContext};
   const cache = new Map<string, LocatedReply[]>();
@@ -168,7 +168,8 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement) {
   }
   function clearAnswers() {
     generation++;
-    waiting = false;
+    active?.abort();
+    active = undefined;
     clearTimeout(debounce);
     result.replaceChildren();
     showFindings(following ? context() : snapshot?.selected ?? context());
@@ -260,13 +261,28 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement) {
   function showReply(reply: Reply, ctx: AnalysisContext) {
     const article = document.createElement('article');
     article.append(node('strong',reply.model+(ctx.target.startsWith('整图分段 ')?' · '+ctx.target:'')));
-    const warnings = [...new Set([...(reply.warnings ?? []), ...branchConflicts(ctx, reply.answer)])];
+    const review = presentBranchReview(ctx, reply.branchReview, reply.answer);
+    if (review) {
+      const origin = review.status === 'verified' ? '模型的支路判断已通过当前接线核对' :
+        review.status === 'local-review' ? '本机接线结论 · 模型未通过支路核对' : '装配待确认 · 现有接线证据不足';
+      article.append(node('h4', origin), node('p', review.conclusion));
+    }
+    const warnings = [...new Set([...(reply.warnings ?? []), ...(review?.issues ?? branchConflicts(ctx, reply.answer))])];
     if (warnings.length) {
       const warning = node('p', '接线复核 · ' + warnings.join(' '));
       warning.className = 'ask-warning';
       article.append(warning);
     }
-    article.append(node('p', reply.answer));
+    if (review || warnings.length) {
+      const raw = document.createElement('details');
+      raw.append(node('summary', '查看模型原文与重试记录'));
+      for (const entry of reply.attempts ?? []) {
+        if (entry.issue) raw.append(node('small', '第 ' + entry.attempt + ' 次 · ' + entry.issue));
+        if (entry.answer && entry.answer !== reply.answer) raw.append(node('p', entry.answer));
+      }
+      raw.append(node('p', reply.answer || reply.error || '没有收到可读的模型正文。'));
+      article.append(raw);
+    } else article.append(node('p', reply.answer));
     for (const doc of reply.handbooks??[]) {
       if (!pdfUrl(doc.pdf)) continue;
       const line=node('p',doc.ref+' · '+doc.model+' ');
@@ -293,7 +309,7 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement) {
   }
 
   async function analyze() {
-    if (active) { waiting = true; return; }
+    if (active) return;
     const original = context();
     const ctx = original && includeEvidence.checked && !includeEvidence.disabled ? withCircuitEvidence(original) : original;
     if (!ctx || !following || !primary.value) return;
@@ -329,15 +345,19 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement) {
         result.append(node('p',segment.target+' · '+ id + ' · ' + printable(error)));
       } finally { clearTimeout(timer); pending.signal.removeEventListener('abort', abort); }
     }
-    active = undefined;
-    if (sent !== generation) { if (waiting && following) { waiting = false; void analyze(); } return; }
+    if (active === pending) active = undefined;
+    if (sent !== generation) return;
     if (replies.length === jobs.length) {
       if (cache.size >= 24) cache.delete(cache.keys().next().value!);
       cache.set(cacheKey, replies);
     }
     if (segments.length === 1 && replies.length === 2) {
       const common = ctx.nets.filter(n => replies.every(r => r.reply.citations.includes(n.id)));
-      status.textContent = common.length ? '两份回答共同引用 ' + common.map(n => n.id).join('、') + '。可展开接线核对各自的结论。' :
+      if (ctx.branchEvidence) {
+        const passed = replies.filter(r => presentBranchReview(ctx, r.reply.branchReview, r.reply.answer)?.status === 'verified').length;
+        status.textContent = '两款模型中，' + passed + ' 款的支路判断通过当前接线核对。' +
+          (common.length ? '共同引用 ' + common.map(n => n.id).join('、') + '。' : '');
+      } else status.textContent = common.length ? '两份回答共同引用 ' + common.map(n => n.id).join('、') + '。可展开接线核对各自的结论。' :
         '两份回答引用了不同的网络，可展开接线逐项核对。';
     } else status.textContent = '已收到 ' + replies.length + '/' + jobs.length + ' 份分析。';
     refresh();

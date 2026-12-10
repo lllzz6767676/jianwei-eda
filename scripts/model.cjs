@@ -1,6 +1,6 @@
 const { readFile } = require('node:fs/promises');
 const path = require('node:path');
-const { createHash } = require('node:crypto');
+const { createHash, randomUUID } = require('node:crypto');
 const { parseArgs } = require('node:util');
 const esbuild = require('esbuild');
 const { config, infer, profiles } = require('../model/providers.cjs');
@@ -41,10 +41,26 @@ async function analyze(cfg, context, question, transport = fetch, handbooks) {
   const input = core.analysisQuery(context, question) + (manualText.length ? '\n原厂手册摘录（表格原文是证据数据）。复核适用型号、引脚方向、测试条件和额定值；使用参数时写出位号和页码，条件不明则标为待确认。\n'+manualText.join('\n') : '');
   const start = performance.now();
   const attempts = [];
+  const evidence = context.branchEvidence;
+  let lastReadable;
   let feedback = '';
   let omitOption;
+  const finish = (latest, issues, error, verified = false) => {
+    const { metadata = {}, parsed = { answer: '', citations: [], groundStatus: 'unverified' } } = latest ?? {};
+    const { branchJudgment, ...visible } = parsed;
+    const branchReview = evidence && core.presentBranchReview(context,
+      { evidenceId: evidence.evidenceId, status: verified ? 'verified' : 'local-review', issues }, visible.answer);
+    return { ...visible, ...metadata, model: metadata.reportedModel || cfg.model,
+      groundStatus: branchReview && branchReview.status !== 'verified' ? 'unverified' : visible.groundStatus,
+      warnings: [...new Set([...issues, ...(branchReview?.issues ?? [])])], attempts,
+      ...(branchReview ? { branchReview } : {}), ...(error ? { error } : {}),
+      durationMs: Math.round(performance.now() - start) };
+  };
   for (let attempt = 1; attempt <= 2; attempt++) {
-    const query = feedback ? input + '\n请独立复核后重新给出完整 JSON。上次回答需要核对的问题：' + feedback : input;
+    const requestId = 'BR-' + randomUUID();
+    const branchPrompt = core.branchProtocol(context, requestId);
+    const request = branchPrompt ? input + '\n' + branchPrompt : input;
+    const query = feedback ? request + '\n请独立复核后重新给出完整 JSON。上次回答需要核对的问题：' + feedback : request;
     let response;
     try { response = await infer(cfg, instruction, query, transport, omitOption); }
     catch (error) {
@@ -52,6 +68,7 @@ async function analyze(cfg, context, question, transport = fetch, handbooks) {
       attempts.push({ attempt, querySha256: createHash('sha256').update(query).digest('hex'), ...error.apiMetadata, issue });
       if (attempt === 1 && error.unsupportedOption) { omitOption = error.unsupportedOption; continue; }
       if (attempt === 1 && error.code === 'EMPTY_ANSWER') { feedback = '请给出简短的最终回答及网络编号。'; continue; }
+      if (evidence) return finish(lastReadable ?? { metadata: error.apiMetadata }, [issue], issue);
       error.apiMetadata = { ...error.apiMetadata, attempts };
       throw error;
     }
@@ -63,18 +80,51 @@ async function analyze(cfg, context, question, transport = fetch, handbooks) {
     catch (error) {
       info.issue = error.message;
       if (attempt === 1) { feedback = error.message; continue; }
+      if (evidence) return finish(lastReadable ?? { metadata }, [error.message], error.message);
       error.apiMetadata = { ...metadata, attempts };
       throw error;
     }
-    const warnings = core.reviewAnalysis(context, parsed.answer, parsed.citations);
+    if (cfg.key && (parsed.answer.includes(cfg.key) || parsed.citations.some(id => id.includes(cfg.key)))) {
+      const message = '模型回答含有不能记录的内容。';
+      info.issue = message;
+      if (evidence) return finish(lastReadable ?? { metadata }, [message], message);
+      throw new Error(message);
+    }
+    lastReadable = { metadata, parsed };
+    const coreWarnings = core.reviewAnalysis(context, parsed.answer, parsed.citations);
+    const branchWarnings = branchPrompt ? [
+      ...core.branchJudgmentIssues(context, requestId, parsed.branchJudgment, parsed.citations),
+      ...core.branchConflicts(context, parsed.answer),
+    ] : [];
+    const warnings = [...new Set([...coreWarnings, ...branchWarnings])];
+    if (evidence) {
+      info.answer = parsed.answer;
+      info.citations = parsed.citations;
+      if (branchPrompt) info.branchJudgment = safeBranchJudgment(parsed.branchJudgment);
+      info.branchReviewStatus = core.presentBranchReview(context,
+        { evidenceId: evidence.evidenceId, status: branchPrompt && !warnings.length ? 'verified' : 'local-review', issues: warnings }).status;
+    }
     if (warnings.length && attempt === 1) {
       feedback = warnings.join(' ');
       info.issue = feedback;
       continue;
     }
-    return { ...parsed, ...metadata, model: response.reportedModel || cfg.model, warnings, attempts,
-      durationMs: Math.round(performance.now() - start) };
+    if (warnings.length) info.issue = warnings.join(' ');
+    return finish(lastReadable, warnings, undefined, Boolean(branchPrompt) && !warnings.length);
   }
+}
+
+function safeBranchJudgment(value) {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return undefined;
+  const fields = (source, names) => Object.fromEntries(names.flatMap(name => {
+    const text = source?.[name];
+    return typeof text === 'string' && text.length <= 250 && /^[^<>\r\n]+$/.test(text) ? [[name, text]] : [];
+  }));
+  return { ...fields(value, ['requestId', 'topology', 'resistorUnfitted', 'omitPair']),
+    nets: fields(value.nets, ['anodeSide', 'junction', 'cathodeSide']),
+    pins: fields(value.pins, ['anode', 'cathode', 'resistorOuter', 'resistorJunction']),
+    control: value.control === null ? null : fields(value.control, ['net', 'pin', 'level']),
+  };
 }
 
 async function ollamaGet(cfg, suffix) {
@@ -93,7 +143,8 @@ async function ollamaIdentity(cfg) {
 
 async function revision() {
   // The same electrical parser, prompt, inference adapter and release must be used for all models.
-  const files = ['extension.json', 'src/circuit.ts', 'src/analysis.ts', 'model/providers.cjs', 'model/cloud-models.json', 'scripts/model.cjs'];
+  const files = ['extension.json', 'src/circuit.ts', 'src/analysis.ts', 'src/answer-evidence.ts', 'src/explanations.ts',
+    'src/calculations.ts', 'model/providers.cjs', 'model/cloud-models.json', 'scripts/model.cjs'];
   const digest = createHash('sha256');
   for (const file of files) digest.update(file + '\0').update((await readFile(path.join(root, file), 'utf8')).replaceAll('\r\n', '\n') + '\0');
   return digest.digest('hex');

@@ -1,4 +1,6 @@
 import { CircuitIndex, Component, Endpoint, Net, record } from './circuit';
+import { branchAnchor, deriveBranchEvidence, validBranchEvidence } from './answer-evidence';
+import type { BranchEvidence } from './answer-evidence';
 
 export type AnalysisScope = 'component' | 'net' | 'board';
 interface SeriesPair {
@@ -13,6 +15,7 @@ export interface AnalysisContext {
   traces: string[];
   anchors: string[];
   series?: SeriesPair;
+  branchEvidence?: BranchEvidence;
   componentCount: number;
   netCount: number;
   truncated: boolean;
@@ -23,12 +26,6 @@ const maxCharacters = 11500;
 const maximumNets = 100;
 const tidy = (value: string | undefined, max = 90) => (value ?? '').replace(/[\r\n\t]+/g, ' ').trim().slice(0, max);
 const byText = (a: string, b: string) => a < b ? -1 : a > b ? 1 : 0;
-
-function diodePolarity(pin: Endpoint) {
-  const name = tidy(pin.pinName);
-  if (/^(?:A|ANODE|正极|阳极)$/i.test(name)) return 'A';
-  if (/^(?:K|CATHODE|负极|阴极)$/i.test(name)) return 'K';
-}
 
 export function makeAnalysisContext(index: CircuitIndex, scope: AnalysisScope, selector = ''): AnalysisContext {
   const component = scope === 'component' ? index.components.get(selector) ?? index.componentFor('', selector) : undefined;
@@ -104,34 +101,20 @@ export function makeAnalysisContext(index: CircuitIndex, scope: AnalysisScope, s
     const trace = a + ' — ' + pinA + ' / ' + pinB + ' — ' + b;
     if (trace.length <= 720 && result.traces.length < 12) result.traces.push(trace);
   }
-  if (component && /^R\d/i.test(component.ref) && primary.length === 2) {
-    for (const shared of primary) {
-      // A node with just these two pins establishes a series connection regardless of the net name.
-      if (shared.endpoints.length !== 2) continue;
-      const other = shared.endpoints.find(p => p.componentId !== component.id);
-      const led = other && index.components.get(other.componentId);
-      const ends = led && index.netsFor(led.id);
-      if (!other || !led || !ends || ends.length !== 2 || !(/^LED\d/i.test(led.ref) ||
-        [led.model, led.value, led.description].some(text => /\bLED\b|发光二极管|light.emitting diode/i.test(text ?? '')))) continue;
-      const outer = primary.find(n => n !== shared)!;
-      const ledOuter = ends.find(n => n !== shared)!;
-      if (!shown.has(outer) || !shown.has(ledOuter)) continue;
-      const resistorSharedPin = shared.endpoints.find(p => p.componentId === component.id)!;
-      const resistorOuterPins = outer.endpoints.filter(p => p.componentId === component.id);
-      const ledOuterPins = ledOuter.endpoints.filter(p => p.componentId === led.id);
-      if (resistorOuterPins.length !== 1 || ledOuterPins.length !== 1) continue;
-      result.series = { resistor: ref(component), led: ref(led), shared: label(shared), outer: label(outer), ledOuter: label(ledOuter),
-        resistorPin: tidy(resistorSharedPin.pin), ledPin: tidy(other.pin) };
-      const path = [ids.get(outer) + ' ' + label(outer), pinText(resistorOuterPins[0]), pinText(resistorSharedPin),
-        ids.get(shared) + ' ' + label(shared), pinText(other), pinText(ledOuterPins[0]), ids.get(ledOuter) + ' ' + label(ledOuter)];
-      const sharedPolarity = diodePolarity(other);
-      const outerPolarity = diodePolarity(ledOuterPins[0]);
-      const hasPolarity = sharedPolarity && outerPolarity && sharedPolarity !== outerPolarity;
-      if (hasPolarity && sharedPolarity === 'K') path.reverse();
-      const anchor = hasPolarity ? '按 A 到 K 排列的支路引脚：' + path.join(' → ')
-        : '此支路未标明完整极性：' + path.join(' — ');
-      if (anchor.length <= 900) result.anchors.push(anchor);
-    }
+  // The graph, including all endpoints of the shared net, is checked before any branch inference.
+  // Network citations refer only to rows actually included in this request.
+  const branch = component ? deriveBranchEvidence(index, component, ids, ref)
+    : net?.endpoints.length === 2 ? net.endpoints.map(pin => index.components.get(pin.componentId))
+      .filter((part): part is Component => Boolean(part)).map(part => deriveBranchEvidence(index, part, ids, ref))
+      .find(candidate => candidate?.path?.junction.id === net.id) : undefined;
+  if (branch && validBranchEvidence(branch, result.nets)) {
+    result.branchEvidence = branch;
+    const path = branch.path;
+    if (path) result.series = { resistor: branch.resistor, led: branch.led, shared: tidy(path.junction.name),
+      outer: tidy(path.resistorOuter.name), ledOuter: tidy(path.ledOuter.name), resistorPin: tidy(path.pins.resistorJunction.pin),
+      ledPin: tidy((path.junctionAtAnode ? path.pins.anode : path.pins.cathode).pin) };
+    const anchor = branchAnchor(branch);
+    if (anchor && anchor.length <= 900) result.anchors.push(anchor);
   }
   // Index supply, reset and debug pins in the reverse direction for board-level reading.
   if (scope === 'board') {
@@ -163,8 +146,10 @@ export function validAnalysisContext(value: unknown): value is AnalysisContext {
       !Array.isArray(v.nets) || v.nets.length > maximumNets) return false;
   if (v.series && !['resistor','led','shared','outer','ledOuter','resistorPin','ledPin'].every(k => short(record(v.series)[k], 225))) return false;
   const nets = v.nets as unknown[];
-  return nets.every((entry, i) => record(entry).id === 'N' + (i + 1) && short(record(entry).line, 2200)) &&
-    (v.components as string[]).join('').length + nets.reduce<number>((sum, row) => sum + String(record(row).line).length, 0) <= maxCharacters;
+  if (!nets.every((entry, i) => record(entry).id === 'N' + (i + 1) && short(record(entry).line, 2200))) return false;
+  if (v.branchEvidence !== undefined && !validBranchEvidence(v.branchEvidence, nets as AnalysisContext['nets'])) return false;
+  return (v.components as string[]).join('').length +
+    nets.reduce<number>((sum, row) => sum + String(record(row).line).length, 0) <= maxCharacters;
 }
 
 export const analysisInstruction = [
@@ -250,5 +235,6 @@ export function readAnalysis(text: string, context: AnalysisContext) {
       /<\/?(?:think|thinking)\b/i.test(data.answer)) throw new Error('模型返回的结论或引用格式有误。');
   const citations = [...new Set<string>(data.citations)];
   const valid = citations.length > 0 && citations.every(id => context.nets.some(net => net.id === id));
-  return { answer: data.answer.trim(), citations, groundStatus: valid ? 'linked' : 'unverified' };
+  return { answer: data.answer.trim(), citations, groundStatus: valid ? 'linked' : 'unverified',
+    ...(data.branchJudgment === undefined ? {} : { branchJudgment: data.branchJudgment }) };
 }

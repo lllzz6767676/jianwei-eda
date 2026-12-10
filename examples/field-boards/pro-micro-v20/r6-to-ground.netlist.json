@@ -1,0 +1,1897 @@
+{
+  "version": "2.0.0",
+  "source": {
+    "name": "SparkFun Qwiic Pro Micro USB-C v20 (DEV-15795)",
+    "author": "SparkFun Electronics",
+    "commit": "df836f3bf2955c4f1199a852f618d2ac80866d47",
+    "schematic": "https://github.com/sparkfun/Pro_Micro/blob/df836f3bf2955c4f1199a852f618d2ac80866d47/Hardware/v20/SparkFun_Pro_Micro.sch",
+    "sha256": "8d2216c7db7a6a0f8ab52a60c391fea019b9bb8a63198b5907ff0033aa4ecbeb",
+    "license": "CC-BY-SA-4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "transformation": "EAGLE schematic electrical connections converted to JLCEDA JSON shape"
+  },
+  "components": {
+    "C10": {
+      "props": {
+        "Designator": "C10",
+        "DeviceName": "1.0UF",
+        "Value": "1.0uF",
+        "Description": "1µF ceramic capacitors",
+        "FootprintName": "0402-TIGHT",
+        "EAGLE library": "SparkFun-Capacitors",
+        "EAGLE device": "-0402T-16V-10%"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "GND",
+          "eagleGate": "G$1",
+          "eaglePin": "1",
+          "eagleDirection": "pas"
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "VCC",
+          "eagleGate": "G$1",
+          "eaglePin": "2",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "R11": {
+      "props": {
+        "Designator": "R11",
+        "DeviceName": "1KOHM",
+        "Value": "1k",
+        "Description": "1kΩ resistor",
+        "FootprintName": "0402-TIGHT",
+        "EAGLE library": "SparkFun-Resistors",
+        "EAGLE device": "-0402T-1/16W-1%"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "N$38",
+          "eagleGate": "G$1",
+          "eaglePin": "1",
+          "eagleDirection": "pas"
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "3.3V",
+          "eagleGate": "G$1",
+          "eaglePin": "2",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "LED1": {
+      "props": {
+        "Designator": "LED1",
+        "DeviceName": "LED-RED",
+        "Value": "RED",
+        "Description": "Red SMD LED",
+        "FootprintName": "LED-0603",
+        "EAGLE library": "SparkFun-LED",
+        "EAGLE device": "0603"
+      },
+      "pinInfoMap": {
+        "A": {
+          "name": "A",
+          "number": "A",
+          "net": "N$38",
+          "eagleGate": "G$1",
+          "eaglePin": "A",
+          "eagleDirection": "pas"
+        },
+        "C": {
+          "name": "K",
+          "number": "C",
+          "net": "GND",
+          "eagleGate": "G$1",
+          "eaglePin": "C",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "R2": {
+      "props": {
+        "Designator": "R2",
+        "DeviceName": "10KOHM",
+        "Value": "10k",
+        "Description": "10kΩ resistor",
+        "FootprintName": "0402-TIGHT",
+        "EAGLE library": "SparkFun-Resistors",
+        "EAGLE device": "-0402T-1/16W-1%"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "RESET",
+          "eagleGate": "G$1",
+          "eaglePin": "1",
+          "eagleDirection": "pas"
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "VCC",
+          "eagleGate": "G$1",
+          "eaglePin": "2",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "C3": {
+      "props": {
+        "Designator": "C3",
+        "DeviceName": "0.1UF",
+        "Value": "0.1uF",
+        "Description": "0.1µF ceramic capacitors",
+        "FootprintName": "0402-TIGHT",
+        "EAGLE library": "SparkFun-Capacitors",
+        "EAGLE device": "-0402T-16V-10%"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "GND",
+          "eagleGate": "G$1",
+          "eaglePin": "1",
+          "eagleDirection": "pas"
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "VCC",
+          "eagleGate": "G$1",
+          "eaglePin": "2",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "C1": {
+      "props": {
+        "Designator": "C1",
+        "DeviceName": "0.1UF",
+        "Value": "0.1uF",
+        "Description": "0.1µF ceramic capacitors",
+        "FootprintName": "0402-TIGHT",
+        "EAGLE library": "SparkFun-Capacitors",
+        "EAGLE device": "-0402T-16V-10%"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "GND",
+          "eagleGate": "G$1",
+          "eaglePin": "1",
+          "eagleDirection": "pas"
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "AREF",
+          "eagleGate": "G$1",
+          "eaglePin": "2",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "R6": {
+      "props": {
+        "Designator": "R6",
+        "DeviceName": "1KOHM",
+        "Value": "1k",
+        "Description": "1kΩ resistor",
+        "FootprintName": "0402-TIGHT",
+        "EAGLE library": "SparkFun-Resistors",
+        "EAGLE device": "-0402T-1/16W-1%"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "GND",
+          "eagleGate": "G$1",
+          "eaglePin": "1",
+          "eagleDirection": "pas"
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "N$7",
+          "eagleGate": "G$1",
+          "eaglePin": "2",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "D3": {
+      "props": {
+        "Designator": "D3",
+        "DeviceName": "LED-GREEN",
+        "Value": "GREEN",
+        "Description": "Green SMD LED",
+        "FootprintName": "LED-0603",
+        "EAGLE library": "SparkFun-LED",
+        "EAGLE device": "0603"
+      },
+      "pinInfoMap": {
+        "A": {
+          "name": "A",
+          "number": "A",
+          "net": "VCC",
+          "eagleGate": "G$1",
+          "eaglePin": "A",
+          "eagleDirection": "pas"
+        },
+        "C": {
+          "name": "K",
+          "number": "C",
+          "net": "N$7",
+          "eagleGate": "G$1",
+          "eaglePin": "C",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "U3": {
+      "props": {
+        "Designator": "U3",
+        "DeviceName": "ATMEGA32U4",
+        "Value": "32U4",
+        "Description": "Atmel MCU, 32KByte SparkFun Products",
+        "FootprintName": "QFN-44-NOPAD_1:1-LESS_PASTE",
+        "EAGLE library": "SparkFun-IC-Microcontroller",
+        "EAGLE device": "1:1-LESS_PASTE"
+      },
+      "pinInfoMap": {
+        "13": {
+          "name": "!RESET",
+          "number": "13",
+          "net": "RESET",
+          "eagleGate": "U1",
+          "eaglePin": "!RESET",
+          "eagleDirection": "pas"
+        },
+        "42": {
+          "name": "AREF",
+          "number": "42",
+          "net": "AREF",
+          "eagleGate": "U1",
+          "eaglePin": "AREF",
+          "eagleDirection": "pas"
+        },
+        "24": {
+          "name": "AVCC@24",
+          "number": "24",
+          "net": "VCC",
+          "eagleGate": "U1",
+          "eaglePin": "AVCC@24",
+          "eagleDirection": "pas"
+        },
+        "44": {
+          "name": "AVCC@24",
+          "number": "44",
+          "net": "VCC",
+          "eagleGate": "U1",
+          "eaglePin": "AVCC@24",
+          "eagleDirection": "pas"
+        },
+        "4": {
+          "name": "D+",
+          "number": "4",
+          "net": "D+",
+          "eagleGate": "U1",
+          "eaglePin": "D+",
+          "eagleDirection": "pas"
+        },
+        "3": {
+          "name": "D-",
+          "number": "3",
+          "net": "D-",
+          "eagleGate": "U1",
+          "eaglePin": "D-",
+          "eagleDirection": "pas"
+        },
+        "5": {
+          "name": "GND",
+          "number": "5",
+          "net": "GND",
+          "eagleGate": "U1",
+          "eaglePin": "GND",
+          "eagleDirection": "pas"
+        },
+        "15": {
+          "name": "GND",
+          "number": "15",
+          "net": "GND",
+          "eagleGate": "U1",
+          "eaglePin": "GND",
+          "eagleDirection": "pas"
+        },
+        "23": {
+          "name": "GND",
+          "number": "23",
+          "net": "GND",
+          "eagleGate": "U1",
+          "eaglePin": "GND",
+          "eagleDirection": "pas"
+        },
+        "35": {
+          "name": "GND",
+          "number": "35",
+          "net": "GND",
+          "eagleGate": "U1",
+          "eaglePin": "GND",
+          "eagleDirection": "pas"
+        },
+        "43": {
+          "name": "GND",
+          "number": "43",
+          "net": "GND",
+          "eagleGate": "U1",
+          "eaglePin": "GND",
+          "eagleDirection": "pas"
+        },
+        "8": {
+          "name": "PB0(SS)",
+          "number": "8",
+          "net": "RXLED",
+          "eagleGate": "U1",
+          "eaglePin": "PB0(SS)",
+          "eagleDirection": "pas"
+        },
+        "9": {
+          "name": "PB1(SCK)",
+          "number": "9",
+          "net": "SCK",
+          "eagleGate": "U1",
+          "eaglePin": "PB1(SCK)",
+          "eagleDirection": "pas"
+        },
+        "10": {
+          "name": "PB2(MOSI)",
+          "number": "10",
+          "net": "MOSI",
+          "eagleGate": "U1",
+          "eaglePin": "PB2(MOSI)",
+          "eagleDirection": "pas"
+        },
+        "11": {
+          "name": "PB3(MISO)",
+          "number": "11",
+          "net": "MISO",
+          "eagleGate": "U1",
+          "eaglePin": "PB3(MISO)",
+          "eagleDirection": "pas"
+        },
+        "28": {
+          "name": "PB4(ADC11)",
+          "number": "28",
+          "net": "D8",
+          "eagleGate": "U1",
+          "eaglePin": "PB4(ADC11)",
+          "eagleDirection": "pas"
+        },
+        "29": {
+          "name": "PB5(ADC12)",
+          "number": "29",
+          "net": "D9",
+          "eagleGate": "U1",
+          "eaglePin": "PB5(ADC12)",
+          "eagleDirection": "pas"
+        },
+        "30": {
+          "name": "PB6(ADC13)",
+          "number": "30",
+          "net": "D10",
+          "eagleGate": "U1",
+          "eaglePin": "PB6(ADC13)",
+          "eagleDirection": "pas"
+        },
+        "12": {
+          "name": "PB7",
+          "number": "12",
+          "net": "",
+          "eagleGate": "U1",
+          "eaglePin": "PB7",
+          "eagleDirection": "pas"
+        },
+        "31": {
+          "name": "PC6",
+          "number": "31",
+          "net": "D5",
+          "eagleGate": "U1",
+          "eaglePin": "PC6",
+          "eagleDirection": "pas"
+        },
+        "32": {
+          "name": "PC7",
+          "number": "32",
+          "net": "",
+          "eagleGate": "U1",
+          "eaglePin": "PC7",
+          "eagleDirection": "pas"
+        },
+        "18": {
+          "name": "PD0(SCL)",
+          "number": "18",
+          "net": "D3/SCL",
+          "eagleGate": "U1",
+          "eaglePin": "PD0(SCL)",
+          "eagleDirection": "pas"
+        },
+        "19": {
+          "name": "PD1(SDA)",
+          "number": "19",
+          "net": "D2/SDA",
+          "eagleGate": "U1",
+          "eaglePin": "PD1(SDA)",
+          "eagleDirection": "pas"
+        },
+        "20": {
+          "name": "PD2(RX)",
+          "number": "20",
+          "net": "RXI",
+          "eagleGate": "U1",
+          "eaglePin": "PD2(RX)",
+          "eagleDirection": "pas"
+        },
+        "21": {
+          "name": "PD3(TX)",
+          "number": "21",
+          "net": "TXO",
+          "eagleGate": "U1",
+          "eaglePin": "PD3(TX)",
+          "eagleDirection": "pas"
+        },
+        "25": {
+          "name": "PD4(ADC8)",
+          "number": "25",
+          "net": "D4",
+          "eagleGate": "U1",
+          "eaglePin": "PD4(ADC8)",
+          "eagleDirection": "pas"
+        },
+        "22": {
+          "name": "PD5",
+          "number": "22",
+          "net": "TXLED",
+          "eagleGate": "U1",
+          "eaglePin": "PD5",
+          "eagleDirection": "pas"
+        },
+        "26": {
+          "name": "PD6(ADC9)",
+          "number": "26",
+          "net": "",
+          "eagleGate": "U1",
+          "eaglePin": "PD6(ADC9)",
+          "eagleDirection": "pas"
+        },
+        "27": {
+          "name": "PD7(ADC10)",
+          "number": "27",
+          "net": "D6",
+          "eagleGate": "U1",
+          "eaglePin": "PD7(ADC10)",
+          "eagleDirection": "pas"
+        },
+        "33": {
+          "name": "PE2/!HWB",
+          "number": "33",
+          "net": "GND",
+          "eagleGate": "U1",
+          "eaglePin": "PE2/!HWB",
+          "eagleDirection": "pas"
+        },
+        "1": {
+          "name": "PE6",
+          "number": "1",
+          "net": "D7",
+          "eagleGate": "U1",
+          "eaglePin": "PE6",
+          "eagleDirection": "pas"
+        },
+        "41": {
+          "name": "PF0(ADC0)",
+          "number": "41",
+          "net": "",
+          "eagleGate": "U1",
+          "eaglePin": "PF0(ADC0)",
+          "eagleDirection": "pas"
+        },
+        "40": {
+          "name": "PF1(ADC1)",
+          "number": "40",
+          "net": "",
+          "eagleGate": "U1",
+          "eaglePin": "PF1(ADC1)",
+          "eagleDirection": "pas"
+        },
+        "39": {
+          "name": "PF4(ADC4)",
+          "number": "39",
+          "net": "A3",
+          "eagleGate": "U1",
+          "eaglePin": "PF4(ADC4)",
+          "eagleDirection": "pas"
+        },
+        "38": {
+          "name": "PF5(ADC5)",
+          "number": "38",
+          "net": "A2",
+          "eagleGate": "U1",
+          "eaglePin": "PF5(ADC5)",
+          "eagleDirection": "pas"
+        },
+        "37": {
+          "name": "PF6(ADC6)",
+          "number": "37",
+          "net": "A1",
+          "eagleGate": "U1",
+          "eaglePin": "PF6(ADC6)",
+          "eagleDirection": "pas"
+        },
+        "36": {
+          "name": "PF7(ADC7)",
+          "number": "36",
+          "net": "A0",
+          "eagleGate": "U1",
+          "eaglePin": "PF7(ADC7)",
+          "eagleDirection": "pas"
+        },
+        "6": {
+          "name": "UCAP",
+          "number": "6",
+          "net": "UCAP",
+          "eagleGate": "U1",
+          "eaglePin": "UCAP",
+          "eagleDirection": "pas"
+        },
+        "2": {
+          "name": "UVCC",
+          "number": "2",
+          "net": "V_USB",
+          "eagleGate": "U1",
+          "eaglePin": "UVCC",
+          "eagleDirection": "pas"
+        },
+        "7": {
+          "name": "VBUS",
+          "number": "7",
+          "net": "V_USB",
+          "eagleGate": "U1",
+          "eaglePin": "VBUS",
+          "eagleDirection": "pas"
+        },
+        "14": {
+          "name": "VCC@14",
+          "number": "14",
+          "net": "VCC",
+          "eagleGate": "U1",
+          "eaglePin": "VCC@14",
+          "eagleDirection": "pas"
+        },
+        "34": {
+          "name": "VCC@14",
+          "number": "34",
+          "net": "VCC",
+          "eagleGate": "U1",
+          "eaglePin": "VCC@14",
+          "eagleDirection": "pas"
+        },
+        "17": {
+          "name": "XTAL1",
+          "number": "17",
+          "net": "N$2",
+          "eagleGate": "U1",
+          "eaglePin": "XTAL1",
+          "eagleDirection": "pas"
+        },
+        "16": {
+          "name": "XTAL2",
+          "number": "16",
+          "net": "N$1",
+          "eagleGate": "U1",
+          "eaglePin": "XTAL2",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "C2": {
+      "props": {
+        "Designator": "C2",
+        "DeviceName": "22PF",
+        "Value": "22pF",
+        "Description": "22pF ceramic capacitors",
+        "FootprintName": "0402-TIGHT",
+        "EAGLE library": "SparkFun-Capacitors",
+        "EAGLE device": "-0402T-16V-10%"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "N$2",
+          "eagleGate": "G$1",
+          "eaglePin": "1",
+          "eagleDirection": "pas"
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "GND",
+          "eagleGate": "G$1",
+          "eaglePin": "2",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "C4": {
+      "props": {
+        "Designator": "C4",
+        "DeviceName": "22PF",
+        "Value": "22pF",
+        "Description": "22pF ceramic capacitors",
+        "FootprintName": "0402-TIGHT",
+        "EAGLE library": "SparkFun-Capacitors",
+        "EAGLE device": "-0402T-16V-10%"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "N$1",
+          "eagleGate": "G$1",
+          "eaglePin": "1",
+          "eagleDirection": "pas"
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "GND",
+          "eagleGate": "G$1",
+          "eaglePin": "2",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "C5": {
+      "props": {
+        "Designator": "C5",
+        "DeviceName": "1.0UF",
+        "Value": "1.0uF",
+        "Description": "1µF ceramic capacitors",
+        "FootprintName": "0402-TIGHT",
+        "EAGLE library": "SparkFun-Capacitors",
+        "EAGLE device": "-0402T-16V-10%"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "GND",
+          "eagleGate": "G$1",
+          "eaglePin": "1",
+          "eagleDirection": "pas"
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "UCAP",
+          "eagleGate": "G$1",
+          "eaglePin": "2",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "C6": {
+      "props": {
+        "Designator": "C6",
+        "DeviceName": "1.0UF",
+        "Value": "1.0uF",
+        "Description": "1µF ceramic capacitors",
+        "FootprintName": "0402-TIGHT",
+        "EAGLE library": "SparkFun-Capacitors",
+        "EAGLE device": "-0402T-16V-10%"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "GND",
+          "eagleGate": "G$1",
+          "eaglePin": "1",
+          "eagleDirection": "pas"
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "V_USB",
+          "eagleGate": "G$1",
+          "eaglePin": "2",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "R4": {
+      "props": {
+        "Designator": "R4",
+        "DeviceName": "1KOHM",
+        "Value": "1k",
+        "Description": "1kΩ resistor",
+        "FootprintName": "0402-TIGHT",
+        "EAGLE library": "SparkFun-Resistors",
+        "EAGLE device": "-0402T-1/16W-1%"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "RXLED",
+          "eagleGate": "G$1",
+          "eaglePin": "1",
+          "eagleDirection": "pas"
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "N$5",
+          "eagleGate": "G$1",
+          "eaglePin": "2",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "D1": {
+      "props": {
+        "Designator": "D1",
+        "DeviceName": "LED-YELLOW",
+        "Value": "Yellow",
+        "Description": "Yellow SMD LED",
+        "FootprintName": "LED-0603",
+        "EAGLE library": "SparkFun-LED",
+        "EAGLE device": "0603"
+      },
+      "pinInfoMap": {
+        "A": {
+          "name": "A",
+          "number": "A",
+          "net": "VCC",
+          "eagleGate": "G$1",
+          "eaglePin": "A",
+          "eagleDirection": "pas"
+        },
+        "C": {
+          "name": "K",
+          "number": "C",
+          "net": "N$5",
+          "eagleGate": "G$1",
+          "eaglePin": "C",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "F1": {
+      "props": {
+        "Designator": "F1",
+        "DeviceName": "PPTC",
+        "Value": "6V 0.5A",
+        "Description": "Resettable Fuse PPTC",
+        "FootprintName": "0805",
+        "EAGLE library": "SparkFun-Fuses",
+        "EAGLE device": "_6V500MA"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "V_USB",
+          "eagleGate": "F1",
+          "eaglePin": "1",
+          "eagleDirection": "pas"
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "USB_RAW",
+          "eagleGate": "F1",
+          "eaglePin": "2",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "D2": {
+      "props": {
+        "Designator": "D2",
+        "DeviceName": "DIODE-SCHOTTKY",
+        "Value": "3A/10V/280mV",
+        "Description": "Schottky diode",
+        "FootprintName": "SOD-323",
+        "EAGLE library": "SparkFun-DiscreteSemi",
+        "EAGLE device": "-BAT60A"
+      },
+      "pinInfoMap": {
+        "A": {
+          "name": "A",
+          "number": "A",
+          "net": "USB_RAW",
+          "eagleGate": "G$1",
+          "eaglePin": "A",
+          "eagleDirection": "pas"
+        },
+        "C": {
+          "name": "C",
+          "number": "C",
+          "net": "RAW",
+          "eagleGate": "G$1",
+          "eaglePin": "C",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "U1": {
+      "props": {
+        "Designator": "U1",
+        "DeviceName": "V_REG_AP2112",
+        "Value": "3.3V",
+        "Description": "AP2112 - 600mA CMOS LDO Regulator w/ Enable",
+        "FootprintName": "SOT23-5",
+        "EAGLE library": "SparkFun-IC-Power",
+        "EAGLE device": "K-3.3V"
+      },
+      "pinInfoMap": {
+        "3": {
+          "name": "EN",
+          "number": "3",
+          "net": "RAW",
+          "eagleGate": "G$1",
+          "eaglePin": "EN",
+          "eagleDirection": "in"
+        },
+        "2": {
+          "name": "GND",
+          "number": "2",
+          "net": "GND",
+          "eagleGate": "G$1",
+          "eaglePin": "GND",
+          "eagleDirection": "in"
+        },
+        "1": {
+          "name": "IN",
+          "number": "1",
+          "net": "RAW",
+          "eagleGate": "G$1",
+          "eaglePin": "IN",
+          "eagleDirection": "in"
+        },
+        "4": {
+          "name": "NC",
+          "number": "4",
+          "net": "",
+          "eagleGate": "G$1",
+          "eaglePin": "NC",
+          "eagleDirection": "nc"
+        },
+        "5": {
+          "name": "OUT",
+          "number": "5",
+          "net": "3.3V",
+          "eagleGate": "G$1",
+          "eaglePin": "OUT",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "R1": {
+      "props": {
+        "Designator": "R1",
+        "DeviceName": "5.1KOHM",
+        "Value": "5.1k",
+        "Description": "",
+        "FootprintName": "0402-TIGHT",
+        "EAGLE library": "SparkFun-Resistors",
+        "EAGLE device": "-0402T-1/16W-1%"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "GND",
+          "eagleGate": "R1",
+          "eaglePin": "1",
+          "eagleDirection": "pas"
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "N$10",
+          "eagleGate": "R1",
+          "eaglePin": "2",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "R3": {
+      "props": {
+        "Designator": "R3",
+        "DeviceName": "5.1KOHM",
+        "Value": "5.1k",
+        "Description": "",
+        "FootprintName": "0402-TIGHT",
+        "EAGLE library": "SparkFun-Resistors",
+        "EAGLE device": "-0402T-1/16W-1%"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "GND",
+          "eagleGate": "R1",
+          "eaglePin": "1",
+          "eagleDirection": "pas"
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "N$9",
+          "eagleGate": "R1",
+          "eaglePin": "2",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "C7": {
+      "props": {
+        "Designator": "C7",
+        "DeviceName": "10UF",
+        "Value": "10uF",
+        "Description": "10.0µF ceramic capacitors",
+        "FootprintName": "0603",
+        "EAGLE library": "SparkFun-Capacitors",
+        "EAGLE device": "-0603-6.3V-20%"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "GND",
+          "eagleGate": "G$1",
+          "eaglePin": "1",
+          "eagleDirection": "pas"
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "RAW",
+          "eagleGate": "G$1",
+          "eaglePin": "2",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "C8": {
+      "props": {
+        "Designator": "C8",
+        "DeviceName": "10UF",
+        "Value": "10uF",
+        "Description": "10.0µF ceramic capacitors",
+        "FootprintName": "0603",
+        "EAGLE library": "SparkFun-Capacitors",
+        "EAGLE device": "-0603-6.3V-20%"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "GND",
+          "eagleGate": "G$1",
+          "eaglePin": "1",
+          "eagleDirection": "pas"
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "3.3V",
+          "eagleGate": "G$1",
+          "eaglePin": "2",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "S1": {
+      "props": {
+        "Designator": "S1",
+        "DeviceName": "MOMENTARY-SWITCH-SPST",
+        "Value": "Reset",
+        "Description": "Momentary Switch (Pushbutton) - SPST Variants PTH-12MM - 12mm square, through-hole PTH-6.0MM, PTH-6.0MM-KIT - 6.0mm square, through-hole PTH-RIGHT-ANGLE-KIT - R",
+        "FootprintName": "TACTILE_SWITCH_SMD_4.6X2.8MM",
+        "EAGLE library": "SparkFun-Switches",
+        "EAGLE device": "-SMD-4.6X2.8MM"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "GND",
+          "eagleGate": "G$1",
+          "eaglePin": "1",
+          "eagleDirection": "pas"
+        },
+        "2": {
+          "name": "1",
+          "number": "2",
+          "net": "GND",
+          "eagleGate": "G$1",
+          "eaglePin": "1",
+          "eagleDirection": "pas"
+        },
+        "3": {
+          "name": "2",
+          "number": "3",
+          "net": "RESET",
+          "eagleGate": "G$1",
+          "eaglePin": "2",
+          "eagleDirection": "pas"
+        },
+        "4": {
+          "name": "2",
+          "number": "4",
+          "net": "RESET",
+          "eagleGate": "G$1",
+          "eaglePin": "2",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "Y2": {
+      "props": {
+        "Designator": "Y2",
+        "DeviceName": "CRYSTAL-16MHZ",
+        "Value": "16MHz",
+        "Description": "16MHz Crystal",
+        "FootprintName": "CRYSTAL-SMD-2.0X1.6MM",
+        "EAGLE library": "SparkFun-Clocks",
+        "EAGLE device": "SMD-2X1.6"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "N$1",
+          "eagleGate": "G$1",
+          "eaglePin": "1",
+          "eagleDirection": "pas"
+        },
+        "3": {
+          "name": "2",
+          "number": "3",
+          "net": "N$2",
+          "eagleGate": "G$1",
+          "eaglePin": "2",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "J2": {
+      "props": {
+        "Designator": "J2",
+        "DeviceName": "QWIIC_CONNECTOR",
+        "Value": "QWIIC_RIGHT_ANGLE",
+        "Description": "SparkFun I 2 C Standard Qwiic Connector",
+        "FootprintName": "JST04_1MM_RA",
+        "EAGLE library": "SparkFun-Connectors",
+        "EAGLE device": "JS-1MM"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "GND",
+          "eagleGate": "G$1",
+          "eaglePin": "1",
+          "eagleDirection": "pwr"
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "3.3V",
+          "eagleGate": "G$1",
+          "eaglePin": "2",
+          "eagleDirection": "pwr"
+        },
+        "3": {
+          "name": "3",
+          "number": "3",
+          "net": "D2/SDA",
+          "eagleGate": "G$1",
+          "eaglePin": "3",
+          "eagleDirection": "pas"
+        },
+        "4": {
+          "name": "4",
+          "number": "4",
+          "net": "D3/SCL",
+          "eagleGate": "G$1",
+          "eaglePin": "4",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "R8": {
+      "props": {
+        "Designator": "R8",
+        "DeviceName": "22OHM",
+        "Value": "22OHM-0402T-1/16W-1%",
+        "Description": "22Ω resistor",
+        "FootprintName": "0402-TIGHT",
+        "EAGLE library": "SparkFun-Resistors",
+        "EAGLE device": "-0402T-1/16W-1%"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "D-_HV",
+          "eagleGate": "G$1",
+          "eaglePin": "1",
+          "eagleDirection": "pas"
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "D-",
+          "eagleGate": "G$1",
+          "eaglePin": "2",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "R9": {
+      "props": {
+        "Designator": "R9",
+        "DeviceName": "22OHM",
+        "Value": "22OHM-0402T-1/16W-1%",
+        "Description": "22Ω resistor",
+        "FootprintName": "0402-TIGHT",
+        "EAGLE library": "SparkFun-Resistors",
+        "EAGLE device": "-0402T-1/16W-1%"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "DP_HV",
+          "eagleGate": "G$1",
+          "eaglePin": "1",
+          "eagleDirection": "pas"
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "D+",
+          "eagleGate": "G$1",
+          "eaglePin": "2",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "J3": {
+      "props": {
+        "Designator": "J3",
+        "DeviceName": "CONN_12",
+        "Value": "",
+        "Description": "Multi connection point. Often used as Generic Header-pin footprint for 0.1 inch spaced/style header connections",
+        "FootprintName": "1X12_CASTELLATED",
+        "EAGLE library": "Castellated",
+        "EAGLE device": "CASTLE"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "D9",
+          "eagleGate": "G$1",
+          "eaglePin": "1",
+          "eagleDirection": "pas"
+        },
+        "1B": {
+          "name": "1",
+          "number": "1B",
+          "net": "D9",
+          "eagleGate": "G$1",
+          "eaglePin": "1",
+          "eagleDirection": "pas"
+        },
+        "10": {
+          "name": "10",
+          "number": "10",
+          "net": "GND",
+          "eagleGate": "G$1",
+          "eaglePin": "10",
+          "eagleDirection": "pas"
+        },
+        "10B": {
+          "name": "10",
+          "number": "10B",
+          "net": "GND",
+          "eagleGate": "G$1",
+          "eaglePin": "10",
+          "eagleDirection": "pas"
+        },
+        "11": {
+          "name": "11",
+          "number": "11",
+          "net": "RXI",
+          "eagleGate": "G$1",
+          "eaglePin": "11",
+          "eagleDirection": "pas"
+        },
+        "11B": {
+          "name": "11",
+          "number": "11B",
+          "net": "RXI",
+          "eagleGate": "G$1",
+          "eaglePin": "11",
+          "eagleDirection": "pas"
+        },
+        "12": {
+          "name": "12",
+          "number": "12",
+          "net": "TXO",
+          "eagleGate": "G$1",
+          "eaglePin": "12",
+          "eagleDirection": "pas"
+        },
+        "12B": {
+          "name": "12",
+          "number": "12B",
+          "net": "TXO",
+          "eagleGate": "G$1",
+          "eaglePin": "12",
+          "eagleDirection": "pas"
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "D8",
+          "eagleGate": "G$1",
+          "eaglePin": "2",
+          "eagleDirection": "pas"
+        },
+        "2B": {
+          "name": "2",
+          "number": "2B",
+          "net": "D8",
+          "eagleGate": "G$1",
+          "eaglePin": "2",
+          "eagleDirection": "pas"
+        },
+        "3": {
+          "name": "3",
+          "number": "3",
+          "net": "D7",
+          "eagleGate": "G$1",
+          "eaglePin": "3",
+          "eagleDirection": "pas"
+        },
+        "3B": {
+          "name": "3",
+          "number": "3B",
+          "net": "D7",
+          "eagleGate": "G$1",
+          "eaglePin": "3",
+          "eagleDirection": "pas"
+        },
+        "4": {
+          "name": "4",
+          "number": "4",
+          "net": "D6",
+          "eagleGate": "G$1",
+          "eaglePin": "4",
+          "eagleDirection": "pas"
+        },
+        "4B": {
+          "name": "4",
+          "number": "4B",
+          "net": "D6",
+          "eagleGate": "G$1",
+          "eaglePin": "4",
+          "eagleDirection": "pas"
+        },
+        "5": {
+          "name": "5",
+          "number": "5",
+          "net": "D5",
+          "eagleGate": "G$1",
+          "eaglePin": "5",
+          "eagleDirection": "pas"
+        },
+        "5B": {
+          "name": "5",
+          "number": "5B",
+          "net": "D5",
+          "eagleGate": "G$1",
+          "eaglePin": "5",
+          "eagleDirection": "pas"
+        },
+        "6": {
+          "name": "6",
+          "number": "6",
+          "net": "D4",
+          "eagleGate": "G$1",
+          "eaglePin": "6",
+          "eagleDirection": "pas"
+        },
+        "6B": {
+          "name": "6",
+          "number": "6B",
+          "net": "D4",
+          "eagleGate": "G$1",
+          "eaglePin": "6",
+          "eagleDirection": "pas"
+        },
+        "7": {
+          "name": "7",
+          "number": "7",
+          "net": "D3/SCL",
+          "eagleGate": "G$1",
+          "eaglePin": "7",
+          "eagleDirection": "pas"
+        },
+        "7B": {
+          "name": "7",
+          "number": "7B",
+          "net": "D3/SCL",
+          "eagleGate": "G$1",
+          "eaglePin": "7",
+          "eagleDirection": "pas"
+        },
+        "8": {
+          "name": "8",
+          "number": "8",
+          "net": "D2/SDA",
+          "eagleGate": "G$1",
+          "eaglePin": "8",
+          "eagleDirection": "pas"
+        },
+        "8B": {
+          "name": "8",
+          "number": "8B",
+          "net": "D2/SDA",
+          "eagleGate": "G$1",
+          "eaglePin": "8",
+          "eagleDirection": "pas"
+        },
+        "9": {
+          "name": "9",
+          "number": "9",
+          "net": "GND",
+          "eagleGate": "G$1",
+          "eaglePin": "9",
+          "eagleDirection": "pas"
+        },
+        "9B": {
+          "name": "9",
+          "number": "9B",
+          "net": "GND",
+          "eagleGate": "G$1",
+          "eaglePin": "9",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "J4": {
+      "props": {
+        "Designator": "J4",
+        "DeviceName": "CONN_12",
+        "Value": "",
+        "Description": "Multi connection point. Often used as Generic Header-pin footprint for 0.1 inch spaced/style header connections",
+        "FootprintName": "1X12_CASTELLATED",
+        "EAGLE library": "Castellated",
+        "EAGLE device": "CASTLE"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "RAW",
+          "eagleGate": "G$1",
+          "eaglePin": "1",
+          "eagleDirection": "pas"
+        },
+        "1B": {
+          "name": "1",
+          "number": "1B",
+          "net": "RAW",
+          "eagleGate": "G$1",
+          "eaglePin": "1",
+          "eagleDirection": "pas"
+        },
+        "10": {
+          "name": "10",
+          "number": "10",
+          "net": "MISO",
+          "eagleGate": "G$1",
+          "eaglePin": "10",
+          "eagleDirection": "pas"
+        },
+        "10B": {
+          "name": "10",
+          "number": "10B",
+          "net": "MISO",
+          "eagleGate": "G$1",
+          "eaglePin": "10",
+          "eagleDirection": "pas"
+        },
+        "11": {
+          "name": "11",
+          "number": "11",
+          "net": "MOSI",
+          "eagleGate": "G$1",
+          "eaglePin": "11",
+          "eagleDirection": "pas"
+        },
+        "11B": {
+          "name": "11",
+          "number": "11B",
+          "net": "MOSI",
+          "eagleGate": "G$1",
+          "eaglePin": "11",
+          "eagleDirection": "pas"
+        },
+        "12": {
+          "name": "12",
+          "number": "12",
+          "net": "D10",
+          "eagleGate": "G$1",
+          "eaglePin": "12",
+          "eagleDirection": "pas"
+        },
+        "12B": {
+          "name": "12",
+          "number": "12B",
+          "net": "D10",
+          "eagleGate": "G$1",
+          "eaglePin": "12",
+          "eagleDirection": "pas"
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "GND",
+          "eagleGate": "G$1",
+          "eaglePin": "2",
+          "eagleDirection": "pas"
+        },
+        "2B": {
+          "name": "2",
+          "number": "2B",
+          "net": "GND",
+          "eagleGate": "G$1",
+          "eaglePin": "2",
+          "eagleDirection": "pas"
+        },
+        "3": {
+          "name": "3",
+          "number": "3",
+          "net": "RESET",
+          "eagleGate": "G$1",
+          "eaglePin": "3",
+          "eagleDirection": "pas"
+        },
+        "3B": {
+          "name": "3",
+          "number": "3B",
+          "net": "RESET",
+          "eagleGate": "G$1",
+          "eaglePin": "3",
+          "eagleDirection": "pas"
+        },
+        "4": {
+          "name": "4",
+          "number": "4",
+          "net": "VCC",
+          "eagleGate": "G$1",
+          "eaglePin": "4",
+          "eagleDirection": "pas"
+        },
+        "4B": {
+          "name": "4",
+          "number": "4B",
+          "net": "VCC",
+          "eagleGate": "G$1",
+          "eaglePin": "4",
+          "eagleDirection": "pas"
+        },
+        "5": {
+          "name": "5",
+          "number": "5",
+          "net": "A3",
+          "eagleGate": "G$1",
+          "eaglePin": "5",
+          "eagleDirection": "pas"
+        },
+        "5B": {
+          "name": "5",
+          "number": "5B",
+          "net": "A3",
+          "eagleGate": "G$1",
+          "eaglePin": "5",
+          "eagleDirection": "pas"
+        },
+        "6": {
+          "name": "6",
+          "number": "6",
+          "net": "A2",
+          "eagleGate": "G$1",
+          "eaglePin": "6",
+          "eagleDirection": "pas"
+        },
+        "6B": {
+          "name": "6",
+          "number": "6B",
+          "net": "A2",
+          "eagleGate": "G$1",
+          "eaglePin": "6",
+          "eagleDirection": "pas"
+        },
+        "7": {
+          "name": "7",
+          "number": "7",
+          "net": "A1",
+          "eagleGate": "G$1",
+          "eaglePin": "7",
+          "eagleDirection": "pas"
+        },
+        "7B": {
+          "name": "7",
+          "number": "7B",
+          "net": "A1",
+          "eagleGate": "G$1",
+          "eaglePin": "7",
+          "eagleDirection": "pas"
+        },
+        "8": {
+          "name": "8",
+          "number": "8",
+          "net": "A0",
+          "eagleGate": "G$1",
+          "eaglePin": "8",
+          "eagleDirection": "pas"
+        },
+        "8B": {
+          "name": "8",
+          "number": "8B",
+          "net": "A0",
+          "eagleGate": "G$1",
+          "eaglePin": "8",
+          "eagleDirection": "pas"
+        },
+        "9": {
+          "name": "9",
+          "number": "9",
+          "net": "SCK",
+          "eagleGate": "G$1",
+          "eaglePin": "9",
+          "eagleDirection": "pas"
+        },
+        "9B": {
+          "name": "9",
+          "number": "9B",
+          "net": "SCK",
+          "eagleGate": "G$1",
+          "eaglePin": "9",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "R5": {
+      "props": {
+        "Designator": "R5",
+        "DeviceName": "2.2KOHM",
+        "Value": "2.2k",
+        "Description": "2.2kΩ resistor",
+        "FootprintName": "0402-TIGHT",
+        "EAGLE library": "SparkFun-Resistors",
+        "EAGLE device": "-0402T-1/16W-1%"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "D2/SDA",
+          "eagleGate": "G$1",
+          "eaglePin": "1",
+          "eagleDirection": "pas"
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "3.3V",
+          "eagleGate": "G$1",
+          "eaglePin": "2",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "R7": {
+      "props": {
+        "Designator": "R7",
+        "DeviceName": "2.2KOHM",
+        "Value": "2.2k",
+        "Description": "2.2kΩ resistor",
+        "FootprintName": "0402-TIGHT",
+        "EAGLE library": "SparkFun-Resistors",
+        "EAGLE device": "-0402T-1/16W-1%"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "D3/SCL",
+          "eagleGate": "G$1",
+          "eaglePin": "1",
+          "eagleDirection": "pas"
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "3.3V",
+          "eagleGate": "G$1",
+          "eaglePin": "2",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "JP14": {
+      "props": {
+        "Designator": "JP14",
+        "DeviceName": "USB_SOLDER_PADS",
+        "Value": "",
+        "Description": "Solder pad access to USB pins. Helpful to expose on PCBs so user can attach external USB connector if necessary.",
+        "FootprintName": "USB-SOLDER-PADS",
+        "EAGLE library": "SparkFun-Connectors",
+        "EAGLE device": ""
+      },
+      "pinInfoMap": {
+        "VBUS": {
+          "name": "1",
+          "number": "VBUS",
+          "net": "V_USB",
+          "eagleGate": "JP1",
+          "eaglePin": "1",
+          "eagleDirection": "pas"
+        },
+        "D-": {
+          "name": "2",
+          "number": "D-",
+          "net": "D-_HV",
+          "eagleGate": "JP1",
+          "eaglePin": "2",
+          "eagleDirection": "pas"
+        },
+        "D+": {
+          "name": "3",
+          "number": "D+",
+          "net": "DP_HV",
+          "eagleGate": "JP1",
+          "eaglePin": "3",
+          "eagleDirection": "pas"
+        },
+        "GND": {
+          "name": "4",
+          "number": "GND",
+          "net": "GND",
+          "eagleGate": "JP1",
+          "eaglePin": "4",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "JP4": {
+      "props": {
+        "Designator": "JP4",
+        "DeviceName": "JUMPER-SMT_3_1-NC_TRACE",
+        "Value": "JUMPER-SMT_3_1-NC_TRACE_SILK",
+        "Description": "Normally closed trace jumper (1 of 2 connections)",
+        "FootprintName": "SMT-JUMPER_3_1-NC_TRACE_SILK",
+        "EAGLE library": "SparkFun-Jumpers",
+        "EAGLE device": "_SILK"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "3.3V",
+          "eagleGate": "G$1",
+          "eaglePin": "1",
+          "eagleDirection": "pas"
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "VCC",
+          "eagleGate": "G$1",
+          "eaglePin": "2",
+          "eagleDirection": "pas"
+        },
+        "3": {
+          "name": "3",
+          "number": "3",
+          "net": "RAW",
+          "eagleGate": "G$1",
+          "eaglePin": "3",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "J5": {
+      "props": {
+        "Designator": "J5",
+        "DeviceName": "USB_C",
+        "Value": "",
+        "Description": "USB Type C 16Pin Connector",
+        "FootprintName": "USB-C-16P-5",
+        "EAGLE library": "USBC",
+        "EAGLE device": "5"
+      },
+      "pinInfoMap": {
+        "A5": {
+          "name": "CC1",
+          "number": "A5",
+          "net": "N$9",
+          "eagleGate": "J1",
+          "eaglePin": "CC1",
+          "eagleDirection": "pas"
+        },
+        "B5": {
+          "name": "CC2",
+          "number": "B5",
+          "net": "N$10",
+          "eagleGate": "J1",
+          "eaglePin": "CC2",
+          "eagleDirection": "pas"
+        },
+        "A6": {
+          "name": "D+",
+          "number": "A6",
+          "net": "DP_HV",
+          "eagleGate": "J1",
+          "eaglePin": "D+",
+          "eagleDirection": "pas"
+        },
+        "B6": {
+          "name": "D+",
+          "number": "B6",
+          "net": "DP_HV",
+          "eagleGate": "J1",
+          "eaglePin": "D+",
+          "eagleDirection": "pas"
+        },
+        "A7": {
+          "name": "D-",
+          "number": "A7",
+          "net": "D-_HV",
+          "eagleGate": "J1",
+          "eaglePin": "D-",
+          "eagleDirection": "pas"
+        },
+        "B7": {
+          "name": "D-",
+          "number": "B7",
+          "net": "D-_HV",
+          "eagleGate": "J1",
+          "eaglePin": "D-",
+          "eagleDirection": "pas"
+        },
+        "GND": {
+          "name": "GND",
+          "number": "GND",
+          "net": "GND",
+          "eagleGate": "J1",
+          "eaglePin": "GND",
+          "eagleDirection": "pas"
+        },
+        "GND2": {
+          "name": "GND",
+          "number": "GND2",
+          "net": "GND",
+          "eagleGate": "J1",
+          "eaglePin": "GND",
+          "eagleDirection": "pas"
+        },
+        "SHLD1": {
+          "name": "SHLD",
+          "number": "SHLD1",
+          "net": "",
+          "eagleGate": "J1",
+          "eaglePin": "SHLD",
+          "eagleDirection": "pas"
+        },
+        "SHLD2": {
+          "name": "SHLD",
+          "number": "SHLD2",
+          "net": "",
+          "eagleGate": "J1",
+          "eaglePin": "SHLD",
+          "eagleDirection": "pas"
+        },
+        "SHLD3": {
+          "name": "SHLD",
+          "number": "SHLD3",
+          "net": "",
+          "eagleGate": "J1",
+          "eaglePin": "SHLD",
+          "eagleDirection": "pas"
+        },
+        "SHLD4": {
+          "name": "SHLD",
+          "number": "SHLD4",
+          "net": "",
+          "eagleGate": "J1",
+          "eaglePin": "SHLD",
+          "eagleDirection": "pas"
+        },
+        "SHLD5": {
+          "name": "SHLD",
+          "number": "SHLD5",
+          "net": "",
+          "eagleGate": "J1",
+          "eaglePin": "SHLD",
+          "eagleDirection": "pas"
+        },
+        "SHLD6": {
+          "name": "SHLD",
+          "number": "SHLD6",
+          "net": "",
+          "eagleGate": "J1",
+          "eaglePin": "SHLD",
+          "eagleDirection": "pas"
+        },
+        "SHLD7": {
+          "name": "SHLD",
+          "number": "SHLD7",
+          "net": "",
+          "eagleGate": "J1",
+          "eaglePin": "SHLD",
+          "eagleDirection": "pas"
+        },
+        "SHLD8": {
+          "name": "SHLD",
+          "number": "SHLD8",
+          "net": "",
+          "eagleGate": "J1",
+          "eaglePin": "SHLD",
+          "eagleDirection": "pas"
+        },
+        "VBUS1": {
+          "name": "VBUS",
+          "number": "VBUS1",
+          "net": "V_USB",
+          "eagleGate": "J1",
+          "eaglePin": "VBUS",
+          "eagleDirection": "pas"
+        },
+        "VBUS2": {
+          "name": "VBUS",
+          "number": "VBUS2",
+          "net": "V_USB",
+          "eagleGate": "J1",
+          "eaglePin": "VBUS",
+          "eagleDirection": "pas"
+        }
+      }
+    }
+  }
+}

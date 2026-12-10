@@ -27,14 +27,17 @@ export function assemblyWidget(plan: AssemblyPlan, previous: AssemblyIntent | un
   goals.className = 'assembly-goals'; goals.setAttribute('role', 'group'); goals.setAttribute('aria-label', '本次装板的功能需求');
   checks.className = 'assembly-checks';
   reason.className = 'assembly-reason';
-  const choices = [['undecided', '还没决定'], ['keep', '需要这项功能'], ['omit', '接受失去这项功能']] as const;
+  const bus = plan.role === 'bus-pullup';
+  const choices = [['undecided', '还没决定'], ['keep', bus ? '保留本板上拉' : '需要这项功能'], ['omit', bus ? '改用整机上拉' : '接受失去这项功能']] as const;
   for (const [goal, label] of choices) {
     const button = node('button', label);
     button.type = 'button'; button.dataset.goal = goal;
     button.addEventListener('click', () => { if (intent.goal !== goal) update(readIntent({ goal })); });
     goals.append(button);
   }
-  for (const [key, label] of [['noDebug', '调试不用这项功能'], ['noAcceptance', '生产验收不用这项功能']] as const) {
+  const conditions = bus ? [['externalPullup', '整机同一条线上有同电压的上拉'], ['busMeasured', '不装此电阻时，工作速率和负载下的电平、上升时间实测合格']] as const :
+    [['noDebug', '调试不用这项功能'], ['noAcceptance', '生产验收不用这项功能']] as const;
+  for (const [key, label] of conditions) {
     const option = node('label'), input = node('input');
     input.type = 'checkbox'; input.name = key;
     input.addEventListener('change', () => update({ ...intent, [key]: input.checked }));
@@ -91,7 +94,7 @@ export function assemblyWidget(plan: AssemblyPlan, previous: AssemblyIntent | un
     flag.setAttribute('aria-pressed', String(intent.goal === 'review'));
     for (const button of goals.querySelectorAll('button')) button.setAttribute('aria-pressed', String(button.dataset.goal === intent.goal));
     checks.hidden = intent.goal !== 'omit' || !canOmit(plan);
-    for (const input of checks.querySelectorAll('input')) input.checked = intent[input.name as 'noDebug' | 'noAcceptance'];
+    for (const input of checks.querySelectorAll('input')) input.checked = intent[input.name as keyof AssemblyIntent] === true;
   }
   function update(next: AssemblyIntent) {
     intent = readIntent(next); display(); change(intent);

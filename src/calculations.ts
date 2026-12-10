@@ -57,9 +57,7 @@ function supply(net: Net): CalcField {
 function ledCalculation(index: CircuitIndex, part: Component): Calculation | undefined {
   const path = ledPath(index, part);
   if (!path) return;
-  const { led, resistor, ledPin, ledOuter, gpio, power, ground, junction } = path;
-  const polarities = [ledPin.pinName, ledOuter.endpoint.pinName].map(name => name?.toUpperCase()).sort().join('');
-  if (polarities !== 'AK') return;
+    const { led, resistor, gpio, power, ground, junction } = path;
   const source = power ? supply(power.net) : field('vs', gpio!.net.name + ' 带载高电平 VOH', 'V');
   const fields = [passive(resistor, 'R'), source, field('vf', led.ref + ' 正向压降 Vf', 'V')];
   if (isNcdLed(led)) fields[2].source = '原厂手册第 1 页：25 ℃、20 mA 时典型 2.0 V。须按本支路实际电流取值。';

@@ -79,6 +79,46 @@ export function connections(index: CircuitIndex, component: Component): Connecte
     .filter(endpoint => endpoint.componentId === component.id).map(endpoint => ({ net, endpoint })));
 }
 
+/** Require a matching pin on an IC. A label on an otherwise unrelated wire is insufficient. */
+function chipPin(index: CircuitIndex, net: Net, names: RegExp) {
+  return net.endpoints.find(pin => {
+    const chip = index.components.get(pin.componentId);
+    return chip && (/^(?:U|IC)\d/i.test(chip.ref) || kind(chip) === 'mcu') && names.test(pin.pinName ?? '');
+  });
+}
+
+export function busPullup(index: CircuitIndex, part: Component, pins = connections(index, part)) {
+  if (kind(part) !== 'resistor' || pins.length !== 2 || pins[0].net.id === pins[1].net.id || isZeroOhm(part)) return;
+  for (const signal of pins) {
+    const input = chipPin(index, signal.net, /^(?:SCL|SDA)$/i);
+    if (!input || groundName.test(signal.net.name) || supplyName.test(signal.net.name)) continue;
+    const far = pins.find(p => p !== signal)!;
+    if (supplyName.test(far.net.name)) return { signal, input, far, rail: far.net };
+    if (far.net.endpoints.length !== 2 || groundName.test(far.net.name)) continue;
+    const bridgePin = far.net.endpoints.find(p => p.componentId !== part.id);
+    const jumper = bridgePin && index.components.get(bridgePin.componentId);
+    if (!jumper || !/jumper|solder.?bridge|焊桥|跳线/i.test([jumper.model, jumper.description].join(' '))) continue;
+    const otherPins = connections(index, jumper);
+    const supplyPins = otherPins.filter(p => supplyName.test(p.net.name));
+    if (otherPins.length > 3 || supplyPins.length !== 1) continue;
+    const supply = supplyPins[0];
+    return { signal, input, far, rail: supply.net, jumper, bridgePin, supply };
+  }
+}
+
+export function clockOrDataTermination(index: CircuitIndex, part: Component, pins = connections(index, part)) {
+  if (kind(part) !== 'resistor' || pins.length !== 2 || pins[0].net.id === pins[1].net.id || isZeroOhm(part)) return;
+  for (const line of ['DSCL', 'DSDA']) {
+    for (const positive of pins) {
+      const plus = chipPin(index, positive.net, new RegExp('^' + line + '\\+$', 'i'));
+      if (!plus) continue;
+      const negative = pins.find(p => p !== positive)!;
+      const minus = negative.net.endpoints.find(p => p.componentId === plus.componentId && p.pinName?.toUpperCase() === line + '-');
+      if (minus) return { positive, negative, plus, minus, line };
+    }
+  }
+}
+
 function neighbor(index: CircuitIndex, net: Net, partKind: PartKind, role?: PinRole): Endpoint | undefined {
   return net.endpoints.find(endpoint => {
     const component = index.components.get(endpoint.componentId);
@@ -95,6 +135,7 @@ export function resetInput(part: Component, pin: Endpoint): boolean {
 }
 
 export function outputPin(index: CircuitIndex, net: Net): Endpoint | undefined {
+  if (groundName.test(net.name) || supplyName.test(net.name)) return;
   return net.endpoints.find(pin => {
     const part = index.components.get(pin.componentId);
     if (!part || !(kind(part) === 'mcu' || /^U\d/i.test(part.ref))) return false;
@@ -229,6 +270,12 @@ function isBootSelector(pins: ConnectedPin[]): boolean {
     && pins.some(pin => groundName.test(pin.net.name)) && pins.some(pin => supplyName.test(pin.net.name));
 }
 
+export function ledPolarity(endpoint: Endpoint): 'A' | 'K' | undefined {
+  const label = (endpoint.pinName || endpoint.pin).trim().toUpperCase();
+  if (['A', 'ANODE', '阳极', '正极'].includes(label)) return 'A';
+  if (['K', 'C', 'CATHODE', '阴极', '负极'].includes(label)) return 'K';
+}
+
 export function ledPath(index: CircuitIndex, component: Component, pins = connections(index, component)) {
   const selfKind = kind(component);
   if (selfKind !== 'led' && selfKind !== 'resistor') return;
@@ -260,8 +307,8 @@ export function ledPath(index: CircuitIndex, component: Component, pins = connec
     if (/红外|紫外|背光|光耦|光反馈|光通信|照明|infrared|ultraviolet|backlight|optocoupl|opto.?isolat|illumination|(?:^|[^a-z])ir[_ -]?(?:tx|led|emit)/i.test(use)) continue;
     const ledPin = selfKind === 'led' ? junction.endpoint : partnerPin;
     const ledOuter = selfKind === 'led' ? selfOuter : partnerOuter;
-    const ledOuterPolarity = ledOuter.endpoint.pinName?.toUpperCase();
-    if ([ledPin.pinName?.toUpperCase(), ledOuterPolarity].sort().join('') !== 'AK') continue;
+    const ledOuterPolarity = ledPolarity(ledOuter.endpoint);
+    if (!ledOuterPolarity || !ledPolarity(ledPin) || ledPolarity(ledPin) === ledOuterPolarity) continue;
     const positive = power ?? gpio;
     // The outside LED pin is the anode on the high side and the cathode on the low side.
     if (ledOuterPolarity === 'A' && ledOuter !== positive || ledOuterPolarity === 'K' && ledOuter === positive) continue;
@@ -272,8 +319,7 @@ export function ledPath(index: CircuitIndex, component: Component, pins = connec
 function ledBranch(index: CircuitIndex, component: Component, pins: ConnectedPin[]): Explanation | undefined {
     const branch = ledPath(index, component, pins);
     if (!branch) return;
-    const { resistor, led, ledPin, ledOuter, junction, partnerPin, outer, power, ground, gpio, selfOuter, partnerOuter } = branch;
-    const ledOuterPolarity = ledOuter.endpoint.pinName?.toUpperCase();
+    const { resistor, led, junction, partnerPin, outer, power, ground, gpio, selfOuter, partnerOuter } = branch;
     const selfKind = kind(component);
     const driver = gpio && outputPin(index, gpio.net);
     const program = driver && kind(index.components.get(driver.componentId)) === 'mcu';
@@ -284,10 +330,9 @@ function ledBranch(index: CircuitIndex, component: Component, pins: ConnectedPin
     const omission = gpio
       ? `如果调试和使用都用不到这盏灯，可把 ${led.ref} 和 ${resistor.ref} 一起留空。`
       : `如果用不到电源指示，可把 ${led.ref} 和 ${resistor.ref} 一起留空，用万用表测 ${power!.net.name} 对 ${ground!.net.name} 的电压。`;
-    const polarized = [ledPin.pinName?.toUpperCase(), ledOuterPolarity].sort().join('') === 'AK';
     const beginner = selfKind === 'resistor'
       ? `${purpose}${resistor.ref} 让流过灯的电流别太大。要用这盏灯，就把电阻也装上。${omission}`
-      : `${purpose}装灯时要一起装 ${resistor.ref}，让流过灯的电流别太大。${polarized ? '焊接前对准正负极，A 是正极，K 是负极。' : ''}${omission}`;
+      : `${purpose}装灯时要一起装 ${resistor.ref}，让流过灯的电流别太大。焊接前对准图上标出的阳极和阴极。${omission}`;
     const assembly = resistor.ref + ' 的两只焊盘留空时，这条支路断开，灯不会亮。用导线短接两只焊盘，会绕过限流电阻，灯或驱动端可能过流。';
     return { engineer: limited + assembly, beginner: beginner + assembly, evidence: [trace(index, junction.net, [junction.endpoint, partnerPin]), ...evidenceFor(index, outer)] };
 }
@@ -295,6 +340,20 @@ function ledBranch(index: CircuitIndex, component: Component, pins: ConnectedPin
 function explainResistor(index: CircuitIndex, component: Component, pins: ConnectedPin[]): Explanation | undefined {
   const led = ledBranch(index, component, pins);
   if (led || pins.length !== 2) return led;
+  const end = clockOrDataTermination(index, component, pins);
+  if (end) return {
+    engineer: `${component.ref} 横跨 ${pinText(index, end.plus)} 与 ${pinText(index, end.minus)}，给两根差分线提供终端负载。装在电缆端点时应核对电缆阻抗、两端的端接配置与器件手册。`,
+    beginner: '这两根线配合传信号。电缆很长时，信号到尽头可能反弹，妨碍下一次读数。这颗电阻跨在两根线之间，帮助减小反弹。板子在电缆末端且没有别的终端时，要保留。',
+    evidence: evidenceFor(index, pins, [end.plus, end.minus]),
+  };
+  const pullup = busPullup(index, component, pins);
+  if (pullup) {
+    const path = pullup.jumper ? '在 ' + pullup.jumper.ref + ' 对应焊盘连通时，' : '';
+    return { engineer: path + component.ref + ' 将 ' + pinText(index, pullup.input) + ' 所在的 ' + netName(pullup.signal.net) +
+        ' 上拉至 ' + netName(pullup.rail) + '。可按并联电阻和总线电容估算上升时间，再以目标速率和满负载实测。',
+      beginner: path + '没有芯片把 ' + netName(pullup.signal.net) + ' 拉低时，这颗电阻让它回到高电压，下一位数据才能正常传送。整机已有接到同一电压的上拉，而且少焊它时通信电平和上升时间都合格，才可以省掉这颗。',
+      evidence: [...evidenceFor(index, pins, [pullup.input]), ...(pullup.supply ? [trace(index, pullup.rail, [pullup.supply.endpoint])] : [])] };
+  }
   const bootPin = pins.find(pin => neighbor(index, pin.net, 'mcu', 'boot'));
   const headerPin = pins.find(pin => pin !== bootPin && !supplyName.test(pin.net.name) && !groundName.test(pin.net.name));
   const strap = headerPin && neighbor(index, headerPin.net, 'header');
@@ -355,10 +414,15 @@ function explainCapacitor(index: CircuitIndex, pins: ConnectedPin[]): Explanatio
   const signal = pins.find(pin => !groundName.test(pin.net.name));
   if (pins.length !== 2 || !ground || !signal) return undefined;
   const { net } = signal;
+  const bus = chipPin(index, net, /^(?:SCL|SDA)$/i);
+  if (bus && !supplyName.test(net.name)) return {
+    engineer: `该电容从 ${pinText(index, bus)} 所在的 ${netName(net)} 接地，增加总线负载。按实际上拉电阻和总电容复核上升时间，并单独检查芯片供电脚的去耦。`,
+    beginner: `现在这颗电容接在传信号的 ${netName(net)} 和地之间。电容充电需要时间，信号从低电压升回高电压会变慢。若原本想给芯片供电补电，应把它接回芯片的电源脚和地之间。`,
+    evidence: evidenceFor(index, [signal, ground], [bus]) };
   const clock = neighbor(index, net, 'mcu', 'hse') ?? neighbor(index, net, 'mcu', 'lse');
   const crystal = clock && neighbor(index, net, 'crystal');
   const reset = neighbor(index, net, 'mcu', 'reset');
-  const mcuSupply = neighbor(index, net, 'mcu', 'supply');
+  const mcuSupply = neighbor(index, net, 'mcu', 'supply') ?? chipPin(index, net, /^(?:V\+|VCC|VDD|AVDD|DVDD)(?:[@_]\d+)?$/i);
   const regulatorOutput = neighbor(index, net, 'regulator', 'vout');
   const regulatorInput = neighbor(index, net, 'regulator', 'vin');
   const preferred = [crystal, clock, reset, regulatorOutput, regulatorInput, mcuSupply]

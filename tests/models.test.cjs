@@ -10,6 +10,7 @@ const core = require('../build/test/src/model-core.js');
 const host = readFileSync('tests/fixtures/host-netlist.json', 'utf8');
 const index = core.parseJlcNetlist(host);
 const ctx = core.makeAnalysisContext(index, 'component', 'R14');
+const legacyContext = { ...ctx, branchEvidence: undefined };
 const answer = 'R14 与 LED1 串联在 PC13 上，限制灯的电流。';
 const final = JSON.stringify({ answer, citations: ['N1', 'N2'] });
 const examples = {
@@ -23,7 +24,7 @@ const examples = {
 for (const protocol of protocols) test('六协议模拟收发，传入真实接线并显示模型原文 · ' + protocol, async () => {
   const cfg = config({ provider: 'custom', base: 'http://127.0.0.1:80', protocol, model: 'unit' }, { READER_API_KEY: 'test-value' });
   const [suffix, fixture] = examples[protocol];
-  const result = await analyze(cfg, ctx, '电阻接哪儿？', async (url, req) => {
+  const result = await analyze(cfg, legacyContext, '电阻接哪儿？', async (url, req) => {
     assert.equal(url, cfg.base + suffix);
     assert.equal(req.headers[protocol === 'anthropic' ? 'x-api-key' : protocol === 'gemini' ? 'x-goog-api-key' : 'Authorization'],
       ['anthropic', 'gemini'].includes(protocol) ? 'test-value' : 'Bearer test-value');
@@ -43,14 +44,14 @@ test('不同问法收到模型当次回答，接线冲突要求重新作答，�
   const bad = JSON.stringify({ answer: 'R14作为下拉电阻，灯可以直接接电源。', citations: ['N1'] });
   const texts = [bad, final];
   const cfg = config({}, {});
-  const result = await analyze(cfg, ctx, '它可以省吗？', async (_, opt) => {
+  const result = await analyze(cfg, legacyContext, '它可以省吗？', async (_, opt) => {
     if (texts.length === 1) assert.match(opt.body, /上次回答/);
     return Response.json({ message: { content: texts.shift() } });
   });
   assert.equal(result.answer, answer);
   assert.equal(result.attempts.length, 2);
   assert.equal(result.warnings.length, 0);
-  const flagged = await analyze(cfg, ctx, '它可以省吗？', async () => Response.json({ message: { content: bad } }));
+  const flagged = await analyze(cfg, legacyContext, '它可以省吗？', async () => Response.json({ message: { content: bad } }));
   assert.equal(flagged.answer, JSON.parse(bad).answer);
   assert.ok(flagged.warnings.length > 0);
   assert.deepEqual(core.reviewAnalysis(ctx, 'LED1 不可以直接接电源。', ['N1']), []);
@@ -111,7 +112,7 @@ test('从独立的串联支路判断空焊，保留短接条件与布局建议',
 test('硅基流动适配快速回答，明确拒绝可选参数时调整一次，并保留同一份接线', async () => {
   const cfg = config({ provider: 'siliconflow' }, { SILICONFLOW_API_KEY: 'test-value' });
   const requests = [];
-  const result = await analyze(cfg, ctx, '电阻接哪儿？', async (_, req) => {
+  const result = await analyze(cfg, legacyContext, '电阻接哪儿？', async (_, req) => {
     requests.push(JSON.parse(req.body));
     if (requests.length === 1) return Response.json({ error: { message: 'enable_thinking is not supported' } }, { status: 400 });
     return Response.json(examples.chat[1]);
@@ -124,7 +125,7 @@ test('硅基流动适配快速回答，明确拒绝可选参数时调整一次�
   assert.equal(result.answer, answer);
   assert.equal(result.attempts.length, 2);
   let calls = 0;
-  await assert.rejects(analyze(cfg, ctx, '帮我读图', async () => {
+  await assert.rejects(analyze(cfg, legacyContext, '帮我读图', async () => {
     calls++; return new Response(null, { status: 401 });
   }), /401/);
   assert.equal(calls, 1);
