@@ -1,6 +1,6 @@
 import { CircuitIndex } from './circuit';
 import { encodeProjectData, type ProjectData, type RecordedQuestion, type SchematicData } from './project-data';
-import { componentCard, netCard, netTitle, readMode, type Card, type Mode } from './reader';
+import { componentCard, netCard, netTitle, readMode, readings, type Card, type Mode } from './reader';
 import { makeAnalysisContext } from './analysis';
 import { questionWidget } from './question-widget';
 import { calculationWidget } from './calculation-widget';
@@ -146,11 +146,10 @@ function renderCard(card: Card) {
     });
     selection.append(widget);
   }
-  for (const [type, title, text] of [['beginner', card.kind === 'component' ? '入门 · 要不要装' : '入门 · 这根线做什么', card.beginner],
-    ['engineer', '工程师 · 作用与依据', card.engineer]]) {
-    if (mode !== 'both' && mode !== type) continue;
+  for (const reading of readings) {
+    if (mode !== 'both' && mode !== reading.mode) continue;
     const section = element('section', undefined, 'reading');
-    section.append(element('h3', title), element('p', text)); selection.append(section);
+    section.append(element('h3', reading.title), element('p', card[reading.mode])); selection.append(section);
   }
   if (mode !== 'beginner' && card.calculation) {
     let widget = calculationCards.get(picker.value);

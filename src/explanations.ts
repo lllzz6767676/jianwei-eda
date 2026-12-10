@@ -119,6 +119,75 @@ function netName(net: Net): string {
   return net.name || '未命名网络';
 }
 
+function plainPin(index: CircuitIndex, pin: Endpoint): string {
+  const name = pin.pinName && pin.pinName !== pin.pin ? '（' + pin.pinName + '）' : '';
+  const part = index.components.get(pin.componentId);
+  return (kind(part) === 'header' ? '接口 ' : '') + partRef(index, pin) + ' 的 ' + pin.pin + ' 脚' + name;
+}
+
+function otherEnd(index: CircuitIndex, pin: ConnectedPin): string {
+  if (groundName.test(pin.net.name)) return '地线 ' + pin.net.name;
+  if (supplyName.test(pin.net.name)) return '电源线 ' + pin.net.name;
+  const peers = pin.net.endpoints.filter(p => p.componentId !== pin.endpoint.componentId);
+  if (peers.length === 1) return plainPin(index, peers[0]);
+  if (pin.net.name) return pin.net.name + ' 这条线';
+  if (peers.length) return '与' + plainPin(index, peers[0]) + '相连的线';
+  return '一条未命名的线';
+}
+
+/** Retain facts that follow from the pins even when the intended assembly option is undocumented. */
+export function reviewConnections(index: CircuitIndex, part: Component, pins = connections(index, part)) {
+  const ref = part.ref, type = kind(part);
+  if (!pins.length) return {
+    connected: ref + ' 在这份网表里没有引脚连接记录。', loss: '',
+    check: '请在原图核对 ' + ref + ' 的引脚与连线，判断它是否接入电路。',
+  };
+  if (type === 'resistor' && pins.length === 2 && pins[0].net.id !== pins[1].net.id) {
+    const connector = pins.filter(p => !supplyName.test(p.net.name) && !groundName.test(p.net.name) && p.net.endpoints.length === 2)
+      .flatMap(p => p.net.endpoints).find(p => kind(index.components.get(p.componentId)) === 'header');
+    return {
+      connected: ref + ' 把 ' + otherEnd(index, pins[0]) + '连到' + otherEnd(index, pins[1]) + '。',
+      loss: '少焊 ' + ref + '，经过这颗电阻的路就断了。',
+      check: connector ? '如果外接设备还要用这个接口脚，就保留 ' + ref + '。' :
+        '先核对 ' + netName(pins[0].net) + ' 和 ' + netName(pins[1].net) + ' 之间是否还需要经过这颗电阻的电流。',
+    };
+  }
+  if (pins.length === 1 && /^TP\d/i.test(ref) && /测试点|test[\s_-]*point/i.test([part.model, part.value, part.description].join(' '))) {
+    const where = netName(pins[0].net);
+    return { connected: ref + ' 是给表笔或测试探针碰的地方，可以从这里量 ' + where + ' 这条线的电压。',
+      loss: '如果这里是裸铜焊盘，做电路板时就已经有了，无需另买零件。',
+      check: '如果准备在 ' + ref + ' 上焊测试针，先确认调试或出厂检测是否要从这里测量。' };
+  }
+  if (type === 'unknown' && /^U\d/i.test(ref)) {
+    const supply = pins.find(p => pinRole(part, p.endpoint) === 'supply' && !groundName.test(p.net.name));
+    const powerText = supply ? ref + ' 从 ' + netName(supply.net) + ' 取电。' : '';
+    for (const { net, endpoint } of pins) {
+      if (groundName.test(net.name) || supplyName.test(net.name)) continue;
+      const driver = outputPin(index, net);
+      if (driver?.componentId !== part.id || driver.pin !== endpoint.pin) continue;
+      for (const peer of net.endpoints) {
+        const next = index.components.get(peer.componentId);
+        const branch = next && ledPath(index, next);
+        if (branch?.gpio?.net.id !== net.id) continue;
+        return { connected: powerText + plainPin(index, endpoint) + ' 通过电阻 ' + branch.resistor.ref + ' 控制灯 ' + branch.led.ref + '。',
+          loss: '少了 ' + ref + '，它就不能再控制这盏灯的亮灭。',
+          check: '如果要去掉 ' + ref + '，还需核对它的其他引脚有没有承担别的功能。' };
+      }
+    }
+    const reset = pins.find(p => resetInput(part, p.endpoint));
+    const button = reset && resetSwitch(index, reset.net);
+    if (reset && button) return {
+      connected: powerText + plainPin(index, reset.endpoint) + ' 接在 ' + netName(reset.net) + ' 上。' + partRef(index, button) + ' 把这只脚接到地时，' + ref + ' 就进入复位。',
+      loss: '', check: '要判断少装 ' + ref + ' 会少哪项板上功能，还需核对它在产品中负责的工作。',
+    };
+  }
+  const ends = pins.slice(0, 3).map(p => p.endpoint.pin + ' 脚接' + otherEnd(index, p));
+  const connected = ref + (pins.length > ends.length ? ' 的部分接线为 ' : ' 的 ') + ends.join('，') + '。';
+  const pin = pins.find(p => !groundName.test(p.net.name) && !supplyName.test(p.net.name)) ?? pins[0];
+  return { connected, loss: '', check: '要判断少装 ' + ref + ' 会影响什么，先查器件资料，核对它的 ' + pin.endpoint.pin +
+    ' 脚在 ' + netName(pin.net) + ' 上起什么作用。' };
+}
+
 function trace(index: CircuitIndex, net: Net, endpoints: Endpoint[]): string {
   return `${endpoints.map(endpoint => pinText(index, endpoint)).join(' ↔ ')}（${netName(net)}）`;
 }
@@ -321,7 +390,7 @@ function explainCapacitor(index: CircuitIndex, pins: ConnectedPin[]): Explanatio
   return undefined;
 }
 
-function explainHeader(index: CircuitIndex, pins: ConnectedPin[]): Explanation | undefined {
+function explainHeader(index: CircuitIndex, part: Component, pins: ConnectedPin[]): Explanation | undefined {
   if (!pins.length) return undefined;
   const data = pins.find(pin => neighbor(index, pin.net, 'mcu', 'swdio'));
   const clock = pins.find(pin => neighbor(index, pin.net, 'mcu', 'swclk'));
@@ -340,6 +409,16 @@ function explainHeader(index: CircuitIndex, pins: ConnectedPin[]): Explanation |
     beginner: `把小帽套在相邻的两根针上，这两根针就接通了。芯片开机时会看 ${bootNets[0]} 这个脚的电压，决定从哪里读程序。要用小帽切换就装这排针。只用一种启动方式时，确认别的接线能把这个脚的电压固定好，才可以不装。`,
     evidence: [...evidenceFor(index, pins), ...evidenceFor(index, indirectBoot.map(path => path.remote))],
   };
+  const ground = pins.find(pin => groundName.test(pin.net.name));
+  const input = pins.find(pin => !groundName.test(pin.net.name) && (supplyName.test(pin.net.name) || supplyName.test(pin.endpoint.pinName ?? '')));
+  if (pins.length === 2 && input && ground && /电源输入|\d\s*V\s*(?:输入|IN\b)|power input/i.test([part.value, part.model, part.description].join(' '))) {
+    const fuse = neighbor(index, input.net, 'fuse');
+    return { beginner: '外部电源从 ' + part.ref + ' 的 ' + input.endpoint.pin + ' 脚接到板上，' + ground.endpoint.pin + ' 脚接地。' +
+        (fuse ? '这根电源线还连着保险丝 ' + partRef(index, fuse) + '。' : '') + '少焊这个接口，就不能再从这里插线给板子供电。',
+      engineer: pinText(index, input.endpoint) + ' 接输入网 ' + netName(input.net) + '，' + pinText(index, ground.endpoint) + ' 接 ' + netName(ground.net) + '。' +
+        (fuse ? '同网的保险丝端点为 ' + pinText(index, fuse) + '。' : '') + '省去该接口前应核对其他供电入口。',
+      evidence: evidenceFor(index, [input, ground], fuse ? [fuse] : []) };
+  }
   const powerExample = pins.find(pin => supplyName.test(pin.net.name));
   const example = powerExample ?? signalPins.find(pin => pin.net.name);
   const pinExample = example
@@ -445,16 +524,19 @@ export function explainComponent(index: CircuitIndex, component: Component): Exp
       evidence: evidenceFor(index, [...new Set([...(power ? [power] : []), ...cc, ...data, ...pins])], regulator ? [regulator] : []),
     };
   } else if (type === 'header') {
-    const explanation = explainHeader(index, pins);
+    const explanation = explainHeader(index, component, pins);
     if (explanation) return explanation;
   }
-  const label = component.model || component.value || '图上器件';
-  return pins.length ? {
-    engineer: `${label} 接到 ${[...new Set(pins.map(pin => netName(pin.net)))].slice(0, 6).join('、')}。板上用途待确认。`,
-    beginner: '图上能看出这个零件连到了哪里，还看不出拿掉它会影响什么。先按图装，确认它负责什么之后再决定能不能省。', evidence,
-  } : {
-    engineer: `${label} 的连网引脚未出现在当前网表。`, beginner: '这里没有读到这个零件的接线。先核对图纸上它接在哪里、有没有写明要不要装，再决定能不能省。', evidence,
-  };
+  const review = reviewConnections(index, component, pins);
+  const mapping = pins.slice(0, 6).map(p => pinText(index, p.endpoint) + ' → ' + netName(p.net)).join('，');
+  const identity = component.ref + (component.value ? '（' + component.value + '）' : '');
+  let engineering = review.connected;
+  if (type === 'resistor' && pins.length === 2 && pins[0].net.id !== pins[1].net.id) {
+    engineering = identity + ' 留空会断开经过该器件的支路。' + (isZeroOhm(component) ? '这是零欧姆跨接位，核对其装配配置。' :
+      '以两个引脚的实际压差 ΔV 和非零阻值 R 复核电流，I = ΔV / R。');
+  }
+  return { beginner: review.connected + review.loss + review.check,
+    engineer: (mapping ? mapping + '。' : '') + engineering + review.check, evidence };
 }
 
 function powerEndpoints(index: CircuitIndex, net: Net): Endpoint[] {
@@ -572,7 +654,7 @@ export function explainNet(index: CircuitIndex, net: Net): NetExplanation {
     beginner: `这条线把芯片接到小灯 ${partRef(index, led)} 的电路里。小灯电路接齐后，芯片可以通过这条线开关小灯，什么时候亮由程序决定。`,
     evidence: [trace(index, net, keyEndpoints), trace(index, indicator.remote.net, [indicator.remote.endpoint, led])], keyEndpoints,
   };
-  let beginner = '下面能看到这条线接到了哪里。要知道它传什么，还得看相连的零件和板上的程序怎么使用它。';
+  let beginner: string;
   if (gpio && header) {
     const serial = /(?:^|\/)USART\d+_(TX|RX)$/i.exec(net.name)?.[1].toUpperCase();
     if (serial) {
@@ -581,6 +663,16 @@ export function explainNet(index: CircuitIndex, net: Net): NetExplanation {
     } else {
       beginner = `这条线把芯片的一个脚接到 ${partRef(index, header)} 这组接线针。外面要接按钮或其他零件时，可以从这里找到这个接点。怎么用还要看板上的程序。`;
     }
+  } else if (keyEndpoints.length) {
+    const shown = keyEndpoints.slice(0, 3);
+    const pins = shown.map(pin => plainPin(index, pin)).join('、');
+    const remaining = net.endpoints.length - shown.length;
+    beginner = net.endpoints.length === 1
+      ? `${netName(net)} 目前只找到一个接点，连在${pins}。可以在原图查找这个网名，核对另一端接在哪里。`
+      : `${pins} 都连在 ${netName(net)} 这条线上。${remaining ? '这条线上还有 ' + remaining + ' 个接点。' : ''}`;
+    if (header && net.endpoints.length > 1) beginner += '要从 ' + partRef(index, header) + ' 接外部设备，可以按这个脚号对线。';
+  } else {
+    beginner = netName(net) + ' 在这份网表里没有引脚记录。可以在原图查找这个网名，核对它连到了哪里。';
   }
   return {
     engineer: gpio && header

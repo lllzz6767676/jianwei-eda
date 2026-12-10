@@ -21,6 +21,7 @@ async function build() {
     ['LICENSE', 'LICENSE'],
     ['dist/index.js', 'dist/index.js'],
     ['iframe/index.html', 'iframe/index.html'],
+    ['iframe/theme.css', 'iframe/theme.css'],
     ['iframe/panel.css', 'iframe/panel.css'],
     ['iframe/assembly.css', 'iframe/assembly.css'],
     ['iframe/questions.css', 'iframe/questions.css'],

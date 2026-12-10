@@ -68,7 +68,7 @@ async function main() {
       let note = document.getElementById('recording-caption');
       if (!note) {
         note = document.createElement('div'); note.id='recording-caption';
-        Object.assign(note.style,{ position:'fixed',bottom:'0',left:'0',right:'0',padding:'13px 22px',background:'#122f2d',
+        Object.assign(note.style,{ position:'fixed',bottom:'0',left:'0',right:'0',padding:'13px 22px',background:'#153f85',
           color:'white',font:'600 19px/1.5 system-ui,sans-serif',zIndex:9999,pointerEvents:'none' });
         document.body.append(note);
         const pointer=document.createElement('i');pointer.id='recording-pointer';

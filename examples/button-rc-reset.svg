@@ -1,43 +1,43 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="850" height="490" viewBox="0 0 850 490" fill="none" font-family="sans-serif">
   <rect width="850" height="490" fill="white"/>
-  <g stroke="#08775b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+  <g stroke="#547297" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
     <path data-net="VDD_3V3" d="M132 125H182V69H681V150 M342 69V102"/>
     <path data-net="RESET_N" d="M342 169V215H609 M440 215V297 M342 215V283 M509 215V153"/>
     <path data-net="GND" d="M132 164H156V378H681V283 M342 314V378 M440 341V378 M555 378V398 M541 398H569 M545 405H565 M550 412H560"/>
-    <g fill="#08775b" stroke="none">
+    <g fill="#547297" stroke="none">
       <circle cx="342" cy="69" r="3.7"/><circle cx="342" cy="215" r="3.7"/><circle cx="440" cy="215" r="3.7"/>
       <circle cx="509" cy="215" r="3.7"/><circle cx="342" cy="378" r="3.7"/><circle cx="440" cy="378" r="3.7"/><circle cx="555" cy="378" r="3.7"/>
     </g>
   </g>
-  <g fill="#24594d" font-size="15">
+  <g fill="#3c5575" font-size="15">
     <text x="217" y="59">VDD_3V3</text><text x="365" y="205">RESET_N</text><text x="575" y="406">GND</text>
   </g>
-  <g data-component="J4" stroke="#263c44" stroke-width="2">
-    <rect x="61" y="102" width="71" height="83" rx="4" fill="#f6f9f8"/>
+  <g data-component="J4" stroke="#273e5c" stroke-width="2">
+    <rect x="61" y="102" width="71" height="83" rx="4" fill="#f3f6fc"/>
     <path d="M93 125H132 M93 164H132"/><circle cx="88" cy="125" r="5"/><circle cx="88" cy="164" r="5"/>
-    <g fill="#233a41" stroke="none" font-size="15"><text x="62" y="90">J4 电源输入</text><text x="110" y="119">1</text><text x="110" y="158">2</text></g>
+    <g fill="#213755" stroke="none" font-size="15"><text x="62" y="90">J4 电源输入</text><text x="110" y="119">1</text><text x="110" y="158">2</text></g>
   </g>
-  <g data-component="R9" stroke="#263c44" stroke-width="2.5">
+  <g data-component="R9" stroke="#273e5c" stroke-width="2.5">
     <path d="M342 102V110 M342 160V169"/><rect x="333" y="110" width="18" height="50" fill="#fff"/>
-    <g fill="#233a41" stroke="none" font-size="16"><text x="363" y="132">R9</text><text x="363" y="153">10 kΩ</text></g>
+    <g fill="#213755" stroke="none" font-size="16"><text x="363" y="132">R9</text><text x="363" y="153">10 kΩ</text></g>
   </g>
-  <g data-component="C8" stroke="#263c44" stroke-width="2.5">
+  <g data-component="C8" stroke="#273e5c" stroke-width="2.5">
     <path d="M342 283V294 M323 294H361 M323 304H361 M342 304V314"/>
-    <g fill="#233a41" stroke="none" font-size="16"><text x="250" y="299">C8</text><text x="250" y="319">100 nF</text></g>
+    <g fill="#213755" stroke="none" font-size="16"><text x="250" y="299">C8</text><text x="250" y="319">100 nF</text></g>
   </g>
-  <g data-component="SW2" stroke="#263c44" stroke-width="2.5">
+  <g data-component="SW2" stroke="#273e5c" stroke-width="2.5">
     <circle cx="440" cy="300" r="3" fill="white"/><circle cx="440" cy="338" r="3" fill="white"/>
     <path d="M440 335L421 307 M404 317H421 M404 310V324"/>
-    <g fill="#233a41" stroke="none" font-size="16"><text x="456" y="312">SW2</text><text x="456" y="333">常开按钮</text></g>
+    <g fill="#213755" stroke="none" font-size="16"><text x="456" y="312">SW2</text><text x="456" y="333">常开按钮</text></g>
   </g>
-  <g data-component="TP3" stroke="#263c44" stroke-width="2.5">
+  <g data-component="TP3" stroke="#273e5c" stroke-width="2.5">
     <circle cx="509" cy="146" r="7" fill="white"/>
-    <text x="525" y="150" fill="#233a41" stroke="none" font-size="16">TP3</text>
+    <text x="525" y="150" fill="#213755" stroke="none" font-size="16">TP3</text>
   </g>
-  <g data-component="U3" stroke="#263c44" stroke-width="2.5">
-    <rect x="621" y="162" width="128" height="109" rx="4" fill="#f1f6f4"/>
+  <g data-component="U3" stroke="#273e5c" stroke-width="2.5">
+    <rect x="621" y="162" width="128" height="109" rx="4" fill="#edf3fc"/>
     <path d="M609 215H616 M681 150V162 M681 271V283"/><circle cx="618" cy="215" r="3" fill="white"/>
-    <g fill="#233a41" stroke="none" font-size="15"><text x="696" y="143">U3</text><text x="694" y="160">3</text>
+    <g fill="#213755" stroke="none" font-size="15"><text x="696" y="143">U3</text><text x="694" y="160">3</text>
       <text x="658" y="185">VDD</text><text x="600" y="205">1</text><text x="633" y="220">RESET_N</text>
       <text x="660" y="259">GND</text><text x="692" y="285">2</text></g>
   </g>

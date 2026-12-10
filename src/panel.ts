@@ -1,7 +1,7 @@
 import { CircuitIndex } from './circuit';
 import type { Component, Net } from './circuit';
 import { PriceBook } from './pricing';
-import { componentCard, MODE_KEY, netCard, netTitle, product, readMode, REQUEST_TOPIC, VIEW_TOPIC } from './reader';
+import { componentCard, MODE_KEY, netCard, netTitle, product, readMode, readings, REQUEST_TOPIC, VIEW_TOPIC } from './reader';
 import type { Request, View } from './reader';
 import { questionWidget } from './question-widget';
 import { makeAnalysisContext } from './analysis';
@@ -83,14 +83,10 @@ function render(view: View): void {
     article.append(assemblyCache.widget);
   } else assemblyCache = undefined;
 
-  const explanations = [
-    { mode: 'beginner', title: card.kind === 'component' ? '入门 · 要不要装' : '入门 · 这根线做什么', content: card.beginner },
-    { mode: 'engineer', title: '工程师', content: card.engineer },
-  ];
-  for (const explanation of explanations) {
-    if (view.mode !== 'both' && view.mode !== explanation.mode) continue;
-    const section = element('div');
-    section.append(element('h2', explanation.title), element('p', explanation.content));
+  for (const reading of readings) {
+    if (view.mode !== 'both' && view.mode !== reading.mode) continue;
+    const section = element('div', undefined, 'reading');
+    section.append(element('h2', reading.title), element('p', card[reading.mode]));
     article.append(section);
   }
 

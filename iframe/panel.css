@@ -1,27 +1,7 @@
 :root {
-  color-scheme: light;
-  --ink: #20333c;
-  --muted: #536872;
-  --line: #d6e1e3;
-  --paper: #fff;
-  --base: #f3f7f7;
-  --accent: #006752;
-  --soft: #e6f4ed;
   font: 14px/1.58 system-ui, "Microsoft YaHei UI", sans-serif;
   color: var(--ink);
   background: var(--base);
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-    --ink: #e5efed;
-    --muted: #afc2c1;
-    --line: #354b4c;
-    --paper: #202e31;
-    --base: #172326;
-    --accent: #8de0be;
-    --soft: #233f39;
-  }
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -33,13 +13,13 @@ button, summary { cursor: pointer; }
 .toolbar { position: sticky; top: 0; z-index: 1; padding: 8px 0; margin: -8px 0 6px; background: var(--base); }
 .mode { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px; padding: 3px; border: 1px solid var(--line); border-radius: 9px; background: var(--paper); }
 .mode button { padding: 6px 2px; border: 0; border-radius: 6px; color: var(--muted); background: none; }
-.mode button[aria-pressed="true"] { background: var(--soft); color: var(--accent); font-weight: 700; }
+.mode button[aria-pressed="true"] { background: var(--accent); color: var(--paper); font-weight: 700; }
 .card, .empty, .import, #sample { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; }
 .empty { padding: 28px 13px; color: var(--muted); margin: 0; }
 .card { overflow: hidden; }
 .card > div, .card > details { padding: 12px; }
 .card > div + div, .card > details { border-top: 1px solid var(--line); }
-.card-top { border-left: 3px solid var(--accent); }
+.card-top { border-left: 3px solid var(--accent); background: var(--soft); }
 h1, h2, p { overflow-wrap: anywhere; margin: 0; }
 h1 { font-size: 19px; line-height: 1.32; }
 h2 { font-size: 12px; font-weight: 750; color: var(--accent); margin-bottom: 3px; }

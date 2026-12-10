@@ -4,14 +4,14 @@
 .assembly-heading h3 { margin: 0; color: var(--ink); font-size: 15px; }
 .assembly p { margin: 6px 0; overflow-wrap: anywhere; }
 .assembly .assembly-path { padding: 4px 7px; border-radius: 4px; background: var(--soft); color: var(--ink); font: 600 12px/1.6 ui-monospace, Consolas, monospace; }
-.assembly-status { padding: 1px 8px; border-radius: 4px; font-size: 13px; background: #faf0d8; color: #71470c; }
-.assembly-status[data-status="应保留"] { background: #e5edf8; color: #294c78; }
-.assembly-status[data-status="省装候选"] { background: #d9f1e4; color: #166244; }
+.assembly-status { padding: 1px 8px; border-radius: 4px; font-size: 13px; background: var(--warn-bg); color: var(--warn); }
+.assembly-status[data-status="应保留"] { background: var(--accent); color: var(--paper); }
+.assembly-status[data-status="省装候选"] { background: var(--soft); color: var(--brand); }
 .assembly-goals { display: flex; flex-wrap: wrap; gap: 4px; margin: 8px 0; }
 .assembly-goals button, .assembly-flag { border: 1px solid var(--line); border-radius: 5px; color: var(--ink); background: var(--paper); padding: 4px 6px; font: inherit; font-size: 12px; }
-.assembly-goals button[aria-pressed="true"] { color: var(--accent); background: var(--soft); border-color: var(--accent); font-weight: 700; }
+.assembly-goals button[aria-pressed="true"], .assembly-flag[aria-pressed="true"] { color: var(--accent); background: var(--soft); border-color: var(--accent); font-weight: 700; }
 .assembly-checks label { display: flex; align-items: center; gap: 6px; padding: 3px 0; cursor: pointer; }
-.assembly-checks input { accent-color: #086c5c; margin: 0; }
+.assembly-checks input { margin: 0; }
 .assembly-reason, .assembly details { font-size: 13px; }
 .assembly details { margin-top: 8px; border-top: 1px solid var(--line); padding-top: 6px; }
 .assembly details ul { font-family: ui-monospace, Consolas, monospace; font-size: 12px; }

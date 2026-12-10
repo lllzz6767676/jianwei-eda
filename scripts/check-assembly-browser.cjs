@@ -36,6 +36,12 @@ async function main() {
   let second, saved;
   try {
     await open(first,file);
+    const appearance = await first.evaluate(()=>({
+      titles:[...document.querySelectorAll('.reading h3')].map(h=>h.textContent),
+      header:getComputedStyle(document.querySelector('.top')).backgroundColor,
+      card:getComputedStyle(document.querySelector('aside')).backgroundColor,
+    }));
+    assert.deepEqual(appearance,{titles:['入门','工程师'],header:'rgb(20, 79, 191)',card:'rgb(255, 255, 255)'});
     assert.equal(await status(first),'待确认');
     await click(first,part('r2')); await click(first,goal('keep'));
     assert.equal(await status(first),'应保留');
@@ -52,6 +58,7 @@ async function main() {
     assert(!await first.evaluate(()=>!!document.querySelector('.branch-wire,.branch-part')));
     await click(first,goal('keep')); assert.equal(await status(first),'应保留');
     await click(first,part('r8')); await click(first,goal('review')); assert.equal(await status(first),'待确认');
+    assert.match(await first.evaluate(()=>document.querySelector('.reading p').textContent),/U1 的 4 脚.*J2 的 1 脚/);
     assert.match(await first.evaluate(()=>document.querySelector('#assembly-summary').textContent),/3 项功能需求，省装候选 2 个装配位/);
     await click(first,'#mode [data-mode="engineer"]');
     // A local form value is never part of the saved document.

@@ -57,7 +57,9 @@ export function assemblyWidget(plan: AssemblyPlan, previous: AssemblyIntent | un
   function display() {
     const verdict = assemblyVerdict(plan, intent);
     status.textContent = verdict.status; status.dataset.status = verdict.status;
-    reason.textContent = verdict.reason;
+    reason.hidden = plan.role === 'unknown' && intent.goal !== 'review';
+    reason.textContent = plan.role === 'unknown' && intent.goal === 'review'
+      ? '已将 ' + plan.parts[0].ref + ' 列入本图的待确认清单。' : verdict.reason;
     flag.textContent = intent.goal === 'review' ? '移出待确认清单' : '列入待确认清单';
     flag.setAttribute('aria-pressed', String(intent.goal === 'review'));
     for (const button of goals.querySelectorAll('button')) button.setAttribute('aria-pressed', String(button.dataset.goal === intent.goal));

@@ -1,0 +1,17 @@
+:root {
+  color-scheme: light;
+  --ink: #172c49;
+  --muted: #50647f;
+  --paper: #ffffff;
+  --base: #f3f6fc;
+  --line: #cdd9e9;
+  --accent: #195ad8;
+  --brand: #144fbf;
+  --soft: #edf3ff;
+  --edge: #a8c1eb;
+  --mark: #125ee5;
+  --mark-fill: #2468eb24;
+  --warn: #8c5415;
+  --warn-bg: #fff4dc;
+  accent-color: var(--accent);
+}

@@ -1,7 +1,7 @@
 import { CircuitIndex } from './circuit';
 import type { Component, Net } from './circuit';
 import { mallLink } from './pricing';
-import { componentCard, netCard, netTitle, product, readMode } from './reader';
+import { componentCard, netCard, netTitle, product, readMode, readings } from './reader';
 import type { Mode } from './reader';
 import { questionWidget } from './question-widget';
 import type { AnalysisContext } from './analysis';
@@ -225,11 +225,10 @@ function render(): void {
     head.append(link);
   }
   article.append(head);
-  for (const view of ['beginner', 'engineer'] as const) {
-    if (mode !== view && mode !== 'both') continue;
+  for (const reading of readings) {
+    if (mode !== reading.mode && mode !== 'both') continue;
     const section = element('section', undefined, 'reading');
-    const heading = view === 'engineer' ? '工程师版' : card.kind === 'component' ? '入门版 · 要不要装' : '入门版 · 这根线做什么';
-    section.append(element('h3', heading), element('p', card[view]));
+    section.append(element('h3', reading.title), element('p', card[reading.mode]));
     article.append(section);
   }
   const links = evidence('对照图上的接线', card.evidence);

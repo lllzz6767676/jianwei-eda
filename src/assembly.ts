@@ -1,5 +1,5 @@
 import type { CircuitIndex, Component, Endpoint, Net } from './circuit';
-import { connections, groundName, kind, ledPath, outputPin, resetInput, supplyName } from './explanations';
+import { connections, groundName, kind, ledPath, outputPin, resetInput, reviewConnections, supplyName } from './explanations';
 import { calculateFor } from './calculations';
 
 export type AssemblyRole = 'indicator' | 'reset-button' | 'pullup' | 'timing' | 'fuse' | 'protection' | 'unknown';
@@ -125,19 +125,18 @@ export function assemblyPlan(index: CircuitIndex, part: Component): AssemblyPlan
       '核对接口暴露方式、所需抗扰等级、替代保护及样机测试结果。', '短接焊盘会把这条线直接接地。');
     if (type === 'resistor') {
       const a = netName(pins[0].net), b = netName(pins[1].net);
-      return finish('unknown', [part], part.ref + ' 的装配用途', ownLinks(),
-        part.ref + ' 留空后，电流就不能经过它从 ' + a + ' 流到 ' + b + '。现有资料还不能判断产品会失去什么功能。',
-        '核对两端接的电路、外部设备和实际用法，再决定是否装上。',
+      const review = reviewConnections(index, part, pins);
+      return finish('unknown', [part], part.ref + ' 的装配用途', ownLinks(), review.loss, review.check,
         '跨接焊盘会把 ' + a + ' 与 ' + b + ' 直接相连，绕过 ' + part.ref + '。', { labels: [a, part.ref, b] });
     }
   }
-  return finish('unknown', [part], part.ref + ' 的装配用途', ownLinks(),
-    '现有接线还不足以确定少装它会失去哪些功能。', '向设计者确认它负责哪项功能，并核对器件手册和相邻引脚。');
+  const review = reviewConnections(index, part, pins);
+  return finish('unknown', [part], part.ref + ' 的装配用途', ownLinks(), review.loss || review.connected, review.check);
 }
 
 export function assemblyVerdict(plan: AssemblyPlan, incoming?: Partial<AssemblyIntent>): AssemblyVerdict {
   const intent = readIntent(incoming);
-  if (plan.role === 'unknown') return { status: '待确认', reason: plan.loss + plan.verify };
+  if (plan.role === 'unknown') return { status: '待确认', reason: plan.verify };
   if (intent.goal === 'undecided' || intent.goal === 'review') return { status: '待确认', reason: '先选这次装板是否需要「' + plan.feature + '」。' };
   const refs = plan.parts.map(p => p.ref).join('、');
   if (intent.goal === 'keep') return { status: '应保留', reason: '你要保留这项功能。按当前接线，应装上 ' + refs + '。' };
