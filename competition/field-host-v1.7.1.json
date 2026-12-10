@@ -1,0 +1,39 @@
+{
+  "packageSha256": "ec5008265b72ce38a9c0ac225111dbc7d43373aefd361b266d8d950d191f19b8",
+  "entrySha256": "9b2cc23780908dff6ff39cc79c87eaa5c68b8ed16b9e5512c629137cfc843ee9",
+  "release": "1.7.1",
+  "edition": "4.1.128",
+  "menuExports": [
+    "openReader",
+    "exportProjectHtml",
+    "closeReader"
+  ],
+  "projectSession": "new headless CLI session",
+  "pageReadiness": {
+    "version": "4.1.128",
+    "projectReady": false,
+    "pages": []
+  },
+  "registeredUuidVisibleInExistingHost": false,
+  "globalInstallPerformed": false,
+  "instrumentedPorts": [
+    "iframe",
+    "message bus",
+    "storage",
+    "file save",
+    "network"
+  ],
+  "userSessionsPreserved": true,
+  "testDrawingSha256Unchanged": true,
+  "exports": [
+    "activate",
+    "closeReader",
+    "exportProjectHtml",
+    "openReader"
+  ],
+  "activationCompleted": true,
+  "inspections": [],
+  "interfaceOpenRequests": [],
+  "noNetworkRequests": true,
+  "note": "当前试验未获得真实原理图图页，未调用需要图页的入口。"
+}

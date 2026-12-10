@@ -112,7 +112,7 @@ async function loadFieldInputs({ read = text, core, implementation } = {}) {
     boards: Object.fromEntries(Object.entries(boards).map(([key, { file, data }]) => [key, { file, sha256: hash(data) }])) } };
 }
 
-function score(fieldCase, answer, citations, warnings, branchReview) {
+function score(fieldCase, answer, citations, warnings, reviewPending = false) {
   const normalize = source => source.normalize('NFKC').replace(/[`*]/g, '');
   const clean = normalize(answer);
   const clauses = answer.match(/[^。！？；;\r\n]+[。！？；;\r\n]*/g) ?? [];
@@ -124,7 +124,7 @@ function score(fieldCase, answer, citations, warnings, branchReview) {
   }));
   const cite = { missing: [...new Set(fieldCase.input.evidence.filter(({ citation }) => !citations.includes(citation)).map(({ citation }) => citation))],
     invalid: [...new Set(citations.filter(id => !fieldCase.context.nets.some(net => net.id === id)))] };
-  const localProblem = warnings.length > 0 || (branchReview && branchReview.status !== 'verified');
+  const localProblem = warnings.length > 0 || reviewPending;
   return { facts, conflicts, citations: cite,
     matched: !localProblem && facts.every(item => item.matched) && conflicts.every(item => !item.evidence) &&
       !cite.missing.length && !cite.invalid.length };
@@ -181,8 +181,8 @@ function retainedJudgment(value, key) {
     control: value.control === null ? null : fields(value.control, ['net', 'pin', 'level']) };
 }
 
-function localReview(value, key) {
-  if (!value || !['verified', 'local-review', 'needs-confirmation'].includes(value.status)) return undefined;
+function localReview(value, key, statuses = ['verified', 'local-review', 'needs-confirmation']) {
+  if (!value || !statuses.includes(value.status)) return undefined;
   return { status: value.status, conclusion: safe(value.conclusion, key) ? value.conclusion : '',
     issues: Array.isArray(value.issues) ? value.issues.filter(issue => safe(issue, key)) : [],
     ...(value.evidence ? { evidence: safeDetails(value.evidence, key) } : {}) };
@@ -205,14 +205,16 @@ function localChecks(core, fieldCase, attempt) {
 }
 
 function classify(fieldCase, row) {
-  const { warnings, branchReview, attempts } = row;
+  const { warnings, branchReview, shuntReview, attempts } = row;
   const modelResult = recordedAnswer(attempts.findLast(attempt => retained(attempt)));
   const identified = modelResult?.attempt === attempts.length && modelResult &&
     row.adapterAnswerSha256 === textHash([modelResult.answer, modelResult.citations]);
   const findings = modelResult ? warnings.concat(attempts[modelResult.attempt - 1].localChecks ?? []) : warnings;
-  const checked = modelResult ? score(fieldCase, modelResult.answer, modelResult.citations, findings, branchReview) : null;
-  const status = branchReview?.status === 'local-review' ? 'local-review'
-    : branchReview?.status === 'needs-confirmation' ? 'needs-confirmation'
+  const fallback = shuntReview?.status === 'local-review' || branchReview?.status === 'local-review';
+  const confirmation = branchReview?.status === 'needs-confirmation';
+  const checked = modelResult ? score(fieldCase, modelResult.answer, modelResult.citations, findings, fallback || confirmation) : null;
+  const status = fallback ? 'local-review'
+    : confirmation ? 'needs-confirmation'
       : !modelResult ? 'no-answer' : !checked.matched || !identified ? 'needs-review'
         : modelResult.attempt === 1 ? 'independent-first-pass' : 'model-retry';
   return { modelResult, status, checked, modelPass: ['independent-first-pass', 'model-retry'].includes(status),
@@ -265,14 +267,16 @@ async function requestCase(cfg, fieldCase, inputs, { generate, transport }) {
     const branchStatus = attemptMetadata[index]?.branchReviewStatus;
     if (['verified', 'local-review', 'needs-confirmation'].includes(branchStatus)) entry.branchReviewStatus = branchStatus;
     return { ...entry, localChecks: localChecks(inputs.core, fieldCase, entry),
-      checked: entry.answer ? score(fieldCase, entry.answer, entry.citations, [], undefined) : null };
+      checked: entry.answer ? score(fieldCase, entry.answer, entry.citations, []) : null };
   });
   const warnings = Array.isArray(reply.warnings) ? reply.warnings.filter(warning => safe(warning, cfg.key)) : [];
   const branchReview = localReview(reply.branchReview, cfg.key);
+  const shuntReview = localReview(reply.shuntReview, cfg.key, ['reviewed', 'local-review']);
   const parsed = retained(reply, cfg.key);
   const adapterAnswerSha256 = parsed ? textHash([parsed.answer, parsed.citations]) : null;
   const row = { ...fieldCase.input, ...runtimeMetadata(reply, cfg.key), attempts, warnings, adapterAnswerSha256,
-    ...(branchReview ? { branchReview } : {}), ...(error ? { error } : {}), durationMs: Math.round(performance.now() - start) };
+    ...(branchReview ? { branchReview } : {}), ...(shuntReview ? { shuntReview } : {}),
+    ...(error ? { error } : {}), durationMs: Math.round(performance.now() - start) };
   return { ...row, ...classify(fieldCase, row) };
 }
 
@@ -298,6 +302,7 @@ async function auditFieldRun(report, inputs, reviews) {
   }
   if (textHash(report.fingerprints) !== textHash(inputs.fingerprints)) errors.push('输入或代码指纹不一致。');
   if (report.cases.length !== inputs.cases.length) errors.push('题目数量不一致。');
+  if (report.jobs !== undefined && ![1, 2, 3].includes(report.jobs)) errors.push('并行数记录不一致。');
   const cases = inputs.cases.flatMap((fieldCase, i) => {
     const row = report.cases[i];
     if (!row || !Array.isArray(row.attempts) || !Array.isArray(row.warnings) || !Object.hasOwn(row, 'modelResult') ||
@@ -316,13 +321,23 @@ async function auditFieldRun(report, inputs, reviews) {
     }
     for (const attempt of row.attempts) {
       const original = retained(attempt);
-      const checked = original ? score(fieldCase, original.answer, original.citations, [], undefined) : null;
+      const checked = original ? score(fieldCase, original.answer, original.citations, []) : null;
       if ((attempt.answer !== undefined && !original) || textHash(checked) !== textHash(attempt.checked)) {
         errors.push(fieldCase.input.id + ' 的第 ' + attempt.attempt + ' 次回答复算不一致。');
       }
       if (textHash(localChecks(inputs.core, fieldCase, attempt)) !== textHash(attempt.localChecks)) {
         errors.push(fieldCase.input.id + ' 的第 ' + attempt.attempt + ' 次网表核对复算不一致。');
       }
+    }
+    const { shunt } = fieldCase.context;
+    if (shunt || row.shuntReview) {
+      const final = row.attempts.at(-1);
+      const issues = row.error ? [row.error] : localChecks(inputs.core, fieldCase, final);
+      const expected = shunt ? {
+        status: issues.length || !retained(final) ? 'local-review' : 'reviewed',
+        conclusion: inputs.core.shuntConclusion(shunt), issues,
+      } : undefined;
+      if (textHash(expected) !== textHash(row.shuntReview)) errors.push(fieldCase.input.id + ' 的对地支路复核不一致。');
     }
     const recomputed = classify(fieldCase, row);
     for (const [key, value] of Object.entries(recomputed)) {
@@ -357,14 +372,27 @@ async function compareReports(reports, inputs, reviews) {
     reports: audited.map((audit, index) => ({ model: reports[index].model, ...audit })) };
 }
 
+async function runCases(cases, jobs, processCase) {
+  const rows = new Array(cases.length);
+  let next = 0;
+  async function worker() {
+    while (next < cases.length) {
+      const index = next++;
+      rows[index] = await processCase(cases[index]);
+    }
+  }
+  await Promise.all(Array.from({ length: Math.min(jobs, cases.length) }, worker));
+  return rows;
+}
+
 async function fieldMain(argv = process.argv.slice(2), { env = process.env,
   generate = analyze, transport = fetch, inputs = undefined } = {}) {
   const { values: options } = parseArgs({ args: argv, options: {
-    model: { type: 'string' }, provider: { type: 'string' }, out: { type: 'string' },
+    model: { type: 'string' }, provider: { type: 'string' }, out: { type: 'string' }, jobs: { type: 'string' },
     audit: { type: 'string', multiple: true }, review: { type: 'string' }, plan: { type: 'boolean' },
   } });
   if (options.audit || options.plan) {
-    need(!options.model && !options.out && !options.provider && !(options.plan && (options.audit || options.review)),
+    need(!options.model && !options.out && !options.provider && options.jobs === undefined && !(options.plan && (options.audit || options.review)),
       '离线检查请单独使用 --audit 或 --plan。');
     inputs ??= await loadFieldInputs();
     if (options.plan) return { fingerprints: inputs.fingerprints, cases: inputs.cases.map(fieldCase => fieldCase.input) };
@@ -373,6 +401,9 @@ async function fieldMain(argv = process.argv.slice(2), { env = process.env,
     return reports.length === 1 ? auditFieldRun(reports[0], inputs, reviews) : compareReports(reports, inputs, reviews);
   }
   need(options.model && options.out && !options.review, '请指定 --model 和 --out，或使用 --audit 核对现有报告。');
+  const jobOption = options.jobs ?? '1';
+  need(/^[1-3]$/.test(jobOption), '--jobs 须为 1、2 或 3。');
+  const jobs = Number(jobOption);
   const provider = options.provider ?? 'siliconflow';
   const defaults = profiles[provider];
   need(defaults?.[1], '请指定内置模型服务接入配置。');
@@ -382,14 +413,13 @@ async function fieldMain(argv = process.argv.slice(2), { env = process.env,
   const suppliedInputs = Boolean(inputs);
   inputs ??= await loadFieldInputs();
   const startedAt = new Date().toISOString();
-  const cases = [];
-  for (const fieldCase of inputs.cases) cases.push(await requestCase(cfg, fieldCase, inputs, { generate, transport }));
+  const cases = await runCases(inputs.cases, jobs, fieldCase => requestCase(cfg, fieldCase, inputs, { generate, transport }));
   const stable = suppliedInputs ? await revision() === inputs.fingerprints.implementationSha256
     : textHash((await loadFieldInputs()).fingerprints) === textHash(inputs.fingerprints);
   need(stable, '模型运行期间代码或评测输入发生变化，应重新核对输入。');
   const report = { type, schema, fingerprints: inputs.fingerprints, provider: cfg.profile, protocol: cfg.protocol,
-    base: cfg.base, model: cfg.model, timeoutMs: cfg.timeout, startedAt, finishedAt: new Date().toISOString(), cases, summary: totals(cases),
-    reproduction: ['node', 'scripts/check-field-models.cjs', '--provider', cfg.profile, '--model', cfg.model, '--out', options.out] };
+    base: cfg.base, model: cfg.model, timeoutMs: cfg.timeout, jobs, startedAt, finishedAt: new Date().toISOString(), cases, summary: totals(cases),
+    reproduction: ['node', 'scripts/check-field-models.cjs', '--provider', cfg.profile, '--model', cfg.model, '--jobs', String(jobs), '--out', options.out] };
   const serialized = JSON.stringify(report, null, 2) + '\n';
   need(!cfg.key || !serialized.includes(cfg.key), '报告含有不应保存的本机凭据。');
   const destination = path.resolve(options.out);

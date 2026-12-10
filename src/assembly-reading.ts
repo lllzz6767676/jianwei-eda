@@ -1,0 +1,42 @@
+import type { AnalysisContext } from './analysis';
+import { branchConflicts, presentBranchReview } from './answer-evidence';
+import { shuntConclusion, shuntIssues } from './passive-evidence';
+
+interface ModelReading { answer: string; branchReview?: unknown; shuntReview?: {status?:string}; warnings?: string[] }
+type ReadingStatus = 'verified' | 'reviewed' | 'local-review' | 'needs-confirmation';
+
+/** The card's actionable conclusion is generated from the selected circuit. Free text is quoted separately. */
+export function assemblyReading(ctx: AnalysisContext, reply: ModelReading) {
+  const branch = presentBranchReview(ctx, reply.branchReview, reply.answer);
+  const issues = [...(reply.warnings ?? []), ...(branch?.issues ?? branchConflicts(ctx, reply.answer))];
+  const sentences = reply.answer.split(/[。；;！？!?\n]/);
+  if (branch?.evidence.topology === 'supply' && branch.evidence.path) {
+    const path = branch.evidence.path;
+    // Shorting only the series resistor still leaves the diode in the path.
+    if (sentences.some(s => /(?:电源|供电)(?:因此|被|会被|直接|发生了?)*短路/.test(s) &&
+      !/可能|风险|若|如果|击穿|失效|并非|不(?:是|会|代表|等于|等同于)/.test(s.slice(0, s.search(/(?:电源|供电)(?:因此|被|会被|直接|发生了?)*短路/)).split(/[，,]/).pop() ?? ''))) {
+      issues.push('短接 ' + branch.evidence.resistor + ' 后，通路中仍有 ' + branch.evidence.led + '。可以确认限流电阻被绕过，实际电流取决于灯和电源。');
+    }
+    if (sentences.some(s => {
+      const atAnode = /阳极|正极/.test(s) || path.junctionAtAnode && s.includes(path.junction.name);
+      const low = /(?:拉|压|降|置|保持)(?:到|至|成|在|为)?(?:足够|较|更|很|尽可能)?低/.test(s);
+      const needsLow = /须|需|要求|才(?:能|会)|用来点亮|就(?:能|会)亮/.test(s);
+      return atAnode && low && needsLow && !/不(?:需要|必|要求|会亮)|无需|熄灭|更难|不能点亮|反而|压差减小/.test(s);
+    })) issues.push('这条支路两端接供电和地。点亮需要阳极电位高于阴极，并产生足够的正向电流。');
+  }
+  if (ctx.shunt) {
+    issues.push(...shuntIssues(ctx.shunt,reply.answer));
+    if (ctx.shunt.kind === 'bus-capacitor' && (ctx.shunt.capacitancePf ?? 0) > 550 &&
+        /滤波|稳定信号|信号稳定/.test(reply.answer) && !/上升|拖慢|变慢|边沿|沿速|负载电容|容性负载|总线电容|波形验证/.test(reply.answer)) {
+      issues.push('电容接在总线与地之间。需要核对增加的电容和上升时间，单凭滤波用途不能建议在这个位置保留。');
+    }
+  }
+  const warnings = [...new Set(issues)];
+  let status: ReadingStatus | undefined;
+  if (branch?.status === 'needs-confirmation') status = 'needs-confirmation';
+  else if (branch || ctx.shunt) {
+    const uncertain = warnings.length > 0 || !reply.answer.trim() || branch?.status === 'local-review' || reply.shuntReview?.status === 'local-review';
+    status = uncertain ? 'local-review' : branch ? 'verified' : 'reviewed';
+  }
+  return { status, warnings, conclusion: branch?.conclusion ?? (ctx.shunt ? shuntConclusion(ctx.shunt) : undefined) };
+}

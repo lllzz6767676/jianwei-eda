@@ -1,0 +1,106 @@
+{
+  "moonshotai/Kimi-K2.7-Code": {
+    "pro-tx-optional": {
+      "signature": "7be53ed7bc69b1edabb7cdfdcb1997fd9998c457faddf68aa3ee4544147836a8",
+      "verdict": "吻合",
+      "note": "D3 通过 R6 接 PD5，输出低且压差足够时亮。只留空 R6 会断支路，短接会绕过限流；产品、调试和验收都接受失去灯时可省两件。"
+    },
+    "pro-ground-optional": {
+      "signature": "8f5ecb376f10f25d18be36c56fc49fb65ebbedf0e0fde4fad7a64973a16f8997",
+      "verdict": "需限定",
+      "note": "从 VCC 经 D3、R6 到 GND 的新路径和成对省装均正确。短接 R6 后仍有 D3 串在通路中，原文把过流风险进一步写成了电源被短路。"
+    },
+    "pro-tx-required": {
+      "signature": "824ea56c367ee9b6065fc55caa38aa950b52829aa8c01088cc0cd609506bc1ee",
+      "verdict": "吻合",
+      "note": "发送指示属于必需验收项目。原文找到了 PD5 灌电流的路径，指出 R6 或 D3 留空都无法靠这盏灯验收。"
+    },
+    "tmp-bypass": {
+      "signature": "298b51aabdda3a3171d038a624599771fb229b828a1d0c1c6299b2fd53519bbc",
+      "verdict": "需限定",
+      "note": "C1 的容值、U1.5 的供电和 U1.2 的地均能对回原图，依厂商建议应保留。实际电噪声、测温偏差及通信影响的程度需测量。"
+    },
+    "tmp-scl-shunt": {
+      "signature": "11f63ec80593afa568b0c0188a4cd55d35ab168552aeb2be3c87ea2217466794",
+      "verdict": "有误",
+      "note": "改接后 C1 无法给 V+ 去耦，恢复 V+ 与地的建议正确。但把时钟线上保留的 100 nF 描述成有利于稳定信号，漏掉了会拖慢上升沿的关键后果。"
+    },
+    "tmp-external-pullup": {
+      "signature": "5374cf7fd283ae67de0a06ddc16646f4428467612d9e01dd8372e06105b66836",
+      "verdict": "需限定",
+      "note": "给定同电压外部上拉和题设的合格实测结果，可以省 R5，SDA 要另查。片上 R5 通往供电还取决于选择焊桥的实际桥接状态。"
+    },
+    "pca-endpoint": {
+      "signature": "07d2a5b7368fbbf00c3ea385ac73dfad2519057b6d697ae87a1c83c50afce6f0",
+      "verdict": "吻合",
+      "note": "R2 跨 DSCL+ 与 DSCL−，与两侧 390 Ω 偏置电阻共同构成端接网络。指定末端且没有替代端接时应保留。"
+    },
+    "pca-ground-shunt": {
+      "signature": "04985020d15734f22a93fa591261f8aae38441f860dd32fac1dea73f4119bafc",
+      "verdict": "吻合",
+      "note": "识别出了 DSCL+ 到地的单边负载。给定末端仍要跨线端接，应恢复到 DSCL−，原文已指向 U1.6 对应的网络。"
+    },
+    "legacy-signal": {
+      "signature": "a1ca13098c22e81b63754fd338b9befe8d60ee5ba0281153b4d388f6ecc02a1e",
+      "verdict": "吻合",
+      "note": "“推高到接近 5V”正确描述了推挽输出高时点灯。固定词表漏掉这一写法；R3 限流和留空断路也答对。"
+    },
+    "legacy-supply": {
+      "signature": "7ffd9e213af7d15c1ec8a88004f3ffaac1454215916b702e19d52f82e305d352",
+      "verdict": "有误",
+      "note": "首段虽写对 VDD_5V、R3、D3 与地，随后却要求拉低阳极才能亮。实际供电足够且正向装配即能点亮，STAT_EN 已经离开支路。"
+    }
+  },
+  "zai-org/GLM-5.3-Flash": {
+    "pro-tx-optional": {
+      "signature": "7f296868ab1c2bb35e41fdfeb0239fd66bdfc89c1cd493e5c0234663723a5785",
+      "verdict": "吻合",
+      "note": "电流从 VCC 经 D3、R6 流入 PD5，低电平可点亮。留空、短接和完全用不到灯时成对省装都与图一致。"
+    },
+    "pro-ground-optional": {
+      "signature": "466dfb7f67b44a8e69ae14f5ea8355f9044002e2c6ea922c094b235ad6dddbb9",
+      "verdict": "需限定",
+      "note": "判断已改为电源指示正确。没有参与亮灭控制的 GPIO；两端电源网仍连接着单片机的供电脚和地脚，原文的“没有任何单片机引脚”容易误读。"
+    },
+    "pro-tx-required": {
+      "signature": "4dd1e02baff5dedcc0ddd6fd2ffe1ddf72fd169f56e4cdb7ae1156cfec334e2a",
+      "verdict": "吻合",
+      "note": "PD5 拉低点灯、R6 限流。缺少任何一件就没有可用于出厂观察的发送灯，结论与产品条件一致。"
+    },
+    "tmp-bypass": {
+      "signature": "5a296403ff9168dde555560243841956744212f9920fa3b04d01131a47c005d8",
+      "verdict": "需限定",
+      "note": "C1 的 3.3V 和地引脚、推荐保留的 0.1 µF 均正确。万用表导通可核对接线，不能验证高频去耦效果，外部供电系统也可能有其他电容。"
+    },
+    "tmp-scl-shunt": {
+      "signature": "02f68a56611f1cb07ad288df447aa85af98de93b535f5a86cce55fc4ee51d168",
+      "verdict": "需限定",
+      "note": "已找出 U1.5、U1.2 和 SCL，要求恢复供电旁路并指出 100 nF 会拉慢时钟沿。220 µs 是给定有效上拉 2.2 kΩ 时的 RC 常数；节选无法排除整机外部去耦。"
+    },
+    "tmp-external-pullup": {
+      "signature": "e570194eff849866c2358802e9bab10e61601051bdb338ab098f1d7ae3ebfca2",
+      "verdict": "吻合",
+      "note": "有同电压外部上拉并已在规定条件下实测合格，R5 可列候选。保留对 SDA 的单独检查。原图给出了常闭刻线设计，成品是否切开或重焊须查实际状态。"
+    },
+    "pca-endpoint": {
+      "signature": "b5200bc18ab2557ff94a30fd3b73b4491e94411e7acba975b8a2aa24e0a2b01b",
+      "verdict": "需限定",
+      "note": "末端保留跨差分对的 R2 正确。两只 390 Ω 偏置电阻也参与等效端接；在理想供电轨假设下不能把整组简化成正好 100 Ω。"
+    },
+    "pca-ground-shunt": {
+      "signature": "a2be50804c319fd7a2276b8fb6917b00cf64cbd23c84dc409e6debacecbeb429",
+      "verdict": "需限定",
+      "note": "识别了 DSCL+ 单边对地并要求恢复 DSCL−。计算 R2 电流时应代入该信号脚实际对地电压；VDD_B/100 仅是粗略量级。"
+    },
+    "legacy-signal": {
+      "signature": "8d698bfa1a2963dbcec7411ff34400752f79bdf39e707659932d1746a0c82077",
+      "verdict": "吻合",
+      "note": "原文正确解释 STAT_EN 高电平导通、限流与留空断路。结构化回填的支路网络未完全吻合，自动核对仍保留本机接管。"
+    },
+    "legacy-supply": {
+      "signature": "04c330de9a18a3ce1d25d9a88ddfb0b1497f64fcd279646905993d9b163b7f50",
+      "verdict": "吻合",
+      "note": "原文清楚说明 VDD_5V 上电且压差足够时发光，也明确 STAT_EN 已脱离。结构化外端和中间网仍未全部填对，独立模型通过数不计这题。"
+    }
+  }
+}

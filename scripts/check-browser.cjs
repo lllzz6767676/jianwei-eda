@@ -417,7 +417,7 @@ async function main() {
   assert.match(comparison.common, /共同引用 N1/);
   assert.match(comparison.destination, /test\.invalid/);
   assert.match(comparison.localFindings, /PC13.*R14.*\$1N1788.*LED1.*GND/);
-  assert.match(comparison.localFindings, /留空.*支路就断开/);
+  assert.match(comparison.localFindings, /留空[^。]*支路(?:就断开|开路)/);
   assert.ok(comparison.clearedAfterSwitch);
 
   assert.deepEqual(errors, [], 'page runtime exceptions');

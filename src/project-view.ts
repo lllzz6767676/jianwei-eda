@@ -102,14 +102,29 @@ function showDetails(parent: HTMLElement, title: string, items: string[]) {
 function showRecords(records: RecordedQuestion[]) {
   const root = get('records');
   root.replaceChildren(); root.hidden = !records.length;
+  const labels = {
+    'independent-first-pass': '模型首答通过自动评分', 'model-retry': '模型复答通过自动评分', 'local-review': '由本机复核接管',
+    'needs-confirmation': '装配待确认', 'needs-review': '模型原答待复核', 'no-answer': '未取得可读模型原文',
+  };
   for (const record of records) {
     const group = element('details', undefined, 'record-group');
-    group.append(element('summary', (record.key === 'board' ? '整板' : '当前对象') + ' · ' + record.answers.length + ' 份 API 实测原文'),
+    group.append(element('summary', (record.key === 'board' ? '整板' : '当前对象') + ' · ' + record.answers.length + ' 款模型实测记录'),
       element('p', record.question));
     for (const a of record.answers) {
       const row = element('details', undefined, 'record-answer');
-      row.append(element('summary', a.model + ' · ' + (a.review?.verdict || '未取得正文')));
-      if (a.review) row.append(element('p', '接线复核 · ' + a.review.note, 'record-note'));
+      row.append(element('summary', a.model + ' · ' + (a.review?.verdict || (a.answer ? '待复核' : '未取得正文'))));
+      if (a.automation) {
+        row.append(element('p', '自动核对 · ' + labels[a.automation.status], 'record-automation'));
+        if (a.automation.check === 'single-branch') row.append(element('p', '实测时的单边接线核对未发现冲突。'));
+        const presentation = a.automation.presentation;
+        if (presentation) {
+          row.append(element('p', '当前点读页采用本机结论' + (presentation.status === 'needs-confirmation' ? ' · 装配待确认' : ''), 'record-presentation'));
+        }
+        const conclusion = presentation?.conclusion || a.automation.conclusion;
+        if (conclusion) row.append(element('p', conclusion));
+        for (const issue of new Set([...(presentation?.warnings ?? []), ...(a.automation.issues ?? [])])) row.append(element('p', issue));
+      }
+      if (a.review) row.append(element('p', '人工复核 · ' + a.review.note, 'record-note'));
       row.append(element('p', a.answer || a.error || '未取得可读回答。'));
       const cites = element('ul');
       for (const n of a.sources) cites.append(element('li', n.id + '　' + n.line));

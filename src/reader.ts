@@ -5,6 +5,7 @@ import type { AnalysisContext } from './analysis';
 import { calculateFor, type Calculation } from './calculations';
 import { assemblyPlan, type AssemblyPlan, type AssemblyIntent } from './assembly';
 import { handbookFor } from './handbook';
+import { shuntConnections } from './passive-evidence';
 
 export const REQUEST_TOPIC = 'schematic-reader:request';
 export const VIEW_TOPIC = 'schematic-reader:view';
@@ -70,11 +71,19 @@ export function netTitle(index: CircuitIndex, net: Net): string {
 
 export function componentCard(index: CircuitIndex, component: Component): Card {
   const detail = component.value || component.model;
+  const explanation = explainComponent(index, component);
+  const shunt = shuntConnections(index, component);
+  if (shunt?.kind === 'differential-to-ground') {
+    const signal = shunt.signal.net.name || shunt.signal.net.id, other = shunt.other.net.name || shunt.other.net.id;
+    explanation.beginner = '这颗电阻把 ' + signal + ' 这一根线接到地。配对传信号的另一根线 ' + other + ' 没接到它。电缆末端如果需要一颗跨在两根线之间的电阻，就要先查清接法。';
+    explanation.engineer = component.ref + '.' + shunt.signal.endpoint.pin + ' 接 ' + signal + '，另一端接地。差分对的另一个端点为 ' +
+      endpointText(index, shunt.other.endpoint) + '（' + other + '）。这颗电阻提供单边负载，是否承担偏置要结合其余端接网络核对。';
+  }
   return {
     kind: 'component',
     title: detail ? `${component.ref} ${detail}` : component.ref,
     detail: component.model && detail !== component.model ? component.model : undefined,
-    ...explainComponent(index, component),
+    ...explanation,
     handbook: handbookFor(index,{part:component}), identity: product(component),
     calculation: calculateFor(index, { part: component }),
     assembly: assemblyPlan(index, component),

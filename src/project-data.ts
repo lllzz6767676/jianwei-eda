@@ -21,8 +21,13 @@ export interface SchematicData {
 export interface RecordedQuestion {
   key: string;
   question: string;
+  provenance?: { caseId: string; board: string; netlistSha256: string; promptSha256: string };
   answers: { model: string; answer?: string; error?: string; finishedAt: string;
-    review?: { verdict: string; note: string }; sources: { id: string; line: string }[] }[];
+    review?: { verdict: string; note: string; signature?: string };
+    automation?: { status: 'independent-first-pass' | 'model-retry' | 'local-review' | 'needs-confirmation' | 'needs-review' | 'no-answer';
+      conclusion?: string; check?: 'single-branch'; issues?: string[];
+      presentation?: { status: 'local-review' | 'needs-confirmation'; conclusion?: string; warnings: string[] } };
+    sources: { id: string; line: string }[] }[];
 }
 export interface ProjectData {
   id?: string;

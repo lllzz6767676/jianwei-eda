@@ -58,6 +58,7 @@ export interface BranchReview {
   status: 'verified' | 'local-review' | 'needs-confirmation';
   evidenceId: string;
   evidence: BranchEvidence;
+  assemblyDecision: BranchEvidence['assembly']['omitPair'];
   conclusion: string;
   issues: string[];
 }
@@ -186,7 +187,7 @@ export function branchAnchor(evidence: BranchEvidence) {
   return '按 A 到 K 排列的支路引脚：' + (p.junctionAtAnode ? path : path.reverse()).join(' → ');
 }
 
-function localConclusion(evidence: BranchEvidence) {
+function localConclusion(evidence: BranchEvidence, assemblyDecision = evidence.assembly.omitPair) {
   const { path, topology, resistor, led, control, reason, assembly, resistanceOhms } = evidence;
   if (!path) return (reason ? reasons[reason] : reasons.incomplete) + ' 当前装配保持待确认。';
   const [aSide, kSide] = branchSides(path);
@@ -203,8 +204,10 @@ function localConclusion(evidence: BranchEvidence) {
           : reasons.drive;
   const protection = resistanceOhms === null || resistanceOhms === 0
     ? ' 当前阻值未确认有效限流，请核对器件值和额定电流。' : '';
-  const omission = assembly.omitPair === 'if-unused' ? ' 完全不需要该支路用途时，两件可一起留空。'
-    : ' 整条支路是否可以省装，仍需确认功能及其他连接。';
+  const omission = assemblyDecision === 'if-unused' ? ' 完全不需要该支路用途时，两件可一起留空。'
+    : assembly.omitPair === 'if-unused'
+      ? ' 本次按保留 ' + resistor + ' 和 ' + led + ' 处理。仍需要指示功能时，两件都要装。'
+      : ' 整条支路是否可以省装，仍需确认功能及其他连接。';
   return resistor + ' 与 ' + led + ' 的中间网只接 ' + path.pins.resistorJunction.label + ' 和 ' +
     (path.junctionAtAnode ? path.pins.anode.label : path.pins.cathode.label) + '。' + operation +
     ' ' + resistor + ' 的焊盘留空时支路开路。短接焊盘会绕过原电阻。' + protection + omission;
@@ -293,25 +296,34 @@ export function branchProtocol(ctx: AnalysisContext, requestId: string): string 
   // Provide the response shape and vocabulary. The model must select the real pins, nets and conclusion.
   return '支路核对编号 ' + requestId + '\n' +
     '请在 JSON 中另外返回 branchJudgment，含 requestId（照抄核对编号）、topology（supply / gpio-source / gpio-sink / reverse）、' +
-    'nets（anodeSide、junction、cathodeSide，填写 A 侧外端、中间和 K 侧外端的 N 编号）、' +
-    'pins（anode、cathode、resistorOuter、resistorJunction，逐一写位号.脚号）、' +
-    'control（无直接可控引脚填 null，否则为 {net: N 编号,pin: 位号.脚号,level: high 或 low}）、' +
-    'resistorUnfitted（open 或 unknown）、omitPair（网表支持在不需要该功能时有条件省装填 if-unused，需核对其它用途填 review-required）。' +
-    ' omitPair 描述装配的先决条件，本次是否需要指示功能在原文中另答。' +
+    'nets（填写整个电阻与 LED 串联支路的三个 N 编号。anodeSide 是 A 方向最外端，cathodeSide 是 K 方向最外端。' +
+    'junction 是电阻与 LED 共用的中间网。若电阻在某侧，沿该方向跨过电阻找外端，外端和中间网必须是不同的 N 编号）。' +
+    'pins（anode、cathode、resistorOuter、resistorJunction，写物理位号.脚号，可附上网表实际脚名）。' +
+    'control（无直接可控引脚填 null，否则为 {net: N 编号,pin: 位号.脚号,level: high 或 low}）。' +
+    'resistorUnfitted（open 或 unknown）。omitPair（能确认这次不需要指示，并且不会失去其他用途时填 if-unused。' +
+    '本批装配或验收仍需要指示灯，或用途有待核对时，填 review-required 并在原文说明保留）。' +
     ' citations 须覆盖三个支路网络。无法核对的内容请留待确认。';
 }
 
 export function branchJudgmentIssues(ctx: AnalysisContext, requestId: string, value: unknown, citations: string[]) {
   const expected = expectedBranchJudgment(ctx, requestId);
-  if (!expected) return [];
+  const evidence = ctx.branchEvidence;
+  if (!expected || !evidence?.path) return [];
   const received = record(value);
   if (received.requestId !== requestId) return ['支路结构化结论缺失或不属于这次请求。'];
   const issues: string[] = [];
   if (received.topology !== expected.topology) issues.push('供电或驱动方式与网表不符。');
   const same = (part: unknown, wanted: Record<string, unknown>) => Object.entries(wanted).every(([key, value]) => record(part)[key] === value);
-  if (!same(received.nets, expected.nets) || !same(received.pins, expected.pins)) issues.push('支路的网络编号或引脚与网表不符。');
-  if (expected.control ? !same(received.control, expected.control) : received.control !== null) issues.push('控制引脚或点亮电平与网表不符。');
-  if (received.resistorUnfitted !== expected.resistorUnfitted || received.omitPair !== expected.omitPair) issues.push('留空开路或省装条件与本机接线复核不符。');
+  const matchesPin = (value: unknown, pin: BranchPin) => value === pin.label || Boolean(pin.name && value === pin.label + '(' + pin.name + ')');
+  const pins = record(received.pins);
+  if (!same(received.nets, expected.nets)) issues.push('串联支路的两个外端或中间网编号与网表不符。');
+  if (!Object.entries(evidence.path.pins).every(([key, pin]) => matchesPin(pins[key], pin))) issues.push('器件的物理脚号或附注脚名与网表不符。');
+  const control = record(received.control);
+  if (expected.control && evidence.control
+    ? control.net !== expected.control.net || control.level !== expected.control.level || !matchesPin(control.pin, evidence.control.endpoint)
+    : received.control !== null) issues.push('控制引脚或点亮电平与网表不符。');
+  if (received.resistorUnfitted !== expected.resistorUnfitted ||
+      received.omitPair !== expected.omitPair && received.omitPair !== 'review-required') issues.push('留空开路或省装条件与本机接线复核不符。');
   if (!Object.values(expected.nets).every(id => citations.includes(id))) issues.push('网络引用未覆盖支路的三个网络。');
   return issues;
 }
@@ -324,11 +336,16 @@ export function presentBranchReview(ctx: AnalysisContext, rawReview?: unknown, r
   const messages = bound && Array.isArray(remote.issues)
     ? remote.issues.filter(s => typeof s === 'string' && s.length <= 600).slice(0, 14) as string[] : [];
   const localIssues = rawAnswer ? branchConflicts(ctx, rawAnswer) : [];
+  if (bound && evidence.assembly.omitPair === 'review-required' && remote.assemblyDecision === 'if-unused') {
+    localIssues.push('模型可能放宽了本机仍待确认的装配条件。现有装配先保留。');
+  }
   const issues = [...new Set([...messages, ...localIssues])];
   const hasProof = Boolean(expectedBranchJudgment(ctx, 'local'));
   const status = !hasProof ? 'needs-confirmation'
     : bound && remote.status === 'verified' && !issues.length ? 'verified' : 'local-review';
-  return { status, evidenceId: evidence.evidenceId, evidence, conclusion: localConclusion(evidence), issues };
+  const assemblyDecision = status === 'verified' && remote.assemblyDecision === 'review-required'
+    ? 'review-required' : evidence.assembly.omitPair;
+  return { status, evidenceId: evidence.evidenceId, evidence, assemblyDecision, conclusion: localConclusion(evidence, assemblyDecision), issues };
 }
 
 function seriesRails(ctx: AnalysisContext) {

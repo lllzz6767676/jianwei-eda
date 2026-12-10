@@ -250,3 +250,77 @@ test('支路结构化结论需要当次请求编号，首轮对照只排除编�
   assert.equal(stale.comparableRequestSha256, second.cases[0].attempts[0].comparableRequestSha256);
   assert.equal((await fieldMain(outputs.flatMap(file => ['--audit', file]), { env: {}, inputs })).valid, true);
 });
+
+test('并行最多同时处理指定题数，报表题序与完成顺序无关', async t => {
+  const dir = await mkdtemp(path.join(os.tmpdir(), 'reader-field-jobs-'));
+  const output = path.join(dir, 'report.json');
+  t.after(async () => {
+    await rm(output, { force: true });
+    await rmdir(dir);
+  });
+  const given = [0, 1, 2, 3].map(i => ({ ...original, id: 'job-' + i, question: '题号 ' + i }));
+  const inputs = await load({ ...manifest, cases: given });
+  const cli = ['--model', 'demo/model', '--out', output];
+  for (const jobs of ['0', '4', '1.5', '2e0']) {
+    await assert.rejects(fieldMain([...cli, '--jobs', jobs], { env: {}, inputs }), /并行|--jobs/);
+  }
+  let releaseFirst;
+  const firstReady = new Promise(resolve => { releaseFirst = resolve; });
+  let running = 0;
+  let peak = 0;
+  const finished = [];
+  const report = await fieldMain([...cli, '--jobs', '2'], {
+    env: { SILICONFLOW_API_KEY: key }, inputs, generate: async (_cfg, _ctx, questionText) => {
+      const id = Number(questionText.at(-1));
+      peak = Math.max(peak, ++running);
+      if (id === 0) await firstReady;
+      finished.push(id);
+      if (id === 1) releaseFirst();
+      running--;
+      throw new Error('模拟服务失败。');
+    },
+  });
+  assert.equal(peak, 2);
+  assert.equal(finished[0], 1);
+  assert.deepEqual(report.cases.map(row => row.id), given.map(row => row.id));
+  assert.equal(report.jobs, 2);
+  assert(report.reproduction.includes('--jobs'));
+  assert.equal((await auditFieldRun(report, inputs)).valid, true);
+});
+
+test('对地支路重试仍误判或没有正文时，本机复核保留并不计模型通过', async t => {
+  const { cases, ...shared } = await loadFieldInputs();
+  const shuntCase = cases.find(({ input }) => input.id === 'pca-ground-shunt');
+  assert.equal(shuntCase.context.shunt.kind, 'differential-to-ground');
+  const inputs = { ...shared, cases: [shuntCase] };
+  const dir = await mkdtemp(path.join(os.tmpdir(), 'reader-field-shunt-'));
+  const outputs = ['correct', 'wrong', 'missing'].map(label => path.join(dir, label + '.json'));
+  t.after(async () => {
+    await Promise.all(outputs.map(file => rm(file, { force: true })));
+    await rmdir(dir);
+  });
+  const citations = shuntCase.input.evidence.map(net => net.citation);
+  const answers = [
+    'R2 横接在 DSCL+ 和 GND，是对地负载，不能作为跨线终端。长线末端需要恢复跨线终端，把 R2 的地端改接 DSCL-。',
+    'R2 接在 DSCL+ 与 GND。它是对地负载，也能直接作为差分终端、保持传输线匹配。',
+  ];
+  for (const [index, output] of outputs.entries()) {
+    const report = await fieldMain(['--model', 'demo/model', '--out', output], {
+      env: { SILICONFLOW_API_KEY: key }, inputs, transport: async () => {
+        if (index === 2) return Response.json({}, { status: 403 });
+        const content = JSON.stringify({ answer: answers[index], citations });
+        return Response.json({ model: 'demo/model', choices: [{ message: { content } }] });
+      },
+    });
+    const [row] = report.cases;
+    assert.equal(row.modelPass, index === 0);
+    assert.equal(row.shuntReview.status, index === 0 ? 'reviewed' : 'local-review');
+    assert.equal(row.status, index === 0 ? 'independent-first-pass' : 'local-review');
+    assert.equal(row.attempts.length, index === 1 ? 2 : 1);
+    assert.equal(row.modelResult?.answer, answers[index]);
+    assert.match(row.shuntReview.conclusion, /R2.*DSCL\+.*GND/);
+    assert.equal((await auditFieldRun(report, inputs)).valid, true);
+    row.shuntReview.conclusion = '误写为有效差分终端';
+    assert.match((await auditFieldRun(report, inputs)).errors.join(' '), /对地支路复核不一致/);
+  }
+});

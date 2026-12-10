@@ -1,6 +1,7 @@
 import { CircuitIndex, Component, Endpoint, Net, record } from './circuit';
 import { branchAnchor, deriveBranchEvidence, validBranchEvidence } from './answer-evidence';
 import type { BranchEvidence } from './answer-evidence';
+import { citeShunt, shuntAnchor, shuntConnections, shuntIssues, validShunt, type ShuntEvidence } from './passive-evidence';
 
 export type AnalysisScope = 'component' | 'net' | 'board';
 interface SeriesPair {
@@ -16,6 +17,7 @@ export interface AnalysisContext {
   anchors: string[];
   series?: SeriesPair;
   branchEvidence?: BranchEvidence;
+  shunt?: ShuntEvidence;
   componentCount: number;
   netCount: number;
   truncated: boolean;
@@ -41,6 +43,11 @@ export function makeAnalysisContext(index: CircuitIndex, scope: AnalysisScope, s
   const primary = [...direct].sort((a, b) => byText(a.id, b.id));
   const nearby = new Set<string>();
   const extra = new Set<Net>();
+  const shunt = component && shuntConnections(index, component);
+  if (shunt) {
+    nearby.add(shunt.chipSignal.componentId);
+    if (!primary.includes(shunt.other.net)) extra.add(shunt.other.net);
+  }
   if (component) nearby.add(component.id);
   if (scope !== 'board') {
     for (const wire of primary) {
@@ -90,6 +97,13 @@ export function makeAnalysisContext(index: CircuitIndex, scope: AnalysisScope, s
   const shown = new Set(wires.slice(0, result.nets.length));
   const label = (wire: Net) => tidy(wire.name || wire.id);
   const ids = new Map([...shown].map((wire, i) => [wire, result.nets[i].id]));
+  if (shunt) {
+    const proof = citeShunt(shunt, target, ids, pinText);
+    if (validShunt(proof, target, result.nets)) {
+      result.shunt = proof;
+      result.anchors.push(shuntAnchor(proof));
+    }
+  }
   for (const part of traced) {
     if (!/^(?:R|C|D|LED|L|FB|F|SW)\d/i.test(part.ref)) continue;
     const ends = index.netsFor(part.id);
@@ -148,6 +162,7 @@ export function validAnalysisContext(value: unknown): value is AnalysisContext {
   const nets = v.nets as unknown[];
   if (!nets.every((entry, i) => record(entry).id === 'N' + (i + 1) && short(record(entry).line, 2200))) return false;
   if (v.branchEvidence !== undefined && !validBranchEvidence(v.branchEvidence, nets as AnalysisContext['nets'])) return false;
+  if (v.shunt !== undefined && !validShunt(v.shunt, v.target, nets as AnalysisContext['nets'])) return false;
   return (v.components as string[]).join('').length +
     nets.reduce<number>((sum, row) => sum + String(record(row).line).length, 0) <= maxCharacters;
 }
@@ -174,7 +189,7 @@ export function analysisQuery(ctx: AnalysisContext, question: string): string {
 }
 
 export function reviewAnalysis(ctx: AnalysisContext, answer: string, citations: string[]): string[] {
-  const warnings: string[] = [];
+  const warnings = ctx.shunt ? shuntIssues(ctx.shunt, answer) : [];
   if (!citations.length || citations.some(id => !ctx.nets.some(n => n.id === id))) warnings.push('网络引用缺失或超出本次网表范围。');
   const clauses = answer.split(/[。！？；;\n]/);
   if (ctx.components.some(c=>/保险丝|熔断器|\bfuse\b|\bPPTC\b/i.test(c)) &&

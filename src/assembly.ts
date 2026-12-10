@@ -2,6 +2,7 @@ import type { CircuitIndex, Component, Endpoint, Net } from './circuit';
 import { busPullup, clockOrDataTermination, connections, groundName, kind, ledPath, outputPin, resetInput, reviewConnections, supplyName } from './explanations';
 import { calculateFor } from './calculations';
 import { handbookFor } from './handbook';
+import { shuntConnections } from './passive-evidence';
 
 export type AssemblyRole = 'indicator' | 'reset-button' | 'pullup' | 'bus-pullup' | 'termination' | 'decoupling' | 'timing' | 'fuse' | 'protection' | 'unknown';
 export interface AssemblyPlan {
@@ -173,6 +174,12 @@ export function assemblyPlan(index: CircuitIndex, part: Component): AssemblyPlan
           evidence, (pull.jumper ? '在 ' + pull.jumper.ref + ' 对应焊盘连通时，' : '') + '留空这颗电阻会去掉本板给这根线提供的上拉，其他线仍要单独检查。',
           '确认整机在同一条线上有接到相同电压的替代上拉，并在不装本电阻时以实际速率和负载复测电平、上升时间。', '短接电阻会取消限流，芯片拉低这根线时可能产生过大电流。');
       }
+      const shunt = shuntConnections(index, part);
+      if (shunt?.kind === 'differential-to-ground') return finish('unknown', [part], part.ref + ' 接在 ' + netName(shunt.signal.net) + ' 和地之间',
+        [link(index, shunt.signal.net, [shunt.signal.endpoint, shunt.chipSignal]), link(index, shunt.ground.net, [shunt.ground.endpoint]),
+          link(index, shunt.other.net, [shunt.other.endpoint])],
+        '留空会去掉这一侧的对地负载。另一根线 ' + netName(shunt.other.net) + ' 没连到这颗电阻。',
+        '核对它是单边偏置，还是本应跨在两根线之间的终端电阻。确认电缆两端的接法后再定装配。', '短接会把这一根差分信号线直接接地。');
       const a = netName(pins[0].net), b = netName(pins[1].net);
       const review = reviewConnections(index, part, pins);
       return finish('unknown', [part], part.ref + ' 的装配用途', ownLinks(), review.loss, review.check,

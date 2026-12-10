@@ -1,7 +1,9 @@
 import type { AnalysisContext } from './analysis';
 import type { View } from './reader';
-import { branchConflicts, circuitFindings, presentBranchReview, withCircuitEvidence } from './answer-evidence';
+import { circuitFindings, withCircuitEvidence } from './answer-evidence';
 import { pdfUrl } from './catalog';
+import { shuntConclusion } from './passive-evidence';
+import { assemblyReading } from './assembly-reading';
 import cloudPresets from '../model/cloud-models.json';
 
 const bridge = 'http://127.0.0.1:4186';
@@ -12,7 +14,7 @@ export const pairedCatalog = (path: string, payload: object) => {
 };
 interface ModelChoice { id: string; label: string; service: string; local: boolean }
 interface Reply { model: string; answer: string; citations: string[]; warnings?: string[];
-  branchReview?: unknown; error?: string; attempts?: {attempt:number; answer?:string; issue?:string}[];
+  branchReview?: unknown; shuntReview?: { status?:string }; error?: string; attempts?: {attempt:number; answer?:string; issue?:string}[];
   handbooks?: {ref:string; model:string; pdf:string; pages:number[]}[]; manualFailures?:string[] }
 
 function node<K extends keyof HTMLElementTagNameMap>(tag: K, text: string) {
@@ -162,7 +164,7 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement) {
     submit.disabled = !primary.value || !pair.value.trim() || !!listing || (scope.value === 'board' && !ctx);
   }
   function showFindings(ctx?: AnalysisContext) {
-    const findings = ctx ? circuitFindings(ctx) : [];
+    const findings = ctx ? [...circuitFindings(ctx), ...(ctx.shunt ? [shuntConclusion(ctx.shunt)] : [])] : [];
     evidenceList.replaceChildren(...findings.map(finding => node('li', finding)));
     evidence.hidden = !findings.length;
   }
@@ -261,19 +263,19 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement) {
   function showReply(reply: Reply, ctx: AnalysisContext) {
     const article = document.createElement('article');
     article.append(node('strong',reply.model+(ctx.target.startsWith('整图分段 ')?' · '+ctx.target:'')));
-    const review = presentBranchReview(ctx, reply.branchReview, reply.answer);
-    if (review) {
-      const origin = review.status === 'verified' ? '模型的支路判断已通过当前接线核对' :
-        review.status === 'local-review' ? '本机接线结论 · 模型未通过支路核对' : '装配待确认 · 现有接线证据不足';
-      article.append(node('h4', origin), node('p', review.conclusion));
+    const review = assemblyReading(ctx, reply);
+    if (review.conclusion && review.status) {
+      const labels = {verified:'模型的结构化引脚和支路判断已通过当前接线核对', reviewed:'本机核对的焊盘与芯片引脚',
+        'local-review':'本机接线结论 · 模型未通过支路核对', 'needs-confirmation':'装配待确认 · 现有接线证据不足'};
+      article.append(node('h4', labels[review.status]), node('p', review.conclusion));
     }
-    const warnings = [...new Set([...(reply.warnings ?? []), ...(review?.issues ?? branchConflicts(ctx, reply.answer))])];
+    const warnings = review.warnings;
     if (warnings.length) {
       const warning = node('p', '接线复核 · ' + warnings.join(' '));
       warning.className = 'ask-warning';
       article.append(warning);
     }
-    if (review || warnings.length) {
+    if (review.status || warnings.length) {
       const raw = document.createElement('details');
       raw.append(node('summary', '查看模型原文与重试记录'));
       for (const entry of reply.attempts ?? []) {
@@ -347,19 +349,22 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement) {
     }
     if (active === pending) active = undefined;
     if (sent !== generation) return;
-    if (replies.length === jobs.length) {
+    const withText = replies.filter(r => r.reply.answer.trim().length > 0);
+    if (replies.length === jobs.length && replies.every(r => r.reply.answer.trim() && !r.reply.error)) {
       if (cache.size >= 24) cache.delete(cache.keys().next().value!);
       cache.set(cacheKey, replies);
     }
     if (segments.length === 1 && replies.length === 2) {
       const common = ctx.nets.filter(n => replies.every(r => r.reply.citations.includes(n.id)));
-      if (ctx.branchEvidence) {
-        const passed = replies.filter(r => presentBranchReview(ctx, r.reply.branchReview, r.reply.answer)?.status === 'verified').length;
+      if (withText.length < replies.length) {
+        status.textContent = '两款模型中，' + withText.length + ' 款返回了可读原文。缺少原文的模型未计入对照。';
+      } else if (ctx.branchEvidence) {
+        const passed = replies.filter(r => assemblyReading(ctx, r.reply).status === 'verified').length;
         status.textContent = '两款模型中，' + passed + ' 款的支路判断通过当前接线核对。' +
           (common.length ? '共同引用 ' + common.map(n => n.id).join('、') + '。' : '');
       } else status.textContent = common.length ? '两份回答共同引用 ' + common.map(n => n.id).join('、') + '。可展开接线核对各自的结论。' :
         '两份回答引用了不同的网络，可展开接线逐项核对。';
-    } else status.textContent = '已收到 ' + replies.length + '/' + jobs.length + ' 份分析。';
+    } else status.textContent = '已收到 ' + withText.length + '/' + jobs.length + ' 份模型原文。';
     refresh();
   }
   form.addEventListener('submit', async event => {
