@@ -13,3 +13,5 @@
 v1.2.0 在嘉立创 EDA V4.1.128 和 Edge 158 上验证。模型批测使用 Ollama 0.40.21 和 RTX 4060 Laptop 8 GB。开发环境为 Node.js 24.15.0、npm 11.12.1。重建分享图纸时使用 PyMuPDF 1.28.2。Windows 版 Ollama 发布包的 SHA-256 为 `fa72024c5efea1161a595d09838e045f2a100feb8ab0c01f4d5b3c9d92c64130`。[Ollama 官方校验文件](https://github.com/ollama/ollama/releases/download/v0.40.21/sha256sum.txt)
 
 复核过程中修正了 ZIP 自动创建目录时写入当前时间的问题，并适配了实测遇到的 InternLM 结束标记。ZIP 条目采用统一时间，便于重建时得到相同文件。交付包的哈希列在[文件校验表](checksums.txt)。从干净源码重建时，可用它逐字节对照 EDA 插件和单文件 HTML。
+
+本地参赛 ZIP 附有 `项目开发历史.bundle`。在解压目录中运行 `git clone -b main 项目开发历史.bundle 原理图点读源码` 可以恢复带提交历史的完整仓库。在源码仓库内运行 `node scripts/package-submission.cjs` 可从当前 Git 提交重新导出参赛包。
