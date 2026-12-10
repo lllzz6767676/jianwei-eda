@@ -8,17 +8,17 @@
   <title>STM32 原理图点读</title>
   <style>:root {
   color-scheme: light;
-  --ink: #172c49;
-  --muted: #50647f;
+  --ink: #333333;
+  --muted: #666666;
   --paper: #ffffff;
-  --base: #f3f6fc;
-  --line: #cdd9e9;
-  --accent: #195ad8;
-  --brand: #144fbf;
-  --soft: #edf3ff;
-  --edge: #a8c1eb;
-  --mark: #125ee5;
-  --mark-fill: #2468eb24;
+  --base: #f5f5f5;
+  --line: #d9d9d9;
+  --accent: #1890ff;
+  --brand: #5588ff;
+  --soft: #e6f7ff;
+  --edge: #91d5ff;
+  --mark: var(--accent);
+  --mark-fill: #1890ff24;
   --warn: #8c5415;
   --warn-bg: #fff4dc;
   accent-color: var(--accent);
@@ -119,14 +119,14 @@ pre { margin: 8px 0 0; max-width: 85ch; white-space: pre-wrap; overflow-wrap: an
 
 .questions { margin-top: 14px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 8px; color: var(--ink); background: var(--paper); }
 .questions summary { cursor: pointer; font-weight: 650; }
-.questions form, .questions label { display: grid; gap: 5px; }
-.questions form { gap: 9px; margin-top: 10px; }
+.questions label { display: grid; gap: 5px; }
+.ask-fields { display: grid; gap: 10px; padding: 14px 16px; overflow: auto; overscroll-behavior: contain; }
 .questions input, .questions textarea, .questions select { width: 100%; min-width: 0; box-sizing: border-box; padding: 7px; border: 1px solid var(--line); border-radius: 5px; color: var(--ink); background: var(--paper); font: inherit; }
 .questions textarea { resize: vertical; }
 .model-choices { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,150px),1fr)); gap: 8px; }
 .model-choices label { min-width: 0; }
 .questions button { justify-self: start; padding: 6px 12px; border: 1px solid var(--accent); border-radius: 5px; background: var(--accent); color: var(--paper); font: inherit; cursor: pointer; }
-.questions small, .ask-status { color: var(--muted); font-size: 12px; }
+.questions small, .ask-status, .ask-connection { color: var(--muted); font-size: 12px; }
 .questions code { overflow-wrap: anywhere; }
 .questions button:disabled { opacity: .65; }
 .ask-status:not(:empty), .ask-answer:not(:empty) { margin-top: 10px; }
@@ -139,7 +139,25 @@ pre { margin: 8px 0 0; max-width: 85ch; white-space: pre-wrap; overflow-wrap: an
 .ask-evidence h3 { margin: 0; font-size: 1em; }
 .ask-evidence ul { margin: 5px 0 0; padding-inline-start: 20px; }
 .questions .ask-use-evidence{display:flex;align-items:center;gap:5px}.questions .ask-use-evidence[hidden]{display:none}.questions .ask-use-evidence input{width:auto;margin:0}
-.reader-start{position:fixed;box-sizing:border-box;inset:0;margin:auto;width:min(430px,calc(100% - 22px));max-height:calc(100% - 18px);overflow:auto;padding:0;border:1px solid var(--edge);border-radius:12px;color:var(--ink);background:var(--paper);box-shadow:0 12px 42px #17376338}.reader-start::backdrop{background:#18345950}.reader-start .questions{margin:0;border:0;padding:17px}.reader-start .questions>summary{color:var(--brand);font-size:19px;pointer-events:none;list-style:none}.reader-start .questions>summary::-webkit-details-marker{display:none}.ask-actions{display:flex;gap:8px;flex-wrap:wrap}.ask-actions button[name=offline]{background:var(--paper);color:var(--brand)}
+.reader-start { position: fixed; inset: 0; box-sizing: border-box; margin: auto; width: min(430px,calc(100% - 20px)); max-height: calc(100% - 16px); overflow: auto; padding: 0; border: 1px solid var(--line); border-radius: 9px; color: var(--ink); background: var(--paper); box-shadow: 0 8px 30px #0002; }
+.reader-start::backdrop { background: #0004; }
+.reader-start #ask, .reader-start .questions { padding: 0; margin: 0; border: 0; }
+.reader-start .questions > summary { padding: 10px 16px; line-height: 24px; color: white; background: var(--brand); font-size: 18px; pointer-events: none; list-style: none; }
+.reader-start .questions > summary::-webkit-details-marker { display: none; }
+.reader-start .questions form { display: flex; flex-direction: column; margin: 0; max-height: calc(100dvh - 65px); }
+.reader-start .review-body { display: none; }
+.ask-actions { display: flex; flex: none; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 16px; border-top: 1px solid var(--line); background: var(--paper); }
+.ask-actions button { min-width: 76px; }
+.ask-actions button[name=offline], .questions .review-settings { background: var(--paper); color: var(--ink); border-color: var(--line); }
+.ask-connection:not(:empty) { flex: none; margin: 0; padding: 5px 16px; }
+.ask-connection:empty, .ask-status:empty, .market-panel:empty { display: none; }
+#selection #ask { margin: 8px 0; }
+.card > #ask { padding: 0 12px; border: 0; }
+.detailed-review { margin: 0; padding: 8px 10px; border-color: var(--line); }
+.detailed-review > summary { color: var(--ink); font-size: 14px; }
+.review-body { padding-top: 8px; }
+.questions .review-settings { font-size: 12px; padding: 4px 8px; }
+.review-sources > * { margin-top: 8px; }
 .market-panel{margin:9px 0;color:var(--ink);font-size:13px}.market-panel p{margin:5px 0}.market-panel small{color:var(--muted);display:block}.market-panel button,.market-panel select{font:inherit;padding:4px 8px;border:1px solid var(--line);border-radius:5px;background:var(--paper);color:var(--brand);margin:4px 4px 4px 0}.market-panel a{color:var(--brand)}.market-panel details{padding:5px 0}.market-panel summary{cursor:pointer}.manual-note,.manual-conflict{padding:7px 9px;border-left:3px solid var(--edge);background:var(--soft)}.manual-conflict{background:var(--warn-bg);border-color:var(--warn)}
 .questions form[hidden],.questions button[hidden]{display:none}
 </style>
@@ -1182,25 +1200,31 @@ SOFTWARE.</pre>
     if (error instanceof Error && /[\u4e00-\u9fff]/.test(error.message)) return error.message;
     return "\u672A\u80FD\u8FDE\u63A5\u672C\u673A\u670D\u52A1\u3002\u8BF7\u68C0\u67E5\u542F\u52A8\u7A97\u53E3\uFF1B\u4F7F\u7528 EDA \u65F6\u8BF7\u5728\u6269\u5C55\u914D\u7F6E\u4E2D\u5141\u8BB8\u5916\u90E8\u4EA4\u4E92\u3002";
   }
-  function questionWidget(root) {
-    root.innerHTML = `<details class="questions" open><summary>\u5F00\u59CB\u4F7F\u7528\u89C1\u5FAE</summary><form>
+  function questionWidget(root, archive) {
+    root.innerHTML = `<details class="questions detailed-review" open><summary>\u5F00\u59CB\u4F7F\u7528\u89C1\u5FAE</summary>
+    <form><div class="ask-fields">
     <div class="model-choices"><label>\u4E3B\u6A21\u578B<select name="primary"></select></label>
     <label>\u5BF9\u7167\u6A21\u578B<select name="second"></select></label></div>
     <label>\u5206\u6790\u65B9\u5F0F<select name="scope"><option value="selected">\u70B9\u5230\u54EA\u4E2A\u5C31\u5206\u6790\u54EA\u4E2A</option><option value="board">\u5148\u5206\u6790\u6574\u5F20\u539F\u7406\u56FE</option></select></label>
-    <div class="ask-actions"><button type="submit" disabled>\u5F00\u59CB\u5206\u6790</button><button type="button" name="offline">\u4EC5\u79BB\u7EBF\u70B9\u8BFB</button></div>
     <small>\u53EF\u5148\u9009\u5E38\u7528\u6A21\u578B\u3002\u8FD0\u884C\u300C\u542F\u52A8\u4E91\u7AEF\u95EE\u7B54.cmd\u300D\u6216\u300C\u542F\u52A8\u672C\u673A\u95EE\u7B54.cmd\u300D\uFF0C\u586B\u914D\u5BF9\u7801\u540E\u53EF\u8BFB\u53D6\u670D\u52A1\u4E2D\u7684\u5168\u90E8\u6A21\u578B\u3002</small>
     <label>\u672C\u673A\u670D\u52A1\u914D\u5BF9\u7801<input name="pair" type="password" required autocomplete="off" spellcheck="false"></label>
     <button type="button" name="load">\u8BFB\u53D6\u6A21\u578B</button>
     <small class="ask-scope"></small>
     <label>\u60F3\u91CD\u70B9\u4E86\u89E3\u4EC0\u4E48\uFF08\u9009\u586B\uFF09<textarea name="question" maxlength="480" rows="2" placeholder="\u6309\u9ED8\u8BA4\u95EE\u9898\u5206\u6790\uFF0C\u4E5F\u53EF\u4EE5\u586B\u5199\u81EA\u5DF1\u7684\u95EE\u9898"></textarea></label>
     <label class="ask-use-evidence" hidden><input type="checkbox" name="withEvidence"> \u9644\u4E0A\u672C\u673A\u7F51\u8868\u590D\u6838</label>
-    <small class="ask-destination"></small></form>
-    <p role="status" class="ask-status"></p>
+    <small class="ask-destination"></small></div>
+    <p role="status" class="ask-connection"></p>
+    <div class="ask-actions"><button type="button" name="offline">\u4EC5\u79BB\u7EBF\u70B9\u8BFB</button><button type="submit" disabled>\u5F00\u59CB</button></div></form>
+    <div class="review-body"><p role="status" class="ask-status"></p>
     <section class="ask-evidence" hidden><h3>\u672C\u673A\u7F51\u8868\u6838\u5BF9</h3><ul></ul></section>
-    <div class="ask-answer" aria-live="polite"></div></details>`;
+    <div class="ask-answer"></div><button class="review-settings" type="button">\u66F4\u6362\u6A21\u578B\u6216\u5206\u6790\u65B9\u5F0F</button>
+    <div class="review-sources"></div></div></details>`;
     const form = root.querySelector("form");
     const details = root.querySelector("details");
     const heading = details.querySelector("summary");
+    const sources = root.querySelector(".review-sources");
+    const reviewBody = root.querySelector(".review-body");
+    if (archive) reviewBody.append(archive);
     const slot = document.createComment("\u89C1\u5FAE\u5206\u6790\u8BBE\u7F6E");
     root.before(slot);
     const dialog = document.createElement("dialog");
@@ -1209,13 +1233,24 @@ SOFTWARE.</pre>
     document.body.append(dialog);
     dialog.append(root);
     root.hidden = false;
-    dialog.showModal();
+    let displayed = "";
+    function mount(parent, identity) {
+      if (displayed !== identity && !dialog.open) details.open = false;
+      displayed = identity;
+      parent.append(slot);
+      if (!dialog.open) slot.after(root);
+      sources.replaceChildren();
+      return sources;
+    }
     function enter() {
       if (dialog.open) {
         dialog.close();
         slot.after(root);
       }
-      heading.textContent = "\u5206\u6790\u8BBE\u7F6E\u4E0E\u56DE\u7B54";
+      heading.textContent = "\u8BE6\u7EC6\u590D\u6838";
+      heading.removeAttribute("tabindex");
+      form.hidden = true;
+      details.open = false;
     }
     const field2 = (name) => form.elements.namedItem(name);
     const pair = field2("pair");
@@ -1227,6 +1262,7 @@ SOFTWARE.</pre>
     const includeEvidence = field2("withEvidence");
     const submit = form.querySelector('button[type="submit"]');
     const status2 = root.querySelector(".ask-status");
+    const connection = root.querySelector(".ask-connection");
     const result = root.querySelector(".ask-answer");
     const evidence2 = root.querySelector(".ask-evidence");
     const evidenceList = evidence2.querySelector("ul");
@@ -1288,16 +1324,19 @@ SOFTWARE.</pre>
       scopeNote.textContent = ctx ? ctx.target + " \xB7 \u4E0B\u65B9\u95EE\u9898\u5C06\u9644\u4E0A " + ctx.components.length + " \u4E2A\u5143\u4EF6\u3001" + ctx.nets.length + " \u6761\u7F51\u7EDC\u7684\u63A5\u7EBF\u8D44\u6599\u3002" + (ctx.truncated ? "\u90E8\u5206\u7AEF\u70B9\u6216\u7F51\u7EDC\u5DF2\u8282\u9009\u3002" : "") : "";
       if (scope.value === "board" && ctx && snapshot?.pages?.length) scopeNote.textContent = "\u5168\u56FE " + ctx.componentCount + " \u4E2A\u5143\u4EF6\u3001" + ctx.netCount + " \u6761\u7F51\u7EDC\u3002\u6BCF\u4E2A\u6A21\u578B\u5206 " + snapshot.pages.length + " \u6B21\u5206\u6790\uFF0C\u6309\u6BB5\u5217\u51FA\u56DE\u7B54\u4E0E\u5F15\u811A\u3002";
       destination.textContent = where.length ? "\u70B9\u51FB\u540E\uFF0C\u95EE\u9898\u548C\u6240\u9009\u63A5\u7EBF\u5C06\u53D1\u9001\u81F3 " + [...new Set(where)].join("\u3001") + "\u3002" : models.length ? "\u5DF2\u9009\u6A21\u578B\u5728\u672C\u673A\u8BFB\u53D6\u8FD9\u4E9B\u63A5\u7EBF\uFF1B\u62A5\u4EF7\u5355\u548C\u56FE\u7EB8\u6587\u4EF6\u4E0D\u968F\u8BF7\u6C42\u53D1\u9001\u3002" : "";
-      submit.disabled = !primary.value || !models.length || scope.value === "board" && !ctx;
-      submit.textContent = scope.value === "board" ? "\u5F00\u59CB\u6574\u56FE\u5206\u6790" : "\u5F00\u542F\u9010\u9879\u5206\u6790";
+      submit.disabled = !primary.value || !pair.value.trim() || !!listing || scope.value === "board" && !ctx;
+    }
+    function showFindings(ctx) {
+      const findings = ctx ? circuitFindings(ctx) : [];
+      evidenceList.replaceChildren(...findings.map((finding) => node("li", finding)));
+      evidence2.hidden = !findings.length;
     }
     function clearAnswers() {
       generation++;
       waiting = false;
       clearTimeout(debounce);
       result.replaceChildren();
-      evidenceList.replaceChildren();
-      evidence2.hidden = true;
+      showFindings(following ? context() : snapshot?.selected ?? context());
       status2.textContent = "";
       refresh();
     }
@@ -1310,6 +1349,7 @@ SOFTWARE.</pre>
       models = [];
       showPresets();
       load.disabled = false;
+      connection.textContent = "";
       clearAnswers();
     }
     pair.addEventListener("input", clearModels);
@@ -1333,43 +1373,45 @@ SOFTWARE.</pre>
       following = false;
       clearAnswers();
     });
-    const settings = node("button", "\u66F4\u6362\u6A21\u578B\u6216\u5206\u6790\u65B9\u5F0F");
-    settings.type = "button";
-    settings.hidden = true;
-    form.before(settings);
-    settings.addEventListener("click", () => {
-      following = false;
-      clearAnswers();
+    const settings = root.querySelector(".review-settings");
+    function openSettings() {
+      dialog.append(root);
+      heading.textContent = "\u5F00\u59CB\u4F7F\u7528\u89C1\u5FAE";
+      heading.tabIndex = -1;
       form.hidden = false;
-      settings.hidden = true;
+      details.open = true;
+      dialog.showModal();
+      primary.focus({ preventScroll: true });
+    }
+    settings.addEventListener("click", openSettings);
+    heading.addEventListener("click", (event) => {
+      if (dialog.open) event.preventDefault();
     });
     const offline = () => {
       following = false;
       clearAnswers();
       enter();
-      form.hidden = false;
-      settings.hidden = true;
-      details.open = false;
     };
     field2("offline").addEventListener("click", offline);
     dialog.addEventListener("cancel", (event) => {
       event.preventDefault();
       offline();
     });
-    load.addEventListener("click", async () => {
+    async function readModels() {
       if (!pair.value.trim()) {
         pair.reportValidity();
-        return;
+        return false;
       }
       clearModels();
       const pending = listing = new AbortController();
       const timer = setTimeout(() => pending.abort(), 18e3);
       load.disabled = true;
       primary.disabled = second.disabled = true;
-      status2.textContent = "\u6B63\u5728\u8BFB\u53D6\u53EF\u7528\u6A21\u578B\u2026";
+      submit.disabled = true;
+      connection.textContent = "\u6B63\u5728\u8BFB\u53D6\u53EF\u7528\u6A21\u578B\u2026";
       try {
         const data = await post("/models", {}, pair.value.trim(), pending.signal);
-        if (pending !== listing) return;
+        if (pending !== listing) return false;
         if (!Array.isArray(data.models) || !data.models.length) throw new Error("\u672C\u673A\u670D\u52A1\u6CA1\u6709\u5217\u51FA\u53EF\u7528\u6A21\u578B\u3002");
         models = data.models;
         primary.replaceChildren();
@@ -1386,12 +1428,14 @@ SOFTWARE.</pre>
         second.disabled = models.length < 2;
         for (const option of second.options) option.disabled = option.value === primary.value;
         const missing = [wantedPrimary, wantedSecond].filter((id) => id && !models.some((m) => m.id === id));
-        status2.textContent = "\u5DF2\u8BFB\u53D6 " + models.length + " \u4E2A\u6A21\u578B\u3002" + (missing.length ? missing.join("\u3001") + " \u672A\u5728\u672C\u6B21\u5217\u8868\u4E2D\uFF0C\u8BF7\u786E\u8BA4\u5F53\u524D\u9009\u62E9\u3002" : "\u9009\u7B2C\u4E8C\u4E2A\u6A21\u578B\u53EF\u5BF9\u7167\u540C\u4E00\u9053\u9898\u7684\u56DE\u7B54\u3002");
+        connection.textContent = "\u5DF2\u8BFB\u53D6 " + models.length + " \u4E2A\u6A21\u578B\u3002" + (missing.length ? missing.join("\u3001") + " \u672A\u5728\u672C\u6B21\u5217\u8868\u4E2D\uFF0C\u8BF7\u786E\u8BA4\u5F53\u524D\u9009\u62E9\u3002" : "\u9009\u7B2C\u4E8C\u4E2A\u6A21\u578B\u53EF\u5BF9\u7167\u540C\u4E00\u9053\u9898\u7684\u56DE\u7B54\u3002");
+        return !missing.length;
       } catch (error) {
         if (pending === listing) {
           showPresets();
-          status2.textContent = printable(error);
+          connection.textContent = printable(error);
         }
+        return false;
       } finally {
         clearTimeout(timer);
         if (pending === listing) {
@@ -1400,7 +1444,8 @@ SOFTWARE.</pre>
           refresh();
         }
       }
-    });
+    }
+    load.addEventListener("click", () => void readModels());
     function showReply(reply, ctx) {
       const article = document.createElement("article");
       article.append(node("strong", reply.model + (ctx.target.startsWith("\u6574\u56FE\u5206\u6BB5 ") ? " \xB7 " + ctx.target : "")));
@@ -1452,9 +1497,7 @@ SOFTWARE.</pre>
       const segments2 = scope.value === "board" && snapshot?.pages?.length ? snapshot.pages : [ctx];
       const cacheKey = JSON.stringify([picked(), asked, segments2, materials]);
       result.replaceChildren();
-      const findings = circuitFindings(ctx);
-      evidenceList.replaceChildren(...findings.map((finding) => node("li", finding)));
-      evidence2.hidden = !findings.length;
+      showFindings(ctx);
       const prior = cache.get(cacheKey);
       if (prior) {
         prior.forEach((r) => showReply(r.reply, r.ctx));
@@ -1504,24 +1547,24 @@ SOFTWARE.</pre>
       } else status2.textContent = "\u5DF2\u6536\u5230 " + replies.length + "/" + jobs.length + " \u4EFD\u5206\u6790\u3002";
       refresh();
     }
-    form.addEventListener("submit", (event) => {
+    form.addEventListener("submit", async (event) => {
       event.preventDefault();
-      if (submit.disabled) return;
+      if (submit.disabled || !dialog.open) return;
+      if ((!models.length || paired !== pair.value.trim()) && !await readModels()) return;
+      if (!dialog.open || submit.disabled) return;
       savePreference();
       clearAnswers();
       following = true;
       enter();
-      details.open = true;
-      form.hidden = true;
-      settings.hidden = false;
       if (context()) void analyze();
       else status2.textContent = "\u9010\u9879\u5206\u6790\u5DF2\u5F00\u542F\u3002\u70B9\u9009\u539F\u7406\u56FE\u4E0A\u7684\u5143\u4EF6\u6216\u7EBF\u8DEF\u5373\u53EF\u3002";
     });
+    openSettings();
     if (native && typeof preferred.pair === "string" && preferred.pair) {
       pair.value = preferred.pair;
       load.click();
     }
-    return (next) => {
+    function update(next) {
       snapshot = next;
       const updated = next ? contextKey() : "";
       if (key !== updated) {
@@ -1530,8 +1573,12 @@ SOFTWARE.</pre>
         if (following && context()) debounce = setTimeout(() => {
           void analyze();
         }, 350);
-      } else refresh();
-    };
+      } else {
+        if (!following) showFindings(snapshot?.selected ?? context());
+        refresh();
+      }
+    }
+    return { mount, update };
   }
 
   // src/catalog-widget.ts
@@ -1570,12 +1617,15 @@ SOFTWARE.</pre>
     function render2(card) {
       const block = el("section");
       block.className = "market-panel";
+      const manuals = el("section");
+      manuals.className = "market-panel manual-panel";
       const identity = card.identity;
       if (identity?.code && identity.model) {
         let display2 = function(row) {
           line.textContent = row?.price ? "\u5546\u57CE\u516C\u5F00\u4EF7 \xA5" + row.price + "/\u9897" + (row.quantity ? " \xB7 " + row.quantity + " \u9897\u6574\u5305\u88C5\uFF0C\u5171 \xA5" + row.packPrice : " \xB7 \u9875\u9762\u672A\u6CE8\u660E\u9002\u7528\u6570\u91CF") : identity.code + " \xB7 \u6682\u65E0\u5DF2\u6838\u5B9E\u7684\u4EF7\u683C";
           links.replaceChildren(source("\u5546\u57CE\u5546\u54C1\u9875", itemUrl(row?.url) || mallLink(identity)));
-          if (pdfUrl(row?.pdf)) links.append("\u3000", source("\u539F\u5382\u6570\u636E\u624B\u518C PDF", row.pdf));
+          manualLink.replaceChildren();
+          if (pdfUrl(row?.pdf)) manualLink.append(source("\u539F\u5382\u6570\u636E\u624B\u518C PDF", row.pdf));
           if (row)
             state.textContent = "\u67E5\u8BE2\u65F6\u95F4 " + new Date(row.checkedAt).toLocaleString("zh-CN", { hour12: false });
         };
@@ -1595,6 +1645,8 @@ SOFTWARE.</pre>
             button.disabled = false;
           }
         }
+        const manualLink = el("div");
+        manuals.append(manualLink);
         display2(cache.get(identity));
         button.addEventListener("click", () => void update(true));
         block.append(line, links, state, button);
@@ -1604,7 +1656,7 @@ SOFTWARE.</pre>
         const p = el("p", n.ref + " \xB7 " + n.text + " ");
         p.className = n.conflict ? "manual-conflict" : "manual-note";
         p.append(source("\u624B\u518C\u7B2C " + n.page + " \u9875 \xB7 " + n.section, n.url + "#page=" + n.page));
-        block.append(p);
+        manuals.append(p);
       }
       const materials = card.handbook?.materials ?? [];
       if (materials.length) {
@@ -1614,7 +1666,7 @@ SOFTWARE.</pre>
         for (const [i, p] of materials.entries()) picks.append(new Option(p.ref + " \xB7 " + p.model, String(i)));
         fetchPages.type = "button";
         controls.append(picks, fetchPages, output);
-        block.append(controls);
+        manuals.append(controls);
         const check = async (p) => {
           fetchPages.disabled = true;
           picks.disabled = true;
@@ -1651,7 +1703,7 @@ SOFTWARE.</pre>
         fetchPages.addEventListener("click", () => void check(materials[Number(picks.value)]));
         picks.addEventListener("change", () => output.replaceChildren());
       }
-      return block;
+      return { price: block, manuals };
     }
     return { render: render2, get: (identity) => cache.get(identity) };
   }
@@ -2086,7 +2138,7 @@ SOFTWARE.</pre>
   var drawing = document.querySelector("#schematic");
   var viewport = document.querySelector("#drawing-view");
   var selection = document.querySelector("#selection");
-  var updateQuestion = questionWidget(document.querySelector("#ask"));
+  var reviewPanel = questionWidget(document.querySelector("#ask"), document.querySelector("#recorded"));
   var catalog = catalogWidgets(board.catalog);
   var status = document.querySelector("#selection-status");
   var zoomIn = document.querySelector("#zoom-in");
@@ -2242,31 +2294,35 @@ SOFTWARE.</pre>
     const entry = current && objects.get(current);
     if (!entry) return;
     const { card, code, href } = entry;
-    updateQuestion({ selected: board.analysis.objects[current], board: board.analysis.board, boardManuals, selectedManuals: card.handbook?.materials });
+    reviewPanel.update({ selected: board.analysis.objects[current], board: board.analysis.board, boardManuals, selectedManuals: card.handbook?.materials });
     for (const button of modeButtons) button.setAttribute("aria-pressed", String(button.dataset.mode === mode));
     const article = element("article");
     const head = element("div", void 0, "part-head");
     head.append(element("h2", card.title, "part-title"));
     const detail = card.kind === "component" ? card.detail : `\u8FDE\u7740 ${card.endpoints.length} \u4E2A\u5F15\u811A`;
     if (detail) head.append(element("p", detail, "part-detail"));
-    if (href) {
-      const link2 = element("a", code ? `${code} \xB7 \u53BB\u7ACB\u521B\u5546\u57CE\u770B\u4EF7\u683C` : "\u53BB\u7ACB\u521B\u5546\u57CE\u770B\u4EF7\u683C", "mall");
-      link2.href = href;
-      link2.target = "_blank";
-      link2.rel = "noopener noreferrer";
-      head.append(link2);
-    }
-    article.append(head, catalog.render(card));
+    article.append(head);
     for (const reading of readings) {
       if (mode !== reading.mode && mode !== "both") continue;
       const section = element("section", void 0, "reading");
       section.append(element("h3", reading.title), element("p", card[reading.mode]));
       article.append(section);
     }
+    const sources = reviewPanel.mount(article, JSON.stringify([current, mode]));
+    const market = catalog.render(card);
+    sources.append(market.manuals);
+    article.append(market.price);
+    if (href && !market.price.querySelector("a")) {
+      const link2 = element("a", code ? `${code} \xB7 \u53BB\u7ACB\u521B\u5546\u57CE\u770B\u4EF7\u683C` : "\u53BB\u7ACB\u521B\u5546\u57CE\u770B\u4EF7\u683C", "mall");
+      link2.href = href;
+      link2.target = "_blank";
+      link2.rel = "noopener noreferrer";
+      article.append(link2);
+    }
     const links = evidence("\u5BF9\u7167\u56FE\u4E0A\u7684\u63A5\u7EBF", card.evidence);
     const pins = evidence(`\u67E5\u770B\u5168\u90E8\u63A5\u7EBF\uFF08${card.endpoints.length}\uFF09`, card.endpoints);
-    if (links) article.append(links);
-    if (pins) article.append(pins);
+    if (links) sources.append(links);
+    if (pins) sources.append(pins);
     selection.replaceChildren(article);
   }
   function choose(key, reveal = false) {

@@ -30,7 +30,7 @@ async function runCase(browser, token, sample) {
     pair.value = token;
     load.click();
   }, token, sample.object);
-  await until(() => browser.evaluate(() => /^已读取/.test(document.querySelector('.ask-status').textContent)), '读取模型', 35000);
+  await until(() => browser.evaluate(() => /^已读取/.test(document.querySelector('.ask-connection').textContent)), '读取模型', 35000);
   await browser.evaluate((sample, id) => {
     const form = document.querySelector('#ask form');
     const { primary, second, scope, question } = form.elements;
@@ -43,6 +43,7 @@ async function runCase(browser, token, sample) {
     form.requestSubmit();
   }, sample, requestedModel);
   await until(() => browser.evaluate(() => /^已收到/.test(document.querySelector('.ask-status').textContent)), '模型作答', 180000);
+  await browser.evaluate(() => document.querySelector('.detailed-review > summary').click());
   const result = await browser.evaluate(() => {
     const article = document.querySelector('#ask .ask-answer article');
     if (!article) throw Error(document.querySelector('.ask-answer')?.textContent || '没有模型回答');

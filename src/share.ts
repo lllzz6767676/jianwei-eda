@@ -42,7 +42,7 @@ const modeButtons = [...document.querySelectorAll<HTMLButtonElement>('#mode butt
 const drawing = document.querySelector<SVGSVGElement>('#schematic')!;
 const viewport = document.querySelector<HTMLElement>('#drawing-view')!;
 const selection = document.querySelector<HTMLElement>('#selection')!;
-const updateQuestion = questionWidget(document.querySelector<HTMLElement>('#ask')!);
+const reviewPanel = questionWidget(document.querySelector<HTMLElement>('#ask')!, document.querySelector<HTMLElement>('#recorded')!);
 const catalog=catalogWidgets(board.catalog);
 const status = document.querySelector<HTMLElement>('#selection-status')!;
 const zoomIn = document.querySelector<HTMLButtonElement>('#zoom-in')!;
@@ -215,31 +215,35 @@ function render(): void {
   const entry = current && objects.get(current);
   if (!entry) return;
   const { card, code, href } = entry;
-  updateQuestion({ selected: board.analysis.objects[current!], board: board.analysis.board, boardManuals:boardManuals,selectedManuals:card.handbook?.materials });
+  reviewPanel.update({ selected: board.analysis.objects[current!], board: board.analysis.board, boardManuals:boardManuals,selectedManuals:card.handbook?.materials });
   for (const button of modeButtons) button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
   const article = element('article');
   const head = element('div', undefined, 'part-head');
   head.append(element('h2', card.title, 'part-title'));
   const detail = card.kind === 'component' ? card.detail : `连着 ${card.endpoints.length} 个引脚`;
   if (detail) head.append(element('p', detail, 'part-detail'));
-  if (href) {
-    const link = element('a', code ? `${code} · 去立创商城看价格` : '去立创商城看价格', 'mall');
-    link.href = href;
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-    head.append(link);
-  }
-  article.append(head,catalog.render(card));
+  article.append(head);
   for (const reading of readings) {
     if (mode !== reading.mode && mode !== 'both') continue;
     const section = element('section', undefined, 'reading');
     section.append(element('h3', reading.title), element('p', card[reading.mode]));
     article.append(section);
   }
+  const sources = reviewPanel.mount(article, JSON.stringify([current, mode]));
+  const market = catalog.render(card);
+  sources.append(market.manuals);
+  article.append(market.price);
+  if (href && !market.price.querySelector('a')) {
+    const link = element('a', code ? `${code} · 去立创商城看价格` : '去立创商城看价格', 'mall');
+    link.href = href;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    article.append(link);
+  }
   const links = evidence('对照图上的接线', card.evidence);
   const pins = evidence(`查看全部接线（${card.endpoints.length}）`, card.endpoints);
-  if (links) article.append(links);
-  if (pins) article.append(pins);
+  if (links) sources.append(links);
+  if (pins) sources.append(pins);
   selection.replaceChildren(article);
 }
 

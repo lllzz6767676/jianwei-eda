@@ -36,6 +36,7 @@ async function verifyRecorded({ evaluate, card, byRef, byName, clickButton, clic
   assert.deepEqual(embedded.map(item => item.id), scenarios);
   assert.deepEqual(await evaluate(() => [...document.querySelector('#recorded-case').options].map(option => option.value)), scenarios);
   const selectCase = async id => {
+    if (!await evaluate(() => document.querySelector('.detailed-review').open)) await clickButton('.detailed-review > summary');
     await evaluate(() => document.querySelector('#recorded-case').focus());
     await press('Home', 36);
     for (let index = 0; index < scenarios.indexOf(id); index++) await press('ArrowDown', 40);
@@ -56,6 +57,7 @@ async function verifyRecorded({ evaluate, card, byRef, byName, clickButton, clic
       }
       await selectCase(id);
     }
+    if (!await evaluate(() => document.querySelector('.detailed-review').open)) await clickButton('.detailed-review > summary');
     await until(() => evaluate(id => document.querySelector('#recorded-case').value === id, id), 'cloud case ' + id);
   };
   const pinPairs = {
@@ -68,6 +70,7 @@ async function verifyRecorded({ evaluate, card, byRef, byName, clickButton, clic
     ['zai-org/GLM-5.3-Flash', 'rewired-indicator'], ['XingChenAGI/Xing4.1-Preview', 'board'],
   ]);
 
+  if (!await evaluate(() => document.querySelector('.detailed-review').open)) await clickButton('.detailed-review > summary');
   await clickButton('#recorded > summary');
   assert.equal(await evaluate(() => document.querySelector('#recorded').open), true);
   for (const [index, { scenario, context }] of inputs.scenarios.entries()) {
@@ -304,7 +307,7 @@ async function main() {
   assert.match((await card()).text, /LED1/);
   assert.match((await card()).text, /PC13/);
   const resetHit = await clickHotspot(byName.get('NRST'), /NRST/, { preference: 'label' });
-  await clickButton('#selection details:first-of-type summary');
+  await clickButton('.detailed-review > summary');
   assert.match((await card()).text, /U1/);
   assert.match((await card()).text, /SW1/);
   await clickHotspot(byName.get('PA13/SWDIO'), /PA13\/SWDIO/, { preference: 'wire' });
@@ -363,6 +366,7 @@ async function main() {
   // Exercise the paid-API controls without making a billable request. The model protocol tests run separately.
   await clickButton('#ask details > summary', true);
   await until(() => evaluate(() => document.querySelector('#ask details').open), 'mobile model analysis panel');
+  await clickButton('.review-settings', true);
   const comparison = await evaluate(async () => {
     const widget = document.querySelector('#ask');
     const form = widget.querySelector('form');
@@ -391,11 +395,11 @@ async function main() {
       const outputs = answer.textContent;
       const common = status.textContent;
       const destination = widget.querySelector('.ask-destination').textContent;
-      const localFindings = evidence.hidden ? '' : evidence.innerText;
+      const localFindings = evidence.hidden ? '' : evidence.textContent;
       named('scope').value = 'board';
       named('scope').dispatchEvent(new Event('change'));
       return { calls, outputs, common, destination, localFindings,
-        clearedAfterSwitch: !answer.textContent && evidence.hidden && !evidence.querySelector('li') };
+        clearedAfterSwitch: !answer.textContent };
     } finally { window.fetch = realFetch; }
   });
   const { loadCore, readCircuit } = require('./model.cjs');

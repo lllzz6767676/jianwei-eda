@@ -41,35 +41,52 @@ function printable(error: unknown): string {
   return '未能连接本机服务。请检查启动窗口；使用 EDA 时请在扩展配置中允许外部交互。';
 }
 
-export function questionWidget(root: HTMLElement) {
-  root.innerHTML = `<details class="questions" open><summary>开始使用见微</summary><form>
+export function questionWidget(root: HTMLElement, archive?: HTMLElement) {
+  root.innerHTML = `<details class="questions detailed-review" open><summary>开始使用见微</summary>
+    <form><div class="ask-fields">
     <div class="model-choices"><label>主模型<select name="primary"></select></label>
     <label>对照模型<select name="second"></select></label></div>
     <label>分析方式<select name="scope"><option value="selected">点到哪个就分析哪个</option><option value="board">先分析整张原理图</option></select></label>
-    <div class="ask-actions"><button type="submit" disabled>开始分析</button><button type="button" name="offline">仅离线点读</button></div>
     <small>可先选常用模型。运行「启动云端问答.cmd」或「启动本机问答.cmd」，填配对码后可读取服务中的全部模型。</small>
     <label>本机服务配对码<input name="pair" type="password" required autocomplete="off" spellcheck="false"></label>
     <button type="button" name="load">读取模型</button>
     <small class="ask-scope"></small>
     <label>想重点了解什么（选填）<textarea name="question" maxlength="480" rows="2" placeholder="按默认问题分析，也可以填写自己的问题"></textarea></label>
     <label class="ask-use-evidence" hidden><input type="checkbox" name="withEvidence"> 附上本机网表复核</label>
-    <small class="ask-destination"></small></form>
-    <p role="status" class="ask-status"></p>
+    <small class="ask-destination"></small></div>
+    <p role="status" class="ask-connection"></p>
+    <div class="ask-actions"><button type="button" name="offline">仅离线点读</button><button type="submit" disabled>开始</button></div></form>
+    <div class="review-body"><p role="status" class="ask-status"></p>
     <section class="ask-evidence" hidden><h3>本机网表核对</h3><ul></ul></section>
-    <div class="ask-answer" aria-live="polite"></div></details>`;
+    <div class="ask-answer"></div><button class="review-settings" type="button">更换模型或分析方式</button>
+    <div class="review-sources"></div></div></details>`;
   const form = root.querySelector('form')!;
   const details = root.querySelector<HTMLDetailsElement>('details')!;
   const heading = details.querySelector('summary')!;
+  const sources = root.querySelector<HTMLElement>('.review-sources')!;
+  const reviewBody = root.querySelector<HTMLElement>('.review-body')!;
+  if (archive) reviewBody.append(archive);
   const slot = document.createComment('见微分析设置');
   root.before(slot);
   const dialog = document.createElement('dialog');
   dialog.className = 'reader-start';
   dialog.setAttribute('aria-label','选择模型和分析方式');
   document.body.append(dialog); dialog.append(root); root.hidden = false;
-  dialog.showModal();
+  let displayed = '';
+  function mount(parent: HTMLElement, identity: string) {
+    if (displayed !== identity && !dialog.open) details.open = false;
+    displayed = identity;
+    parent.append(slot);
+    if (!dialog.open) slot.after(root);
+    sources.replaceChildren();
+    return sources;
+  }
   function enter() {
     if (dialog.open) { dialog.close(); slot.after(root); }
-    heading.textContent = '分析设置与回答';
+    heading.textContent = '详细复核';
+    heading.removeAttribute('tabindex');
+    form.hidden = true;
+    details.open = false;
   }
   const field = (name: string) => form.elements.namedItem(name)!;
   const pair = field('pair') as HTMLInputElement;
@@ -81,6 +98,7 @@ export function questionWidget(root: HTMLElement) {
   const includeEvidence = field('withEvidence') as HTMLInputElement;
   const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
   const status = root.querySelector<HTMLElement>('.ask-status')!;
+  const connection = root.querySelector<HTMLElement>('.ask-connection')!;
   const result = root.querySelector<HTMLElement>('.ask-answer')!;
   const evidence = root.querySelector<HTMLElement>('.ask-evidence')!;
   const evidenceList = evidence.querySelector('ul')!;
@@ -141,16 +159,19 @@ export function questionWidget(root: HTMLElement) {
       '全图 '+ctx.componentCount+' 个元件、'+ctx.netCount+' 条网络。每个模型分 '+snapshot.pages.length+' 次分析，按段列出回答与引脚。';
     destination.textContent = where.length ? '点击后，问题和所选接线将发送至 ' + [...new Set(where)].join('、') + '。' :
       models.length ? '已选模型在本机读取这些接线；报价单和图纸文件不随请求发送。' : '';
-    submit.disabled = !primary.value || !models.length || (scope.value === 'board' && !ctx);
-    submit.textContent = scope.value === 'board' ? '开始整图分析' : '开启逐项分析';
+    submit.disabled = !primary.value || !pair.value.trim() || !!listing || (scope.value === 'board' && !ctx);
+  }
+  function showFindings(ctx?: AnalysisContext) {
+    const findings = ctx ? circuitFindings(ctx) : [];
+    evidenceList.replaceChildren(...findings.map(finding => node('li', finding)));
+    evidence.hidden = !findings.length;
   }
   function clearAnswers() {
     generation++;
     waiting = false;
     clearTimeout(debounce);
     result.replaceChildren();
-    evidenceList.replaceChildren();
-    evidence.hidden = true;
+    showFindings(following ? context() : snapshot?.selected ?? context());
     status.textContent = '';
     refresh();
   }
@@ -163,6 +184,7 @@ export function questionWidget(root: HTMLElement) {
     models = [];
     showPresets();
     load.disabled = false;
+    connection.textContent = '';
     clearAnswers();
   }
   pair.addEventListener('input', clearModels);
@@ -182,24 +204,34 @@ export function questionWidget(root: HTMLElement) {
     if (input === second) wantedSecond = second.value;
     following = false; clearAnswers();
   });
-  const settings = node('button','更换模型或分析方式');
-  settings.type='button'; settings.hidden=true; form.before(settings);
-  settings.addEventListener('click',()=>{following=false;clearAnswers();form.hidden=false;settings.hidden=true;});
-  const offline = () => { following = false; clearAnswers(); enter(); form.hidden=false; settings.hidden=true; details.open = false; };
+  const settings = root.querySelector<HTMLButtonElement>('.review-settings')!;
+  function openSettings() {
+    dialog.append(root);
+    heading.textContent = '开始使用见微';
+    heading.tabIndex = -1;
+    form.hidden = false;
+    details.open = true;
+    dialog.showModal();
+    primary.focus({preventScroll:true});
+  }
+  settings.addEventListener('click', openSettings);
+  heading.addEventListener('click', event => { if (dialog.open) event.preventDefault(); });
+  const offline = () => { following = false; clearAnswers(); enter(); };
   (field('offline') as HTMLButtonElement).addEventListener('click', offline);
   dialog.addEventListener('cancel', event => { event.preventDefault(); offline(); });
 
-  load.addEventListener('click', async () => {
-    if (!pair.value.trim()) { pair.reportValidity(); return; }
+  async function readModels() {
+    if (!pair.value.trim()) { pair.reportValidity(); return false; }
     clearModels();
     const pending = listing = new AbortController();
     const timer = setTimeout(() => pending.abort(), 18000);
     load.disabled = true;
     primary.disabled = second.disabled = true;
-    status.textContent = '正在读取可用模型…';
+    submit.disabled = true;
+    connection.textContent = '正在读取可用模型…';
     try {
       const data = await post('/models', {}, pair.value.trim(), pending.signal);
-      if (pending !== listing) return;
+      if (pending !== listing) return false;
       if (!Array.isArray(data.models) || !data.models.length) throw new Error('本机服务没有列出可用模型。');
       models = data.models;
       primary.replaceChildren();
@@ -217,11 +249,13 @@ export function questionWidget(root: HTMLElement) {
       second.disabled = models.length < 2;
       for (const option of second.options) option.disabled = option.value === primary.value;
       const missing = [wantedPrimary, wantedSecond].filter(id=>id && !models.some(m=>m.id===id));
-      status.textContent = '已读取 ' + models.length + ' 个模型。' +
+      connection.textContent = '已读取 ' + models.length + ' 个模型。' +
         (missing.length ? missing.join('、')+' 未在本次列表中，请确认当前选择。' : '选第二个模型可对照同一道题的回答。');
-    } catch (error) { if (pending === listing) {showPresets();status.textContent = printable(error);} }
+      return !missing.length;
+    } catch (error) { if (pending === listing) {showPresets();connection.textContent = printable(error);} return false; }
     finally { clearTimeout(timer); if (pending === listing) { listing = undefined; load.disabled = false; refresh(); } }
-  });
+  }
+  load.addEventListener('click', () => void readModels());
 
   function showReply(reply: Reply, ctx: AnalysisContext) {
     const article = document.createElement('article');
@@ -270,9 +304,7 @@ export function questionWidget(root: HTMLElement) {
     const segments=scope.value==='board' && snapshot?.pages?.length ? snapshot.pages : [ctx];
     const cacheKey = JSON.stringify([picked(),asked,segments,materials]);
     result.replaceChildren();
-    const findings = circuitFindings(ctx);
-    evidenceList.replaceChildren(...findings.map(finding => node('li', finding)));
-    evidence.hidden = !findings.length;
+    showFindings(ctx);
     const prior = cache.get(cacheKey);
     if (prior) { prior.forEach(r => showReply(r.reply,r.ctx)); status.textContent = '已显示本次会话中相同接线的分析。'; return; }
     const pending = active = new AbortController();
@@ -310,19 +342,26 @@ export function questionWidget(root: HTMLElement) {
     } else status.textContent = '已收到 ' + replies.length + '/' + jobs.length + ' 份分析。';
     refresh();
   }
-  form.addEventListener('submit', event => {
+  form.addEventListener('submit', async event => {
     event.preventDefault();
-    if (submit.disabled) return;
-    savePreference(); clearAnswers(); following = true; enter(); details.open = true; form.hidden=true; settings.hidden=false;
+    if (submit.disabled || !dialog.open) return;
+    if ((!models.length || paired !== pair.value.trim()) && !await readModels()) return;
+    if (!dialog.open || submit.disabled) return;
+    savePreference(); clearAnswers(); following = true; enter();
     if (context()) void analyze(); else status.textContent = '逐项分析已开启。点选原理图上的元件或线路即可。';
   });
+  openSettings();
   if(native && typeof preferred.pair==='string' && preferred.pair){pair.value=preferred.pair;load.click();}
-  return (next?: View['analysis']) => {
+  function update(next?: View['analysis']) {
     snapshot = next;
     const updated = next ? contextKey() : '';
     if (key !== updated) {
       key = updated; clearAnswers();
       if (following && context()) debounce = setTimeout(() => { void analyze(); }, 350);
-    } else refresh();
-  };
+    } else {
+      if (!following) showFindings(snapshot?.selected ?? context());
+      refresh();
+    }
+  }
+  return { mount, update };
 }

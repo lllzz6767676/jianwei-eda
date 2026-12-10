@@ -68,7 +68,7 @@ async function main() {
       let note = document.getElementById('recording-caption');
       if (!note) {
         note = document.createElement('div'); note.id='recording-caption';
-        Object.assign(note.style,{ position:'fixed',bottom:'0',left:'0',right:'0',padding:'13px 22px',background:'#153f85',
+        Object.assign(note.style,{ position:'fixed',bottom:'0',left:'0',right:'0',padding:'13px 22px',background:'var(--brand)',
           color:'white',font:'600 19px/1.5 system-ui,sans-serif',zIndex:9999,pointerEvents:'none' });
         document.body.append(note);
         const pointer=document.createElement('i');pointer.id='recording-pointer';
@@ -122,7 +122,7 @@ async function main() {
     await click('#drawing [data-key="component:gge3"]');
     await show('#selection .reading',/电容|重启/); await capture(3);
     await caption('工程师沿引脚复核。10 kΩ 和 100 nF 来自网表，先得到 1 ms 的时间常数。');
-    await click('#mode [data-mode="engineer"]'); await click('#selection .calculation summary');
+    await click('#mode [data-mode="engineer"]'); await click('.detailed-review > summary'); await click('#selection .calculation summary');
     await show('#selection .calculation output',/1 ms/); await capture(4);
     await caption('把 1.65 V 作为演示阈值，算得约 0.693 ms。实际设计要查芯片的释放阈值。');
     await value('threshold','1.65'); await show('.calculation output',/0\.69315 ms/); await capture(4);
@@ -135,7 +135,7 @@ async function main() {
     await caption('只改 R3 的一个引脚到固定电源。点读随接线更新，焊盘留空会让灯支路断开。');
     await show('#selection .reading',/电源指示|有没有电/); await capture(4);
     await caption('同一问题的四份 API 原文已保存在文件中。展开 Kimi，可以看到它把哪条线认错了。');
-    await click('#records .record-group > summary');
+    await click('.detailed-review > summary'); await click('#records .record-group > summary');
     const row = await browser.evaluate(()=>[...document.querySelectorAll('#records .record-answer > summary')].findIndex(x=>x.textContent.includes('Kimi')));
     assert(row>=0);
     const selector='#records .record-answer:nth-of-type('+(row+1)+')';

@@ -42,7 +42,7 @@ async function choose(browser, key, title) {
     const current = await browser.evaluate(() => ({
       title: document.querySelector('#selection .part-title')?.innerText,
       selected: document.querySelector('#object-picker')?.value,
-      engineer: document.querySelector('#selection .reading:last-of-type p')?.textContent,
+      engineer: [...document.querySelectorAll('#selection .reading')].find(r=>r.querySelector('h3').textContent==='工程师')?.querySelector('p').textContent,
       text: document.querySelector('#selection')?.textContent,
     }));
     return current.selected === key && title.test(current.title ?? '') && current;
@@ -75,6 +75,7 @@ async function inputText(browser, field, text) {
 }
 
 async function testLedCalculation(browser, rewired) {
+  await spot(browser, '.detailed-review > summary');
   await spot(browser, '#selection .calculation > summary');
   const inputs = await browser.evaluate(() => Object.fromEntries([...document.querySelectorAll('#selection .calculation input')].map(field => [field.name, field.value])));
   assert.equal(inputs.R, '1000');
@@ -90,6 +91,7 @@ async function testLedCalculation(browser, rewired) {
 }
 
 async function testResetCalculation(browser) {
+  await spot(browser, '.detailed-review > summary');
   await spot(browser, '#selection .calculation > summary');
   const initial = await browser.evaluate(() => document.querySelector('#selection .calculation output').innerText);
   assert.match(initial, /10000 Ω × 100 nF = 1 ms/);
@@ -109,6 +111,7 @@ function hasPins(context, network, ...pins) {
 async function compareModels(browser, question, scope = 'selected') {
   if (!await browser.evaluate(() => document.querySelector('#ask details')?.open)) await spot(browser, '#ask details > summary');
   await until(() => browser.evaluate(() => document.querySelector('#ask details').open), 'model panel');
+  await spot(browser, '.review-settings');
   const comparison = await browser.evaluate(async (question, scope) => {
     const widget = document.querySelector('#ask');
     const form = widget.querySelector('form');
@@ -138,7 +141,7 @@ async function compareModels(browser, question, scope = 'selected') {
       named('question').value = question;
       form.requestSubmit();
       if (!await settle(() => answers.querySelectorAll('article').length === 2)) throw Error('missing model replies');
-      return { calls, answers: answers.innerText };
+      return { calls, answers: answers.textContent };
     } finally { window.fetch = actualFetch; }
   }, question, scope);
   assert.deepEqual(comparison.calls.map(call => call.model), ['alpha', 'beta']);

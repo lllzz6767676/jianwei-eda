@@ -13,7 +13,7 @@ import { boardPages } from './board-pages';
 import { boardHandbooks } from './handbook';
 
 const selection = document.querySelector<HTMLElement>('#selection')!;
-const updateQuestion = questionWidget(document.querySelector<HTMLElement>('#ask')!);
+const reviewPanel = questionWidget(document.querySelector<HTMLElement>('#ask')!);
 const modeButtons = [...document.querySelectorAll<HTMLButtonElement>('button[data-mode]')];
 const notice = document.querySelector<HTMLElement>('#notice')!;
 const form = document.querySelector<HTMLFormElement>('#quote-form')!;
@@ -25,7 +25,7 @@ const priceStatus = {
 };
 let send: (request: Request) => void = () => undefined;
 const catalog = catalogWidgets([], record=>send({action:'catalog-record',record}));
-let marketCard: {key:string; node:HTMLElement} | undefined;
+let marketCard: {key:string; sections:ReturnType<typeof catalog.render>} | undefined;
 let activeTitle: string | undefined;
 let calculationCache: { key: string; widget: HTMLDetailsElement } | undefined;
 let assemblyCache: { token: string; intent: string; widget: HTMLElement } | undefined;
@@ -48,12 +48,13 @@ function render(view: View): void {
   notice.textContent = view.notice ?? '';
   notice.hidden = !view.notice;
   const card = view.card;
-  updateQuestion(view.analysis);
+  reviewPanel.update(view.analysis);
   if (!card) {
     calculationCache = undefined;
     assemblyCache = undefined;
     activeTitle = undefined;
     selection.replaceChildren(element('p', view.hint, 'empty'));
+    reviewPanel.mount(selection, 'no-selection');
     return;
   }
 
@@ -75,9 +76,17 @@ function render(view: View): void {
     top.append(element('p', status + detail, 'price-status'));
   }
   article.append(top);
+  for (const reading of readings) {
+    if (view.mode !== 'both' && view.mode !== reading.mode) continue;
+    const section = element('div', undefined, 'reading');
+    section.append(element('h2', reading.title), element('p', card[reading.mode]));
+    article.append(section);
+  }
+  const sources = reviewPanel.mount(article, JSON.stringify([view.mode, view.analysis?.selected, card.title]));
   const marketKey=JSON.stringify([card.identity, card.handbook,card.title]);
-  if (marketCard?.key!==marketKey) marketCard={key:marketKey,node:catalog.render(card)};
-  article.append(marketCard.node);
+  if (marketCard?.key!==marketKey) marketCard={key:marketKey,sections:catalog.render(card)};
+  sources.append(marketCard.sections.manuals);
+  article.append(marketCard.sections.price);
   const review = view.assemblyReview;
   if (review && card.assembly) {
     if (!assemblyCache || assemblyCache.token !== review.token || assemblyCache.intent !== JSON.stringify(review.intent)) {
@@ -91,23 +100,16 @@ function render(view: View): void {
     article.append(assemblyCache.widget);
   } else assemblyCache = undefined;
 
-  for (const reading of readings) {
-    if (view.mode !== 'both' && view.mode !== reading.mode) continue;
-    const section = element('div', undefined, 'reading');
-    section.append(element('h2', reading.title), element('p', card[reading.mode]));
-    article.append(section);
-  }
-
   const keyEndpoints = card.mainEndpoints?.length ? card.mainEndpoints : card.endpoints.slice(0, 6);
   if (view.mode !== 'beginner' && card.calculation) {
     const key = JSON.stringify([card.calculation, view.analysis?.selected]);
     if (calculationCache?.key !== key) calculationCache = { key, widget: calculationWidget(card.calculation) };
-    article.append(calculationCache.widget);
+    sources.append(calculationCache.widget);
   }
   if (card.kind === 'net' && keyEndpoints.length) {
     const section = element('div');
     section.append(element('h2', beginner ? '这根线接到哪些脚' : '关键端点'), list(keyEndpoints, 'endpoints'));
-    article.append(section);
+    sources.append(section);
   }
 
   for (const group of [
@@ -119,7 +121,7 @@ function render(view: View): void {
     details.id = group.id;
     details.open = oldDetails.has(group.id);
     details.append(element('summary', group.title), list(group.items, group.id === 'endpoints' ? 'endpoints' : undefined));
-    article.append(details);
+    sources.append(details);
   }
 
   if (price?.quote) {

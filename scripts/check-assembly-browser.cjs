@@ -42,7 +42,7 @@ async function main() {
       header:getComputedStyle(document.querySelector('.top')).backgroundColor,
       card:getComputedStyle(document.querySelector('aside')).backgroundColor,
     }));
-    assert.deepEqual(appearance,{titles:['入门','工程师'],header:'rgb(20, 79, 191)',card:'rgb(255, 255, 255)'});
+    assert.deepEqual(appearance,{titles:['入门','工程师'],header:'rgb(85, 136, 255)',card:'rgb(255, 255, 255)'});
     assert.equal(await status(first),'待确认');
     await click(first,part('r2')); await click(first,goal('keep'));
     assert.equal(await status(first),'应保留');

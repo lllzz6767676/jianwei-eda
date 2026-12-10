@@ -39,6 +39,8 @@ export function catalogWidgets(initial: CatalogItem[] = [], onRecord?: (record: 
   function render(card: Card) {
     const block = el('section');
     block.className = 'market-panel';
+    const manuals = el('section');
+    manuals.className = 'market-panel manual-panel';
     const identity = card.identity;
     if (identity?.code && identity.model) {
       const line = el('p'),
@@ -54,7 +56,8 @@ export function catalogWidgets(initial: CatalogItem[] = [], onRecord?: (record: 
             (row.quantity ? ' · ' + row.quantity + ' 颗整包装，共 ¥' + row.packPrice : ' · 页面未注明适用数量')
           : identity!.code + ' · 暂无已核实的价格';
         links.replaceChildren(source('商城商品页', itemUrl(row?.url) || mallLink(identity!)!));
-        if (pdfUrl(row?.pdf)) links.append('　', source('原厂数据手册 PDF', row!.pdf!));
+        manualLink.replaceChildren();
+        if (pdfUrl(row?.pdf)) manualLink.append(source('原厂数据手册 PDF', row!.pdf!));
         if (row)
           state.textContent = '查询时间 ' + new Date(row.checkedAt).toLocaleString('zh-CN', { hour12: false });
       }
@@ -77,6 +80,8 @@ export function catalogWidgets(initial: CatalogItem[] = [], onRecord?: (record: 
           button.disabled = false;
         }
       }
+      const manualLink = el('div');
+      manuals.append(manualLink);
       display(cache.get(identity));
       button.addEventListener('click', () => void update(true));
       block.append(line, links, state, button);
@@ -86,7 +91,7 @@ export function catalogWidgets(initial: CatalogItem[] = [], onRecord?: (record: 
       const p = el('p', n.ref + ' · ' + n.text + ' ');
       p.className = n.conflict ? 'manual-conflict' : 'manual-note';
       p.append(source('手册第 ' + n.page + ' 页 · ' + n.section, n.url + '#page=' + n.page));
-      block.append(p);
+      manuals.append(p);
     }
     const materials = card.handbook?.materials ?? [];
     if (materials.length) {
@@ -99,7 +104,7 @@ export function catalogWidgets(initial: CatalogItem[] = [], onRecord?: (record: 
       for (const [i, p] of materials.entries()) picks.append(new Option(p.ref + ' · ' + p.model, String(i)));
       fetchPages.type = 'button';
       controls.append(picks, fetchPages, output);
-      block.append(controls);
+      manuals.append(controls);
       const check = async (p: ManualPart) => {
         fetchPages.disabled = true;
         picks.disabled = true;
@@ -137,7 +142,7 @@ export function catalogWidgets(initial: CatalogItem[] = [], onRecord?: (record: 
       fetchPages.addEventListener('click', () => void check(materials[Number(picks.value)]));
       picks.addEventListener('change', () => output.replaceChildren());
     }
-    return block;
+    return { price: block, manuals };
   }
   return { render, get: (identity: ProductIdentity) => cache.get(identity) };
 }

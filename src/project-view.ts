@@ -28,7 +28,7 @@ const catalog=catalogWidgets(project.catalog, row=>{
 const pages = project.schematics.flatMap(s => s.pages.map(p => ({ schematic: s, page: p })));
 const pagesMenu = get<HTMLSelectElement>('page-picker'), picker = get<HTMLSelectElement>('object-picker');
 const drawing = get('drawing'), selection = get('selection');
-const updateQuestions = questionWidget(get('ask'));
+const reviewPanel = questionWidget(get('ask'), get('records'));
 let index: CircuitIndex, board: ReturnType<typeof makeAnalysisContext>;
 let boardManuals:ManualPart[]=[];
 let segments:ReturnType<typeof boardPages>;
@@ -91,12 +91,12 @@ function showConnections() {
   }
   drawing.append(list);
 }
-function showDetails(title: string, items: string[]) {
+function showDetails(parent: HTMLElement, title: string, items: string[]) {
   if (!items.length) return;
   const details = element('details', undefined, 'selection-details');
   const list = element('ul');
   for (const item of items) list.append(element('li', item));
-  details.append(element('summary', title), list); selection.append(details);
+  details.append(element('summary', title), list); parent.append(details);
 }
 
 function showRecords(records: RecordedQuestion[]) {
@@ -143,7 +143,15 @@ function nodeForChoice(plan: AssemblyPlan, saved: SavedAssembly, status: string)
 function renderCard(card: Card) {
   selection.replaceChildren(element('h2', card.title, 'part-title'));
   if (card.detail) selection.append(element('div', card.detail, 'detail'));
-  selection.append(catalog.render(card));
+  for (const reading of readings) {
+    if (mode !== 'both' && mode !== reading.mode) continue;
+    const section = element('section', undefined, 'reading');
+    section.append(element('h3', reading.title), element('p', card[reading.mode])); selection.append(section);
+  }
+  const sources = reviewPanel.mount(selection, JSON.stringify([pagesMenu.value, picker.value, mode]));
+  const market = catalog.render(card);
+  sources.append(market.manuals);
+  selection.append(market.price);
   const plan = card.assembly;
   if (plan) {
     const choices = currentChoices(), partId = picker.value.slice('component:'.length);
@@ -155,18 +163,13 @@ function renderCard(card: Card) {
     });
     selection.append(widget);
   }
-  for (const reading of readings) {
-    if (mode !== 'both' && mode !== reading.mode) continue;
-    const section = element('section', undefined, 'reading');
-    section.append(element('h3', reading.title), element('p', card[reading.mode])); selection.append(section);
-  }
   if (mode !== 'beginner' && card.calculation) {
     let widget = calculationCards.get(picker.value);
     if (!widget) { widget = calculationWidget(card.calculation); calculationCards.set(picker.value, widget); }
-    selection.append(widget);
+    sources.append(widget);
   }
-  showDetails('对照网表接线', card.evidence);
-  showDetails('全部端点（' + card.endpoints.length + '）', card.endpoints);
+  showDetails(sources, '对照网表接线', card.evidence);
+  showDetails(sources, '全部端点（' + card.endpoints.length + '）', card.endpoints);
 }
 function select() {
   const key = picker.value;
@@ -175,10 +178,13 @@ function select() {
   const net = kind === 'net' ? index.nets.get(id) : undefined;
   const card = part ? componentCard(index, part) : net ? netCard(index, net) : undefined;
   if (card) renderCard(card);
-  else selection.replaceChildren(element('p', '这张图还没有可点读的网表对象。'));
+  else {
+    selection.replaceChildren(element('p', '这张图还没有可点读的网表对象。'));
+    reviewPanel.mount(selection, 'no-selection');
+  }
   if (art) highlightArt(art, key, card?.assembly);
   else for (const button of drawing.querySelectorAll<HTMLElement>('[data-key]')) button.setAttribute('aria-pressed', String(button.dataset.key === key));
-  updateQuestions({ board, boardManuals, pages:segments,selectedManuals:card?.handbook?.materials, selected: part || net ? makeAnalysisContext(index, part ? 'component' : 'net', id) : undefined });
+  reviewPanel.update({ board, boardManuals, pages:segments,selectedManuals:card?.handbook?.materials, selected: part || net ? makeAnalysisContext(index, part ? 'component' : 'net', id) : undefined });
   showRecords((pages[Number(pagesMenu.value)].schematic.records ?? []).filter(r => r.key === key || r.key === 'board'));
 }
 function openPage() {
