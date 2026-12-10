@@ -1,17 +1,21 @@
 const { readdir, readFile, writeFile } = require('node:fs/promises');
 const path = require('node:path');
 const { createHash } = require('node:crypto');
-const { reviewSection } = require('./review.cjs');
+const { reviewFor, reviewSection } = require('./review.cjs');
 const { loadEvaluationInputs, auditRun } = require('./evaluate.cjs');
+const { loadHistoricalInputs } = require('./evaluate-history.cjs');
 const cloudModels = require('../model/cloud-models.json');
 const vendors = require('../model/vendors.json');
 const release = require('../extension.json').version;
 
 const competition = path.resolve(__dirname, '../competition');
-const titles = {
+const cloudFolder = 'cross-project-runs';
+const historicalFolder = 'cloud-runs';
+const historyTitles = {
   indicator: 'R14 原图', reset: 'NRST 复位', supply: 'C6 供电',
   'rewired-indicator': 'R14 改线', board: '整板概览',
 };
+const caseTitle = scenario => scenario.title || historyTitles[scenario.id] || scenario.id;
 
 const date = value => Date.parse(value);
 const hash = data => createHash('sha256').update(data).digest('hex');
@@ -36,7 +40,7 @@ function reportLink(folder, file, text) {
 }
 
 function validateProvenance(run, folder) {
-  if (!run.vendor || !run.model || !run.modelName || !run.modelSource || run.source !== 'tests/fixtures/host-netlist.json') {
+  if (!run.vendor || !run.model || !run.modelName || !run.modelSource) {
     throw new Error('缺少开发方、模型来源或原理图输入出处');
   }
   const source = new URL(run.modelSource);
@@ -44,7 +48,7 @@ function validateProvenance(run, folder) {
   if (!Number.isFinite(date(run.startedAt)) || !Number.isFinite(date(run.finishedAt)) || date(run.finishedAt) < date(run.startedAt)) {
     throw new Error('缺少有效的推理时间');
   }
-  if (folder === 'cloud-runs') {
+  if (folder === cloudFolder || folder === historicalFolder) {
     const origin = new URL(run.serviceBase);
     if (run.modelIdentity.kind !== 'api-model-alias' || run.modelIdentity.weights !== 'not-provided'
       || origin.protocol !== 'https:' || ['localhost', '[::1]'].includes(origin.hostname) || origin.hostname.startsWith('127.')) {
@@ -64,7 +68,7 @@ async function loadRuns(folder, inputs) {
   for (const file of await filesIn(folder)) {
     try {
       const run = JSON.parse(await readFile(path.join(competition, folder, file), 'utf8'));
-      if (folder === 'analysis-runs' && run.schema !== 2) continue;
+      if (folder === 'analysis-runs' && run.schema !== inputs.schema) continue;
       const audit = await auditRun(run, inputs);
       if (!audit.valid) throw new Error(audit.errors.join('，'));
       validateProvenance(run, folder);
@@ -151,7 +155,7 @@ function modelPairs(records, scenarios) {
         const dimensions = [];
         if (a.facts.pass !== b.facts.pass) dimensions.push('事实');
         if (a.sources.pass !== b.sources.pass) dimensions.push('引用');
-        if (dimensions.length) split.push(titles[input.scenario.id] + '（' + dimensions.join('/') + '）');
+        if (dimensions.length) split.push(caseTitle(input.scenario) + '（' + dimensions.join('/') + '）');
       }
       pairs.push([left.link, right.link, comparable ? both + '/' + comparable : '无同题可评分', split.length ? split.join('、') : '—']);
     }
@@ -163,12 +167,13 @@ function modelSection(title, reports, scenarios) {
   const header = ['## ' + title, ''];
   if (!reports.length) return [...header, '0 家开发方，0 个模型，未测。', ''];
   const compared = latestPerModel(reports);
+  const caseTitles = new Map(scenarios.map(input => [input.scenario.id, caseTitle(input.scenario)]));
   const passedVendors = vendorCount(compared.filter(record => record.audit.pass));
   const compatible = compared.filter(record => record.audit.compatibilityPass).length;
   const lines = [...header,
-    `${vendorCount(compared)} 家开发方，${compared.length} 个模型记录用于对照（共 ${reports.length} 次运行）。接口返回可评分答案覆盖整组的模型有 ${compatible} 个。五题事实和引用均通过的模型来自 ${passedVendors} 家开发方。`,
+    `${vendorCount(compared)} 家开发方，${compared.length} 个模型记录用于对照（共 ${reports.length} 次运行）。接口返回可评分答案覆盖整组的模型有 ${compatible} 个。${scenarios.length} 题事实和引用均通过的模型来自 ${passedVendors} 家开发方。`,
     '',
-    ...table(['开发方', '模型与原始记录', '取样身份', 'API 返回 · 可评分', ...scenarios.map(input => titles[input.scenario.id]), '整组'],
+    ...table(['开发方', '模型与原始记录', '取样身份', 'API 返回 · 可评分', ...scenarios.map(input => caseTitle(input.scenario)), '整组'],
       reports.map(({ run, link, audit }) => [cell(run.vendor), link, identityText(run),
         apiResponses(run) + '/' + audit.summary.total + ' · ' + audit.summary.answered + '/' + audit.summary.total,
         ...audit.cases.map(caseStatus), audit.pass ? '通过' : '未通过'])), '',
@@ -179,7 +184,7 @@ function modelSection(title, reports, scenarios) {
     const answered = compared.map(record => record.audit.cases[index]).filter(row => !row.error);
     const denom = answered.length;
     const correct = predicate => denom ? answered.filter(predicate).length + '/' + denom : '—';
-    return [titles[input.scenario.id], denom + '/' + compared.length, correct(row => row.facts.pass),
+    return [caseTitle(input.scenario), denom + '/' + compared.length, correct(row => row.facts.pass),
       correct(row => row.sources.pass), correct(row => row.pass)];
   });
   lines.push('### 按题核对', '', ...table(['题目', '可评分模型', '事实通过', '引用通过', '两者同时通过'], questionRows), '');
@@ -189,9 +194,29 @@ function modelSection(title, reports, scenarios) {
     '共同通过的分母是两个模型均返回可评分答案的题数。分歧按事实和引用分别列出。', '',
     ...table(['模型 A', '模型 B', '共同通过 / 同题可评分', '分歧题'], pairs), '');
 
-  const failures = reports.flatMap(({ link, audit }) => audit.cases.filter(row => !row.pass).map(row => [link, titles[row.id], details(row)]));
+  const failures = reports.flatMap(({ link, audit }) => audit.cases.filter(row => !row.pass).map(row => [link, caseTitles.get(row.id), details(row)]));
   if (failures.length) lines.push('### 失败项与原文入口', '', ...table(['原始报告', '题目', '复核记录'], failures), '');
   return lines;
+}
+
+async function currentReviewSection(reports, scenarios) {
+  if (!reports.length) return [];
+  let notes;
+  try {
+    notes = JSON.parse(await readFile(path.join(competition, 'cross-project-review.json'), 'utf8'));
+  } catch (error) {
+    if (error.code !== 'ENOENT') throw error;
+    notes = {};
+  }
+  const rows = latestPerModel(reports).flatMap(({ run, link }) => run.cases.map(row => {
+    const reviewed = reviewFor(run.model, row, notes);
+    const input = scenarios.find(item => item.scenario.id === row.id);
+    return [link, caseTitle(input.scenario), reviewed?.verdict || (row.answer ? '待复核' : '未取得正文'),
+      cell(reviewed?.note || row.error || '尚无对应复核意见。')];
+  }));
+  return ['## 原创样板逐题人工复核', '',
+    '意见绑定当次接线、正文和引用。复跑生成新答案后需重新复核。', '',
+    ...table(['模型原文', '题目', '结果', '接线对照'], rows), ''];
 }
 
 async function historicalSection() {
@@ -212,21 +237,29 @@ async function historicalSection() {
 
 async function main(argv = process.argv.slice(2)) {
   if (argv.some(option => option !== '--write')) throw new Error('用法 npm run matrix -- [--write]');
-  const inputs = await loadEvaluationInputs();
-  const [cloud, local, history] = await Promise.all([
-    loadRuns('cloud-runs', inputs), loadRuns('analysis-runs', inputs), historicalSection(),
+  const [inputs, archived] = await Promise.all([loadEvaluationInputs(), loadHistoricalInputs()]);
+  const [cloud, local, oldCloud, history] = await Promise.all([
+    loadRuns(cloudFolder, inputs), loadRuns('analysis-runs', inputs), loadRuns(historicalFolder, archived), historicalSection(),
   ]);
-  const lines = ['# v' + release + ' 原理图独立解读实测', '',
-    '每个模型使用同一份公开 STM32 宿主网表及同一组中文问题。改线题只在内存副本里把 R14 的 2 脚从 PC13 接到 3V3。评分程序根据模型最终原文逐条核对事实，再验证引用编号与关键端点。', '',
-    '[查看逐题原文复核、错在哪里及图上依据](#对照接线复核模型原文)', '',
-    ...modelSection('云端 API 实测', cloud, inputs.scenarios),
-    ...reviewSection(latestPerModel(cloud), inputs.scenarios, titles, table),
-    ...modelSection('本地独立解读实测', local, inputs.scenarios),
+  const lines = ['# v' + release + ' 跨工程原理图独立解读实测', '',
+    '各模型收到两份原创公开网表和同一组中文问题。改线题保持问题原文，仅将 R3.1 从 STAT_EN 移到 VDD_5V。评分程序核对关键事实、相反说法及引用覆盖。', '',
+    ...modelSection('原创样板 · 云端 API 实测', cloud, inputs.scenarios),
+    ...(await currentReviewSection(cloud, inputs.scenarios)),
+    ...modelSection('原创样板 · 本地独立解读实测', local, inputs.scenarios),
+    '## 原创样板逐题网表依据', '',
+    ...table(['题目', '网表端点与引用编号'], inputs.scenarios.map(({ scenario, context }) => [
+      caseTitle(scenario), context.nets.map(net => cell(net.id + ' ' + net.line)).join('<br>'),
+    ])), '',
+    '## v1.3.1 STM32 样板档案', '',
+    '下方采用 v1.3.1 同期的网表、题集、评分和实现独立复算。', '',
+    ...modelSection('v1.3.1 STM32 云端 API 实测', oldCloud, archived.scenarios),
+    ...reviewSection(latestPerModel(oldCloud), archived.scenarios, historyTitles, table),
     ...history,
     '## 复核方式', '',
     '运行 `npm run matrix` 可重算已保存报告。正常退出表示审计完成。无报告表示未测，表中的模型通过状态以重算结果为准。云端服务可更新别名对应的版本，报告保留请求时实际返回的标识与用量。', '',
     ...table(['复核对象', 'SHA-256'], [
-      ['分析实现', '`' + inputs.implementationSha256 + '`'], ['原始宿主网表', '`' + inputs.netlistSha256 + '`'],
+      ['分析实现', '`' + inputs.implementationSha256 + '`'], ['两份原创公开网表清单', '`' + inputs.netlistSha256 + '`'],
+      ...inputs.sources.map(({ source, netlistSha256 }) => ['[' + source + '](../' + source + ')', '`' + netlistSha256 + '`']),
       ['题集', '`' + inputs.suiteSha256 + '`'], ['评分规则', '`' + inputs.gradingSha256 + '`'],
       ['评测入口', '`' + inputs.evaluationSha256 + '`'],
     ]), ''];

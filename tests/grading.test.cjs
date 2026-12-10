@@ -2,7 +2,8 @@ const assert = require('node:assert/strict');
 const test = require('node:test');
 const fs = require('node:fs');
 const { gradeAnswer, gradeCitations } = require('../model/grading.cjs');
-const { applyConnectionChange, loadEvaluationInputs } = require('../scripts/evaluate.cjs');
+const { applyConnectionChange } = require('../scripts/evaluate.cjs');
+const { loadHistoricalInputs } = require('../scripts/evaluate-history.cjs');
 
 const original = 'R14 串联在 PC13 信号与 LED1 之间，用来限制流过 LED1 的电流。如果不用这项指示，R14 和 LED1 可以一起留空。';
 const rewired = 'R14 一端接 3V3 电源，另一端串联 LED1。3V3 有电时，LED1 用作电源指示，R14 给灯限流。如果不用电源指示，可以把 R14 和 LED1 一起留空。它不再接 PC13。';
@@ -157,7 +158,7 @@ test('改线变体仅改变一个真实端点，原图与变体使用同一句�
   assert.equal(r14.pinInfoMap['2'].net, 'PC13');
   r14.pinInfoMap['2'].net = '3V3';
   assert.deepEqual(JSON.parse(applyConnectionChange(netlist, { ref: 'R14', pin: '2', from: 'PC13', to: '3V3' })), copy);
-  const { scenarios } = await loadEvaluationInputs();
+  const { scenarios } = await loadHistoricalInputs();
   const first = scenarios.find(input => input.scenario.id === 'indicator');
   const mutated = scenarios.find(input => input.scenario.id === 'rewired-indicator');
   assert.equal(first.scenario.question, mutated.scenario.question);

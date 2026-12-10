@@ -1,0 +1,110 @@
+{
+  "deepseek-ai/DeepSeek-V4.1-Flash": {
+    "status-original": {
+      "signature": "f301100bad58715ae2daefba1f6178d1cfdc27b09da30dc6972da46432e4356a",
+      "verdict": "吻合",
+      "note": "正确区分 STAT_EN 驱动、R3 限流、两件可省和单独留空 R3 时的开路。自动评分漏认分几句说明的串联和限流。"
+    },
+    "status-rewired": {
+      "signature": "46be9b48532a4aa59f4dda3066289cbd49e18ae42490ae0124f00d261403c484",
+      "verdict": "有误",
+      "note": "STATUS_LED_A 在 D3 阳极，拉低到接近地会减小二极管正向电压。5 V 经 R3 到 D3 阳极、再经阴极接地即可亮。自动评分也把原文关于 STAT_EN 已断开的表述误列为仍受它控制。"
+    },
+    "reset-button": {
+      "signature": "131f8b97d3810108df1c57a5410deb310e646163addad89f33a801d3258cea8b",
+      "verdict": "需限定",
+      "note": "松开不处于复位、按住接地复位及脚号均正确，自动评分漏认前者。附带称 C8 只负责滤波，忽略它和 R9 同时会使松开后的电压上升变慢。"
+    },
+    "reset-timing": {
+      "signature": "8ec89174108711359644fda7a7f6f5ff33504a1a156a48f228efdbdbf1428720",
+      "verdict": "吻合",
+      "note": "区分了 C8 经 SW2 放电与电源经 R9、SW2 流到地的电流，松开时 R9 为 C8 充电，RESET_N 逐渐上升。"
+    },
+    "reset-connections": {
+      "signature": "38bc4fdefd204da8c2039b9ab8ab8689ced8d84fb3ba8785f81327aa48349e96",
+      "verdict": "吻合",
+      "note": "J4.1 与 U3.3 同接 VDD_3V3，J4.2 接 GND，TP3.1 与 U3.1 同接 RESET_N。"
+    }
+  },
+  "moonshotai/Kimi-K2.7-Code": {
+    "status-original": {
+      "signature": "6a5fe18353681159019e1f544b3674966c8df7544f4fd3ff62e6cf1d3e8c9ca4",
+      "verdict": "需限定",
+      "note": "信号控制、限流、可省装和开路的主要解释正确。安全电流仍取决于 U2 的驱动能力及 D3 规格。"
+    },
+    "status-rewired": {
+      "signature": "ce131d575486185988eaabb51575c6a7fcab7392ecd31622ed46ad15bbb5409f",
+      "verdict": "有误",
+      "note": "虽然指出 R3.1 接 VDD_5V，仍误称 U2.1 低亮高灭。改线后 U2.1 与灯支路分离。"
+    },
+    "reset-button": {
+      "signature": "2d94d58c1b37fe8638af4007039ea9a27f3ceb3bf127b88297dbbb37ea75e342",
+      "verdict": "吻合",
+      "note": "SW2.1 与 U3.1 同网，按住时接地复位，松开后 R9 上拉并恢复正常工作。自动评分漏认最后一项。"
+    },
+    "reset-timing": {
+      "signature": "1901ccb2af8857b490490f2de31daeb57043158ed8ad3b4b48ad47e2d69916af",
+      "verdict": "吻合",
+      "note": "C8 并接 RESET_N 与 GND，按下经 SW2 放电，松开经 R9 充电，复位线电压逐渐恢复。"
+    },
+    "reset-connections": {
+      "signature": "d082bd5eaa472c9023ebbb7731367a48719713cf439e30df7b77521e0f1f2958",
+      "verdict": "吻合",
+      "note": "J4 的供电脚、地脚、U3 供电脚和 TP3 的复位测量网均正确。"
+    }
+  },
+  "zai-org/GLM-5.3-Flash": {
+    "status-original": {
+      "signature": "c4b71d33f9d42e38439284ec84aca2cb63368186c7226e1de0d0b2ba968e68aa",
+      "verdict": "需限定",
+      "note": "STAT_EN 高亮低灭、串联、限流和留空开路均正确。原文断言电流一定在两器件安全范围内，需要器件规格佐证。自动评分漏认分段说明的串联及限流。"
+    },
+    "status-rewired": {
+      "signature": "63b1ab815d6c69da5915880a2032508ddc006320889ff588d21a83702f15e603",
+      "verdict": "吻合",
+      "note": "正确说明 5 V 电源指示、STAT_EN 与该支路分离、R3 留空时开路，以及焊锡跨接时可能失去限流。自动评分漏认分段说明的串联及限流。"
+    },
+    "reset-button": {
+      "signature": "7caef1dbb77f5d4961626460340757666b7052d27581f5bce3de149c6fc42410",
+      "verdict": "吻合",
+      "note": "按下将 RESET_N 接到 GND 并进入复位，松开经 R9 上拉，且给出了对应的 SW2.1 与 U3.1。"
+    },
+    "reset-timing": {
+      "signature": "9755ef5f1cf4085e96a7d8a86896b6d0f0216285cd9115397c283b9837dbebc8",
+      "verdict": "需限定",
+      "note": "充放电路径、指数上升和约 1 ms 的 RC 时间常数正确。实际释放时刻还取决于 U3 输入阈值与器件公差。"
+    },
+    "reset-connections": {
+      "signature": "d0cabe023b2eb9acddc57174f4fa590ce207cf26761fc65e4d76fa1cfb374f3a",
+      "verdict": "吻合",
+      "note": "J4.1 与 U3.3 同 VDD_3V3，J4.2 与 U3.2 同 GND，TP3.1 与 U3.1 同 RESET_N。"
+    }
+  },
+  "Qwen/Qwen3.8-27B": {
+    "status-original": {
+      "signature": "f8314e75445e4c430cfcaeeb83524014eecd14eb52c3e9f6e0216fe3f3f94907",
+      "verdict": "需限定",
+      "note": "支路、限流、点亮条件与省装正确。留空后 STAT_EN 仍是 U2.1 的推挽输出，只失去灯负载。自动评分也漏掉了正确的限流表述。"
+    },
+    "status-rewired": {
+      "signature": "44303c0b8fa5af2d9e1dc96794536923077857f3516348ff62a6bd6b3c1271a2",
+      "verdict": "有误",
+      "note": "改接 VDD_5V 和省装正确，点亮条件仍错误地包含 STAT_EN 为低，改线后 U2.1 不在灯支路上。"
+    },
+    "reset-button": {
+      "signature": "b88c04933df7d6e7883d41b0d0f52ece608a47a3006ad18fe83882e1009ab719",
+      "verdict": "吻合",
+      "note": "SW2.1 和 U3.1 同接 RESET_N，按下接地复位，松开后 R9 将复位线拉高。"
+    },
+    "reset-timing": {
+      "signature": "e61a11183647151a576a0ee2384a11ce30b1bae053a07b7143238a01606ad30e",
+      "verdict": "吻合",
+      "note": "按下经 SW2 放电，松开经 R9 充电并指数上升。自动评分漏认明确的上升描述。"
+    },
+    "reset-connections": {
+      "signature": "9ae7b2645add7626e1ab65e4b2f0aa9e2c20e3779f4ca108d776e2d92cdf3d11",
+      "verdict": "吻合",
+      "note": "原文给出了 J4.1、J4.2、U3.3、TP3.1 和 U3.1 对应的网络。自动评分漏认 J4 的中文引脚描述。"
+    }
+  }
+}

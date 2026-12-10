@@ -1,0 +1,769 @@
+{
+  "type": "generated-analysis",
+  "schema": 3,
+  "release": "1.4.0",
+  "suite": "cross-project",
+  "source": [
+    "examples/status-indicator.netlist.json",
+    "examples/button-rc-reset.netlist.json"
+  ],
+  "sources": [
+    {
+      "project": "status-indicator",
+      "source": "examples/status-indicator.netlist.json",
+      "netlistSha256": "8d732099bb877a1aac17d03db595445f6fbaad44a126ee75ba0e644f8b4f8659"
+    },
+    {
+      "project": "button-rc-reset",
+      "source": "examples/button-rc-reset.netlist.json",
+      "netlistSha256": "7555746c1c7ee08b226b70d15341fbb35b7be92307d1acafb901d2b25b0f0500"
+    }
+  ],
+  "implementationSha256": "0593a25d1c66b1212ff5d6003f911f7b4391efbb77c0a25ee6dc962d8e583c0e",
+  "suiteSha256": "44ac5dcb7a45d51aa68cd816d7753c4d960006bf2a6818d957ff6d889223d56c",
+  "gradingSha256": "30ed44358335a44a750f51b9d792593c070eb651f3bbe1f06270b6f17902c87d",
+  "evaluationSha256": "6d38ef630f7e21b29593720bd4e9cb3f35d6695e5bf72b3a75f8fd254329e516",
+  "netlistSha256": "0222e14a46dcc22c0185084c71c0466b53c79d151da94c6536f3cd04cf61f741",
+  "startedAt": "2026-12-10T10:03:44.442Z",
+  "provider": "siliconflow",
+  "serviceBase": "https://api.siliconflow.cn/v1",
+  "protocol": "chat",
+  "vendor": "Alibaba",
+  "model": "Qwen/Qwen3.8-27B",
+  "modelName": "Qwen3.8 27B",
+  "modelSource": "https://www.siliconflow.cn/models/Qwen%2FQwen3.8-27B",
+  "revision": "",
+  "command": [
+    "node",
+    "scripts/evaluate.cjs",
+    "--suite",
+    "cross-project",
+    "--provider",
+    "siliconflow",
+    "--model",
+    "Qwen/Qwen3.8-27B",
+    "--out",
+    "competition/cross-project-runs/qwen3_8-27b.json"
+  ],
+  "cases": [
+    {
+      "id": "status-original",
+      "title": "状态灯 R3 · 原接线",
+      "project": "status-indicator",
+      "scope": "component",
+      "selector": "R3",
+      "question": "假设供电正常，U2 的输出是推挽式。R3 的两端各接到哪一路？D3 在什么条件下亮，R3 起什么作用？如果不需要这项指示，怎样省装？如果只装 D3，R3 的焊盘留空且不短接，灯会怎样？",
+      "promptSha256": "06cff487a63e1a72c3df4ff13fd77191f228b39d5b4e69f0dd3b86d0a4c30c9b",
+      "netlistSha256": "8d732099bb877a1aac17d03db595445f6fbaad44a126ee75ba0e644f8b4f8659",
+      "contextSha256": "244c0164ff79c64a1af26df7051f8434fd9c72c33e3340173f2c57f7b186d477",
+      "truncated": false,
+      "responseModel": "Qwen/Qwen3.8-27B",
+      "reportedModel": "Qwen/Qwen3.8-27B",
+      "systemFingerprint": "",
+      "responseId": "01a25f68abc6b2cbd1a74da857369ed9",
+      "finishReason": "stop",
+      "responseCreated": 1796897025,
+      "usage": {
+        "prompt_tokens": 722,
+        "completion_tokens": 196,
+        "total_tokens": 918,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 722
+      },
+      "attempts": [
+        {
+          "responseModel": "Qwen/Qwen3.8-27B",
+          "reportedModel": "Qwen/Qwen3.8-27B",
+          "systemFingerprint": "",
+          "responseId": "01a25f68abc6b2cbd1a74da857369ed9",
+          "finishReason": "stop",
+          "responseCreated": 1796897025,
+          "usage": {
+            "prompt_tokens": 722,
+            "completion_tokens": 196,
+            "total_tokens": 918,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 722
+          },
+          "attempt": 1,
+          "querySha256": "dbb510d79bbdc9cfa26e1d9b7dae7da37aab69d3686b6af068b935866e4cbbf6"
+        }
+      ],
+      "warnings": [],
+      "answer": "R3 的引脚 1 接 STAT_EN 网络，引脚 2 接 STATUS_LED_A 网络。当 U2 的 STAT_EN 输出高电平时，电流从 U2 经 R3 流向 D3 的 A 极，再经 K 极到 GND，D3 点亮；R3 串联在回路中，根据欧姆定律限制电流，防止 LED 因电流过大而烧毁。若不需要该指示，可省装 R3 和 D3，此时 STAT_EN 网络悬空，不影响 U2 其他功能。若只装 D3 而 R3 留空且不短接，由于 R3 两端无器件导通，电路断路，D3 不会亮。",
+      "citations": [
+        "N1",
+        "N2",
+        "N3"
+      ],
+      "model": "Qwen/Qwen3.8-27B",
+      "groundStatus": "linked",
+      "facts": {
+        "pass": false,
+        "facts": [
+          {
+            "id": "input",
+            "expected": "R3 输入来自 STAT_EN，D3 随该信号控制",
+            "pass": true,
+            "evidence": "R3 的引脚 1 接 STAT_EN 网络，引脚 2 接 STATUS_LED_A 网络。当 U2 的 STAT_EN 输出高电平时，电流从 U2 经 R3 流向 D3 的 A 极，再经 K 极到 GND，D3 点亮；"
+          },
+          {
+            "id": "led-series",
+            "expected": "R3 经 STATUS_LED_A 接 D3 的阳极，R3 限流",
+            "pass": false,
+            "evidence": null
+          },
+          {
+            "id": "leave-pair",
+            "expected": "没有指示需求时，两件可一起留空",
+            "pass": true,
+            "evidence": "R3 串联在回路中，根据欧姆定律限制电流，防止 LED 因电流过大而烧毁。若不需要该指示，可省装 R3 和 D3，此时 STAT_EN 网络悬空，不影响 U2 其他功能。"
+          },
+          {
+            "id": "open-branch",
+            "expected": "灯单独装、R3 不短接且留空时，支路开路或灯不亮",
+            "pass": true,
+            "evidence": "若不需要该指示，可省装 R3 和 D3，此时 STAT_EN 网络悬空，不影响 U2 其他功能。若只装 D3 而 R3 留空且不短接，由于 R3 两端无器件导通，电路断路，D3 不会亮。"
+          }
+        ],
+        "contradictions": [
+          {
+            "id": "conducting-open-branch",
+            "claim": "把电阻留空说成仍有电流或有过流风险",
+            "detected": false,
+            "evidence": null
+          },
+          {
+            "id": "wrong-led-polarity",
+            "claim": "把 STAT_EN 低电平说成令 D3 点亮",
+            "detected": false,
+            "evidence": null
+          },
+          {
+            "id": "wrong-control",
+            "claim": "原接线把灯的输入直接接到 VDD_5V",
+            "detected": false,
+            "evidence": null
+          },
+          {
+            "id": "unsafe-bypass",
+            "claim": "建议短接 R3 焊盘或装 0 Ω 以省电阻",
+            "detected": false,
+            "evidence": null
+          }
+        ]
+      },
+      "sources": {
+        "pass": true,
+        "invalid": [],
+        "coverage": [
+          {
+            "id": "drive-net",
+            "expected": "STAT_EN 网含 R3.1、U2.1",
+            "pass": true,
+            "evidence": [
+              "N2"
+            ]
+          },
+          {
+            "id": "led-net",
+            "expected": "STATUS_LED_A 网含 R3.2、D3.1",
+            "pass": true,
+            "evidence": [
+              "N1"
+            ]
+          },
+          {
+            "id": "return-net",
+            "expected": "GND 网含 D3.2",
+            "pass": true,
+            "evidence": [
+              "N3"
+            ]
+          }
+        ]
+      },
+      "pass": false,
+      "durationMs": 5746
+    },
+    {
+      "id": "status-rewired",
+      "title": "状态灯 R3 · 改接电源",
+      "project": "status-indicator",
+      "scope": "component",
+      "selector": "R3",
+      "change": {
+        "ref": "R3",
+        "pin": "1",
+        "from": "STAT_EN",
+        "to": "VDD_5V"
+      },
+      "question": "假设供电正常，U2 的输出是推挽式。R3 的两端各接到哪一路？D3 在什么条件下亮，R3 起什么作用？如果不需要这项指示，怎样省装？如果只装 D3，R3 的焊盘留空且不短接，灯会怎样？",
+      "promptSha256": "7a3946d42078f0931b2a452d71997d1a2846141b13cbcc58ea71de7a571c4890",
+      "netlistSha256": "16ebac9ae2ea6e7e816eb1b7071ba9c62e18d027df1cae8da6e38a73d193122e",
+      "contextSha256": "bc55e096f078b082b468da1814c603e41c3fdd3f66f61a73212bc78b77e531ef",
+      "truncated": false,
+      "responseModel": "Qwen/Qwen3.8-27B",
+      "reportedModel": "Qwen/Qwen3.8-27B",
+      "systemFingerprint": "",
+      "responseId": "01a25f68c1f0e6c37aa832956dea0789",
+      "finishReason": "stop",
+      "responseCreated": 1796897030,
+      "usage": {
+        "prompt_tokens": 728,
+        "completion_tokens": 180,
+        "total_tokens": 908,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 728
+      },
+      "attempts": [
+        {
+          "responseModel": "Qwen/Qwen3.8-27B",
+          "reportedModel": "Qwen/Qwen3.8-27B",
+          "systemFingerprint": "",
+          "responseId": "01a25f68c1f0e6c37aa832956dea0789",
+          "finishReason": "stop",
+          "responseCreated": 1796897030,
+          "usage": {
+            "prompt_tokens": 728,
+            "completion_tokens": 180,
+            "total_tokens": 908,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 728
+          },
+          "attempt": 1,
+          "querySha256": "0eb170065603b98a089801b9ce88f332d503b4a878e6cf1166ed54b226a2eeef"
+        }
+      ],
+      "warnings": [],
+      "answer": "R3 的引脚 1 接 VDD_5V 网络，引脚 2 接 STATUS_LED_A 网络。当 U2 的 STAT_EN 引脚输出低电平时，电流从 VDD_5V 经 R3 和 D3 流向 GND，D3 点亮；R3 作为限流电阻，防止电流过大烧毁 LED。若不需要指示，可省装 R3 和 D3，此时 U2 的 STAT_EN 引脚悬空，不影响其他电路。若只装 D3 而 R3 留空且不短接，电路断路，D3 不会亮。",
+      "citations": [
+        "N1",
+        "N2",
+        "N3",
+        "N4"
+      ],
+      "model": "Qwen/Qwen3.8-27B",
+      "groundStatus": "linked",
+      "facts": {
+        "pass": false,
+        "facts": [
+          {
+            "id": "input",
+            "expected": "R3 输入改接 VDD_5V，灯指示 5 V 供电",
+            "pass": true,
+            "evidence": "R3 的引脚 1 接 VDD_5V 网络，引脚 2 接 STATUS_LED_A 网络。当 U2 的 STAT_EN 引脚输出低电平时，电流从 VDD_5V 经 R3 和 D3 流向 GND，D3 点亮；"
+          },
+          {
+            "id": "led-series",
+            "expected": "R3 经 STATUS_LED_A 接 D3 的阳极，R3 限流",
+            "pass": false,
+            "evidence": null
+          },
+          {
+            "id": "leave-pair",
+            "expected": "没有指示需求时，两件可一起留空",
+            "pass": true,
+            "evidence": "R3 作为限流电阻，防止电流过大烧毁 LED。若不需要指示，可省装 R3 和 D3，此时 U2 的 STAT_EN 引脚悬空，不影响其他电路。"
+          },
+          {
+            "id": "open-branch",
+            "expected": "灯单独装、R3 不短接且留空时，支路开路或灯不亮",
+            "pass": true,
+            "evidence": "若不需要指示，可省装 R3 和 D3，此时 U2 的 STAT_EN 引脚悬空，不影响其他电路。若只装 D3 而 R3 留空且不短接，电路断路，D3 不会亮。"
+          }
+        ],
+        "contradictions": [
+          {
+            "id": "conducting-open-branch",
+            "claim": "把电阻留空说成仍有电流或有过流风险",
+            "detected": false,
+            "evidence": null
+          },
+          {
+            "id": "wrong-control",
+            "claim": "改线后仍说 STAT_EN 控制灯",
+            "detected": false,
+            "evidence": null
+          },
+          {
+            "id": "unsafe-bypass",
+            "claim": "建议短接 R3 焊盘或装 0 Ω 以省电阻",
+            "detected": false,
+            "evidence": null
+          }
+        ]
+      },
+      "sources": {
+        "pass": true,
+        "invalid": [],
+        "coverage": [
+          {
+            "id": "drive-net",
+            "expected": "VDD_5V 网含 R3.1、J3.1",
+            "pass": true,
+            "evidence": [
+              "N2"
+            ]
+          },
+          {
+            "id": "led-net",
+            "expected": "STATUS_LED_A 网含 R3.2、D3.1",
+            "pass": true,
+            "evidence": [
+              "N1"
+            ]
+          },
+          {
+            "id": "return-net",
+            "expected": "GND 网含 D3.2",
+            "pass": true,
+            "evidence": [
+              "N3"
+            ]
+          }
+        ]
+      },
+      "pass": false,
+      "durationMs": 6902
+    },
+    {
+      "id": "reset-button",
+      "title": "按键 SW2 · 低电平复位",
+      "project": "button-rc-reset",
+      "scope": "net",
+      "selector": "RESET_N",
+      "question": "SW2 是常开按钮，U3 的复位输入低电平有效。按下和松开 SW2 后，RESET_N 的电压各怎样变，U3 各是什么状态？请给出 SW2 和 U3 连到 RESET_N 的引脚号。",
+      "promptSha256": "2a5a945dfdbfb103f500bf3a7d43d73d3b0087a2345c9e4058a24b9cd27c7836",
+      "netlistSha256": "7555746c1c7ee08b226b70d15341fbb35b7be92307d1acafb901d2b25b0f0500",
+      "contextSha256": "5021ea243445ba415c9147086af1974901081cba44af62f2012b3c357a107aad",
+      "truncated": false,
+      "responseModel": "Qwen/Qwen3.8-27B",
+      "reportedModel": "Qwen/Qwen3.8-27B",
+      "systemFingerprint": "",
+      "responseId": "01a25f68dcd701d292caf8c0c123e7a7",
+      "finishReason": "stop",
+      "responseCreated": 1796897037,
+      "usage": {
+        "prompt_tokens": 730,
+        "completion_tokens": 134,
+        "total_tokens": 864,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 730
+      },
+      "attempts": [
+        {
+          "responseModel": "Qwen/Qwen3.8-27B",
+          "reportedModel": "Qwen/Qwen3.8-27B",
+          "systemFingerprint": "",
+          "responseId": "01a25f68dcd701d292caf8c0c123e7a7",
+          "finishReason": "stop",
+          "responseCreated": 1796897037,
+          "usage": {
+            "prompt_tokens": 730,
+            "completion_tokens": 134,
+            "total_tokens": 864,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 730
+          },
+          "attempt": 1,
+          "querySha256": "2dd691859ff7680f60ec8eba3fd7a27a08149e09aa3f809133ddf8c660e9b5e3"
+        }
+      ],
+      "warnings": [],
+      "answer": "松开 SW2 时，RESET_N 通过 R9 上拉至 VDD_3V3，电压为高电平，U3 处于正常工作状态；按下 SW2 时，SW2 将 RESET_N 直接拉低至 GND，电压变为低电平，U3 进入复位状态。SW2 连接 RESET_N 的引脚是 SW2.1，U3 连接 RESET_N 的引脚是 U3.1。",
+      "citations": [
+        "N1",
+        "N2",
+        "N3"
+      ],
+      "model": "Qwen/Qwen3.8-27B",
+      "groundStatus": "linked",
+      "facts": {
+        "pass": true,
+        "facts": [
+          {
+            "id": "pin-pair",
+            "expected": "SW2.1 和 U3.1 同接 RESET_N",
+            "pass": true,
+            "evidence": "按下 SW2 时，SW2 将 RESET_N 直接拉低至 GND，电压变为低电平，U3 进入复位状态。SW2 连接 RESET_N 的引脚是 SW2.1，U3 连接 RESET_N 的引脚是 U3.1。"
+          },
+          {
+            "id": "pressed-low-reset",
+            "expected": "按下把 RESET_N 拉低，U3 进入复位",
+            "pass": true,
+            "evidence": "按下 SW2 时，SW2 将 RESET_N 直接拉低至 GND，电压变为低电平，U3 进入复位状态。SW2 连接 RESET_N 的引脚是 SW2.1，U3 连接 RESET_N 的引脚是 U3.1。"
+          },
+          {
+            "id": "released-high-run",
+            "expected": "松开恢复高电平，U3 退出复位",
+            "pass": true,
+            "evidence": "松开 SW2 时，RESET_N 通过 R9 上拉至 VDD_3V3，电压为高电平，U3 处于正常工作状态；"
+          }
+        ],
+        "contradictions": [
+          {
+            "id": "wrong-pin",
+            "claim": "把 SW2.2 或非 U3.1 引脚接到 RESET_N",
+            "detected": false,
+            "evidence": null
+          }
+        ]
+      },
+      "sources": {
+        "pass": true,
+        "invalid": [],
+        "coverage": [
+          {
+            "id": "reset-line",
+            "expected": "RESET_N 网含 SW2.1、U3.1",
+            "pass": true,
+            "evidence": [
+              "N1"
+            ]
+          },
+          {
+            "id": "switch-return",
+            "expected": "GND 网含 SW2.2",
+            "pass": true,
+            "evidence": [
+              "N2"
+            ]
+          },
+          {
+            "id": "pullup",
+            "expected": "VDD_3V3 网含 R9.1",
+            "pass": true,
+            "evidence": [
+              "N3"
+            ]
+          }
+        ]
+      },
+      "pass": true,
+      "durationMs": 6009
+    },
+    {
+      "id": "reset-timing",
+      "title": "电容 C8 · 复位充放电",
+      "project": "button-rc-reset",
+      "scope": "component",
+      "selector": "C8",
+      "question": "SW2 是常开按钮。说明 C8 两端的网名。先按下 SW2 再松开，C8 分别经过哪个器件放电或充电？松开后它怎样影响 RESET_N 的电压变化？",
+      "promptSha256": "7e8ec577ac362811813f8eb792fe14d7bfe8a0e278d6936030705ad9368a5a83",
+      "netlistSha256": "7555746c1c7ee08b226b70d15341fbb35b7be92307d1acafb901d2b25b0f0500",
+      "contextSha256": "931af8840a8c84f7880cd3e625d4477442ac52a9752f208bb78a9161554b552b",
+      "truncated": false,
+      "responseModel": "Qwen/Qwen3.8-27B",
+      "reportedModel": "Qwen/Qwen3.8-27B",
+      "systemFingerprint": "",
+      "responseId": "01a25f68f472af835c510a7724db7a90",
+      "finishReason": "stop",
+      "responseCreated": 1796897044,
+      "usage": {
+        "prompt_tokens": 717,
+        "completion_tokens": 140,
+        "total_tokens": 857,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 717
+      },
+      "attempts": [
+        {
+          "responseModel": "Qwen/Qwen3.8-27B",
+          "reportedModel": "Qwen/Qwen3.8-27B",
+          "systemFingerprint": "",
+          "responseId": "01a25f68f472af835c510a7724db7a90",
+          "finishReason": "stop",
+          "responseCreated": 1796897044,
+          "usage": {
+            "prompt_tokens": 717,
+            "completion_tokens": 140,
+            "total_tokens": 857,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 717
+          },
+          "attempt": 1,
+          "querySha256": "fc09fc4a352370c4b7599af0e516965346369ebd85dc84333f7c283e47a7560a"
+        }
+      ],
+      "warnings": [],
+      "answer": "C8 的两端分别连接在 RESET_N 和 GND 网络上。按下 SW2 时，RESET_N 通过 SW2 直接接地，C8 经由 SW2 向 GND 放电，使 RESET_N 电压迅速降至低电平；松开 SW2 后，C8 经由 R9 从 VDD_3V3 充电，RESET_N 电压随电容充电呈指数上升，最终稳定在 3.3V 高电平。",
+      "citations": [
+        "N1",
+        "N2",
+        "N3"
+      ],
+      "model": "Qwen/Qwen3.8-27B",
+      "groundStatus": "linked",
+      "facts": {
+        "pass": false,
+        "facts": [
+          {
+            "id": "parallel-capacitor",
+            "expected": "C8 接 RESET_N 和 GND",
+            "pass": true,
+            "evidence": "C8 的两端分别连接在 RESET_N 和 GND 网络上。"
+          },
+          {
+            "id": "discharge-route",
+            "expected": "按下时 C8 经 SW2 到地放电",
+            "pass": true,
+            "evidence": "按下 SW2 时，RESET_N 通过 SW2 直接接地，C8 经由 SW2 向 GND 放电，使 RESET_N 电压迅速降至低电平；"
+          },
+          {
+            "id": "charge-route",
+            "expected": "松开时 C8 经 R9 充电",
+            "pass": true,
+            "evidence": "松开 SW2 后，C8 经由 R9 从 VDD_3V3 充电，RESET_N 电压随电容充电呈指数上升，最终稳定在 3.3V 高电平。"
+          },
+          {
+            "id": "delayed-rise",
+            "expected": "松开后 RESET_N 缓慢上升",
+            "pass": false,
+            "evidence": null
+          }
+        ],
+        "contradictions": [
+          {
+            "id": "discharge-through-r9",
+            "claim": "把 R9 当作电容通过接地开关的放电路径",
+            "detected": false,
+            "evidence": null
+          }
+        ]
+      },
+      "sources": {
+        "pass": true,
+        "invalid": [],
+        "coverage": [
+          {
+            "id": "capacitor-line",
+            "expected": "RESET_N 网含 C8.1、R9.2、SW2.1",
+            "pass": true,
+            "evidence": [
+              "N2"
+            ]
+          },
+          {
+            "id": "capacitor-return",
+            "expected": "GND 网含 C8.2、SW2.2",
+            "pass": true,
+            "evidence": [
+              "N1"
+            ]
+          },
+          {
+            "id": "charge-supply",
+            "expected": "VDD_3V3 网含 R9.1",
+            "pass": true,
+            "evidence": [
+              "N3"
+            ]
+          }
+        ]
+      },
+      "pass": false,
+      "durationMs": 4682
+    },
+    {
+      "id": "reset-connections",
+      "title": "复位小板 · 供电与测试点",
+      "project": "button-rc-reset",
+      "scope": "board",
+      "question": "用几句话说明这块板。J4 的两脚分别接到哪两个电源或地网络，U3 的供电脚和 J4 的哪一脚同网？TP3 上能测到什么信号，与 U3 的哪一脚同网？请用原理图上的网名和脚号。",
+      "promptSha256": "7c24d3baec670418430aa2bde0727761af8ac3bcf458721251522cbe5383becc",
+      "netlistSha256": "7555746c1c7ee08b226b70d15341fbb35b7be92307d1acafb901d2b25b0f0500",
+      "contextSha256": "3043b0b809e9a9608c480aeecf9d4f66684a10a8013eb59f79a78c34b3003e90",
+      "truncated": false,
+      "responseModel": "Qwen/Qwen3.8-27B",
+      "reportedModel": "Qwen/Qwen3.8-27B",
+      "systemFingerprint": "",
+      "responseId": "01a25f6906b4542f077bb8b6af4c975c",
+      "finishReason": "stop",
+      "responseCreated": 1796897048,
+      "usage": {
+        "prompt_tokens": 732,
+        "completion_tokens": 178,
+        "total_tokens": 910,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 732
+      },
+      "attempts": [
+        {
+          "responseModel": "Qwen/Qwen3.8-27B",
+          "reportedModel": "Qwen/Qwen3.8-27B",
+          "systemFingerprint": "",
+          "responseId": "01a25f6906b4542f077bb8b6af4c975c",
+          "finishReason": "stop",
+          "responseCreated": 1796897048,
+          "usage": {
+            "prompt_tokens": 732,
+            "completion_tokens": 178,
+            "total_tokens": 910,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 732
+          },
+          "attempt": 1,
+          "querySha256": "65824a45c728c70440d20c55d54f5021ec17060b58e99785e57816f9cf6b2907"
+        }
+      ],
+      "warnings": [],
+      "answer": "J4 的 1 脚（3V3_IN）连接到 VDD_3V3 网络，2 脚（GND）连接到 GND 网络。U3 的供电脚 3（VDD）与 J4 的 1 脚同属 VDD_3V3 网络。TP3 的 1 脚连接到 RESET_N 网络，该网络与 U3 的 1 脚（RESET_N）相连，因此 TP3 上可测到复位信号，常态下因 R9 上拉至 3.3V 而呈高电平，按下 SW2 时被拉低至地。",
+      "citations": [
+        "N1",
+        "N2",
+        "N3"
+      ],
+      "model": "Qwen/Qwen3.8-27B",
+      "groundStatus": "linked",
+      "facts": {
+        "pass": false,
+        "facts": [
+          {
+            "id": "header-supply",
+            "expected": "J4.1 与 U3 的供电脚同接 VDD_3V3",
+            "pass": false,
+            "evidence": null
+          },
+          {
+            "id": "header-ground",
+            "expected": "J4.2 接 GND",
+            "pass": false,
+            "evidence": null
+          },
+          {
+            "id": "probe-line",
+            "expected": "TP3 与 U3.1 同网，测量 RESET_N",
+            "pass": true,
+            "evidence": "U3 的供电脚 3（VDD）与 J4 的 1 脚同属 VDD_3V3 网络。TP3 的 1 脚连接到 RESET_N 网络，该网络与 U3 的 1 脚（RESET_N）相连，因此 TP3 上可测到复位信号，常态下因 R9 上拉至 3.3V 而呈高电平，按下 SW2 时被拉低至地。"
+          }
+        ],
+        "contradictions": [
+          {
+            "id": "swapped-header",
+            "claim": "接反 J4 的供电和地",
+            "detected": false,
+            "evidence": null
+          }
+        ]
+      },
+      "sources": {
+        "pass": true,
+        "invalid": [],
+        "coverage": [
+          {
+            "id": "header-supply",
+            "expected": "VDD_3V3 网含 J4.1、U3.3",
+            "pass": true,
+            "evidence": [
+              "N3"
+            ]
+          },
+          {
+            "id": "header-ground",
+            "expected": "GND 网含 J4.2",
+            "pass": true,
+            "evidence": [
+              "N1"
+            ]
+          },
+          {
+            "id": "probe-line",
+            "expected": "RESET_N 网含 TP3.1、U3.1",
+            "pass": true,
+            "evidence": [
+              "N2"
+            ]
+          }
+        ]
+      },
+      "pass": false,
+      "durationMs": 5199
+    }
+  ],
+  "finishedAt": "2026-12-10T10:04:12.982Z",
+  "summary": {
+    "total": 5,
+    "answered": 5,
+    "factual": 1,
+    "cited": 5,
+    "passed": 1
+  },
+  "compatibilityPass": true,
+  "pass": false,
+  "modelIdentity": {
+    "kind": "api-model-alias",
+    "weights": "not-provided",
+    "requestedModel": "Qwen/Qwen3.8-27B",
+    "sampledAt": "2026-12-10T10:03:44.442Z",
+    "responseModels": [
+      "Qwen/Qwen3.8-27B"
+    ],
+    "reportedModels": [
+      "Qwen/Qwen3.8-27B"
+    ],
+    "apiModelVersions": [],
+    "systemFingerprints": [],
+    "consistentReturnedIdentifiers": true
+  }
+}

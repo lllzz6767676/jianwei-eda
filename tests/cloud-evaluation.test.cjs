@@ -27,11 +27,13 @@ const usage = { prompt_tokens: 321, completion_tokens: 123, total_tokens: 444,
   prompt_tokens_details: { cached_tokens: 200 }, prompt_cache_hit_tokens: 200, prompt_cache_miss_tokens: 121 };
 
 function exampleAnswer(context) {
-  if (context.scope === 'board') return '主控是 U1 STM32F103C8T6。USB1 的 +5V 接 LDO1 输入，LDO1 的输出接 3.3V。U1 的 VDD 供电接 3V3。H5 引出的两条调试信号是 SWDIO 和 SWCLK。';
-  if (context.target === 'NRST') return 'SW1 的第 2 脚与 U1 的第 7 脚接到 NRST。按住 SW1 时把 NRST 拉到 GND，主控进入复位。松开后电阻将其拉高，芯片重新启动。';
-  if (context.target === 'C6') return 'C6 跨接在 3V3 供电网和 GND 之间。主控突然需要更多电流时，C6 短时间放电补充电流，减小电压波动。';
-  if (context.nets.some(net => /^PC13\b/.test(net.line))) return 'R14 串联在 PC13 信号与 LED1 之间，用来限制流过 LED1 的电流。如果不用这项指示，R14 和 LED1 可以一起留空。';
-  return 'R14 一端接 3V3 电源，另一端串联 LED1。3V3 有电时，LED1 用作电源指示，R14 给灯限流。如果不用电源指示，可以把 R14 和 LED1 一起留空。';
+  if (context.scope === 'board') return 'J4.1 和 U3.3 同接 VDD_3V3，J4.2 接 GND。TP3.1 与 U3.1 同接 RESET_N，可在 TP3 测量复位信号。';
+  if (context.target === 'RESET_N') return 'SW2.1 和 U3.1 同接 RESET_N。按住 SW2 时把该线拉到 GND，U3 进入复位。松开后电阻把复位线拉回 VDD_3V3，U3 恢复运行。';
+  if (context.target === 'C8') return 'C8 两端分别接 RESET_N 和 GND。按下按钮时 C8 经 SW2 向地放电。松开后，VDD_3V3 经 R9 给 C8 充电，RESET_N 电压缓慢上升。';
+  const drive = context.series.outer === 'STAT_EN'
+    ? 'R3.1 接 STAT_EN 信号，输出高电平时 D3 亮。'
+    : 'R3.1 接 VDD_5V，供电时 D3 亮。';
+  return drive + 'R3.2 经 STATUS_LED_A 串接 D3 正极，R3 限流。若不需要这项指示，R3 和 D3 可一起留空。只装 D3，R3 留空时支路开路，灯不亮。';
 }
 
 async function simulatedRun(t, replyFor) {
@@ -77,7 +79,10 @@ test('云端动态别名没有权重摘要也可通过，保存实际模型、�
     };
   });
   assert.equal(sequence, 5);
-  assert.equal(stored.schema, 2);
+  assert.equal(stored.schema, 3);
+  assert.equal(stored.suite, 'cross-project');
+  assert.equal(stored.sources.length, 2);
+  assert.equal(new Set(stored.cases.map(row => row.netlistSha256)).size, 3);
   assert.equal(stored.vendor, configuredModel.vendor);
   assert.equal(stored.modelName, configuredModel.name);
   assert.equal(stored.modelSource, configuredModel.source);

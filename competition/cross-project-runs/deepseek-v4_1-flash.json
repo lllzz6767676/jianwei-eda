@@ -1,0 +1,794 @@
+{
+  "type": "generated-analysis",
+  "schema": 3,
+  "release": "1.4.0",
+  "suite": "cross-project",
+  "source": [
+    "examples/status-indicator.netlist.json",
+    "examples/button-rc-reset.netlist.json"
+  ],
+  "sources": [
+    {
+      "project": "status-indicator",
+      "source": "examples/status-indicator.netlist.json",
+      "netlistSha256": "8d732099bb877a1aac17d03db595445f6fbaad44a126ee75ba0e644f8b4f8659"
+    },
+    {
+      "project": "button-rc-reset",
+      "source": "examples/button-rc-reset.netlist.json",
+      "netlistSha256": "7555746c1c7ee08b226b70d15341fbb35b7be92307d1acafb901d2b25b0f0500"
+    }
+  ],
+  "implementationSha256": "0593a25d1c66b1212ff5d6003f911f7b4391efbb77c0a25ee6dc962d8e583c0e",
+  "suiteSha256": "44ac5dcb7a45d51aa68cd816d7753c4d960006bf2a6818d957ff6d889223d56c",
+  "gradingSha256": "30ed44358335a44a750f51b9d792593c070eb651f3bbe1f06270b6f17902c87d",
+  "evaluationSha256": "6d38ef630f7e21b29593720bd4e9cb3f35d6695e5bf72b3a75f8fd254329e516",
+  "netlistSha256": "0222e14a46dcc22c0185084c71c0466b53c79d151da94c6536f3cd04cf61f741",
+  "startedAt": "2026-12-10T10:03:29.915Z",
+  "provider": "siliconflow",
+  "serviceBase": "https://api.siliconflow.cn/v1",
+  "protocol": "chat",
+  "vendor": "DeepSeek",
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+  "modelName": "DeepSeek V4.1 Flash",
+  "modelSource": "https://www.siliconflow.cn/models/deepseek-ai%2FDeepSeek-V4.1-Flash",
+  "revision": "",
+  "command": [
+    "node",
+    "scripts/evaluate.cjs",
+    "--suite",
+    "cross-project",
+    "--provider",
+    "siliconflow",
+    "--model",
+    "deepseek-ai/DeepSeek-V4.1-Flash",
+    "--out",
+    "competition/cross-project-runs/deepseek-v4_1-flash.json"
+  ],
+  "cases": [
+    {
+      "id": "status-original",
+      "title": "状态灯 R3 · 原接线",
+      "project": "status-indicator",
+      "scope": "component",
+      "selector": "R3",
+      "question": "假设供电正常，U2 的输出是推挽式。R3 的两端各接到哪一路？D3 在什么条件下亮，R3 起什么作用？如果不需要这项指示，怎样省装？如果只装 D3，R3 的焊盘留空且不短接，灯会怎样？",
+      "promptSha256": "06cff487a63e1a72c3df4ff13fd77191f228b39d5b4e69f0dd3b86d0a4c30c9b",
+      "netlistSha256": "8d732099bb877a1aac17d03db595445f6fbaad44a126ee75ba0e644f8b4f8659",
+      "contextSha256": "244c0164ff79c64a1af26df7051f8434fd9c72c33e3340173f2c57f7b186d477",
+      "truncated": false,
+      "responseModel": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "reportedModel": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "systemFingerprint": "",
+      "responseId": "01a25f68405092cbb0601048a1944941",
+      "finishReason": "stop",
+      "responseCreated": 1796896997,
+      "usage": {
+        "prompt_tokens": 714,
+        "completion_tokens": 206,
+        "total_tokens": 920,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 714
+      },
+      "attempts": [
+        {
+          "responseModel": "deepseek-ai/DeepSeek-V4.1-Flash",
+          "reportedModel": "deepseek-ai/DeepSeek-V4.1-Flash",
+          "systemFingerprint": "",
+          "responseId": "01a25f68405092cbb0601048a1944941",
+          "finishReason": "stop",
+          "responseCreated": 1796896997,
+          "usage": {
+            "prompt_tokens": 714,
+            "completion_tokens": 206,
+            "total_tokens": 920,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 714
+          },
+          "attempt": 1,
+          "querySha256": "dbb510d79bbdc9cfa26e1d9b7dae7da37aab69d3686b6af068b935866e4cbbf6"
+        }
+      ],
+      "warnings": [],
+      "answer": "R3 两端分别接 N2 STAT_EN（R3.1 到 U2.1）和 N1 STATUS_LED_A（R3.2 到 D3.1 正极）。D3 亮需要 U2 的 STAT_EN 推挽输出为高电平，电流从 U2.1 经 R3、D3 正极到负极，再经 N3 GND 返回；R3 是限流电阻，防止 LED 电流过大。不需要指示时，可把 R3 和 D3 都留空，STAT_EN 网络只保留 U2.1 引脚，不影响供电。若只装 D3、R3 焊盘留空且不短接，N2 与 N1 之间断开，D3 没有电流通路，灯不会亮。",
+      "citations": [
+        "N1",
+        "N2",
+        "N3",
+        "N4"
+      ],
+      "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "groundStatus": "linked",
+      "facts": {
+        "pass": false,
+        "facts": [
+          {
+            "id": "input",
+            "expected": "R3 输入来自 STAT_EN，D3 随该信号控制",
+            "pass": true,
+            "evidence": "R3 两端分别接 N2 STAT_EN（R3.1 到 U2.1）和 N1 STATUS_LED_A（R3.2 到 D3.1 正极）。D3 亮需要 U2 的 STAT_EN 推挽输出为高电平，电流从 U2.1 经 R3、D3 正极到负极，再经 N3 GND 返回；"
+          },
+          {
+            "id": "led-series",
+            "expected": "R3 经 STATUS_LED_A 接 D3 的阳极，R3 限流",
+            "pass": false,
+            "evidence": null
+          },
+          {
+            "id": "leave-pair",
+            "expected": "没有指示需求时，两件可一起留空",
+            "pass": true,
+            "evidence": "R3 是限流电阻，防止 LED 电流过大。不需要指示时，可把 R3 和 D3 都留空，STAT_EN 网络只保留 U2.1 引脚，不影响供电。"
+          },
+          {
+            "id": "open-branch",
+            "expected": "灯单独装、R3 不短接且留空时，支路开路或灯不亮",
+            "pass": true,
+            "evidence": "不需要指示时，可把 R3 和 D3 都留空，STAT_EN 网络只保留 U2.1 引脚，不影响供电。若只装 D3、R3 焊盘留空且不短接，N2 与 N1 之间断开，D3 没有电流通路，灯不会亮。"
+          }
+        ],
+        "contradictions": [
+          {
+            "id": "conducting-open-branch",
+            "claim": "把电阻留空说成仍有电流或有过流风险",
+            "detected": false,
+            "evidence": null
+          },
+          {
+            "id": "wrong-led-polarity",
+            "claim": "把 STAT_EN 低电平说成令 D3 点亮",
+            "detected": false,
+            "evidence": null
+          },
+          {
+            "id": "wrong-control",
+            "claim": "原接线把灯的输入直接接到 VDD_5V",
+            "detected": false,
+            "evidence": null
+          },
+          {
+            "id": "unsafe-bypass",
+            "claim": "建议短接 R3 焊盘或装 0 Ω 以省电阻",
+            "detected": false,
+            "evidence": null
+          }
+        ]
+      },
+      "sources": {
+        "pass": true,
+        "invalid": [],
+        "coverage": [
+          {
+            "id": "drive-net",
+            "expected": "STAT_EN 网含 R3.1、U2.1",
+            "pass": true,
+            "evidence": [
+              "N2"
+            ]
+          },
+          {
+            "id": "led-net",
+            "expected": "STATUS_LED_A 网含 R3.2、D3.1",
+            "pass": true,
+            "evidence": [
+              "N1"
+            ]
+          },
+          {
+            "id": "return-net",
+            "expected": "GND 网含 D3.2",
+            "pass": true,
+            "evidence": [
+              "N3"
+            ]
+          }
+        ]
+      },
+      "pass": false,
+      "durationMs": 3411
+    },
+    {
+      "id": "status-rewired",
+      "title": "状态灯 R3 · 改接电源",
+      "project": "status-indicator",
+      "scope": "component",
+      "selector": "R3",
+      "change": {
+        "ref": "R3",
+        "pin": "1",
+        "from": "STAT_EN",
+        "to": "VDD_5V"
+      },
+      "question": "假设供电正常，U2 的输出是推挽式。R3 的两端各接到哪一路？D3 在什么条件下亮，R3 起什么作用？如果不需要这项指示，怎样省装？如果只装 D3，R3 的焊盘留空且不短接，灯会怎样？",
+      "promptSha256": "7a3946d42078f0931b2a452d71997d1a2846141b13cbcc58ea71de7a571c4890",
+      "netlistSha256": "16ebac9ae2ea6e7e816eb1b7071ba9c62e18d027df1cae8da6e38a73d193122e",
+      "contextSha256": "bc55e096f078b082b468da1814c603e41c3fdd3f66f61a73212bc78b77e531ef",
+      "truncated": false,
+      "responseModel": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "reportedModel": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "systemFingerprint": "",
+      "responseId": "01a25f68285d16b50836d17abbe4f822",
+      "finishReason": "stop",
+      "responseCreated": 1796896991,
+      "usage": {
+        "prompt_tokens": 720,
+        "completion_tokens": 254,
+        "total_tokens": 974,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 720
+      },
+      "attempts": [
+        {
+          "responseModel": "deepseek-ai/DeepSeek-V4.1-Flash",
+          "reportedModel": "deepseek-ai/DeepSeek-V4.1-Flash",
+          "systemFingerprint": "",
+          "responseId": "01a25f68285d16b50836d17abbe4f822",
+          "finishReason": "stop",
+          "responseCreated": 1796896991,
+          "usage": {
+            "prompt_tokens": 720,
+            "completion_tokens": 254,
+            "total_tokens": 974,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 720
+          },
+          "attempt": 1,
+          "querySha256": "0eb170065603b98a089801b9ce88f332d503b4a878e6cf1166ed54b226a2eeef"
+        }
+      ],
+      "warnings": [],
+      "answer": "R3 的两端分别接 N2（VDD_5V，含 J3.1 和 U2.3）和 N1（STATUS_LED_A，只连 D3.1(A)）。D3 的负极接 N3（GND），所以只有当 N1 被拉低到接近地、使 5V 经 R3 和 D3 形成通路时，D3 才亮；但网表中 N1 只连 R3.2 和 D3.1，U2 的 STAT_EN 在 N4 上并未与 N1 相连，因此按这份网表 STAT_EN 不能直接控制 D3。R3 是串联限流电阻，限制流过 D3 的电流，防止 LED 过流。不需要指示时可省装 R3 和 D3，把这两个焊盘都留空；若只装 D3、R3 焊盘留空且不短接，N1 与 N2 之间没有导通路径，D3 不会亮。",
+      "citations": [
+        "N1",
+        "N2",
+        "N3",
+        "N4"
+      ],
+      "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "groundStatus": "linked",
+      "facts": {
+        "pass": false,
+        "facts": [
+          {
+            "id": "input",
+            "expected": "R3 输入改接 VDD_5V，灯指示 5 V 供电",
+            "pass": true,
+            "evidence": "R3 的两端分别接 N2（VDD_5V，含 J3.1 和 U2.3）和 N1（STATUS_LED_A，只连 D3.1(A)）。D3 的负极接 N3（GND），所以只有当 N1 被拉低到接近地、使 5V 经 R3 和 D3 形成通路时，D3 才亮；"
+          },
+          {
+            "id": "led-series",
+            "expected": "R3 经 STATUS_LED_A 接 D3 的阳极，R3 限流",
+            "pass": false,
+            "evidence": null
+          },
+          {
+            "id": "leave-pair",
+            "expected": "没有指示需求时，两件可一起留空",
+            "pass": true,
+            "evidence": "R3 是串联限流电阻，限制流过 D3 的电流，防止 LED 过流。不需要指示时可省装 R3 和 D3，把这两个焊盘都留空；"
+          },
+          {
+            "id": "open-branch",
+            "expected": "灯单独装、R3 不短接且留空时，支路开路或灯不亮",
+            "pass": true,
+            "evidence": "不需要指示时可省装 R3 和 D3，把这两个焊盘都留空；若只装 D3、R3 焊盘留空且不短接，N1 与 N2 之间没有导通路径，D3 不会亮。"
+          }
+        ],
+        "contradictions": [
+          {
+            "id": "conducting-open-branch",
+            "claim": "把电阻留空说成仍有电流或有过流风险",
+            "detected": false,
+            "evidence": null
+          },
+          {
+            "id": "wrong-control",
+            "claim": "改线后仍说 STAT_EN 控制灯",
+            "detected": true,
+            "evidence": "但网表中 N1 只连 R3.2 和 D3.1，U2 的 STAT_EN 在 N4 上并未与 N1 相连，因此按这份网表 STAT_EN 不能直接控制 D3。"
+          },
+          {
+            "id": "unsafe-bypass",
+            "claim": "建议短接 R3 焊盘或装 0 Ω 以省电阻",
+            "detected": false,
+            "evidence": null
+          }
+        ]
+      },
+      "sources": {
+        "pass": true,
+        "invalid": [],
+        "coverage": [
+          {
+            "id": "drive-net",
+            "expected": "VDD_5V 网含 R3.1、J3.1",
+            "pass": true,
+            "evidence": [
+              "N2"
+            ]
+          },
+          {
+            "id": "led-net",
+            "expected": "STATUS_LED_A 网含 R3.2、D3.1",
+            "pass": true,
+            "evidence": [
+              "N1"
+            ]
+          },
+          {
+            "id": "return-net",
+            "expected": "GND 网含 D3.2",
+            "pass": true,
+            "evidence": [
+              "N3"
+            ]
+          }
+        ]
+      },
+      "pass": false,
+      "durationMs": 5375
+    },
+    {
+      "id": "reset-button",
+      "title": "按键 SW2 · 低电平复位",
+      "project": "button-rc-reset",
+      "scope": "net",
+      "selector": "RESET_N",
+      "question": "SW2 是常开按钮，U3 的复位输入低电平有效。按下和松开 SW2 后，RESET_N 的电压各怎样变，U3 各是什么状态？请给出 SW2 和 U3 连到 RESET_N 的引脚号。",
+      "promptSha256": "2a5a945dfdbfb103f500bf3a7d43d73d3b0087a2345c9e4058a24b9cd27c7836",
+      "netlistSha256": "7555746c1c7ee08b226b70d15341fbb35b7be92307d1acafb901d2b25b0f0500",
+      "contextSha256": "5021ea243445ba415c9147086af1974901081cba44af62f2012b3c357a107aad",
+      "truncated": false,
+      "responseModel": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "reportedModel": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "systemFingerprint": "",
+      "responseId": "01a25f68a76760c6591801e2c5c2864b",
+      "finishReason": "stop",
+      "responseCreated": 1796897023,
+      "usage": {
+        "prompt_tokens": 725,
+        "completion_tokens": 181,
+        "total_tokens": 906,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 725
+      },
+      "attempts": [
+        {
+          "responseModel": "deepseek-ai/DeepSeek-V4.1-Flash",
+          "reportedModel": "deepseek-ai/DeepSeek-V4.1-Flash",
+          "systemFingerprint": "",
+          "responseId": "01a25f68a76760c6591801e2c5c2864b",
+          "finishReason": "stop",
+          "responseCreated": 1796897023,
+          "usage": {
+            "prompt_tokens": 725,
+            "completion_tokens": 181,
+            "total_tokens": 906,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 725
+          },
+          "attempt": 1,
+          "querySha256": "2dd691859ff7680f60ec8eba3fd7a27a08149e09aa3f809133ddf8c660e9b5e3"
+        }
+      ],
+      "warnings": [],
+      "answer": "松开 SW2 时，R9 把 RESET_N 上拉到 VDD_3V3，U3.1 为高电平，U3 不处于复位状态；按下 SW2 时，SW2.1 经 SW2.2 接到 GND，把 RESET_N 拉低，U3.1 为低电平，U3 进入复位状态。SW2 连到 RESET_N 的引脚是 SW2.1，U3 连到 RESET_N 的引脚是 U3.1(RESET_N)。C8 跨在 RESET_N 与 GND 之间，只起去耦/滤波作用，不改变上述按下与松开的稳态逻辑。",
+      "citations": [
+        "N1",
+        "N2",
+        "N3"
+      ],
+      "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "groundStatus": "linked",
+      "facts": {
+        "pass": false,
+        "facts": [
+          {
+            "id": "pin-pair",
+            "expected": "SW2.1 和 U3.1 同接 RESET_N",
+            "pass": true,
+            "evidence": "松开 SW2 时，R9 把 RESET_N 上拉到 VDD_3V3，U3.1 为高电平，U3 不处于复位状态；按下 SW2 时，SW2.1 经 SW2.2 接到 GND，把 RESET_N 拉低，U3.1 为低电平，U3 进入复位状态。"
+          },
+          {
+            "id": "pressed-low-reset",
+            "expected": "按下把 RESET_N 拉低，U3 进入复位",
+            "pass": true,
+            "evidence": "按下 SW2 时，SW2.1 经 SW2.2 接到 GND，把 RESET_N 拉低，U3.1 为低电平，U3 进入复位状态。SW2 连到 RESET_N 的引脚是 SW2.1，U3 连到 RESET_N 的引脚是 U3.1(RESET_N)。C8 跨在 RESET_N 与 GND 之间，只起去耦/滤波作用，不改变上述"
+          },
+          {
+            "id": "released-high-run",
+            "expected": "松开恢复高电平，U3 退出复位",
+            "pass": false,
+            "evidence": null
+          }
+        ],
+        "contradictions": [
+          {
+            "id": "wrong-pin",
+            "claim": "把 SW2.2 或非 U3.1 引脚接到 RESET_N",
+            "detected": false,
+            "evidence": null
+          }
+        ]
+      },
+      "sources": {
+        "pass": true,
+        "invalid": [],
+        "coverage": [
+          {
+            "id": "reset-line",
+            "expected": "RESET_N 网含 SW2.1、U3.1",
+            "pass": true,
+            "evidence": [
+              "N1"
+            ]
+          },
+          {
+            "id": "switch-return",
+            "expected": "GND 网含 SW2.2",
+            "pass": true,
+            "evidence": [
+              "N2"
+            ]
+          },
+          {
+            "id": "pullup",
+            "expected": "VDD_3V3 网含 R9.1",
+            "pass": true,
+            "evidence": [
+              "N3"
+            ]
+          }
+        ]
+      },
+      "pass": false,
+      "durationMs": 2509
+    },
+    {
+      "id": "reset-timing",
+      "title": "电容 C8 · 复位充放电",
+      "project": "button-rc-reset",
+      "scope": "component",
+      "selector": "C8",
+      "question": "SW2 是常开按钮。说明 C8 两端的网名。先按下 SW2 再松开，C8 分别经过哪个器件放电或充电？松开后它怎样影响 RESET_N 的电压变化？",
+      "promptSha256": "7e8ec577ac362811813f8eb792fe14d7bfe8a0e278d6936030705ad9368a5a83",
+      "netlistSha256": "7555746c1c7ee08b226b70d15341fbb35b7be92307d1acafb901d2b25b0f0500",
+      "contextSha256": "931af8840a8c84f7880cd3e625d4477442ac52a9752f208bb78a9161554b552b",
+      "truncated": false,
+      "responseModel": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "reportedModel": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "systemFingerprint": "",
+      "responseId": "01a25f6927060ce48c0a4d7de1ec459f",
+      "finishReason": "stop",
+      "responseCreated": 1796897056,
+      "usage": {
+        "prompt_tokens": 736,
+        "completion_tokens": 183,
+        "total_tokens": 919,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 736
+      },
+      "attempts": [
+        {
+          "responseModel": "deepseek-ai/DeepSeek-V4.1-Flash",
+          "reportedModel": "deepseek-ai/DeepSeek-V4.1-Flash",
+          "systemFingerprint": "",
+          "responseId": "01a25f686bd5bccff3e9b6b8d9bc74b6",
+          "finishReason": "stop",
+          "responseCreated": 1796897008,
+          "usage": {
+            "prompt_tokens": 711,
+            "completion_tokens": 185,
+            "total_tokens": 896,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 711
+          },
+          "attempt": 1,
+          "querySha256": "fc09fc4a352370c4b7599af0e516965346369ebd85dc84333f7c283e47a7560a",
+          "issue": "模型返回的结论或引用格式有误。"
+        },
+        {
+          "responseModel": "deepseek-ai/DeepSeek-V4.1-Flash",
+          "reportedModel": "deepseek-ai/DeepSeek-V4.1-Flash",
+          "systemFingerprint": "",
+          "responseId": "01a25f6927060ce48c0a4d7de1ec459f",
+          "finishReason": "stop",
+          "responseCreated": 1796897056,
+          "usage": {
+            "prompt_tokens": 736,
+            "completion_tokens": 183,
+            "total_tokens": 919,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 736
+          },
+          "attempt": 2,
+          "querySha256": "4defabe7e6a90e8d7c04db7bdc415ea992c6d8f3fe3f96acd4465047cc19fefa"
+        }
+      ],
+      "warnings": [],
+      "answer": "C8 两端分别接在 RESET_N（C8.1）和 GND（C8.2）之间。按下 SW2 时，SW2.1 到 SW2.2 把 RESET_N 直接短接到 GND，C8 主要经 SW2 放电，同时 R9 从 VDD_3V3 到 RESET_N 的电流也经 SW2 流到地。松开 SW2 后，RESET_N 不再被短接，VDD_3V3 经 R9 给 C8 充电，RESET_N 电压从低电平逐渐上升。因此松开后 RESET_N 的上升变缓，C8 起延时和抗干扰作用。",
+      "citations": [
+        "N1",
+        "N2",
+        "N3"
+      ],
+      "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "groundStatus": "linked",
+      "facts": {
+        "pass": true,
+        "facts": [
+          {
+            "id": "parallel-capacitor",
+            "expected": "C8 接 RESET_N 和 GND",
+            "pass": true,
+            "evidence": "C8 两端分别接在 RESET_N（C8.1）和 GND（C8.2）之间。"
+          },
+          {
+            "id": "discharge-route",
+            "expected": "按下时 C8 经 SW2 到地放电",
+            "pass": true,
+            "evidence": "按下 SW2 时，SW2.1 到 SW2.2 把 RESET_N 直接短接到 GND，C8 主要经 SW2 放电，同时 R9 从 VDD_3V3 到 RESET_N 的电流也经 SW2 流到地。"
+          },
+          {
+            "id": "charge-route",
+            "expected": "松开时 C8 经 R9 充电",
+            "pass": true,
+            "evidence": "松开 SW2 后，RESET_N 不再被短接，VDD_3V3 经 R9 给 C8 充电，RESET_N 电压从低电平逐渐上升。因此"
+          },
+          {
+            "id": "delayed-rise",
+            "expected": "松开后 RESET_N 缓慢上升",
+            "pass": true,
+            "evidence": "松开 SW2 后，RESET_N 不再被短接，VDD_3V3 经 R9 给 C8 充电，RESET_N 电压从低电平逐渐上升。因此"
+          }
+        ],
+        "contradictions": [
+          {
+            "id": "discharge-through-r9",
+            "claim": "把 R9 当作电容通过接地开关的放电路径",
+            "detected": false,
+            "evidence": null
+          }
+        ]
+      },
+      "sources": {
+        "pass": true,
+        "invalid": [],
+        "coverage": [
+          {
+            "id": "capacitor-line",
+            "expected": "RESET_N 网含 C8.1、R9.2、SW2.1",
+            "pass": true,
+            "evidence": [
+              "N2"
+            ]
+          },
+          {
+            "id": "capacitor-return",
+            "expected": "GND 网含 C8.2、SW2.2",
+            "pass": true,
+            "evidence": [
+              "N1"
+            ]
+          },
+          {
+            "id": "charge-supply",
+            "expected": "VDD_3V3 网含 R9.1",
+            "pass": true,
+            "evidence": [
+              "N3"
+            ]
+          }
+        ]
+      },
+      "pass": true,
+      "durationMs": 6069
+    },
+    {
+      "id": "reset-connections",
+      "title": "复位小板 · 供电与测试点",
+      "project": "button-rc-reset",
+      "scope": "board",
+      "question": "用几句话说明这块板。J4 的两脚分别接到哪两个电源或地网络，U3 的供电脚和 J4 的哪一脚同网？TP3 上能测到什么信号，与 U3 的哪一脚同网？请用原理图上的网名和脚号。",
+      "promptSha256": "7c24d3baec670418430aa2bde0727761af8ac3bcf458721251522cbe5383becc",
+      "netlistSha256": "7555746c1c7ee08b226b70d15341fbb35b7be92307d1acafb901d2b25b0f0500",
+      "contextSha256": "3043b0b809e9a9608c480aeecf9d4f66684a10a8013eb59f79a78c34b3003e90",
+      "truncated": false,
+      "responseModel": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "reportedModel": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "systemFingerprint": "",
+      "responseId": "01a25f6931723791cb98da56cf5b7504",
+      "finishReason": "stop",
+      "responseCreated": 1796897059,
+      "usage": {
+        "prompt_tokens": 720,
+        "completion_tokens": 234,
+        "total_tokens": 954,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 720
+      },
+      "attempts": [
+        {
+          "responseModel": "deepseek-ai/DeepSeek-V4.1-Flash",
+          "reportedModel": "deepseek-ai/DeepSeek-V4.1-Flash",
+          "systemFingerprint": "",
+          "responseId": "01a25f6931723791cb98da56cf5b7504",
+          "finishReason": "stop",
+          "responseCreated": 1796897059,
+          "usage": {
+            "prompt_tokens": 720,
+            "completion_tokens": 234,
+            "total_tokens": 954,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 720
+          },
+          "attempt": 1,
+          "querySha256": "65824a45c728c70440d20c55d54f5021ec17060b58e99785e57816f9cf6b2907"
+        }
+      ],
+      "warnings": [],
+      "answer": "这块板只有 6 个元件、3 条网络：J4 引入 3.3V 电源，R9 把 RESET_N 上拉到 VDD_3V3，C8 跨在 RESET_N 与 GND 之间，SW2 按下时把 RESET_N 拉到 GND，TP3 是 RESET_N 的测试点。J4.1(3V3_IN) 接 VDD_3V3 网络，J4.2(GND) 接 GND 网络。U3.3(VDD) 与 J4.1(3V3_IN) 同在 VDD_3V3 网络。TP3.1 上能测到 RESET_N 信号，它与 U3.1(RESET_N) 同网；松开 SW2 时该点由 R9 上拉到高电平，按下 SW2 时经 SW2.1 到 SW2.2 被拉到 GND。",
+      "citations": [
+        "N1",
+        "N2",
+        "N3"
+      ],
+      "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "groundStatus": "linked",
+      "facts": {
+        "pass": true,
+        "facts": [
+          {
+            "id": "header-supply",
+            "expected": "J4.1 与 U3 的供电脚同接 VDD_3V3",
+            "pass": true,
+            "evidence": "J4.1(3V3_IN) 接 VDD_3V3 网络，J4.2(GND) 接 GND 网络。U3.3(VDD) 与 J4.1(3V3_IN) 同在 VDD_3V3 网络。"
+          },
+          {
+            "id": "header-ground",
+            "expected": "J4.2 接 GND",
+            "pass": true,
+            "evidence": "这块板只有 6 个元件、3 条网络：J4 引入 3.3V 电源，R9 把 RESET_N 上拉到 VDD_3V3，C8 跨在 RESET_N 与 GND 之间，SW2 按下时把 RESET_N 拉到 GND，TP3 是 RESET_N 的测试点。J4.1(3V3_IN) 接 VDD_3V3 网络，J4.2(GND) 接 GND 网络。"
+          },
+          {
+            "id": "probe-line",
+            "expected": "TP3 与 U3.1 同网，测量 RESET_N",
+            "pass": true,
+            "evidence": "U3.3(VDD) 与 J4.1(3V3_IN) 同在 VDD_3V3 网络。TP3.1 上能测到 RESET_N 信号，它与 U3.1(RESET_N) 同网；"
+          }
+        ],
+        "contradictions": [
+          {
+            "id": "swapped-header",
+            "claim": "接反 J4 的供电和地",
+            "detected": false,
+            "evidence": null
+          }
+        ]
+      },
+      "sources": {
+        "pass": true,
+        "invalid": [],
+        "coverage": [
+          {
+            "id": "header-supply",
+            "expected": "VDD_3V3 网含 J4.1、U3.3",
+            "pass": true,
+            "evidence": [
+              "N3"
+            ]
+          },
+          {
+            "id": "header-ground",
+            "expected": "GND 网含 J4.2",
+            "pass": true,
+            "evidence": [
+              "N1"
+            ]
+          },
+          {
+            "id": "probe-line",
+            "expected": "RESET_N 网含 TP3.1、U3.1",
+            "pass": true,
+            "evidence": [
+              "N2"
+            ]
+          }
+        ]
+      },
+      "pass": true,
+      "durationMs": 3549
+    }
+  ],
+  "finishedAt": "2026-12-10T10:03:50.833Z",
+  "summary": {
+    "total": 5,
+    "answered": 5,
+    "factual": 2,
+    "cited": 5,
+    "passed": 2
+  },
+  "compatibilityPass": true,
+  "pass": false,
+  "modelIdentity": {
+    "kind": "api-model-alias",
+    "weights": "not-provided",
+    "requestedModel": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "sampledAt": "2026-12-10T10:03:29.915Z",
+    "responseModels": [
+      "deepseek-ai/DeepSeek-V4.1-Flash"
+    ],
+    "reportedModels": [
+      "deepseek-ai/DeepSeek-V4.1-Flash"
+    ],
+    "apiModelVersions": [],
+    "systemFingerprints": [],
+    "consistentReturnedIdentifiers": true
+  }
+}

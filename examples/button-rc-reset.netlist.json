@@ -1,0 +1,78 @@
+{
+  "version": "2.0.0",
+  "components": {
+    "gge1": {
+      "props": {
+        "Designator": "U3",
+        "Unique ID": "gge1",
+        "DeviceName": "带复位输入的控制单元",
+        "Value": "3.3V logic",
+        "Description": "教学用控制单元，RESET_N 是低电平有效的复位输入。"
+      },
+      "pinInfoMap": {
+        "1": { "name": "RESET_N", "number": "1", "net": "RESET_N" },
+        "2": { "name": "GND", "number": "2", "net": "GND" },
+        "3": { "name": "VDD", "number": "3", "net": "VDD_3V3" }
+      }
+    },
+    "gge2": {
+      "props": {
+        "Designator": "R9",
+        "Unique ID": "gge2",
+        "DeviceName": "电阻",
+        "Value": "10kΩ"
+      },
+      "pinInfoMap": {
+        "1": { "name": "1", "number": "1", "net": "VDD_3V3" },
+        "2": { "name": "2", "number": "2", "net": "RESET_N" }
+      }
+    },
+    "gge3": {
+      "props": {
+        "Designator": "C8",
+        "Unique ID": "gge3",
+        "DeviceName": "无极性电容",
+        "Value": "100nF"
+      },
+      "pinInfoMap": {
+        "1": { "name": "1", "number": "1", "net": "RESET_N" },
+        "2": { "name": "2", "number": "2", "net": "GND" }
+      }
+    },
+    "gge4": {
+      "props": {
+        "Designator": "SW2",
+        "Unique ID": "gge4",
+        "DeviceName": "常开瞬时按钮",
+        "Value": "SPST-NO"
+      },
+      "pinInfoMap": {
+        "1": { "name": "1", "number": "1", "net": "RESET_N" },
+        "2": { "name": "2", "number": "2", "net": "GND" }
+      }
+    },
+    "gge5": {
+      "props": {
+        "Designator": "J4",
+        "Unique ID": "gge5",
+        "DeviceName": "两针电源接口",
+        "Value": "3.3V IN"
+      },
+      "pinInfoMap": {
+        "1": { "name": "3V3_IN", "number": "1", "net": "VDD_3V3" },
+        "2": { "name": "GND", "number": "2", "net": "GND" }
+      }
+    },
+    "gge6": {
+      "props": {
+        "Designator": "TP3",
+        "Unique ID": "gge6",
+        "DeviceName": "测试点",
+        "Value": "RESET_N"
+      },
+      "pinInfoMap": {
+        "1": { "name": "1", "number": "1", "net": "RESET_N" }
+      }
+    }
+  }
+}

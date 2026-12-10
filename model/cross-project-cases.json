@@ -1,0 +1,48 @@
+{
+  "projects": {
+    "status-indicator": "examples/status-indicator.netlist.json",
+    "button-rc-reset": "examples/button-rc-reset.netlist.json"
+  },
+  "cases": [
+    {
+      "id": "status-original",
+      "title": "状态灯 R3 · 原接线",
+      "project": "status-indicator",
+      "scope": "component",
+      "selector": "R3",
+      "question": "假设供电正常，U2 的输出是推挽式。R3 的两端各接到哪一路？D3 在什么条件下亮，R3 起什么作用？如果不需要这项指示，怎样省装？如果只装 D3，R3 的焊盘留空且不短接，灯会怎样？"
+    },
+    {
+      "id": "status-rewired",
+      "title": "状态灯 R3 · 改接电源",
+      "project": "status-indicator",
+      "scope": "component",
+      "selector": "R3",
+      "change": { "ref": "R3", "pin": "1", "from": "STAT_EN", "to": "VDD_5V" },
+      "question": "假设供电正常，U2 的输出是推挽式。R3 的两端各接到哪一路？D3 在什么条件下亮，R3 起什么作用？如果不需要这项指示，怎样省装？如果只装 D3，R3 的焊盘留空且不短接，灯会怎样？"
+    },
+    {
+      "id": "reset-button",
+      "title": "按键 SW2 · 低电平复位",
+      "project": "button-rc-reset",
+      "scope": "net",
+      "selector": "RESET_N",
+      "question": "SW2 是常开按钮，U3 的复位输入低电平有效。按下和松开 SW2 后，RESET_N 的电压各怎样变，U3 各是什么状态？请给出 SW2 和 U3 连到 RESET_N 的引脚号。"
+    },
+    {
+      "id": "reset-timing",
+      "title": "电容 C8 · 复位充放电",
+      "project": "button-rc-reset",
+      "scope": "component",
+      "selector": "C8",
+      "question": "SW2 是常开按钮。说明 C8 两端的网名。先按下 SW2 再松开，C8 分别经过哪个器件放电或充电？松开后它怎样影响 RESET_N 的电压变化？"
+    },
+    {
+      "id": "reset-connections",
+      "title": "复位小板 · 供电与测试点",
+      "project": "button-rc-reset",
+      "scope": "board",
+      "question": "用几句话说明这块板。J4 的两脚分别接到哪两个电源或地网络，U3 的供电脚和 J4 的哪一脚同网？TP3 上能测到什么信号，与 U3 的哪一脚同网？请用原理图上的网名和脚号。"
+    }
+  ]
+}

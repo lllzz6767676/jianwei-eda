@@ -4,16 +4,16 @@ const path = require('node:path');
 const { parseArgs } = require('node:util');
 const { loadCore, analyze, ollamaIdentity, revision } = require('./model.cjs');
 const { config, profiles } = require('../model/providers.cjs');
-const { gradeAnswer, gradeCitations } = require('../model/grading.cjs');
+const grading = require('../model/cross-project-grading.cjs');
 const vendors = require('../model/vendors.json');
 const cloudModels = require('../model/cloud-models.json');
 const release = require('../extension.json').version;
 
 const root = path.resolve(__dirname, '..');
-const inputPath = 'tests/fixtures/host-netlist.json';
-const suitePath = 'model/analysis-cases.json';
+const suiteName = 'cross-project';
+const suitePath = 'model/cross-project-cases.json';
 const type = 'generated-analysis';
-const schema = 2;
+const schema = 3;
 const hash = text => createHash('sha256').update(text).digest('hex');
 const sourceFile = async file => (await readFile(path.join(root, file), 'utf8')).replaceAll('\r\n', '\n');
 
@@ -22,7 +22,7 @@ function applyConnectionChange(netlist, change) {
   const components = Object.values(copy.components);
   const selected = components.filter(component => component.props?.Designator === change.ref);
   const endpoint = selected.length === 1 && selected[0].pinInfoMap?.[change.pin];
-  if (!endpoint || endpoint.net !== change.from || !components.some(component => Object.values(component.pinInfoMap ?? {})
+  if (!endpoint || change.from === change.to || endpoint.net !== change.from || !components.some(component => Object.values(component.pinInfoMap ?? {})
     .some(pin => pin.net === change.to))) {
     throw new Error('网表与所指定的改线场景不符 ' + change.ref + '.' + change.pin);
   }
@@ -32,14 +32,22 @@ function applyConnectionChange(netlist, change) {
 
 async function loadEvaluationInputs(loadedCore) {
   const core = loadedCore ?? await loadCore();
-  const [netlist, suite, grading, evaluation, implementationSha256] = await Promise.all([
-    sourceFile(inputPath), sourceFile(suitePath), sourceFile('model/grading.cjs'),
+  const [suite, gradingSource, evaluation, implementationSha256] = await Promise.all([
+    sourceFile(suitePath), sourceFile('model/cross-project-grading.cjs'),
     sourceFile('scripts/evaluate.cjs'), revision(),
   ]);
-  const index = core.parseJlcNetlist(netlist);
-  const scenarios = JSON.parse(suite).map(scenario => {
-    const caseNetlist = scenario.change ? applyConnectionChange(netlist, scenario.change) : netlist;
-    const caseIndex = scenario.change ? core.parseJlcNetlist(caseNetlist) : index;
+  const { projects, cases } = JSON.parse(suite);
+  const fixtures = await Promise.all(Object.entries(projects).map(async ([project, source]) => {
+    const netlist = await sourceFile(source);
+    return [project, { source, netlist, netlistSha256: hash(netlist), index: core.parseJlcNetlist(netlist) }];
+  }));
+  const fixtureById = new Map(fixtures);
+  const sources = fixtures.map(([project, { source, netlistSha256 }]) => ({ project, source, netlistSha256 }));
+  const scenarios = cases.map(scenario => {
+    const fixture = fixtureById.get(scenario.project);
+    if (!fixture) throw new Error('题目引用了不存在的公开样板 ' + scenario.project);
+    const caseNetlist = scenario.change ? applyConnectionChange(fixture.netlist, scenario.change) : fixture.netlist;
+    const caseIndex = scenario.change ? core.parseJlcNetlist(caseNetlist) : fixture.index;
     const context = core.makeAnalysisContext(caseIndex, scenario.scope, scenario.selector ?? '');
     const query = core.analysisQuery(context, scenario.question);
     return {
@@ -47,9 +55,10 @@ async function loadEvaluationInputs(loadedCore) {
       promptSha256: hash(JSON.stringify([core.analysisInstruction, query])),
     };
   });
+  const fingerprints = { implementationSha256, suiteSha256: hash(suite), gradingSha256: hash(gradingSource),
+    evaluationSha256: hash(evaluation), netlistSha256: hash(JSON.stringify(sources)) };
   return {
-    implementationSha256, suiteSha256: hash(suite), gradingSha256: hash(grading), evaluationSha256: hash(evaluation),
-    netlistSha256: hash(netlist), scenarios,
+    schema, release, suite: suiteName, source: sources.map(({ source }) => source), sources, ...fingerprints, grading, scenarios,
   };
 }
 
@@ -58,9 +67,9 @@ function evidence(input) {
   return { ...scenario, promptSha256, netlistSha256, contextSha256, truncated: context.truncated };
 }
 
-function score(input, immutableAnswer, citations) {
-  const facts = gradeAnswer(input.scenario.id, immutableAnswer);
-  const sources = gradeCitations(input.scenario.id, citations, input.context.nets);
+function score(input, grader, immutableAnswer, citations) {
+  const facts = grader.gradeAnswer(input.scenario.id, immutableAnswer);
+  const sources = grader.gradeCitations(input.scenario.id, citations, input.context.nets);
   const conflicts = input.review(input.context, immutableAnswer, citations).filter(warning => !warning.startsWith('网络引用'));
   if (conflicts.length) { facts.pass = false; facts.connectionWarnings = conflicts; }
   return { facts, sources, pass: facts.pass && sources.pass };
@@ -166,8 +175,11 @@ function modelIdentity(report) {
 async function auditRun(report, inputs = undefined) {
   inputs ??= await loadEvaluationInputs();
   const errors = [];
-  if (!report || report.type !== type || report.schema !== schema) return { valid: false, errors: ['不是当前格式的独立解读报告'] };
-  if (report.release !== release) errors.push('发行版本不一致');
+  if (!report || report.type !== type || report.schema !== inputs.schema) return { valid: false, errors: ['独立解读报告格式与题集不一致'] };
+  if (report.release !== inputs.release) errors.push('发行版本不一致');
+  for (const field of ['suite', 'source', 'sources']) {
+    if (JSON.stringify(report[field]) !== JSON.stringify(inputs[field])) errors.push('公开题集来源不一致 ' + field);
+  }
   for (const field of ['implementationSha256', 'suiteSha256', 'gradingSha256', 'evaluationSha256', 'netlistSha256']) {
     if (report[field] !== inputs[field]) errors.push('指纹不一致 ' + field);
   }
@@ -186,7 +198,7 @@ async function auditRun(report, inputs = undefined) {
       errors.push(expected.id + ' 缺少模型答案原文或引用');
       return { id: expected.id, pass: false };
     }
-    const recomputed = score(input, row.answer, row.citations);
+    const recomputed = score(input, inputs.grading, row.answer, row.citations);
     for (const key of ['facts', 'sources', 'pass']) {
       if (JSON.stringify(row[key]) !== JSON.stringify(recomputed[key])) errors.push(expected.id + ' 重算评分不一致 ' + key);
     }
@@ -204,9 +216,15 @@ async function auditRun(report, inputs = undefined) {
 }
 
 async function evaluateMain(argv = process.argv.slice(2), { env = process.env, generate = analyze } = {}) {
-  const opts = Object.fromEntries(['provider', 'model', 'protocol', 'base', 'vendor', 'revision', 'model-source', 'model-name', 'timeout', 'out']
+  const opts = Object.fromEntries(['suite', 'provider', 'model', 'protocol', 'base', 'vendor', 'revision', 'model-source', 'model-name', 'timeout', 'out']
     .map(key => [key, { type: 'string' }]));
   const { values: args } = parseArgs({ args: argv, options: opts });
+  if (args.suite && args.suite !== suiteName) throw new Error('当前公开题集为 ' + suiteName + '。历史成绩用 npm run matrix 复核。');
+  const historicalReports = path.join(root, 'competition', 'cloud-runs');
+  const output = args.out ? path.resolve(args.out) : undefined;
+  if (output && (output === historicalReports || output.startsWith(historicalReports + path.sep))) {
+    throw new Error('v1.3.1 原报告目录已归档。新报告请存入 competition/cross-project-runs。');
+  }
   const cfg = config(args, env);
   const local = cfg.protocol === 'ollama' ? vendors[cfg.model] : undefined;
   const known = cfg.profile === 'siliconflow' ? cloudModels.find(entry => entry.id === cfg.model)
@@ -220,8 +238,8 @@ async function evaluateMain(argv = process.argv.slice(2), { env = process.env, g
   }
   const inputs = await loadEvaluationInputs();
   const identity = cfg.protocol === 'ollama' ? await ollamaIdentity(cfg) : {};
-  const { scenarios, ...fingerprints } = inputs;
-  const command = ['node', 'scripts/evaluate.cjs', '--provider', cfg.profile, '--model', cfg.model];
+  const { scenarios, grading: grader, ...provenance } = inputs;
+  const command = ['node', 'scripts/evaluate.cjs', '--suite', suiteName, '--provider', cfg.profile, '--model', cfg.model];
   if (!known) command.push('--vendor', vendor);
   if (cfg.protocol !== profiles[cfg.profile][0]) command.push('--protocol', cfg.protocol);
   if (cfg.base !== profiles[cfg.profile][1]) command.push('--base', cfg.base);
@@ -229,7 +247,7 @@ async function evaluateMain(argv = process.argv.slice(2), { env = process.env, g
     if (args[key]) command.push('--' + key, args[key]);
   }
   const report = {
-    schema, type, release, source: inputPath, ...fingerprints,
+    type, ...provenance,
     startedAt: new Date().toISOString(), provider: cfg.profile, serviceBase: cfg.base, protocol: cfg.protocol, vendor,
     model: cfg.model, modelName: known?.name || args['model-name'] || cfg.model, modelSource,
     ...identity, revision: identity.digest || args.revision || '', command, cases: [],
@@ -247,7 +265,8 @@ async function evaluateMain(argv = process.argv.slice(2), { env = process.env, g
       if (containsKey(answer, cfg.key) || citations.some(id => containsKey(id, cfg.key)) || /<\/?(?:think|thinking)\b/i.test(answer)) {
         throw new Error('模型输出含有不能记录的内容。');
       }
-      Object.assign(row, { answer, citations, model: identifier(model, cfg.key), groundStatus: identifier(groundStatus, cfg.key) }, score(input, answer, citations));
+      Object.assign(row, { answer, citations, model: identifier(model, cfg.key), groundStatus: identifier(groundStatus, cfg.key) },
+        score(input, grader, answer, citations));
     } catch (error) {
       Object.assign(row, runtimeFields(error?.apiMetadata ?? {}, cfg.key),
         { error: safeDiagnostic(error?.message, cfg.key) || '模型请求失败。', pass: false });
@@ -264,13 +283,13 @@ async function evaluateMain(argv = process.argv.slice(2), { env = process.env, g
   report.modelIdentity = modelIdentity(report);
   const serialized = JSON.stringify(report, null, 2);
   if (containsKey(serialized, cfg.key)) throw new Error('报告含不应记录的本机资料。');
-  if (args.out) {
-    const target = path.resolve(args.out);
-    const temporary = target + '.' + randomUUID() + '.tmp';
-    await mkdir(path.dirname(target), { recursive: true });
+  if (output) {
+    const temporary = output + '.' + randomUUID() + '.tmp';
+    await mkdir(path.dirname(output), { recursive: true });
     await writeFile(temporary, serialized + '\n', { flag: 'wx' });
-    await rename(temporary, target);
-    console.log(vendor + ' · ' + cfg.model + ' · 事实 ' + report.summary.factual + '/' + scenarios.length
+    await rename(temporary, output);
+    console.log(vendor + ' · ' + cfg.model + ' · 可读 ' + report.summary.answered + '/' + scenarios.length
+      + ' · 事实 ' + report.summary.factual + '/' + scenarios.length
       + ' · 引用 ' + report.summary.cited + '/' + scenarios.length + ' · 同时通过 ' + report.summary.passed + '/' + scenarios.length);
   } else console.log(serialized);
   if (!report.pass) process.exitCode = 1;

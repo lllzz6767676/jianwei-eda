@@ -31,16 +31,15 @@ async function buildAnalysisData(components, nets) {
 }
 
 async function readRecordedAnswers() {
-  const { loadEvaluationInputs } = require('./evaluate.cjs');
+  const { loadHistoricalInputs } = require('./evaluate-history.cjs');
   const { loadRuns, latestPerModel } = require('./matrix.cjs');
   const { reviewFor } = require('./review.cjs');
-  const core = await require('./model.cjs').loadCore();
-  const inputs = await loadEvaluationInputs(core);
+  const inputs = await loadHistoricalInputs();
   const runs = latestPerModel(await loadRuns('cloud-runs', inputs));
   if (!runs.length) return [];
   return inputs.scenarios.map(({ scenario, context }, i) => ({
     id: scenario.id, target: scenario.selector || '', question: scenario.question, change: scenario.change, nets: context.nets,
-    findings: core.circuitFindings(context),
+    findings: inputs.findings(context),
     replies: runs.map(({ run }) => {
       const row = run.cases[i];
       return { model: run.model, service: run.provider === 'siliconflow' ? '硅基流动' : new URL(run.serviceBase).hostname,

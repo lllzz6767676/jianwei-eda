@@ -1,0 +1,56 @@
+{
+  "version": "2.0.0",
+  "components": {
+    "gge1": {
+      "props": {
+        "Designator": "U2",
+        "Unique ID": "gge1",
+        "DeviceName": "状态输出逻辑单元",
+        "Value": "5V logic",
+        "Description": "教学用逻辑单元，STAT_EN 是推挽输出。"
+      },
+      "pinInfoMap": {
+        "1": { "name": "STAT_EN", "number": "1", "net": "STAT_EN" },
+        "2": { "name": "GND", "number": "2", "net": "GND" },
+        "3": { "name": "VCC", "number": "3", "net": "VDD_5V" }
+      }
+    },
+    "gge2": {
+      "props": {
+        "Designator": "R3",
+        "Unique ID": "gge2",
+        "DeviceName": "电阻",
+        "Value": "1kΩ"
+      },
+      "pinInfoMap": {
+        "1": { "name": "1", "number": "1", "net": "STAT_EN" },
+        "2": { "name": "2", "number": "2", "net": "STATUS_LED_A" }
+      }
+    },
+    "gge3": {
+      "props": {
+        "Designator": "D3",
+        "Unique ID": "gge3",
+        "DeviceName": "LED",
+        "Value": "绿色 LED",
+        "Description": "绿色发光二极管"
+      },
+      "pinInfoMap": {
+        "1": { "name": "A", "number": "1", "net": "STATUS_LED_A" },
+        "2": { "name": "K", "number": "2", "net": "GND" }
+      }
+    },
+    "gge4": {
+      "props": {
+        "Designator": "J3",
+        "Unique ID": "gge4",
+        "DeviceName": "两针电源接口",
+        "Value": "5V IN"
+      },
+      "pinInfoMap": {
+        "1": { "name": "5V_IN", "number": "1", "net": "VDD_5V" },
+        "2": { "name": "GND", "number": "2", "net": "GND" }
+      }
+    }
+  }
+}
