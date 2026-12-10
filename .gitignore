@@ -5,3 +5,12 @@ build/share/
 build/host/
 build/cli-import/
 dist/
+.env
+.env.*
+build/model-runs/
+build/video-work/
+tmp/
+!build/dist/
+build/dist/schematic-reader_v1.0.1.eext
+build/dist/schematic-reader_v1.1.0.eext
+build/dist/schematic-reader_v1.1.1.eext

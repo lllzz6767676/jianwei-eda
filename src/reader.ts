@@ -18,7 +18,7 @@ export type Request =
   | { action: 'open-product' }
   | { action: 'import'; text: string; quotedAt: string; filename: string };
 
-interface Card {
+export interface Card {
   kind: 'component' | 'net';
   title: string;
   detail?: string;

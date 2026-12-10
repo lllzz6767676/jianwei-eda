@@ -16,9 +16,11 @@ async function build() {
 
   const entries = new Map([
     ['extension.json', 'extension.json'],
+    ['LICENSE', 'LICENSE'],
     ['dist/index.js', 'dist/index.js'],
     ['iframe/index.html', 'iframe/index.html'],
     ['iframe/panel.css', 'iframe/panel.css'],
+    ['iframe/questions.css', 'iframe/questions.css'],
     ['iframe/panel.js', 'dist/panel.js'],
   ]);
   const zip = new JSZip();

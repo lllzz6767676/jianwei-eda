@@ -3,8 +3,10 @@ import type { Component, Net } from './circuit';
 import { PriceBook } from './pricing';
 import { componentCard, MODE_KEY, netCard, netTitle, product, readMode, REQUEST_TOPIC, VIEW_TOPIC } from './reader';
 import type { Request, View } from './reader';
+import { questionWidget } from './question-widget';
 
 const selection = document.querySelector<HTMLElement>('#selection')!;
+const updateQuestion = questionWidget(document.querySelector<HTMLElement>('#ask')!);
 const modeButtons = [...document.querySelectorAll<HTMLButtonElement>('button[data-mode]')];
 const notice = document.querySelector<HTMLElement>('#notice')!;
 const form = document.querySelector<HTMLFormElement>('#quote-form')!;
@@ -35,6 +37,7 @@ function render(view: View): void {
   notice.textContent = view.notice ?? '';
   notice.hidden = !view.notice;
   const card = view.card;
+  updateQuestion(card);
   if (!card) {
     activeTitle = undefined;
     selection.replaceChildren(element('p', view.hint, 'empty'));

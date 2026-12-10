@@ -1,0 +1,23 @@
+[
+  {
+    "id": "indicator",
+    "select": "component:R14",
+    "question": "如果产品上用不到这盏小灯，这颗电阻也可以空着不焊吗？",
+    "expected": "FIT",
+    "contains": ["LED1", "R14", "一起留空", "PC13"]
+  },
+  {
+    "id": "reset",
+    "select": "net:NRST",
+    "question": "复位按钮和芯片分别是第几脚接到这根线上？",
+    "expected": "PINS",
+    "contains": ["SW1 · 2", "U1 · 7/NRST", "R15 · 1", "C5 · 2"]
+  },
+  {
+    "id": "supply",
+    "select": "component:C6",
+    "question": "这颗电容是怎样帮助芯片稳定供电的？",
+    "expected": "FUNCTION",
+    "contains": ["3V3", "GND", "U1", "旁路"]
+  }
+]

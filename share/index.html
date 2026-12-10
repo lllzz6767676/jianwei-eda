@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src http://127.0.0.1:4186; base-uri 'none'; form-action 'none'">
   <title>STM32 原理图点读</title>
   <style>/* SHARE_CSS */</style>
 </head>
@@ -40,6 +40,7 @@
         </div>
         <p id="selection-status" class="sr-only" role="status"></p>
         <div id="selection" aria-label="所选对象的讲解"></div>
+        <div id="ask" hidden></div>
         <a href="#drawing-heading" class="back-to-diagram">返回原理图</a>
       </section>
     </div>

@@ -17,9 +17,10 @@ async function build() {
   if (generator.error) throw generator.error;
   if (generator.status !== 0) throw new Error('未能导出原理图与点击坐标。');
 
-  const [template, styles, fixture, license, geometryText, drawing, bundle] = await Promise.all([
+  const [template, styles, questionStyles, fixture, license, geometryText, drawing, bundle] = await Promise.all([
     readFile(path.join(root, 'share', 'index.html'), 'utf8'),
     readFile(path.join(root, 'share', 'share.css'), 'utf8'),
+    readFile(path.join(root, 'iframe', 'questions.css'), 'utf8'),
     readFile(path.join(root, 'tests', 'fixtures', 'sample.json'), 'utf8'),
     readFile(path.join(root, 'upstream', 'LICENSE'), 'utf8'),
     readFile(path.join(intermediate, 'geometry.json'), 'utf8'),
@@ -47,7 +48,7 @@ async function build() {
   const artwork = `data:image/svg+xml;base64,${drawing.toString('base64')}`;
   const data = JSON.stringify({ components, nets, geometry, artwork }).replaceAll('<', '\\u003c');
   const script = bundle.outputFiles[0].text.replace(/<\/script/gi, '<\\/script');
-  const html = template.replace('/* SHARE_CSS */', () => styles)
+  const html = template.replace('/* SHARE_CSS */', () => styles + '\n' + questionStyles)
     .replace('<!-- SHARE_LICENSE -->', () => safeText(license.trimEnd()))
     .replace('<!-- SHARE_DATA -->', () => data)
     .replace('/* SHARE_SCRIPT */', () => script);

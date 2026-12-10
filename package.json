@@ -1,7 +1,8 @@
 {
   "name": "schematic-reader",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "private": true,
+  "license": "MIT",
   "engines": {
     "node": ">=22"
   },
@@ -9,7 +10,9 @@
     "build": "tsc --noEmit && node scripts/build.cjs",
     "test": "tsc -p tsconfig.test.json && node --test tests/*.test.cjs",
     "preview": "node scripts/preview.cjs",
-    "share": "node scripts/build-share.cjs"
+    "share": "node scripts/build-share.cjs",
+    "ai": "node scripts/model.cjs",
+    "examples": "node scripts/model.cjs examples"
   },
   "devDependencies": {
     "@jlceda/pro-api-types": "0.4.33",

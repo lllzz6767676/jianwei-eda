@@ -3,6 +3,7 @@ import type { Component, Net } from './circuit';
 import { mallLink } from './pricing';
 import { componentCard, netCard, netTitle, product, readMode } from './reader';
 import type { Mode } from './reader';
+import { questionWidget } from './question-widget';
 
 type Box = [number, number, number, number];
 type Segment = [number, number, number, number];
@@ -24,6 +25,7 @@ const modeButtons = [...document.querySelectorAll<HTMLButtonElement>('#mode butt
 const drawing = document.querySelector<SVGSVGElement>('#schematic')!;
 const viewport = document.querySelector<HTMLElement>('#drawing-view')!;
 const selection = document.querySelector<HTMLElement>('#selection')!;
+const updateQuestion = questionWidget(document.querySelector<HTMLElement>('#ask')!);
 const status = document.querySelector<HTMLElement>('#selection-status')!;
 const zoomIn = document.querySelector<HTMLButtonElement>('#zoom-in')!;
 const zoomOut = document.querySelector<HTMLButtonElement>('#zoom-out')!;
@@ -152,6 +154,7 @@ function render(): void {
   const entry = current && objects.get(current);
   if (!entry) return;
   const { card, code, href } = entry;
+  updateQuestion(card);
   for (const button of modeButtons) button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
   const article = element('article');
   const head = element('div', undefined, 'part-head');

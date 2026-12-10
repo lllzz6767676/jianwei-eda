@@ -8,6 +8,7 @@ const routes = new Map([
   ['/', ['iframe/index.html', 'text/html']],
   ['/iframe/panel.js', ['dist/panel.js', 'text/javascript']],
   ['/iframe/panel.css', ['iframe/panel.css', 'text/css']],
+  ['/iframe/questions.css', ['iframe/questions.css', 'text/css']],
   ['/sample.json', ['tests/fixtures/sample.json', 'application/json']],
 ]);
 
