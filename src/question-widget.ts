@@ -164,7 +164,7 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement) {
     submit.disabled = !primary.value || !pair.value.trim() || !!listing || (scope.value === 'board' && !ctx);
   }
   function showFindings(ctx?: AnalysisContext) {
-    const findings = ctx ? [...circuitFindings(ctx), ...(ctx.shunt ? [shuntConclusion(ctx.shunt)] : [])] : [];
+    const findings = ctx ? [...circuitFindings(ctx), ...(ctx.shunt ? [shuntConclusion(ctx.shunt)] : []), ...(ctx.packageSummary ? [ctx.packageSummary] : [])] : [];
     evidenceList.replaceChildren(...findings.map(finding => node('li', finding)));
     evidence.hidden = !findings.length;
   }

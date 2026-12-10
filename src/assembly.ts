@@ -3,8 +3,9 @@ import { busPullup, clockOrDataTermination, connections, groundName, kind, ledPa
 import { calculateFor } from './calculations';
 import { handbookFor } from './handbook';
 import { shuntConnections } from './passive-evidence';
+import { arrayCircuit, arrayObservations } from './resistor-arrays';
 
-export type AssemblyRole = 'indicator' | 'reset-button' | 'pullup' | 'bus-pullup' | 'termination' | 'decoupling' | 'timing' | 'fuse' | 'protection' | 'unknown';
+export type AssemblyRole = 'indicator' | 'resistor-array' | 'reset-button' | 'pullup' | 'bus-pullup' | 'termination' | 'decoupling' | 'timing' | 'fuse' | 'protection' | 'unknown';
 export interface AssemblyPlan {
   role: AssemblyRole;
   key: string;
@@ -74,6 +75,18 @@ export function assemblyPlan(index: CircuitIndex, part: Component): AssemblyPlan
     return { role, key: JSON.stringify([role, ...parts.map(c => c.id)]), signature: JSON.stringify([proof, feature, [...evidence].sort()]),
       wiring, feature, parts: parts.map(c => ({ id: c.id, ref: c.ref })), evidence, loss, verify, short, branch };
   };
+  const array = arrayCircuit(index, part);
+  if (array) {
+    const facts = arrayObservations(index, array);
+    const plan = finish(array.lamp ? 'indicator' : 'resistor-array', [part], facts.feature, facts.evidence, facts.loss, facts.verify);
+    if (array.lamp) {
+      const lamp = array.lamp;
+      plan.branch = {labels: [netName(lamp.rail), array.pack.ref + ' (' + lamp.sections.map(s => s.name).join('、') + ')', part.ref, netName(lamp.outer.net)], junction: lamp.junction.net.id};
+      plan.short = '短接 ' + part.ref + ' 的两个焊盘会把原本由灯连接的两端直接相连，限流通路仍在。应将放弃的灯位留空。';
+      if (lamp.mode === 'shared') plan.omissionReview = facts.verify;
+    }
+    return plan;
+  }
   const pair = ledPath(index, part);
   // Derive the same proof when either series part is selected.
   const lamp = pair && ledPath(index, pair.resistor);

@@ -65,9 +65,9 @@ function expectedNetworks(index, context, rows, caseId) {
   });
 }
 
-async function loadFieldInputs({ read = text, core, implementation } = {}) {
+async function loadFieldInputs({ read = text, core, implementation, suiteFile = suite, releaseVersion = release } = {}) {
   const [source, loaded, codeVersion, script, mutation] = await Promise.all([
-    read(suite), core ?? loadCore(), implementation ?? revision(),
+    read(suiteFile), core ?? loadCore(), implementation ?? revision(),
     read('scripts/check-field-models.cjs'), read('scripts/evaluate.cjs'),
   ]);
   const manifest = JSON.parse(source);
@@ -107,9 +107,24 @@ async function loadFieldInputs({ read = text, core, implementation } = {}) {
       evidence: expectedNetworks(index, context, expected.evidence, id) };
     return { input, context, facts, conflicts: patterns(expected.conflicts ?? [], 'conflicts', id) };
   });
-  return { core: loaded, cases, fingerprints: { release, implementationSha256: codeVersion, suiteSha256: hash(source),
+  return { core: loaded, cases, fingerprints: { release: releaseVersion, implementationSha256: codeVersion, suiteSha256: hash(source),
     evaluationSha256: textHash([script, mutation]),
     boards: Object.fromEntries(Object.entries(boards).map(([key, { file, data }]) => [key, { file, sha256: hash(data) }])) } };
+}
+
+// Re-run archived answers against the version which generated them, including its exact prompts and scoring inputs.
+let archived171;
+function loadField171() {
+  return archived171 ??= (async () => {
+    const {fileReader, archivedModule} = require('./evaluate-history.cjs');
+    const read = await fileReader('200c857dc45c44c714999267ac44af1e4c8acfc9', 'v1.7.1 三板实测');
+    const files = ['extension.json', 'src/circuit.ts', 'src/analysis.ts', 'src/answer-evidence.ts', 'src/explanations.ts',
+      'src/calculations.ts', 'src/passive-evidence.ts', 'model/providers.cjs', 'model/cloud-models.json', 'scripts/model.cjs'];
+    const bytes = await Promise.all(files.map(read));
+    const digest = createHash('sha256');
+    files.forEach((name,i) => digest.update(name + '\0' + bytes[i] + '\0'));
+    return loadFieldInputs({read, core: archivedModule(read, "export * from './src/model-core.ts'"), implementation: digest.digest('hex'), releaseVersion: '1.7.1'});
+  })();
 }
 
 function score(fieldCase, answer, citations, warnings, reviewPending = false) {
@@ -390,13 +405,19 @@ async function fieldMain(argv = process.argv.slice(2), { env = process.env,
   const { values: options } = parseArgs({ args: argv, options: {
     model: { type: 'string' }, provider: { type: 'string' }, out: { type: 'string' }, jobs: { type: 'string' },
     audit: { type: 'string', multiple: true }, review: { type: 'string' }, plan: { type: 'boolean' },
+    suite: {type: 'string'},
   } });
+  need(!options.suite || ['uno','field'].includes(options.suite), '题组须为 field 或 uno。');
+  const suiteFile = options.suite === 'uno' ? 'model/uno-cases.json' : suite;
   if (options.audit || options.plan) {
     need(!options.model && !options.out && !options.provider && options.jobs === undefined && !(options.plan && (options.audit || options.review)),
       '离线检查请单独使用 --audit 或 --plan。');
-    inputs ??= await loadFieldInputs();
-    if (options.plan) return { fingerprints: inputs.fingerprints, cases: inputs.cases.map(fieldCase => fieldCase.input) };
+    if (options.plan) {
+      inputs ??= await loadFieldInputs({suiteFile});
+      return { fingerprints: inputs.fingerprints, cases: inputs.cases.map(fieldCase => fieldCase.input) };
+    }
     const reports = await Promise.all(options.audit.map(async file => JSON.parse(await readFile(path.resolve(file), 'utf8'))));
+    inputs ??= options.suite !== 'uno' && reports.every(row => row?.fingerprints?.release === '1.7.1') ? await loadField171() : await loadFieldInputs({suiteFile});
     const reviews = options.review ? JSON.parse(await readFile(path.resolve(options.review), 'utf8')) : undefined;
     return reports.length === 1 ? auditFieldRun(reports[0], inputs, reviews) : compareReports(reports, inputs, reviews);
   }
@@ -411,15 +432,15 @@ async function fieldMain(argv = process.argv.slice(2), { env = process.env,
     !['READER_PROVIDER', 'READER_PROTOCOL', 'READER_BASE_URL', 'READER_MODEL', 'READER_API_KEY'].includes(key)));
   const cfg = config({ provider, model: options.model }, peerEnv);
   const suppliedInputs = Boolean(inputs);
-  inputs ??= await loadFieldInputs();
+  inputs ??= await loadFieldInputs({suiteFile});
   const startedAt = new Date().toISOString();
   const cases = await runCases(inputs.cases, jobs, fieldCase => requestCase(cfg, fieldCase, inputs, { generate, transport }));
   const stable = suppliedInputs ? await revision() === inputs.fingerprints.implementationSha256
-    : textHash((await loadFieldInputs()).fingerprints) === textHash(inputs.fingerprints);
+    : textHash((await loadFieldInputs({suiteFile})).fingerprints) === textHash(inputs.fingerprints);
   need(stable, '模型运行期间代码或评测输入发生变化，应重新核对输入。');
   const report = { type, schema, fingerprints: inputs.fingerprints, provider: cfg.profile, protocol: cfg.protocol,
     base: cfg.base, model: cfg.model, timeoutMs: cfg.timeout, jobs, startedAt, finishedAt: new Date().toISOString(), cases, summary: totals(cases),
-    reproduction: ['node', 'scripts/check-field-models.cjs', '--provider', cfg.profile, '--model', cfg.model, '--jobs', String(jobs), '--out', options.out] };
+    reproduction: ['node', 'scripts/check-field-models.cjs', ...(options.suite ? ['--suite',options.suite] : []), '--provider', cfg.profile, '--model', cfg.model, '--jobs', String(jobs), '--out', options.out] };
   const serialized = JSON.stringify(report, null, 2) + '\n';
   need(!cfg.key || !serialized.includes(cfg.key), '报告含有不应保存的本机凭据。');
   const destination = path.resolve(options.out);
@@ -436,4 +457,4 @@ if (require.main === module) {
     if (result.valid === false || (result.model && result.summary.modelPass !== result.summary.cases)) process.exitCode = 1;
   }).catch(error => { console.error(error.message); process.exitCode = 1; });
 }
-module.exports = { auditFieldRun, fieldMain, loadFieldInputs };
+module.exports = { auditFieldRun, fieldMain, loadFieldInputs, loadField171 };

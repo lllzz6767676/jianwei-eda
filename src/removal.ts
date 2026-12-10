@@ -1,5 +1,6 @@
 import { assemblyPlan } from './assembly';
 import type { CircuitIndex } from './circuit';
+import { arrayCircuit, arrayObservations } from './resistor-arrays';
 
 export type RemovalScope = 'part' | 'feature' | 'custom';
 export interface LivePart {
@@ -54,8 +55,15 @@ export function removalPreview(
       .map((n) => [n.id, n.name, n.endpoints.map((e) => [e.componentId, e.pin, e.pinName]).sort()])
       .sort(),
   ]);
+  const packageLoss = members.flatMap(member => {
+    const p = index.components.get(member.id);
+    const array = p?.resistorSections && arrayCircuit(index, p);
+    if (!array) return [];
+    const facts = arrayObservations(index,array);
+    return [facts.engineer, ...facts.evidence];
+  }).join(' ');
   return {
-    key: JSON.stringify([projectScope, page, selected, signature, scope, targets, wiring]),
+    key: JSON.stringify([projectScope, page, selected, signature, scope, targets, wiring, packageLoss]),
     feature: scope === 'custom' ? '自选功能组' : plan.feature,
     loss:
       scope === 'custom'
@@ -63,8 +71,8 @@ export function removalPreview(
           [...new Set(members.flatMap((p) => index.netsFor(p.id).map((n) => n.name || n.id)))]
             .slice(0, 15)
             .join('、') +
-          '。'
-        : plan.loss,
+          '。' + packageLoss
+        : packageLoss || plan.loss,
     targets,
   };
 }

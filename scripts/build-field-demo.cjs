@@ -6,7 +6,7 @@ const path = require('node:path');
 const { parseArgs, promisify } = require('node:util');
 const esbuild = require('esbuild');
 const { applyConnectionChange } = require('./evaluate.cjs');
-const { auditFieldRun, loadFieldInputs } = require('./check-field-models.cjs');
+const { auditFieldRun, loadField171 } = require('./check-field-models.cjs');
 const { template } = require('./project-template.cjs');
 
 const root = path.resolve(__dirname, '..');
@@ -49,7 +49,7 @@ async function readArchive(required, directory = path.join(root, 'competition'))
     throw new Error('两份报告的服务接入方式不同。');
   }
   const { loadReading, readingFor } = require('./field-display.cjs');
-  const [inputs, reading] = await Promise.all([loadFieldInputs(), loadReading()]);
+  const [inputs, reading] = await Promise.all([loadField171(), loadReading()]);
   const articles = await Promise.all(reports.map(async (report, i) => {
     if (report.model !== recorded[i][1] || report.fingerprints?.release !== '1.7.1' || !Number.isFinite(Date.parse(report.finishedAt))) {
       throw new Error(files[i + 1] + ' 不是已指定的 v1.7.1 模型实测。');

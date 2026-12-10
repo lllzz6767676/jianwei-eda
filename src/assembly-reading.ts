@@ -32,6 +32,7 @@ export function assemblyReading(ctx: AnalysisContext, reply: ModelReading) {
     }
   }
   const warnings = [...new Set(issues)];
+  if (ctx.packageSummary) return {status: 'local-review' as const, warnings, conclusion: ctx.packageSummary};
   let status: ReadingStatus | undefined;
   if (branch?.status === 'needs-confirmation') status = 'needs-confirmation';
   else if (branch || ctx.shunt) {

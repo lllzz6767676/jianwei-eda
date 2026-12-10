@@ -148,7 +148,7 @@ async function ollamaIdentity(cfg) {
 async function revision() {
   // The same electrical parser, prompt, inference adapter and release must be used for all models.
   const files = ['extension.json', 'src/circuit.ts', 'src/analysis.ts', 'src/answer-evidence.ts', 'src/explanations.ts',
-    'src/calculations.ts', 'src/passive-evidence.ts', 'model/providers.cjs', 'model/cloud-models.json', 'scripts/model.cjs'];
+    'src/calculations.ts', 'src/passive-evidence.ts', 'src/resistor-arrays.ts', 'model/providers.cjs', 'model/cloud-models.json', 'scripts/model.cjs'];
   const digest = createHash('sha256');
   for (const file of files) digest.update(file + '\0').update((await readFile(path.join(root, file), 'utf8')).replaceAll('\r\n', '\n') + '\0');
   return digest.digest('hex');

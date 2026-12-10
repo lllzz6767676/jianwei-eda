@@ -7,6 +7,7 @@ export interface Component {
   description?: string;
   sheetId?: string;
   productUrl?: string;
+  resistorSections?: { name: string; pins: [string, string] }[];
 }
 
 export interface Endpoint {
@@ -95,6 +96,33 @@ export function componentMetadata(props: Row): Omit<Component, 'id' | 'ref' | 's
   };
 }
 
+function resistorSections(props: Row, raw: unknown): Component['resistorSections'] {
+  const spec = [props.DeviceName, props.Description, props['LCSC Part Name'], props['Manufacturer Part'], props.model].join(' ');
+  const documentedFamily = /\bCA[TY]16-\d{3,4}[FJG]4LF\b/i.test(spec);
+  if (!documentedFamily && !/array.{0,12}resistor|resistor.{0,12}(?:array|network)|\b4R-N\b|排阻|电阻阵列/i.test(spec)) return;
+  if (!raw || typeof raw !== 'object') return;
+  const pins = Object.entries(raw).map(([key, value]) => {
+    const pin = record(value);
+    return { number: firstText(pin.number, pin.pinNumber, record(pin.props)['Pin Number'], Array.isArray(raw) ? undefined : key),
+      gate: firstText(pin.eagleGate), terminal: firstText(pin.eaglePin) };
+  });
+  if (pins.some(p => !p.number) || new Set(pins.map(p => p.number)).size !== pins.length) return;
+  if (pins.some(p => p.gate || p.terminal)) {
+    const gates = new Map<string, typeof pins>();
+    for (const pin of pins) {
+      if (!pin.gate || !/^[\w-]{1,20}$/.test(pin.gate) || !['1','2'].includes(pin.terminal ?? '')) return;
+      const group = gates.get(pin.gate) ?? [];
+      group.push(pin); gates.set(pin.gate, group);
+    }
+    if (gates.size < 2 || gates.size > 8 || [...gates.values()].some(g => g.length !== 2 || g[0].terminal === g[1].terminal)) return;
+    return [...gates].map(([name, group]) => ({name, pins: [group.find(p => p.terminal === '1')!.number!, group.find(p => p.terminal === '2')!.number!]}));
+  }
+  // Four isolated Bourns CAT/CAY16 elements. A footprint, an RN designator or a resistance alone does not establish this mapping.
+  if (documentedFamily && pins.length === 8 && pins.every(p => /^[1-8]$/.test(p.number!))) {
+    return ['A','B','C','D'].map((name, i) => ({name, pins: [String(i + 1), String(8 - i)]}));
+  }
+}
+
 /** Use the electrical net keys exported by the host, including case, hierarchy and page prefixes. */
 export function parseJlcNetlist(text: string): CircuitIndex {
   const parsed = record(JSON.parse(text.replace(/^\uFEFF/, '')));
@@ -109,9 +137,9 @@ export function parseJlcNetlist(text: string): CircuitIndex {
     if (!ref || props['Global Net Name'] || props['Off-Page Connector Name']) continue;
     const id = firstText(row.primitiveId, row.id, Array.isArray(items) ? props['Unique ID'] : key) ?? key;
     const sheetId = firstText(row.sheetId, row.pageUuid, props['Sheet UUID']);
-    components.push({ id, ref, sheetId, ...componentMetadata(props) });
-
     const pins = row.pinInfoMap ?? row.pins;
+    const sections = resistorSections(props, pins);
+    components.push({ id, ref, sheetId, ...componentMetadata(props), ...(sections ? { resistorSections: sections } : {}) });
     if (!pins || typeof pins !== 'object') continue;
     for (const [pinKey, pinRaw] of Object.entries(pins)) {
       const pin = record(pinRaw);

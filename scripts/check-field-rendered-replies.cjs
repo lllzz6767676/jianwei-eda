@@ -6,7 +6,7 @@ const { pathToFileURL } = require('node:url');
 const esbuild = require('esbuild');
 const { startBrowser, until } = require('./browser-test.cjs');
 const { template } = require('./project-template.cjs');
-const { loadFieldInputs, auditFieldRun } = require('./check-field-models.cjs');
+const { loadField171, auditFieldRun } = require('./check-field-models.cjs');
 const { applyConnectionChange } = require('./evaluate.cjs');
 const suite = require('../model/field-cases.json');
 
@@ -22,7 +22,7 @@ const targets = [
 
 async function buildReplayPages(directory, reportPath) {
   const [page, inputs, report, bundled] = await Promise.all([
-    template(), loadFieldInputs(), fs.readFile(reportPath, 'utf8').then(JSON.parse),
+    template(), loadField171(), fs.readFile(reportPath, 'utf8').then(JSON.parse),
     esbuild.build({ stdin: { contents: 'export {projectHtml} from "./src/project-data";', resolveDir: root },
       platform: 'node', format: 'esm', bundle: true, write: false }),
   ]);

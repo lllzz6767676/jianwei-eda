@@ -6,6 +6,7 @@ import { calculateFor, type Calculation } from './calculations';
 import { assemblyPlan, type AssemblyPlan, type AssemblyIntent } from './assembly';
 import { handbookFor } from './handbook';
 import { shuntConnections } from './passive-evidence';
+import { arrayCircuit, arrayObservations } from './resistor-arrays';
 
 export const REQUEST_TOPIC = 'schematic-reader:request';
 export const VIEW_TOPIC = 'schematic-reader:view';
@@ -72,6 +73,11 @@ export function netTitle(index: CircuitIndex, net: Net): string {
 export function componentCard(index: CircuitIndex, component: Component): Card {
   const detail = component.value || component.model;
   const explanation = explainComponent(index, component);
+  const array = arrayCircuit(index, component);
+  if (array) {
+    const {beginner, engineer, evidence} = arrayObservations(index, array);
+    Object.assign(explanation, {beginner, engineer, evidence});
+  }
   const shunt = shuntConnections(index, component);
   if (shunt?.kind === 'differential-to-ground') {
     const signal = shunt.signal.net.name || shunt.signal.net.id, other = shunt.other.net.name || shunt.other.net.id;

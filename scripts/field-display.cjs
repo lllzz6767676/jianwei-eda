@@ -1,7 +1,7 @@
 const {readFile} = require('node:fs/promises');
 const path = require('node:path');
 const esbuild = require('esbuild');
-const {loadFieldInputs, auditFieldRun} = require('./check-field-models.cjs');
+const {loadField171, auditFieldRun} = require('./check-field-models.cjs');
 const root = path.resolve(__dirname,'..');
 
 async function loadReading() {
@@ -22,7 +22,7 @@ function readingFor(assemblyReading, context, row) {
 
 async function main(files) {
   if (!files.length) throw Error('请提供本版本的一份或多份模型实测 JSON。');
-  const [inputs, read] = await Promise.all([loadFieldInputs(),loadReading()]);
+  const [inputs, read] = await Promise.all([loadField171(),loadReading()]);
   for (const file of files) {
     const report = JSON.parse(await readFile(path.resolve(file),'utf8'));
     const audit = await auditFieldRun(report, inputs);

@@ -5,6 +5,7 @@ from copy import deepcopy
 from hashlib import sha256
 from importlib.util import module_from_spec, spec_from_file_location
 import json
+import sys
 from pathlib import Path
 import xml.etree.ElementTree as ET
 from zipfile import ZipFile
@@ -13,6 +14,7 @@ root = Path(__file__).resolve().parents[1]
 folder = root / 'examples' / 'uno-rev3'
 spec = spec_from_file_location('field_boards', Path(__file__).with_name('field-boards.py'))
 eagle = module_from_spec(spec)
+sys.dont_write_bytecode = True
 spec.loader.exec_module(eagle)
 archive = folder / 'A000066-cad-files.zip'
 schematic = 'A000066-cad-files/UNO-TH_Rev3e.sch'

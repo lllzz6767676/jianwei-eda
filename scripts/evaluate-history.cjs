@@ -174,4 +174,4 @@ async function loadFrozenEvidenceHelper() {
     dependencies: [...files].sort(([a], [b]) => a.localeCompare(b, 'en')).map(([file, sha256]) => ({ file, sha256 })) };
 }
 
-module.exports = { loadHistoricalInputs, loadCrossProjectBaseline, loadCrossProjectConnectivity, loadFrozenEvidenceHelper };
+module.exports = { loadHistoricalInputs, loadCrossProjectBaseline, loadCrossProjectConnectivity, loadFrozenEvidenceHelper, fileReader, archivedModule };

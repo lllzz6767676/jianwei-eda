@@ -16,7 +16,7 @@ type ConnectedPin = { net: Net; endpoint: Endpoint };
 
 const partPatterns: [PartKind, RegExp][] = [
   ['tvs', /\bTVS\b|瞬态(?:电压)?抑制|transient.voltage.suppressor|静电保护二极管|ESD protection diode/i],
-  ['fuse', /\b(?:fuse|polyfuse)\b|保险丝|熔断器|自恢复保险/i],
+  ['fuse', /\b(?:fuse|polyfuse|PPTC)\b|\bMF-MSMF\d|保险丝|熔断器|自恢复保险/i],
   ['usb', /\btype[-_ ]?c\b|\b(?:micro|mini)[-_ ]usb\b|\busb[-_ ](?:a|b|connector|receptacle)\b|USB接口/i],
   ['switch', /(?:tactile|push[ -]?button|\bswitch\b|SPST[- ]NO|按钮|按键|开关|^TS[-_]\d)/i],
   ['led', /(?:\bled\b|light emitting diode|发光二极管|^NCD0603)/i],
