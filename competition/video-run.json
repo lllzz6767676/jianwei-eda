@@ -1,0 +1,108 @@
+{
+  "release": "1.3.1",
+  "apiHost": "api.siliconflow.cn",
+  "scope": "component:R14",
+  "netlist": "tests/fixtures/host-netlist.json",
+  "contextSha256": "f8e652705019b83749217fde03a636b6d4a69946194dde6172305d1d4a07ea3e",
+  "question": "这颗电阻在当前原理图中接哪一路电源或信号，跟哪盏灯配合，它有什么作用？如果完全用不到这项指示功能，电阻和灯可以怎么装？",
+  "htmlSha256": "3afc5e54fd5a12a2a427acbe1909011773d43bd7300abd13769cd4b6f1ee5836",
+  "videoSha256": "2a28e6800c19e31d6597c6586a3421fe2ae3c4cb3b1aa3dae47c7775ba16f0ee",
+  "rewiredReplay": {
+    "report": "cloud-runs/glm5_3-flash.json",
+    "sha256": "3125e5a64ab32f25aaa7d5936beea3d7fbc8086a3bb0286712c38d50593959fe"
+  },
+  "answers": [
+    {
+      "httpStatus": 200,
+      "returnedModel": "zai-org/GLM-5.3-Flash",
+      "answer": "R14（1kΩ）不是接电源，而是接信号：它的 R14.2 脚在 N2 PC13 上，与 U1.2(PC13-TAMPER-RTC) 和排针 J1.19 直连；R14.1 脚在 N1 $1N1788 上接 LED1.2(A)，LED1.1(K) 则在 N3 GND 接地。所以 R14 是 PC13 驱动指示灯 LED1 的限流电阻：PC13 输出高电平时，电流从 U1.2 引脚经 1kΩ 电阻流入 LED1 正极、从负极流到 GND，把电流限制在 (3.3V−LED压降)/1kΩ 约 1mA 量级，保护电流能力较弱的 PC13 和 LED 本身。它配合的灯只有 LED1 这一颗。若完全不需要指示功能，R14 和 LED1 都可不焊：N1 $1N1788 悬空无影响，PC13 仍经 N2 直连 J1.19 可作其他用途；但只省 LED1 留 R14 没有意义，只省 R14 留 LED1 会让 LED 失去限流，不建议。",
+      "citations": [
+        "N1",
+        "N2",
+        "N3"
+      ],
+      "warnings": [],
+      "responseCreated": 1796893999,
+      "durationMs": 63926,
+      "attempts": [
+        {
+          "attempt": 1,
+          "querySha256": "1112eb829914983a01903946aef9ff125a62cd3b743f8dd77ed9fb4057f34af0",
+          "responseId": "01a25f3a4e66c2a9be476e3dab02b200",
+          "reportedModel": "zai-org/GLM-5.3-Flash",
+          "finishReason": "stop",
+          "issue": "模型返回的结论或引用格式有误。",
+          "usage": {
+            "prompt_tokens": 743,
+            "completion_tokens": 699,
+            "total_tokens": 1442,
+            "completion_tokens_details": {
+              "reasoning_tokens": 418
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 743
+          }
+        },
+        {
+          "attempt": 2,
+          "querySha256": "8b261b60b6a1f93a722d97f48c5af32af44ba1e8afb581dfa7f2661738959634",
+          "responseId": "01a25f3a8234ae2698715368566c06d9",
+          "reportedModel": "zai-org/GLM-5.3-Flash",
+          "finishReason": "stop",
+          "usage": {
+            "prompt_tokens": 768,
+            "completion_tokens": 1366,
+            "total_tokens": 2134,
+            "completion_tokens_details": {
+              "reasoning_tokens": 1073
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 768
+          }
+        }
+      ]
+    },
+    {
+      "httpStatus": 200,
+      "returnedModel": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "answer": "R14 接在 PC13 信号与 LED1 之间：R14.2 连 N2(PC13)，R14.1 连 N1($1N1788)，N1 再连 LED1.2(A)，LED1.1(K) 接 N3(GND)。所以它配合 LED1 做 PC13 指示，R14 是限流电阻，防止 LED 电流过大。若完全不用这项指示功能，R14 和 LED1 都可以留空不装；但注意 N2 仍连到 J1.19 和 U1.2(PC13)，PC13 信号本身仍存在，只是不再驱动这盏灯。",
+      "citations": [
+        "N1",
+        "N2",
+        "N3"
+      ],
+      "warnings": [],
+      "responseCreated": 1796894082,
+      "durationMs": 2974,
+      "attempts": [
+        {
+          "attempt": 1,
+          "querySha256": "1112eb829914983a01903946aef9ff125a62cd3b743f8dd77ed9fb4057f34af0",
+          "responseId": "01a25f3bc4217faf2f46875d3f62fe57",
+          "reportedModel": "deepseek-ai/DeepSeek-V4.1-Flash",
+          "finishReason": "stop",
+          "usage": {
+            "prompt_tokens": 719,
+            "completion_tokens": 173,
+            "total_tokens": 892,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 719
+          }
+        }
+      ]
+    }
+  ],
+  "pairingFailureHttpStatus": 401
+}
