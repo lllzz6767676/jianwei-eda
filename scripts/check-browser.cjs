@@ -6,9 +6,12 @@ const os = require('node:os');
 const { setTimeout: delay } = require('node:timers/promises');
 const { pathToFileURL } = require('node:url');
 
-const file = path.resolve(process.argv[2] || 'build/dist/STM32-原理图点读.html');
+const args = process.argv.slice(2);
+const requireRecords = args.includes('--require-records');
+const [htmlPath, screenshotsPath] = args.filter(arg => arg !== '--require-records');
+const file = path.resolve(htmlPath || 'build/dist/STM32-原理图点读.html');
 const fileUrl = pathToFileURL(file).href;
-const screenshotDir = process.argv[3] && path.resolve(process.argv[3]);
+const screenshotDir = screenshotsPath && path.resolve(screenshotsPath);
 const browserExe = process.env.READER_BROWSER || path.join(process.env['ProgramFiles(x86)'] || 'C:/Program Files (x86)', 'Microsoft/Edge/Application/msedge.exe');
 const checkAll = process.env.SCHEMATIC_SMOKE_ALL !== '0';
 const query = { canvas: '#schematic', picker: '#object-picker', mode: '#mode button[data-mode]',
@@ -70,6 +73,144 @@ async function startEdge() {
     return result.value;
   };
   return { info, cdp, evaluate };
+}
+
+async function verifyRecorded({ evaluate, card, byRef, byName, clickButton, clickHotspot, press }) {
+  const { loadEvaluationInputs } = require('./evaluate.cjs');
+  const { loadRuns, latestPerModel } = require('./matrix.cjs');
+  const { reviewFor } = require('./review.cjs');
+  const core = await require('./model.cjs').loadCore();
+  const inputs = await loadEvaluationInputs(core);
+  const reports = latestPerModel(await loadRuns('cloud-runs', inputs)).map(({ run }) => run);
+  const counts = { models: reports.length, cases: 0, verbatimAnswers: 0, citationLists: 0, localFindingCases: 0, reviewedReplies: 0 };
+  const embedded = await evaluate(() => JSON.parse(document.querySelector('#board-data').textContent).recorded);
+  assert(Array.isArray(embedded), 'HTML is missing the embedded cloud records field');
+  if (requireRecords) assert(reports.length, 'release smoke test requires current cloud evaluation reports');
+  if (!reports.length) {
+    assert.deepEqual(embedded, [], 'source-only builds must not embed unrelated cloud reports');
+    assert.equal(await evaluate(() => document.querySelector('#recorded').hidden), true);
+    return counts;
+  }
+
+  const scenarios = inputs.scenarios.map(({ scenario }) => scenario.id);
+  assert.deepEqual(embedded.map(item => item.id), scenarios);
+  assert.deepEqual(await evaluate(() => [...document.querySelector('#recorded-case').options].map(option => option.value)), scenarios);
+  const selectCase = async id => {
+    await evaluate(() => document.querySelector('#recorded-case').focus());
+    await press('Home', 36);
+    for (let index = 0; index < scenarios.indexOf(id); index++) await press('ArrowDown', 40);
+  };
+  const openCase = async id => {
+    if (id === 'indicator') {
+      // Leave the initial R14 selection so a real click must restore the original case.
+      await clickHotspot(byRef.get('R13'), /^R13\b/);
+      await clickHotspot(byRef.get('R14'), /^R14\b/);
+    } else if (id === 'reset') {
+      await clickHotspot(byName.get('NRST'), /NRST/, { preference: 'label' });
+    } else if (id === 'supply') {
+      await clickHotspot(byRef.get('C6'), /^C6\b/);
+    } else {
+      if (id === 'rewired-indicator') {
+        await clickHotspot(byRef.get('R14'), /^R14\b/);
+        assert.equal(await evaluate(() => document.querySelector('#recorded-case').value), 'indicator');
+      }
+      await selectCase(id);
+    }
+    await until(() => evaluate(id => document.querySelector('#recorded-case').value === id, id), 'cloud case ' + id);
+  };
+  const pinPairs = {
+    indicator: [['PC13', 'R14.2', 'U1.2'], ['$1N1788', 'R14.1', 'LED1.2']],
+    reset: [['NRST', 'SW1.2', 'U1.7']],
+    supply: [['GND', 'C6.1'], ['3V3', 'C6.2']],
+    'rewired-indicator': [['3V3', 'R14.2'], ['$1N1788', 'R14.1', 'LED1.2']],
+  };
+  const reviewedExamples = new Map([
+    ['zai-org/GLM-5.3-Flash', 'rewired-indicator'], ['XingChenAGI/Xing4.1-Preview', 'board'],
+  ]);
+
+  await clickButton('#recorded > summary');
+  assert.equal(await evaluate(() => document.querySelector('#recorded').open), true);
+  for (const [index, { scenario, context }] of inputs.scenarios.entries()) {
+    const { id, question } = scenario;
+    const item = embedded[index];
+    const findings = core.circuitFindings(context);
+    assert.deepEqual(item.change, scenario.change, id + ' copy scope');
+    assert.deepEqual(item.nets, context.nets, id + ' recorded net context');
+    for (const [net, ...pins] of pinPairs[id] ?? []) {
+      assert(item.nets.some(({ line }) => line.split(' ')[0] === net && pins.every(pin => line.includes(pin))), id + ' pins for ' + net);
+    }
+    if (id === 'rewired-indicator') {
+      assert(!item.nets.some(({ line }) => line.startsWith('PC13 ') && line.includes('R14.2')), 'the changed R14 pin must only use 3V3');
+    }
+    await openCase(id);
+    const visible = await evaluate(() => ({
+      scope: document.querySelector('#recorded-scope').innerText,
+      question: document.querySelector('#recorded-question').innerText,
+      models: [...document.querySelectorAll('#recorded-replies > details > summary')].map(row => row.innerText),
+      findings: [...document.querySelectorAll('#recorded-findings p')].map(row => row.innerText),
+      findingsHidden: document.querySelector('#recorded-findings').hidden,
+    }));
+    assert.equal(visible.question, question, id + ' question');
+    assert.deepEqual(visible.models, reports.map(run => run.model), id + ' model options');
+    assert.deepEqual(visible.findings, findings, id + ' local circuit findings');
+    assert.equal(visible.findingsHidden, !findings.length, id + ' local findings visibility');
+    if (findings.length) counts.localFindingCases++;
+    if (id === 'rewired-indicator') {
+      assert.match(visible.scope, /改接副本.*R14\.2.*PC13.*3V3.*图纸.*原图/);
+      assert.match((await card()).text, /PC13/, 'the drawn R14 is still the original');
+    } else {
+      assert.match(visible.scope, /STM32 原图/);
+      assert.doesNotMatch(visible.scope, /改接副本/);
+    }
+    for (const [modelIndex, run] of reports.entries()) {
+      const expected = run.cases[index];
+      const expectedReview = reviewFor(run.model, expected);
+      if (requireRecords && reviewedExamples.get(run.model) === id) {
+        assert(expectedReview, run.model + ' is missing the signed human review for ' + id);
+      }
+      const selector = '#recorded-replies > details:nth-child(' + (modelIndex + 1) + ')';
+      const isOpen = selector => evaluate(selector => document.querySelector(selector)?.open === true, selector);
+      if (!await isOpen(selector)) await clickButton(selector + ' > summary');
+      assert(await isOpen(selector), run.model + ' reply opens for ' + id);
+      const rendered = await evaluate(selector => {
+        const row = document.querySelector(selector);
+        const answer = row.querySelector(':scope > p:last-of-type');
+        const review = row.querySelector('.record-review');
+        return { answer: answer.textContent, shown: answer.getClientRects().length > 0,
+          warnings: [...row.querySelectorAll(':scope > .ask-warning')].map(p => p.textContent),
+          review: review && { verdict: review.dataset.verdict, note: review.querySelector('p').textContent } };
+      }, selector);
+      assert(rendered.shown, run.model + ' reply visible for ' + id);
+      assert.equal(rendered.answer, expected.answer || '未取得可核对的回答。' + (expected.error || ''), run.model + ' verbatim reply for ' + id);
+      assert.deepEqual(rendered.warnings, expected.warnings || [], run.model + ' warnings for ' + id);
+      assert.deepEqual(rendered.review, expectedReview ?? null, run.model + ' human review for ' + id);
+      if (expectedReview) {
+        for (const changed of [
+          { answer: expected.answer + '\n。' }, { contextSha256: 'changed' }, { citations: [...expected.citations, 'N0'] },
+        ]) {
+          assert.equal(reviewFor(run.model, { ...expected, ...changed }), undefined, run.model + ' review must match the exact response and pin context');
+        }
+        counts.reviewedReplies++;
+      }
+      if (expected.answer) counts.verbatimAnswers++;
+
+      const cited = context.nets.filter(net => (expected.citations || []).includes(net.id));
+      const evidenceSelector = selector + ' > details.evidence';
+      if (cited.length) {
+        await clickButton(evidenceSelector + ' > summary');
+        assert(await isOpen(evidenceSelector), run.model + ' evidence opens for ' + id);
+        counts.citationLists++;
+      }
+      const evidence = await evaluate(selector => [...document.querySelectorAll(selector + ' li')].map(row => row.innerText), evidenceSelector);
+      assert.deepEqual(evidence, cited.map(net => net.id + '　' + net.line), run.model + ' wire and pin citations for ' + id);
+    }
+    counts.cases++;
+  }
+  if (requireRecords) {
+    assert(counts.verbatimAnswers, 'release smoke test requires at least one captured model answer');
+    assert(counts.citationLists, 'release smoke test requires at least one verifiable pin citation');
+  }
+  return counts;
 }
 
 async function main() {
@@ -248,6 +389,7 @@ async function main() {
   }
   await clickHotspot(byRef.get('R14'), /^R14\b/);
   await capture('schematic-share-desktop.png');
+  const cloudRecords = await verifyRecorded({ evaluate, card, byRef, byName, clickButton, clickHotspot, press });
 
   await cdp('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
   await cdp('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 1 });
@@ -270,8 +412,14 @@ async function main() {
   await clickHotspot(byRef.get('R14'), /^R14\b/, { touch: true });
 
   // Exercise the paid-API controls without making a billable request. The model protocol tests run separately.
+  await clickButton('#ask details > summary', true);
+  await until(() => evaluate(() => document.querySelector('#ask details').open), 'mobile model analysis panel');
   const comparison = await evaluate(async () => {
-    const form = document.querySelector('#ask form');
+    const widget = document.querySelector('#ask');
+    const form = widget.querySelector('form');
+    const status = widget.querySelector('.ask-status');
+    const answer = widget.querySelector('.ask-answer');
+    const evidence = widget.querySelector('.ask-evidence');
     const named = key => form.elements.namedItem(key);
     const calls = [];
     const realFetch = window.fetch;
@@ -283,7 +431,6 @@ async function main() {
       return Response.json({ model: payload.model, answer: payload.model + ' 的独立模拟回复', citations: ['N1'] });
     };
     try {
-      document.querySelector('#ask details').open = true;
       named('pair').value = 'test-pair';
       named('load').click();
       for (let i = 0; i < 50 && named('primary').disabled; i++) await new Promise(resolve => setTimeout(resolve, 10));
@@ -291,13 +438,15 @@ async function main() {
       named('second').dispatchEvent(new Event('change'));
       named('question').value = '这颗电阻接到哪里？';
       form.requestSubmit();
-      for (let i = 0; i < 50 && !document.querySelector('.ask-status').textContent.includes('共同引用'); i++) await new Promise(resolve => setTimeout(resolve, 10));
-      const outputs = document.querySelector('.ask-answer').textContent;
-      const common = document.querySelector('.ask-status').textContent;
-      const destination = document.querySelector('.ask-destination').textContent;
+      for (let i = 0; i < 50 && !status.textContent.includes('共同引用'); i++) await new Promise(resolve => setTimeout(resolve, 10));
+      const outputs = answer.textContent;
+      const common = status.textContent;
+      const destination = widget.querySelector('.ask-destination').textContent;
+      const localFindings = evidence.hidden ? '' : evidence.innerText;
       named('scope').value = 'board';
       named('scope').dispatchEvent(new Event('change'));
-      return { calls, outputs, common, destination, clearedAfterSwitch: !document.querySelector('.ask-answer').textContent };
+      return { calls, outputs, common, destination, localFindings,
+        clearedAfterSwitch: !answer.textContent && evidence.hidden && !evidence.querySelector('li') };
     } finally { window.fetch = realFetch; }
   });
   const { loadCore, readCircuit } = require('./model.cjs');
@@ -310,6 +459,8 @@ async function main() {
   assert.match(comparison.outputs, /first 的独立模拟回复.*second 的独立模拟回复/s);
   assert.match(comparison.common, /共同引用 N1/);
   assert.match(comparison.destination, /test\.invalid/);
+  assert.match(comparison.localFindings, /PC13.*R14.*\$1N1788.*LED1.*GND/);
+  assert.match(comparison.localFindings, /留空.*支路就断开/);
   assert.ok(comparison.clearedAfterSwitch);
 
   assert.deepEqual(errors, [], 'page runtime exceptions');
@@ -319,7 +470,7 @@ async function main() {
     browser: info.Browser, offline: true, desktop: 'physical rect/line click', keyboard: 'native select ArrowUp',
     componentChoices: byRef.size, netChoices: fixture.nets.length, componentHotspots: wiring.keys.filter(key => key.startsWith('component:')).length,
     paperLandmarks: landmarkResults.length, netHotspots: wiring.keys.filter(key => key.startsWith('net:')).length, resetHit, allComponentAndNetHotspotsClicked: checkAll,
-    mobile, comparisonWithSimulatedResponses: true, independentResources: dependentFiles.length, runtimeErrors: errors.length, screenshotDir,
+    mobile, cloudRecords, comparisonWithSimulatedResponses: true, independentResources: dependentFiles.length, runtimeErrors: errors.length, screenshotDir,
   }, null, 2));
 }
 
