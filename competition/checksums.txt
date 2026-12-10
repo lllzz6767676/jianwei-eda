@@ -1,5 +1,5 @@
 ce086b8d8c724d42523be38beb8fbf09d9fc1a110b4ed2c5b627dad376075f9f  build/dist/schematic-reader_v1.3.1.eext
-3afc5e54fd5a12a2a427acbe1909011773d43bd7300abd13769cd4b6f1ee5836  build/dist/STM32-原理图点读.html
+86f5cdb408c4338fbef411c45e2fc96518699b2a4a941adc7d44978e1b8dfa67  build/dist/STM32-原理图点读.html
 2a28e6800c19e31d6597c6586a3421fe2ae3c4cb3b1aa3dae47c7775ba16f0ee  competition/原理图点读-演示.mp4
 c6c368157ad0a7da003042523fe3f3f887eb07f386c5583f563ed445d35581e9  sample/cli-converted/stm32/stm32.eprj3
 c6ec380f40e6bca98ad3c984f1a36093bcb3991e2f1e94d68fbab60b0e605497  tests/fixtures/host-netlist.json

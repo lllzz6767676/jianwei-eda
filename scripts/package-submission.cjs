@@ -1,4 +1,5 @@
 const { execFileSync } = require('node:child_process');
+const { createHash } = require('node:crypto');
 const { mkdtemp, mkdir, readFile, rename, rm, rmdir, writeFile } = require('node:fs/promises');
 const os = require('node:os');
 const path = require('node:path');
@@ -19,6 +20,14 @@ async function main() {
     git(['archive', '--format=zip', '--prefix=' + title + '/', '--output', source, commit]);
     git(['bundle', 'create', bundle, 'HEAD', ...(branch ? ['refs/heads/' + branch] : [])]);
     const archive = await JSZip.loadAsync(await readFile(source), {checkCRC32: true});
+    const checksums = await archive.file(title + '/competition/checksums.txt').async('string');
+    for (const row of checksums.trim().split(/\r?\n/)) {
+      const [expected, name] = row.split('  ');
+      const entry = archive.file(title + '/' + name);
+      if (!entry || createHash('sha256').update(await entry.async('nodebuffer')).digest('hex') !== expected) {
+        throw new Error('参赛包文件未通过 SHA-256 校验 · ' + name);
+      }
+    }
     const date = new Date(git(['show', '-s', '--format=%cI', commit]));
     archive.file(title + '/项目开发历史.bundle', await readFile(bundle), {date, createFolders: false});
     await mkdir(path.dirname(target), {recursive: true});
