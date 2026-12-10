@@ -6,7 +6,7 @@
 
 **先试用**　打开装配取舍示例，选「仅离线点读」，点状态灯旁的 R2。选「需要这项功能」，R2 和 D1 都应保留。换成「接受失去这项功能」，分别确认调试和生产验收都用不到这盏灯，两者就会列为省装候选。再点同为 1 kΩ 的 R8，它接到扩展口，外接设备的用途还要确认。整个过程可以断网操作。
 
-[三张真实原理图点读与双模型对照](build/dist/见微-三张真实板点读.html) · [安装 v1.7.1 扩展](build/dist/schematic-reader_v1.7.1.eext) · [装配取舍示例](build/dist/见微-装配取舍示例.html) · [观看演示](competition/见微-装配取舍演示.mp4) · [整板点读](build/dist/见微-原理图点读示例.html) · [目标验收表](competition/acceptance.md)
+[三张真实原理图点读与双模型对照](build/dist/见微-三张真实板点读.html) · [安装 v1.7.1 扩展](build/dist/schematic-reader_v1.7.1.eext) · [装配取舍示例](build/dist/见微-装配取舍示例.html) · [观看改线实录](competition/见微-改一脚再点读.mp4) · [整板点读](build/dist/见微-原理图点读示例.html) · [目标验收表](competition/acceptance.md)
 
 **试试只改一个焊盘。** 打开三张真实板点读文件，选「仅离线点读」。Pro Micro 原图上的 R6 由主控 PD5 拉低来点亮发送灯。切到 R6.1 改接地的副本，它变成了上电就亮的灯。在「详细复核」里可以看两款模型各自说了什么、引用了哪些脚。温度传感器与差分接口板各有一组类似对照。[三块板的装配判断与手算依据](competition/field-circuits.md) · [模型实测与复跑方法](competition/field-results.md)
 
