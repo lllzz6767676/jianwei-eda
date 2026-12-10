@@ -1,6 +1,7 @@
 """Check an archived Ollama manifest or restore its immutable blobs into a dedicated cache."""
 import argparse
 import hashlib
+from http.client import HTTPException
 import json
 from pathlib import Path
 import re
@@ -22,7 +23,7 @@ def fingerprint(file):
     return h.hexdigest()
 
 
-def fetch_blob(cache, name, layer):
+def fetch_blob(cache, base, layer):
     match = DIGEST.fullmatch(layer["digest"])
     if not match or not isinstance(layer["size"], int) or layer["size"] <= 0:
         raise ValueError("模型层元数据无效")
@@ -33,7 +34,7 @@ def fetch_blob(cache, name, layer):
             raise ValueError("已有缓存与记录不符，请选一个独立缓存目录")
         return
     dest.parent.mkdir(parents=True, exist_ok=True)
-    url = f"https://registry.ollama.ai/v2/library/{name}/blobs/sha256:{checksum}"
+    url = f"{base}/blobs/sha256:{checksum}"
     with NamedTemporaryFile(dir=dest.parent, suffix=".part", delete=False) as temp:
         partial = Path(temp.name)
     try:
@@ -54,7 +55,7 @@ def fetch_blob(cache, name, layer):
                 if partial.stat().st_size != end + 1:
                     raise OSError("模型分段不完整")
                 failures = 0
-            except (OSError, EOFError) as exc:
+            except (OSError, EOFError, HTTPException) as exc:
                 failures += 1
                 if failures == 4:
                     raise RuntimeError("模型下载中断，请检查与官方仓库的连接") from exc
@@ -73,7 +74,8 @@ def main():
     args = parser.parse_args()
     report = json.loads(args.report.read_text(encoding="utf-8"))
     digest = report.get("digest", "")
-    model = re.fullmatch(r"([a-z0-9][a-z0-9._-]*):([a-z0-9][a-z0-9._-]*)", report["model"])
+    part = r"([A-Za-z0-9][A-Za-z0-9._-]*)"
+    model = re.fullmatch(r"(?:(hf\.co)/" + part + r"/)?" + part + ":" + part, report["model"])
     if not re.fullmatch(r"[0-9a-f]{64}", digest) or not model or report.get("protocol") != "ollama":
         parser.error("需要一条带完整权重摘要的 Ollama 运行记录")
     raw = (ROOT / "competition" / "manifests" / (digest + ".json")).read_bytes()
@@ -84,13 +86,16 @@ def main():
     print(report["model"], digest, sum(layer["size"] for layer in layers), "bytes")
     if not args.cache:
         return
-    name, tag = model.groups()
+    registry, namespace, name, tag = model.groups()
+    registry = registry or "registry.ollama.ai"
+    namespace = namespace or "library"
+    base = f"https://{registry}/v2/{namespace}/{name}"
     cache = args.cache.resolve()
-    dest = cache / "manifests" / "registry.ollama.ai" / "library" / name / tag
+    dest = cache / "manifests" / registry / namespace / name / tag
     if dest.exists() and dest.read_bytes() != raw:
         raise ValueError("缓存中已有同名的其他版本，请选择新的目录")
     for layer in layers:
-        fetch_blob(cache, name, layer)
+        fetch_blob(cache, base, layer)
     dest.parent.mkdir(parents=True, exist_ok=True)
     with NamedTemporaryFile(dir=dest.parent, delete=False) as temp:
         temp.write(raw)

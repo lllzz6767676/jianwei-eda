@@ -1,0 +1,115 @@
+{
+  "schema": 1,
+  "release": "1.2.0",
+  "implementationSha256": "a66b568c4dcb733a5369f461b4ea0ceba0336a9ca6a21f643eb57f3ee6e7627c",
+  "suiteSha256": "c55056ce894bbd8723d8be5e1f1fc9c0df43f59092a2b1d44d1d753e797efbb8",
+  "netlistSha256": "c6ec380f40e6bca98ad3c984f1a36093bcb3991e2f1e94d68fbab60b0e605497",
+  "startedAt": "2026-12-10T07:35:14.580Z",
+  "provider": "ollama",
+  "protocol": "ollama",
+  "vendor": "Hugging Face",
+  "model": "hf.co/ggml-org/SmolLM3-3B-GGUF:Q4_K_M",
+  "modelName": "hf.co/ggml-org/SmolLM3-3B-GGUF:Q4_K_M",
+  "revision": "b7acdbb8739fbf72cd5d7e1685d3dd584ba1e896f06cf828bac5e0f90fc121b7",
+  "digest": "b7acdbb8739fbf72cd5d7e1685d3dd584ba1e896f06cf828bac5e0f90fc121b7",
+  "runtime": "Ollama 0.40.21",
+  "parameters": "3.08B",
+  "quantization": "Q4_K_M",
+  "cases": [
+    {
+      "id": "indicator",
+      "select": "component:R14",
+      "question": "如果产品上用不到这盏小灯，这颗电阻也可以空着不焊吗？",
+      "expected": "FIT",
+      "contains": [
+        "LED1",
+        "R14",
+        "一起留空",
+        "PC13"
+      ],
+      "promptSha256": "198ff571f150aa8834f4f47e6b2e9dda9e99cf6416dacf1524ec3761ad4ad0d6",
+      "topic": "FIT",
+      "model": "hf.co/ggml-org/SmolLM3-3B-GGUF:Q4_K_M",
+      "reportedModel": "hf.co/ggml-org/SmolLM3-3B-GGUF:Q4_K_M",
+      "durationMs": 9272,
+      "answer": {
+        "heading": "装配取舍",
+        "text": "程序通过 PC13 让 LED1 亮或灭。R14 让流过灯的电流别太大。要用这盏灯，就把电阻也装上。如果调试和使用都用不到这盏灯，可把 LED1 和 R14 一起留空。",
+        "evidence": [
+          "R14 · 1 ↔ LED1 · 2/A（$1N1788）",
+          "R14 · 2 ↔ U1 · 2/PC13-TAMPER-RTC ↔ J1 · 19（PC13）",
+          "LED1 · 1/K ↔ USB1 · 1/GND ↔ USB1 · 12/GND（GND）"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "id": "reset",
+      "select": "net:NRST",
+      "question": "复位按钮和芯片分别是第几脚接到这根线上？",
+      "expected": "PINS",
+      "contains": [
+        "SW1 · 2",
+        "U1 · 7/NRST",
+        "R15 · 1",
+        "C5 · 2"
+      ],
+      "promptSha256": "1a2af7830f5142c83409425862df777a6540c2678c4e3562290a91bc7771510e",
+      "topic": "PINS",
+      "model": "hf.co/ggml-org/SmolLM3-3B-GGUF:Q4_K_M",
+      "reportedModel": "hf.co/ggml-org/SmolLM3-3B-GGUF:Q4_K_M",
+      "durationMs": 14342,
+      "answer": {
+        "heading": "实际接线",
+        "text": "图中共有 5 个引脚记录。",
+        "evidence": [
+          "SW1 · 2",
+          "R15 · 1",
+          "C5 · 2",
+          "U1 · 7/NRST",
+          "J1 · 4"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "id": "supply",
+      "select": "component:C6",
+      "question": "这颗电容是怎样帮助芯片稳定供电的？",
+      "expected": "FUNCTION",
+      "contains": [
+        "3V3",
+        "GND",
+        "U1",
+        "旁路"
+      ],
+      "promptSha256": "a3d90d7d68399fbb4b4281048c22196286c804461199ea77365ec9cdaae6d14d",
+      "topic": "FUNCTION",
+      "model": "hf.co/ggml-org/SmolLM3-3B-GGUF:Q4_K_M",
+      "reportedModel": "hf.co/ggml-org/SmolLM3-3B-GGUF:Q4_K_M",
+      "durationMs": 21603,
+      "answer": {
+        "heading": "工作原理",
+        "text": "该电容跨接 3V3 和 GND，为本电源网提供旁路，有助于降低电压扰动。同网供电端包括 U1 · 9/VDDA。",
+        "evidence": [
+          "C6 · 1 ↔ USB1 · 1/GND ↔ USB1 · 12/GND（GND）",
+          "C6 · 2 ↔ U1 · 9/VDDA ↔ R13 · 2（3V3）"
+        ]
+      },
+      "pass": true
+    }
+  ],
+  "command": [
+    "node",
+    "scripts/model.cjs",
+    "verify",
+    "--provider",
+    "ollama",
+    "--model",
+    "hf.co/ggml-org/SmolLM3-3B-GGUF:Q4_K_M",
+    "--vendor",
+    "Hugging Face"
+  ],
+  "finishedAt": "2026-12-10T07:35:59.866Z",
+  "pass": true
+}

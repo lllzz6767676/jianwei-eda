@@ -1,10 +1,14 @@
 # 原理图点读
 
-嘉立创 EDA 专业版扩展。点选原理图上的元件、位号或网络标签，即可查看该对象在当前设计中的作用、连接证据及元件的立创商城报价。讲解基于工程网表，在本地生成。
+嘉立创 EDA 专业版扩展。第一次装板的人可以点一个元件，看看它有什么用、能不能少焊。熟悉电路的人可以直接查这颗器件接到哪个引脚、判断依据是什么。比如 STM32 样板上的 R13 和 R14 都是 1 kΩ，一颗管电源灯，一颗管程序控制的灯。换选元件就能看到两条不同的支路。
+
+**工具生态赛道 · #嘉立创EDA AI生态热身赛**
+
+[打开可转发的离线 HTML](build/dist/STM32-原理图点读.html) · [安装 EDA 扩展](build/dist/schematic-reader_v1.2.0.eext) · [观看中文演示](competition/原理图点读-演示.mp4) · [模型实测记录](competition/compatibility.md) · [目标验收表](competition/acceptance.md)
 
 ## 安装与点读
 
-1. 下载或打开 [原理图点读 v1.1.1](build/dist/schematic-reader_v1.1.1.eext)。在嘉立创 EDA 专业版中，选择 **高级 → 扩展管理器 → 导入**，导入 `.eext`，并在「已安装」确认已启用。
+1. 在嘉立创 EDA 专业版中，选择 **高级 → 扩展管理器 → 导入**，导入上方 v1.2.0 的 `.eext`，并在「已安装」确认已启用。
 2. 选择 **文件 → 打开工程**，打开 [STM32 文件夹工程](sample/cli-converted/stm32/stm32.eprj3)。保留 `stm32` 文件夹中的配套文件，然后在工程树双击原理图图页 **P1**。 [第三方原始工程](upstream/Hardware/ProPrj_stm32_2025-12-13.epro)
 3. 在原理图顶部菜单或 **高级 → 原理图点读** 中选择 **开启点读**。单击 R13 或 R14 的本体或位号，再单击 NRST 或 PA13/SWDIO 标签。入门模式可展开「对照图上的接线」查看说明用到的引脚。工程师模式可展开「连接依据」或「完整端点」。
 4. 可随时切换 **工程师、入门、双版同显**。切换后保留当前对象，扩展会保存阅读偏好。用窗口关闭按钮或扩展菜单 **关闭点读** 结束监听。
@@ -14,6 +18,39 @@
 供电、复位、时钟和调试部分参考了立创开发板的中文入门教学及 ST 的 STM32F10xxx 硬件指南。插件根据当前工程的接线生成具体说明。[立创开发板《单片机是什么》](https://openkits-wiki.easyeda.com/zh-hans/fdb/basic/mcu-introduction.html) · [ST《STM32F10xxx 硬件开发指南》](https://shequ.stmicroelectronics.cn/thread-620346-1-1.html)
 
 价格显示在扩展界面中，紧跟位号和型号或参数。已实测的 V4.1.128 使用可拖动的 EDA 扩展窗口。该版本的公开 SDK 提供按视口定位的窗口，画布上的器件锚点、随缩放移动和图纸以外的临时价格标记缺少可用接口。支持面板接口的版本会优先尝试右侧面板。点读期间仅调用原理图读取接口。 [官方扩展安装](https://prodocs.lceda.cn/cn/api/user-guide/using-extension.html) · [内联窗口 API](https://prodocs.lceda.cn/cn/api/reference/pro-api.sys_iframe.html)
+
+## 用自己的话查当前对象
+
+点读卡、网表解释和离线 HTML 都可以直接使用。Windows 上装好 Node.js 22 或更新版本和 Ollama 后，可双击 [启动本机问答](启动本机问答.cmd)，窗口会显示配对码。首次使用默认的 Qwen 会下载约 1 GB 权重。也可以在项目目录使用下列命令。[Ollama 下载](https://ollama.com/download)
+
+```powershell
+npm ci
+ollama pull qwen2.5:1.5b
+npm run ai -- serve --provider ollama --model qwen2.5:1.5b
+```
+
+在同一台电脑上打开点读卡，展开 **问当前元件或线路**，填入终端所示配对码和问题。使用 EDA 时，在 **高级 → 扩展管理器 → 已安装 → 原理图点读 → 配置** 勾选 **允许外部交互**。关掉服务后配对码失效。收件人双击 HTML 仍可在离线状态下自主点图。
+
+模型只收到问题文字、对象类型和从问题提取的中英术语提示。它选择装配、接线、原理、报价或资料不足这五类中的一类。界面从当前点读卡取出对应原文及证据。问法有歧义时可换一种说法，或直接展开卡上的接线。工程网表、报价单和模型 API 密钥均留在各自的本机进程中。用户主动写进问题的文字会发给所选模型。
+
+[云端、自建和本地模型配置](competition/models.md) · [逐模型实测结果与完整记录](competition/compatibility.md)
+
+## 三个可直接复现的案例
+
+在项目目录运行 `npm ci`，再运行下表中的命令。以下案例读取同一份从真实 EDA 宿主导出的 STM32 网表。可以先离线核对答案，然后使用模型复跑相同的三个问题。
+
+| 场景 | 离线运行命令 | 预期可核验结果 |
+| --- | --- | --- |
+| 产品用不到 PC13 指示灯，R14 能否留空？ | `npm run examples -- indicator` | 需要指示灯时保留限流电阻。用不到灯时，LED1 和 R14 可以一起留空。网表能追到 PC13。 |
+| 复位线连到按钮和芯片的哪一脚？ | `npm run examples -- reset` | NRST 有 5 个端点，列出 SW1 的 2 脚、U1 的 7 脚、R15 的 1 脚、C5 的 2 脚和 J1 的 4 脚。 |
+| C6 怎样帮助稳定供电？ | `npm run examples -- supply` | C6 跨接 3V3 与 GND，起旁路作用，接线依据包括 U1 的 9 脚 VDDA。 |
+
+```powershell
+npm run ai -- verify --provider ollama --model qwen2.5:1.5b --out build/model-runs/qwen.json
+npm run matrix
+```
+
+第一条命令实际调用所选模型三次，并写入问题、模型版本、栏目、回答、源网表证据和逐题结果。第二条命令从当前源码和网表重新核对仓库中随附的所有实测记录。同一厂商的多个版本只计一次。[赛事规则](https://oshwhub.com/activities/ai-hardware-tool-ecosystem)
 
 ## 立创商城报价
 
@@ -28,6 +65,8 @@
 已在商城核对 [C8734](https://item.szlcsc.com/9243.html)、[C11702](https://item.szlcsc.com/12256.html) 和 [C82942](https://item.szlcsc.com/84106.html) 的商品型号。公开页面当前无法向扩展提供可验证的最低起购阶梯单价。正式包内无预置报价。测试中的金额为合成测试数据。 [立创商城开放接口](https://www.jlc.com/portal/q7i64392.html)
 
 ## 开发与验证
+
+早期安装包、摘要和 Git 基线日期可在[开发记录](competition/development.md)中核对。项目保存在本地 Git 仓库，按 MIT 许可整理。
 
 环境要求 Node.js 22 或以上。重建样板测试数据另需 Python 3。
 
@@ -44,16 +83,18 @@ npm run preview
 
 运行 `python scripts/extract-sample.py` 可用固定版工程和 BOM 重新生成样板 JSON。`tests/fixtures/host-netlist.json` 留存 V4.1.126 导出的网表字段，用于对比原始工程的全部连接分组。宿主端可通过官方 CLI 运行 `scripts/capture-host-netlist.js`，将返回的 `value` 导出为 JSON。 [EDA CLI 文档](https://prodocs.lceda.cn/cn/api/guide/cli.html)
 
+运行 `node scripts/check-browser.cjs` 可用 Edge 验证桌面点击、键盘和 390 像素宽的触摸界面。脚本会在断网条件下逐一点击全部 87 个图元。其他 Chromium 浏览器可通过 `READER_BROWSER` 指定可执行文件位置。
+
 ### 当前验证记录
 
 | 检查 | 结果 |
 | --- | --- |
 | 构建与包校验 | `npm run build` 成功，核对了 `.eext` 的 CRC、清单、面板资源与导出函数。 |
-| 自动测试 | `npm test` 通过 31 项。覆盖原始工程、36 个 BOM 位号、51 个网络、改位号与改线、装配建议、C6 放电稳定供电电压的说明、共用指示灯支路、USB 接线不全或交叉、模式恢复和报价状态。 |
+| 自动测试 | `npm test` 通过 40 项。覆盖网表、改线、装配、模式、报价、六种模型协议的模拟 HTTP 响应、本机配对及异常恢复。模型真机验证另见上方实测记录。 |
 | v1.1.1 入门讲解 | Edge 预览逐项显示 36 个器件与 51 个网络。嘉立创 EDA V4.1.128 的 P1 图页实测了 C6 放电、NRST 按键重启和 C12 配合 X1 振动的说明。 |
-| v1.1.0 入门讲解 | Edge 预览逐项切换 36 个器件与 51 个网络。嘉立创 EDA V4.1.128 从旧版更新成功，在 P1 图页验证了 R14 与 LED1 的省装条件、SW1 的手动复位、C6 的供电作用以及 J2 的实际引脚。R14 切换双版同显后仍对应同一支路。[R14 入门版宿主截图](build/host/eda-assembly-r14.png) |
-| 浏览器预览 | Edge 158.0.4370.61 验证元件讲解、NRST 端点、三种模式、偏好持久化、快速切换和报价单缓存。 [NRST 截图](build/preview/edge-nrst.png) |
-| 宿主点击 | Windows 嘉立创 EDA 专业版 V4.1.128 已导入扩展并实际点击 R13 位号、R14 本体、R15、LDO1、U1、USB1、X1、J1、NRST、PA13/SWDIO、3.3V 和 3V3。三种模式保留 SWDIO 卡片。修正版重新开启后恢复已保存的工程师模式。关闭点读后，CLI 确认两个图元监听均已释放。样板图页哈希一致。 [NRST 宿主截图](build/host/eda-nrst.png) · [U1 宿主截图](build/host/eda-u1.png) |
+| v1.1.0 入门讲解 | Edge 预览逐项切换 36 个器件与 51 个网络。嘉立创 EDA V4.1.128 从旧版更新成功，在 P1 图页验证了 R14 与 LED1 的省装条件、SW1 的手动复位、C6 的供电作用以及 J2 的实际引脚。R14 切换双版同显后仍对应同一支路。 |
+| 浏览器预览 | Edge 158.0.4370.61 验证元件讲解、NRST 端点、三种模式、偏好持久化、快速切换和报价单缓存。 |
+| 宿主点击 | Windows 嘉立创 EDA 专业版 V4.1.128 已导入扩展并实际点击 R13 位号、R14 本体、R15、LDO1、U1、USB1、X1、J1、NRST、PA13/SWDIO、3.3V 和 3V3。三种模式保留 SWDIO 卡片。修正版重新开启后恢复已保存的工程师模式。关闭点读后，CLI 确认两个图元监听均已释放。样板图页哈希一致。 |
 | 宿主改线 | V4.1.128 在文件夹工程的独立副本中，通过官方 SDK 把 R14 改为 R140，再把电阻的第 2 脚从 PC13 改接 3V3。每次重新导出网表。改位号后两版讲解保持原意。改线后说明随实际连接更新。交付样板和原始工程哈希均一致。 |
 | 商城在线 | 三个样品的商品编号与型号已核对。V4.1.128 点开 U1 的商品链接可在浏览器访问立创商城。实际在线最低起购档报价未取得。 |
 | 商城缓存 | 使用合成报价单验证导入、持久化和同料复用。Edge 模拟断网后显示最低数量档、报价日期和来源。 |
@@ -61,6 +102,8 @@ npm run preview
 
 可按安装步骤在宿主重复上述操作。验证改线请使用单独复制的工程。先点 R14 并记录讲解，再将位号改为 R140，最后将第 2 脚的 PC13 网标签改为 3V3。每次重新点选电阻查看连接。价格验证可使用自己的商城报价单。
 
-## 样板署名
+## 许可与样板署名
+
+插件源码、命令行工具和原创文档使用 [MIT 许可证](LICENSE)。仓库不分发模型权重，各模型的来源链接见对应运行记录。
 
 STM32F103C8T6 完整最小系统板为 Kurisu 的第三方作品，Copyright © 2025 Kurisu，按 [MIT 许可证](upstream/LICENSE) 分发。`upstream` 保留原工程、PDF、BOM 与署名；`sample` 内为转换副本。原始 `.epro` 的 SHA-256 为 `66e823abdfdf5571b7648eb047586b3c74efeb98731ec41bb0ddaccf7c3a834e`。 [上游固定提交](https://github.com/Kurisu-g/STM32F103-Minimal-System-PCB-/tree/a70700ad2be9c5f96b5c2774294fa48912a5d35d)
