@@ -38,12 +38,16 @@ async function analyze(cfg, context, question, transport = fetch) {
   const start = performance.now();
   const attempts = [];
   let feedback = '';
+  let omitOption;
   for (let attempt = 1; attempt <= 2; attempt++) {
     const query = feedback ? input + '\n请独立复核后重新给出完整 JSON。上次回答需要核对的问题：' + feedback : input;
     let response;
-    try { response = await infer(cfg, core.analysisInstruction, query, transport); }
+    try { response = await infer(cfg, core.analysisInstruction, query, transport, omitOption); }
     catch (error) {
-      attempts.push({ attempt, querySha256: createHash('sha256').update(query).digest('hex'), ...error.apiMetadata, issue: error.message });
+      const issue = error.unsupportedOption ? error.message + '（' + error.unsupportedOption + '）' : error.message;
+      attempts.push({ attempt, querySha256: createHash('sha256').update(query).digest('hex'), ...error.apiMetadata, issue });
+      if (attempt === 1 && error.unsupportedOption) { omitOption = error.unsupportedOption; continue; }
+      if (attempt === 1 && error.code === 'EMPTY_ANSWER') { feedback = '请给出简短的最终回答及网络编号。'; continue; }
       error.apiMetadata = { ...error.apiMetadata, attempts };
       throw error;
     }

@@ -40,7 +40,7 @@ function config(options = {}, env = process.env) {
   if (!model || model.length > 240 || /[\r\n]/.test(model)) throw new Error('请通过 --model 指定供应商实际提供的模型 ID。');
   const key = (keyName && base === defaultUrl ? env[keyName] : '') || env.READER_API_KEY || '';
   if (!key && keyName && !loopback(url.hostname)) throw new Error(`未设置模型密钥。请设置 ${base === defaultUrl ? keyName : 'READER_API_KEY'} 环境变量。`);
-  const timeout = Number(options.timeout || env.READER_TIMEOUT_MS || 90000);
+  const timeout = Number(options.timeout || env.READER_TIMEOUT_MS || (profile === 'siliconflow' ? 240000 : 90000));
   if (!Number.isInteger(timeout) || timeout < 100 || timeout > 600000) throw new Error('超时毫秒值应在 100 到 600000 之间。');
   return { profile, protocol, base, model, key, timeout };
 }
@@ -49,7 +49,7 @@ const answerSchema = { type: 'object', required: ['answer', 'citations'], proper
   answer: { type: 'string' }, citations: { type: 'array', items: { type: 'string' } },
 } };
 
-function requestFor(cfg, instruction, question) {
+function requestFor(cfg, instruction, question, omitOption) {
   const { protocol, model, key } = cfg;
   const headers = { 'Content-Type': 'application/json' };
   const messages = [{ role: 'user', content: instruction + '\n\n' + question }];
@@ -68,9 +68,12 @@ function requestFor(cfg, instruction, question) {
   if (protocol === 'ollama') return { path: '/api/chat', headers, body: { model, stream: false, messages,
     format: answerSchema, options: { temperature: 0, seed: 42, num_predict: 1200, num_ctx: 8192 } } };
   if (protocol === 'responses') return { path: '/responses', headers, body: { model, instructions: instruction, input: question, store: false } };
-  if (cfg.profile === 'siliconflow') return { path: '/chat/completions', headers, body: { model, messages: [
-    { role: 'system', content: instruction }, { role: 'user', content: question },
-  ], stream: false, max_tokens: 1600, temperature: 0, response_format: { type: 'json_object' } } };
+  if (cfg.profile === 'siliconflow') {
+    const body = { model, messages: [{ role: 'system', content: instruction }, { role: 'user', content: question }],
+      stream: false, max_tokens: 4096, temperature: 0, enable_thinking: false, response_format: { type: 'json_object' } };
+    if (['enable_thinking', 'response_format', 'temperature', 'max_tokens'].includes(omitOption)) delete body[omitOption];
+    return { path: '/chat/completions', headers, body };
+  }
   return { path: '/chat/completions', headers, body: { model, messages, stream: false } };
 }
 
@@ -89,6 +92,7 @@ function readReply(protocol, data) {
   }
   const reportedModel = [data.modelVersion, data.model].find(s => typeof s === 'string') || '';
   const metadata = { responseModel: typeof data.model === 'string' ? data.model : '' };
+  if (['stop', 'length', 'content_filter', 'tool_calls'].includes(data.choices?.[0]?.finish_reason)) metadata.finishReason = data.choices[0].finish_reason;
   for (const [target, source] of [['systemFingerprint', 'system_fingerprint'], ['responseId', 'id'], ['apiModelVersion', 'modelVersion']]) {
     if (typeof data[source] === 'string' && data[source].length <= 250) metadata[target] = data[source];
   }
@@ -103,22 +107,32 @@ function readReply(protocol, data) {
   if (data.usage || data.usageMetadata) metadata.usage = counts(data.usage || data.usageMetadata);
   if (typeof text !== 'string' || !text.trim()) {
     const error = new Error('模型没有返回可读取的答案。');
+    if (metadata.finishReason !== 'content_filter') error.code = 'EMPTY_ANSWER';
     error.apiMetadata = { ...metadata, reportedModel };
     throw error;
   }
   return { text, reportedModel, ...metadata };
 }
 
-async function infer(cfg, instruction, question, transport = fetch) {
-  const req = requestFor(cfg, instruction, question);
+async function infer(cfg, instruction, question, transport = fetch, omitOption) {
+  const req = requestFor(cfg, instruction, question, omitOption);
   const signal = AbortSignal.timeout(cfg.timeout);
   let data;
   try {
     const res = await transport(cfg.base + req.path, { method: 'POST', headers: req.headers, body: JSON.stringify(req.body), redirect: 'error', signal });
     if (!res.ok) {
-      await res.body?.cancel();
-      const hint = { 400: '模型或请求参数不兼容', 401: '请核对 API 密钥', 403: '请核对模型权限', 404: '请核对模型 ID 和接口路径', 429: '请求受限，请稍后重试' }[res.status] || '模型服务暂不可用';
-      throw new Error(`HTTP ${res.status} · ${hint}`);
+      const hint = { 400: '模型或请求参数不兼容', 401: '请核对 API 密钥', 402: '请核对账户余额', 403: '请核对模型权限', 404: '请核对模型 ID 和接口路径', 429: '请求受限，请稍后重试' }[res.status] || '模型服务暂不可用';
+      const failure = new Error(`HTTP ${res.status} · ${hint}`);
+      if ([400, 422].includes(res.status) && cfg.profile === 'siliconflow') {
+        // Inspect the error in memory. Only an allowlisted option name can reach the application or run record.
+        const data = await res.json().catch(() => ({}));
+        const message = [data.error?.param, data.error?.message, data.message].filter(x => typeof x === 'string').join(' ');
+        if (/not support|unsupported|not (?:allowed|permitted)|invalid|only support|cannot|must be|should be|不支持|无效/i.test(message)) {
+          failure.unsupportedOption = ['enable_thinking', 'response_format', 'temperature', 'max_tokens']
+            .find(option => Object.hasOwn(req.body, option) && message.toLowerCase().includes(option));
+        }
+      } else await res.body?.cancel();
+      throw failure;
     }
     data = await res.json();
   } catch (error) {

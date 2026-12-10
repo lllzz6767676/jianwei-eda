@@ -104,7 +104,7 @@ function measurements(value, key) {
 
 function responseFields(reply, key) {
   const fields = {};
-  for (const name of ['responseModel', 'reportedModel', 'apiModelVersion', 'systemFingerprint', 'responseId']) {
+  for (const name of ['responseModel', 'reportedModel', 'apiModelVersion', 'systemFingerprint', 'responseId', 'finishReason']) {
     const value = identifier(reply[name], key);
     if (value !== undefined) fields[name] = value;
   }

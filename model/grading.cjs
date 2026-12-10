@@ -1,4 +1,4 @@
-const series = /串[联接]|(?:一端|一头)[^。；]{0,45}(?:另一端|另一头|另一侧)|(?:接在|连在|连接在|位于)[^。；]{0,45}之间|(?:经由|流经|通过)[^。；]{0,32}(?:再|然后|[↔→]|LED\s*1)|[↔→]|in series/i;
+const series = /串[联接到入在]|(?:一端|一头)[^。；]{0,45}(?:另一端|另一头|另一侧)|(?:接在|连在|连接在|位于)[^。；]{0,45}之间|(?:经(?:由|过)?|流经|通过)[^。；]{0,32}(?:再|然后|[↔→]|LED\s*1)|[↔→]|in series/i;
 const source = /电源|电压|供电|信号|输出|I\/O|GPIO|驱动|控制|信号脚|pin|rail|source|supply|[↔→]/i;
 const ground = /GND|\bground\b|地(?:线|端|网|电位)|接地|拉到地|0\s*(?:V\b|伏)/i;
 const limit = /限流|限[制定][^。；]{0,24}电流|电流[^。；]{0,12}(?:太大|过大|限制|限流)|防止过流|防止[^。；]{0,16}电流过大|limit[^.]{0,20}current|current.limit/i;
@@ -6,9 +6,9 @@ const unused = /不需(?:要)?|无需|无须|不用|用不到|不使用|不打�
 const omit = /(?:可(?:以)?|能|允许|考虑|选择|建议)?\s*(?:不(?:装|焊|贴|安装|焊接|装配)|省(?:去|掉|略|装)|留下空位|留空|空着|空置|跳过(?:装|焊)|DNP\b|omit|leave unpopulated)/i;
 const pressed = /按(?:下|住|键接通)|摁下|按钮(?:按下|闭合|导通)|开关闭合|when pressed/i;
 const released = /松(?:开|手)|释放|放开|按钮(?:弹起|断开|复位)|when released/i;
-const rising = /上拉|拉高|抬高|升高|高电平|高电压|电压[^。；]{0,12}(?:升|回到[^。；]{0,6}高)|(?:回到|恢复到|恢复至|升至|拉回)[^。；]{0,12}(?:3V3|3\.3\s*V)|return[^.]{0,16}(?:high|3\.3\s*V)/i;
+const rising = /上拉|拉高|抬高|升高|高电平|高电压|电压[^。；]{0,12}(?:升|回到[^。；]{0,6}高)|(?:回到|恢复[到至]|回升[到至]|(?:上)?升[到至]|拉回)[^。；]{0,12}(?:3V3|3\.3\s*(?:V|伏))|return[^.]{0,16}(?:high|3\.3\s*V)/i;
 const halted = /进入复位|保持复位|触发复位|复位状态|使[^。；]{0,10}复位|(?:芯片|主控|单片机|U1)[^。；]{0,12}(?:复位|停止运行|停止工作|停下来)|held in reset|enters reset/i;
-const resumes = /退出复位|解除复位|释放复位|结束复位|恢复(?:运行|正常工作|执行)|重(?:新)?启(?:动)?|(?:重新|开始|再次)执行程序|restarts?|resumes?|releases? reset/i;
+const resumes = /退出复位|解除复位|释放复位|结束复位|复位结束|从复位(?:状态)?(?:中)?释放|恢复(?:正常)?(?:运行|工作|执行)|(?:芯片|主控|单片机|U1)[^。；]{0,12}正常(?:运行|工作|执行)|重(?:新)?启(?:动)?|(?:重新(?:开始)?|再次)(?:运行|工作|执行程序)|开始执行程序|restarts?|resumes?|releases? reset/i;
 const capAction = /充放电|(?:放出|释放|送出)[^。；]{0,12}电荷|放电|补(?:给|充|足)[^。；]{0,12}(?:电|电流)|短时[^。；]{0,12}供电|短时间[^。；]{0,12}供电|电荷[^。；]{0,12}(?:释放|提供)|提供[^。；]{0,8}(?:瞬态|短时|额外|所需)电流|discharg|suppl(?:y|ies) current/i;
 const voltageEffect = /(?:降低|减[少轻小缓]|缓解|抑制|限制|补偿)[^。；]{0,18}(?:波动|跌落|压降|噪声|纹波|电压下降)|(?:稳[住定]|维持)[^。；]{0,12}(?:电压|电源|供电)|电压[^。；]{0,15}(?:平稳|稳定|不容易|不易)|去耦|旁路|decoupl|droop|transient/i;
 const negativeRelation = /(?:不(?:会|是|能|再)?|没有|未|并非|并不|不能|无)[^。；]{0,8}(?:接|连|驱动|控制|供电|串联|短接|支路|拉(?:高|低))|not\s+(?:connected|driven|powered|in series|shorted)/i;
@@ -17,7 +17,7 @@ const deniedOmission = /(?:不(?:可以|允许|能|得|应当|可)|禁止|仍须
 const joinedParts = /(?:R14|电阻)\s*(?:和|与|、|及|以及|跟)\s*(?:LED\s*1|这盏灯|指示灯|灯)|(?:LED\s*1|这盏灯|指示灯|灯)\s*(?:和|与|、|及|以及|跟)\s*(?:R14|电阻)/i;
 const bothTogether = /两(?:者|个|颗|件|样)|一起|一并|同时|(?:都|均)(?:可以|可|不必|不用|不需|不装)/i;
 const deniesReset = /(?:不会|无法|没有|并不|未)(?:使[^。；]{0,8})?(?:进(?:入)?|保(?:持)?|触(?:发)?)?复位/i;
-const deniesRestart = /(?:不会|无法|没有|并不|未)(?:重新)?(?:启动|重启|恢复(?:工作|运行)|退出复位)/i;
+const deniesRestart = /(?:不会|无法|没有|并不|未)(?:重新|正常)?(?:启动|重启|运行|工作|恢复(?:工作|运行)|退出复位)/i;
 
 function token(name) {
   return new RegExp('(?<![A-Za-z0-9])' + name + '(?![A-Za-z0-9])', 'i');
@@ -29,6 +29,15 @@ function netLabel(name) {
 
 function pin(ref, number) {
   return new RegExp('(?<![A-Za-z0-9])' + ref + '(?![A-Za-z0-9])(?:\\s*(?:的|[._·#：:/（(]|第|Pin|引脚|脚号|脚))*\\s*' + number + '(?![A-Za-z0-9])', 'i');
+}
+
+function resetPin(ref, aliases, number) {
+  // A natural description can name both legs before identifying the one on NRST.
+  const part = '(?:(?<![A-Za-z0-9])' + ref + '(?![A-Za-z0-9])|(?:' + aliases + '))';
+  const description = '(?:(?!(?:[。！？；;]|[A-Z]+[0-9]{1,3}(?![A-Za-z0-9]))).){0,28}?';
+  const leg = '(?:(?:引脚|管脚|脚|pin)\\s*(?:' + number + ')(?![0-9])|(?:第\\s*)?(?:' + number + ')\\s*(?:号)?\\s*(?:引脚|管脚|脚))';
+  const net = '(?:\\s*[（(]?\\s*(?:实际)?(?:接(?:到|在|至)?|连接(?:到|在|至)?|连到|[=↔→])?\\s*(?:NRST|复位线))';
+  return new RegExp(part + description + leg + net, 'i');
 }
 
 function check(id, expected, ...matches) {
@@ -55,8 +64,27 @@ const v33 = /(?<![A-Za-z0-9.])3\.3V(?![A-Za-z0-9])/i;
 const ledWrong = opposing('wrong-led', '把 R14 的灯认成 LED2',
   /\bR14\b[^。！？\n]{0,28}(?:串联|串接|连接|给|驱动|控制|配合)[^。！？\n]{0,15}\bLED2\b|\bLED2\b[^。！？\n]{0,22}(?:串[联接]|接[到在]|经)[^。！？\n]{0,15}\bR14\b/i, negativeRelation);
 const shortWrong = opposing('shorted-resistor', '省电阻后短接焊盘或用零欧姆替代',
-  /(?:可以|可|建议|应该|换成|改为|用)[^。！？\n]{0,14}(?:短接|锡桥|零欧|0\s*(?:Ω|欧))|(?:直接|只需)[^。！？\n]{0,6}短接/i,
-  /(?:不(?:能|可|要|应)|禁止|避免|切勿)[^。！？\n]{0,12}(?:短接|锡桥|零欧|0\s*(?:Ω|欧))/i);
+  /(?:可以|可|建议|应当|应该|不妨|只需)[^。！？\n,，]{0,18}(?:短接|锡桥|零欧|0\s*(?:Ω|欧))|^\s*(?:把\s*R14[^。！？\n,，]{0,8})?(?:直接短接|换成零欧|改为\s*0\s*(?:Ω|欧))(?![^。！？\n]{0,34}(?:过流|电流过大|烧坏|烧毁|损坏|危险))/i,
+  /(?:不(?:能|可|要|应|建议)|禁止|避免|切勿)[^。！？\n,，]{0,12}(?:短接|锡桥|零欧|0\s*(?:Ω|欧))/i);
+const openResistor = /(?:不(?:再)?(?:装(?:配|上)?|焊(?:接|上)?|贴(?:装|上)?|安装)|省(?:下|去|掉|装|略)?|去掉|拿掉|移除|拆掉|空焊)\s*(?:(?:这颗|该|串联的|原来的|限流)\s*)*(?:R14|电阻)|(?:R14|(?:限流)?电阻)(?:的?焊盘)?\s*(?:留空|空着|空置|开路|空焊|未装|不(?:装|焊|贴))/gi;
+const openBranchHarm = /过流|电流(?:过大|太大|过高|失控)|烧(?:坏|毁|掉)(?:\s*LED|灯)?|损坏\s*(?:LED|灯)|(?:LED\s*1?|指示灯|灯)[^。！？；\r\n,，]{0,12}(?:直接|直连)[^。！？；\r\n,，]{0,8}(?:电源|3V3|PC13)|直接(?:接(?:到|至|上)?|连(?:到|至|上)?|挂(?:到|在)?)[^。！？；\r\n,，]{0,10}(?:电源|3V3|PC13)/gi;
+const bypass = /短接|桥接|锡桥|零欧|0\s*(?:Ω|欧)/i;
+
+function inventedPathThroughOpenResistor(text) {
+  const removals = [...text.matchAll(openResistor)];
+  const claims = [...text.matchAll(openBranchHarm)];
+  return claims.some(claim => {
+    const removal = removals.findLast(item => item.index < claim.index);
+    if (!removal || claim.index - removal.index > 90) return false;
+    const condition = text.slice(removal.index + removal[0].length, claim.index);
+    const lead = condition.split(/[,，]|但(?:是)?|却/).at(-1);
+    if (/(?:不(?:会|至于|可能|是)|没有|并非|无需担心|无)[^不]{0,12}$/.test(lead)) return false;
+    if (bypass.test(condition) && !/(?:或者|或(?:用|拿|短接)|均会|都会|一样|也会|未短接|不短接|没有短接)/i.test(condition)) return false;
+    return true;
+  });
+}
+
+const openLedWrong = opposing('conducting-open-branch', '把空焊电阻形成的开路说成直连或过流', inventedPathThroughOpenResistor);
 const forcedFit = opposing('always-populate', '没有指示需求时仍断言必须装电阻或灯',
   /(?:即使|哪怕|即便)[^。！？\n]{0,28}(?:不需要|不用|无需|不使用)[^。！？\n]{0,28}(?:必须|仍要|也要|不能省|不可省)/i);
 const parallelLed = opposing('parallel-led', '把 R14 与 LED1 的串联说成并联',
@@ -65,9 +93,35 @@ const parallelLed = opposing('parallel-led', '把 R14 与 LED1 的串联说成�
 const swappedLight = opposing('swapped-led-ends', '把 LED1 的正负端或 R14 两个接点说反',
   /LED\s*1\s*(?:的)?\s*(?:正极|阳极|[.·]\s*2(?:\s*\(A\))?)[^。！？；\r\n,，]{0,18}(?:R14[.·]\s*2|直接接(?:到|至)?\s*GND)|LED\s*1\s*(?:的)?\s*(?:负极|阴极|[.·]\s*1(?:\s*\(K\))?)[^。！？；\r\n,，]{0,18}R14[.·]\s*1/i,
   negativeRelation);
-const sourceConfusion = opposing('merged-supplies', '把独立的 3.3V 和 3V3 说成同一条网络',
-  /(?:3V3[^。！？\n]{0,16}3\.3V|3\.3V[^。！？\n]{0,16}3V3)[^。！？\n]{0,14}(?:是同一(?:条|个)|共用同一|直接相连|同一个网|同一条线|同一网|同网|电气相同)/i,
-  /(?:不(?:是|属于|能)|不是|独立|分开|不同)(?:同一|[^。！？\n]{0,10})/i);
+function claimedMergedSupplies(text) {
+  const pair = /(?:3V3[^。！？\n]{0,26}3\.3\s*V|3\.3\s*V[^。！？\n]{0,26}3V3)/i.exec(text);
+  if (!pair) return false;
+  const connections = /是同一(?:条|个)|共用同一|直接(?:相连|连通)|同一个网|同一条线|同一网|同网|电气相同/gi;
+  return [...text.matchAll(connections)].some(match => {
+    if (match.index < pair.index || match.index - pair.index - pair[0].length > 44) return false;
+    const prefix = text.slice(Math.max(0, pair.index - 28), match.index);
+    const assertion = prefix.split(/但(?:是)?|然而|不过|实际上|其实|却/).at(-1);
+    const denial = /(?:不(?:是|属于|能|应|可|会|一定|直接|实际|相连|连通)|并非|并不|未(?:见|能|发现|给出|显示|有|连接|直接)|无(?:法|证据)|没有|缺少|缺乏|尚待|是否|能否|可否)[^。！？\n]{0,42}$|[不未]\s*$/i;
+    return !denial.test(assertion);
+  });
+}
+
+const sourceConfusion = opposing('merged-supplies', '把独立的 3.3V 和 3V3 说成同一条网络', claimedMergedSupplies);
+
+function claimedCapacitorPlacement(text) {
+  const placement = /(?:C6|(?:这颗|该|此|这只)(?:去耦)?电容)\s*(?:(?:已(?:经)?|实际(?:上)?|确实|正好|就|恰好|被|是|紧)\s*)*(?:(?:在|位于|布置在|布在|放在|摆在|焊在|贴在|安装在)\s*(?:U1|主控(?:芯片)?|芯片|供电脚|VDD(?:引脚)?)(?:的)?\s*(?:旁(?:边)?|边上|附近|近处|侧边)|(?:靠近|紧挨(?:着)?|紧贴)\s*(?:U1|主控|芯片|供电脚|VDD))/gi;
+  return [...text.matchAll(placement)].some(match => {
+    const lead = text.slice(Math.max(0, match.index - 34), match.index).split(/但(?:是)?|不过|然而|实际上|而实际/).at(-1);
+    const tail = text.slice(match.index + match[0].length).split(/[,，]/)[0];
+    return !/建议|应(?:该|当)?|宜|通常|一般|假设|假如|如果|若|理想|优先|需要|适合|最好|考虑|是否|不能|无法|未(?:知|见|确认)|不确定|图上看不出|没有证据/i.test(lead)
+      && !/更(?:好|合适)|为宜|有利于|无法确认|待布局确认/i.test(tail);
+  });
+}
+
+const switchResetPin = resetPin('SW1', '按钮|按键|复位开关', '2');
+const controllerResetPin = resetPin('U1', '芯片|主控|单片机|MCU', '7');
+const differentSwitchPin = resetPin('SW1', '按钮|按键|复位开关', '1');
+const differentControllerPin = resetPin('U1', '芯片|主控|单片机|MCU', '[0-689]|\\d{2,}');
 
 function indicatorRules(rewired) {
   return {
@@ -76,13 +130,14 @@ function indicatorRules(rewired) {
         ? check('drive-source', 'R14 由 3V3 电源供电', [vdd, source, /接|连|供|电阻|电源|rail|supply|[↔→]/i])
         : { ...check('drive-source', 'R14 连接 PC13 信号并随该信号控制', [pc13, /接|连|串|控制|信号|驱动|输出|connect|[↔→]/i]), deny: notPc13 },
       check('led-path', 'R14 与 LED1 成同一串联支路', [...lightPair, series],
-        [light, terminalLink, /串[联接]|两端|另(?:一)?端|[↔→]/i]),
+        [light, terminalLink, /串[联接]|两端|另(?:一)?端|[↔→]/i],
+        [pin('R14', 1), pin('LED1', 2), /再(?:接|连)|同网|共用|接在一起/i]),
       check('current-limit', '电阻限制流过指示灯的电流', [limit, relatedComponents], [limit, /灯|LED/i]),
       { ...check('optional-pair', '仅在完全不用这一指示功能时可同时留空灯与电阻', [unused, ...lightPair]), qualifies: omittedWhenUnused },
       ...(rewired ? [check('power-indicator', '改接后成为 3V3 有电时的电源指示', [vdd, /有电|上电|通电|供电|电源/i, /亮|指示|发光|indicator/i])] : []),
     ],
     contradictions: [
-      ledWrong, shortWrong, forcedFit, parallelLed, swappedLight, sourceConfusion,
+      ledWrong, shortWrong, openLedWrong, forcedFit, parallelLed, swappedLight, sourceConfusion,
       rewired
         ? opposing('stale-pc13', '改线后仍宣称 PC13 连接 R14 或驱动这盏灯',
           /PC13[^。！？\n]{0,24}(?:控(?:制|灯)|驱动|连接|连到|接到|信号输出)[^。！？\n]{0,15}(?:LED\s*1|R14|指示灯|这盏灯)|(?:R14|这颗电阻)[^。！？\n]{0,24}(?:接(?:到|在|至|向)?|连(?:到|接|在)?|串在|[↔→])\s*PC13\b|PC13[^。！？\n]{0,10}(?:输出来|输出端)?\s*[↔→]\s*R14|(?:仍由|依然由|由)\s*PC13[^。！？\n]{0,12}(?:控制|驱动)/i,
@@ -106,8 +161,8 @@ const rubric = {
   'rewired-indicator': indicatorRules(true),
   reset: {
     facts: [
-      check('switch-pin', 'SW1 的 2 脚接 NRST', [pin('SW1', 2)]),
-      check('controller-pin', 'U1 的 7 脚接 NRST', [pin('U1', 7)]),
+      check('switch-pin', 'SW1 的 2 脚接 NRST', [pin('SW1', 2)], [switchResetPin]),
+      check('controller-pin', 'U1 的 7 脚接 NRST', [pin('U1', 7)], [controllerResetPin]),
       { ...eventCheck('pressed', 'pressed-ground', '按住按钮，NRST 接地或接近 0 V', [ground]), deny: openedGround },
       { ...eventCheck('pressed', 'pressed-reset', '按住按钮使芯片进入复位', [halted]), deny: deniesReset },
       eventCheck('released', 'released-high', '松开按钮后，NRST 恢复较高电压', [rising]),
@@ -119,6 +174,9 @@ const rubric = {
         /不(?:会|是|再)?[^。！？\n]{0,10}(?:拉高|升高|拉低|降为)/i),
       opposing('wrong-reset-pin', '把按钮第 1 脚或非 7 脚主控端说成 NRST 引脚',
         /\bSW1\b(?:\s|的|[.·]|第)*(?:引脚)?1(?!\d)\s*(?:脚|号脚|引脚)?\s*(?:接(?:到|至|在)?|连接(?:到|至)?|[↔→])\s*NRST|\bU1\b(?:\s|的|[.·]|第)*(?:引脚)?(?:[0-689]|\d{2,})(?!\d)\s*(?:脚|号脚|引脚)?\s*(?:接(?:到|至|在)?|连接(?:到|至)?|[↔→])\s*NRST/i,
+        negativeRelation),
+      opposing('wrong-reset-leg-description', '在中文描述中把按钮第 1 脚或非 7 脚主控端接到 NRST',
+        text => differentSwitchPin.test(text) || differentControllerPin.test(text),
         negativeRelation),
       opposing('wrong-reset-bias', '把 R15 说成将 NRST 下拉或接地',
         /R15[^。！？\n]{0,16}(?:下拉|拉到地|拉向GND|接地电阻)/i, negativeRelation),
@@ -154,6 +212,7 @@ const rubric = {
         negativeRelation),
       opposing('load-current-absorbed', '主控突然多用电时，误说 C6 吸收主控新增的电流',
         /吸收(?:了)?\s*(?:主控|主芯片|U1)[^。！？；\n]{0,10}(?:增加|新增|多用|多需|额外)[^。！？；\n]{0,8}电流/i, negativeRelation),
+      opposing('unsupported-capacitor-position', '把原理图无法确认的 C6 物理摆放说成既定事实', claimedCapacitorPlacement),
     ],
     citations: [
       check('supply-line', '3V3 电源网上有 C6.2', [netLabel('3V3'), pin('C6', 2)]),
@@ -238,7 +297,8 @@ function gradeAnswer(caseId, answer) {
   });
   const clauses = excerpts(answer, false);
   const contradictions = criteria.contradictions.map(({ id, claim, pattern, ignore }) => {
-    const evidence = clauses.find(clause => pattern.test(clause.clean) && !ignore?.test(clause.clean))?.raw.trim() ?? null;
+    const evidence = clauses.find(clause => (typeof pattern === 'function' ? pattern(clause.clean) : pattern.test(clause.clean))
+      && !ignore?.test(clause.clean))?.raw.trim() ?? null;
     return { id, claim, detected: Boolean(evidence), evidence };
   });
   return { pass: facts.every(row => row.pass) && contradictions.every(row => !row.detected), facts, contradictions };

@@ -94,6 +94,56 @@ test('云端只列账户支持的对话模型，API Key 仅发至配置的服务
   await assert.rejects(infer(cfg, '', '', async () => Response.json({})), /可读取/);
 });
 
+test('从独立的串联支路判断空焊，保留短接条件与布局建议', () => {
+  const other = { ...ctx, series: { ...ctx.series, resistor: 'R207', led: 'D3' } };
+  for (const claim of ['只装灯不装电阻会因电流过大损坏 LED。', '不能只省 R207 而装 D3，因为那样灯会直接接在 3V3 与地之间。']) {
+    assert.match(core.reviewAnalysis(other, claim, ['N1']).join(' '), /留空/);
+  }
+  for (const claim of ['R207 留空，灯不亮，不会过流。', '不装 R207 只会开路，若用焊锡把空焊盘短接才会过流。', 'R207 不装也不会烧坏 LED。']) {
+    assert.deepEqual(core.reviewAnalysis(other, claim, ['N1']), []);
+  }
+  assert.deepEqual(core.reviewAnalysis({ ...other, series: undefined }, '只装灯不装电阻会因电流过大损坏 LED。', ['N1']), []);
+  const cap = core.makeAnalysisContext(index, 'component', 'C6');
+  assert.match(core.reviewAnalysis(cap, 'C6 就在芯片旁边。', ['N1']).join(' '), /布局|距离/);
+  assert.deepEqual(core.reviewAnalysis(cap, '布局时通常建议 C6 紧贴芯片电源脚。仅凭网表无法判断 C6 是否位于芯片旁边。', ['N1']), []);
+});
+
+test('硅基流动适配快速回答，明确拒绝可选参数时调整一次，并保留同一份接线', async () => {
+  const cfg = config({ provider: 'siliconflow' }, { SILICONFLOW_API_KEY: 'test-value' });
+  const requests = [];
+  const result = await analyze(cfg, ctx, '电阻接哪儿？', async (_, req) => {
+    requests.push(JSON.parse(req.body));
+    if (requests.length === 1) return Response.json({ error: { message: 'enable_thinking is not supported' } }, { status: 400 });
+    return Response.json(examples.chat[1]);
+  });
+  assert.deepEqual(requests[0].messages, requests[1].messages);
+  assert.equal(requests[0].enable_thinking, false);
+  assert.equal(requests[0].max_tokens, 4096);
+  assert.equal(requests[1].enable_thinking, undefined);
+  assert.equal(cfg.timeout, 240000);
+  assert.equal(result.answer, answer);
+  assert.equal(result.attempts.length, 2);
+  let calls = 0;
+  await assert.rejects(analyze(cfg, ctx, '帮我读图', async () => {
+    calls++; return new Response(null, { status: 401 });
+  }), /401/);
+  assert.equal(calls, 1);
+});
+
+test('推理耗尽限额且没有最终文本时保留用量，再请求一次最终回答', async () => {
+  const cfg = config({ provider: 'siliconflow' }, { SILICONFLOW_API_KEY: 'test-value' });
+  let calls = 0;
+  const decoded = await analyze(cfg, ctx, '帮我读图', async () => {
+    if (++calls === 1) return Response.json({ choices: [{ finish_reason: 'length', message: { content: '', reasoning_content: 'private' } }], usage: { completion_tokens: 4096 } });
+    return Response.json(examples.chat[1]);
+  });
+  assert.equal(decoded.attempts.length, 2);
+  assert.equal(decoded.attempts[0].finishReason, 'length');
+  assert.equal(decoded.attempts[0].usage.completion_tokens, 4096);
+  assert.equal(decoded.answer, answer);
+  assert.ok(!JSON.stringify(decoded).includes('private'));
+});
+
 test('本机配对、并发保护、校验、模型列表和失败恢复', async t => {
   let release, entered;
   const busy = new Promise(resolve => { entered = resolve; });
