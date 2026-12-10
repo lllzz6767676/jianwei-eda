@@ -5,6 +5,7 @@ import { componentCard, MODE_KEY, netCard, netTitle, product, readMode, REQUEST_
 import type { Request, View } from './reader';
 import { questionWidget } from './question-widget';
 import { makeAnalysisContext } from './analysis';
+import { calculationWidget } from './calculation-widget';
 
 const selection = document.querySelector<HTMLElement>('#selection')!;
 const updateQuestion = questionWidget(document.querySelector<HTMLElement>('#ask')!);
@@ -19,6 +20,7 @@ const priceStatus = {
 };
 let send: (request: Request) => void = () => undefined;
 let activeTitle: string | undefined;
+let calculationCache: { key: string; widget: HTMLDetailsElement } | undefined;
 
 function element<K extends keyof HTMLElementTagNameMap>(tag: K, text?: string, className?: string): HTMLElementTagNameMap[K] {
   const node = document.createElement(tag);
@@ -40,12 +42,14 @@ function render(view: View): void {
   const card = view.card;
   updateQuestion(view.analysis);
   if (!card) {
+    calculationCache = undefined;
     activeTitle = undefined;
     selection.replaceChildren(element('p', view.hint, 'empty'));
     return;
   }
 
   const oldDetails = new Set(activeTitle === card.title ? [...selection.querySelectorAll('details[open]')].map(node => node.id) : []);
+  if (activeTitle !== card.title) calculationCache = undefined;
   activeTitle = card.title;
   const article = element('article', undefined, 'card');
   const top = element('div', undefined, 'card-top');
@@ -75,6 +79,11 @@ function render(view: View): void {
   }
 
   const keyEndpoints = card.mainEndpoints?.length ? card.mainEndpoints : card.endpoints.slice(0, 6);
+  if (view.mode !== 'beginner' && card.calculation) {
+    const key = JSON.stringify([card.calculation, view.analysis?.selected]);
+    if (calculationCache?.key !== key) calculationCache = { key, widget: calculationWidget(card.calculation) };
+    article.append(calculationCache.widget);
+  }
   if (card.kind === 'net' && keyEndpoints.length) {
     const section = element('div');
     section.append(element('h2', beginner ? '这根线接到哪些脚' : '关键端点'), list(keyEndpoints, 'endpoints'));

@@ -9,7 +9,9 @@ const common = { absWorkingDir: root, platform: 'browser', target: 'es2022', bun
 
 async function build() {
   if (!/^[0-9a-f]{32}$/.test(manifest.uuid)) throw new Error('扩展 UUID 必须为 32 位小写十六进制字符串。');
+  await mkdir(path.join(root, 'dist'), { recursive: true });
   await Promise.all([
+    require('./project-template.cjs').template().then(html => writeFile(path.join(root, 'dist/project-template.html'), html)),
     esbuild.build({ ...common, entryPoints: ['src/index.ts'], outfile: 'dist/index.js', globalName: 'edaEsbuildExportName' }),
     esbuild.build({ ...common, entryPoints: ['src/panel.ts'], outfile: 'dist/panel.js' }),
   ]);
@@ -21,6 +23,7 @@ async function build() {
     ['iframe/index.html', 'iframe/index.html'],
     ['iframe/panel.css', 'iframe/panel.css'],
     ['iframe/questions.css', 'iframe/questions.css'],
+    ['viewer/project.html', 'dist/project-template.html'],
     ['iframe/panel.js', 'dist/panel.js'],
   ]);
   const zip = new JSZip();

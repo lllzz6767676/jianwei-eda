@@ -59,3 +59,9 @@ select, input[type="date"] { border: 1px solid var(--line); border-radius: 5px; 
 .action { justify-self: start; padding: 5px 9px; border: 1px solid var(--line); border-radius: 6px; background: var(--soft); color: var(--accent); }
 small, #notice { color: var(--muted); }
 #notice { margin-top: 8px; }
+.calculation { background:var(--soft);padding:9px;border-radius:6px; }
+.calculation label { display:grid;grid-template-columns:1fr 75px;gap:3px;margin:7px 0;align-items:center; }
+.calculation input { border:1px solid var(--line);padding:4px; }
+.calculation small { grid-column:1/-1; }
+.calculation output { display:block;white-space:pre-line;border-top:1px solid var(--line);padding-top:6px; }
+.parameter{margin:8px 0}.parameter label{margin:0}.parameter small{display:block}.parameter-source{font-size:12px;width:100%;margin:3px 0}

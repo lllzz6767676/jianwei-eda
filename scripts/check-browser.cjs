@@ -1,10 +1,9 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
-const { spawn } = require('node:child_process');
 const path = require('node:path');
-const os = require('node:os');
 const { setTimeout: delay } = require('node:timers/promises');
 const { pathToFileURL } = require('node:url');
+const { startBrowser, until } = require('./browser-test.cjs');
 
 const args = process.argv.slice(2);
 const requireRecords = args.includes('--require-records');
@@ -12,75 +11,16 @@ const [htmlPath, screenshotsPath] = args.filter(arg => arg !== '--require-record
 const file = path.resolve(htmlPath || 'build/dist/STM32-原理图点读.html');
 const fileUrl = pathToFileURL(file).href;
 const screenshotDir = screenshotsPath && path.resolve(screenshotsPath);
-const browserExe = process.env.READER_BROWSER || path.join(process.env['ProgramFiles(x86)'] || 'C:/Program Files (x86)', 'Microsoft/Edge/Application/msedge.exe');
 const checkAll = process.env.SCHEMATIC_SMOKE_ALL !== '0';
 const query = { canvas: '#schematic', picker: '#object-picker', mode: '#mode button[data-mode]',
   card: '#selection', title: '#selection .part-title', hotspot: '.hotspot[data-key]' };
-const errors = [];
-const loading = [];
-let edge;
-let profile;
-let socket;
-
-async function until(operation, description, timeout = 4500) {
-  let last;
-  const start = Date.now();
-  while (Date.now() - start < timeout) {
-    try { const result = await operation(); if (result) return result; } catch (error) { last = error; }
-    await delay(35);
-  }
-  throw Error('Timed out waiting for ' + description, { cause: last });
-}
-
-async function startEdge() {
-  profile = await fs.mkdtemp(path.join(os.tmpdir(), 'schematic-share-edge-'));
-  edge = spawn(browserExe, ['--headless=new', '--no-first-run', '--no-default-browser-check',
-    '--disable-background-networking', '--remote-debugging-port=0', '--window-size=1440,1050',
-    '--user-data-dir=' + profile, 'about:blank'], { stdio: 'ignore', windowsHide: true });
-  const port = await until(async () => (await fs.readFile(path.join(profile, 'DevToolsActivePort'), 'utf8')).split(/\r?\n/)[0], 'Edge', 10000);
-  const endpoint = 'http://127.0.0.1:' + port;
-  const info = await (await fetch(endpoint + '/json/version')).json();
-  const pages = await (await fetch(endpoint + '/json/list')).json();
-  socket = new WebSocket(pages.find(page => page.type === 'page').webSocketDebuggerUrl);
-  const pending = new Map();
-  let sequence = 0;
-  socket.addEventListener('message', event => {
-    const message = JSON.parse(event.data);
-    if (pending.has(message.id)) {
-      const task = pending.get(message.id);
-      pending.delete(message.id);
-      if (message.error) task.reject(Error(message.error.message));
-      else task.resolve(message.result);
-    } else if (message.method === 'Runtime.exceptionThrown') {
-      errors.push(message.params.exceptionDetails.exception?.description || message.params.exceptionDetails.text);
-    } else if (message.method === 'Network.requestWillBeSent') {
-      loading.push(message.params.request.url);
-    }
-  });
-  await new Promise((resolve, reject) => {
-    socket.addEventListener('open', resolve, { once: true });
-    socket.addEventListener('error', reject, { once: true });
-  });
-  const cdp = async (method, params = {}) => new Promise((resolve, reject) => {
-    const id = ++sequence;
-    pending.set(id, { resolve, reject });
-    socket.send(JSON.stringify({ id, method, params }));
-  });
-  const evaluate = async (fn, ...args) => {
-    const expression = '(' + fn.toString() + ')(...' + JSON.stringify(args) + ')';
-    const { result, exceptionDetails } = await cdp('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true });
-    assert(!exceptionDetails, exceptionDetails?.exception?.description || exceptionDetails?.text);
-    return result.value;
-  };
-  return { info, cdp, evaluate };
-}
+let browser;
 
 async function verifyRecorded({ evaluate, card, byRef, byName, clickButton, clickHotspot, press }) {
-  const { loadEvaluationInputs } = require('./evaluate.cjs');
+  const { loadHistoricalInputs } = require('./evaluate-history.cjs');
   const { loadRuns, latestPerModel } = require('./matrix.cjs');
   const { reviewFor } = require('./review.cjs');
-  const core = await require('./model.cjs').loadCore();
-  const inputs = await loadEvaluationInputs(core);
+  const inputs = await loadHistoricalInputs();
   const reports = latestPerModel(await loadRuns('cloud-runs', inputs)).map(({ run }) => run);
   const counts = { models: reports.length, cases: 0, verbatimAnswers: 0, citationLists: 0, localFindingCases: 0, reviewedReplies: 0 };
   const embedded = await evaluate(() => JSON.parse(document.querySelector('#board-data').textContent).recorded);
@@ -133,7 +73,7 @@ async function verifyRecorded({ evaluate, card, byRef, byName, clickButton, clic
   for (const [index, { scenario, context }] of inputs.scenarios.entries()) {
     const { id, question } = scenario;
     const item = embedded[index];
-    const findings = core.circuitFindings(context);
+    const findings = inputs.findings(context);
     assert.deepEqual(item.change, scenario.change, id + ' copy scope');
     assert.deepEqual(item.nets, context.nets, id + ' recorded net context');
     for (const [net, ...pins] of pinPairs[id] ?? []) {
@@ -219,7 +159,8 @@ async function main() {
   const byRef = new Map(fixture.components.map(part => [part.ref, 'component:' + part.id]));
   const byName = new Map(fixture.nets.filter(net => net.name).map(net => [net.name, 'net:' + net.id]));
   const expected = [...byRef.values(), ...fixture.nets.map(net => 'net:' + net.id)];
-  const { info, cdp, evaluate } = await startEdge();
+  browser = await startBrowser();
+  const { info, cdp, evaluate, errors, loading } = browser;
 
   const capture = async name => {
     if (!screenshotDir) return;
@@ -282,11 +223,18 @@ async function main() {
     return null;
   }, query, targetKey, preference);
   const clickHotspot = async (key, title, options = {}) => {
-    const point = await findHotspot(key, options.preference);
-    assert(point, 'physical hotspot has no clickable point ' + key);
+    const point = await until(async () => {
+      const hit = await findHotspot(key, options.preference);
+      if (!hit) return;
+      await tapPoint(hit, options.touch);
+      if ((await card()).value === key) return hit;
+      // Card changes can redraw the page with a different scrollbar width. Recheck the pointer position.
+      const stillAtPoint = await evaluate(({ hotspot }, { x, y, key }) =>
+        document.elementFromPoint(x, y)?.closest(hotspot)?.dataset.key === key, query, hit);
+      if (stillAtPoint) return hit;
+    }, 'physical hotspot ' + key);
     if (options.preference === 'wire') assert.match(point.shape, /^(line|path|polyline)$/);
     if (options.preference === 'label') assert.match(point.shape, /^(rect|text)$/);
-    await tapPoint(point, options.touch);
     await expectSelection(key, title);
     return point;
   };
@@ -451,8 +399,12 @@ async function main() {
   });
   const { loadCore, readCircuit } = require('./model.cjs');
   const core = await loadCore();
+  const shippedContext = await evaluate(key => JSON.parse(document.querySelector('#board-data').textContent).analysis.objects[key], byRef.get('R14'));
+  const currentContext = core.makeAnalysisContext(await readCircuit(), 'component', 'R14');
   assert.deepEqual(comparison.calls.map(c => c.model), ['first', 'second']);
-  assert.deepEqual(comparison.calls[0].context, core.makeAnalysisContext(await readCircuit(), 'component', 'R14'));
+  assert.deepEqual(comparison.calls[0].context, shippedContext);
+  // The browser must send the shipped prompt text. Readable branch anchors changed between releases.
+  assert.deepEqual({ ...shippedContext, anchors: currentContext.anchors }, currentContext);
   assert.deepEqual(comparison.calls[0].context, comparison.calls[1].context);
   assert.equal(comparison.calls[0].question, comparison.calls[1].question);
   assert.ok(!JSON.stringify(comparison.calls[1]).includes('独立模拟回复'));
@@ -478,10 +430,6 @@ main().catch(error => {
   console.error(error);
   process.exitCode = 1;
 }).finally(async () => {
-  socket?.close();
-  if (edge && edge.exitCode === null) edge.kill();
-  if (profile && path.dirname(path.resolve(profile)) === path.resolve(os.tmpdir()) && path.basename(profile).startsWith('schematic-share-edge-')) {
-    await fs.rm(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 250 }).catch(() => {});
-  }
+  await browser?.close();
 });
 

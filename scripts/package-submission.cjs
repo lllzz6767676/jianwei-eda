@@ -11,7 +11,7 @@ async function main() {
   const dir = await mkdtemp(path.join(os.tmpdir(), 'schematic-contest-package-'));
   const source = path.join(dir, 'source.zip');
   const bundle = path.join(dir, 'history.bundle');
-  const title = '原理图点读-v' + version;
+  const title = '见微-v' + version;
   const target = path.join(root, 'build', 'dist', title + '-参赛包.zip');
   try {
     const commit = git(['rev-parse', 'HEAD']);

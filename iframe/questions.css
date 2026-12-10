@@ -19,3 +19,4 @@
 .ask-evidence { margin-top: 10px; padding: 9px 0; border-top: 1px solid var(--line); font-size: .9em; overflow-wrap: anywhere; }
 .ask-evidence h3 { margin: 0; font-size: 1em; }
 .ask-evidence ul { margin: 5px 0 0; padding-inline-start: 20px; }
+.questions .ask-use-evidence{display:flex;align-items:center;gap:5px}.questions .ask-use-evidence[hidden]{display:none}.questions .ask-use-evidence input{width:auto;margin:0}

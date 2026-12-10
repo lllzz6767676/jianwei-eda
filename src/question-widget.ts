@@ -1,6 +1,6 @@
 import type { AnalysisContext } from './analysis';
 import type { View } from './reader';
-import { circuitFindings } from './answer-evidence';
+import { branchConflicts, circuitFindings, withCircuitEvidence } from './answer-evidence';
 
 const bridge = 'http://127.0.0.1:4186';
 interface ModelChoice { id: string; label: string; service: string; local: boolean }
@@ -43,9 +43,11 @@ export function questionWidget(root: HTMLElement) {
     <label>分析范围<select name="scope"><option value="selected">当前元件或线路</option><option value="board">整张原理图</option></select></label>
     <small class="ask-scope"></small>
     <label>你的问题<textarea name="question" maxlength="480" rows="2" required placeholder="这颗元件有什么用？在什么条件下可以省装？"></textarea></label>
+    <label class="ask-use-evidence" hidden><input type="checkbox" name="withEvidence"> 附上本机网表复核</label>
     <small class="ask-destination"></small><button type="submit" disabled>开始分析</button></form>
-    <p role="status" class="ask-status"></p><div class="ask-answer" aria-live="polite"></div>
-    <section class="ask-evidence" hidden><h3>本机网表核对</h3><ul></ul></section></details>`;
+    <p role="status" class="ask-status"></p>
+    <section class="ask-evidence" hidden><h3>本机网表核对</h3><ul></ul></section>
+    <div class="ask-answer" aria-live="polite"></div></details>`;
   const form = root.querySelector('form')!;
   const field = (name: string) => form.elements.namedItem(name)!;
   const pair = field('pair') as HTMLInputElement;
@@ -54,6 +56,7 @@ export function questionWidget(root: HTMLElement) {
   const primary = field('primary') as HTMLSelectElement;
   const second = field('second') as HTMLSelectElement;
   const scope = field('scope') as HTMLSelectElement;
+  const includeEvidence = field('withEvidence') as HTMLInputElement;
   const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
   const status = root.querySelector<HTMLElement>('.ask-status')!;
   const result = root.querySelector<HTMLElement>('.ask-answer')!;
@@ -72,6 +75,9 @@ export function questionWidget(root: HTMLElement) {
 
   function refresh() {
     const ctx = context();
+    const available = Boolean(ctx && circuitFindings(ctx).length);
+    includeEvidence.parentElement!.hidden = !available;
+    includeEvidence.disabled = !available;
     const where = models.filter(m => picked().includes(m.id) && !m.local).map(m => m.service);
     scopeNote.textContent = ctx ? ctx.target + ' · 下方问题将附上 ' + ctx.components.length + ' 个元件、' + ctx.nets.length + ' 条网络的接线资料。' +
       (ctx.truncated ? '部分端点或网络已节选。' : '') : '';
@@ -110,6 +116,7 @@ export function questionWidget(root: HTMLElement) {
     clearAnswers();
   });
   second.addEventListener('change', clearAnswers);
+  includeEvidence.addEventListener('change', clearAnswers);
   question.addEventListener('input', () => { if (active || result.childElementCount) clearAnswers(); });
 
   load.addEventListener('click', async () => {
@@ -141,8 +148,9 @@ export function questionWidget(root: HTMLElement) {
   function showReply(reply: Reply, ctx: AnalysisContext) {
     const article = document.createElement('article');
     article.append(node('strong', reply.model));
-    if (reply.warnings?.length) {
-      const warning = node('p', '接线复核 · ' + reply.warnings.join(' '));
+    const warnings = [...new Set([...(reply.warnings ?? []), ...branchConflicts(ctx, reply.answer)])];
+    if (warnings.length) {
+      const warning = node('p', '接线复核 · ' + warnings.join(' '));
       warning.className = 'ask-warning';
       article.append(warning);
     }
@@ -163,7 +171,8 @@ export function questionWidget(root: HTMLElement) {
 
   form.addEventListener('submit', async event => {
     event.preventDefault();
-    const ctx = context();
+    const original = context();
+    const ctx = original && includeEvidence.checked && !includeEvidence.disabled ? withCircuitEvidence(original) : original;
     const asked = question.value.trim();
     if (!ctx || !asked || submit.disabled) return;
     clearAnswers();

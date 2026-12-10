@@ -1,21 +1,35 @@
-# 原理图点读
+# 见微 · 原理图智能解读与设计复核
 
-嘉立创 EDA 专业版扩展。第一次装板的人可以点一个元件，看看它有什么用、能不能少焊。熟悉电路的人可以直接查这颗器件接到哪个引脚、判断依据是什么。比如 STM32 样板上的 R13 和 R14 都是 1 kΩ，一颗管电源灯，一颗管程序控制的灯。换选元件就能看到两条不同的支路。
+见微是嘉立创 EDA 专业版的通用原理图点读扩展。拿到一份 AI 生成的设计或接手别人的工程，点一个元件就能看它接在哪里、为什么要装、少焊会失去什么。第一次装板的人可以据此取舍指示灯、按键和接口保护。工程师可以沿引脚核对支路、代入参数复算，再把带图的解释发给同事。
 
 **工具生态赛道 · #嘉立创EDA AI生态热身赛**
 
-v1.3.1 可以让两个模型独立解读同一份接线。打开下方 HTML，点 R14，展开 **对照已保存的云端实测回答**。切到“改接到 3V3 的副本”，就能看到同样的问题只改一根线后，各模型怎样改判。转发这一个文件就能离线看到原图、回答、引脚和逐条复核意见。
+**先试用**　打开按钮复位示例，点图上的 C8。入门版讲松开按钮时电容怎样充电，工程师版可以展开时间复核。图上的 10 kΩ 和 100 nF 对应 1 ms。每份 HTML 都可以单独转发，离线点读与计算无需安装软件或填写密钥。
 
-[打开可转发的离线 HTML](build/dist/STM32-原理图点读.html) · [安装 EDA 扩展](build/dist/schematic-reader_v1.3.1.eext) · [模型实测与逐题复核](competition/compatibility.md) · [目标验收表](competition/acceptance.md) · [演示视频](competition/video.md)
+[打开按钮复位示例](build/dist/见微-按钮复位.html) · [安装 v1.4.0 扩展](build/dist/schematic-reader_v1.4.0.eext) · [打开从 EDA 导出的整张图纸](build/dist/见微-原理图点读示例.html) · [演示视频](competition/video.md) · [目标验收表](competition/acceptance.md)
 
 ## 安装与点读
 
-1. 在嘉立创 EDA 专业版中，选择 **高级 → 扩展管理器 → 导入**，导入上方 v1.3.1 的 `.eext`，并在「已安装」确认已启用。
-2. 选择 **文件 → 打开工程**，打开 [STM32 文件夹工程](sample/cli-converted/stm32/stm32.eprj3)。保留 `stm32` 文件夹中的配套文件，然后在工程树双击原理图图页 **P1**。 [第三方原始工程](upstream/Hardware/ProPrj_stm32_2025-12-13.epro)
-3. 在原理图顶部菜单或 **高级 → 原理图点读** 中选择 **开启点读**。单击 R13 或 R14 的本体或位号，再单击 NRST 或 PA13/SWDIO 标签。入门模式可展开「对照图上的接线」查看说明用到的引脚。工程师模式可展开「连接依据」或「完整端点」。
-4. 可随时切换 **工程师、入门、双版同显**。切换后保留当前对象，扩展会保存阅读偏好。用窗口关闭按钮或扩展菜单 **关闭点读** 结束监听。
+1. 在嘉立创 EDA 专业版选择 **高级 → 扩展管理器 → 导入**，打开 v1.4.0 的 `.eext`，在「已安装」确认已启用。
+2. 打开自己的工程，在工程树中双击一页原理图。进入 **高级 → 见微 · 原理图点读 → 开启点读**，点选元件、位号或网络标签。
+3. 在 **入门、工程师、双版同显** 之间切换。工程师模式可以展开连接依据、完整端点和适用的计算。遇到未识别的电路，卡片列出读到的接线并标明用途待确认。
+4. 选择 **高级 → 见微 · 原理图点读 → 导出工程点读 HTML**，在保存窗口选择目标位置。收件人用浏览器打开该文件即可。文件包含本工程的原图和网表，可在发送前用浏览器检查。
 
-入门模式回答「要不要装」。例如，样板上的 R14 与 LED1 串联，产品用不到 PC13 指示灯时可以一起省下这两颗。保留灯就要保留限流电阻。选中网络时，入门模式说明这根线把哪些器件连起来。工程师模式可查看引脚、网络名及判断依据。讲解中涉及固件选择、外部供电或烧录工装的装配条件，需要结合实际产品确认。
+**工程师复核**　串联指示灯按实际 A/K 和两端接线区分电源、高电平驱动、低电平吸收电流。输入器件压降与带载电压后显示电流，可分别与灯和引脚的允许电流对照。单上拉、单电容的低有效复位支路可复算 `τ = RC`，给出供电和释放阈值后可算电压回升时间。每个输入均列单位和出处，手动值可填手册页码或测量条件。支路有额外负载、极性不明或缺少参数时会保留相应不确定性。
+
+**装配取舍**　电阻焊盘留空会切断串联灯支路，跨接两焊盘会绕过限流。并在信号线与地之间的 TVS 省装后可能仍能工作，但插拔和静电保护会减弱。串联保险器省装则断开这条电流路径。保留哪些元件要结合实际环境、器件手册及试板结果。
+
+### 导出自己的工程
+
+在仓库目录运行 `npm ci` 后，可以从已在 EDA 打开的 `.eprj3` 导出整个工程，也可以直接给一份 JLCEDA 网表生成连接视图。命令行按工程路径匹配当前会话。EDA 未加入 PATH 时，加 `--eda "专业版可执行程序路径"`。
+
+```powershell
+npm run export -- --project "D:/我的工程/控制板.eprj3" --out "控制板-点读.html"
+npm run export -- --netlist examples/status-indicator.netlist.json --with-reports --out "状态指示灯.html"
+npm run export -- --netlist examples/button-rc-reset.netlist.json --svg examples/button-rc-reset.svg --with-reports --out "按钮复位.html"
+```
+
+工程可以有多张原理图和图页。图纸来自当前 EDA 图页的矢量导出。只有网表时，文件按真实网络列出连接的元件和引脚。`--with-reports` 将通过审计的公开 API 原文附在对应的案例上，校验网表摘要和逐条复核签名。自己的工程也可以在「用模型分析原理图」中提交同题对照。[工程导出脚本](scripts/export-project.cjs) · [公开案例与预期](examples/README.md)
 
 供电、复位、时钟和调试部分参考了立创开发板的中文入门教学及 ST 的 STM32F10xxx 硬件指南。插件根据当前工程的接线生成具体说明。[立创开发板《单片机是什么》](https://openkits-wiki.easyeda.com/zh-hans/fdb/basic/mcu-introduction.html) · [ST《STM32F10xxx 硬件开发指南》](https://shequ.stmicroelectronics.cn/thread-620346-1-1.html)
 
@@ -38,7 +52,11 @@ npm run ai -- serve --provider siliconflow
 
 [云端、自建和本地模型配置](competition/models.md) · [逐模型实测结果与完整记录](competition/compatibility.md)
 
-### 同一道题，各模型答得有多像
+### 跨工程的模型实测
+
+v1.4.0 在状态指示灯和按钮复位两份原创网表上，向 DeepSeek、通义、智谱和 Kimi 各提同样五道题，两轮共取得 40 份原文。复位题通常能对上引脚。把 R3 的一个脚从控制信号移到固定电源后，只有智谱在两轮都给出了正确的点亮条件。页面可同时查看本机支路、模型原话、引用及复核说明。可读回答和工程判断准确率分别记录。[状态灯原图](build/dist/见微-状态指示灯.html) · [单引脚改接副本](build/dist/见微-指示灯改接.html) · [四家逐题记录和历史结果](competition/compatibility.md)
+
+### v1.3.1 历史对照
 
 2026 年 12 月 10 日用硅基流动国内站实测八家开发方。其中 DeepSeek V4.1 Flash、Qwen3.8-27B、GLM-5.3-Flash、Kimi K2.7 Code、Xing4.1 Preview、LongCat 2.0 是本轮主测，另测 Ling-flash-2.0 和 Seed-OSS-36B-Instruct。七款模型答齐五题，共取得 35 份正文。Seed 五题经重试仍无可读正文。
 
@@ -46,7 +64,7 @@ npm run ai -- serve --provider siliconflow
 
 五题的事实和引用均通过自动评分的是 DeepSeek V4.1 Flash，其改线回答还有一句超出接线证据的跨接推断。分享页保留模型原文，在旁边给出逐条复核和图上引脚。动态问答也会根据当前网表提示串联支路、电容或同电压不同网名的对应关系。[五题评分和逐条复核](competition/compatibility.md#对照接线复核模型原文) · [第一轮暴露的问题](competition/history/cloud-v1.3.0/README.md)
 
-## 三个可直接复现的案例
+## 三个可直接复现的整板案例
 
 在项目目录运行 `npm ci`，再运行下表中的命令。这三个离线案例读取从真实 EDA 宿主导出的 STM32 网表。云端评测覆盖相同器件、改线副本和整板概览。
 
@@ -57,11 +75,11 @@ npm run ai -- serve --provider siliconflow
 | C6 怎样帮助稳定供电？ | `npm run examples -- supply` | C6 跨接 3V3 与 GND，起旁路作用，接线依据包括 U1 的 9 脚 VDDA。 |
 
 ```powershell
-npm run ai -- verify --provider siliconflow --model deepseek-ai/DeepSeek-V4.1-Flash --out competition/cloud-runs/deepseek.json
+node scripts/evaluate.cjs --suite cross-project --round connectivity --provider siliconflow --model deepseek-ai/DeepSeek-V4.1-Flash --out build/model-runs/my-deepseek.json
 npm run matrix
 ```
 
-第一条命令提出五道题，保存模型原文、引脚引用、版本信息、逐项判定和 API 返回的用量。原图与改线题使用相同问法，只有 R14 的一个引脚从 PC13 改到 3V3。第二条命令从当前源码重建输入、核对记录并按模型开发方去重。云端发布名可能更新，报告保留调用时间及服务实际披露的版本信息。[公开题目](model/analysis-cases.json) · [赛事规则](https://oshwhub.com/activities/ai-hardware-tool-ecosystem)
+第一条命令提出五道题，保存模型原文、引脚引用、版本信息、逐项判定和 API 返回的用量。跨工程原图与改线题使用相同问法，只改 R3 的一个引脚。第二条命令按各轮对应源码重建输入、核对记录并按开发方去重。云端发布名可能更新，报告保留调用时间及服务实际披露的版本信息。[跨工程题目](model/cross-project-cases.json) · [赛事规则](https://oshwhub.com/activities/ai-hardware-tool-ecosystem)
 
 ## 立创商城报价
 
@@ -101,7 +119,7 @@ node scripts/export-sample.cjs --out build/model-runs/eda-live.json
 npm run examples -- --netlist build/model-runs/eda-live.json
 ```
 
-运行 `node scripts/check-browser.cjs --require-records` 可用 Edge 验证正式 HTML。脚本会在断网条件下点击全部 87 个图元，逐份比对实测原文和引用，并切换桌面、键盘和 390 像素宽的触摸界面。其他 Chromium 浏览器可通过 `READER_BROWSER` 指定可执行文件位置。
+运行 `node scripts/check-browser.cjs --require-records` 可用 Edge 验证含旧版实测回放的 STM32 HTML。脚本会在断网条件下点击全部 87 个图元，逐份比对实测原文和引用，并切换桌面、键盘和 390 像素宽的触摸界面。其他 Chromium 浏览器可通过 `READER_BROWSER` 指定可执行文件位置。
 
 ### 当前验证记录
 

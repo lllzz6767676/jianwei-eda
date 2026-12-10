@@ -2,6 +2,7 @@ import { CircuitIndex, Component, Endpoint, Net } from './circuit';
 import { explainComponent, explainNet } from './explanations';
 import type { PriceResult, ProductIdentity } from './pricing';
 import type { AnalysisContext } from './analysis';
+import { calculateFor, type Calculation } from './calculations';
 
 export const REQUEST_TOPIC = 'schematic-reader:request';
 export const VIEW_TOPIC = 'schematic-reader:view';
@@ -29,6 +30,7 @@ export interface Card {
   endpoints: string[];
   mainEndpoints?: string[];
   price?: PriceResult;
+  calculation?: Calculation;
 }
 
 export interface View {
@@ -62,6 +64,7 @@ export function componentCard(index: CircuitIndex, component: Component): Card {
     title: detail ? `${component.ref} ${detail}` : component.ref,
     detail: component.model && detail !== component.model ? component.model : undefined,
     ...explainComponent(index, component),
+    calculation: calculateFor(index, { part: component }),
     endpoints: index.netsFor(component.id).flatMap(net => net.endpoints.filter(pin => pin.componentId === component.id)
       .map(pin => `${endpointText(index, pin)} → ${net.name || '未命名网络'}`)),
   };
@@ -74,6 +77,7 @@ export function netCard(index: CircuitIndex, net: Net): Card {
     title: netTitle(index, net),
     detail: `${net.endpoints.length} 个端点`,
     ...explanation,
+    calculation: calculateFor(index, { net }),
     endpoints: net.endpoints.map(pin => endpointText(index, pin)),
     mainEndpoints: explanation.keyEndpoints?.map(pin => endpointText(index, pin)),
   };

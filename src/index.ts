@@ -1,4 +1,3 @@
-import { parseJlcNetlist } from './circuit';
 import type { CircuitIndex, Net } from './circuit';
 import { PriceBook } from './pricing';
 import { componentCard, MODE_KEY, netCard, product, readMode, REQUEST_TOPIC, VIEW_TOPIC } from './reader';
@@ -7,6 +6,8 @@ import type { ProductIdentity } from './pricing';
 import { readSelection } from './selection';
 import type { Selection } from './selection';
 import { makeAnalysisContext } from './analysis';
+import { captureProject, readSchematicNetlist } from './capture-project';
+import { projectHtml } from './project-data';
 
 const frameId = 'reader-panel';
 const selectionListener = 'reader-selection';
@@ -42,19 +43,6 @@ async function refreshPrice(ticket: number, identity: ProductIdentity): Promise<
   if (active && ticket === revision && selectedProduct === identity && view.card?.kind === 'component') {
     publish({ card: { ...view.card, price } });
   }
-}
-
-async function readNetlist(): Promise<CircuitIndex> {
-  let text: string | undefined;
-  try {
-    const file = await eda.sch_ManufactureData?.getNetlistFile('SchematicReader', ESYS_NetlistType.JLCEDA_PRO);
-    text = await file?.text();
-  } catch {
-    // Older hosts can return the same netlist as text.
-  }
-  text ||= await eda.sch_Netlist.getNetlist(ESYS_NetlistType.JLCEDA_PRO);
-  if (!text) throw new Error('当前原理图未返回网表。');
-  return parseJlcNetlist(text);
 }
 
 async function matchNet(index: CircuitIndex, choice: Extract<Selection, { kind: 'net' }>): Promise<Net | undefined> {
@@ -106,7 +94,7 @@ async function refreshSelection(): Promise<void> {
       component: async id => (await eda.sch_PrimitiveComponent.getAll()).find(item => item.getState_PrimitiveId() === id),
     }, page.uuid);
     if (!active || ticket !== revision) return;
-    const index = await readNetlist();
+    const index = await readSchematicNetlist();
     const net = choice?.kind === 'net' ? await matchNet(index, choice) : undefined;
     const current = await eda.dmt_Schematic.getCurrentSchematicPageInfo();
     if (!active || ticket !== revision || page.uuid !== current?.uuid) return;
@@ -197,12 +185,12 @@ export async function openReader(): Promise<void> {
     if (typeof eda.sys_IFrame.openIFrameToPanel === 'function') {
       try {
         opened = await eda.sys_IFrame.openIFrameToPanel(frameId, '/iframe/index.html', ESYS_PanelPosition.RIGHT,
-          ESYS_PanelTab.SCH_ATTR, { title: '原理图点读', closeButton: true, buttonCallbackFn: stopListening });
+          ESYS_PanelTab.SCH_ATTR, { title: '见微 · 原理图点读', closeButton: true, buttonCallbackFn: stopListening });
       } catch { /* Use the nonmodal extension window on older hosts. */ }
     }
     if (!opened) {
       opened = await eda.sys_IFrame.openIFrame('/iframe/index.html', 390, 620, frameId, {
-        title: '原理图点读', grayscaleMask: false, minimizeButton: true,
+        title: '见微 · 原理图点读', grayscaleMask: false, minimizeButton: true,
         buttonCallbackFn: button => { if (button === 'close') stopListening(); },
       });
     }
@@ -221,4 +209,22 @@ export async function openReader(): Promise<void> {
 export async function closeReader(): Promise<void> {
   stopListening();
   await eda.sys_IFrame.closeIFrame(frameId);
+}
+
+let exporting = false;
+export async function exportProjectHtml(): Promise<void> {
+  if (exporting) return;
+  exporting = true;
+  try {
+    const file = await eda.sys_FileSystem.getExtensionFile('/viewer/project.html');
+    if (!file) throw new Error('扩展缺少导出模板，请重新安装扩展。');
+    const project = await captureProject();
+    const html = projectHtml(await file.text(), project);
+    const safeName = project.title.replace(/[<>:"/\\|?*\u0000-\u001f]/g, '_').slice(0, 100) || '工程';
+    await eda.sys_FileSystem.saveFile(new Blob([html], { type: 'text/html;charset=utf-8' }), safeName + '-见微点读.html');
+  } catch (error) {
+    eda.sys_Dialog.showInformationMessage(error instanceof Error ? error.message : '工程导出失败。', '见微 · 工程导出');
+  } finally {
+    exporting = false;
+  }
 }

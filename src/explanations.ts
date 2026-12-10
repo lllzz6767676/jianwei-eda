@@ -10,27 +10,29 @@ interface NetExplanation extends Explanation {
   keyEndpoints?: Endpoint[];
 }
 
-type PartKind = 'resistor' | 'capacitor' | 'led' | 'switch' | 'crystal' | 'regulator' | 'mcu' | 'usb' | 'header' | 'unknown';
+type PartKind = 'resistor' | 'capacitor' | 'led' | 'switch' | 'crystal' | 'regulator' | 'mcu' | 'usb' | 'header' | 'tvs' | 'fuse' | 'unknown';
 type PinRole = 'reset' | 'boot' | 'swdio' | 'swclk' | 'hse' | 'lse' | 'dp' | 'dm' | 'cc' | 'vin' | 'vout' | 'enable' | 'supply' | 'gpio';
 type ConnectedPin = { net: Net; endpoint: Endpoint };
 
 const partPatterns: [PartKind, RegExp][] = [
+  ['tvs', /\bTVS\b|瞬态(?:电压)?抑制|transient.voltage.suppressor|静电保护二极管|ESD protection diode/i],
+  ['fuse', /\b(?:fuse|polyfuse)\b|保险丝|熔断器|自恢复保险/i],
   ['usb', /\btype[-_ ]?c\b|\b(?:micro|mini)[-_ ]usb\b|\busb[-_ ](?:a|b|connector|receptacle)\b|USB接口/i],
-  ['switch', /(?:tactile|push[ -]?button|\bswitch\b|按键|开关|^TS[-_]\d)/i],
+  ['switch', /(?:tactile|push[ -]?button|\bswitch\b|SPST[- ]NO|按钮|按键|开关|^TS[-_]\d)/i],
   ['led', /(?:\bled\b|light emitting diode|发光二极管|^NCD0603)/i],
   ['regulator', /(?:\bldo\b|linear (?:voltage )?regulator|线性稳压|^ME6211|^AMS1117|^AP2112)/i],
   ['mcu', /(?:^STM32|^ATmega|^RP20(?:40|50)|microcontroller|微控制器|\bMCU\b)/i],
   ['crystal', /(?:\bcrystal\b|\bxtal\b|晶振|晶体|\d(?:\.\d+)?\s*[kM]Hz\b)/i],
-  ['header', /(?:pin header|\bconnector\b|排针|排母|(?:^|\s)(?:PZ|DZ)254\w*[-_]|2\.54[-_ ]\d+\s*[*xX])/i],
+  ['header', /(?:pin header|\bconnector\b|排针|排母|电源接口|接线端子|(?:^|\s)(?:PZ|DZ)254\w*[-_]|2\.54[-_ ]\d+\s*[*xX])/i],
   ['capacitor', /(?:\bcapacitor\b|陶瓷电容|电解电容|\d(?:\.\d+)?\s*[pnumμµ]F\b|^CL\d{2}[A-Z]\d{3}|^GRM\d)/i],
   ['resistor', /(?:\bresistor\b|电阻|[ΩΩ]|\b\d+(?:\.\d+)?\s*[kKmM]?ohms?\b|\b\d+[RKM]\d*\b|^(?:RC\d{4}|\d{4}WGF))/i],
 ];
 
-const groundName = /^(?:gnd|[adp]gnd|vss|vssa|0v|地)(?:[-_]\w+)?$/i;
-const supplyName = /^(?:\+?\d+(?:\.\d+)?V\d*|V(?:CC|DD|BAT|BUS|DDA|REF\+))(?:[-_]\w+)?$/i;
-const gpioName = /(?:^|[^A-Z0-9])P[A-K]\d{1,2}(?=$|[^A-Z0-9])/i;
+export const groundName = /^(?:gnd|[adp]gnd|vss|vssa|0v|地)(?:[-_]\w+)?$/i;
+export const supplyName = /^(?:\+?\d+(?:\.\d+)?V\d*|V(?:CC|DD|BAT|BUS|DDA|REF\+))(?:[-_]\w+)?$/i;
+const gpioName = /(?:^|[^A-Z0-9])(?:P[A-K]\d{1,2}|GPIO[_-]?\d{1,3})(?=$|[^A-Z0-9])/i;
 const pinPatterns: [PinRole, RegExp][] = [
-  ['reset', /\b(?:NRST|NRESET|RESET_N|RESET#|RST_N)\b/i],
+  ['reset', /^(?:NRST|NRESET|RESET_N|RESET#|RST_N|\/RESET)$/i],
   ['boot', /\bBOOT[01]?\b/i],
   ['swdio', /\bSWDIO\b/i],
   ['swclk', /\bSWCLK\b/i],
@@ -53,10 +55,15 @@ const stm32Pins: Record<string, PinRole> = {
 };
 const me6211Pins: Record<string, PinRole> = { 1: 'vin', 3: 'enable', 5: 'vout' };
 
-function kind(component?: Component): PartKind {
+export function kind(component?: Component): PartKind {
   if (!component) return 'unknown';
   const properties = [component.model, component.value ?? '', component.description ?? ''];
-  return partPatterns.find(([, pattern]) => properties.some(property => pattern.test(property)))?.[0] ?? 'unknown';
+  const identified = partPatterns.find(([, pattern]) => properties.some(property => pattern.test(property)))?.[0];
+  if (identified) return identified;
+  if (/^R\d+[A-Z]?$/i.test(component.ref)) return 'resistor';
+  if (/^C\d+[A-Z]?$/i.test(component.ref)) return 'capacitor';
+  if (/^LED\d+/i.test(component.ref)) return 'led';
+  return 'unknown';
 }
 
 function pinRole(component: Component, endpoint: Endpoint): PinRole | undefined {
@@ -67,7 +74,7 @@ function pinRole(component: Component, endpoint: Endpoint): PinRole | undefined 
   return symbolRole;
 }
 
-function connections(index: CircuitIndex, component: Component): ConnectedPin[] {
+export function connections(index: CircuitIndex, component: Component): ConnectedPin[] {
   return index.netsFor(component.id).flatMap(net => net.endpoints
     .filter(endpoint => endpoint.componentId === component.id).map(endpoint => ({ net, endpoint })));
 }
@@ -75,7 +82,27 @@ function connections(index: CircuitIndex, component: Component): ConnectedPin[] 
 function neighbor(index: CircuitIndex, net: Net, partKind: PartKind, role?: PinRole): Endpoint | undefined {
   return net.endpoints.find(endpoint => {
     const component = index.components.get(endpoint.componentId);
-    return component && kind(component) === partKind && (!role || pinRole(component, endpoint) === role);
+    if (!component) return false;
+    if (partKind === 'mcu' && role === 'reset') return resetInput(component, endpoint);
+    return kind(component) === partKind && (!role || pinRole(component, endpoint) === role);
+  });
+}
+
+export function resetInput(part: Component, pin: Endpoint): boolean {
+  const text = [part.model, part.description].join(' ');
+  return (kind(part) === 'mcu' || (/^U\d/i.test(part.ref) && /复位输入|reset input|reset pin/i.test(text))) &&
+    pinRole(part, pin) === 'reset' && !/(?:复位输出|reset output|supervisor)/i.test(text);
+}
+
+export function outputPin(index: CircuitIndex, net: Net): Endpoint | undefined {
+  return net.endpoints.find(pin => {
+    const part = index.components.get(pin.componentId);
+    if (!part || !(kind(part) === 'mcu' || /^U\d/i.test(part.ref))) return false;
+    if (pinRole(part, pin) === 'gpio') return true;
+    const name = pin.pinName;
+    if (!name) return false;
+    return (part.description ?? '').split(/[。；;，,\n]/).some(clause =>
+      clause.split(/[^\w]+/).includes(name) && /推挽输出|push.pull output/i.test(clause) && !/非推挽|不是推挽/i.test(clause));
   });
 }
 
@@ -133,8 +160,9 @@ function isBootSelector(pins: ConnectedPin[]): boolean {
     && pins.some(pin => groundName.test(pin.net.name)) && pins.some(pin => supplyName.test(pin.net.name));
 }
 
-function ledBranch(index: CircuitIndex, component: Component, pins: ConnectedPin[]): Explanation | undefined {
+export function ledPath(index: CircuitIndex, component: Component, pins = connections(index, component)) {
   const selfKind = kind(component);
+  if (selfKind !== 'led' && selfKind !== 'resistor') return;
   const baseKind = selfKind === 'resistor' ? 'led' : 'resistor';
   if (pins.length !== 2 || pins[0].net.id === pins[1].net.id) return undefined;
   for (const junction of pins) {
@@ -149,7 +177,7 @@ function ledBranch(index: CircuitIndex, component: Component, pins: ConnectedPin
     if (!partnerOuter || partnerPins.length !== 2 || selfOuter.net.id === partnerOuter.net.id) continue;
 
     const outer = [selfOuter, partnerOuter];
-    const gpioPins = outer.filter(pin => neighbor(index, pin.net, 'mcu', 'gpio'));
+    const gpioPins = outer.filter(pin => outputPin(index, pin.net));
     const gpio = gpioPins[0];
     const power = outer.find(pin => supplyName.test(pin.net.name));
     const ground = outer.find(pin => groundName.test(pin.net.name));
@@ -162,10 +190,25 @@ function ledBranch(index: CircuitIndex, component: Component, pins: ConnectedPin
     const ledPin = selfKind === 'led' ? junction.endpoint : partnerPin;
     const ledOuter = selfKind === 'led' ? selfOuter : partnerOuter;
     const ledOuterPolarity = ledOuter.endpoint.pinName?.toUpperCase();
-    if ((ledOuter === ground && ledOuterPolarity === 'A') || (ledOuter === power && ledOuterPolarity === 'K')) continue;
-    const control = gpio ? `由主控 ${gpio.net.name} 控制的指示灯` : `${power!.net.name} 电源指示灯`;
+    const positive = power ?? gpio;
+    // The outside LED pin is the anode on the high side and the cathode on the low side.
+    if (ledOuterPolarity === 'A' && ledOuter !== positive || ledOuterPolarity === 'K' && ledOuter === positive) continue;
+    return { resistor, led, ledPin, ledOuter, junction, partnerPin, outer, power, ground, gpio, selfOuter, partnerOuter };
+  }
+}
+
+function ledBranch(index: CircuitIndex, component: Component, pins: ConnectedPin[]): Explanation | undefined {
+    const branch = ledPath(index, component, pins);
+    if (!branch) return;
+    const { resistor, led, ledPin, ledOuter, junction, partnerPin, outer, power, ground, gpio, selfOuter, partnerOuter } = branch;
+    const ledOuterPolarity = ledOuter.endpoint.pinName?.toUpperCase();
+    const selfKind = kind(component);
+    const driver = gpio && outputPin(index, gpio.net);
+    const program = driver && kind(index.components.get(driver.componentId)) === 'mcu';
+    const control = gpio ? (program ? '主控 ' : '') + gpio.net.name + ' 控制的指示灯' : power!.net.name + ' 电源指示灯';
     const limited = `${resistor.ref} 与 ${led.ref} 串联在 ${netName(selfOuter.net)} 和 ${netName(partnerOuter.net)} 之间。支路导通时，电阻给${control}限流。`;
-    const purpose = gpio ? `程序通过 ${netName(gpio.net)} 让 ${led.ref} 亮或灭。` : `${led.ref} 用来显示 ${netName(power!.net)} 这一路有没有电。`;
+    const purpose = gpio ? (program ? '主控程序通过 ' : '电路通过 ') + gpio.net.name + ' 让 ' + led.ref + ' 亮或灭。'
+      : led.ref + ' 用来显示 ' + netName(power!.net) + ' 这一路有没有电。';
     const omission = gpio
       ? `如果调试和使用都用不到这盏灯，可把 ${led.ref} 和 ${resistor.ref} 一起留空。`
       : `如果用不到电源指示，可把 ${led.ref} 和 ${resistor.ref} 一起留空，用万用表测 ${power!.net.name} 对 ${ground!.net.name} 的电压。`;
@@ -173,9 +216,8 @@ function ledBranch(index: CircuitIndex, component: Component, pins: ConnectedPin
     const beginner = selfKind === 'resistor'
       ? `${purpose}${resistor.ref} 让流过灯的电流别太大。要用这盏灯，就把电阻也装上。${omission}`
       : `${purpose}装灯时要一起装 ${resistor.ref}，让流过灯的电流别太大。${polarized ? '焊接前对准正负极，A 是正极，K 是负极。' : ''}${omission}`;
-    return { engineer: limited, beginner, evidence: [trace(index, junction.net, [junction.endpoint, partnerPin]), ...evidenceFor(index, outer)] };
-  }
-  return undefined;
+    const assembly = resistor.ref + ' 的两只焊盘留空时，这条支路断开，灯不会亮。用导线短接两只焊盘，会绕过限流电阻，灯或驱动端可能过流。';
+    return { engineer: limited + assembly, beginner: beginner + assembly, evidence: [trace(index, junction.net, [junction.endpoint, partnerPin]), ...evidenceFor(index, outer)] };
 }
 
 function explainResistor(index: CircuitIndex, component: Component, pins: ConnectedPin[]): Explanation | undefined {
@@ -311,6 +353,19 @@ export function explainComponent(index: CircuitIndex, component: Component): Exp
   const evidence = evidenceFor(index, pins);
   const type = kind(component);
   const roleOf = (pin: ConnectedPin) => pinRole(component, pin.endpoint);
+  if (type === 'tvs' && pins.length === 2 && pins[0].net.id !== pins[1].net.id) {
+    const ground = pins.find(p => groundName.test(p.net.name));
+    const line = pins.find(p => p !== ground);
+    if (ground && line && !groundName.test(line.net.name)) return {
+      engineer: component.ref + ' 跨接 ' + netName(line.net) + ' 与 ' + netName(ground.net) + '。正常时仅有漏电，瞬态超过工作范围时可钳位。核对最大工作电压、钳位电压、脉冲额定值，高速信号还要核对结电容。',
+      beginner: '这颗保护管平时几乎不通电。插拔或静电让 ' + netName(line.net) + ' 的电压突然升高时，它能把一部分电流引到地。单独留空通常还能使用这条线，但少了一层保护。经常插拔、手能碰到的接口建议保留。想省成本，要先确认还有合适的保护，并在实际使用条件下做测试。焊盘短接会把这条线直接接地。',
+      evidence,
+    };
+  }
+  if (type === 'fuse' && pins.length === 2 && pins[0].net.id !== pins[1].net.id) {
+    return { engineer: component.ref + ' 串接 ' + netName(pins[0].net) + ' 与 ' + netName(pins[1].net) + '。电流过大时起过流保护作用，须核对持续电流、动作特性和额定电压。',
+      beginner: '这颗保险器串在两段线路中间。电流过大时，它会切断或限制电流。焊盘留空，这条路就断了。用导线跨过去能接通两端，却失去它的保护。靠这条路供电，就按图保留。', evidence };
+  }
   if (type === 'resistor') {
     const explanation = explainResistor(index, component, pins);
     if (explanation) return explanation;
@@ -400,7 +455,7 @@ export function explainComponent(index: CircuitIndex, component: Component): Exp
 }
 
 function powerEndpoints(index: CircuitIndex, net: Net): Endpoint[] {
-  const priority = { regulator: 0, mcu: 1, usb: 2, header: 4, capacitor: 5, switch: 6, led: 7, resistor: 8, crystal: 9, unknown: 10 };
+  const priority = { regulator: 0, mcu: 1, usb: 2, header: 4, fuse: 4, capacitor: 5, switch: 6, led: 7, resistor: 8, crystal: 9, tvs: 9, unknown: 10 };
   const biasPins = new Set(resistorPaths(index, net).filter(path => neighbor(index, path.remote.net, 'mcu', 'reset')
     || neighbor(index, path.remote.net, 'mcu', 'boot')).map(path => path.local));
   const rank = (endpoint: Endpoint) => biasPins.has(endpoint) ? 3 : priority[kind(index.components.get(endpoint.componentId))];
