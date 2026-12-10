@@ -1,15 +1,16 @@
 {
   "schema": 1,
   "release": "1.2.0",
-  "implementationSha256": "a66b568c4dcb733a5369f461b4ea0ceba0336a9ca6a21f643eb57f3ee6e7627c",
+  "implementationSha256": "1334431ef0f54e610f9dc2286e55043668e61edca03ed81ba96d136acf4c712e",
   "suiteSha256": "c55056ce894bbd8723d8be5e1f1fc9c0df43f59092a2b1d44d1d753e797efbb8",
   "netlistSha256": "c6ec380f40e6bca98ad3c984f1a36093bcb3991e2f1e94d68fbab60b0e605497",
-  "startedAt": "2026-12-10T07:35:21.271Z",
+  "startedAt": "2026-12-10T07:51:22.536Z",
   "provider": "ollama",
   "protocol": "ollama",
   "vendor": "Allen Institute for AI",
   "model": "olmo2:7b",
-  "modelName": "olmo2:7b",
+  "modelName": "OLMo 2 1124 7B Instruct",
+  "modelSource": "https://huggingface.co/allenai/OLMo-2-1124-7B-Instruct",
   "revision": "4208d3b406db076e1569c97a2fb67cf9c86b845544c1a61ff218259daf9e3538",
   "digest": "4208d3b406db076e1569c97a2fb67cf9c86b845544c1a61ff218259daf9e3538",
   "runtime": "Ollama 0.40.21",
@@ -31,7 +32,7 @@
       "topic": "FIT",
       "model": "olmo2:7b",
       "reportedModel": "olmo2:7b",
-      "durationMs": 9120,
+      "durationMs": 16645,
       "answer": {
         "heading": "装配取舍",
         "text": "程序通过 PC13 让 LED1 亮或灭。R14 让流过灯的电流别太大。要用这盏灯，就把电阻也装上。如果调试和使用都用不到这盏灯，可把 LED1 和 R14 一起留空。",
@@ -58,7 +59,7 @@
       "topic": "PINS",
       "model": "olmo2:7b",
       "reportedModel": "olmo2:7b",
-      "durationMs": 14273,
+      "durationMs": 149,
       "answer": {
         "heading": "实际接线",
         "text": "图中共有 5 个引脚记录。",
@@ -87,7 +88,7 @@
       "topic": "FUNCTION",
       "model": "olmo2:7b",
       "reportedModel": "olmo2:7b",
-      "durationMs": 21531,
+      "durationMs": 146,
       "answer": {
         "heading": "工作原理",
         "text": "该电容跨接 3V3 和 GND，为本电源网提供旁路，有助于降低电压扰动。同网供电端包括 U1 · 9/VDDA。",
@@ -106,10 +107,8 @@
     "--provider",
     "ollama",
     "--model",
-    "olmo2:7b",
-    "--vendor",
-    "Allen Institute for AI"
+    "olmo2:7b"
   ],
-  "finishedAt": "2026-12-10T07:36:06.262Z",
+  "finishedAt": "2026-12-10T07:51:39.593Z",
   "pass": true
 }

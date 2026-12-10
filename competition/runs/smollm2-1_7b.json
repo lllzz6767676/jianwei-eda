@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "release": "1.2.0",
-  "implementationSha256": "a66b568c4dcb733a5369f461b4ea0ceba0336a9ca6a21f643eb57f3ee6e7627c",
+  "implementationSha256": "1334431ef0f54e610f9dc2286e55043668e61edca03ed81ba96d136acf4c712e",
   "suiteSha256": "c55056ce894bbd8723d8be5e1f1fc9c0df43f59092a2b1d44d1d753e797efbb8",
   "netlistSha256": "c6ec380f40e6bca98ad3c984f1a36093bcb3991e2f1e94d68fbab60b0e605497",
-  "startedAt": "2026-12-10T07:19:14.062Z",
+  "startedAt": "2026-12-10T07:51:46.474Z",
   "provider": "ollama",
   "protocol": "ollama",
   "vendor": "Hugging Face",
@@ -32,7 +32,7 @@
       "topic": "FIT",
       "model": "smollm2:1.7b",
       "reportedModel": "smollm2:1.7b",
-      "durationMs": 2735,
+      "durationMs": 3222,
       "answer": {
         "heading": "装配取舍",
         "text": "程序通过 PC13 让 LED1 亮或灭。R14 让流过灯的电流别太大。要用这盏灯，就把电阻也装上。如果调试和使用都用不到这盏灯，可把 LED1 和 R14 一起留空。",
@@ -59,7 +59,7 @@
       "topic": "FIT",
       "model": "smollm2:1.7b",
       "reportedModel": "smollm2:1.7b",
-      "durationMs": 81,
+      "durationMs": 74,
       "answer": {
         "heading": "这根线的作用",
         "text": "按住按钮 SW1，这条线的电压会降到接近 0 伏，芯片就停下来。松开按钮后，等电压回到平时较高的值，芯片会重新启动。",
@@ -85,7 +85,7 @@
       "topic": "FIT",
       "model": "smollm2:1.7b",
       "reportedModel": "smollm2:1.7b",
-      "durationMs": 73,
+      "durationMs": 64,
       "answer": {
         "heading": "装配取舍",
         "text": "芯片突然需要更多电流时，这颗电容会放电，让 3V3 这条电源线的电压不容易一下子掉下去。第一次装板建议保留。几颗电容即使接在同一条线上，也可能各自给附近的芯片脚补电。想少装，先在试板上确认那些位置的电压也能保持稳定。",
@@ -106,6 +106,6 @@
     "--model",
     "smollm2:1.7b"
   ],
-  "finishedAt": "2026-12-10T07:19:17.003Z",
+  "finishedAt": "2026-12-10T07:51:49.874Z",
   "pass": false
 }

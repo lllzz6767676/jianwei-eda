@@ -1,6 +1,6 @@
 # v1.2.0 模型实测记录
 
-共测试 21 个模型版本，15 家模型开发方在同一版作品的三道中文题上全部通过。同一家开发方只计一次。
+本次测试覆盖 19 家模型开发方、24 个模型版本。其中 17 个版本在同一版作品的三道中文题上全部通过，按开发方去重后为 17 家。
 
 每个模型名链接到原始 JSON，内含运行命令、权重摘要或版本、输入、预期、实际栏目、网表证据与用时。Ollama 是本地推理工具。结果描述这些版本在本题组上的表现，赛事计分以主办方复核为准。
 
@@ -11,6 +11,7 @@
 | Allen Institute for AI | [olmo2:7b](runs/olmo2-7b.json) | ✓ FIT | ✓ PINS | ✓ FUNCTION | 通过 |
 | Cohere | [command-r7b:7b](runs/command-r7b-7b.json) | ✓ FIT | ✓ PINS | ✓ FUNCTION | 通过 |
 | DeepSeek | [deepseek-r1:1.5b](runs/deepseek-r1-1_5b.json) | × PINS | ✓ PINS | ✓ FUNCTION | 未通过 |
+| DeepSeek | [deepseek-r1:7b](runs/deepseek-r1-7b.json) | ✓ FIT | ✓ PINS | ✓ FUNCTION | 通过 |
 | Google | [gemma3:1b](runs/gemma3-1b.json) | × UNKNOWN | ✓ PINS | ✓ FUNCTION | 未通过 |
 | Google | [gemma3:4b](runs/gemma3-4b.json) | ✓ FIT | ✓ PINS | ✓ FUNCTION | 通过 |
 | Hugging Face | [hf.co/ggml-org/SmolLM3-3B-GGUF:Q4_K_M](runs/huggingface-smollm3-3b-q4-k-m.json) | ✓ FIT | ✓ PINS | ✓ FUNCTION | 通过 |
@@ -23,7 +24,9 @@
 | Microsoft | [phi3.5:latest](runs/phi3_5-latest.json) | ✓ FIT | ✓ PINS | ✓ FUNCTION | 通过 |
 | Mistral AI | [ministral-3:3b](runs/ministral-3-3b.json) | ✓ FIT | ✓ PINS | ✓ FUNCTION | 通过 |
 | NVIDIA | [nemotron-mini:4b](runs/nemotron-mini-4b.json) | ✓ FIT | ✓ PINS | ✓ FUNCTION | 通过 |
+| OpenBMB / 面壁智能 | [hf.co/mradermacher/MiniCPM4-0.5B-GGUF:Q8_0](runs/minicpm4-0_5b-q8_0.json) | × PINS | ✓ PINS | ✓ FUNCTION | 未通过 |
 | Shanghai AI Laboratory | [internlm2:1.8b](runs/internlm2-1_8b.json) | × PINS | ✓ PINS | × FIT | 未通过 |
+| Shanghai AI Laboratory | [internlm2:7b](runs/internlm2-7b.json) | ✓ FIT | ✓ PINS | ✓ FUNCTION | 通过 |
 | Stability AI | [stablelm2:1.6b](runs/stablelm2-1_6b.json) | ✓ FIT | ✓ PINS | ✓ FUNCTION | 通过 |
 | Technology Innovation Institute | [falcon3:1b](runs/falcon3-1b.json) | ✓ FIT | ✓ PINS | ✓ FUNCTION | 通过 |
 | Zhipu AI | [glm4:9b](runs/glm4-9b.json) | ✓ FIT | ✓ PINS | ✓ FUNCTION | 通过 |
@@ -38,4 +41,4 @@
 | chat | [qwen2.5:1.5b](protocol-runs/qwen-chat.json) | ✓ FIT · ✓ PINS · ✓ FUNCTION |
 | responses | [qwen2.5:1.5b](protocol-runs/qwen-responses.json) | ✓ FIT · ✓ PINS · ✓ FUNCTION |
 
-实现 SHA-256 为 `a66b568c4dcb733a5369f461b4ea0ceba0336a9ca6a21f643eb57f3ee6e7627c`。可用 `npm run matrix` 重新核对报告与当前源码、输入及预期结果。
+实现 SHA-256 为 `1334431ef0f54e610f9dc2286e55043668e61edca03ed81ba96d136acf4c712e`。可用 `npm run matrix` 重新核对报告与当前源码、输入及预期结果。

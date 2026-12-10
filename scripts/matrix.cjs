@@ -3,6 +3,7 @@ const path = require('node:path');
 const { createHash } = require('node:crypto');
 const { revision, loadCore, checkCase } = require('./model.cjs');
 const cases = require('../model/cases.json');
+const vendors = require('../model/vendors.json');
 const release = require('../extension.json').version;
 const root = path.resolve(__dirname, '..');
 const dir = path.join(root, 'competition');
@@ -26,6 +27,8 @@ async function main() {
       throw new Error(file + ' 的版本或样例指纹与当前仓库不一致，请复跑。');
     }
     if (!run.vendor || !Array.isArray(run.command) || run.cases.length !== cases.length) throw new Error(file + ' 记录不全。');
+    const source = run.protocol === 'ollama' && vendors[run.model];
+    if (source && (run.vendor !== source[0] || run.modelName !== source[1] || run.modelSource !== source[2])) throw new Error(file + ' 的模型来源与厂商目录不一致。');
     const labels = [];
     for (const [i, scenario] of cases.entries()) {
       const got = run.cases[i];
@@ -51,7 +54,8 @@ async function main() {
   if (!rows.length) throw new Error('尚无运行记录。');
   rows.sort((a,b) => a.vendor.localeCompare(b.vendor, 'en') || a.model.localeCompare(b.model, 'en'));
   const table = rows.map(row => `| ${row.vendor} | [${row.model}](runs/${row.file}) | ${row.labels.join(' | ')} | ${row.ok ? '通过' : '未通过'} |`);
-  const doc = [`# v${release} 模型实测记录`, '', `共测试 ${rows.length} 个模型版本，${passed.size} 家模型开发方在同一版作品的三道中文题上全部通过。同一家开发方只计一次。`, '',
+  const tested = new Set(rows.map(row => row.vendor)).size;
+  const doc = [`# v${release} 模型实测记录`, '', `本次测试覆盖 ${tested} 家模型开发方、${rows.length} 个模型版本。其中 ${rows.filter(row => row.ok).length} 个版本在同一版作品的三道中文题上全部通过，按开发方去重后为 ${passed.size} 家。`, '',
     '每个模型名链接到原始 JSON，内含运行命令、权重摘要或版本、输入、预期、实际栏目、网表证据与用时。Ollama 是本地推理工具。结果描述这些版本在本题组上的表现，赛事计分以主办方复核为准。', '',
     '| 模型开发方 | 模型和记录 | R14 装配 | NRST 引脚 | C6 原理 | 整组 |', '| --- | --- | --- | --- | --- | --- |', ...table, '',
     '## 同一模型的接口对照', '', '以下记录通过本机 Ollama 的兼容接口运行。同一组权重按三种协议各跑一遍，供复核接入代码。', '',

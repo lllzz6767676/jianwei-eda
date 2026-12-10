@@ -1,16 +1,16 @@
 {
   "schema": 1,
   "release": "1.2.0",
-  "implementationSha256": "a66b568c4dcb733a5369f461b4ea0ceba0336a9ca6a21f643eb57f3ee6e7627c",
+  "implementationSha256": "1334431ef0f54e610f9dc2286e55043668e61edca03ed81ba96d136acf4c712e",
   "suiteSha256": "c55056ce894bbd8723d8be5e1f1fc9c0df43f59092a2b1d44d1d753e797efbb8",
   "netlistSha256": "c6ec380f40e6bca98ad3c984f1a36093bcb3991e2f1e94d68fbab60b0e605497",
-  "startedAt": "2026-12-10T07:18:10.790Z",
+  "startedAt": "2026-12-10T07:50:30.971Z",
   "provider": "ollama",
   "protocol": "ollama",
   "vendor": "Shanghai AI Laboratory",
   "model": "internlm2:1.8b",
-  "modelName": "InternLM2 Chat 1.8B",
-  "modelSource": "https://huggingface.co/internlm/internlm2-chat-1_8b",
+  "modelName": "InternLM2.5 1.8B Chat",
+  "modelSource": "https://huggingface.co/internlm/internlm2_5-1_8b-chat",
   "revision": "653be3eb69a08cb0a42dfa19194888c74092bfdc59a270844be4842c62cb692d",
   "digest": "653be3eb69a08cb0a42dfa19194888c74092bfdc59a270844be4842c62cb692d",
   "runtime": "Ollama 0.40.21",
@@ -32,7 +32,7 @@
       "topic": "PINS",
       "model": "internlm2:1.8b",
       "reportedModel": "internlm2:1.8b",
-      "durationMs": 46081,
+      "durationMs": 1959,
       "answer": {
         "heading": "实际接线",
         "text": "图中共有 2 个引脚记录。",
@@ -58,7 +58,7 @@
       "topic": "PINS",
       "model": "internlm2:1.8b",
       "reportedModel": "internlm2:1.8b",
-      "durationMs": 70,
+      "durationMs": 79,
       "answer": {
         "heading": "实际接线",
         "text": "图中共有 5 个引脚记录。",
@@ -87,7 +87,7 @@
       "topic": "FIT",
       "model": "internlm2:1.8b",
       "reportedModel": "internlm2:1.8b",
-      "durationMs": 67,
+      "durationMs": 65,
       "answer": {
         "heading": "装配取舍",
         "text": "芯片突然需要更多电流时，这颗电容会放电，让 3V3 这条电源线的电压不容易一下子掉下去。第一次装板建议保留。几颗电容即使接在同一条线上，也可能各自给附近的芯片脚补电。想少装，先在试板上确认那些位置的电压也能保持稳定。",
@@ -108,6 +108,6 @@
     "--model",
     "internlm2:1.8b"
   ],
-  "finishedAt": "2026-12-10T07:18:57.064Z",
+  "finishedAt": "2026-12-10T07:50:33.134Z",
   "pass": false
 }

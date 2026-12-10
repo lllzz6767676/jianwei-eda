@@ -4,6 +4,8 @@
 
 **工具生态赛道 · #嘉立创EDA AI生态热身赛**
 
+v1.2.0 用同一份 STM32 网表向 19 家开发方的 24 个模型版本提出相同的三道中文题。17 家各有一个版本答对全部三题。每个版本均附原始回答栏目、网表证据、权重摘要和复跑命令。
+
 [打开可转发的离线 HTML](build/dist/STM32-原理图点读.html) · [安装 EDA 扩展](build/dist/schematic-reader_v1.2.0.eext) · [观看中文演示](competition/原理图点读-演示.mp4) · [模型实测记录](competition/compatibility.md) · [目标验收表](competition/acceptance.md)
 
 ## 安装与点读

@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "release": "1.2.0",
-  "implementationSha256": "a66b568c4dcb733a5369f461b4ea0ceba0336a9ca6a21f643eb57f3ee6e7627c",
+  "implementationSha256": "1334431ef0f54e610f9dc2286e55043668e61edca03ed81ba96d136acf4c712e",
   "suiteSha256": "c55056ce894bbd8723d8be5e1f1fc9c0df43f59092a2b1d44d1d753e797efbb8",
   "netlistSha256": "c6ec380f40e6bca98ad3c984f1a36093bcb3991e2f1e94d68fbab60b0e605497",
-  "startedAt": "2026-12-10T07:19:24.873Z",
+  "startedAt": "2026-12-10T07:50:57.545Z",
   "provider": "ollama",
   "protocol": "ollama",
   "vendor": "Meta",
@@ -32,7 +32,7 @@
       "topic": "FUNCTION",
       "model": "llama3.2:1b",
       "reportedModel": "llama3.2:1b",
-      "durationMs": 2754,
+      "durationMs": 2726,
       "answer": {
         "heading": "工作原理",
         "text": "R14 与 LED1 串联在 PC13 和 GND 之间。支路导通时，电阻给由主控 PC13 控制的指示灯限流。",
@@ -59,7 +59,7 @@
       "topic": "PINS",
       "model": "llama3.2:1b",
       "reportedModel": "llama3.2:1b",
-      "durationMs": 88,
+      "durationMs": 95,
       "answer": {
         "heading": "实际接线",
         "text": "图中共有 5 个引脚记录。",
@@ -88,7 +88,7 @@
       "topic": "FUNCTION",
       "model": "llama3.2:1b",
       "reportedModel": "llama3.2:1b",
-      "durationMs": 60,
+      "durationMs": 66,
       "answer": {
         "heading": "工作原理",
         "text": "该电容跨接 3V3 和 GND，为本电源网提供旁路，有助于降低电压扰动。同网供电端包括 U1 · 9/VDDA。",
@@ -109,6 +109,6 @@
     "--model",
     "llama3.2:1b"
   ],
-  "finishedAt": "2026-12-10T07:19:27.820Z",
+  "finishedAt": "2026-12-10T07:51:00.517Z",
   "pass": false
 }

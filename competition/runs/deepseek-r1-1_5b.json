@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "release": "1.2.0",
-  "implementationSha256": "a66b568c4dcb733a5369f461b4ea0ceba0336a9ca6a21f643eb57f3ee6e7627c",
+  "implementationSha256": "1334431ef0f54e610f9dc2286e55043668e61edca03ed81ba96d136acf4c712e",
   "suiteSha256": "c55056ce894bbd8723d8be5e1f1fc9c0df43f59092a2b1d44d1d753e797efbb8",
   "netlistSha256": "c6ec380f40e6bca98ad3c984f1a36093bcb3991e2f1e94d68fbab60b0e605497",
-  "startedAt": "2026-12-10T07:24:56.802Z",
+  "startedAt": "2026-12-10T07:49:06.528Z",
   "provider": "ollama",
   "protocol": "ollama",
   "vendor": "DeepSeek",
@@ -32,7 +32,7 @@
       "topic": "PINS",
       "model": "deepseek-r1:1.5b",
       "reportedModel": "deepseek-r1:1.5b",
-      "durationMs": 4678,
+      "durationMs": 5026,
       "answer": {
         "heading": "实际接线",
         "text": "图中共有 2 个引脚记录。",
@@ -58,7 +58,7 @@
       "topic": "PINS",
       "model": "deepseek-r1:1.5b",
       "reportedModel": "deepseek-r1:1.5b",
-      "durationMs": 1800,
+      "durationMs": 1827,
       "answer": {
         "heading": "实际接线",
         "text": "图中共有 5 个引脚记录。",
@@ -87,7 +87,7 @@
       "topic": "FUNCTION",
       "model": "deepseek-r1:1.5b",
       "reportedModel": "deepseek-r1:1.5b",
-      "durationMs": 770,
+      "durationMs": 785,
       "answer": {
         "heading": "工作原理",
         "text": "该电容跨接 3V3 和 GND，为本电源网提供旁路，有助于降低电压扰动。同网供电端包括 U1 · 9/VDDA。",
@@ -108,6 +108,6 @@
     "--model",
     "deepseek-r1:1.5b"
   ],
-  "finishedAt": "2026-12-10T07:25:04.113Z",
+  "finishedAt": "2026-12-10T07:49:14.246Z",
   "pass": false
 }
