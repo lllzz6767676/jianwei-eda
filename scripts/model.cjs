@@ -32,7 +32,7 @@ async function classify(core, cfg, kind, question) {
   const response = await infer(cfg, core.routeInstruction, input, core.topics);
   const topic = core.readTopic(response.text);
   if (!topic) throw new Error('模型没有返回约定的资料栏目。');
-  return { topic, model: response.reportedModel || cfg.model, durationMs: Math.round(performance.now() - start) };
+  return { topic, model: response.reportedModel || cfg.model, reportedModel: response.reportedModel, durationMs: Math.round(performance.now() - start) };
 }
 
 async function ollamaIdentity(cfg) {
@@ -94,10 +94,10 @@ async function verify(core, cfg, args, netlist, index) {
     report.cases.push(row);
   }
   if (identity.digest && (await ollamaIdentity(cfg)).digest !== identity.digest) throw new Error('验证途中模型版本发生变化，请重新运行。');
-  const reported = [...new Set(report.cases.map(item => item.model).filter(Boolean))];
-  if (!report.revision && reported.length === 1) report.revision = reported[0];
+  const reported = [...new Set(report.cases.map(item => item.reportedModel).filter(Boolean))];
+  if (!report.revision && reported.length === 1 && /\d{4}[-.]?\d{2}[-.]?\d{2}/.test(reported[0])) report.revision = reported[0];
   report.finishedAt = new Date().toISOString();
-  report.pass = report.cases.every(row => row.pass) && reported.length === 1;
+  report.pass = report.cases.every(row => row.pass) && reported.length <= 1 && Boolean(report.revision);
   if (args.out) {
     const out = path.resolve(args.out);
     await mkdir(path.dirname(out), { recursive: true });

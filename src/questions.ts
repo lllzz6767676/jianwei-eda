@@ -16,7 +16,7 @@ export const routeInstruction = [
 ].join('\n');
 
 export function readTopic(text: string): Topic | undefined {
-  const answer = text.trim().replace(/^`{3}(?:text|json)?\s*([\s\S]*?)\s*`{3}$/i, '$1').trim();
+  const answer = text.trim().replace(/^<think>[\s\S]*?<\/think>\s*/i, '').replace(/^`{3}(?:text|json)?\s*([\s\S]*?)\s*`{3}$/i, '$1').trim();
   const label = answer.replace(/^["'`]|["'`.。]$/g, '').toUpperCase();
   return topics.find(topic => topic === label);
 }

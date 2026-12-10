@@ -12,7 +12,8 @@
     "preview": "node scripts/preview.cjs",
     "share": "node scripts/build-share.cjs",
     "ai": "node scripts/model.cjs",
-    "examples": "node scripts/model.cjs examples"
+    "examples": "node scripts/model.cjs examples",
+    "matrix": "node scripts/matrix.cjs"
   },
   "devDependencies": {
     "@jlceda/pro-api-types": "0.4.33",

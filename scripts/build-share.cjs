@@ -47,9 +47,10 @@ async function build() {
   }
   const artwork = `data:image/svg+xml;base64,${drawing.toString('base64')}`;
   const data = JSON.stringify({ components, nets, geometry, artwork }).replaceAll('<', '\\u003c');
+  const pluginLicense = await readFile(path.join(root, 'LICENSE'), 'utf8');
   const script = bundle.outputFiles[0].text.replace(/<\/script/gi, '<\\/script');
   const html = template.replace('/* SHARE_CSS */', () => styles + '\n' + questionStyles)
-    .replace('<!-- SHARE_LICENSE -->', () => safeText(license.trimEnd()))
+    .replace('<!-- SHARE_LICENSE -->', () => safeText(license.trimEnd() + '\n\n' + pluginLicense.trimEnd()))
     .replace('<!-- SHARE_DATA -->', () => data)
     .replace('/* SHARE_SCRIPT */', () => script);
   await mkdir(path.dirname(destination), { recursive: true });

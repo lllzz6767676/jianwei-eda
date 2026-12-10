@@ -6,6 +6,7 @@ const profiles = {
   'openai-chat': ['chat', 'https://api.openai.com/v1', 'OPENAI_API_KEY'],
   anthropic:  ['anthropic', 'https://api.anthropic.com/v1', 'ANTHROPIC_API_KEY'],
   gemini:     ['gemini', 'https://generativelanguage.googleapis.com/v1beta', 'GEMINI_API_KEY'],
+  cohere:     ['cohere', 'https://api.cohere.com/v2', 'COHERE_API_KEY'],
   deepseek:   ['chat', 'https://api.deepseek.com', 'DEEPSEEK_API_KEY'],
   qwen:       ['chat', 'https://dashscope.aliyuncs.com/compatible-mode/v1', 'DASHSCOPE_API_KEY'],
   moonshot:   ['chat', 'https://api.moonshot.cn/v1', 'MOONSHOT_API_KEY'],
@@ -13,9 +14,12 @@ const profiles = {
   mistral:    ['chat', 'https://api.mistral.ai/v1', 'MISTRAL_API_KEY'],
   xai:        ['chat', 'https://api.x.ai/v1', 'XAI_API_KEY'],
   nvidia:     ['chat', 'https://integrate.api.nvidia.com/v1', 'NVIDIA_API_KEY'],
+  doubao:     ['chat', 'https://ark.cn-beijing.volces.com/api/v3', 'ARK_API_KEY'],
+  hunyuan:    ['chat', 'https://api.hunyuan.cloud.tencent.com/v1', 'HUNYUAN_API_KEY'],
+  siliconflow: ['chat', 'https://api.siliconflow.cn/v1', 'SILICONFLOW_API_KEY'],
   custom:     ['chat', ''],
 };
-const protocols = ['chat', 'responses', 'anthropic', 'gemini', 'ollama'];
+const protocols = ['chat', 'responses', 'anthropic', 'gemini', 'ollama', 'cohere'];
 const loopback = host => ['127.0.0.1', 'localhost', '[::1]'].includes(host);
 
 function config(options = {}, env = process.env) {
@@ -55,6 +59,7 @@ function requestFor(cfg, instruction, question, topics) {
       body: { contents: [{ role: 'user', parts: [{ text: messages[0].content }] }] } };
   }
   if (key) headers.Authorization = 'Bearer ' + key;
+  if (protocol === 'cohere') return { path: '/chat', headers, body: { model, messages, stream: false } };
   if (protocol === 'ollama') return { path: '/api/chat', headers, body: { model, stream: false, messages,
     format: { type: 'string', enum: topics }, options: { temperature: 0, seed: 42, num_predict: 512 } } };
   if (protocol === 'responses') return { path: '/responses', headers, body: { model, instructions: instruction, input: question, store: false } };
@@ -69,6 +74,7 @@ function readReply(protocol, data) {
   else if (protocol === 'responses') text = (data.output || []).filter(item => item.type === 'message')
     .map(item => textBlocks(item.content?.filter(part => part.type === 'output_text'))).join('');
   else if (protocol === 'ollama') text = data.message?.content;
+  else if (protocol === 'cohere') text = textBlocks(data.message?.content?.filter(part => part.type === 'text'));
   else {
     const content = data.choices?.[0]?.message?.content;
     text = typeof content === 'string' ? content : textBlocks(content?.filter(part => part.type === 'text'));

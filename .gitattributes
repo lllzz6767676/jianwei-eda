@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.eext binary
+*.epro binary
+*.xlsx binary
+*.pdf binary
+*.png binary
+*.mp4 binary
+competition/manifests/*.json -text

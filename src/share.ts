@@ -99,7 +99,8 @@ const highlight = shape('g', { 'pointer-events': 'none', class: 'highlight' });
 drawing.append(wires, labels, bodies, highlight);
 
 function fitScale(): number {
-  return Math.min(viewport.clientWidth / viewWidth, viewport.clientHeight / viewHeight);
+  // Scrollbars appear at higher zoom levels. Use the same full drawing area when returning to fit.
+  return Math.min(viewport.offsetWidth / viewWidth, (viewport.offsetHeight - viewport.clientTop) / viewHeight);
 }
 
 function resize(): void {

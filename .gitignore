@@ -14,3 +14,4 @@ tmp/
 build/dist/schematic-reader_v1.0.1.eext
 build/dist/schematic-reader_v1.1.0.eext
 build/dist/schematic-reader_v1.1.1.eext
+build/dist/*.zip

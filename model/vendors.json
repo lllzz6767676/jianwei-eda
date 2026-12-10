@@ -11,5 +11,11 @@
   "nemotron-mini:4b": ["NVIDIA", "Nemotron-Mini 4B Instruct", "https://huggingface.co/nvidia/Nemotron-Mini-4B-Instruct"],
   "stablelm2:1.6b": ["Stability AI", "StableLM 2 Zephyr 1.6B", "https://huggingface.co/stabilityai/stablelm-2-zephyr-1_6b"],
   "deepseek-r1:1.5b": ["DeepSeek", "DeepSeek R1 Distill Qwen 1.5B", "https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B"],
-  "lfm2.5-thinking:1.2b": ["Liquid AI", "LFM2.5 1.2B Thinking", "https://huggingface.co/LiquidAI/LFM2.5-1.2B-Thinking"]
+  "lfm2.5-thinking:1.2b": ["Liquid AI", "LFM2.5 1.2B Thinking", "https://huggingface.co/LiquidAI/LFM2.5-1.2B-Thinking"],
+  "gemma3:4b": ["Google", "Gemma 3 4B IT", "https://huggingface.co/google/gemma-3-4b-it"],
+  "llama3.2:3b": ["Meta", "Llama 3.2 3B Instruct", "https://huggingface.co/meta-llama/Llama-3.2-3B-Instruct"],
+  "internlm2:1.8b": ["Shanghai AI Laboratory", "InternLM2 Chat 1.8B", "https://huggingface.co/internlm/internlm2-chat-1_8b"],
+  "yi:6b-chat": ["01.AI", "Yi 6B Chat", "https://huggingface.co/01-ai/Yi-6B-Chat"],
+  "command-r7b:7b": ["Cohere", "Command R7B 12-2024", "https://huggingface.co/CohereForAI/c4ai-command-r7b-12-2024"],
+  "glm4:9b": ["Zhipu AI", "GLM-4 9B Chat", "https://huggingface.co/THUDM/glm-4-9b-chat"]
 }
