@@ -2,7 +2,7 @@
   "version": "2.0.0",
   "components": {
     "r2": {
-      "props": { "Designator": "R2", "Unique ID": "r2", "DeviceName": "电阻", "Value": "1 kΩ" },
+      "props": { "Designator": "R2", "Unique ID": "r2", "DeviceName": "电阻", "Value": "1 kΩ", "Manufacturer Part": "0402WGF1001TCE", "LCSC Part #": "C11702", "Datasheet": "https://item.szlcsc.com/datasheet/0402WGF1001TCE/12256.html" },
       "pinInfoMap": {
         "1": { "number": "1", "name": "1", "net": "STAT_EN" },
         "2": { "number": "2", "name": "2", "net": "LED_A" }
@@ -39,7 +39,7 @@
       }
     },
     "r8": {
-      "props": { "Designator": "R8", "Unique ID": "r8", "DeviceName": "电阻", "Value": "1 kΩ" },
+      "props": { "Designator": "R8", "Unique ID": "r8", "DeviceName": "电阻", "Value": "1 kΩ", "Manufacturer Part": "0402WGF1001TCE", "LCSC Part #": "C11702", "Datasheet": "https://item.szlcsc.com/datasheet/0402WGF1001TCE/12256.html" },
       "pinInfoMap": {
         "1": { "number": "1", "name": "1", "net": "AUX_IO" },
         "2": { "number": "2", "name": "2", "net": "EXT_IO" }

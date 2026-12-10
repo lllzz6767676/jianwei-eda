@@ -8,6 +8,9 @@ import { makeAnalysisContext } from './analysis';
 import { calculationWidget } from './calculation-widget';
 import { assemblyWidget } from './assembly-widget';
 import { readIntent, type AssemblyIntent } from './assembly';
+import { catalogWidgets } from './catalog-widget';
+import { boardPages } from './board-pages';
+import { boardHandbooks } from './handbook';
 
 const selection = document.querySelector<HTMLElement>('#selection')!;
 const updateQuestion = questionWidget(document.querySelector<HTMLElement>('#ask')!);
@@ -21,6 +24,8 @@ const priceStatus = {
   'model-mismatch': '商品型号与工程记录无法核对',
 };
 let send: (request: Request) => void = () => undefined;
+const catalog = catalogWidgets([], record=>send({action:'catalog-record',record}));
+let marketCard: {key:string; node:HTMLElement} | undefined;
 let activeTitle: string | undefined;
 let calculationCache: { key: string; widget: HTMLDetailsElement } | undefined;
 let assemblyCache: { token: string; intent: string; widget: HTMLElement } | undefined;
@@ -63,13 +68,16 @@ function render(view: View): void {
   top.append(title);
   const beginner = view.mode === 'beginner';
   if (card.detail) top.append(element('p', beginner && card.kind === 'net' ? `连着 ${card.endpoints.length} 个引脚` : card.detail, 'sub'));
-  if (card.kind === 'component') {
+  if (card.kind === 'component' && price?.tier) {
     const quantity = price?.tier;
     const status = price ? priceStatus[price.status] : '正在读取报价…';
     const detail = quantity ? ` · ${quantity.kind === 'order' ? '报价数量' : '适用数量'} ${quantity.quantity} 颗` : '';
     top.append(element('p', status + detail, 'price-status'));
   }
   article.append(top);
+  const marketKey=JSON.stringify([card.identity, card.handbook,card.title]);
+  if (marketCard?.key!==marketKey) marketCard={key:marketKey,node:catalog.render(card)};
+  article.append(marketCard.node);
   const review = view.assemblyReview;
   if (review && card.assembly) {
     if (!assemblyCache || assemblyCache.token !== review.token || assemblyCache.intent !== JSON.stringify(review.intent)) {
@@ -77,7 +85,7 @@ function render(view: View): void {
         if (assemblyCache?.token !== review.token) return;
         assemblyCache.intent = JSON.stringify(intent);
         send({ action: 'assembly', token: review.token, intent });
-      });
+      }, review.ref ? { ref: review.ref,options:review.options, remove: (scope,chosen) => send({ action: 'remove', token: review.token, scope,chosen }) } : undefined);
       assemblyCache = { token: review.token, intent: JSON.stringify(review.intent), widget };
     }
     article.append(assemblyCache.widget);
@@ -114,7 +122,7 @@ function render(view: View): void {
     article.append(details);
   }
 
-  if (price?.code) {
+  if (price?.quote) {
     const details = element('details');
     details.id = 'price';
     details.open = oldDetails.has('price');
@@ -126,8 +134,6 @@ function render(view: View): void {
       facts.push(`商品型号 ${quote.model}`, `报价时间 ${time}`, `来源 ${quote.source}`, `状态 ${priceStatus[price.status]}`);
       for (const tier of quote.tiers) facts.push(`${tier.kind === 'order' ? '报价数量' : '数量档'} ${tier.quantity} 颗 · ¥${tier.unitPrice}/颗`);
       if (price.reason === 'offline') facts.push('当前离线');
-    } else if (price.reason === 'unavailable') {
-      facts.push('当前没有可用的商城在线报价接口');
     }
     details.append(list(facts));
     if (price.url) {
@@ -170,6 +176,8 @@ async function preview(): Promise<void> {
   const fixture: { components: Component[]; nets: Net[] } = await response.json();
   const index = new CircuitIndex(fixture.components, fixture.nets);
   const board = makeAnalysisContext(index, 'board');
+  const pages = boardPages(index, board);
+  const boardManuals = boardHandbooks(index);
   const area = document.querySelector<HTMLElement>('#sample')!;
   const name = element('h2', 'STM32 最小系统板 · 浏览器预览');
   const label = element('label', '样板对象');
@@ -201,7 +209,8 @@ async function preview(): Promise<void> {
     view.card = kind === 'component' && component ? componentCard(index, component) : net ? netCard(index, net) : undefined;
     const plan = view.card?.assembly;
     view.assemblyReview = plan ? { token: plan.signature, intent: readIntent(previewIntents.get(plan.signature)) } : undefined;
-    view.analysis = { board, selected: makeAnalysisContext(index, kind === 'component' ? 'component' : 'net', id) };
+    view.analysis = { board, pages, boardManuals, selectedManuals: view.card?.handbook?.materials,
+      selected: makeAnalysisContext(index, kind === 'component' ? 'component' : 'net', id) };
     render(view);
     if (kind === 'component' && component) {
       const price = await prices.resolve(product(component), { online: navigator.onLine });

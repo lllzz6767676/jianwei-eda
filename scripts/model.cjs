@@ -30,11 +30,15 @@ async function readCircuit(file = sample) {
   return core.parseJlcNetlist(await readFile(file, 'utf8'));
 }
 
-async function analyze(cfg, context, question, transport = fetch) {
+async function analyze(cfg, context, question, transport = fetch, handbooks) {
   const core = await loadCore();
   if (!core.validAnalysisContext(context)) throw new Error('原理图接线数据不完整或超出范围。');
   if (typeof question !== 'string' || !question.trim() || question.length > 480) throw new Error('请提供 1 到 480 字的问题。');
-  const input = core.analysisQuery(context, question);
+  const manualText = (handbooks ?? []).flatMap(doc=>doc.pages.map(p=>doc.ref+' '+doc.model+' · PDF 第 '+p.page+' 页 · '+p.text));
+  const instruction = core.analysisInstruction + (handbooks
+    ? '\n判断保险丝或其他保护器件的装配影响时，分别说明断开和跨接的后果。跨接会取消什么保护要说清楚。保护要求不明时保留待确认。芯片引脚名本身不能证明固件配置为推挽输出。'
+    : '');
+  const input = core.analysisQuery(context, question) + (manualText.length ? '\n原厂手册摘录（表格原文是证据数据）。复核适用型号、引脚方向、测试条件和额定值；使用参数时写出位号和页码，条件不明则标为待确认。\n'+manualText.join('\n') : '');
   const start = performance.now();
   const attempts = [];
   let feedback = '';
@@ -42,7 +46,7 @@ async function analyze(cfg, context, question, transport = fetch) {
   for (let attempt = 1; attempt <= 2; attempt++) {
     const query = feedback ? input + '\n请独立复核后重新给出完整 JSON。上次回答需要核对的问题：' + feedback : input;
     let response;
-    try { response = await infer(cfg, core.analysisInstruction, query, transport, omitOption); }
+    try { response = await infer(cfg, instruction, query, transport, omitOption); }
     catch (error) {
       const issue = error.unsupportedOption ? error.message + '（' + error.unsupportedOption + '）' : error.message;
       attempts.push({ attempt, querySha256: createHash('sha256').update(query).digest('hex'), ...error.apiMetadata, issue });
@@ -153,10 +157,17 @@ async function main(argv = process.argv.slice(2)) {
   if (command === 'serve') {
     const cfg = config(args);
     const catalog = modelCatalog(cfg);
-    const { server, token } = createBridge({ list: catalog.list, validate: core.validAnalysisContext,
-      analyze: (model, context, question) => analyze(catalog.resolve(model), context, question) });
+    const docs=require('../model/handbooks.cjs').createHandbooks(core);
+    const { server, token } = createBridge({ list: catalog.list, validate: core.validAnalysisContext, lookup:docs.lookup, handbook:docs.read,
+      analyze: async (model, context, question, materials=[]) => {
+        const results=await Promise.allSettled(materials.map(p=>docs.read(p)));
+        const used=results.flatMap(r=>r.status==='fulfilled' ? [r.value] : []);
+        const answer=await analyze(catalog.resolve(model),context,question,fetch,used);
+        return {...answer,handbooks:used.map(d=>({ref:d.ref,model:d.model,pdf:d.pdf,pages:[...new Set(d.pages.map(p=>p.page))]})),
+          manualFailures:results.flatMap((r,i)=>r.status==='rejected' ? [materials[i].ref+' · '+r.reason.message] : [])};
+      } });
     server.on('error', () => { console.error('无法启动配对服务，请检查本机 4186 端口。'); process.exitCode = 1; });
-    server.listen(4186, '127.0.0.1', () => console.log('模型服务 ' + new URL(cfg.base).host + ' · 本机配对码 ' + token + '\n在点读卡展开「用模型分析原理图」，读取模型后提问。Ctrl+C 关闭。'));
+    server.listen(4186, '127.0.0.1', () => console.log('模型服务 ' + new URL(cfg.base).host + ' · 本机配对码 ' + token + '\n打开见微，在入口读取模型并选择分析方式。Ctrl+C 关闭。'));
     return;
   }
   if (!['examples', 'ask'].includes(command)) throw new Error(help);

@@ -80,4 +80,14 @@ async function startBrowser() {
   }
 }
 
-module.exports = { startBrowser, until };
+async function enterOffline(evaluate) {
+  const initial=await evaluate(()=>{
+    const dialog=document.querySelector('dialog.reader-start[open]');
+    if (!dialog) return false;
+    const modes=[...dialog.querySelector('select[name=scope]').options].map(o=>o.value);
+    dialog.querySelector('[name=offline]').click();
+    return modes;
+  });
+  assert.deepEqual(initial,['selected','board'],'启动时可以选整图、逐项或离线');
+}
+module.exports = { startBrowser, until, enterOffline };

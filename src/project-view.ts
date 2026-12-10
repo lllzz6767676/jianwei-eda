@@ -6,6 +6,9 @@ import { questionWidget } from './question-widget';
 import { calculationWidget } from './calculation-widget';
 import { schematicArt, highlightArt } from './project-art';
 import { assemblyWidget } from './assembly-widget';
+import { catalogWidgets } from './catalog-widget';
+import { boardHandbooks, type ManualPart } from './handbook';
+import { boardPages } from './board-pages';
 import { assemblyPlan, assemblyVerdict, savedAssembly, validAssembly, type AssemblyPlan, type SavedAssembly } from './assembly';
 
 const get = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -19,11 +22,16 @@ function element<K extends keyof HTMLElementTagNameMap>(tag: K, text?: string, c
 const shell = document.documentElement.cloneNode(true) as HTMLElement;
 shell.querySelector('#project-data')!.textContent = '';
 const project: ProjectData = JSON.parse(get('project-data').textContent!);
+const catalog=catalogWidgets(project.catalog, row=>{
+  project.catalog=[...(project.catalog??[]).filter(r=>r.code!==row.code),row];
+});
 const pages = project.schematics.flatMap(s => s.pages.map(p => ({ schematic: s, page: p })));
 const pagesMenu = get<HTMLSelectElement>('page-picker'), picker = get<HTMLSelectElement>('object-picker');
 const drawing = get('drawing'), selection = get('selection');
 const updateQuestions = questionWidget(get('ask'));
 let index: CircuitIndex, board: ReturnType<typeof makeAnalysisContext>;
+let boardManuals:ManualPart[]=[];
+let segments:ReturnType<typeof boardPages>;
 let opening = project.start;
 let mode: Mode = readMode(opening?.mode), zoom = 1, art: SVGSVGElement | undefined;
 type Choice = { plan: AssemblyPlan; saved: SavedAssembly };
@@ -135,6 +143,7 @@ function nodeForChoice(plan: AssemblyPlan, saved: SavedAssembly, status: string)
 function renderCard(card: Card) {
   selection.replaceChildren(element('h2', card.title, 'part-title'));
   if (card.detail) selection.append(element('div', card.detail, 'detail'));
+  selection.append(catalog.render(card));
   const plan = card.assembly;
   if (plan) {
     const choices = currentChoices(), partId = picker.value.slice('component:'.length);
@@ -169,13 +178,15 @@ function select() {
   else selection.replaceChildren(element('p', '这张图还没有可点读的网表对象。'));
   if (art) highlightArt(art, key, card?.assembly);
   else for (const button of drawing.querySelectorAll<HTMLElement>('[data-key]')) button.setAttribute('aria-pressed', String(button.dataset.key === key));
-  updateQuestions({ board, selected: part || net ? makeAnalysisContext(index, part ? 'component' : 'net', id) : undefined });
+  updateQuestions({ board, boardManuals, pages:segments,selectedManuals:card?.handbook?.materials, selected: part || net ? makeAnalysisContext(index, part ? 'component' : 'net', id) : undefined });
   showRecords((pages[Number(pagesMenu.value)].schematic.records ?? []).filter(r => r.key === key || r.key === 'board'));
 }
 function openPage() {
   calculationCards.clear();
   const { schematic, page } = pages[Number(pagesMenu.value)];
   index = new CircuitIndex(schematic.components, schematic.nets); board = makeAnalysisContext(index, 'board');
+  boardManuals=boardHandbooks(index);
+  segments=boardPages(index,board);
   get('counts').textContent = '本原理图 · ' + index.components.size + ' 个元件 · ' + index.nets.size + ' 条网络';
   const parts = element('optgroup'), nets = element('optgroup');
   parts.label = '元件'; nets.label = '网络';

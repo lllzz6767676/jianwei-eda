@@ -38,7 +38,7 @@ npm run ai -- ask --provider ollama --model deepseek-r1:7b --netlist "./项目�
 npm run ai -- serve --provider ollama --model deepseek-r1:7b
 ```
 
-展开「用模型分析原理图」，输入该终端显示的配对码，读取模型列表后提问。列表列出本机 Ollama 已安装的模型，可以在界面切换。
+打开见微会先出现模型选择。填入终端显示的配对码，点「读取模型」，即可选择本机 Ollama 已安装的模型。随后选「先分析整张原理图」或「点到哪个就分析哪个」。阅读时可点「更换模型或分析方式」。
 
 ### 切换到云端或自建服务
 

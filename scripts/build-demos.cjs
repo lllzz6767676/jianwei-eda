@@ -23,7 +23,7 @@ async function main() {
     ];
     for (const [name,title,netlist,...options] of items) {
       const {stdout} = await run(process.execPath,['scripts/export-project.cjs','--netlist',netlist,...options,
-        '--title',title,'--out','build/dist/见微-'+name+'.html'],{cwd:root,windowsHide:true});
+        '--title',title,'--catalog','examples/catalog-snapshot.json','--out','build/dist/见微-'+name+'.html'],{cwd:root,windowsHide:true});
       process.stdout.write(stdout);
     }
   } finally {

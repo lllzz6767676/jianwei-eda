@@ -1,6 +1,7 @@
 import type { CircuitIndex, Component, Endpoint, Net } from './circuit';
 import { connections, groundName, kind, ledPath, outputPin, resetInput, reviewConnections, supplyName } from './explanations';
 import { calculateFor } from './calculations';
+import { handbookFor } from './handbook';
 
 export type AssemblyRole = 'indicator' | 'reset-button' | 'pullup' | 'timing' | 'fuse' | 'protection' | 'unknown';
 export interface AssemblyPlan {
@@ -14,6 +15,7 @@ export interface AssemblyPlan {
   loss: string;
   short?: string;
   verify: string;
+  designIssue?: string;
 }
 export interface AssemblyIntent {
   goal: 'undecided' | 'keep' | 'omit' | 'review';
@@ -71,12 +73,15 @@ export function assemblyPlan(index: CircuitIndex, part: Component): AssemblyPlan
     if (control) (rOuter.net.id === lamp.gpio?.net.id ? rPeers : lPeers).push(control);
     const feature = lamp.gpio ? lamp.gpio.net.name + ' 的状态指示灯 ' + lamp.led.ref :
       netName(lamp.power!.net) + ' 的电源指示灯 ' + lamp.led.ref;
-    return finish('indicator', [lamp.resistor, lamp.led], feature, [link(index, rOuter.net, rPeers),
+    const plan=finish('indicator', [lamp.resistor, lamp.led], feature, [link(index, rOuter.net, rPeers),
       link(index, lamp.junction.net, [lamp.junction.endpoint, lamp.partnerPin]), link(index, lOuter.net, lPeers)],
       '空着 ' + lamp.resistor.ref + ' 的焊盘，这条串联支路就断了，' + lamp.led.ref + ' 不会亮。省掉整组会失去这盏灯的指示。',
       '确认调试和生产验收是否用这盏灯观察运行状态。',
       '用导线跨接 ' + lamp.resistor.ref + ' 会绕过限流电阻，可能损坏灯或驱动脚。',
       { labels: [netName(rOuter.net), lamp.resistor.ref, lamp.led.ref, netName(lOuter.net)], junction: lamp.junction.net.id });
+    const issue=handbookFor(index,{part}).notes.find(n=>n.conflict);
+    if (issue) plan.designIssue=issue.ref+' · '+issue.text+'（手册第 '+issue.page+' 页）';
+    return plan;
   }
   const type = kind(part);
   const reset = pins.find(p => !groundName.test(p.net.name) && !supplyName.test(p.net.name) && p.net.endpoints.some(e => {
@@ -139,6 +144,7 @@ export function assemblyVerdict(plan: AssemblyPlan, incoming?: Partial<AssemblyI
   if (plan.role === 'unknown') return { status: '待确认', reason: plan.verify };
   if (intent.goal === 'undecided' || intent.goal === 'review') return { status: '待确认', reason: '先选这次装板是否需要「' + plan.feature + '」。' };
   const refs = plan.parts.map(p => p.ref).join('、');
+  if (intent.goal === 'keep' && plan.designIssue) return {status:'待确认',reason:plan.designIssue};
   if (intent.goal === 'keep') return { status: '应保留', reason: '你要保留这项功能。按当前接线，应装上 ' + refs + '。' };
   if (!canOmit(plan)) return { status: '待确认', reason: plan.loss + plan.verify };
   if (!intent.noDebug || !intent.noAcceptance) {

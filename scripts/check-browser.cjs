@@ -3,7 +3,7 @@ const fs = require('node:fs/promises');
 const path = require('node:path');
 const { setTimeout: delay } = require('node:timers/promises');
 const { pathToFileURL } = require('node:url');
-const { startBrowser, until } = require('./browser-test.cjs');
+const { startBrowser, until, enterOffline } = require('./browser-test.cjs');
 
 const args = process.argv.slice(2);
 const requireRecords = args.includes('--require-records');
@@ -261,6 +261,7 @@ async function main() {
   await cdp('Network.emulateNetworkConditions', { offline: true, latency: 0, downloadThroughput: -1, uploadThroughput: -1 });
   await cdp('Page.navigate', { url: fileUrl });
   await until(() => evaluate(({ picker }) => document.querySelector(picker)?.options.length >= 87, query), 'file options');
+  await enterOffline(evaluate);
   assert.equal(await evaluate(() => navigator.onLine), false);
   assert.equal(await evaluate(() => location.protocol), 'file:');
   const wiring = await evaluate(({ picker, hotspot }) => ({

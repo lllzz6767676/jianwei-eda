@@ -30,7 +30,7 @@ async function fromHost(source, executable, directory) {
 }
 
 async function main() {
-  const strings = Object.fromEntries(['netlist', 'svg', 'project', 'eda', 'out', 'title', 'notice'].map(k => [k, { type: 'string' }]));
+  const strings = Object.fromEntries(['netlist', 'svg', 'project', 'eda', 'out', 'title', 'notice','catalog'].map(k => [k, { type: 'string' }]));
   const { values } = parseArgs({ options: { ...strings, 'with-reports': { type: 'boolean' }, help: { type: 'boolean' } } });
   if (values.help) { console.log(usage); return; }
   if (Boolean(values.project) === Boolean(values.netlist) || !values.out || (values.project && (values.svg || values['with-reports']))) throw new Error(usage);
@@ -57,6 +57,10 @@ async function main() {
     }
     if (values.title) project.title = values.title;
     if (values.notice) project.notice = await fs.readFile(values.notice, 'utf8');
+    if (values.catalog) {
+      const rows=JSON.parse(await fs.readFile(values.catalog,'utf8')).rows;
+      project.catalog=rows.filter(p=>project.schematics.some(s=>s.components.some(c=>c.partNumber===p.code && c.model===p.model)));
+    }
     const html = projectHtml(await template(), project);
     await fs.mkdir(path.dirname(output), { recursive: true });
     await fs.writeFile(stage, html, { flag: 'wx' });

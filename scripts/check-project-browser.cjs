@@ -4,7 +4,7 @@ const path = require('node:path');
 const os = require('node:os');
 const { pathToFileURL } = require('node:url');
 const { parseArgs } = require('node:util');
-const { startBrowser, until } = require('./browser-test.cjs');
+const { startBrowser, until, enterOffline } = require('./browser-test.cjs');
 
 const usage = 'node scripts/check-project-browser.cjs --status <原状态灯.HTML> --rewired <改线副本.HTML> --reset <按钮复位.HTML> [--art <EDA原图.HTML>]';
 
@@ -52,6 +52,7 @@ async function choose(browser, key, title) {
 async function opening(browser, url, art = false) {
   await browser.cdp('Page.navigate', { url });
   await until(() => browser.evaluate(url => location.href === url && document.querySelector('#object-picker')?.options.length > 1, url), 'project page');
+  await enterOffline(browser.evaluate);
   assert.equal(await browser.evaluate(() => navigator.onLine), false);
   const drawing = await browser.evaluate(() => ({
     title: document.querySelector('#drawing-title').innerText,

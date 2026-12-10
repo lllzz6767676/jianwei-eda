@@ -1,0 +1,65 @@
+{
+  "release": "1.6.0",
+  "provider": "SiliconFlow",
+  "runs": [
+    {
+      "scope": "selected",
+      "source": "见微-原理图点读示例.html",
+      "object": "component:gge12",
+      "question": "请用商城原厂手册复核 PC13 经 R14 给 LED1 供电是否符合要求，注明页码与实际接线。",
+      "requestedModel": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "finishedAt": "2026-12-10T12:26:54.875Z",
+      "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "answer": "按原厂手册，这个接法不符合要求：STM32F103C8T6 第33页明确说 PC13 不能用作电流源去驱动 LED，第64页也把 PC13 的拉/灌电流限制在 ±3 mA，而本图是 PC13 经 R14 向 LED1 的 A 端供电。实际接线是 N2 PC13 → R14.2 → R14.1 → N1 $1N1788 → LED1.2(A) → LED1.1(K) → N3 GND，电流从 PC13 流出、经 1 kΩ 限流电阻和 LED 回到地。LED1 手册第1页只给出光电参数和极限参数摘录，没有给出该 1 kΩ 下的实际电流或亮度，因此具体电流和亮度待确认；但仅凭 PC13 不得作电流源这一条，就足以判定该供电方式不合规。",
+      "documents": [
+        {
+          "page": "手册第 1 页",
+          "url": "https://atta.szlcsc.com/upload/public/pdf/source/20260421/138E9BB83AF96951B666A4DAAECE0173.pdf#page=1"
+        },
+        {
+          "page": "手册第 33 页",
+          "url": "https://atta.szlcsc.com/upload/public/pdf/source/20220812/8363ACEC51AD55ECEB84799464F7CB85.pdf#page=33"
+        },
+        {
+          "page": "手册第 64 页",
+          "url": "https://atta.szlcsc.com/upload/public/pdf/source/20220812/8363ACEC51AD55ECEB84799464F7CB85.pdf#page=64"
+        },
+        {
+          "page": "手册第 24 页",
+          "url": "https://atta.szlcsc.com/upload/public/pdf/source/20220812/8363ACEC51AD55ECEB84799464F7CB85.pdf#page=24"
+        }
+      ],
+      "networkEvidence": [
+        "N1　$1N1788 = R14.1, LED1.2(A)",
+        "N2　PC13 = R14.2, J1.19, U1.2(PC13-TAMPER-RTC)",
+        "N3　GND = J1.1, J1.2, LED1.1(K), U1.23(VSS_1), U1.35(VSS_2), U1.47(VSS_3), U1.8(VSSA) …（另有 29 个端点）"
+      ],
+      "warnings": [
+        "未取得手册 · R14 · fetch failed"
+      ]
+    },
+    {
+      "scope": "board",
+      "source": "见微-装配取舍示例.html",
+      "object": "component:r2",
+      "question": "总结这张原理图的供电、状态指示、扩展接口及各自的装配影响。",
+      "requestedModel": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "finishedAt": "2026-12-10T12:27:19.226Z",
+      "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "answer": "供电从J1的+5V经F1保险丝到U1的VDD，GND共用；状态指示由U1的STAT_EN推挽输出经R2限流点亮D1，D1阴极接地；扩展口J2的IO经R8与U1的AUX相连，AUX功能需查资料。装配影响：要状态指示则装R2和D1，不要可留空；要扩展口则装R8和J2，不要可留空；F1为供电保护，省去需跨接N7到N6，否则U1无电。",
+      "documents": [],
+      "networkEvidence": [
+        "N1　AUX_IO = R8.1, U1.4(AUX)",
+        "N2　EXT_IO = J2.1(IO), R8.2",
+        "N3　GND = D1.2(K), J1.2(GND), J2.2(GND), U1.3(GND)",
+        "N4　LED_A = D1.1(A), R2.2",
+        "N5　STAT_EN = R2.1, U1.1(STAT_EN)",
+        "N6　VDD_5V = F1.2, U1.2(VDD)",
+        "N7　VIN_5V = F1.1, J1.1(+5V)"
+      ],
+      "warnings": [
+        "未取得手册 · R2 · fetch failed"
+      ]
+    }
+  ]
+}

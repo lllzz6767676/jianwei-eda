@@ -10,6 +10,12 @@ import { captureProject, readSchematicNetlist } from './capture-project';
 import { projectHtml } from './project-data';
 import { AssemblyStore, assemblyScope } from './assembly-store';
 import { readIntent } from './assembly';
+import { confirmRemoval, removalPreview, type RemovalScope } from './removal';
+import { sameProduct, type CatalogItem } from './catalog';
+import { itemUrl } from './pricing';
+import { boardHandbooks, handbookFor } from './handbook';
+import { boardPages } from './board-pages';
+const catalogRecords=new Map<string,CatalogItem>();
 
 const frameId = 'reader-panel';
 const selectionListener = 'reader-selection';
@@ -19,7 +25,8 @@ const assemblyChoices = new AssemblyStore({
   read: key => eda.sys_Storage.getExtensionUserConfig(key),
   write: (key, value) => eda.sys_Storage.setExtensionUserConfig(key, value),
 });
-let assemblySelection: { scope: string; id: string; token: string } | undefined;
+let assemblySelection: { scope: string; id: string; token: string; page: string } | undefined;
+let confirmingRemoval = false;
 const prices = new PriceBook({
   async read() { return eda.sys_Storage.getExtensionUserConfig(quoteKey); },
   async write(quotes) {
@@ -109,18 +116,20 @@ async function refreshSelection(): Promise<void> {
       choice?.kind === 'component' ? eda.dmt_Schematic.getCurrentSchematicInfo?.() : undefined]);
     if (!active || ticket !== revision || page.uuid !== current?.uuid) return;
     const board = makeAnalysisContext(index, 'board');
+    const boardManuals = boardHandbooks(index);
+    const pages=boardPages(index,board);
     if (!choice) {
-      publish({ card: undefined, analysis: { board }, hint: instruction });
+      publish({ card: undefined, analysis: { board, boardManuals,pages }, hint: instruction });
       return;
     }
     if (choice.kind === 'net') {
-      publish(net ? { card: netCard(index, net), analysis: { selected: makeAnalysisContext(index, 'net', net.id), board }, hint: undefined }
-        : { card: undefined, analysis: { board }, hint: `当前网表无法唯一定位「${choice.label.name}」的端点。` });
+      publish(net ? { card: netCard(index, net), analysis: { selected: makeAnalysisContext(index, 'net', net.id), board, boardManuals,pages,selectedManuals:handbookFor(index,{net}).materials }, hint: undefined }
+        : { card: undefined, analysis: { board, boardManuals,pages }, hint: `当前网表无法唯一定位「${choice.label.name}」的端点。` });
       return;
     }
     const component = index.componentFor(choice.id, choice.ref, page.uuid);
     if (!component) {
-      publish({ card: undefined, analysis: { board }, hint: `当前网表未找到${choice.ref ? `「${choice.ref}」` : '选中器件'}。` });
+      publish({ card: undefined, analysis: { board, boardManuals, pages }, hint: `当前网表未找到${choice.ref ? `「${choice.ref}」` : '选中器件'}。` });
       return;
     }
     const identity = product(component);
@@ -128,11 +137,12 @@ async function refreshSelection(): Promise<void> {
     if (card.assembly && schematic?.uuid === page.parentSchematicUuid && schematic.parentProjectUuid) {
       const scope = assemblyScope(schematic.parentProjectUuid, schematic.uuid);
       const token = JSON.stringify([scope, component.id, card.assembly.signature]);
-      assemblySelection = { scope, id: component.id, token };
-      view.assemblyReview = { token, intent: readIntent(assemblyChoices.read(scope, card.assembly)) };
+      assemblySelection = { scope, id: component.id, token, page: page.uuid };
+      view.assemblyReview = { token, ref: component.ref, intent: readIntent(assemblyChoices.read(scope, card.assembly)),
+        options:[...index.components.values()].filter(c=>!c.sheetId || c.sheetId===page.uuid).map(c=>({id:c.id,ref:c.ref})) };
     }
     selectedProduct = identity;
-    publish({ card, analysis: { selected: makeAnalysisContext(index, 'component', component.id), board }, hint: undefined });
+    publish({ card, analysis: { selected: makeAnalysisContext(index, 'component', component.id), board, boardManuals,pages,selectedManuals:card.handbook?.materials }, hint: undefined });
     await refreshPrice(ticket, identity);
   } catch (error) {
     if (active && ticket === revision) {
@@ -160,8 +170,13 @@ async function onRequest(message: Request & { online?: boolean }): Promise<void>
     if (!current || !plan || current.token !== message.token) return;
     const intent = readIntent(message.intent);
     const writing = assemblyChoices.put(current.scope, plan, current.id, intent);
-    publish({ assemblyReview: { token: current.token, intent } });
+    publish({ assemblyReview: { ...view.assemblyReview, token: current.token, intent } });
     if (!await writing && active && current.token === assemblySelection?.token) publish({ notice: '方案已在本次会话中保留。写入扩展配置失败，可导出 HTML 保存。' });
+  } else if (message.action === 'catalog-record') {
+    const row=message.record;
+    if (selectedProduct && row && sameProduct(selectedProduct,row) && itemUrl(row.url) && Number.isFinite(Date.parse(row.checkedAt))) catalogRecords.set(row.code,row);
+  } else if (message.action === 'remove') {
+    if (['part','feature','custom'].includes(message.scope)) await requestRemoval(message.token, message.scope,message.chosen);
   } else if (message.action === 'import') {
     try {
       const count = await prices.importSheet(message.text, {
@@ -175,6 +190,42 @@ async function onRequest(message: Request & { online?: boolean }): Promise<void>
       if (active) publish({ notice: error instanceof Error ? error.message : '报价单读取失败。' });
     }
   }
+}
+
+async function requestRemoval(token: string, scope: RemovalScope, chosen?:string[]): Promise<void> {
+  const binding = assemblySelection, signature = view.card?.assembly?.signature;
+  if (confirmingRemoval || !binding || binding.token !== token || !signature) return;
+  confirmingRemoval = true;
+  const checkPage = async () => {
+    const page = await eda.dmt_Schematic.getCurrentSchematicPageInfo();
+    const sch = await eda.dmt_Schematic.getCurrentSchematicInfo();
+    if (!active || page?.uuid !== binding.page || !sch || assemblyScope(sch.parentProjectUuid, sch.uuid) !== binding.scope) {
+      throw new Error('当前工程或图页已切换，请回到目标元件重新操作。');
+    }
+  };
+  const read = async () => {
+    await checkPage();
+    const [index, parts] = await Promise.all([readSchematicNetlist(), eda.sch_PrimitiveComponent.getAll()]);
+    await checkPage();
+    if (assemblySelection?.token !== token) throw new Error('选中对象已变化，请重新选择要删除的元件。');
+    return removalPreview(index, binding.page, binding.scope, binding.id, signature, scope, parts.map(p => ({
+      id: p.getState_PrimitiveId(), unique: p.getState_UniqueId() || '', ref: p.getState_Designator() || '',
+    })),chosen);
+  };
+  try {
+    const notice = await confirmRemoval(read, preview => new Promise(resolve => {
+      const refs = preview.targets.map(p => p.ref).join('、');
+      eda.sys_Dialog.showConfirmationMessage('将从当前原理图删除 ' + refs + '。\n' + preview.feature + '。\n' +
+        preview.loss + '\n本次仅移除列出的器件，保留导线、网络和 PCB。', '确认删除' + (scope === 'part' ? '元件' : '功能'),
+        '确认删除 ' + refs, '取消', confirmed => resolve(confirmed === true));
+    }), ids => eda.sch_PrimitiveComponent.delete(ids), async () => {
+      await checkPage();
+      return (await eda.sch_PrimitiveComponent.getAll()).map(p => p.getState_PrimitiveId());
+    });
+    if (active) { publish({ notice }); await refreshSelection(); }
+  } catch (error) {
+    if (active) publish({ notice: error instanceof Error ? error.message : '当前无法核对删除结果，请检查图页。' });
+  } finally { confirmingRemoval = false; }
 }
 
 function stopListening(): void {
@@ -244,6 +295,7 @@ export async function exportProjectHtml(): Promise<void> {
     const file = await eda.sys_FileSystem.getExtensionFile('/viewer/project.html');
     if (!file) throw new Error('扩展缺少导出模板，请重新安装扩展。');
     const project = await captureProject();
+    project.catalog=[...catalogRecords.values()].filter(row=>project.schematics.some(s=>s.components.some(c=>sameProduct(product(c),row))));
     if (project.id) for (const s of project.schematics) {
       const choices = assemblyChoices.collect(assemblyScope(project.id, s.id), new CircuitIndex(s.components, s.nets));
       if (choices.length) s.assemblyChoices = choices;

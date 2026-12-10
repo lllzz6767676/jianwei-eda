@@ -1,0 +1,86 @@
+{
+  "release": "1.6.0",
+  "provider": "SiliconFlow",
+  "runs": [
+    {
+      "scope": "selected",
+      "source": "见微-原理图点读示例.html",
+      "object": "component:gge12",
+      "question": "请用商城原厂手册复核 PC13 经 R14 给 LED1 供电是否符合要求，注明页码与实际接线。",
+      "requestedModel": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "finishedAt": "2026-12-10T12:38:21.412Z",
+      "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "answer": "结论：按原厂手册，PC13 经 R14 驱动 LED1 不符合要求。STM32F103C8T6 手册第 33 页明确说 PC13～PC15 不能作为电流源，例如不能驱动 LED；第 64 页又限定 PC13 只能吸收或输出约 ±3 mA。实际接线是 U1.2(PC13) 接 N2，经 R14.2→R14.1 到 N1，再经 LED1.2(A)→LED1.1(K) 到 N3(GND)，即 PC13 必须经 R14 向 LED 提供正向电流。R14 为 1 kΩ、0402 封装，手册第 4 页给出 0402 额定功率 1/16 W，第 5 页给出 RCWV=√(P·R)，据此约 7.9 V 上限；若 LED 正向压降取 2.0 V、PC13 输出 3.3 V，则电流约 1.3 mA、R14 耗约 1.7 mW，电阻本身不超额定，但 PC13 作为电流源仍违反第 33 页限制。",
+      "documents": [
+        {
+          "page": "手册第 5 页",
+          "url": "https://atta.szlcsc.com/upload/public/pdf/source/20200306/C422600_1E6D84923E4A46A82E41ADD87F860B5C.pdf#page=5"
+        },
+        {
+          "page": "手册第 2 页",
+          "url": "https://atta.szlcsc.com/upload/public/pdf/source/20200306/C422600_1E6D84923E4A46A82E41ADD87F860B5C.pdf#page=2"
+        },
+        {
+          "page": "手册第 4 页",
+          "url": "https://atta.szlcsc.com/upload/public/pdf/source/20200306/C422600_1E6D84923E4A46A82E41ADD87F860B5C.pdf#page=4"
+        },
+        {
+          "page": "手册第 1 页",
+          "url": "https://atta.szlcsc.com/upload/public/pdf/source/20260421/138E9BB83AF96951B666A4DAAECE0173.pdf#page=1"
+        },
+        {
+          "page": "手册第 33 页",
+          "url": "https://atta.szlcsc.com/upload/public/pdf/source/20220812/8363ACEC51AD55ECEB84799464F7CB85.pdf#page=33"
+        },
+        {
+          "page": "手册第 64 页",
+          "url": "https://atta.szlcsc.com/upload/public/pdf/source/20220812/8363ACEC51AD55ECEB84799464F7CB85.pdf#page=64"
+        },
+        {
+          "page": "手册第 24 页",
+          "url": "https://atta.szlcsc.com/upload/public/pdf/source/20220812/8363ACEC51AD55ECEB84799464F7CB85.pdf#page=24"
+        }
+      ],
+      "networkEvidence": [
+        "N1　$1N1788 = R14.1, LED1.2(A)",
+        "N2　PC13 = R14.2, J1.19, U1.2(PC13-TAMPER-RTC)",
+        "N3　GND = J1.1, J1.2, LED1.1(K), U1.23(VSS_1), U1.35(VSS_2), U1.47(VSS_3), U1.8(VSSA) …（另有 29 个端点）"
+      ],
+      "warnings": []
+    },
+    {
+      "scope": "board",
+      "source": "见微-装配取舍示例.html",
+      "object": "component:r2",
+      "question": "总结这张原理图的供电、状态指示、扩展接口及各自的装配影响。",
+      "requestedModel": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "finishedAt": "2026-12-10T12:38:27.342Z",
+      "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "answer": "供电从 J1.1(+5V) 经 N7 进入 F1.1，再从 F1.2 到 N6 的 VDD_5V，供 U1.2(VDD)；地由 J1.2、J2.2、U1.3、D1.2(K) 共接 N3。状态指示由 U1.1(STAT_EN) 经 N5 到 R2.1，R2.2 接 N4 的 LED_A，再经 D1 正极到负极 N3，因此 STAT_EN 为高时 LED 亮，R2 限流；R2 是 1 kΩ、0402 1/16 W，按 5 V 粗算约 5 mA、0.025 W，但实际电压取决于 STAT_EN 输出，不能当实测。扩展口 J2.1(IO) 经 N2 接 R8.2，R8.1 经 N1 接 U1.4(AUX)，J2.2 接地；R8 是串联件，不是上下拉，AUX 功能需查产品资料。装配影响：F1 断开则 U1 无 VDD_5V，跨接会取消 250 mA 过流保护；R2 或 D1 留空则状态灯不亮，R8 留空则 J2.1 与 U1.4 不通，跨接 R8 会取消其串联限流/隔离作用，是否可省取决于 AUX 用途，待确认。",
+      "documents": [
+        {
+          "page": "手册第 5 页",
+          "url": "https://atta.szlcsc.com/upload/public/pdf/source/20200306/C422600_1E6D84923E4A46A82E41ADD87F860B5C.pdf#page=5"
+        },
+        {
+          "page": "手册第 2 页",
+          "url": "https://atta.szlcsc.com/upload/public/pdf/source/20200306/C422600_1E6D84923E4A46A82E41ADD87F860B5C.pdf#page=2"
+        },
+        {
+          "page": "手册第 4 页",
+          "url": "https://atta.szlcsc.com/upload/public/pdf/source/20200306/C422600_1E6D84923E4A46A82E41ADD87F860B5C.pdf#page=4"
+        }
+      ],
+      "networkEvidence": [
+        "N1　AUX_IO = R8.1, U1.4(AUX)",
+        "N2　EXT_IO = J2.1(IO), R8.2",
+        "N3　GND = D1.2(K), J1.2(GND), J2.2(GND), U1.3(GND)",
+        "N4　LED_A = D1.1(A), R2.2",
+        "N5　STAT_EN = R2.1, U1.1(STAT_EN)",
+        "N6　VDD_5V = F1.2, U1.2(VDD)",
+        "N7　VIN_5V = F1.1, J1.1(+5V)"
+      ],
+      "warnings": []
+    }
+  ]
+}

@@ -4,6 +4,7 @@ export * from './questions';
 export * from './analysis';
 export { circuitFindings } from './answer-evidence';
 export { parseJlcNetlist };
+export { lookupCatalog, catalogFetch, CatalogCache, pdfUrl } from './catalog';
 
 export function lookupCard(index: ReturnType<typeof parseJlcNetlist>, selector: string) {
   const split = selector.indexOf(':');

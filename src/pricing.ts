@@ -76,10 +76,10 @@ function productModel(value: unknown): string {
   return clean(value).toUpperCase();
 }
 
-function itemUrl(value: unknown): string | undefined {
+export function itemUrl(value: unknown): string | undefined {
   const url = clean(value);
-  const match = /^https:\/\/item\.szlcsc\.com\/(?:mro\/)?\d+\.html(?=[?#]|$)/i.exec(url);
-  return match?.[0];
+  const match = /^https?:\/\/item\.szlcsc\.com\/(?:datasheet\/[^/?#]+\/)?((?:mro\/)?\d+)\.html(?:[?#].*)?$/i.exec(url);
+  return match && 'https://item.szlcsc.com/' + match[1] + '.html' || undefined;
 }
 
 export function mallLink(product: ProductIdentity): string | undefined {

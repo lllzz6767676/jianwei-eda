@@ -1,5 +1,6 @@
 import type { CircuitIndex, Component, Net } from './circuit';
 import { connections, groundName, kind, ledPath, resetInput, supplyName } from './explanations';
+import { isF103, isNcdLed } from './handbook';
 
 export interface CalcField {
   key: string;
@@ -9,6 +10,7 @@ export interface CalcField {
   source: string;
 }
 export interface Calculation {
+  internalPullup?: { min:number; typical:number; max:number };
   type: 'led' | 'rc';
   title: string;
   branch: string;
@@ -60,6 +62,7 @@ function ledCalculation(index: CircuitIndex, part: Component): Calculation | und
   if (polarities !== 'AK') return;
   const source = power ? supply(power.net) : field('vs', gpio!.net.name + ' 带载高电平 VOH', 'V');
   const fields = [passive(resistor, 'R'), source, field('vf', led.ref + ' 正向压降 Vf', 'V')];
+  if (isNcdLed(led)) fields[2].source = '原厂手册第 1 页：25 ℃、20 mA 时典型 2.0 V。须按本支路实际电流取值。';
   if (!ground) fields.push(field('vol', gpio!.net.name + ' 带载低电平 VOL', 'V'));
   fields.push(field('ledLimit', led.ref + ' 设计允许连续电流（选填）', 'mA'));
   if (gpio) fields.push(field('pinLimit', gpio.net.name + ' 引脚允许' + (ground ? '输出' : '吸收') + '电流（选填）', 'mA'));
@@ -92,12 +95,18 @@ function rcCalculation(index: CircuitIndex, net: Net): Calculation | undefined {
     else return;
   }
   if (!r || !c || !rail || !ground) return;
+  const documented = net.endpoints.some(p=>{const chip=index.components.get(p.componentId);return chip && isF103(chip) && resetInput(chip,p);});
+  const sharedSupply=rail.endpoints.some(p=>{const chip=index.components.get(p.componentId);return chip && isF103(chip) &&
+    /^VDD(?:_?\d+)?$/i.test(p.pinName??'') && net.endpoints.some(n=>n.componentId===chip.id && resetInput(chip,n));});
   return { type: 'rc', title: '复位支路充电时间复核',
+    internalPullup:documented && sharedSupply ? {min:30000,typical:40000,max:50000}:undefined,
     branch: rail.name + ' → ' + r.ref + ' → ' + net.name + ' → ' + c.ref + ' → ' + ground.name,
     assumption: '按按键断开、电容初始电压为 0 V、电源稳定、复位输入为高阻估算。' +
       (exposed.length ? '假定外部接口 ' + exposed.join('、') + ' 悬空或呈高阻。' : '') +
       '内部上拉、漏电、器件公差和芯片内部延时都可能改变实测结果。',
-    fields: [passive(r, 'R'), passive(c, 'C'), supply(rail), field('threshold', '复位输入释放阈值 Vth', 'V')] };
+    fields: [passive(r, 'R'), passive(c, 'C'), supply(rail), documented
+      ? field('threshold','复位脚保证识别为高电平的电压','V','DS5319 Rev 18 第 66 页表 38 · VIH(NRST) 最小值，实际翻转点会有差异',2)
+      : field('threshold', '复位输入释放阈值 Vth', 'V')] };
 }
 
 export function calculateFor(index: CircuitIndex, target: { part: Component } | { net: Net }): Calculation | undefined {
@@ -133,6 +142,14 @@ export function evaluateCalculation(plan: Calculation, entries: Record<string, s
     result.push('到达阈值的时间 t = −τ × ln(1 − Vth / Vs)');
     if (threshold && vs && threshold >= vs) result.push('阈值必须小于供电电压，按当前输入无法到达该阈值。');
     else if (R && C && vs && threshold) result.push('t = −' + fmt(R * C * 1e-6) + ' ms × ln(1 − ' + fmt(threshold) + ' V / ' + fmt(vs) + ' V) = ' + fmt(-R * C * 1e-6 * Math.log1p(-threshold / vs)) + ' ms');
+    if (R && C && plan.internalPullup) {
+      const pull=plan.internalPullup;
+      const tau=(internal:number)=>(R*internal/(R+internal))*C*1e-6;
+      result.push('计入芯片弱上拉的近似值 · τ = (R外 ∥ R内) × C。按表 38 的 '+pull.min/1000+'～'+pull.max/1000+
+        ' kΩ 估算为 '+fmt(tau(pull.min))+'～'+fmt(tau(pull.max))+' ms，典型 '+fmt(tau(pull.typical))+' ms。该阻值的测试条件是复位脚接地。');
+      if (vs && threshold && threshold<vs) result.push('按典型并联阻值，回升到 '+fmt(threshold)+' V 约需 '+
+        fmt(-tau(pull.typical)*Math.log1p(-threshold/vs))+' ms。器件内部复位时序还需单独核对。');
+    }
   } else {
     const sink = plan.fields.some(f => f.key === 'vol');
     result.push(sink ? 'I = (Vs − Vf − VOL) / R' : 'I = (Vs − Vf) / R');

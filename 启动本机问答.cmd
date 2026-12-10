@@ -1,7 +1,7 @@
 @echo off
 setlocal
 cd /d "%~dp0"
-if not exist "node_modules\esbuild\package.json" (
+if not exist "node_modules\pdfjs-dist\package.json" (
   call npm ci
   if errorlevel 1 goto failed
 )

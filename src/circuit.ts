@@ -91,7 +91,7 @@ export function componentMetadata(props: Row): Omit<Component, 'id' | 'ref' | 's
     value: firstText(props.Value),
     partNumber: supplierCode && /^C[1-9]\d*$/i.test(supplierCode) ? supplierCode.toUpperCase() : undefined,
     description: firstText(props.Description, props['LCSC Part Name'], props.DeviceName, props.FootprintName),
-    productUrl: firstText(props['LCSC URL'], props['Supplier Link'], props['Supplier URL'], props.Link),
+    productUrl: firstText(props['LCSC URL'], props['Supplier Link'], props['Supplier URL'], props.Datasheet, props.Link),
   };
 }
 

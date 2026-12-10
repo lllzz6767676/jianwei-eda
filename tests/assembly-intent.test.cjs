@@ -16,7 +16,7 @@ test('同一串联支路只登记一次，两种选法改变结论，两项确�
     const board = index(data), p = planAt(board, ref), lamp = planAt(board, led);
     assert.equal(p.role, 'indicator'); assert.deepEqual(p, lamp);
     assert.equal(assemblyVerdict(p).status, '待确认');
-    assert.equal(assemblyVerdict(p, keep).status, '应保留');
+    assert.equal(assemblyVerdict(p, keep).status, data===sample ? '待确认' : '应保留');
     for (const noDebug of [false,true]) for (const noAcceptance of [false,true]) {
       assert.equal(assemblyVerdict(p, {goal:'omit',noDebug,noAcceptance}).status, noDebug && noAcceptance ? '省装候选' : '待确认');
     }

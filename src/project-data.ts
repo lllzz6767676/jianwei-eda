@@ -28,6 +28,7 @@ export interface ProjectData {
   id?: string;
   title: string;
   notice?: string;
+  catalog?: import('./catalog').CatalogItem[];
   start?: { schematic: string; page: string; object: string; mode: Mode };
   schematics: SchematicData[];
 }

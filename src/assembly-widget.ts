@@ -6,7 +6,8 @@ function node<K extends keyof HTMLElementTagNameMap>(tag: K, text?: string) {
   return el;
 }
 
-export function assemblyWidget(plan: AssemblyPlan, previous: AssemblyIntent | undefined, change: (intent: AssemblyIntent) => void) {
+export function assemblyWidget(plan: AssemblyPlan, previous: AssemblyIntent | undefined, change: (intent: AssemblyIntent) => void,
+  edit?: { ref: string; options?:{id:string;ref:string}[]; remove(scope: 'part' | 'feature'|'custom', chosen?:string[]): void }) {
   let intent = readIntent(previous);
   const block = node('section');
   block.className = 'assembly';
@@ -53,6 +54,32 @@ export function assemblyWidget(plan: AssemblyPlan, previous: AssemblyIntent | un
   details.append(node('summary', '查看接线和少焊的后果'), pins, node('p', plan.loss));
   if (plan.short) details.append(node('p', plan.short));
   details.append(node('p', plan.verify)); block.append(details);
+  if (edit) {
+    const actions = node('div');
+    actions.className = 'assembly-remove';
+    const add = (label: string, scope: 'part' | 'feature') => {
+      const button = node('button', label);
+      button.type = 'button';
+      button.addEventListener('click', () => edit.remove(scope));
+      actions.append(button);
+    };
+    add('不装配并删除 ' + edit.ref + '…', 'part');
+    if (plan.role === 'indicator' && plan.parts.length > 1) add('删除这项功能…', 'feature');
+    block.append(actions);
+    if (edit.options?.length) {
+      const custom=node('details'), list=node('div'), commit=node('button','删除勾选的功能组…');
+      custom.append(node('summary','自选功能包含的元件'));
+      list.className='remove-options'; commit.type='button';
+      for (const part of edit.options) {
+        const item=node('label'), input=node('input'); input.type='checkbox'; input.value=part.id;
+        input.checked=plan.parts.some(p=>p.id===part.id); item.append(input,' '+part.ref); list.append(item);
+      }
+      const chosen=()=>[...list.querySelectorAll<HTMLInputElement>('input:checked')].map(i=>i.value);
+      list.addEventListener('change',()=>{commit.disabled=!chosen().length;});
+      commit.addEventListener('click',()=>edit.remove('custom',chosen()));
+      custom.append(list,commit); block.append(custom);
+    }
+  }
 
   function display() {
     const verdict = assemblyVerdict(plan, intent);

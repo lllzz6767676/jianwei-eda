@@ -15,3 +15,5 @@
 .assembly-reason, .assembly details { font-size: 13px; }
 .assembly details { margin-top: 8px; border-top: 1px solid var(--line); padding-top: 6px; }
 .assembly details ul { font-family: ui-monospace, Consolas, monospace; font-size: 12px; }
+.assembly-remove{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.assembly-remove button{background:var(--paper);color:#8d302d;border:1px solid #dec2c1;border-radius:5px;padding:5px 8px;cursor:pointer}
+.remove-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(72px,1fr));gap:4px;max-height:150px;overflow:auto;padding:5px 0}.remove-options label{display:flex;align-items:center;gap:4px}

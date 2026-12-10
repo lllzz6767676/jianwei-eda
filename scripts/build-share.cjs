@@ -86,7 +86,8 @@ async function build() {
   }
   const artwork = `data:image/svg+xml;base64,${drawing.toString('base64')}`;
   const [analysis, recorded] = await Promise.all([buildAnalysisData(components, nets), readRecordedAnswers()]);
-  const data = JSON.stringify({ components, nets, geometry, artwork, analysis, recorded }).replaceAll('<', '\\u003c');
+  const catalog=JSON.parse(await readFile(path.join(root,'examples/catalog-snapshot.json'),'utf8')).rows;
+  const data = JSON.stringify({ components, nets, geometry, artwork, analysis, recorded, catalog }).replaceAll('<', '\\u003c');
   const pluginLicense = await readFile(path.join(root, 'LICENSE'), 'utf8');
   const script = bundle.outputFiles[0].text.replace(/<\/script/gi, '<\\/script');
   const html = template.replace('/* SHARE_CSS */', () => [theme, styles, questionStyles].join('\n'))

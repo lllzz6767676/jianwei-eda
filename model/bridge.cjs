@@ -13,7 +13,7 @@ function createBridge(service, token = randomBytes(16).toString('hex')) {
     res.setHeader('Cache-Control', 'no-store');
     res.setHeader('Content-Type', 'application/json; charset=utf-8');
     const finish = (status, value) => res.writeHead(status).end(JSON.stringify(value));
-    if (!['/models', '/analyze'].includes(req.url)) return finish(404, { error: '请用相同版本的点读页面和本机服务。' });
+    if (!['/models', '/analyze','/catalog','/handbook'].includes(req.url)) return finish(404, { error: '请用相同版本的点读页面和本机服务。' });
     if (req.method === 'OPTIONS') return res.writeHead(204).end();
     if (req.method !== 'POST') return finish(405, {});
     const auth = Buffer.from(req.headers.authorization || '');
@@ -31,12 +31,24 @@ function createBridge(service, token = randomBytes(16).toString('hex')) {
         try { return finish(200, await service.list()); }
         catch (error) { return finish(502, { error: error.message.startsWith('读取云端模型失败') ? error.message : '读取模型失败，请检查已配置的模型服务。' }); }
       }
-      const { context, question, model } = JSON.parse(body);
+      const { context, question, model, product, materials } = JSON.parse(body);
+      const validProduct=p=>p && typeof p.code==='string' && /^C[1-9]\d{0,12}$/.test(p.code) &&
+        typeof p.model==='string' && p.model.length>0 && p.model.length<=160 &&
+        (p.url===undefined || typeof p.url==='string' && p.url.length<700) &&
+        (p.ref===undefined || typeof p.ref==='string' && p.ref.length<=80) &&
+        (p.pin===undefined || typeof p.pin==='string' && p.pin.length<=100) &&
+        (p.topic===undefined || ['led','driver','reset','resistor','capacitor','device'].includes(p.topic));
+      if (req.url==='/catalog' || req.url==='/handbook') {
+        if (!validProduct(product)) return finish(400,{error:'请提供正确的立创编号和制造商型号。'});
+        try {return finish(200,await (req.url==='/catalog'?service.lookup(product):service.handbook(product)));}
+        catch (e) {return finish(502,{error:e.message || '商城资料读取失败。'});}
+      }
+      if (materials!==undefined && (!Array.isArray(materials) || materials.length>6 || !materials.every(validProduct))) return finish(400,{error:'手册复核对象无效。'});
       if (!service.validate(context) || typeof model !== 'string' || !model || model.length > 480 ||
           typeof question !== 'string' || !question.trim() || question.length > 480) return finish(400, { error: '请选取原理图对象、模型，并填写 480 字以内的问题。' });
       if (active) return finish(429, { error: '模型正在回答另一个问题，请稍后再试。' });
       active = true;
-      try { return finish(200, await service.analyze(model, context, question.trim())); }
+      try { return finish(200, await service.analyze(model, context, question.trim(),materials)); }
       catch (error) { return finish(502, { error: error.message }); }
       finally { active = false; }
     } catch { return finish(400, { error: '请求格式无效。' }); }

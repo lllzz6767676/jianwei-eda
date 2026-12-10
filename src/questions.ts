@@ -13,7 +13,7 @@ export function answerFromCard(card: Card, topic: Topic): Answer {
     case 'PRICE': {
       const price = card.price;
       if (card.kind === 'net') return { heading: '采购报价', text: '这是一条电气连接。请点选要查单价的元器件。', evidence: [] };
-      if (!price?.tier || !price.quote) return { heading: '采购报价', text: '当前没有可核对的单价。可在 EDA 点读面板导入立创商城报价单后再查。', evidence: [] };
+      if (!price?.tier || !price.quote) return { heading: '采购报价', text: '器件卡上的「查商城价格与手册」可查询公开单价和适用包装量。要核算自己这次的采购数量，也可导入立创商城报价单。', evidence: [] };
       const { tier, quote } = price;
       return { heading: '采购报价', text: `¥${tier.unitPrice}/颗，${tier.kind === 'order' ? '报价数量' : '适用数量'} ${tier.quantity} 颗。`,
         evidence: [`${quote.code} · ${quote.model}`, `${quote.quotedAt} · ${quote.source}`] };

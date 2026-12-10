@@ -4,7 +4,7 @@ const path = require('node:path');
 const os = require('node:os');
 const { pathToFileURL } = require('node:url');
 const { parseArgs } = require('node:util');
-const { startBrowser, until } = require('./browser-test.cjs');
+const { startBrowser, until, enterOffline } = require('./browser-test.cjs');
 
 const file = path.resolve(__dirname, '../build/dist/见微-装配取舍示例.html');
 const goal = value => '.assembly [data-goal="' + value + '"]';
@@ -28,6 +28,7 @@ async function open(browser, source) {
   await browser.cdp('Network.emulateNetworkConditions',{offline:true,latency:0,downloadThroughput:-1,uploadThroughput:-1});
   await browser.cdp('Page.navigate',{url});
   await until(()=>browser.evaluate(url=>location.href===url && !!document.querySelector('.assembly-status'),url),'装配方案载入');
+  await enterOffline(browser.evaluate);
 }
 async function main() {
   const { values } = parseArgs({options:{native:{type:'string'}}});

@@ -5,7 +5,7 @@ const fs = require('node:fs/promises');
 const os = require('node:os');
 const path = require('node:path');
 const { pathToFileURL } = require('node:url');
-const { startBrowser, until } = require('./browser-test.cjs');
+const { startBrowser, until, enterOffline } = require('./browser-test.cjs');
 const root = path.resolve(__dirname, '..');
 const fps = 6;
 
@@ -83,6 +83,7 @@ async function main() {
     const url = pathToFileURL(file).href;
     await browser.cdp('Page.navigate',{url});
     await until(()=>browser.evaluate(url=>location.href===url && document.querySelector('#object-picker')?.options.length>0,url),'点读文件');
+  await enterOffline(browser.evaluate);
   };
   const go = name => goFile(path.join(root,'build/dist',name));
   async function click(selector) {

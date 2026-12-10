@@ -1,10 +1,10 @@
 {
   "name": "schematic-reader",
-  "version": "1.5.1",
+  "version": "1.6.0",
   "private": true,
   "license": "MIT",
   "engines": {
-    "node": ">=22"
+    "node": ">=22.13.0"
   },
   "scripts": {
     "build": "tsc --noEmit && node scripts/build.cjs",
@@ -22,5 +22,8 @@
     "esbuild": "0.28.2",
     "jszip": "3.10.1",
     "typescript": "5.9.3"
+  },
+  "dependencies": {
+    "pdfjs-dist": "6.5.438"
   }
 }

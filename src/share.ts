@@ -1,6 +1,8 @@
 import { CircuitIndex } from './circuit';
 import type { Component, Net } from './circuit';
 import { mallLink } from './pricing';
+import { catalogWidgets } from './catalog-widget';
+import { boardHandbooks } from './handbook';
 import { componentCard, netCard, netTitle, product, readMode, readings } from './reader';
 import type { Mode } from './reader';
 import { questionWidget } from './question-widget';
@@ -23,6 +25,7 @@ interface RecordedCase {
     review?: { verdict: string; note: string } }[];
 }
 interface Board {
+  catalog?:import('./catalog').CatalogItem[];
   components: Component[];
   nets: Net[];
   geometry: { width: number; height: number; components: Record<string, Geometry>; nets: Record<string, Geometry> };
@@ -33,12 +36,14 @@ interface Board {
 
 const board: Board = JSON.parse(document.querySelector('#board-data')!.textContent!);
 const index = new CircuitIndex(board.components, board.nets);
+const boardManuals=boardHandbooks(index);
 const picker = document.querySelector<HTMLSelectElement>('#object-picker')!;
 const modeButtons = [...document.querySelectorAll<HTMLButtonElement>('#mode button[data-mode]')];
 const drawing = document.querySelector<SVGSVGElement>('#schematic')!;
 const viewport = document.querySelector<HTMLElement>('#drawing-view')!;
 const selection = document.querySelector<HTMLElement>('#selection')!;
 const updateQuestion = questionWidget(document.querySelector<HTMLElement>('#ask')!);
+const catalog=catalogWidgets(board.catalog);
 const status = document.querySelector<HTMLElement>('#selection-status')!;
 const zoomIn = document.querySelector<HTMLButtonElement>('#zoom-in')!;
 const zoomOut = document.querySelector<HTMLButtonElement>('#zoom-out')!;
@@ -210,7 +215,7 @@ function render(): void {
   const entry = current && objects.get(current);
   if (!entry) return;
   const { card, code, href } = entry;
-  updateQuestion({ selected: board.analysis.objects[current!], board: board.analysis.board });
+  updateQuestion({ selected: board.analysis.objects[current!], board: board.analysis.board, boardManuals:boardManuals,selectedManuals:card.handbook?.materials });
   for (const button of modeButtons) button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
   const article = element('article');
   const head = element('div', undefined, 'part-head');
@@ -224,7 +229,7 @@ function render(): void {
     link.rel = 'noopener noreferrer';
     head.append(link);
   }
-  article.append(head);
+  article.append(head,catalog.render(card));
   for (const reading of readings) {
     if (mode !== reading.mode && mode !== 'both') continue;
     const section = element('section', undefined, 'reading');

@@ -192,6 +192,11 @@ export function reviewAnalysis(ctx: AnalysisContext, answer: string, citations: 
   const warnings: string[] = [];
   if (!citations.length || citations.some(id => !ctx.nets.some(n => n.id === id))) warnings.push('网络引用缺失或超出本次网表范围。');
   const clauses = answer.split(/[。！？；;\n]/);
+  if (ctx.components.some(c=>/保险丝|熔断器|\bfuse\b|\bPPTC\b/i.test(c)) &&
+      clauses.some(c=>/保险丝|熔断器|\bF\d+\b/i.test(c) && /跨接|短接|桥接|导线代替/.test(c)) &&
+      !/(?:取消|失去|绕过|丧失|失效|失掉|没有|失去了|不再)[^。；\n]{0,12}(?:保护|过流|过电流)|保护[^。；\n]{0,5}(?:失效|消失)/.test(answer)) {
+    warnings.push('请核对保险丝两端的接线，说明跨接会失去该处的过流保护。');
+  }
   if (clauses.some(clause => clause.split(/[，,]/).some(part =>
     /(?:位于|紧挨|紧邻|就在|紧贴)(?:单片机|芯片|主控|MCU|U\d+)(?:旁边|旁|附近|电源脚|电源引脚)?/i.test(part) &&
     !/(?:建议|应当|应该|应|宜|需要|通常|一般|如果|假如|若|可能|是否|不能|无法|未给|未知|不确定)/.test(part)))) {
