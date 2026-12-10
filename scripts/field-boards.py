@@ -156,8 +156,8 @@ def board_netlist(raw, source, license_id, license_url):
         'source': {
             'name': source['title'],
             'author': source['author'],
-            'commit': source['commit'],
-            'schematic': source['repository'] + '/blob/' + source['commit'] + '/' + source['schematic'],
+            **({'commit': source['commit']} if source.get('commit') else {}),
+            'schematic': source.get('schematicUrl') or source['repository'] + '/blob/' + source['commit'] + '/' + source['schematic'],
             'sha256': source['sha256'],
             'license': license_id,
             'licenseUrl': license_url,

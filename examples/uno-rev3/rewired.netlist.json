@@ -1,0 +1,3867 @@
+{
+  "version": "2.0.0",
+  "source": {
+    "name": "Arduino UNO Rev3 · A000066 / UNO-TH_Rev3e",
+    "author": "Arduino",
+    "schematic": "https://docs.arduino.cc/static/6bb7a3ca51ebee82a252f60c0b418787/A000066-cad-files.zip",
+    "sha256": "f44b5a90b74757e91477fb3adb776ffc556d9ea5dd8cc6ef3c79c1bbba0aee23",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "transformation": "EAGLE schematic electrical connections converted to JLCEDA JSON shape",
+    "pcbSha256": "599de43d9f8a0e1474564f75c732b474fee696529cf7f0cb38ab2511b51261f3",
+    "matchedSchematicPads": 282,
+    "pcbOnly": [
+      "RESET.5 = 5-GND"
+    ]
+  },
+  "components": {
+    "ZU4": {
+      "props": {
+        "Designator": "ZU4",
+        "DeviceName": "ATMEGA328P-",
+        "Value": "",
+        "Description": "MICROCONTROLLER 4 Kbytes FLASH 128 bytes SRAM 256 bytes EEPROM UART 6-channel 10 bit ADC",
+        "FootprintName": "DIL28-3",
+        "EAGLE library": "SmartPrj",
+        "EAGLE device": "PU"
+      },
+      "pinInfoMap": {
+        "23": {
+          "name": "(ADC0)PC0)",
+          "number": "23",
+          "net": "AD0",
+          "eagleGate": "G$1",
+          "eaglePin": "(ADC0)PC0)",
+          "eagleDirection": "pas"
+        },
+        "24": {
+          "name": "(ADC1)PC1",
+          "number": "24",
+          "net": "AD1",
+          "eagleGate": "G$1",
+          "eaglePin": "(ADC1)PC1",
+          "eagleDirection": "pas"
+        },
+        "25": {
+          "name": "(ADC2)PC2",
+          "number": "25",
+          "net": "AD2",
+          "eagleGate": "G$1",
+          "eaglePin": "(ADC2)PC2",
+          "eagleDirection": "pas"
+        },
+        "26": {
+          "name": "(ADC3)PC3",
+          "number": "26",
+          "net": "AD3",
+          "eagleGate": "G$1",
+          "eaglePin": "(ADC3)PC3",
+          "eagleDirection": "pas"
+        },
+        "27": {
+          "name": "(ADC4)PC4",
+          "number": "27",
+          "net": "AD4/SDA",
+          "eagleGate": "G$1",
+          "eaglePin": "(ADC4)PC4",
+          "eagleDirection": "pas"
+        },
+        "28": {
+          "name": "(ADC5)PC5",
+          "number": "28",
+          "net": "AD5/SCL",
+          "eagleGate": "G$1",
+          "eaglePin": "(ADC5)PC5",
+          "eagleDirection": "pas"
+        },
+        "12": {
+          "name": "(AIN0)PD6",
+          "number": "12",
+          "net": "IO6",
+          "eagleGate": "G$1",
+          "eaglePin": "(AIN0)PD6",
+          "eagleDirection": "pas"
+        },
+        "13": {
+          "name": "(AIN1)PD7",
+          "number": "13",
+          "net": "IO7",
+          "eagleGate": "G$1",
+          "eaglePin": "(AIN1)PD7",
+          "eagleDirection": "pas"
+        },
+        "14": {
+          "name": "(ICP)PB0",
+          "number": "14",
+          "net": "IO8",
+          "eagleGate": "G$1",
+          "eaglePin": "(ICP)PB0",
+          "eagleDirection": "pas"
+        },
+        "4": {
+          "name": "(INT0)PD2",
+          "number": "4",
+          "net": "IO2",
+          "eagleGate": "G$1",
+          "eaglePin": "(INT0)PD2",
+          "eagleDirection": "pas"
+        },
+        "5": {
+          "name": "(INT1)PD3",
+          "number": "5",
+          "net": "IO3",
+          "eagleGate": "G$1",
+          "eaglePin": "(INT1)PD3",
+          "eagleDirection": "pas"
+        },
+        "18": {
+          "name": "(MISO)PB4",
+          "number": "18",
+          "net": "MISO",
+          "eagleGate": "G$1",
+          "eaglePin": "(MISO)PB4",
+          "eagleDirection": "pas"
+        },
+        "17": {
+          "name": "(MOSI)PB3",
+          "number": "17",
+          "net": "MOSI",
+          "eagleGate": "G$1",
+          "eaglePin": "(MOSI)PB3",
+          "eagleDirection": "pas"
+        },
+        "15": {
+          "name": "(OC1)PB1",
+          "number": "15",
+          "net": "IO9",
+          "eagleGate": "G$1",
+          "eaglePin": "(OC1)PB1",
+          "eagleDirection": "pas"
+        },
+        "2": {
+          "name": "(RXD)PD0",
+          "number": "2",
+          "net": "IO0",
+          "eagleGate": "G$1",
+          "eaglePin": "(RXD)PD0",
+          "eagleDirection": "pas"
+        },
+        "19": {
+          "name": "(SCK)PB5",
+          "number": "19",
+          "net": "SCK",
+          "eagleGate": "G$1",
+          "eaglePin": "(SCK)PB5",
+          "eagleDirection": "pas"
+        },
+        "16": {
+          "name": "(SS)PB2",
+          "number": "16",
+          "net": "SS",
+          "eagleGate": "G$1",
+          "eaglePin": "(SS)PB2",
+          "eagleDirection": "pas"
+        },
+        "6": {
+          "name": "(T0)PD4",
+          "number": "6",
+          "net": "IO4",
+          "eagleGate": "G$1",
+          "eaglePin": "(T0)PD4",
+          "eagleDirection": "pas"
+        },
+        "11": {
+          "name": "(T1)PD5",
+          "number": "11",
+          "net": "IO5",
+          "eagleGate": "G$1",
+          "eaglePin": "(T1)PD5",
+          "eagleDirection": "pas"
+        },
+        "3": {
+          "name": "(TXD)PD1",
+          "number": "3",
+          "net": "IO1",
+          "eagleGate": "G$1",
+          "eaglePin": "(TXD)PD1",
+          "eagleDirection": "pas"
+        },
+        "22": {
+          "name": "AGND",
+          "number": "22",
+          "net": "GND",
+          "eagleGate": "G$1",
+          "eaglePin": "AGND",
+          "eagleDirection": "pwr"
+        },
+        "21": {
+          "name": "AREF",
+          "number": "21",
+          "net": "AREF",
+          "eagleGate": "G$1",
+          "eaglePin": "AREF",
+          "eagleDirection": "pas"
+        },
+        "20": {
+          "name": "AVCC",
+          "number": "20",
+          "net": "AVCC",
+          "eagleGate": "G$1",
+          "eaglePin": "AVCC",
+          "eagleDirection": "pwr"
+        },
+        "8": {
+          "name": "GND",
+          "number": "8",
+          "net": "GND",
+          "eagleGate": "G$1",
+          "eaglePin": "GND",
+          "eagleDirection": "pwr"
+        },
+        "1": {
+          "name": "RESET",
+          "number": "1",
+          "net": "RESET",
+          "eagleGate": "G$1",
+          "eaglePin": "RESET",
+          "eagleDirection": "in"
+        },
+        "7": {
+          "name": "VCC",
+          "number": "7",
+          "net": "+5V",
+          "eagleGate": "G$1",
+          "eaglePin": "VCC",
+          "eagleDirection": "pwr"
+        },
+        "9": {
+          "name": "XTAL1",
+          "number": "9",
+          "net": "XTAL1",
+          "eagleGate": "G$1",
+          "eaglePin": "XTAL1",
+          "eagleDirection": "pas"
+        },
+        "10": {
+          "name": "XTAL2",
+          "number": "10",
+          "net": "XTAL2",
+          "eagleGate": "G$1",
+          "eaglePin": "XTAL2",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "ICSP": {
+      "props": {
+        "Designator": "ICSP",
+        "DeviceName": "PINHD-2X3",
+        "Value": "3x2 M",
+        "Description": "PIN HEADER",
+        "FootprintName": "2X03",
+        "EAGLE library": "SmartPrj",
+        "EAGLE device": ""
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "MISO",
+          "eagleGate": "A",
+          "eaglePin": "1",
+          "eagleDirection": "pas"
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "+5V",
+          "eagleGate": "A",
+          "eaglePin": "2",
+          "eagleDirection": "pas"
+        },
+        "3": {
+          "name": "3",
+          "number": "3",
+          "net": "SCK",
+          "eagleGate": "A",
+          "eaglePin": "3",
+          "eagleDirection": "pas"
+        },
+        "4": {
+          "name": "4",
+          "number": "4",
+          "net": "MOSI",
+          "eagleGate": "A",
+          "eaglePin": "4",
+          "eagleDirection": "pas"
+        },
+        "5": {
+          "name": "5",
+          "number": "5",
+          "net": "RESET",
+          "eagleGate": "A",
+          "eaglePin": "5",
+          "eagleDirection": "pas"
+        },
+        "6": {
+          "name": "6",
+          "number": "6",
+          "net": "GND",
+          "eagleGate": "A",
+          "eaglePin": "6",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "IOL": {
+      "props": {
+        "Designator": "IOL",
+        "DeviceName": "PINHD-1X8",
+        "Value": "8x1F-H8.5",
+        "Description": "PIN HEADER",
+        "FootprintName": "1X08",
+        "EAGLE library": "SmartPrj",
+        "EAGLE device": ""
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "IO0",
+          "eagleGate": "A",
+          "eaglePin": "1",
+          "eagleDirection": "pas"
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "IO1",
+          "eagleGate": "A",
+          "eaglePin": "2",
+          "eagleDirection": "pas"
+        },
+        "3": {
+          "name": "3",
+          "number": "3",
+          "net": "IO2",
+          "eagleGate": "A",
+          "eaglePin": "3",
+          "eagleDirection": "pas"
+        },
+        "4": {
+          "name": "4",
+          "number": "4",
+          "net": "IO3",
+          "eagleGate": "A",
+          "eaglePin": "4",
+          "eagleDirection": "pas"
+        },
+        "5": {
+          "name": "5",
+          "number": "5",
+          "net": "IO4",
+          "eagleGate": "A",
+          "eaglePin": "5",
+          "eagleDirection": "pas"
+        },
+        "6": {
+          "name": "6",
+          "number": "6",
+          "net": "IO5",
+          "eagleGate": "A",
+          "eaglePin": "6",
+          "eagleDirection": "pas"
+        },
+        "7": {
+          "name": "7",
+          "number": "7",
+          "net": "IO6",
+          "eagleGate": "A",
+          "eaglePin": "7",
+          "eagleDirection": "pas"
+        },
+        "8": {
+          "name": "8",
+          "number": "8",
+          "net": "IO7",
+          "eagleGate": "A",
+          "eaglePin": "8",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "IOH": {
+      "props": {
+        "Designator": "IOH",
+        "DeviceName": "PINHD-1X10_ARD",
+        "Value": "10x1F-H8.5",
+        "Description": "PIN HEADER",
+        "FootprintName": "1X10",
+        "EAGLE library": "SmartPrj",
+        "EAGLE device": ""
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "IO8",
+          "eagleGate": "A",
+          "eaglePin": "1",
+          "eagleDirection": "pas"
+        },
+        "10": {
+          "name": "10",
+          "number": "10",
+          "net": "AD5/SCL",
+          "eagleGate": "A",
+          "eaglePin": "10",
+          "eagleDirection": "pas"
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "IO9",
+          "eagleGate": "A",
+          "eaglePin": "2",
+          "eagleDirection": "pas"
+        },
+        "3": {
+          "name": "3",
+          "number": "3",
+          "net": "SS",
+          "eagleGate": "A",
+          "eaglePin": "3",
+          "eagleDirection": "pas"
+        },
+        "4": {
+          "name": "4",
+          "number": "4",
+          "net": "MOSI",
+          "eagleGate": "A",
+          "eaglePin": "4",
+          "eagleDirection": "pas"
+        },
+        "5": {
+          "name": "5",
+          "number": "5",
+          "net": "MISO",
+          "eagleGate": "A",
+          "eaglePin": "5",
+          "eagleDirection": "pas"
+        },
+        "6": {
+          "name": "6",
+          "number": "6",
+          "net": "SCK",
+          "eagleGate": "A",
+          "eaglePin": "6",
+          "eagleDirection": "pas"
+        },
+        "7": {
+          "name": "7",
+          "number": "7",
+          "net": "GND",
+          "eagleGate": "A",
+          "eaglePin": "7",
+          "eagleDirection": "pas"
+        },
+        "8": {
+          "name": "8",
+          "number": "8",
+          "net": "AREF",
+          "eagleGate": "A",
+          "eaglePin": "8",
+          "eagleDirection": "pas"
+        },
+        "9": {
+          "name": "9",
+          "number": "9",
+          "net": "AD4/SDA",
+          "eagleGate": "A",
+          "eaglePin": "9",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "AD": {
+      "props": {
+        "Designator": "AD",
+        "DeviceName": "PINHD-1X6",
+        "Value": "6x1F-H8.5",
+        "Description": "PIN HEADER",
+        "FootprintName": "1X06",
+        "EAGLE library": "SmartPrj",
+        "EAGLE device": ""
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "AD0",
+          "eagleGate": "A",
+          "eaglePin": "1",
+          "eagleDirection": "pas"
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "AD1",
+          "eagleGate": "A",
+          "eaglePin": "2",
+          "eagleDirection": "pas"
+        },
+        "3": {
+          "name": "3",
+          "number": "3",
+          "net": "AD2",
+          "eagleGate": "A",
+          "eaglePin": "3",
+          "eagleDirection": "pas"
+        },
+        "4": {
+          "name": "4",
+          "number": "4",
+          "net": "AD3",
+          "eagleGate": "A",
+          "eaglePin": "4",
+          "eagleDirection": "pas"
+        },
+        "5": {
+          "name": "5",
+          "number": "5",
+          "net": "AD4/SDA",
+          "eagleGate": "A",
+          "eaglePin": "5",
+          "eagleDirection": "pas"
+        },
+        "6": {
+          "name": "6",
+          "number": "6",
+          "net": "AD5/SCL",
+          "eagleGate": "A",
+          "eaglePin": "6",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "C2": {
+      "props": {
+        "Designator": "C2",
+        "DeviceName": "C-EU",
+        "Value": "100n",
+        "Description": "CAPACITOR , European symbol",
+        "FootprintName": "C0603-ROUND",
+        "EAGLE library": "SmartPrj",
+        "EAGLE device": "0603-RND"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "GND",
+          "eagleGate": "G$1",
+          "eaglePin": "1",
+          "eagleDirection": "pas"
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "+5V",
+          "eagleGate": "G$1",
+          "eaglePin": "2",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "PC1": {
+      "props": {
+        "Designator": "PC1",
+        "DeviceName": "CPOL-EU",
+        "Value": "47u",
+        "Description": "POLARIZED CAPACITOR , European symbol",
+        "FootprintName": "PANASONIC_D",
+        "EAGLE library": "rcl",
+        "EAGLE device": "D"
+      },
+      "pinInfoMap": {
+        "+": {
+          "name": "+",
+          "number": "+",
+          "net": "VIN",
+          "eagleGate": "G$1",
+          "eaglePin": "+",
+          "eagleDirection": "pas"
+        },
+        "-": {
+          "name": "-",
+          "number": "-",
+          "net": "GND",
+          "eagleGate": "G$1",
+          "eaglePin": "-",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "PC2": {
+      "props": {
+        "Designator": "PC2",
+        "DeviceName": "CPOL-EU",
+        "Value": "47u",
+        "Description": "POLARIZED CAPACITOR , European symbol",
+        "FootprintName": "PANASONIC_D",
+        "EAGLE library": "rcl",
+        "EAGLE device": "D"
+      },
+      "pinInfoMap": {
+        "+": {
+          "name": "+",
+          "number": "+",
+          "net": "+5V",
+          "eagleGate": "G$1",
+          "eaglePin": "+",
+          "eagleDirection": "pas"
+        },
+        "-": {
+          "name": "-",
+          "number": "-",
+          "net": "GND",
+          "eagleGate": "G$1",
+          "eaglePin": "-",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "ON": {
+      "props": {
+        "Designator": "ON",
+        "DeviceName": "LED",
+        "Value": "GREEN",
+        "Description": "LED OSRAM : - CHIPLED LG R971, LG N971, LY N971, LG Q971, LY Q971, LO R971, LY R971 LH N974, LH R974 LS Q976, LO Q976, LY Q976 LO Q996 - Hyper CHIPLED LW Q18S L",
+        "FootprintName": "CHIP-LED0805",
+        "EAGLE library": "led",
+        "EAGLE device": "CHIP-LED0805"
+      },
+      "pinInfoMap": {
+        "A": {
+          "name": "A",
+          "number": "A",
+          "net": "N$3",
+          "eagleGate": "G$1",
+          "eaglePin": "A",
+          "eagleDirection": "pas"
+        },
+        "C": {
+          "name": "K",
+          "number": "C",
+          "net": "IO0",
+          "eagleGate": "G$1",
+          "eaglePin": "C",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "RX": {
+      "props": {
+        "Designator": "RX",
+        "DeviceName": "LED",
+        "Value": "YELLOW",
+        "Description": "LED OSRAM : - CHIPLED LG R971, LG N971, LY N971, LG Q971, LY Q971, LO R971, LY R971 LH N974, LH R974 LS Q976, LO Q976, LY Q976 LO Q996 - Hyper CHIPLED LW Q18S L",
+        "FootprintName": "CHIP-LED0805",
+        "EAGLE library": "led",
+        "EAGLE device": "CHIP-LED0805"
+      },
+      "pinInfoMap": {
+        "A": {
+          "name": "A",
+          "number": "A",
+          "net": "N$35",
+          "eagleGate": "G$1",
+          "eaglePin": "A",
+          "eagleDirection": "pas"
+        },
+        "C": {
+          "name": "K",
+          "number": "C",
+          "net": "RXLED",
+          "eagleGate": "G$1",
+          "eaglePin": "C",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "TX": {
+      "props": {
+        "Designator": "TX",
+        "DeviceName": "LED",
+        "Value": "YELLOW",
+        "Description": "LED OSRAM : - CHIPLED LG R971, LG N971, LY N971, LG Q971, LY Q971, LO R971, LY R971 LH N974, LH R974 LS Q976, LO Q976, LY Q976 LO Q996 - Hyper CHIPLED LW Q18S L",
+        "FootprintName": "CHIP-LED0805",
+        "EAGLE library": "led",
+        "EAGLE device": "CHIP-LED0805"
+      },
+      "pinInfoMap": {
+        "A": {
+          "name": "A",
+          "number": "A",
+          "net": "N$36",
+          "eagleGate": "G$1",
+          "eaglePin": "A",
+          "eagleDirection": "pas"
+        },
+        "C": {
+          "name": "K",
+          "number": "C",
+          "net": "TXLED",
+          "eagleGate": "G$1",
+          "eaglePin": "C",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "D1": {
+      "props": {
+        "Designator": "D1",
+        "DeviceName": "DIODE-",
+        "Value": "M7",
+        "Description": "DIODE",
+        "FootprintName": "SMB",
+        "EAGLE library": "diode",
+        "EAGLE device": "SMB"
+      },
+      "pinInfoMap": {
+        "A": {
+          "name": "A",
+          "number": "A",
+          "net": "PWRIN",
+          "eagleGate": "G$1",
+          "eaglePin": "A",
+          "eagleDirection": "pas"
+        },
+        "C": {
+          "name": "C",
+          "number": "C",
+          "net": "VIN",
+          "eagleGate": "G$1",
+          "eaglePin": "C",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "X1": {
+      "props": {
+        "Designator": "X1",
+        "DeviceName": "POWERSUPPLY_DC21MM",
+        "Value": "",
+        "Description": "",
+        "FootprintName": "POWERSUPPLY_DC-21MM",
+        "EAGLE library": "SmartPrj",
+        "EAGLE device": "X"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "GND",
+          "eagleGate": "G$1",
+          "eaglePin": "1",
+          "eagleDirection": "pwr"
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "PWRIN",
+          "eagleGate": "G$1",
+          "eaglePin": "2",
+          "eagleDirection": "pwr"
+        },
+        "3": {
+          "name": "3",
+          "number": "3",
+          "net": "GND",
+          "eagleGate": "G$1",
+          "eaglePin": "3",
+          "eagleDirection": "pwr"
+        }
+      }
+    },
+    "X2": {
+      "props": {
+        "Designator": "X2",
+        "DeviceName": "PN61729",
+        "Value": "USB-B_TH",
+        "Description": "BERG USB connector",
+        "FootprintName": "PN61729",
+        "EAGLE library": "SmartPrj",
+        "EAGLE device": ""
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "XUSB",
+          "eagleGate": "G$1",
+          "eaglePin": "1",
+          "eagleDirection": "pas"
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "D-",
+          "eagleGate": "G$1",
+          "eaglePin": "2",
+          "eagleDirection": "pas"
+        },
+        "3": {
+          "name": "3",
+          "number": "3",
+          "net": "D+",
+          "eagleGate": "G$1",
+          "eaglePin": "3",
+          "eagleDirection": "pas"
+        },
+        "4": {
+          "name": "4",
+          "number": "4",
+          "net": "UGND",
+          "eagleGate": "G$1",
+          "eaglePin": "4",
+          "eagleDirection": "pas"
+        },
+        "P$1": {
+          "name": "P$1",
+          "number": "P$1",
+          "net": "USHIELD",
+          "eagleGate": "G$1",
+          "eaglePin": "P$1",
+          "eagleDirection": "pas"
+        },
+        "P$2": {
+          "name": "P$2",
+          "number": "P$2",
+          "net": "USHIELD",
+          "eagleGate": "G$1",
+          "eaglePin": "P$2",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "U1": {
+      "props": {
+        "Designator": "U1",
+        "DeviceName": "MC33269ST*",
+        "Value": "NCP1117ST50T3G",
+        "Description": "Adjustable Output Low Dropout Voltage Regulator 800 mA Source: http://www.onsemi.com/pub/Collateral/MC33269-D.PDF",
+        "FootprintName": "SOT223",
+        "EAGLE library": "linear",
+        "EAGLE device": ""
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "GND/ADJ",
+          "number": "1",
+          "net": "GND",
+          "eagleGate": "G$1",
+          "eaglePin": "GND/ADJ",
+          "eagleDirection": "in"
+        },
+        "3": {
+          "name": "IN",
+          "number": "3",
+          "net": "VIN",
+          "eagleGate": "G$1",
+          "eaglePin": "IN",
+          "eagleDirection": "in"
+        },
+        "4": {
+          "name": "OUT",
+          "number": "4",
+          "net": "+5V",
+          "eagleGate": "G$1",
+          "eaglePin": "OUT",
+          "eagleDirection": "pas"
+        },
+        "2": {
+          "name": "OUT@1",
+          "number": "2",
+          "net": "+5V",
+          "eagleGate": "G$1",
+          "eaglePin": "OUT@1",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "C4": {
+      "props": {
+        "Designator": "C4",
+        "DeviceName": "C-EU",
+        "Value": "100n",
+        "Description": "CAPACITOR , European symbol",
+        "FootprintName": "C0603-ROUND",
+        "EAGLE library": "SmartPrj",
+        "EAGLE device": "0603-RND"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "GND",
+          "eagleGate": "G$1",
+          "eaglePin": "1",
+          "eagleDirection": "pas"
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "AREF",
+          "eagleGate": "G$1",
+          "eaglePin": "2",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "F1": {
+      "props": {
+        "Designator": "F1",
+        "DeviceName": "L-EU",
+        "Value": "MF-MSMF050-2 500mA",
+        "Description": "INDUCTOR , European symbol",
+        "FootprintName": "L1812",
+        "EAGLE library": "rcl",
+        "EAGLE device": "L1812"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "USBVCC",
+          "eagleGate": "G$1",
+          "eaglePin": "1",
+          "eagleDirection": "pas"
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "XUSB",
+          "eagleGate": "G$1",
+          "eaglePin": "2",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "C7": {
+      "props": {
+        "Designator": "C7",
+        "DeviceName": "C-EU",
+        "Value": "100n",
+        "Description": "CAPACITOR , European symbol",
+        "FootprintName": "C0603-ROUND",
+        "EAGLE library": "SmartPrj",
+        "EAGLE device": "0603-RND"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "+5V",
+          "eagleGate": "G$1",
+          "eaglePin": "1",
+          "eagleDirection": "pas"
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "GND",
+          "eagleGate": "G$1",
+          "eaglePin": "2",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "L": {
+      "props": {
+        "Designator": "L",
+        "DeviceName": "LED",
+        "Value": "YELLOW",
+        "Description": "LED OSRAM : - CHIPLED LG R971, LG N971, LY N971, LG Q971, LY Q971, LO R971, LY R971 LH N974, LH R974 LS Q976, LO Q976, LY Q976 LO Q996 - Hyper CHIPLED LW Q18S L",
+        "FootprintName": "CHIP-LED0805",
+        "EAGLE library": "led",
+        "EAGLE device": "CHIP-LED0805"
+      },
+      "pinInfoMap": {
+        "A": {
+          "name": "A",
+          "number": "A",
+          "net": "N$1",
+          "eagleGate": "G$1",
+          "eaglePin": "A",
+          "eagleDirection": "pas"
+        },
+        "C": {
+          "name": "K",
+          "number": "C",
+          "net": "GND",
+          "eagleGate": "G$1",
+          "eaglePin": "C",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "T1": {
+      "props": {
+        "Designator": "T1",
+        "DeviceName": "PMOSSOT23",
+        "Value": "FDN340P",
+        "Description": "MOS FET",
+        "FootprintName": "SOT-23",
+        "EAGLE library": "zetex",
+        "EAGLE device": ""
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "D",
+          "number": "1",
+          "net": "USBVCC",
+          "eagleGate": "A",
+          "eaglePin": "D",
+          "eagleDirection": "pas"
+        },
+        "3": {
+          "name": "G",
+          "number": "3",
+          "net": "GATE_CMD",
+          "eagleGate": "A",
+          "eaglePin": "G",
+          "eagleDirection": "pas"
+        },
+        "2": {
+          "name": "S",
+          "number": "2",
+          "net": "+5V",
+          "eagleGate": "A",
+          "eaglePin": "S",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "C1": {
+      "props": {
+        "Designator": "C1",
+        "DeviceName": "C-EU",
+        "Value": "100n",
+        "Description": "CAPACITOR , European symbol",
+        "FootprintName": "C0603-ROUND",
+        "EAGLE library": "SmartPrj",
+        "EAGLE device": "0603-RND"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "GND",
+          "eagleGate": "G$1",
+          "eaglePin": "1",
+          "eagleDirection": "pas"
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "+5V",
+          "eagleGate": "G$1",
+          "eaglePin": "2",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "U3": {
+      "props": {
+        "Designator": "U3",
+        "DeviceName": "ATMEGA16U2-",
+        "Value": "ATMEGA16U2-MU(R)",
+        "Description": "",
+        "FootprintName": "MLF32",
+        "EAGLE library": "SmartPrj",
+        "EAGLE device": "MU"
+      },
+      "pinInfoMap": {
+        "7": {
+          "name": "(AIN0/INT1)PD1",
+          "number": "7",
+          "net": "",
+          "eagleGate": "G$1",
+          "eaglePin": "(AIN0/INT1)PD1",
+          "eagleDirection": "pas"
+        },
+        "5": {
+          "name": "(AIN2/PCINT11)PC2",
+          "number": "5",
+          "net": "",
+          "eagleGate": "G$1",
+          "eaglePin": "(AIN2/PCINT11)PC2",
+          "eagleDirection": "pas"
+        },
+        "13": {
+          "name": "(CTS/HWB/AIN6/TO/INT7)PD7",
+          "number": "13",
+          "net": "DTR",
+          "eagleGate": "G$1",
+          "eaglePin": "(CTS/HWB/AIN6/TO/INT7)PD7",
+          "eagleDirection": "pas"
+        },
+        "22": {
+          "name": "(INT4/ICP1/CLK0)PC7",
+          "number": "22",
+          "net": "",
+          "eagleGate": "G$1",
+          "eaglePin": "(INT4/ICP1/CLK0)PC7",
+          "eagleDirection": "pas"
+        },
+        "10": {
+          "name": "(INT5/AIN3)PD4",
+          "number": "10",
+          "net": "RXLED",
+          "eagleGate": "G$1",
+          "eaglePin": "(INT5/AIN3)PD4",
+          "eagleDirection": "pas"
+        },
+        "6": {
+          "name": "(OC0B/INT0)PD0",
+          "number": "6",
+          "net": "",
+          "eagleGate": "G$1",
+          "eaglePin": "(OC0B/INT0)PD0",
+          "eagleDirection": "pas"
+        },
+        "23": {
+          "name": "(OC1A/PCINT8)PC6",
+          "number": "23",
+          "net": "",
+          "eagleGate": "G$1",
+          "eaglePin": "(OC1A/PCINT8)PC6",
+          "eagleDirection": "pas"
+        },
+        "26": {
+          "name": "(PCINT10)PC4",
+          "number": "26",
+          "net": "",
+          "eagleGate": "G$1",
+          "eaglePin": "(PCINT10)PC4",
+          "eagleDirection": "pas"
+        },
+        "19": {
+          "name": "(PCINT5)PB5",
+          "number": "19",
+          "net": "PB5",
+          "eagleGate": "G$1",
+          "eaglePin": "(PCINT5)PB5",
+          "eagleDirection": "pas"
+        },
+        "20": {
+          "name": "(PCINT6)PB6",
+          "number": "20",
+          "net": "PB6",
+          "eagleGate": "G$1",
+          "eaglePin": "(PCINT6)PB6",
+          "eagleDirection": "pas"
+        },
+        "21": {
+          "name": "(PCINT7/OC0A/OC1C)PB7",
+          "number": "21",
+          "net": "PB7",
+          "eagleGate": "G$1",
+          "eaglePin": "(PCINT7/OC0A/OC1C)PB7",
+          "eagleDirection": "pas"
+        },
+        "25": {
+          "name": "(PCINT9/OC1B)PC5",
+          "number": "25",
+          "net": "",
+          "eagleGate": "G$1",
+          "eaglePin": "(PCINT9/OC1B)PC5",
+          "eagleDirection": "pas"
+        },
+        "17": {
+          "name": "(PD0/MISO/PCINT3)PB3",
+          "number": "17",
+          "net": "MISO2",
+          "eagleGate": "G$1",
+          "eaglePin": "(PD0/MISO/PCINT3)PB3",
+          "eagleDirection": "pas"
+        },
+        "16": {
+          "name": "(PDI/MOSI/PCINT2)PB2",
+          "number": "16",
+          "net": "MOSI2",
+          "eagleGate": "G$1",
+          "eaglePin": "(PDI/MOSI/PCINT2)PB2",
+          "eagleDirection": "pas"
+        },
+        "12": {
+          "name": "(RTS/AIN5/INT6)PD6",
+          "number": "12",
+          "net": "",
+          "eagleGate": "G$1",
+          "eaglePin": "(RTS/AIN5/INT6)PD6",
+          "eagleDirection": "pas"
+        },
+        "8": {
+          "name": "(RXD1/AIN1/INT2)PD2",
+          "number": "8",
+          "net": "M8TXD",
+          "eagleGate": "G$1",
+          "eaglePin": "(RXD1/AIN1/INT2)PD2",
+          "eagleDirection": "pas"
+        },
+        "15": {
+          "name": "(SCLK/PCINT1)PB1",
+          "number": "15",
+          "net": "SCK2",
+          "eagleGate": "G$1",
+          "eaglePin": "(SCLK/PCINT1)PB1",
+          "eagleDirection": "pas"
+        },
+        "14": {
+          "name": "(SS/PCINT0)PB0",
+          "number": "14",
+          "net": "",
+          "eagleGate": "G$1",
+          "eaglePin": "(SS/PCINT0)PB0",
+          "eagleDirection": "pas"
+        },
+        "18": {
+          "name": "(T1/PCINT4)PB4",
+          "number": "18",
+          "net": "PB4",
+          "eagleGate": "G$1",
+          "eaglePin": "(T1/PCINT4)PB4",
+          "eagleDirection": "pas"
+        },
+        "9": {
+          "name": "(TXD1/INT3)PD3",
+          "number": "9",
+          "net": "M8RXD",
+          "eagleGate": "G$1",
+          "eaglePin": "(TXD1/INT3)PD3",
+          "eagleDirection": "pas"
+        },
+        "11": {
+          "name": "(XCK/AIN4/PCINT12)PD5",
+          "number": "11",
+          "net": "TXLED",
+          "eagleGate": "G$1",
+          "eaglePin": "(XCK/AIN4/PCINT12)PD5",
+          "eagleDirection": "pas"
+        },
+        "32": {
+          "name": "AVCC",
+          "number": "32",
+          "net": "+5V",
+          "eagleGate": "G$1",
+          "eaglePin": "AVCC",
+          "eagleDirection": "pwr"
+        },
+        "29": {
+          "name": "D+",
+          "number": "29",
+          "net": "RD+",
+          "eagleGate": "G$1",
+          "eaglePin": "D+",
+          "eagleDirection": "pas"
+        },
+        "30": {
+          "name": "D-",
+          "number": "30",
+          "net": "RD-",
+          "eagleGate": "G$1",
+          "eaglePin": "D-",
+          "eagleDirection": "pas"
+        },
+        "3": {
+          "name": "GND",
+          "number": "3",
+          "net": "GND",
+          "eagleGate": "G$1",
+          "eaglePin": "GND",
+          "eagleDirection": "pwr"
+        },
+        "33": {
+          "name": "PAD",
+          "number": "33",
+          "net": "GND",
+          "eagleGate": "G$1",
+          "eaglePin": "PAD",
+          "eagleDirection": "pwr"
+        },
+        "24": {
+          "name": "RESET(PC1/DW)",
+          "number": "24",
+          "net": "RESET2",
+          "eagleGate": "G$1",
+          "eaglePin": "RESET(PC1/DW)",
+          "eagleDirection": "in"
+        },
+        "27": {
+          "name": "UCAP",
+          "number": "27",
+          "net": "TP_VUCAP",
+          "eagleGate": "G$1",
+          "eaglePin": "UCAP",
+          "eagleDirection": "pas"
+        },
+        "28": {
+          "name": "UGND",
+          "number": "28",
+          "net": "UGND",
+          "eagleGate": "G$1",
+          "eaglePin": "UGND",
+          "eagleDirection": "pwr"
+        },
+        "31": {
+          "name": "UVCC",
+          "number": "31",
+          "net": "USBVCC",
+          "eagleGate": "G$1",
+          "eaglePin": "UVCC",
+          "eagleDirection": "pwr"
+        },
+        "4": {
+          "name": "VCC",
+          "number": "4",
+          "net": "+5V",
+          "eagleGate": "G$1",
+          "eaglePin": "VCC",
+          "eagleDirection": "pwr"
+        },
+        "1": {
+          "name": "XTAL1",
+          "number": "1",
+          "net": "XT1",
+          "eagleGate": "G$1",
+          "eaglePin": "XTAL1",
+          "eagleDirection": "pas"
+        },
+        "2": {
+          "name": "XTAL2(PC0)",
+          "number": "2",
+          "net": "XT2",
+          "eagleGate": "G$1",
+          "eaglePin": "XTAL2(PC0)",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "C5": {
+      "props": {
+        "Designator": "C5",
+        "DeviceName": "C-EU",
+        "Value": "100n",
+        "Description": "CAPACITOR , European symbol",
+        "FootprintName": "C0603-ROUND",
+        "EAGLE library": "SmartPrj",
+        "EAGLE device": "0603-RND"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "DTR",
+          "eagleGate": "G$1",
+          "eaglePin": "1",
+          "eagleDirection": "pas"
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "RESET",
+          "eagleGate": "G$1",
+          "eaglePin": "2",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "ICSP1": {
+      "props": {
+        "Designator": "ICSP1",
+        "DeviceName": "PINHD-2X3",
+        "Value": "3x2 M",
+        "Description": "PIN HEADER",
+        "FootprintName": "2X03",
+        "EAGLE library": "SmartPrj",
+        "EAGLE device": ""
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "MISO2",
+          "eagleGate": "A",
+          "eaglePin": "1",
+          "eagleDirection": "pas"
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "+5V",
+          "eagleGate": "A",
+          "eaglePin": "2",
+          "eagleDirection": "pas"
+        },
+        "3": {
+          "name": "3",
+          "number": "3",
+          "net": "SCK2",
+          "eagleGate": "A",
+          "eaglePin": "3",
+          "eagleDirection": "pas"
+        },
+        "4": {
+          "name": "4",
+          "number": "4",
+          "net": "MOSI2",
+          "eagleGate": "A",
+          "eaglePin": "4",
+          "eagleDirection": "pas"
+        },
+        "5": {
+          "name": "5",
+          "number": "5",
+          "net": "RESET2",
+          "eagleGate": "A",
+          "eaglePin": "5",
+          "eagleDirection": "pas"
+        },
+        "6": {
+          "name": "6",
+          "number": "6",
+          "net": "GND",
+          "eagleGate": "A",
+          "eaglePin": "6",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "Z1": {
+      "props": {
+        "Designator": "Z1",
+        "DeviceName": "VARISTOR",
+        "Value": "CG0603MLC-05E",
+        "Description": "VARISTOR",
+        "FootprintName": "CT/CN0603",
+        "EAGLE library": "varistor",
+        "EAGLE device": "CN0603"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "D+",
+          "eagleGate": "G$1",
+          "eaglePin": "1",
+          "eagleDirection": "pas"
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "USHIELD",
+          "eagleGate": "G$1",
+          "eaglePin": "2",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "Z2": {
+      "props": {
+        "Designator": "Z2",
+        "DeviceName": "VARISTOR",
+        "Value": "CG0603MLC-05E",
+        "Description": "VARISTOR",
+        "FootprintName": "CT/CN0603",
+        "EAGLE library": "varistor",
+        "EAGLE device": "CN0603"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "D-",
+          "eagleGate": "G$1",
+          "eaglePin": "1",
+          "eagleDirection": "pas"
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "USHIELD",
+          "eagleGate": "G$1",
+          "eaglePin": "2",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "GROUND": {
+      "props": {
+        "Designator": "GROUND",
+        "DeviceName": "SJ",
+        "Value": "",
+        "Description": "SMD solder JUMPER",
+        "FootprintName": "SJ",
+        "EAGLE library": "jumper",
+        "EAGLE device": ""
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "GND",
+          "eagleGate": "1",
+          "eaglePin": "1",
+          "eagleDirection": "pas"
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "UGND",
+          "eagleGate": "1",
+          "eaglePin": "2",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "L1": {
+      "props": {
+        "Designator": "L1",
+        "DeviceName": "WE-CBF",
+        "Value": "BLM21",
+        "Description": "SMD EMI Suppression Ferrite Beads - excellent anti-EMI properties - low DCR - impedances till 3000 ohms - rated current up to 6 A",
+        "FootprintName": "0805",
+        "EAGLE library": "wuerth-elektronik",
+        "EAGLE device": "_0805"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "UGND",
+          "eagleGate": "G$1",
+          "eaglePin": "1",
+          "eagleDirection": "pas"
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "USHIELD",
+          "eagleGate": "G$1",
+          "eaglePin": "2",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "RESET-EN": {
+      "props": {
+        "Designator": "RESET-EN",
+        "DeviceName": "SJ",
+        "Value": "",
+        "Description": "SMD solder JUMPER",
+        "FootprintName": "SJ",
+        "EAGLE library": "jumper",
+        "EAGLE device": ""
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "RESET",
+          "eagleGate": "1",
+          "eaglePin": "1",
+          "eagleDirection": "pas"
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "RESET",
+          "eagleGate": "1",
+          "eaglePin": "2",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "R2": {
+      "props": {
+        "Designator": "R2",
+        "DeviceName": "R-EU_",
+        "Value": "1M",
+        "Description": "RESISTOR , European symbol",
+        "FootprintName": "R0603-ROUND",
+        "EAGLE library": "SmartPrj",
+        "EAGLE device": "R0603"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "XTAL1",
+          "eagleGate": "G$1",
+          "eaglePin": "1",
+          "eagleDirection": "pas"
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "XTAL2",
+          "eagleGate": "G$1",
+          "eaglePin": "2",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "RN2": {
+      "props": {
+        "Designator": "RN2",
+        "DeviceName": "4R-N",
+        "Value": "1K",
+        "Description": "Array Chip Resistor Source: RS Component / Phycomp",
+        "FootprintName": "CAY16",
+        "EAGLE library": "resistor-dil",
+        "EAGLE device": "CAY16"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "N$1",
+          "eagleGate": "A",
+          "eaglePin": "1",
+          "eagleDirection": "pas"
+        },
+        "8": {
+          "name": "2",
+          "number": "8",
+          "net": "L13",
+          "eagleGate": "A",
+          "eaglePin": "2",
+          "eagleDirection": "pas"
+        },
+        "2": {
+          "name": "1",
+          "number": "2",
+          "net": "+5V",
+          "eagleGate": "B",
+          "eaglePin": "1",
+          "eagleDirection": "pas"
+        },
+        "7": {
+          "name": "2",
+          "number": "7",
+          "net": "N$35",
+          "eagleGate": "B",
+          "eaglePin": "2",
+          "eagleDirection": "pas"
+        },
+        "3": {
+          "name": "1",
+          "number": "3",
+          "net": "+5V",
+          "eagleGate": "C",
+          "eaglePin": "1",
+          "eagleDirection": "pas"
+        },
+        "6": {
+          "name": "2",
+          "number": "6",
+          "net": "N$36",
+          "eagleGate": "C",
+          "eaglePin": "2",
+          "eagleDirection": "pas"
+        },
+        "4": {
+          "name": "1",
+          "number": "4",
+          "net": "DTR",
+          "eagleGate": "D",
+          "eaglePin": "1",
+          "eagleDirection": "pas"
+        },
+        "5": {
+          "name": "2",
+          "number": "5",
+          "net": "GND",
+          "eagleGate": "D",
+          "eaglePin": "2",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "RN1": {
+      "props": {
+        "Designator": "RN1",
+        "DeviceName": "4R-N",
+        "Value": "10K",
+        "Description": "Array Chip Resistor Source: RS Component / Phycomp",
+        "FootprintName": "CAY16",
+        "EAGLE library": "resistor-dil",
+        "EAGLE device": "CAY16"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "CMP",
+          "eagleGate": "A",
+          "eaglePin": "1",
+          "eagleDirection": "pas"
+        },
+        "8": {
+          "name": "2",
+          "number": "8",
+          "net": "VIN",
+          "eagleGate": "A",
+          "eaglePin": "2",
+          "eagleDirection": "pas"
+        },
+        "2": {
+          "name": "1",
+          "number": "2",
+          "net": "CMP",
+          "eagleGate": "B",
+          "eaglePin": "1",
+          "eagleDirection": "pas"
+        },
+        "7": {
+          "name": "2",
+          "number": "7",
+          "net": "GND",
+          "eagleGate": "B",
+          "eaglePin": "2",
+          "eagleDirection": "pas"
+        },
+        "3": {
+          "name": "1",
+          "number": "3",
+          "net": "+5V",
+          "eagleGate": "C",
+          "eaglePin": "1",
+          "eagleDirection": "pas"
+        },
+        "6": {
+          "name": "2",
+          "number": "6",
+          "net": "RESET2",
+          "eagleGate": "C",
+          "eaglePin": "2",
+          "eagleDirection": "pas"
+        },
+        "4": {
+          "name": "1",
+          "number": "4",
+          "net": "RESET",
+          "eagleGate": "D",
+          "eaglePin": "1",
+          "eagleDirection": "pas"
+        },
+        "5": {
+          "name": "2",
+          "number": "5",
+          "net": "+5V",
+          "eagleGate": "D",
+          "eaglePin": "2",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "C6": {
+      "props": {
+        "Designator": "C6",
+        "DeviceName": "C-EU",
+        "Value": "100n",
+        "Description": "CAPACITOR , European symbol",
+        "FootprintName": "C0603-ROUND",
+        "EAGLE library": "SmartPrj",
+        "EAGLE device": "0603-RND"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "GND",
+          "eagleGate": "G$1",
+          "eaglePin": "1",
+          "eagleDirection": "pas"
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "+5V",
+          "eagleGate": "G$1",
+          "eaglePin": "2",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "C8": {
+      "props": {
+        "Designator": "C8",
+        "DeviceName": "C-EU",
+        "Value": "1u",
+        "Description": "CAPACITOR , European symbol",
+        "FootprintName": "C0603-ROUND",
+        "EAGLE library": "SmartPrj",
+        "EAGLE device": "0603-RND"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "TP_VUCAP",
+          "eagleGate": "G$1",
+          "eaglePin": "1",
+          "eagleDirection": "pas"
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "UGND",
+          "eagleGate": "G$1",
+          "eaglePin": "2",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "RN4": {
+      "props": {
+        "Designator": "RN4",
+        "DeviceName": "4R-N",
+        "Value": "1K",
+        "Description": "Array Chip Resistor Source: RS Component / Phycomp",
+        "FootprintName": "CAY16",
+        "EAGLE library": "resistor-dil",
+        "EAGLE device": "CAY16"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "IO1",
+          "eagleGate": "A",
+          "eaglePin": "1",
+          "eagleDirection": "pas"
+        },
+        "8": {
+          "name": "2",
+          "number": "8",
+          "net": "M8TXD",
+          "eagleGate": "A",
+          "eaglePin": "2",
+          "eagleDirection": "pas"
+        },
+        "2": {
+          "name": "1",
+          "number": "2",
+          "net": "IO0",
+          "eagleGate": "B",
+          "eaglePin": "1",
+          "eagleDirection": "pas"
+        },
+        "7": {
+          "name": "2",
+          "number": "7",
+          "net": "M8RXD",
+          "eagleGate": "B",
+          "eaglePin": "2",
+          "eagleDirection": "pas"
+        },
+        "3": {
+          "name": "1",
+          "number": "3",
+          "net": "+5V",
+          "eagleGate": "C",
+          "eaglePin": "1",
+          "eagleDirection": "pas"
+        },
+        "6": {
+          "name": "2",
+          "number": "6",
+          "net": "N$3",
+          "eagleGate": "C",
+          "eaglePin": "2",
+          "eagleDirection": "pas"
+        },
+        "4": {
+          "name": "1",
+          "number": "4",
+          "net": "+5V",
+          "eagleGate": "D",
+          "eaglePin": "1",
+          "eagleDirection": "pas"
+        },
+        "5": {
+          "name": "2",
+          "number": "5",
+          "net": "N$3",
+          "eagleGate": "D",
+          "eaglePin": "2",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "RN3": {
+      "props": {
+        "Designator": "RN3",
+        "DeviceName": "4R-N",
+        "Value": "22R",
+        "Description": "Array Chip Resistor Source: RS Component / Phycomp",
+        "FootprintName": "CAY16",
+        "EAGLE library": "resistor-dil",
+        "EAGLE device": "CAY16"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "RD-",
+          "eagleGate": "A",
+          "eaglePin": "1",
+          "eagleDirection": "pas"
+        },
+        "8": {
+          "name": "2",
+          "number": "8",
+          "net": "D-",
+          "eagleGate": "A",
+          "eaglePin": "2",
+          "eagleDirection": "pas"
+        },
+        "2": {
+          "name": "1",
+          "number": "2",
+          "net": "",
+          "eagleGate": "B",
+          "eaglePin": "1",
+          "eagleDirection": "pas"
+        },
+        "7": {
+          "name": "2",
+          "number": "7",
+          "net": "",
+          "eagleGate": "B",
+          "eaglePin": "2",
+          "eagleDirection": "pas"
+        },
+        "3": {
+          "name": "1",
+          "number": "3",
+          "net": "",
+          "eagleGate": "C",
+          "eaglePin": "1",
+          "eagleDirection": "pas"
+        },
+        "6": {
+          "name": "2",
+          "number": "6",
+          "net": "",
+          "eagleGate": "C",
+          "eaglePin": "2",
+          "eagleDirection": "pas"
+        },
+        "4": {
+          "name": "1",
+          "number": "4",
+          "net": "RD+",
+          "eagleGate": "D",
+          "eaglePin": "1",
+          "eagleDirection": "pas"
+        },
+        "5": {
+          "name": "2",
+          "number": "5",
+          "net": "D+",
+          "eagleGate": "D",
+          "eaglePin": "2",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "C3": {
+      "props": {
+        "Designator": "C3",
+        "DeviceName": "C-EU",
+        "Value": "1u",
+        "Description": "CAPACITOR , European symbol",
+        "FootprintName": "C0603-ROUND",
+        "EAGLE library": "SmartPrj",
+        "EAGLE device": "0603-RND"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "GND",
+          "eagleGate": "G$1",
+          "eaglePin": "1",
+          "eagleDirection": "pas"
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "+3V3",
+          "eagleGate": "G$1",
+          "eaglePin": "2",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "R1": {
+      "props": {
+        "Designator": "R1",
+        "DeviceName": "R-EU_",
+        "Value": "1M",
+        "Description": "RESISTOR , European symbol",
+        "FootprintName": "R0603-ROUND",
+        "EAGLE library": "SmartPrj",
+        "EAGLE device": "R0603"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "XT1",
+          "eagleGate": "G$1",
+          "eaglePin": "1",
+          "eagleDirection": "pas"
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "XT2",
+          "eagleGate": "G$1",
+          "eaglePin": "2",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "C9": {
+      "props": {
+        "Designator": "C9",
+        "DeviceName": "C-EU",
+        "Value": "22p",
+        "Description": "CAPACITOR , European symbol",
+        "FootprintName": "C0603-ROUND",
+        "EAGLE library": "SmartPrj",
+        "EAGLE device": "0603-RND"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "XT1",
+          "eagleGate": "G$1",
+          "eaglePin": "1",
+          "eagleDirection": "pas"
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "GND",
+          "eagleGate": "G$1",
+          "eaglePin": "2",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "C11": {
+      "props": {
+        "Designator": "C11",
+        "DeviceName": "C-EU",
+        "Value": "22p",
+        "Description": "CAPACITOR , European symbol",
+        "FootprintName": "C0603-ROUND",
+        "EAGLE library": "SmartPrj",
+        "EAGLE device": "0603-RND"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "XT2",
+          "eagleGate": "G$1",
+          "eaglePin": "1",
+          "eagleDirection": "pas"
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "GND",
+          "eagleGate": "G$1",
+          "eaglePin": "2",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "JP2": {
+      "props": {
+        "Designator": "JP2",
+        "DeviceName": "PINHD-2X2",
+        "Value": "2x2 M - NM",
+        "Description": "PIN HEADER",
+        "FootprintName": "2X02",
+        "EAGLE library": "SmartPrj",
+        "EAGLE device": ""
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "PB4",
+          "eagleGate": "A",
+          "eaglePin": "1",
+          "eagleDirection": "pas"
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "PB6",
+          "eagleGate": "A",
+          "eaglePin": "2",
+          "eagleDirection": "pas"
+        },
+        "3": {
+          "name": "3",
+          "number": "3",
+          "net": "PB5",
+          "eagleGate": "A",
+          "eaglePin": "3",
+          "eagleDirection": "pas"
+        },
+        "4": {
+          "name": "4",
+          "number": "4",
+          "net": "PB7",
+          "eagleGate": "A",
+          "eaglePin": "4",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "U5": {
+      "props": {
+        "Designator": "U5",
+        "DeviceName": "LMV358?*",
+        "Value": "LMV358IDGKR",
+        "Description": "Dual General Purpose, Low Voltage, Rail-to-Rail Output Operational Amplifiers Source: http://www.national.com/mpf/LM/LMV321.html http://www.national.com/dt/lmv_",
+        "FootprintName": "MSOP08",
+        "EAGLE library": "linear",
+        "EAGLE device": "MM"
+      },
+      "pinInfoMap": {
+        "3": {
+          "name": "+IN",
+          "number": "3",
+          "net": "CMP",
+          "eagleGate": "A",
+          "eaglePin": "+IN",
+          "eagleDirection": "in"
+        },
+        "2": {
+          "name": "-IN",
+          "number": "2",
+          "net": "+3V3",
+          "eagleGate": "A",
+          "eaglePin": "-IN",
+          "eagleDirection": "in"
+        },
+        "1": {
+          "name": "OUT",
+          "number": "1",
+          "net": "GATE_CMD",
+          "eagleGate": "A",
+          "eaglePin": "OUT",
+          "eagleDirection": "out"
+        },
+        "5": {
+          "name": "+IN",
+          "number": "5",
+          "net": "SCK",
+          "eagleGate": "B",
+          "eaglePin": "+IN",
+          "eagleDirection": "in"
+        },
+        "6": {
+          "name": "-IN",
+          "number": "6",
+          "net": "L13",
+          "eagleGate": "B",
+          "eaglePin": "-IN",
+          "eagleDirection": "in"
+        },
+        "7": {
+          "name": "OUT",
+          "number": "7",
+          "net": "L13",
+          "eagleGate": "B",
+          "eaglePin": "OUT",
+          "eagleDirection": "out"
+        },
+        "8": {
+          "name": "V+",
+          "number": "8",
+          "net": "+5V",
+          "eagleGate": "P",
+          "eaglePin": "V+",
+          "eagleDirection": "pwr"
+        },
+        "4": {
+          "name": "V-",
+          "number": "4",
+          "net": "GND",
+          "eagleGate": "P",
+          "eaglePin": "V-",
+          "eagleDirection": "pwr"
+        }
+      }
+    },
+    "RESET": {
+      "props": {
+        "Designator": "RESET",
+        "DeviceName": "TS42",
+        "Value": "TS42031-160R-TR-7260",
+        "Description": "TS42 Dongnan Electronics Tact switch VDC 12V - 50mA",
+        "FootprintName": "TS42",
+        "EAGLE library": "SmartPrj",
+        "EAGLE device": ""
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "GND",
+          "eagleGate": "G$1",
+          "eaglePin": "1",
+          "eagleDirection": "pas"
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "GND",
+          "eagleGate": "G$1",
+          "eaglePin": "2",
+          "eagleDirection": "pas"
+        },
+        "3": {
+          "name": "3",
+          "number": "3",
+          "net": "RESET",
+          "eagleGate": "G$1",
+          "eaglePin": "3",
+          "eagleDirection": "pas"
+        },
+        "4": {
+          "name": "4",
+          "number": "4",
+          "net": "RESET",
+          "eagleGate": "G$1",
+          "eaglePin": "4",
+          "eagleDirection": "pas"
+        },
+        "5": {
+          "name": "5-GND",
+          "number": "5",
+          "net": "",
+          "eagleGate": "G$1",
+          "eaglePin": "5-GND",
+          "eagleDirection": "pwr"
+        }
+      }
+    },
+    "Y2": {
+      "props": {
+        "Designator": "Y2",
+        "DeviceName": "RESONATOR",
+        "Value": "CSTCE16M0V53-R0 16MHZ",
+        "Description": "",
+        "FootprintName": "RESONATOR",
+        "EAGLE library": "SmartPrj",
+        "EAGLE device": "MU"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "XTAL2",
+          "eagleGate": "G$1",
+          "eaglePin": "1",
+          "eagleDirection": "pas"
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "GND",
+          "eagleGate": "G$1",
+          "eaglePin": "2",
+          "eagleDirection": "pas"
+        },
+        "3": {
+          "name": "3",
+          "number": "3",
+          "net": "XTAL1",
+          "eagleGate": "G$1",
+          "eaglePin": "3",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "U2": {
+      "props": {
+        "Designator": "U2",
+        "DeviceName": "LP2985-XXDBVR",
+        "Value": "LP2985-33DBVR",
+        "Description": "ULTRALOW-POWER 50-mA LOW-DROPOUT LINEAR REGULATORS 50-mA Low-Dropout Regulator Source: http://focus.ti.com/lit/ds/symlink/tps77001.pdf",
+        "FootprintName": "SOT23-DBV",
+        "EAGLE library": "SmartPrj",
+        "EAGLE device": ""
+      },
+      "pinInfoMap": {
+        "2": {
+          "name": "GND",
+          "number": "2",
+          "net": "GND",
+          "eagleGate": "G$1",
+          "eaglePin": "GND",
+          "eagleDirection": "pwr"
+        },
+        "1": {
+          "name": "IN",
+          "number": "1",
+          "net": "+5V",
+          "eagleGate": "G$1",
+          "eaglePin": "IN",
+          "eagleDirection": "in"
+        },
+        "4": {
+          "name": "NC/FB",
+          "number": "4",
+          "net": "",
+          "eagleGate": "G$1",
+          "eaglePin": "NC/FB",
+          "eagleDirection": "pas"
+        },
+        "3": {
+          "name": "ON/!OFF",
+          "number": "3",
+          "net": "+5V",
+          "eagleGate": "G$1",
+          "eaglePin": "ON/!OFF",
+          "eagleDirection": "in"
+        },
+        "5": {
+          "name": "OUT",
+          "number": "5",
+          "net": "+3V3",
+          "eagleGate": "G$1",
+          "eaglePin": "OUT",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "POWER": {
+      "props": {
+        "Designator": "POWER",
+        "DeviceName": "PINHD-1X8",
+        "Value": "8x1F-H8.5",
+        "Description": "PIN HEADER",
+        "FootprintName": "1X08",
+        "EAGLE library": "SmartPrj",
+        "EAGLE device": ""
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "",
+          "eagleGate": "A",
+          "eaglePin": "1",
+          "eagleDirection": "pas"
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "+5V",
+          "eagleGate": "A",
+          "eaglePin": "2",
+          "eagleDirection": "pas"
+        },
+        "3": {
+          "name": "3",
+          "number": "3",
+          "net": "RESET",
+          "eagleGate": "A",
+          "eaglePin": "3",
+          "eagleDirection": "pas"
+        },
+        "4": {
+          "name": "4",
+          "number": "4",
+          "net": "+3V3",
+          "eagleGate": "A",
+          "eaglePin": "4",
+          "eagleDirection": "pas"
+        },
+        "5": {
+          "name": "5",
+          "number": "5",
+          "net": "+5V",
+          "eagleGate": "A",
+          "eaglePin": "5",
+          "eagleDirection": "pas"
+        },
+        "6": {
+          "name": "6",
+          "number": "6",
+          "net": "GND",
+          "eagleGate": "A",
+          "eaglePin": "6",
+          "eagleDirection": "pas"
+        },
+        "7": {
+          "name": "7",
+          "number": "7",
+          "net": "GND",
+          "eagleGate": "A",
+          "eaglePin": "7",
+          "eagleDirection": "pas"
+        },
+        "8": {
+          "name": "8",
+          "number": "8",
+          "net": "VIN",
+          "eagleGate": "A",
+          "eaglePin": "8",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "D2": {
+      "props": {
+        "Designator": "D2",
+        "DeviceName": "DIODE-",
+        "Value": "CD1206-S01575",
+        "Description": "DIODE",
+        "FootprintName": "MINIMELF",
+        "EAGLE library": "diode",
+        "EAGLE device": "MINIMELF"
+      },
+      "pinInfoMap": {
+        "A": {
+          "name": "A",
+          "number": "A",
+          "net": "RESET",
+          "eagleGate": "G$1",
+          "eaglePin": "A",
+          "eagleDirection": "pas"
+        },
+        "C": {
+          "name": "C",
+          "number": "C",
+          "net": "+5V",
+          "eagleGate": "G$1",
+          "eaglePin": "C",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "D3": {
+      "props": {
+        "Designator": "D3",
+        "DeviceName": "DIODE-",
+        "Value": "CD1206-S01575",
+        "Description": "DIODE",
+        "FootprintName": "MINIMELF",
+        "EAGLE library": "diode",
+        "EAGLE device": "MINIMELF"
+      },
+      "pinInfoMap": {
+        "A": {
+          "name": "A",
+          "number": "A",
+          "net": "RESET2",
+          "eagleGate": "G$1",
+          "eaglePin": "A",
+          "eagleDirection": "pas"
+        },
+        "C": {
+          "name": "C",
+          "number": "C",
+          "net": "+5V",
+          "eagleGate": "G$1",
+          "eaglePin": "C",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "Y1": {
+      "props": {
+        "Designator": "Y1",
+        "DeviceName": "XTAL/S",
+        "Value": "16MHz",
+        "Description": "CRYSTAL",
+        "FootprintName": "QS",
+        "EAGLE library": "SmartPrj",
+        "EAGLE device": ""
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "XT2",
+          "eagleGate": "G$1",
+          "eaglePin": "1",
+          "eagleDirection": "pas"
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "XT1",
+          "eagleGate": "G$1",
+          "eaglePin": "2",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "ORIGIN": {
+      "props": {
+        "Designator": "ORIGIN",
+        "DeviceName": "TP_SP",
+        "Value": "",
+        "Description": "",
+        "FootprintName": "TP-SP",
+        "EAGLE library": "SmartPrj",
+        "EAGLE device": ""
+      },
+      "pinInfoMap": {
+        "X": {
+          "name": "TESTP",
+          "number": "X",
+          "net": "",
+          "eagleGate": "G$1",
+          "eaglePin": "TESTP",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "GND_TP": {
+      "props": {
+        "Designator": "GND_TP",
+        "DeviceName": "TP_SP",
+        "Value": "",
+        "Description": "",
+        "FootprintName": "TP-SP",
+        "EAGLE library": "SmartPrj",
+        "EAGLE device": ""
+      },
+      "pinInfoMap": {
+        "X": {
+          "name": "TESTP",
+          "number": "X",
+          "net": "GND",
+          "eagleGate": "G$1",
+          "eaglePin": "TESTP",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "TP_PWRIN": {
+      "props": {
+        "Designator": "TP_PWRIN",
+        "DeviceName": "TP_SP",
+        "Value": "",
+        "Description": "",
+        "FootprintName": "TP-SP",
+        "EAGLE library": "SmartPrj",
+        "EAGLE device": ""
+      },
+      "pinInfoMap": {
+        "X": {
+          "name": "TESTP",
+          "number": "X",
+          "net": "PWRIN",
+          "eagleGate": "G$1",
+          "eaglePin": "TESTP",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "TP_VIN": {
+      "props": {
+        "Designator": "TP_VIN",
+        "DeviceName": "TP_SP",
+        "Value": "",
+        "Description": "",
+        "FootprintName": "TP-SP",
+        "EAGLE library": "SmartPrj",
+        "EAGLE device": ""
+      },
+      "pinInfoMap": {
+        "X": {
+          "name": "TESTP",
+          "number": "X",
+          "net": "VIN",
+          "eagleGate": "G$1",
+          "eaglePin": "TESTP",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "TP_5V": {
+      "props": {
+        "Designator": "TP_5V",
+        "DeviceName": "TP_SP",
+        "Value": "",
+        "Description": "",
+        "FootprintName": "TP-SP",
+        "EAGLE library": "SmartPrj",
+        "EAGLE device": ""
+      },
+      "pinInfoMap": {
+        "X": {
+          "name": "TESTP",
+          "number": "X",
+          "net": "+5V",
+          "eagleGate": "G$1",
+          "eaglePin": "TESTP",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "TP_3V3": {
+      "props": {
+        "Designator": "TP_3V3",
+        "DeviceName": "TP_SP",
+        "Value": "",
+        "Description": "",
+        "FootprintName": "TP-SP",
+        "EAGLE library": "SmartPrj",
+        "EAGLE device": ""
+      },
+      "pinInfoMap": {
+        "X": {
+          "name": "TESTP",
+          "number": "X",
+          "net": "+3V3",
+          "eagleGate": "G$1",
+          "eaglePin": "TESTP",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "TP_RESET": {
+      "props": {
+        "Designator": "TP_RESET",
+        "DeviceName": "TP_SP",
+        "Value": "",
+        "Description": "",
+        "FootprintName": "TP-SP",
+        "EAGLE library": "SmartPrj",
+        "EAGLE device": ""
+      },
+      "pinInfoMap": {
+        "X": {
+          "name": "TESTP",
+          "number": "X",
+          "net": "RESET",
+          "eagleGate": "G$1",
+          "eaglePin": "TESTP",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "TP_A0": {
+      "props": {
+        "Designator": "TP_A0",
+        "DeviceName": "TP_SP",
+        "Value": "",
+        "Description": "",
+        "FootprintName": "TP-SP",
+        "EAGLE library": "SmartPrj",
+        "EAGLE device": ""
+      },
+      "pinInfoMap": {
+        "X": {
+          "name": "TESTP",
+          "number": "X",
+          "net": "AD0",
+          "eagleGate": "G$1",
+          "eaglePin": "TESTP",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "TP_A1": {
+      "props": {
+        "Designator": "TP_A1",
+        "DeviceName": "TP_SP",
+        "Value": "",
+        "Description": "",
+        "FootprintName": "TP-SP",
+        "EAGLE library": "SmartPrj",
+        "EAGLE device": ""
+      },
+      "pinInfoMap": {
+        "X": {
+          "name": "TESTP",
+          "number": "X",
+          "net": "AD1",
+          "eagleGate": "G$1",
+          "eaglePin": "TESTP",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "TP_A2": {
+      "props": {
+        "Designator": "TP_A2",
+        "DeviceName": "TP_SP",
+        "Value": "",
+        "Description": "",
+        "FootprintName": "TP-SP",
+        "EAGLE library": "SmartPrj",
+        "EAGLE device": ""
+      },
+      "pinInfoMap": {
+        "X": {
+          "name": "TESTP",
+          "number": "X",
+          "net": "AD2",
+          "eagleGate": "G$1",
+          "eaglePin": "TESTP",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "TP_A3": {
+      "props": {
+        "Designator": "TP_A3",
+        "DeviceName": "TP_SP",
+        "Value": "",
+        "Description": "",
+        "FootprintName": "TP-SP",
+        "EAGLE library": "SmartPrj",
+        "EAGLE device": ""
+      },
+      "pinInfoMap": {
+        "X": {
+          "name": "TESTP",
+          "number": "X",
+          "net": "AD3",
+          "eagleGate": "G$1",
+          "eaglePin": "TESTP",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "TP_A4": {
+      "props": {
+        "Designator": "TP_A4",
+        "DeviceName": "TP_SP",
+        "Value": "",
+        "Description": "",
+        "FootprintName": "TP-SP",
+        "EAGLE library": "SmartPrj",
+        "EAGLE device": ""
+      },
+      "pinInfoMap": {
+        "X": {
+          "name": "TESTP",
+          "number": "X",
+          "net": "AD4/SDA",
+          "eagleGate": "G$1",
+          "eaglePin": "TESTP",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "TP_A5": {
+      "props": {
+        "Designator": "TP_A5",
+        "DeviceName": "TP_SP",
+        "Value": "",
+        "Description": "",
+        "FootprintName": "TP-SP",
+        "EAGLE library": "SmartPrj",
+        "EAGLE device": ""
+      },
+      "pinInfoMap": {
+        "X": {
+          "name": "TESTP",
+          "number": "X",
+          "net": "AD5/SCL",
+          "eagleGate": "G$1",
+          "eaglePin": "TESTP",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "TP_0": {
+      "props": {
+        "Designator": "TP_0",
+        "DeviceName": "TP_SP",
+        "Value": "",
+        "Description": "",
+        "FootprintName": "TP-SP",
+        "EAGLE library": "SmartPrj",
+        "EAGLE device": ""
+      },
+      "pinInfoMap": {
+        "X": {
+          "name": "TESTP",
+          "number": "X",
+          "net": "IO0",
+          "eagleGate": "G$1",
+          "eaglePin": "TESTP",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "TP_1": {
+      "props": {
+        "Designator": "TP_1",
+        "DeviceName": "TP_SP",
+        "Value": "",
+        "Description": "",
+        "FootprintName": "TP-SP",
+        "EAGLE library": "SmartPrj",
+        "EAGLE device": ""
+      },
+      "pinInfoMap": {
+        "X": {
+          "name": "TESTP",
+          "number": "X",
+          "net": "IO1",
+          "eagleGate": "G$1",
+          "eaglePin": "TESTP",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "TP_2": {
+      "props": {
+        "Designator": "TP_2",
+        "DeviceName": "TP_SP",
+        "Value": "",
+        "Description": "",
+        "FootprintName": "TP-SP",
+        "EAGLE library": "SmartPrj",
+        "EAGLE device": ""
+      },
+      "pinInfoMap": {
+        "X": {
+          "name": "TESTP",
+          "number": "X",
+          "net": "IO2",
+          "eagleGate": "G$1",
+          "eaglePin": "TESTP",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "TP_3": {
+      "props": {
+        "Designator": "TP_3",
+        "DeviceName": "TP_SP",
+        "Value": "",
+        "Description": "",
+        "FootprintName": "TP-SP",
+        "EAGLE library": "SmartPrj",
+        "EAGLE device": ""
+      },
+      "pinInfoMap": {
+        "X": {
+          "name": "TESTP",
+          "number": "X",
+          "net": "IO3",
+          "eagleGate": "G$1",
+          "eaglePin": "TESTP",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "TP_4": {
+      "props": {
+        "Designator": "TP_4",
+        "DeviceName": "TP_SP",
+        "Value": "",
+        "Description": "",
+        "FootprintName": "TP-SP",
+        "EAGLE library": "SmartPrj",
+        "EAGLE device": ""
+      },
+      "pinInfoMap": {
+        "X": {
+          "name": "TESTP",
+          "number": "X",
+          "net": "IO4",
+          "eagleGate": "G$1",
+          "eaglePin": "TESTP",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "TP_5": {
+      "props": {
+        "Designator": "TP_5",
+        "DeviceName": "TP_SP",
+        "Value": "",
+        "Description": "",
+        "FootprintName": "TP-SP",
+        "EAGLE library": "SmartPrj",
+        "EAGLE device": ""
+      },
+      "pinInfoMap": {
+        "X": {
+          "name": "TESTP",
+          "number": "X",
+          "net": "IO5",
+          "eagleGate": "G$1",
+          "eaglePin": "TESTP",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "TP_6": {
+      "props": {
+        "Designator": "TP_6",
+        "DeviceName": "TP_SP",
+        "Value": "",
+        "Description": "",
+        "FootprintName": "TP-SP",
+        "EAGLE library": "SmartPrj",
+        "EAGLE device": ""
+      },
+      "pinInfoMap": {
+        "X": {
+          "name": "TESTP",
+          "number": "X",
+          "net": "IO6",
+          "eagleGate": "G$1",
+          "eaglePin": "TESTP",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "TP_7": {
+      "props": {
+        "Designator": "TP_7",
+        "DeviceName": "TP_SP",
+        "Value": "",
+        "Description": "",
+        "FootprintName": "TP-SP",
+        "EAGLE library": "SmartPrj",
+        "EAGLE device": ""
+      },
+      "pinInfoMap": {
+        "X": {
+          "name": "TESTP",
+          "number": "X",
+          "net": "IO7",
+          "eagleGate": "G$1",
+          "eaglePin": "TESTP",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "TP_8": {
+      "props": {
+        "Designator": "TP_8",
+        "DeviceName": "TP_SP",
+        "Value": "",
+        "Description": "",
+        "FootprintName": "TP-SP",
+        "EAGLE library": "SmartPrj",
+        "EAGLE device": ""
+      },
+      "pinInfoMap": {
+        "X": {
+          "name": "TESTP",
+          "number": "X",
+          "net": "IO8",
+          "eagleGate": "G$1",
+          "eaglePin": "TESTP",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "TP_9": {
+      "props": {
+        "Designator": "TP_9",
+        "DeviceName": "TP_SP",
+        "Value": "",
+        "Description": "",
+        "FootprintName": "TP-SP",
+        "EAGLE library": "SmartPrj",
+        "EAGLE device": ""
+      },
+      "pinInfoMap": {
+        "X": {
+          "name": "TESTP",
+          "number": "X",
+          "net": "IO9",
+          "eagleGate": "G$1",
+          "eaglePin": "TESTP",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "TP_10": {
+      "props": {
+        "Designator": "TP_10",
+        "DeviceName": "TP_SP",
+        "Value": "",
+        "Description": "",
+        "FootprintName": "TP-SP",
+        "EAGLE library": "SmartPrj",
+        "EAGLE device": ""
+      },
+      "pinInfoMap": {
+        "X": {
+          "name": "TESTP",
+          "number": "X",
+          "net": "SS",
+          "eagleGate": "G$1",
+          "eaglePin": "TESTP",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "TP_11": {
+      "props": {
+        "Designator": "TP_11",
+        "DeviceName": "TP_SP",
+        "Value": "",
+        "Description": "",
+        "FootprintName": "TP-SP",
+        "EAGLE library": "SmartPrj",
+        "EAGLE device": ""
+      },
+      "pinInfoMap": {
+        "X": {
+          "name": "TESTP",
+          "number": "X",
+          "net": "MOSI",
+          "eagleGate": "G$1",
+          "eaglePin": "TESTP",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "TP_12": {
+      "props": {
+        "Designator": "TP_12",
+        "DeviceName": "TP_SP",
+        "Value": "",
+        "Description": "",
+        "FootprintName": "TP-SP",
+        "EAGLE library": "SmartPrj",
+        "EAGLE device": ""
+      },
+      "pinInfoMap": {
+        "X": {
+          "name": "TESTP",
+          "number": "X",
+          "net": "MISO",
+          "eagleGate": "G$1",
+          "eaglePin": "TESTP",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "TP_13": {
+      "props": {
+        "Designator": "TP_13",
+        "DeviceName": "TP_SP",
+        "Value": "",
+        "Description": "",
+        "FootprintName": "TP-SP",
+        "EAGLE library": "SmartPrj",
+        "EAGLE device": ""
+      },
+      "pinInfoMap": {
+        "X": {
+          "name": "TESTP",
+          "number": "X",
+          "net": "SCK",
+          "eagleGate": "G$1",
+          "eaglePin": "TESTP",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "TP_AREF": {
+      "props": {
+        "Designator": "TP_AREF",
+        "DeviceName": "TP_SP",
+        "Value": "",
+        "Description": "",
+        "FootprintName": "TP-SP",
+        "EAGLE library": "SmartPrj",
+        "EAGLE device": ""
+      },
+      "pinInfoMap": {
+        "X": {
+          "name": "TESTP",
+          "number": "X",
+          "net": "AREF",
+          "eagleGate": "G$1",
+          "eaglePin": "TESTP",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "TP_SDA": {
+      "props": {
+        "Designator": "TP_SDA",
+        "DeviceName": "TP_SP",
+        "Value": "",
+        "Description": "",
+        "FootprintName": "TP-SP",
+        "EAGLE library": "SmartPrj",
+        "EAGLE device": ""
+      },
+      "pinInfoMap": {
+        "X": {
+          "name": "TESTP",
+          "number": "X",
+          "net": "AD4/SDA",
+          "eagleGate": "G$1",
+          "eaglePin": "TESTP",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "TP_SCL": {
+      "props": {
+        "Designator": "TP_SCL",
+        "DeviceName": "TP_SP",
+        "Value": "",
+        "Description": "",
+        "FootprintName": "TP-SP",
+        "EAGLE library": "SmartPrj",
+        "EAGLE device": ""
+      },
+      "pinInfoMap": {
+        "X": {
+          "name": "TESTP",
+          "number": "X",
+          "net": "AD5/SCL",
+          "eagleGate": "G$1",
+          "eaglePin": "TESTP",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "TP_XT1": {
+      "props": {
+        "Designator": "TP_XT1",
+        "DeviceName": "TP_SP",
+        "Value": "",
+        "Description": "",
+        "FootprintName": "TP-SP",
+        "EAGLE library": "SmartPrj",
+        "EAGLE device": ""
+      },
+      "pinInfoMap": {
+        "X": {
+          "name": "TESTP",
+          "number": "X",
+          "net": "XTAL1",
+          "eagleGate": "G$1",
+          "eaglePin": "TESTP",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "TP_XT2": {
+      "props": {
+        "Designator": "TP_XT2",
+        "DeviceName": "TP_SP",
+        "Value": "",
+        "Description": "",
+        "FootprintName": "TP-SP",
+        "EAGLE library": "SmartPrj",
+        "EAGLE device": ""
+      },
+      "pinInfoMap": {
+        "X": {
+          "name": "TESTP",
+          "number": "X",
+          "net": "XTAL2",
+          "eagleGate": "G$1",
+          "eaglePin": "TESTP",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "TP_ONL": {
+      "props": {
+        "Designator": "TP_ONL",
+        "DeviceName": "TP_SP",
+        "Value": "",
+        "Description": "",
+        "FootprintName": "TP-SP",
+        "EAGLE library": "SmartPrj",
+        "EAGLE device": ""
+      },
+      "pinInfoMap": {
+        "X": {
+          "name": "TESTP",
+          "number": "X",
+          "net": "N$3",
+          "eagleGate": "G$1",
+          "eaglePin": "TESTP",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "TP_RX": {
+      "props": {
+        "Designator": "TP_RX",
+        "DeviceName": "TP_SP",
+        "Value": "",
+        "Description": "",
+        "FootprintName": "TP-SP",
+        "EAGLE library": "SmartPrj",
+        "EAGLE device": ""
+      },
+      "pinInfoMap": {
+        "X": {
+          "name": "TESTP",
+          "number": "X",
+          "net": "M8RXD",
+          "eagleGate": "G$1",
+          "eaglePin": "TESTP",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "TP_TX": {
+      "props": {
+        "Designator": "TP_TX",
+        "DeviceName": "TP_SP",
+        "Value": "",
+        "Description": "",
+        "FootprintName": "TP-SP",
+        "EAGLE library": "SmartPrj",
+        "EAGLE device": ""
+      },
+      "pinInfoMap": {
+        "X": {
+          "name": "TESTP",
+          "number": "X",
+          "net": "M8TXD",
+          "eagleGate": "G$1",
+          "eaglePin": "TESTP",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "TP_TXL": {
+      "props": {
+        "Designator": "TP_TXL",
+        "DeviceName": "TP_SP",
+        "Value": "",
+        "Description": "",
+        "FootprintName": "TP-SP",
+        "EAGLE library": "SmartPrj",
+        "EAGLE device": ""
+      },
+      "pinInfoMap": {
+        "X": {
+          "name": "TESTP",
+          "number": "X",
+          "net": "N$36",
+          "eagleGate": "G$1",
+          "eaglePin": "TESTP",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "TP_RXL": {
+      "props": {
+        "Designator": "TP_RXL",
+        "DeviceName": "TP_SP",
+        "Value": "",
+        "Description": "",
+        "FootprintName": "TP-SP",
+        "EAGLE library": "SmartPrj",
+        "EAGLE device": ""
+      },
+      "pinInfoMap": {
+        "X": {
+          "name": "TESTP",
+          "number": "X",
+          "net": "N$35",
+          "eagleGate": "G$1",
+          "eaglePin": "TESTP",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "TP_DTR": {
+      "props": {
+        "Designator": "TP_DTR",
+        "DeviceName": "TP_SP",
+        "Value": "",
+        "Description": "",
+        "FootprintName": "TP-SP",
+        "EAGLE library": "SmartPrj",
+        "EAGLE device": ""
+      },
+      "pinInfoMap": {
+        "X": {
+          "name": "TESTP",
+          "number": "X",
+          "net": "DTR",
+          "eagleGate": "G$1",
+          "eaglePin": "TESTP",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "TP_USBVCC": {
+      "props": {
+        "Designator": "TP_USBVCC",
+        "DeviceName": "TP_SP",
+        "Value": "",
+        "Description": "",
+        "FootprintName": "TP-SP",
+        "EAGLE library": "SmartPrj",
+        "EAGLE device": ""
+      },
+      "pinInfoMap": {
+        "X": {
+          "name": "TESTP",
+          "number": "X",
+          "net": "USBVCC",
+          "eagleGate": "G$1",
+          "eaglePin": "TESTP",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "TP_VUCAP": {
+      "props": {
+        "Designator": "TP_VUCAP",
+        "DeviceName": "TP_SP",
+        "Value": "",
+        "Description": "",
+        "FootprintName": "TP-SP",
+        "EAGLE library": "SmartPrj",
+        "EAGLE device": ""
+      },
+      "pinInfoMap": {
+        "X": {
+          "name": "TESTP",
+          "number": "X",
+          "net": "TP_VUCAP",
+          "eagleGate": "G$1",
+          "eaglePin": "TESTP",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "TP_XT3": {
+      "props": {
+        "Designator": "TP_XT3",
+        "DeviceName": "TP_SP",
+        "Value": "",
+        "Description": "",
+        "FootprintName": "TP-SP",
+        "EAGLE library": "SmartPrj",
+        "EAGLE device": ""
+      },
+      "pinInfoMap": {
+        "X": {
+          "name": "TESTP",
+          "number": "X",
+          "net": "XT1",
+          "eagleGate": "G$1",
+          "eaglePin": "TESTP",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "TP_XT4": {
+      "props": {
+        "Designator": "TP_XT4",
+        "DeviceName": "TP_SP",
+        "Value": "",
+        "Description": "",
+        "FootprintName": "TP-SP",
+        "EAGLE library": "SmartPrj",
+        "EAGLE device": ""
+      },
+      "pinInfoMap": {
+        "X": {
+          "name": "TESTP",
+          "number": "X",
+          "net": "XT2",
+          "eagleGate": "G$1",
+          "eaglePin": "TESTP",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "TP_PB4": {
+      "props": {
+        "Designator": "TP_PB4",
+        "DeviceName": "TP_SP",
+        "Value": "",
+        "Description": "",
+        "FootprintName": "TP-SP",
+        "EAGLE library": "SmartPrj",
+        "EAGLE device": ""
+      },
+      "pinInfoMap": {
+        "X": {
+          "name": "TESTP",
+          "number": "X",
+          "net": "PB4",
+          "eagleGate": "G$1",
+          "eaglePin": "TESTP",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "TP_PB5": {
+      "props": {
+        "Designator": "TP_PB5",
+        "DeviceName": "TP_SP",
+        "Value": "",
+        "Description": "",
+        "FootprintName": "TP-SP",
+        "EAGLE library": "SmartPrj",
+        "EAGLE device": ""
+      },
+      "pinInfoMap": {
+        "X": {
+          "name": "TESTP",
+          "number": "X",
+          "net": "PB5",
+          "eagleGate": "G$1",
+          "eaglePin": "TESTP",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "TP_PB6": {
+      "props": {
+        "Designator": "TP_PB6",
+        "DeviceName": "TP_SP",
+        "Value": "",
+        "Description": "",
+        "FootprintName": "TP-SP",
+        "EAGLE library": "SmartPrj",
+        "EAGLE device": ""
+      },
+      "pinInfoMap": {
+        "X": {
+          "name": "TESTP",
+          "number": "X",
+          "net": "PB6",
+          "eagleGate": "G$1",
+          "eaglePin": "TESTP",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "TP_PB7": {
+      "props": {
+        "Designator": "TP_PB7",
+        "DeviceName": "TP_SP",
+        "Value": "",
+        "Description": "",
+        "FootprintName": "TP-SP",
+        "EAGLE library": "SmartPrj",
+        "EAGLE device": ""
+      },
+      "pinInfoMap": {
+        "X": {
+          "name": "TESTP",
+          "number": "X",
+          "net": "PB7",
+          "eagleGate": "G$1",
+          "eaglePin": "TESTP",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "TP_MISO2": {
+      "props": {
+        "Designator": "TP_MISO2",
+        "DeviceName": "TP_SP",
+        "Value": "",
+        "Description": "",
+        "FootprintName": "TP-SP",
+        "EAGLE library": "SmartPrj",
+        "EAGLE device": ""
+      },
+      "pinInfoMap": {
+        "X": {
+          "name": "TESTP",
+          "number": "X",
+          "net": "MISO2",
+          "eagleGate": "G$1",
+          "eaglePin": "TESTP",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "TP_RESET2": {
+      "props": {
+        "Designator": "TP_RESET2",
+        "DeviceName": "TP_SP",
+        "Value": "",
+        "Description": "",
+        "FootprintName": "TP-SP",
+        "EAGLE library": "SmartPrj",
+        "EAGLE device": ""
+      },
+      "pinInfoMap": {
+        "X": {
+          "name": "TESTP",
+          "number": "X",
+          "net": "RESET2",
+          "eagleGate": "G$1",
+          "eaglePin": "TESTP",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "TP_MOSI2": {
+      "props": {
+        "Designator": "TP_MOSI2",
+        "DeviceName": "TP_SP",
+        "Value": "",
+        "Description": "",
+        "FootprintName": "TP-SP",
+        "EAGLE library": "SmartPrj",
+        "EAGLE device": ""
+      },
+      "pinInfoMap": {
+        "X": {
+          "name": "TESTP",
+          "number": "X",
+          "net": "MOSI2",
+          "eagleGate": "G$1",
+          "eaglePin": "TESTP",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "TP_SCK2": {
+      "props": {
+        "Designator": "TP_SCK2",
+        "DeviceName": "TP_SP",
+        "Value": "",
+        "Description": "",
+        "FootprintName": "TP-SP",
+        "EAGLE library": "SmartPrj",
+        "EAGLE device": ""
+      },
+      "pinInfoMap": {
+        "X": {
+          "name": "TESTP",
+          "number": "X",
+          "net": "SCK2",
+          "eagleGate": "G$1",
+          "eaglePin": "TESTP",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "TP_XUSB": {
+      "props": {
+        "Designator": "TP_XUSB",
+        "DeviceName": "TP_SP",
+        "Value": "",
+        "Description": "",
+        "FootprintName": "TP-SP",
+        "EAGLE library": "SmartPrj",
+        "EAGLE device": ""
+      },
+      "pinInfoMap": {
+        "X": {
+          "name": "TESTP",
+          "number": "X",
+          "net": "XUSB",
+          "eagleGate": "G$1",
+          "eaglePin": "TESTP",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "TP_D-": {
+      "props": {
+        "Designator": "TP_D-",
+        "DeviceName": "TP_SP",
+        "Value": "",
+        "Description": "",
+        "FootprintName": "TP-SP",
+        "EAGLE library": "SmartPrj",
+        "EAGLE device": ""
+      },
+      "pinInfoMap": {
+        "X": {
+          "name": "TESTP",
+          "number": "X",
+          "net": "D-",
+          "eagleGate": "G$1",
+          "eaglePin": "TESTP",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "TP_D+": {
+      "props": {
+        "Designator": "TP_D+",
+        "DeviceName": "TP_SP",
+        "Value": "",
+        "Description": "",
+        "FootprintName": "TP-SP",
+        "EAGLE library": "SmartPrj",
+        "EAGLE device": ""
+      },
+      "pinInfoMap": {
+        "X": {
+          "name": "TESTP",
+          "number": "X",
+          "net": "D+",
+          "eagleGate": "G$1",
+          "eaglePin": "TESTP",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "TP_USH": {
+      "props": {
+        "Designator": "TP_USH",
+        "DeviceName": "TP_SP",
+        "Value": "",
+        "Description": "",
+        "FootprintName": "TP-SP",
+        "EAGLE library": "SmartPrj",
+        "EAGLE device": ""
+      },
+      "pinInfoMap": {
+        "X": {
+          "name": "TESTP",
+          "number": "X",
+          "net": "USHIELD",
+          "eagleGate": "G$1",
+          "eaglePin": "TESTP",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "TP_UGND": {
+      "props": {
+        "Designator": "TP_UGND",
+        "DeviceName": "TP_SP",
+        "Value": "",
+        "Description": "",
+        "FootprintName": "TP-SP",
+        "EAGLE library": "SmartPrj",
+        "EAGLE device": ""
+      },
+      "pinInfoMap": {
+        "X": {
+          "name": "TESTP",
+          "number": "X",
+          "net": "UGND",
+          "eagleGate": "G$1",
+          "eaglePin": "TESTP",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "TP_GATE": {
+      "props": {
+        "Designator": "TP_GATE",
+        "DeviceName": "TP_SP",
+        "Value": "",
+        "Description": "",
+        "FootprintName": "TP-SP",
+        "EAGLE library": "SmartPrj",
+        "EAGLE device": ""
+      },
+      "pinInfoMap": {
+        "X": {
+          "name": "TESTP",
+          "number": "X",
+          "net": "GATE_CMD",
+          "eagleGate": "G$1",
+          "eaglePin": "TESTP",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "TP_LCMD": {
+      "props": {
+        "Designator": "TP_LCMD",
+        "DeviceName": "TP_SP",
+        "Value": "",
+        "Description": "",
+        "FootprintName": "TP-SP",
+        "EAGLE library": "SmartPrj",
+        "EAGLE device": ""
+      },
+      "pinInfoMap": {
+        "X": {
+          "name": "TESTP",
+          "number": "X",
+          "net": "L13",
+          "eagleGate": "G$1",
+          "eaglePin": "TESTP",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "TP_LL": {
+      "props": {
+        "Designator": "TP_LL",
+        "DeviceName": "TP_SP",
+        "Value": "",
+        "Description": "",
+        "FootprintName": "TP-SP",
+        "EAGLE library": "SmartPrj",
+        "EAGLE device": ""
+      },
+      "pinInfoMap": {
+        "X": {
+          "name": "TESTP",
+          "number": "X",
+          "net": "N$1",
+          "eagleGate": "G$1",
+          "eaglePin": "TESTP",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "TP_CMP": {
+      "props": {
+        "Designator": "TP_CMP",
+        "DeviceName": "TP_SP",
+        "Value": "",
+        "Description": "",
+        "FootprintName": "TP-SP",
+        "EAGLE library": "SmartPrj",
+        "EAGLE device": ""
+      },
+      "pinInfoMap": {
+        "X": {
+          "name": "TESTP",
+          "number": "X",
+          "net": "CMP",
+          "eagleGate": "G$1",
+          "eaglePin": "TESTP",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "GND_TP1": {
+      "props": {
+        "Designator": "GND_TP1",
+        "DeviceName": "TP_SP",
+        "Value": "",
+        "Description": "",
+        "FootprintName": "TP-SP",
+        "EAGLE library": "SmartPrj",
+        "EAGLE device": ""
+      },
+      "pinInfoMap": {
+        "X": {
+          "name": "TESTP",
+          "number": "X",
+          "net": "GND",
+          "eagleGate": "G$1",
+          "eaglePin": "TESTP",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "TP_5V1": {
+      "props": {
+        "Designator": "TP_5V1",
+        "DeviceName": "TP_SP",
+        "Value": "",
+        "Description": "",
+        "FootprintName": "TP-SP",
+        "EAGLE library": "SmartPrj",
+        "EAGLE device": ""
+      },
+      "pinInfoMap": {
+        "X": {
+          "name": "TESTP",
+          "number": "X",
+          "net": "+5V",
+          "eagleGate": "G$1",
+          "eaglePin": "TESTP",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "L2": {
+      "props": {
+        "Designator": "L2",
+        "DeviceName": "0715_CV201210-100K",
+        "Value": "10uH",
+        "Description": "10uH 0805",
+        "FootprintName": "0805",
+        "EAGLE library": "Induttanze",
+        "EAGLE device": ""
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "+5V",
+          "eagleGate": "G$1",
+          "eaglePin": "1",
+          "eagleDirection": "pas"
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "AVCC",
+          "eagleGate": "G$1",
+          "eaglePin": "2",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "C10": {
+      "props": {
+        "Designator": "C10",
+        "DeviceName": "C-EU",
+        "Value": "100n",
+        "Description": "CAPACITOR , European symbol",
+        "FootprintName": "C0603-ROUND",
+        "EAGLE library": "SmartPrj",
+        "EAGLE device": "0603-RND"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "GND",
+          "eagleGate": "G$1",
+          "eaglePin": "1",
+          "eagleDirection": "pas"
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "AVCC",
+          "eagleGate": "G$1",
+          "eaglePin": "2",
+          "eagleDirection": "pas"
+        }
+      }
+    }
+  }
+}
