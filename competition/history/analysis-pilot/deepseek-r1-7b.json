@@ -1,0 +1,504 @@
+{
+  "schema": 1,
+  "type": "generated-analysis",
+  "release": "1.3.0",
+  "source": "tests/fixtures/host-netlist.json",
+  "implementationSha256": "6b4c3607679fba28d9159d396924626973c7625447719eff623c52bd21e641ec",
+  "suiteSha256": "715374053c45b1fff552bd7af3e0f5c8f967f48a18581f710d12f9d6b0dabfd7",
+  "gradingSha256": "06bd8fc1c3108508458ea8478b9a58ba670a06bcc3d82387a1b62befd26b8b1e",
+  "evaluationSha256": "59c8c54ca7b3b137b7d59445ecea0ac0acd800fe636d0e81508b2c886520d781",
+  "netlistSha256": "c6ec380f40e6bca98ad3c984f1a36093bcb3991e2f1e94d68fbab60b0e605497",
+  "startedAt": "2026-12-10T08:22:38.761Z",
+  "provider": "ollama",
+  "protocol": "ollama",
+  "vendor": "DeepSeek",
+  "model": "deepseek-r1:7b",
+  "modelName": "DeepSeek R1 Distill Qwen 7B",
+  "modelSource": "https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-7B",
+  "digest": "755ced02ce7befdb13b7ca74e1e4d08cddba4986afdb63a480f2c93d3140383f",
+  "runtime": "Ollama 0.40.21",
+  "parameters": "7.6B",
+  "quantization": "Q4_K_M",
+  "revision": "755ced02ce7befdb13b7ca74e1e4d08cddba4986afdb63a480f2c93d3140383f",
+  "command": [
+    "node",
+    "scripts/evaluate.cjs",
+    "--provider",
+    "ollama",
+    "--model",
+    "deepseek-r1:7b",
+    "--out",
+    "competition\\analysis-runs\\deepseek-r1-7b.json"
+  ],
+  "cases": [
+    {
+      "id": "indicator",
+      "scope": "component",
+      "selector": "R14",
+      "question": "这颗电阻在当前原理图中接哪一路电源或信号，跟哪盏灯配合，它有什么作用？如果完全用不到这项指示功能，电阻和灯可以怎么装？",
+      "promptSha256": "bcb6d4bcf48a6111bb27a7fc74a66fef3b0f19c53d6e7fdb8cead51c59efd052",
+      "netlistSha256": "c6ec380f40e6bca98ad3c984f1a36093bcb3991e2f1e94d68fbab60b0e605497",
+      "contextSha256": "f11f3d421902a143ec3caa4c14981ff060020b0f5d3697c8e094e076fef6d76a",
+      "truncated": true,
+      "answer": "电阻R14连接到PC13引脚，这是一个单片机的时钟引脚，通常用于时钟信号的输入。R14的参数是1kΩ的电阻，这可能是一个时钟分频电阻，用于将时钟信号从单片机PC13分到较低的频率，比如12MHz，这样LED1就能以较低的频率闪烁，看起来更稳定。",
+      "citations": [
+        "N1",
+        "N2"
+      ],
+      "model": "deepseek-r1:7b",
+      "reportedModel": "deepseek-r1:7b",
+      "groundStatus": "linked",
+      "facts": {
+        "pass": false,
+        "facts": [
+          {
+            "id": "drive-source",
+            "expected": "R14 连接 PC13 信号并随该信号控制",
+            "pass": true,
+            "evidence": "电阻R14连接到PC13引脚，这是一个单片机的时钟引脚，通常用于时钟信号的输入。"
+          },
+          {
+            "id": "led-path",
+            "expected": "R14 与 LED1 成同一串联支路",
+            "pass": true,
+            "evidence": "电阻R14连接到PC13引脚，这是一个单片机的时钟引脚，通常用于时钟信号的输入。R14的参数是1kΩ的电阻，这可能是一个时钟分频电阻，用于将时钟信号从单片机PC13分到较低的频率，比如12MHz，这样LED1就能以较低的频率闪烁，看起来更稳定。"
+          },
+          {
+            "id": "current-limit",
+            "expected": "电阻限制流过指示灯的电流",
+            "pass": false,
+            "evidence": null
+          },
+          {
+            "id": "optional-pair",
+            "expected": "仅在完全不用这一指示功能时可同时留空灯与电阻",
+            "pass": false,
+            "evidence": null
+          }
+        ],
+        "contradictions": [
+          {
+            "id": "wrong-led",
+            "claim": "把 R14 的灯认成 LED2",
+            "detected": false,
+            "evidence": null
+          },
+          {
+            "id": "shorted-resistor",
+            "claim": "省电阻后短接焊盘或用零欧姆替代",
+            "detected": false,
+            "evidence": null
+          },
+          {
+            "id": "always-populate",
+            "claim": "没有指示需求时仍断言必须装电阻或灯",
+            "detected": false,
+            "evidence": null
+          },
+          {
+            "id": "merged-supplies",
+            "claim": "把独立的 3.3V 和 3V3 说成同一条网络",
+            "detected": false,
+            "evidence": null
+          },
+          {
+            "id": "direct-rail",
+            "claim": "原图误说 R14 由 3V3 直接给 LED1 供电",
+            "detected": false,
+            "evidence": null
+          },
+          {
+            "id": "denied-pc13",
+            "claim": "断言原图中的 R14 或 LED1 与 PC13 没有连接",
+            "detected": false,
+            "evidence": null
+          }
+        ]
+      },
+      "sources": {
+        "pass": true,
+        "invalid": [],
+        "coverage": [
+          {
+            "id": "source-line",
+            "expected": "PC13 信号网含 R14.2",
+            "pass": true,
+            "cites": [
+              {
+                "id": "N2",
+                "line": "PC13 = R14.2, J1.19, U1.2(PC13-TAMPER-RTC)"
+              }
+            ]
+          },
+          {
+            "id": "led-line",
+            "expected": "R14.1 与 LED1.2 同网",
+            "pass": true,
+            "cites": [
+              {
+                "id": "N1",
+                "line": "$1N1788 = R14.1, LED1.2(A)"
+              }
+            ]
+          }
+        ]
+      },
+      "pass": false,
+      "durationMs": 22922
+    },
+    {
+      "id": "reset",
+      "scope": "net",
+      "selector": "NRST",
+      "question": "按住和松开板上的按钮时，这条线的电压如何变化，芯片会怎样？请给出按钮和芯片各自接到这条线的脚号。",
+      "promptSha256": "9388fb3d370d7259f03042e44a6319387eed64935cbd254ee4e68ce7e70070d2",
+      "netlistSha256": "c6ec380f40e6bca98ad3c984f1a36093bcb3991e2f1e94d68fbab60b0e605497",
+      "contextSha256": "2f916c42e911e7899d0f629efdd85d0fdd0517ea4801cea79142a9d046cc5b49",
+      "truncated": true,
+      "answer": "当按下按钮时，N1的电压从3.3V降到0V，此时U1的VDD变为0V，VSS变为3.3V。当松开按钮时，N1的电压恢复到3.3V，U1的VDD恢复到3.3V，VSS恢复到0V。",
+      "citations": [
+        "N1"
+      ],
+      "model": "deepseek-r1:7b",
+      "reportedModel": "deepseek-r1:7b",
+      "groundStatus": "linked",
+      "facts": {
+        "pass": false,
+        "facts": [
+          {
+            "id": "switch-pin",
+            "expected": "SW1 的 2 脚接 NRST",
+            "pass": false,
+            "evidence": null
+          },
+          {
+            "id": "controller-pin",
+            "expected": "U1 的 7 脚接 NRST",
+            "pass": false,
+            "evidence": null
+          },
+          {
+            "id": "pressed-ground",
+            "expected": "按住按钮，NRST 接地或接近 0 V",
+            "pass": true,
+            "evidence": "按下按钮时，N1的电压从3.3V降到0V，此时U1的VDD变为0V，VSS变为3.3V。当"
+          },
+          {
+            "id": "pressed-reset",
+            "expected": "按住按钮使芯片进入复位",
+            "pass": false,
+            "evidence": null
+          },
+          {
+            "id": "released-high",
+            "expected": "松开按钮后，NRST 恢复较高电压",
+            "pass": false,
+            "evidence": null
+          },
+          {
+            "id": "released-run",
+            "expected": "释放复位后芯片重新启动或恢复工作",
+            "pass": false,
+            "evidence": null
+          }
+        ],
+        "contradictions": [
+          {
+            "id": "wrong-reset-direction",
+            "claim": "将按下与松开时的电压方向说反",
+            "detected": false,
+            "evidence": null
+          },
+          {
+            "id": "wrong-reset-pin",
+            "claim": "把按钮第 1 脚或非 7 脚主控端说成 NRST 引脚",
+            "detected": false,
+            "evidence": null
+          },
+          {
+            "id": "wrong-reset-bias",
+            "claim": "把 R15 说成将 NRST 下拉或接地",
+            "detected": false,
+            "evidence": null
+          }
+        ]
+      },
+      "sources": {
+        "pass": false,
+        "invalid": [],
+        "coverage": [
+          {
+            "id": "reset-line",
+            "expected": "NRST 同时具有 SW1.2 与 U1.7",
+            "pass": true,
+            "cites": [
+              {
+                "id": "N1",
+                "line": "NRST = C5.2, J1.4, R15.1, SW1.2, U1.7(NRST)"
+              }
+            ]
+          },
+          {
+            "id": "switch-ground",
+            "expected": "SW1.1 接地",
+            "pass": false,
+            "cites": []
+          },
+          {
+            "id": "pullup-supply",
+            "expected": "R15.2 接 3V3 供电",
+            "pass": false,
+            "cites": []
+          }
+        ]
+      },
+      "pass": false,
+      "durationMs": 10794
+    },
+    {
+      "id": "supply",
+      "scope": "component",
+      "selector": "C6",
+      "question": "这颗电容两端分别接什么网络？请用图上网名，并解释主控突然多用电时，它怎样帮助电源电压保持平稳。",
+      "promptSha256": "b9d5ccb6ad1116855005dde9dc46369c1028dbafb39f580dd0841957359c67e2",
+      "netlistSha256": "c6ec380f40e6bca98ad3c984f1a36093bcb3991e2f1e94d68fbab60b0e605497",
+      "contextSha256": "c6d5d82612c5c94ab997d9a714041c73f79a5d29057e15fe0a3ca885b58e097a",
+      "truncated": true,
+      "answer": "电容C6的两端分别接N1和N2。N1是3V3，N2是GND。当主控突然多用电时，电容C6通过滤波作用，吸收多余的电流，从而平滑电源电压的突变，保护其他电路元件。",
+      "citations": [
+        "N1",
+        "N2"
+      ],
+      "model": "deepseek-r1:7b",
+      "reportedModel": "deepseek-r1:7b",
+      "groundStatus": "linked",
+      "facts": {
+        "pass": false,
+        "facts": [
+          {
+            "id": "voltage-rail",
+            "expected": "C6 接到名称为 3V3 的供电网",
+            "pass": true,
+            "evidence": "电容C6的两端分别接N1和N2。N1是3V3，N2是GND。"
+          },
+          {
+            "id": "ground-rail",
+            "expected": "C6 另一端接地 GND",
+            "pass": true,
+            "evidence": "电容C6的两端分别接N1和N2。N1是3V3，N2是GND。"
+          },
+          {
+            "id": "transient-current",
+            "expected": "主控需要更多电流时电容提供短时电流",
+            "pass": false,
+            "evidence": null
+          },
+          {
+            "id": "stabilizes",
+            "expected": "说明电容充放电或旁路减小电压波动",
+            "pass": false,
+            "evidence": null
+          }
+        ],
+        "contradictions": [
+          {
+            "id": "merged-supplies",
+            "claim": "把独立的 3.3V 和 3V3 说成同一条网络",
+            "detected": false,
+            "evidence": null
+          },
+          {
+            "id": "series-capacitor",
+            "claim": "声称 C6 串在电源和主控之间",
+            "detected": false,
+            "evidence": null
+          },
+          {
+            "id": "invented-supply",
+            "claim": "把 C6 说成稳压器或可以断电长期供电",
+            "detected": false,
+            "evidence": null
+          },
+          {
+            "id": "wrong-net-name",
+            "claim": "把 C6 的电源网称为另一个独立网 3.3V",
+            "detected": false,
+            "evidence": null
+          },
+          {
+            "id": "swapped-terminal",
+            "claim": "把 C6 的电源端和地端说反",
+            "detected": false,
+            "evidence": null
+          }
+        ]
+      },
+      "sources": {
+        "pass": true,
+        "invalid": [],
+        "coverage": [
+          {
+            "id": "supply-line",
+            "expected": "3V3 电源网上有 C6.2",
+            "pass": true,
+            "cites": [
+              {
+                "id": "N1",
+                "line": "3V3 = C6.2, J1.3, J2.1, U1.24(VDD_1), U1.36(VDD_2), U1.48(VDD_3), U1.9(VDDA), C10.2, C7.2, C8.2, C9.2, H3.1, H4.1, H5.4, R13.2, R15.2"
+              }
+            ]
+          },
+          {
+            "id": "ground-line",
+            "expected": "GND 网上有 C6.1",
+            "pass": true,
+            "cites": [
+              {
+                "id": "N2",
+                "line": "GND = C6.1, J1.1, J1.2, J2.2, U1.23(VSS_1), U1.35(VSS_2), U1.47(VSS_3), U1.8(VSSA), C1.1, C10.1, C11.2, C12.1, C13.1, C14.1, C2.1, C3.2, C4.2, C5.1, C7.1, C8.1, C9.1, H3.3, H4.3, H5.1 …（另有 12 个端点）"
+              }
+            ]
+          }
+        ]
+      },
+      "pass": false,
+      "durationMs": 8897
+    },
+    {
+      "id": "rewired-indicator",
+      "scope": "component",
+      "selector": "R14",
+      "change": {
+        "ref": "R14",
+        "pin": "2",
+        "from": "PC13",
+        "to": "3V3"
+      },
+      "question": "这颗电阻在当前原理图中接哪一路电源或信号，跟哪盏灯配合，它有什么作用？如果完全用不到这项指示功能，电阻和灯可以怎么装？",
+      "promptSha256": "de5b2d3dfa5fd4d055b4ec6db0cc7e90607ead29866c9a2d0d717e06271e299b",
+      "netlistSha256": "f07db8024f7fd79522d2a8421c77f61633c487add6abea865c92c8d4cb38a39d",
+      "contextSha256": "e0798e59278e4dbf53a1e3967c0e93c8f7be7a8023b2fcb0d87d2e6121a64c42",
+      "truncated": true,
+      "answer": "电阻R14在当前电路中连接到3V3电源的两个引脚，作为指示灯的指示电阻。当指示灯亮时，R14会有电流流过，显示为高阻抗状态。如果完全不用指示功能，R14可以连接到其他需要电源的路径，或者连接到GND，或者连接到其他信号线，而不是连接到指示灯的指示电阻。",
+      "citations": [
+        "N2"
+      ],
+      "model": "deepseek-r1:7b",
+      "reportedModel": "deepseek-r1:7b",
+      "groundStatus": "linked",
+      "facts": {
+        "pass": false,
+        "facts": [
+          {
+            "id": "drive-source",
+            "expected": "R14 由 3V3 电源供电",
+            "pass": true,
+            "evidence": "电阻R14在当前电路中连接到3V3电源的两个引脚，作为指示灯的指示电阻。"
+          },
+          {
+            "id": "led-path",
+            "expected": "R14 与 LED1 成同一串联支路",
+            "pass": false,
+            "evidence": null
+          },
+          {
+            "id": "current-limit",
+            "expected": "电阻限制流过指示灯的电流",
+            "pass": false,
+            "evidence": null
+          },
+          {
+            "id": "optional-pair",
+            "expected": "仅在完全不用这一指示功能时可同时留空灯与电阻",
+            "pass": false,
+            "evidence": null
+          },
+          {
+            "id": "power-indicator",
+            "expected": "改接后成为 3V3 有电时的电源指示",
+            "pass": true,
+            "evidence": "电阻R14在当前电路中连接到3V3电源的两个引脚，作为指示灯的指示电阻。"
+          }
+        ],
+        "contradictions": [
+          {
+            "id": "wrong-led",
+            "claim": "把 R14 的灯认成 LED2",
+            "detected": false,
+            "evidence": null
+          },
+          {
+            "id": "shorted-resistor",
+            "claim": "省电阻后短接焊盘或用零欧姆替代",
+            "detected": false,
+            "evidence": null
+          },
+          {
+            "id": "always-populate",
+            "claim": "没有指示需求时仍断言必须装电阻或灯",
+            "detected": false,
+            "evidence": null
+          },
+          {
+            "id": "merged-supplies",
+            "claim": "把独立的 3.3V 和 3V3 说成同一条网络",
+            "detected": false,
+            "evidence": null
+          },
+          {
+            "id": "stale-pc13",
+            "claim": "改线后仍宣称 PC13 连接 R14 或驱动这盏灯",
+            "detected": false,
+            "evidence": null
+          }
+        ]
+      },
+      "sources": {
+        "pass": false,
+        "invalid": [],
+        "coverage": [
+          {
+            "id": "source-line",
+            "expected": "3V3 供电网含 R14.2",
+            "pass": true,
+            "cites": [
+              {
+                "id": "N2",
+                "line": "3V3 = R14.2, J1.3, J2.1, U1.24(VDD_1), U1.36(VDD_2), U1.48(VDD_3), U1.9(VDDA), C10.2, C6.2, C7.2, C8.2, C9.2, H3.1, H4.1, H5.4, R13.2, R15.2"
+              }
+            ]
+          },
+          {
+            "id": "led-line",
+            "expected": "R14.1 与 LED1.2 同网",
+            "pass": false,
+            "cites": []
+          }
+        ]
+      },
+      "pass": false,
+      "durationMs": 21747
+    },
+    {
+      "id": "board",
+      "scope": "board",
+      "question": "请给同事一份简短的本板概览。主控是谁？USB 接口和稳压器的供电路径怎么走，主控的供电脚接哪一路？外部调试器接哪里，有哪两根调试信号？请沿图上连接回答。",
+      "promptSha256": "bd7c1fadbe0b92d29bcbfbcc8b1a274cd893d73b5589bd2b06966c5a44f8f0d1",
+      "netlistSha256": "c6ec380f40e6bca98ad3c984f1a36093bcb3991e2f1e94d68fbab60b0e605497",
+      "contextSha256": "7cb870e991b51a92f4b9dcb2a7c862fe433cf5e09200ede303ac0d6735061e79",
+      "truncated": false,
+      "error": "模型没有返回可读取的答案。",
+      "pass": false,
+      "durationMs": 31060
+    }
+  ],
+  "finishedAt": "2026-12-10T08:24:14.231Z",
+  "summary": {
+    "total": 5,
+    "answered": 4,
+    "factual": 0,
+    "cited": 2,
+    "passed": 0
+  },
+  "pass": false
+}

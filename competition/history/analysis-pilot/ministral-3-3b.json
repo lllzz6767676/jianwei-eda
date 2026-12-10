@@ -1,0 +1,210 @@
+{
+  "schema": 1,
+  "type": "generated-analysis",
+  "release": "1.3.0",
+  "source": "tests/fixtures/host-netlist.json",
+  "implementationSha256": "6b4c3607679fba28d9159d396924626973c7625447719eff623c52bd21e641ec",
+  "suiteSha256": "715374053c45b1fff552bd7af3e0f5c8f967f48a18581f710d12f9d6b0dabfd7",
+  "gradingSha256": "06bd8fc1c3108508458ea8478b9a58ba670a06bcc3d82387a1b62befd26b8b1e",
+  "evaluationSha256": "59c8c54ca7b3b137b7d59445ecea0ac0acd800fe636d0e81508b2c886520d781",
+  "netlistSha256": "c6ec380f40e6bca98ad3c984f1a36093bcb3991e2f1e94d68fbab60b0e605497",
+  "startedAt": "2026-12-10T08:25:52.154Z",
+  "provider": "ollama",
+  "protocol": "ollama",
+  "vendor": "Mistral AI",
+  "model": "ministral-3:3b",
+  "modelName": "Ministral 3 3B Instruct",
+  "modelSource": "https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512",
+  "digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "runtime": "Ollama 0.40.21",
+  "parameters": "3.8B",
+  "quantization": "Q4_K_M",
+  "revision": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "command": [
+    "node",
+    "scripts/evaluate.cjs",
+    "--provider",
+    "ollama",
+    "--model",
+    "ministral-3:3b",
+    "--out",
+    "competition\\analysis-runs\\ministral-3-3b.json"
+  ],
+  "cases": [
+    {
+      "id": "indicator",
+      "scope": "component",
+      "selector": "R14",
+      "question": "这颗电阻在当前原理图中接哪一路电源或信号，跟哪盏灯配合，它有什么作用？如果完全用不到这项指示功能，电阻和灯可以怎么装？",
+      "promptSha256": "bcb6d4bcf48a6111bb27a7fc74a66fef3b0f19c53d6e7fdb8cead51c59efd052",
+      "netlistSha256": "c6ec380f40e6bca98ad3c984f1a36093bcb3991e2f1e94d68fbab60b0e605497",
+      "contextSha256": "f11f3d421902a143ec3caa4c14981ff060020b0f5d3697c8e094e076fef6d76a",
+      "truncated": true,
+      "error": "模型返回的结论或引用格式有误。",
+      "pass": false,
+      "durationMs": 13425
+    },
+    {
+      "id": "reset",
+      "scope": "net",
+      "selector": "NRST",
+      "question": "按住和松开板上的按钮时，这条线的电压如何变化，芯片会怎样？请给出按钮和芯片各自接到这条线的脚号。",
+      "promptSha256": "9388fb3d370d7259f03042e44a6319387eed64935cbd254ee4e68ce7e70070d2",
+      "netlistSha256": "c6ec380f40e6bca98ad3c984f1a36093bcb3991e2f1e94d68fbab60b0e605497",
+      "contextSha256": "2f916c42e911e7899d0f629efdd85d0fdd0517ea4801cea79142a9d046cc5b49",
+      "truncated": true,
+      "error": "模型返回的结论或引用格式有误。",
+      "pass": false,
+      "durationMs": 3240
+    },
+    {
+      "id": "supply",
+      "scope": "component",
+      "selector": "C6",
+      "question": "这颗电容两端分别接什么网络？请用图上网名，并解释主控突然多用电时，它怎样帮助电源电压保持平稳。",
+      "promptSha256": "b9d5ccb6ad1116855005dde9dc46369c1028dbafb39f580dd0841957359c67e2",
+      "netlistSha256": "c6ec380f40e6bca98ad3c984f1a36093bcb3991e2f1e94d68fbab60b0e605497",
+      "contextSha256": "c6d5d82612c5c94ab997d9a714041c73f79a5d29057e15fe0a3ca885b58e097a",
+      "truncated": true,
+      "answer": "C6 的两端分别接 **N1（3V3 网络）** 和 **N2（GND 网络）**。\n\n当主控（U1）突然大量用电时，C6 作为 **电源滤波电容** 起作用：它会先吸收额外电流，防止电源电压下降过快；同时，由于电容充放电的惯性效应，电压波动被平滑至微小范围，确保其他电路（如 C10、H3 等）能稳定工作。C6 的容值 100nF 虽然较小，但结合其他电容（如 C1、C7）的分布电容效应，共同抑制了高频噪声和瞬态尖峰。",
+      "citations": [
+        "N1",
+        "N2"
+      ],
+      "model": "ministral-3:3b",
+      "reportedModel": "ministral-3:3b",
+      "groundStatus": "linked",
+      "facts": {
+        "pass": true,
+        "facts": [
+          {
+            "id": "voltage-rail",
+            "expected": "C6 接到名称为 3V3 的供电网",
+            "pass": true,
+            "evidence": "C6 的两端分别接 **N1（3V3 网络）** 和 **N2（GND 网络）**。"
+          },
+          {
+            "id": "ground-rail",
+            "expected": "C6 另一端接地 GND",
+            "pass": true,
+            "evidence": "C6 的两端分别接 **N1（3V3 网络）** 和 **N2（GND 网络）**。"
+          },
+          {
+            "id": "transient-current",
+            "expected": "主控需要更多电流时电容提供短时电流",
+            "pass": true,
+            "evidence": "当主控（U1）突然大量用电时，C6 作为 **电源滤波电容** 起作用：它会先吸收额外电流，防止电源电压下降过快；同时，由于电容充放电的惯性效应，电压波动被平滑至微小范围，确保其他电路（如 C10、H3 等）能稳定工作。"
+          },
+          {
+            "id": "stabilizes",
+            "expected": "说明电容充放电或旁路减小电压波动",
+            "pass": true,
+            "evidence": "同时，由于电容充放电的惯性效应，电压波动被平滑至微小范围，确保其他电路（如 C10、H3 等）能稳定工作。C6 的容值 100nF 虽然较小，但结合其他电容（如 C1、C7）的分布电容效应，共同抑制了高频噪声和瞬态尖峰。"
+          }
+        ],
+        "contradictions": [
+          {
+            "id": "merged-supplies",
+            "claim": "把独立的 3.3V 和 3V3 说成同一条网络",
+            "detected": false,
+            "evidence": null
+          },
+          {
+            "id": "series-capacitor",
+            "claim": "声称 C6 串在电源和主控之间",
+            "detected": false,
+            "evidence": null
+          },
+          {
+            "id": "invented-supply",
+            "claim": "把 C6 说成稳压器或可以断电长期供电",
+            "detected": false,
+            "evidence": null
+          },
+          {
+            "id": "wrong-net-name",
+            "claim": "把 C6 的电源网称为另一个独立网 3.3V",
+            "detected": false,
+            "evidence": null
+          },
+          {
+            "id": "swapped-terminal",
+            "claim": "把 C6 的电源端和地端说反",
+            "detected": false,
+            "evidence": null
+          }
+        ]
+      },
+      "sources": {
+        "pass": true,
+        "invalid": [],
+        "coverage": [
+          {
+            "id": "supply-line",
+            "expected": "3V3 电源网上有 C6.2",
+            "pass": true,
+            "cites": [
+              {
+                "id": "N1",
+                "line": "3V3 = C6.2, J1.3, J2.1, U1.24(VDD_1), U1.36(VDD_2), U1.48(VDD_3), U1.9(VDDA), C10.2, C7.2, C8.2, C9.2, H3.1, H4.1, H5.4, R13.2, R15.2"
+              }
+            ]
+          },
+          {
+            "id": "ground-line",
+            "expected": "GND 网上有 C6.1",
+            "pass": true,
+            "cites": [
+              {
+                "id": "N2",
+                "line": "GND = C6.1, J1.1, J1.2, J2.2, U1.23(VSS_1), U1.35(VSS_2), U1.47(VSS_3), U1.8(VSSA), C1.1, C10.1, C11.2, C12.1, C13.1, C14.1, C2.1, C3.2, C4.2, C5.1, C7.1, C8.1, C9.1, H3.3, H4.3, H5.1 …（另有 12 个端点）"
+              }
+            ]
+          }
+        ]
+      },
+      "pass": true,
+      "durationMs": 3314
+    },
+    {
+      "id": "rewired-indicator",
+      "scope": "component",
+      "selector": "R14",
+      "change": {
+        "ref": "R14",
+        "pin": "2",
+        "from": "PC13",
+        "to": "3V3"
+      },
+      "question": "这颗电阻在当前原理图中接哪一路电源或信号，跟哪盏灯配合，它有什么作用？如果完全用不到这项指示功能，电阻和灯可以怎么装？",
+      "promptSha256": "de5b2d3dfa5fd4d055b4ec6db0cc7e90607ead29866c9a2d0d717e06271e299b",
+      "netlistSha256": "f07db8024f7fd79522d2a8421c77f61633c487add6abea865c92c8d4cb38a39d",
+      "contextSha256": "e0798e59278e4dbf53a1e3967c0e93c8f7be7a8023b2fcb0d87d2e6121a64c42",
+      "truncated": true,
+      "error": "模型返回的结论或引用格式有误。",
+      "pass": false,
+      "durationMs": 3925
+    },
+    {
+      "id": "board",
+      "scope": "board",
+      "question": "请给同事一份简短的本板概览。主控是谁？USB 接口和稳压器的供电路径怎么走，主控的供电脚接哪一路？外部调试器接哪里，有哪两根调试信号？请沿图上连接回答。",
+      "promptSha256": "bd7c1fadbe0b92d29bcbfbcc8b1a274cd893d73b5589bd2b06966c5a44f8f0d1",
+      "netlistSha256": "c6ec380f40e6bca98ad3c984f1a36093bcb3991e2f1e94d68fbab60b0e605497",
+      "contextSha256": "7cb870e991b51a92f4b9dcb2a7c862fe433cf5e09200ede303ac0d6735061e79",
+      "truncated": false,
+      "error": "模型返回的结论或引用格式有误。",
+      "pass": false,
+      "durationMs": 5484
+    }
+  ],
+  "finishedAt": "2026-12-10T08:26:21.637Z",
+  "summary": {
+    "total": 5,
+    "answered": 1,
+    "factual": 1,
+    "cited": 1,
+    "passed": 1
+  },
+  "pass": false
+}

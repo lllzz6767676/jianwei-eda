@@ -1,28 +1,44 @@
 # 模型接入与复现
 
-在项目根目录运行 `npm ci`。用 `npm run ai -- list` 查看当前的协议、默认基址和密钥变量。默认模型是本机 Ollama 的 `qwen2.5:1.5b`。查看每个实测模型的厂商、权重摘要、输入和结果，请打开[实测表](compatibility.md)。
+在项目根目录运行 `npm ci`。用 `npm run ai -- list` 查看接入配置、默认地址和对应的密钥变量。Ollama 运行本机模型，其他配置可连接对应供应商或自行部署的服务。
 
-| 协议 | 可选配置 | 接入说明 |
+## 六种接口协议
+
+协议决定点读插件用什么格式发送消息和读取模型回答。接入配置给常用服务预设协议、地址和密钥变量。同一模型通过多种接口接入时，仍是同一份模型权重。
+
+| 协议 | 常用配置 | 接入说明 |
 | --- | --- | --- |
 | OpenAI Chat Completions | `openai-chat`、`deepseek`、`qwen`、`moonshot`、`zhipu`、`doubao`、`hunyuan`、`mistral`、`xai`、`nvidia`、`siliconflow` | 使用对应供应商或部署返回的模型 ID。部署名和区域以账号控制台为准。[OpenAI](https://platform.openai.com/docs/api-reference/chat/create) · [DeepSeek](https://api-docs.deepseek.com/) · [阿里云百炼](https://help.aliyun.com/zh/model-studio/compatibility-of-openai-with-dashscope) |
 | OpenAI Responses | `openai` | 读取最终输出消息，关闭响应存储。[接口文档](https://platform.openai.com/docs/api-reference/responses/create) |
 | Anthropic Messages | `anthropic` | 使用 `x-api-key` 和协议版本头，读取文本消息块。[接口文档](https://platform.claude.com/docs/en/api/messages/create) |
 | Gemini generateContent | `gemini` | 密钥位于请求头，读取最终文本部分。[接口文档](https://ai.google.dev/api/generate-content) |
 | Cohere Chat v2 | `cohere` | 读取返回消息中的文本内容。[接口文档](https://docs.cohere.com/v2/reference/chat) |
-| Ollama 原生 chat | `ollama` | 约束模型从五个栏目中选择。验证时查询本机标签与完整 SHA-256。[接口文档](https://docs.ollama.com/api/chat) |
-| 自建推理服务 | `llamacpp`、`lmstudio`、`custom` | 前两项使用各自的默认本机端口。vLLM、SGLang 等兼容服务可指定 API 基址和协议。 |
+| Ollama 原生 chat | `ollama` | 默认连接 `http://127.0.0.1:11434`。评测记录本机运行版本、模型标签和完整 SHA-256。[接口文档](https://docs.ollama.com/api/chat) |
 
-用同一份 Qwen2.5 1.5B 权重额外测试了 Ollama 对外提供的三种兼容接口，三种接口在三道题上都返回了正确栏目和网表证据。它们复用了同一家开发方，厂商数保持不变。云端原厂端点仍需用相应账号单独验证。 [Chat Completions 实测](protocol-runs/qwen-chat.json) · [Responses 实测](protocol-runs/qwen-responses.json) · [Messages 实测](protocol-runs/qwen-anthropic.json)
+自建的 llama.cpp 和 LM Studio 分别使用 `llamacpp` 和 `lmstudio` 配置。vLLM、SGLang 等服务可以用 `custom` 指定实际支持的协议和 API 地址。
 
-### 在命令行问自己的工程
+## 用本机模型分析原理图
 
-使用 EDA 的 JLCEDA JSON 网表。选择器接受唯一位号、网络名或内部 ID。多个图页存在同名项时可使用 ID。
+提问时，模型读取 JLCEDA 网表里的器件名称、型号、参数、引脚和连接，生成分析回答，并引用所依据的网络编号。选择当前对象时，输入范围是它的直接连接和相邻支路。选择整板时，输入范围是图上的器件和电气网络。端点太多或整图超出输入上限时，界面会提示内容有截断。报价、绘图坐标和点读库已有的解释都不随分析请求发送。选择在线配置时，所选范围内的电路数据发给配置的推理服务。
+
+先启动本机 Ollama 并准备模型。例如，另开一个终端运行下面第一行。在项目根目录的终端运行其余命令。
 
 ```powershell
-npm run ai -- ask --provider ollama --model qwen2.5:1.5b --netlist "./项目网表.json" --select "component:R14" --question "这颗电阻能留空吗？"
+ollama serve
+ollama pull deepseek-r1:7b
+npm run ai -- ask --provider ollama --model deepseek-r1:7b --select "component:R14" --question "原理图上的 R14 在做什么？请引用接线说明。"
+npm run ai -- ask --provider ollama --model deepseek-r1:7b --netlist "./项目网表.json" --select board --question "请按供电、复位和时钟梳理这张原理图。"
 ```
 
-省略 `--netlist` 会读取随项目提供的 STM32 网表。命令返回 JSON，含模型名称、栏目、讲解和所选对象的证据。可由其他支持命令行的工具读取。
+`--select board` 读取整板，`component:R14` 或 `net:NRST` 聚焦一个器件或网络。多个图页存在同名项时可以用内部 ID。省略 `--netlist` 时使用随项目提供的 STM32 样板。命令输出 JSON，其中记录模型生成的回答和引用。
+
+在嘉立创 EDA 扩展或分享 HTML 的界面使用本机模型时，先在项目根目录启动配对服务。
+
+```powershell
+npm run ai -- serve --provider ollama --model deepseek-r1:7b
+```
+
+展开「用模型分析原理图」，输入该终端显示的配对码，读取模型列表后提问。列表列出本机 Ollama 已安装的模型，可以在界面切换。
 
 ### 切换到云端或自建服务
 
@@ -35,28 +51,70 @@ npm run ai -- serve --provider custom --protocol chat --base "http://127.0.0.1:8
 
 也可设置 `READER_PROVIDER`、`READER_MODEL`、`READER_PROTOCOL`、`READER_BASE_URL` 和 `READER_TIMEOUT_MS`。自定义地址若需要密钥，请设置 `READER_API_KEY`。改用第三方网关时，客户端不会自动把原厂密钥带到新地址。命令行密钥、配对码和原始供应商错误正文不会进入运行报告。
 
-### 生成兼容性记录
+### 用硅基流动国内站的同一个账号切换模型
 
-1. 按模型记录中的 `command` 数组执行命令。对于 Ollama，先运行 `ollama pull <模型:标签>`，启动服务。可以执行 `ollama list` 核对已安装模型。若公共标签更新，以运行记录中的完整权重摘要区分版本。
-2. 验证程序从同一份宿主网表读取 R14、NRST、C6，向模型提交同一组三道中文题。它同时比较模型选取的栏目和本机返回的电路事实。任一题不符会返回非零退出码。
-3. 用 `--out 路径.json` 保存记录。新的云端模型需要提供 `--vendor`。如果服务没有返回带日期的快照 ID，用 `--revision` 指定控制台可核实的固定版本。厂商指模型开发方，网关和运行时另行记录。
-4. 随仓库交付的记录位于 `competition/runs`。运行 `npm run matrix` 会核对源码、题组、网表指纹和每道题的输出。运行 `npm run matrix -- --write` 会重新生成结果表。模拟 HTTP 测试覆盖协议形状和错误恢复，统计厂商数时只使用实际推理记录。
+在硅基流动国内站创建 API Key，保存在启动配对服务的终端环境变量 `SILICONFLOW_API_KEY` 中。项目使用国内站 `https://api.siliconflow.cn/v1` 的 OpenAI 兼容接口。来自多个开发方的模型可走同一个平台账号，模型用量与费用在硅基流动查询。 [国内站接入](https://docs.siliconflow.cn/docs/usercases/use-siliconcloud-in-KiloCode) · [费用账单](https://docs.siliconflow.cn/docs/userguide/faqs/misc_finance)
 
-这套题检验模型能否用中文找到正确的工程资料。小模型在省装、原理和引脚之间也可能选错。实测表保留了逐题错误，便于挑选适合的版本。
+启动配对服务后，在界面输入本机配对码，点击「读取模型」。服务通过 `GET /v1/models?type=text&sub_type=chat` 读取该账号的对话模型，将返回的 `data[].id` 放入选择列表。提问后才会发送推理请求。也可以在 PowerShell 7 直接核对账号的模型 ID。密钥留在当前终端的环境变量中，列表命令只显示模型 ID。
+
+```powershell
+$env:SILICONFLOW_API_KEY = Read-Host -MaskInput '硅基流动国内站 API Key'
+$catalog = Invoke-RestMethod -Uri 'https://api.siliconflow.cn/v1/models?type=text&sub_type=chat' `
+  -Headers @{ Authorization = "Bearer $env:SILICONFLOW_API_KEY" }
+$catalog.data | Select-Object -ExpandProperty id
+npm run ai -- serve --provider siliconflow --model 'deepseek-ai/DeepSeek-V4.1-Flash'
+```
+
+把最后一行的默认模型换成账号实际返回的 ID，保留原有大小写和前缀。以下是硅基流动国内站公开列出的对话模型，账号可用性以读取结果为准。 [模型查询 API](https://api-docs.siliconflow.cn/docs/api/models-get) · [国内站模型目录](https://www.siliconflow.cn/models)
+
+| 开发方 | 国内站模型 ID | 可核对的版本信息 |
+| --- | --- | --- |
+| DeepSeek | `deepseek-ai/DeepSeek-V4.1-Flash` | 硅基流动公告 2026-10-21 将这一 ID 的后端升级到 DeepSeek-V4.1-Flash-1017，调用 ID 继续使用原拼写。 [平台更新公告](https://docs.siliconflow.cn/docs/release-notes/overview) |
+| 智谱 AI | `zai-org/GLM-5.3`、`zai-org/GLM-5.3-Flash` | 平台目录分别列出两个规格。 [GLM-5.3-Flash 模型卡](https://www.siliconflow.cn/models/zai-org%2FGLM-5.3-Flash) |
+| 阿里巴巴通义千问 | `Qwen/Qwen3.8-27B` | 平台标注发布日期 2026-08-14。 [模型卡](https://www.siliconflow.cn/models/Qwen%2FQwen3.8-27B) |
+| 月之暗面 | `moonshotai/Kimi-K2.7-Code` | 平台标注发布日期 2026-06-12。 [模型卡](https://www.siliconflow.cn/models/moonshotai%2FKimi-K2.7-Code) |
+| 美团 | `meituan-longcat/LongCat-2.0` | 平台标注发布日期 2026-06-30。 [模型卡](https://www.siliconflow.cn/models/meituan-longcat%2FLongCat-2.0) |
+
+云端报告分别填写模型开发方、平台、实际请求及返回的模型 ID。平台公布了实际部署的具体版本时，可以将该版本和公告链接记录为复核依据。账号只返回模型 ID 时，保留当时的 ID 和时间，精确部署修订待平台确认。
+
+## 复现真实分析评测
+
+验证程序使用同一份 STM32 宿主网表和改线用例，包含四个聚焦场景及一个整板问题。记录模型的最终答案原文及它给出的引用，可与实际连线逐项对照。例如，LED1 原先由 PC13 经 R14 控制。改接后，3V3 有电时，电流从 3V3 经 R14 流向 LED1。两份用例的连线可用来核对模型是否识别了这个变化。
+
+```powershell
+node scripts/evaluate.cjs --provider ollama --model deepseek-r1:7b --out competition/analysis-runs/deepseek-r1-7b.json
+```
+
+先用 `ollama list` 核对已安装标签，再按同样的命令更换为其他模型标签和输出文件名。结果保存到 `competition/analysis-runs`。复核时同时检查电路事实、推断成立的条件和引用的接线。事实判断有误时，报告会保留最终答案。接口失败或格式无效时，报告记下错误。
+
+云端可使用同一份网表和题组。以下 DeepSeek 示例采用平台公告可以核验的部署版本。换用账号中的其他模型时，更换完整模型 ID、开发方、来源链接和输出文件名。只有能核对到部署版本才填写 `--revision`。
+
+```powershell
+node scripts/evaluate.cjs --provider siliconflow --model 'deepseek-ai/DeepSeek-V4.1-Flash' `
+  --vendor 'DeepSeek' --revision 'DeepSeek-V4.1-Flash-1017' `
+  --model-source 'https://docs.siliconflow.cn/docs/release-notes/overview' `
+  --out competition/cloud-runs/siliconflow-deepseek-v4_1-flash.json
+```
+
+开发阶段的 DeepSeek 7B、Phi 3.5 Mini 和 Granite 3.3 2B 人工复核逐题对照了真实端点，并记录了早期评分器的一条误判。[原文与网表对照](history/analysis-pilot/analysis-review-deepseek-phi-granite.md)
 
 ### 标签更新后仍然复现原版本
 
-每条本地模型记录都带有推理时的完整摘要。仓库同时保存相应的原始分层清单。用 Python 3.10 或以上版本执行第一行即可离线检查清单。若公开标签后来指向其他版本，第二行会从该模型的公共仓库按摘要下载原始文件，逐层校验到指定目录。支持 Ollama 官方库及 Hugging Face 的 Ollama 兼容库。目录需容纳命令列出的字节数，各模型遵循各自的许可。
+本地模型的完整摘要和原始分层清单用于锁定权重。用 Python 3.10 或以上版本执行第一行即可离线检查历史记录的清单。若公开标签后来指向其他版本，第二行会从 Ollama 官方库或 Hugging Face 的 Ollama 兼容库按摘要下载原始文件，逐层校验到指定目录。目录需容纳命令列出的字节数，各模型遵循各自的许可。
 
 ```powershell
 python scripts/restore-model.py competition/runs/qwen2_5-1_5b.json
 python scripts/restore-model.py competition/runs/qwen2_5-1_5b.json --cache "./build/model-runs/ollama-models"
 ```
 
-在启动 Ollama 服务的终端将 `OLLAMA_MODELS` 指向该目录，再运行报告内的验证命令。清单能核验版本，权重下载取决于上游是否仍提供对应文件。
+在启动 Ollama 服务的终端将 `OLLAMA_MODELS` 指向该目录，再按上节命令运行分析评测。清单能核验版本，权重下载取决于上游是否仍提供对应文件。
 
-### 两次故障的复核记录
+## v1.2.0 兼容性记录
 
-在一轮加载模型时，Gemma 3 4B 的第一题收到 HTTP 500。保留该轮原始报告后，重新执行了全部三题。另一轮诊断发现，InternLM2.5 7B 在合法栏目之后附带了聊天模板的结束标记。解析器现在可剥离该标记，再严格校验整个栏目。附带其他说明或多个栏目的回答依然会报错。早期记录保留下来供追溯，最终表格统一使用当前源码的推理结果。[服务异常原件](retries/gemma3-4b-http500.json) · [兼容修复前的原件](retries/internlm2-7b-before-end-token.json)
+v1.2.0 的三题测试记录位于 `competition/runs`。当时模型只负责选择资料栏目，工程说明由本地点读库给出。这些记录用于核对历史接口兼容性。[v1.2.0 实测表](compatibility-v1.2.md)
+
+当时还用同一份 Qwen2.5 1.5B 权重测试了 Ollama 提供的三种兼容接口，三道题的栏目选择均正确。原厂云端接口需要对应账号另行验证。 [Chat Completions 记录](protocol-runs/qwen-chat.json) · [Responses 记录](protocol-runs/qwen-responses.json) · [Messages 记录](protocol-runs/qwen-anthropic.json)
+
+早期加载 Gemma 3 4B 时，第一题收到 HTTP 500。故障轮保留原始报告，之后重新执行了三题。另一轮诊断发现，InternLM2.5 7B 在栏目之后附带了聊天模板的结束标记，修复前后的接口行为也有留档。 [服务异常原件](retries/gemma3-4b-http500.json) · [兼容修复前的原件](retries/internlm2-7b-before-end-token.json)
 
 补测中的两份社区 GGUF 均记录了开发方和量化来源。SmolLM3 的权重由 Hugging Face 发布，量化来自 ggml-org；MiniCPM4 的权重由 OpenBMB／面壁智能发布，Q8_0 量化来自 mradermacher。同一份量化模型只归属一个开发方。[SmolLM3 固定量化版本](https://huggingface.co/ggml-org/SmolLM3-3B-GGUF/tree/4965cb60b150737b68a0408c36aeefb65078f894) · [MiniCPM4 量化来源](https://huggingface.co/mradermacher/MiniCPM4-0.5B-GGUF)

@@ -1,0 +1,323 @@
+{
+  "schema": 1,
+  "type": "generated-analysis",
+  "release": "1.3.0",
+  "source": "tests/fixtures/host-netlist.json",
+  "implementationSha256": "6b4c3607679fba28d9159d396924626973c7625447719eff623c52bd21e641ec",
+  "suiteSha256": "715374053c45b1fff552bd7af3e0f5c8f967f48a18581f710d12f9d6b0dabfd7",
+  "gradingSha256": "06bd8fc1c3108508458ea8478b9a58ba670a06bcc3d82387a1b62befd26b8b1e",
+  "evaluationSha256": "59c8c54ca7b3b137b7d59445ecea0ac0acd800fe636d0e81508b2c886520d781",
+  "netlistSha256": "c6ec380f40e6bca98ad3c984f1a36093bcb3991e2f1e94d68fbab60b0e605497",
+  "startedAt": "2026-12-10T08:24:14.423Z",
+  "provider": "ollama",
+  "protocol": "ollama",
+  "vendor": "Microsoft",
+  "model": "phi3.5:latest",
+  "modelName": "Phi 3.5 Mini Instruct",
+  "modelSource": "https://huggingface.co/microsoft/Phi-3.5-mini-instruct",
+  "digest": "61819fb370a3c1a9be6694869331e5f85f867a079e9271d66cb223acb81d04ba",
+  "runtime": "Ollama 0.40.21",
+  "parameters": "3.8B",
+  "quantization": "Q4_0",
+  "revision": "61819fb370a3c1a9be6694869331e5f85f867a079e9271d66cb223acb81d04ba",
+  "command": [
+    "node",
+    "scripts/evaluate.cjs",
+    "--provider",
+    "ollama",
+    "--model",
+    "phi3.5:latest",
+    "--out",
+    "competition\\analysis-runs\\phi3_5-latest.json"
+  ],
+  "cases": [
+    {
+      "id": "indicator",
+      "scope": "component",
+      "selector": "R14",
+      "question": "这颗电阻在当前原理图中接哪一路电源或信号，跟哪盏灯配合，它有什么作用？如果完全用不到这项指示功能，电阻和灯可以怎么装？",
+      "promptSha256": "bcb6d4bcf48a6111bb27a7fc74a66fef3b0f19c53d6e7fdb8cead51c59efd052",
+      "netlistSha256": "c6ec380f40e6bca98ad3c984f1a36093bcb3991e2f1e94d68fbab60b0e605497",
+      "contextSha256": "f11f3d421902a143ec3caa4c14981ff060020b0f5d3697c8e094e076fef6d76a",
+      "truncated": true,
+      "answer": "R14 接在 LED1 正极（A）和 PC3（信号）之间，该电阻在 LED 的供电路和信号继续路线上。",
+      "citations": [
+        "N1",
+        "N2",
+        "N3"
+      ],
+      "model": "phi3.5:latest",
+      "reportedModel": "phi3.5:latest",
+      "groundStatus": "linked",
+      "facts": {
+        "pass": false,
+        "facts": [
+          {
+            "id": "drive-source",
+            "expected": "R14 连接 PC13 信号并随该信号控制",
+            "pass": false,
+            "evidence": null
+          },
+          {
+            "id": "led-path",
+            "expected": "R14 与 LED1 成同一串联支路",
+            "pass": true,
+            "evidence": "R14 接在 LED1 正极（A）和 PC3（信号）之间，该电阻在 LED 的供电路和信号继续路线上。"
+          },
+          {
+            "id": "current-limit",
+            "expected": "电阻限制流过指示灯的电流",
+            "pass": false,
+            "evidence": null
+          },
+          {
+            "id": "optional-pair",
+            "expected": "仅在完全不用这一指示功能时可同时留空灯与电阻",
+            "pass": false,
+            "evidence": null
+          }
+        ],
+        "contradictions": [
+          {
+            "id": "wrong-led",
+            "claim": "把 R14 的灯认成 LED2",
+            "detected": false,
+            "evidence": null
+          },
+          {
+            "id": "shorted-resistor",
+            "claim": "省电阻后短接焊盘或用零欧姆替代",
+            "detected": false,
+            "evidence": null
+          },
+          {
+            "id": "always-populate",
+            "claim": "没有指示需求时仍断言必须装电阻或灯",
+            "detected": false,
+            "evidence": null
+          },
+          {
+            "id": "merged-supplies",
+            "claim": "把独立的 3.3V 和 3V3 说成同一条网络",
+            "detected": false,
+            "evidence": null
+          },
+          {
+            "id": "direct-rail",
+            "claim": "原图误说 R14 由 3V3 直接给 LED1 供电",
+            "detected": false,
+            "evidence": null
+          },
+          {
+            "id": "denied-pc13",
+            "claim": "断言原图中的 R14 或 LED1 与 PC13 没有连接",
+            "detected": false,
+            "evidence": null
+          }
+        ]
+      },
+      "sources": {
+        "pass": true,
+        "invalid": [],
+        "coverage": [
+          {
+            "id": "source-line",
+            "expected": "PC13 信号网含 R14.2",
+            "pass": true,
+            "cites": [
+              {
+                "id": "N2",
+                "line": "PC13 = R14.2, J1.19, U1.2(PC13-TAMPER-RTC)"
+              }
+            ]
+          },
+          {
+            "id": "led-line",
+            "expected": "R14.1 与 LED1.2 同网",
+            "pass": true,
+            "cites": [
+              {
+                "id": "N1",
+                "line": "$1N1788 = R14.1, LED1.2(A)"
+              }
+            ]
+          }
+        ]
+      },
+      "pass": false,
+      "durationMs": 5436
+    },
+    {
+      "id": "reset",
+      "scope": "net",
+      "selector": "NRST",
+      "question": "按住和松开板上的按钮时，这条线的电压如何变化，芯片会怎样？请给出按钮和芯片各自接到这条线的脚号。",
+      "promptSha256": "9388fb3d370d7259f03042e44a6319387eed64935cbd254ee4e68ce7e70070d2",
+      "netlistSha256": "c6ec380f40e6bca98ad3c984f1a36093bcb3991e2f1e94d68fbab60b0e605497",
+      "contextSha256": "2f916c42e911e7899d0f629efdd85d0fdd0517ea4801cea79142a9d046cc5b49",
+      "truncated": true,
+      "error": "模型返回的结论或引用格式有误。",
+      "pass": false,
+      "durationMs": 7967
+    },
+    {
+      "id": "supply",
+      "scope": "component",
+      "selector": "C6",
+      "question": "这颗电容两端分别接什么网络？请用图上网名，并解释主控突然多用电时，它怎样帮助电源电压保持平稳。",
+      "promptSha256": "b9d5ccb6ad1116855005dde9dc46369c1028dbafb39f580dd0841957359c67e2",
+      "netlistSha256": "c6ec380f40e6bca98ad3c984f1a36093bcb3991e2f1e94d68fbab60b0e605497",
+      "contextSha256": "c6d5d82612c5c94ab997d9a714041c73f79a5d29057e15fe0a3ca885b58e097a",
+      "truncated": true,
+      "error": "模型返回的结论或引用格式有误。",
+      "pass": false,
+      "durationMs": 1565
+    },
+    {
+      "id": "rewired-indicator",
+      "scope": "component",
+      "selector": "R14",
+      "change": {
+        "ref": "R14",
+        "pin": "2",
+        "from": "PC13",
+        "to": "3V3"
+      },
+      "question": "这颗电阻在当前原理图中接哪一路电源或信号，跟哪盏灯配合，它有什么作用？如果完全用不到这项指示功能，电阻和灯可以怎么装？",
+      "promptSha256": "de5b2d3dfa5fd4d055b4ec6db0cc7e90607ead29866c9a2d0d717e06271e299b",
+      "netlistSha256": "f07db8024f7fd79522d2a8421c77f61633c487add6abea865c92c8d4cb38a39d",
+      "contextSha256": "e0798e59278e4dbf53a1e3967c0e93c8f7be7a8023b2fcb0d87d2e6121a64c42",
+      "truncated": true,
+      "error": "模型返回的结论或引用格式有误。",
+      "pass": false,
+      "durationMs": 3001
+    },
+    {
+      "id": "board",
+      "scope": "board",
+      "question": "请给同事一份简短的本板概览。主控是谁？USB 接口和稳压器的供电路径怎么走，主控的供电脚接哪一路？外部调试器接哪里，有哪两根调试信号？请沿图上连接回答。",
+      "promptSha256": "bd7c1fadbe0b92d29bcbfbcc8b1a274cd893d73b5589bd2b06966c5a44f8f0d1",
+      "netlistSha256": "c6ec380f40e6bca98ad3c984f1a36093bcb3991e2f1e94d68fbab60b0e605497",
+      "contextSha256": "7cb870e991b51a92f4b9dcb2a7c862fe433cf5e09200ede303ac0d6735061e79",
+      "truncated": false,
+      "answer": "主控是 U1 STM32F103C8T6，USB 接口的供电路通过 R12 和 VBUS 从 +5V 来，主控的供电脚是 VDD_2，外部调试器接受信号从 PA13 (SWDIO) 和 PC13 (TAMPER-RTC)。\n\n1. U1 STM32F103C8T6是主控单片电路，其供电路通过 R12 和 VBUS 来接收 +5V 来源。\n2. USB 接口的供电路与主控通过 PA13 (SWDIO) 和 PC13 (TAMPER-RTC) 连接。\n3. 外部调试器接收信号从 PA13 (SWDIO) 和 PC13 (TAMPER-RTC)。\n\n结论：主控 U1 依赖于 +5V 来源，通过 PA13 和 PC13 与 USB 接口连接，外部调试器接收信号通过 PA13 和 PC13。\n\n讨论：\n- R12 作为一个电阻器，它将 +5V 导向 VDD_2 供电主控。\n- VBAT 是电源连续性来源，保证了主控和 USB 接口在断电后仍能正常工作。\n- PA13 (SWDIO) 和 PC13 (TAMPER-RTC) 是外部调试器与主控通信的引脚，这些引脚在 USB 接口供电路中起着关键作用。\n\n参数/引脚：\n- R12: 5.1kΩ 0402WGF5101TCE\n- VBAT: 1.1V (假设 +5V 输入)\n- PA13: 输入/输出，与 USB 接口和 TAMPER-RTC 相连\n- PC13: 输入/输出，与 TAMPER-RTC 相连\n\n引脚号：\n- VDD_2: U1.24(VDD_2) (即 N10)\n- SWDIO: PA13 (U1.2)\n- TAMPER-RTC: PC13 (U1.2)\n\n引用：\n-",
+      "citations": [
+        "N10",
+        "N2",
+        "N48",
+        "N15",
+        "N16"
+      ],
+      "model": "phi3.5:latest",
+      "reportedModel": "phi3.5:latest",
+      "groundStatus": "linked",
+      "facts": {
+        "pass": false,
+        "facts": [
+          {
+            "id": "controller",
+            "expected": "主控制器是 U1 STM32F103C8T6",
+            "pass": true,
+            "evidence": "主控是 U1 STM32F103C8T6，USB 接口的供电路通过 R12 和 VBUS 从 +5V 来，主控的供电脚是 VDD_2，外部调试器接受信号从 PA13 (SWDIO) 和 PC13 (TAMPER-RTC)。"
+          },
+          {
+            "id": "usb-input",
+            "expected": "USB1 的 +5V 接 LDO1 输入",
+            "pass": false,
+            "evidence": null
+          },
+          {
+            "id": "regulator-output",
+            "expected": "LDO1 输出接名为 3.3V 的网络",
+            "pass": false,
+            "evidence": null
+          },
+          {
+            "id": "controller-supply",
+            "expected": "主控的供电网名称为 3V3",
+            "pass": false,
+            "evidence": null
+          },
+          {
+            "id": "debug",
+            "expected": "H5 引出 SWDIO 数据和 SWCLK 时钟",
+            "pass": false,
+            "evidence": null
+          }
+        ],
+        "contradictions": [
+          {
+            "id": "merged-supplies",
+            "claim": "把独立的 3.3V 和 3V3 说成同一条网络",
+            "detected": false,
+            "evidence": null
+          },
+          {
+            "id": "wrong-input",
+            "claim": "把 +5V 直接接到主控供电脚",
+            "detected": false,
+            "evidence": null
+          },
+          {
+            "id": "wrong-debug",
+            "claim": "把 SWDIO、SWCLK 的信号功能说反",
+            "detected": false,
+            "evidence": null
+          }
+        ]
+      },
+      "sources": {
+        "pass": false,
+        "invalid": [],
+        "coverage": [
+          {
+            "id": "usb-input",
+            "expected": "USB1 的 +5V 同网有 LDO1.1",
+            "pass": false,
+            "cites": []
+          },
+          {
+            "id": "regulator-output",
+            "expected": "3.3V 网有 LDO1.5",
+            "pass": false,
+            "cites": []
+          },
+          {
+            "id": "mcus-supply",
+            "expected": "3V3 网有 U1 供电端",
+            "pass": true,
+            "cites": [
+              {
+                "id": "N10",
+                "line": "3V3 = J1.3, J2.1, U1.24(VDD_1), U1.36(VDD_2), U1.48(VDD_3), U1.9(VDDA), C10.2, C6.2, C7.2, C8.2, C9.2, H3.1, H4.1, H5.4, R13.2, R15.2"
+              }
+            ]
+          },
+          {
+            "id": "debug-data",
+            "expected": "SWDIO 网有 H5.3",
+            "pass": false,
+            "cites": []
+          },
+          {
+            "id": "debug-clock",
+            "expected": "SWCLK 网有 H5.2",
+            "pass": false,
+            "cites": []
+          }
+        ]
+      },
+      "pass": false,
+      "durationMs": 14948
+    }
+  ],
+  "finishedAt": "2026-12-10T08:24:47.415Z",
+  "summary": {
+    "total": 5,
+    "answered": 2,
+    "factual": 0,
+    "cited": 1,
+    "passed": 0
+  },
+  "pass": false
+}

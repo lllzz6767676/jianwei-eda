@@ -4,13 +4,13 @@
 
 **工具生态赛道 · #嘉立创EDA AI生态热身赛**
 
-v1.2.0 用同一份 STM32 网表向 19 家开发方的 24 个模型版本提出相同的三道中文题。17 家各有一个版本答对全部三题。每个版本均附原始回答栏目、网表证据、权重摘要和复跑命令。
+v1.3.0 可以让两个模型独立分析同一份真实接线。提问范围可选当前元件、网络或整板。每份回答分别显示模型自己的解释，以及可以回到网表核对的引脚。跨厂商评测还会改动一根线，检查模型能否跟随设计变化。
 
-[打开可转发的离线 HTML](build/dist/STM32-原理图点读.html) · [安装 EDA 扩展](build/dist/schematic-reader_v1.2.0.eext) · [观看中文演示](competition/原理图点读-演示.mp4) · [模型实测记录](competition/compatibility.md) · [目标验收表](competition/acceptance.md)
+[打开可转发的离线 HTML](build/dist/STM32-原理图点读.html) · [安装 EDA 扩展](build/dist/schematic-reader_v1.3.0.eext) · [模型实测记录](competition/compatibility.md) · [目标验收表](competition/acceptance.md) · [演示与版本](competition/video.md)
 
 ## 安装与点读
 
-1. 在嘉立创 EDA 专业版中，选择 **高级 → 扩展管理器 → 导入**，导入上方 v1.2.0 的 `.eext`，并在「已安装」确认已启用。
+1. 在嘉立创 EDA 专业版中，选择 **高级 → 扩展管理器 → 导入**，导入上方 v1.3.0 的 `.eext`，并在「已安装」确认已启用。
 2. 选择 **文件 → 打开工程**，打开 [STM32 文件夹工程](sample/cli-converted/stm32/stm32.eprj3)。保留 `stm32` 文件夹中的配套文件，然后在工程树双击原理图图页 **P1**。 [第三方原始工程](upstream/Hardware/ProPrj_stm32_2025-12-13.epro)
 3. 在原理图顶部菜单或 **高级 → 原理图点读** 中选择 **开启点读**。单击 R13 或 R14 的本体或位号，再单击 NRST 或 PA13/SWDIO 标签。入门模式可展开「对照图上的接线」查看说明用到的引脚。工程师模式可展开「连接依据」或「完整端点」。
 4. 可随时切换 **工程师、入门、双版同显**。切换后保留当前对象，扩展会保存阅读偏好。用窗口关闭按钮或扩展菜单 **关闭点读** 结束监听。
@@ -21,25 +21,24 @@ v1.2.0 用同一份 STM32 网表向 19 家开发方的 24 个模型版本提出�
 
 价格显示在扩展界面中，紧跟位号和型号或参数。已实测的 V4.1.128 使用可拖动的 EDA 扩展窗口。该版本的公开 SDK 提供按视口定位的窗口，画布上的器件锚点、随缩放移动和图纸以外的临时价格标记缺少可用接口。支持面板接口的版本会优先尝试右侧面板。点读期间仅调用原理图读取接口。 [官方扩展安装](https://prodocs.lceda.cn/cn/api/user-guide/using-extension.html) · [内联窗口 API](https://prodocs.lceda.cn/cn/api/reference/pro-api.sys_iframe.html)
 
-## 用自己的话查当前对象
+## 用两个模型分析同一张图
 
-点读卡、网表解释和离线 HTML 都可以直接使用。Windows 上装好 Node.js 22 或更新版本和 Ollama 后，可双击 [启动本机问答](启动本机问答.cmd)，窗口会显示配对码。首次使用默认的 Qwen 会下载约 1 GB 权重。也可以在项目目录使用下列命令。[Ollama 下载](https://ollama.com/download)
+在 Windows 上安装 Node.js 22 或更高版本，双击 **启动云端问答.cmd**。第一次使用时，在窗口粘贴硅基流动国内站 API 密钥。输入会隐藏，并写入当前 Windows 用户的 `SILICONFLOW_API_KEY`。窗口随后显示供 EDA 和 HTML 使用的临时配对码。[云端启动器](启动云端问答.cmd) · [创建 API 密钥](https://cloud.siliconflow.cn/account/ak)
 
 ```powershell
 npm ci
-ollama pull qwen2.5:1.5b
-npm run ai -- serve --provider ollama --model qwen2.5:1.5b
+npm run ai -- serve --provider siliconflow
 ```
 
-在同一台电脑上打开点读卡，展开 **问当前元件或线路**，填入终端所示配对码和问题。使用 EDA 时，在 **高级 → 扩展管理器 → 已安装 → 原理图点读 → 配置** 勾选 **允许外部交互**。关掉服务后配对码失效。收件人双击 HTML 仍可在离线状态下自主点图。
+在点读卡下展开 **用模型分析原理图**，填配对码，点 **读取模型**。从账户有权使用的对话模型中选主模型及对照模型，选择分析范围，输入问题并点 **开始分析**。两款模型分别收到同样的接线和问题，彼此看不到对方的答案。使用 EDA 时，在 **高级 → 扩展管理器 → 已安装 → 原理图点读 → 配置** 勾选 **允许外部交互**。离线阅读点读卡可直接打开 HTML。
 
-模型只收到问题文字、对象类型和从问题提取的中英术语提示。它选择装配、接线、原理、报价或资料不足这五类中的一类。界面从当前点读卡取出对应原文及证据。问法有歧义时可换一种说法，或直接展开卡上的接线。工程网表、报价单和模型 API 密钥均留在各自的本机进程中。用户主动写进问题的文字会发给所选模型。
+选择云端时，界面会显示目的域名及将发送的接线范围。发送内容包括问题、位号、型号或参数、网名、引脚和由连接计算的支路。报价单由本机读取，API 密钥只作为模型服务的鉴权请求头使用。大图的节选会注明范围。每份回答都能展开所引网络，两份回答下方还会显示共同引用的网络。遇到引用缺失、串联灯与电阻的明显接线冲突或格式错误时，服务至多请同一模型重新分析一次，仍有疑点会在回答前标出。
 
 [云端、自建和本地模型配置](competition/models.md) · [逐模型实测结果与完整记录](competition/compatibility.md)
 
 ## 三个可直接复现的案例
 
-在项目目录运行 `npm ci`，再运行下表中的命令。以下案例读取同一份从真实 EDA 宿主导出的 STM32 网表。可以先离线核对答案，然后使用模型复跑相同的三个问题。
+在项目目录运行 `npm ci`，再运行下表中的命令。这三个离线案例读取从真实 EDA 宿主导出的 STM32 网表。云端评测覆盖相同器件、改线副本和整板概览。
 
 | 场景 | 离线运行命令 | 预期可核验结果 |
 | --- | --- | --- |
@@ -48,11 +47,11 @@ npm run ai -- serve --provider ollama --model qwen2.5:1.5b
 | C6 怎样帮助稳定供电？ | `npm run examples -- supply` | C6 跨接 3V3 与 GND，起旁路作用，接线依据包括 U1 的 9 脚 VDDA。 |
 
 ```powershell
-npm run ai -- verify --provider ollama --model qwen2.5:1.5b --out build/model-runs/qwen.json
+npm run ai -- verify --provider siliconflow --model deepseek-ai/DeepSeek-V4.1-Flash --out competition/cloud-runs/deepseek.json
 npm run matrix
 ```
 
-第一条命令实际调用所选模型三次，并写入问题、模型版本、栏目、回答、源网表证据和逐题结果。第二条命令从当前源码和网表重新核对仓库中随附的所有实测记录。同一厂商的多个版本只计一次。[赛事规则](https://oshwhub.com/activities/ai-hardware-tool-ecosystem)
+第一条命令提出五道题，保存模型原文、引脚引用、版本信息、逐项判定和 API 返回的用量。原图与改线题使用相同问法，只有 R14 的一个引脚从 PC13 改到 3V3。第二条命令从当前源码重建输入、核对记录并按模型开发方去重。云端发布名可能更新，报告保留调用时间及服务实际披露的版本信息。[公开题目](model/analysis-cases.json) · [赛事规则](https://oshwhub.com/activities/ai-hardware-tool-ecosystem)
 
 ## 立创商城报价
 
@@ -99,7 +98,7 @@ npm run examples -- --netlist build/model-runs/eda-live.json
 | 检查 | 结果 |
 | --- | --- |
 | 构建与包校验 | `npm run build` 成功，核对了 `.eext` 的 CRC、清单、面板资源与导出函数。 |
-| 自动测试 | `npm test` 通过 40 项。覆盖网表、改线、装配、模式、报价、六种模型协议的模拟 HTTP 响应、本机配对及异常恢复。模型真机验证另见上方实测记录。 |
+| 自动测试 | `npm test` 覆盖网表、改线、装配、模式、报价、六种模型协议的模拟响应、云端模型发现、配对及异常恢复。真实模型原文另见实测记录。 |
 | v1.1.1 入门讲解 | Edge 预览逐项显示 36 个器件与 51 个网络。嘉立创 EDA V4.1.128 的 P1 图页实测了 C6 放电、NRST 按键重启和 C12 配合 X1 振动的说明。 |
 | v1.1.0 入门讲解 | Edge 预览逐项切换 36 个器件与 51 个网络。嘉立创 EDA V4.1.128 从旧版更新成功，在 P1 图页验证了 R14 与 LED1 的省装条件、SW1 的手动复位、C6 的供电作用以及 J2 的实际引脚。R14 切换双版同显后仍对应同一支路。 |
 | 浏览器预览 | Edge 158.0.4370.61 验证元件讲解、NRST 端点、三种模式、偏好持久化、快速切换和报价单缓存。 |
