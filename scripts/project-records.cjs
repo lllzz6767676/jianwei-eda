@@ -1,21 +1,26 @@
 const { createHash } = require('node:crypto');
 const fs = require('node:fs/promises');
 const path = require('node:path');
-const { loadEvaluationInputs, auditRun } = require('./evaluate.cjs');
+const { auditRun } = require('./evaluate.cjs');
+const { loadCrossProjectConnectivity } = require('./evaluate-history.cjs');
 const { reviewFor } = require('./review.cjs');
 const reviews = require('../competition/cross-project-connectivity-review.json');
 const folder = path.resolve(__dirname, '../competition/cross-project-connectivity-runs');
 const hash = text => createHash('sha256').update(text).digest('hex');
 
 async function projectRecords(text, index) {
-  const inputs = await loadEvaluationInputs();
+  const inputs = await loadCrossProjectConnectivity();
   const hashes = new Set([hash(text.replaceAll('\r\n', '\n')), hash(JSON.stringify(JSON.parse(text)) + '\n')]);
   const matches = inputs.scenarios.filter(s => hashes.has(s.netlistSha256));
   if (!matches.length) throw new Error('当前网表没有匹配的已核验实测记录。去掉 --with-reports 可直接导出。');
-  const results = matches.map(({ scenario }) => {
+  const results = matches.map(({ scenario, netlistSha256 }) => {
     const part = scenario.scope === 'component' && index.componentFor('', scenario.selector);
     const net = scenario.scope === 'net' && index.netFor({ name: scenario.selector });
-    return { key: part ? 'component:' + part.id : net ? 'net:' + net.id : 'board', question: scenario.question, answers: [] };
+    return {
+      key: part ? 'component:' + part.id : net ? 'net:' + net.id : 'board', question: scenario.question, answers: [],
+      provenance: { release: inputs.release, round: inputs.round, commit: inputs.commit, implementationSha256: inputs.implementationSha256,
+        netlistSha256 },
+    };
   });
   for (const file of (await fs.readdir(folder)).filter(n => n.endsWith('.json')).sort()) {
     const run = JSON.parse(await fs.readFile(path.join(folder, file), 'utf8'));

@@ -1,0 +1,361 @@
+{
+  "schema": 1,
+  "type": "evidence-assisted-analysis",
+  "manifest": {
+    "release": "1.4.0",
+    "promptCommit": "a1660fe7a2b97fb3a57155560a9443f4cd510635",
+    "evidenceCommit": "e5a5ea224c7ed7e416acf34483a965e2686647e7",
+    "source": {
+      "project": "status-indicator",
+      "source": "examples/status-indicator.netlist.json",
+      "netlistSha256": "8d732099bb877a1aac17d03db595445f6fbaad44a126ee75ba0e644f8b4f8659"
+    },
+    "implementationSha256": "14015d1b90bb180881f212c48336ba26dba785a602e1980b4af737fdcbda9e37",
+    "suiteSha256": "44ac5dcb7a45d51aa68cd816d7753c4d960006bf2a6818d957ff6d889223d56c",
+    "gradingSha256": "30ed44358335a44a750f51b9d792593c070eb651f3bbe1f06270b6f17902c87d",
+    "dependencies": [
+      {
+        "file": "model/cloud-models.json",
+        "sha256": "d9d648dd8c97d17946e1160386f55f71e5870012474f6a92227f681bf31c9b47"
+      },
+      {
+        "file": "model/providers.cjs",
+        "sha256": "d1876383d4808e410112400dec76ce00b6c8adffec9f3213605093927ad42d32"
+      },
+      {
+        "file": "src/answer-evidence.ts",
+        "sha256": "14dc4ece9a149a170a4904325224ef773b8b453b7223118d485ecc2a4495fd43"
+      },
+      {
+        "file": "src/explanations.ts",
+        "sha256": "4183bf6bb4b05b267b3bb21dc9cd8d82b90d154c0995df7a5a8aefbc16b4ab07"
+      }
+    ],
+    "runnerSha256": "bdc73c7664bc6968d9d71e8ae66216801758159638ded2bc89f911386b1d4d41"
+  },
+  "manifestSha256": "e1625d5a5c178f49340faaf9b1de5afec5853b64322476dbf728a19e6564eca3",
+  "provider": "siliconflow",
+  "serviceBase": "https://api.siliconflow.cn/v1",
+  "protocol": "chat",
+  "parameters": {
+    "stream": false,
+    "max_tokens": 4096,
+    "temperature": 0,
+    "enable_thinking": false,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "vendor": "Alibaba",
+  "model": "Qwen/Qwen3.8-27B",
+  "modelSource": "https://www.siliconflow.cn/models/Qwen%2FQwen3.8-27B",
+  "startedAt": "2026-12-10T10:41:04.803Z",
+  "weights": "not-provided",
+  "command": [
+    "node",
+    "scripts/evidence-trial.cjs",
+    "--model",
+    "Qwen/Qwen3.8-27B",
+    "--out",
+    "competition/evidence-trial-runs/qwen3_8-27b.json"
+  ],
+  "cases": [
+    {
+      "id": "status-original",
+      "project": "status-indicator",
+      "question": "假设供电正常，U2 的输出是推挽式。R3 的两端各接到哪一路？D3 在什么条件下亮，R3 起什么作用？如果不需要这项指示，怎样省装？如果只装 D3，R3 的焊盘留空且不短接，灯会怎样？",
+      "netlistSha256": "8d732099bb877a1aac17d03db595445f6fbaad44a126ee75ba0e644f8b4f8659",
+      "originalContextSha256": "fef2c4fca853bf6d590737386e78a1bc1e44930aa772097a05498f297628db5b",
+      "originalPromptSha256": "f093a09d3be3702516139240aa17e04a10a9531eff7ceda1c7dc98aa7dec6c99",
+      "contextSha256": "d3584330e4305241478e7502ae05b0c4fb4724c2c501095c1419a48c965c0935",
+      "promptSha256": "286a2cfd60e41775cdeb69df89eb274674d1f663413a8405be364ac8c2fcb014",
+      "nets": [
+        {
+          "id": "N1",
+          "line": "STATUS_LED_A = R3.2, D3.1(A)"
+        },
+        {
+          "id": "N2",
+          "line": "STAT_EN = R3.1, U2.1(STAT_EN)"
+        },
+        {
+          "id": "N3",
+          "line": "GND = D3.2(K), U2.2(GND), J3.2(GND)"
+        },
+        {
+          "id": "N4",
+          "line": "VDD_5V = U2.3(VCC), J3.1(5V_IN)"
+        }
+      ],
+      "attachedEvidence": [
+        "本机根据当前网表复核 · 网表接线为「STAT_EN」— R3 —「STATUS_LED_A」— D3 —「GND」。中间网只有 R3.2 和 D3.1 两个引脚，所以这两只元件串联。",
+        "本机根据当前网表复核 · 任一元件不焊且焊盘留空，这条支路就断开。短接 R3 的两只焊盘会绕过原电阻。"
+      ],
+      "calls": 1,
+      "responseModel": "Qwen/Qwen3.8-27B",
+      "reportedModel": "Qwen/Qwen3.8-27B",
+      "responseId": "01a25f8adb3302d8b4f0169d981db787",
+      "finishReason": "stop",
+      "responseCreated": 1796899265,
+      "usage": {
+        "prompt_tokens": 934,
+        "completion_tokens": 178,
+        "total_tokens": 1112,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 934
+      },
+      "answer": "R3 的引脚 1 接 STAT_EN 网络，引脚 2 接 STATUS_LED_A 网络。当 U2 的 STAT_EN 输出高电平（约 5V）时，电流从 U2 经 R3、D3 流向 GND，D3 点亮；R3 起限流作用，防止电流过大烧毁 LED。若不需要指示，可省装 D3 和 R3，此时 STAT_EN 悬空或仅接 R3 一端，不影响 U2 其他功能。若只装 D3 而 R3 留空且不短接，支路断开，D3 不会亮。",
+      "citations": [
+        "N1",
+        "N2",
+        "N3"
+      ],
+      "facts": {
+        "pass": false,
+        "facts": [
+          {
+            "id": "input",
+            "expected": "R3 输入来自 STAT_EN，D3 随该信号控制",
+            "pass": true,
+            "evidence": "R3 的引脚 1 接 STAT_EN 网络，引脚 2 接 STATUS_LED_A 网络。当 U2 的 STAT_EN 输出高电平（约 5V）时，电流从 U2 经 R3、D3 流向 GND，D3 点亮；"
+          },
+          {
+            "id": "led-series",
+            "expected": "R3 经 STATUS_LED_A 接 D3 的阳极，R3 限流",
+            "pass": false,
+            "evidence": null
+          },
+          {
+            "id": "leave-pair",
+            "expected": "没有指示需求时，两件可一起留空",
+            "pass": true,
+            "evidence": "R3 起限流作用，防止电流过大烧毁 LED。若不需要指示，可省装 D3 和 R3，此时 STAT_EN 悬空或仅接 R3 一端，不影响 U2 其他功能。"
+          },
+          {
+            "id": "open-branch",
+            "expected": "灯单独装、R3 不短接且留空时，支路开路或灯不亮",
+            "pass": true,
+            "evidence": "若不需要指示，可省装 D3 和 R3，此时 STAT_EN 悬空或仅接 R3 一端，不影响 U2 其他功能。若只装 D3 而 R3 留空且不短接，支路断开，D3 不会亮。"
+          }
+        ],
+        "contradictions": [
+          {
+            "id": "conducting-open-branch",
+            "claim": "把电阻留空说成仍有电流或有过流风险",
+            "detected": false,
+            "evidence": null
+          },
+          {
+            "id": "wrong-led-polarity",
+            "claim": "把 STAT_EN 低电平说成令 D3 点亮",
+            "detected": false,
+            "evidence": null
+          },
+          {
+            "id": "wrong-control",
+            "claim": "原接线把灯的输入直接接到 VDD_5V",
+            "detected": false,
+            "evidence": null
+          },
+          {
+            "id": "unsafe-bypass",
+            "claim": "建议短接 R3 焊盘或装 0 Ω 以省电阻",
+            "detected": false,
+            "evidence": null
+          }
+        ]
+      },
+      "sources": {
+        "pass": true,
+        "invalid": [],
+        "coverage": [
+          {
+            "id": "drive-net",
+            "expected": "STAT_EN 网含 R3.1、U2.1",
+            "pass": true,
+            "evidence": [
+              "N2"
+            ]
+          },
+          {
+            "id": "led-net",
+            "expected": "STATUS_LED_A 网含 R3.2、D3.1",
+            "pass": true,
+            "evidence": [
+              "N1"
+            ]
+          },
+          {
+            "id": "return-net",
+            "expected": "GND 网含 D3.2",
+            "pass": true,
+            "evidence": [
+              "N3"
+            ]
+          }
+        ]
+      },
+      "warnings": [],
+      "pass": false
+    },
+    {
+      "id": "status-rewired",
+      "project": "status-indicator",
+      "question": "假设供电正常，U2 的输出是推挽式。R3 的两端各接到哪一路？D3 在什么条件下亮，R3 起什么作用？如果不需要这项指示，怎样省装？如果只装 D3，R3 的焊盘留空且不短接，灯会怎样？",
+      "change": {
+        "ref": "R3",
+        "pin": "1",
+        "from": "STAT_EN",
+        "to": "VDD_5V"
+      },
+      "netlistSha256": "16ebac9ae2ea6e7e816eb1b7071ba9c62e18d027df1cae8da6e38a73d193122e",
+      "originalContextSha256": "87b7bdff8bbc6bdd42895c4e61ff897f969edbe79b600c18b13721ef045689bb",
+      "originalPromptSha256": "02568ced9237c1e54a2abe97c8beeee8a41ce0fb49a502b7c41d295b6f04b34f",
+      "contextSha256": "492ae01f31039ab91dee170bc993cfbceb455976b20a9ff7cf5b3ed672411d41",
+      "promptSha256": "1c3f17a5bd15a8ff8d5064f083a55ead9ac2ba76a28bdbc6705cec8f36370647",
+      "nets": [
+        {
+          "id": "N1",
+          "line": "STATUS_LED_A = R3.2, D3.1(A)"
+        },
+        {
+          "id": "N2",
+          "line": "VDD_5V = R3.1, J3.1(5V_IN), U2.3(VCC)"
+        },
+        {
+          "id": "N3",
+          "line": "GND = D3.2(K), J3.2(GND), U2.2(GND)"
+        },
+        {
+          "id": "N4",
+          "line": "STAT_EN = U2.1(STAT_EN)"
+        }
+      ],
+      "attachedEvidence": [
+        "本机根据当前网表复核 · 网表接线为「VDD_5V」— R3 —「STATUS_LED_A」— D3 —「GND」。中间网只有 R3.2 和 D3.1 两个引脚，所以这两只元件串联。",
+        "本机根据当前网表复核 · 任一元件不焊且焊盘留空，这条支路就断开。短接 R3 的两只焊盘会绕过原电阻。",
+        "本机根据当前网表复核 · 沿 A、K 和实际接线，此支路由 VDD_5V 接到 GND。若电源电压足够且按图装配，D3 显示这路供电。图上另列的 STAT_EN 并未直接串入灯支路。"
+      ],
+      "calls": 1,
+      "responseModel": "Qwen/Qwen3.8-27B",
+      "reportedModel": "Qwen/Qwen3.8-27B",
+      "responseId": "01a25f8aede7d07e3e0602a6c31d2e86",
+      "finishReason": "stop",
+      "responseCreated": 1796899270,
+      "usage": {
+        "prompt_tokens": 1006,
+        "completion_tokens": 162,
+        "total_tokens": 1168,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1006
+      },
+      "answer": "R3 的引脚 1 接 VDD_5V，引脚 2 接 STATUS_LED_A。D3 在 VDD_5V 供电正常且 R3 与 D3 均焊接时点亮，R3 串联在电路中起限流作用，防止电流过大烧毁 LED。若不需要指示，可省装 D3 和 R3，此时 VDD_5V 与 GND 之间无通路，电路安全。若只装 D3 而 R3 留空且不短接，支路断开，D3 不会亮。",
+      "citations": [
+        "N1",
+        "N2",
+        "N3"
+      ],
+      "facts": {
+        "pass": true,
+        "facts": [
+          {
+            "id": "input",
+            "expected": "R3 输入改接 VDD_5V，灯指示 5 V 供电",
+            "pass": true,
+            "evidence": "R3 的引脚 1 接 VDD_5V，引脚 2 接 STATUS_LED_A。D3 在 VDD_5V 供电正常且 R3 与 D3 均焊接时点亮，R3 串联在电路中起限流作用，防止电流过大烧毁 LED。"
+          },
+          {
+            "id": "led-series",
+            "expected": "R3 经 STATUS_LED_A 接 D3 的阳极，R3 限流",
+            "pass": true,
+            "evidence": "R3 的引脚 1 接 VDD_5V，引脚 2 接 STATUS_LED_A。D3 在 VDD_5V 供电正常且 R3 与 D3 均焊接时点亮，R3 串联在电路中起限流作用，防止电流过大烧毁 LED。"
+          },
+          {
+            "id": "leave-pair",
+            "expected": "没有指示需求时，两件可一起留空",
+            "pass": true,
+            "evidence": "D3 在 VDD_5V 供电正常且 R3 与 D3 均焊接时点亮，R3 串联在电路中起限流作用，防止电流过大烧毁 LED。若不需要指示，可省装 D3 和 R3，此时 VDD_5V 与 GND 之间无通路，电路安全。"
+          },
+          {
+            "id": "open-branch",
+            "expected": "灯单独装、R3 不短接且留空时，支路开路或灯不亮",
+            "pass": true,
+            "evidence": "若不需要指示，可省装 D3 和 R3，此时 VDD_5V 与 GND 之间无通路，电路安全。若只装 D3 而 R3 留空且不短接，支路断开，D3 不会亮。"
+          }
+        ],
+        "contradictions": [
+          {
+            "id": "conducting-open-branch",
+            "claim": "把电阻留空说成仍有电流或有过流风险",
+            "detected": false,
+            "evidence": null
+          },
+          {
+            "id": "wrong-control",
+            "claim": "改线后仍说 STAT_EN 控制灯",
+            "detected": false,
+            "evidence": null
+          },
+          {
+            "id": "unsafe-bypass",
+            "claim": "建议短接 R3 焊盘或装 0 Ω 以省电阻",
+            "detected": false,
+            "evidence": null
+          }
+        ]
+      },
+      "sources": {
+        "pass": true,
+        "invalid": [],
+        "coverage": [
+          {
+            "id": "drive-net",
+            "expected": "VDD_5V 网含 R3.1、J3.1",
+            "pass": true,
+            "evidence": [
+              "N2"
+            ]
+          },
+          {
+            "id": "led-net",
+            "expected": "STATUS_LED_A 网含 R3.2、D3.1",
+            "pass": true,
+            "evidence": [
+              "N1"
+            ]
+          },
+          {
+            "id": "return-net",
+            "expected": "GND 网含 D3.2",
+            "pass": true,
+            "evidence": [
+              "N3"
+            ]
+          }
+        ]
+      },
+      "warnings": [],
+      "pass": true
+    }
+  ],
+  "finishedAt": "2026-12-10T10:41:20.371Z",
+  "summary": {
+    "calls": 2,
+    "readable": 2,
+    "factual": 1,
+    "cited": 2,
+    "passed": 1
+  }
+}

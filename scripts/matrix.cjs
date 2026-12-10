@@ -2,11 +2,10 @@ const { readdir, readFile, writeFile } = require('node:fs/promises');
 const path = require('node:path');
 const { createHash } = require('node:crypto');
 const { reviewFor, reviewSection } = require('./review.cjs');
-const { loadEvaluationInputs, auditRun } = require('./evaluate.cjs');
-const { loadCrossProjectBaseline, loadHistoricalInputs } = require('./evaluate-history.cjs');
+const { auditRun } = require('./evaluate.cjs');
+const { loadCrossProjectBaseline, loadCrossProjectConnectivity, loadHistoricalInputs } = require('./evaluate-history.cjs');
 const cloudModels = require('../model/cloud-models.json');
 const vendors = require('../model/vendors.json');
-const release = require('../extension.json').version;
 
 const competition = path.resolve(__dirname, '../competition');
 const cloudFolder = 'cross-project-connectivity-runs';
@@ -264,14 +263,15 @@ async function historicalSection() {
 
 async function main(argv = process.argv.slice(2)) {
   if (argv.some(option => option !== '--write')) throw new Error('用法 npm run matrix -- [--write]');
-  const [inputs, baseline, archived] = await Promise.all([loadEvaluationInputs(), loadCrossProjectBaseline(), loadHistoricalInputs()]);
+  const [inputs, baseline, archived] = await Promise.all([loadCrossProjectConnectivity(), loadCrossProjectBaseline(), loadHistoricalInputs()]);
   const [cloud, baselineCloud, local, oldCloud, history, baselineNotes, currentNotes] = await Promise.all([
     loadRuns(cloudFolder, inputs), loadRuns(baselineFolder, baseline), loadRuns('analysis-runs', inputs),
     loadRuns(historicalFolder, archived), historicalSection(), readReviews('cross-project-review.json'),
     readReviews('cross-project-connectivity-review.json'),
   ]);
-  const lines = ['# v' + release + ' 跨工程原理图独立解读实测', '',
+  const lines = ['# v' + inputs.release + ' 跨工程原理图独立解读实测档案', '',
     '各模型收到两份原创公开网表和同一组中文问题。改线题保持问题原文，仅将 R3.1 从 STAT_EN 移到 VDD_5V。评分程序核对关键事实、相反说法及引用覆盖。', '',
+    '[附上本机网表复核的两题独立试验](evidence-trial.md)', '',
     ...connectivityComparison(baselineCloud, cloud, baselineNotes, currentNotes),
     ...modelSection('次轮 · 连通路径提示', cloud, inputs.scenarios),
     ...reviewedSection('次轮逐题人工复核', cloud, inputs.scenarios, currentNotes),

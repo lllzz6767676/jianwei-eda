@@ -9,6 +9,8 @@ const root = path.resolve(__dirname, '..');
 // The final v1.3.1 commit also contains the archived HTML's separate evidence renderer.
 const sampleCommit = 'f81f0f9aa33da32cdb05d74bcf53090e7709115a';
 const baselineCommit = '8da4437bbf140819934efef9903b5be2f5d6a00b';
+const connectivityCommit = 'a1660fe7a2b97fb3a57155560a9443f4cd510635';
+const evidenceCommit = 'e5a5ea224c7ed7e416acf34483a965e2686647e7';
 const evaluationPath = 'scripts/evaluate.cjs';
 const implementationFiles = [
   'extension.json', 'src/circuit.ts', 'src/analysis.ts', 'model/providers.cjs',
@@ -33,7 +35,7 @@ async function fileReader(commit, description) {
   };
 }
 
-async function archivedCore(read, gradingPath) {
+async function archivedModule(read, contents, dependencies = new Map()) {
   const entry = 'archive-entry.js';
   const namespace = 'historical-repository';
   const bundled = await esbuild.build({
@@ -49,17 +51,22 @@ async function archivedCore(read, gradingPath) {
         });
         build.onLoad({ filter: /.*/, namespace }, async args => {
           if (args.path === entry) {
-            return {
-              loader: 'js',
-              contents: "export * from './src/model-core.ts';\nexport { default as grading } from './" + gradingPath + "';",
-            };
+            return { loader: 'js', contents };
           }
-          return { loader: args.path.endsWith('.ts') ? 'ts' : 'js', contents: await read(args.path) };
+          const source = await read(args.path);
+          dependencies.set(args.path, hash(source));
+          const extension = path.posix.extname(args.path);
+          const loader = extension === '.ts' ? 'ts' : extension === '.json' ? 'json' : 'js';
+          return { loader, contents: source };
         });
       },
     }],
   });
   return import('data:text/javascript;base64,' + Buffer.from(bundled.outputFiles[0].contents).toString('base64'));
+}
+
+function archivedCore(read, gradingPath) {
+  return archivedModule(read, "export * from './src/model-core.ts';\nexport { default as grading } from './" + gradingPath + "';");
 }
 
 function archivedConnectionChange(netlist, change) {
@@ -117,9 +124,9 @@ async function readHistoricalInputs() {
   };
 }
 
-async function readCrossProjectBaseline() {
+async function readCrossProjectInputs(commit, description, round) {
   const gradingPath = 'model/cross-project-grading.cjs';
-  const read = await fileReader(baselineCommit, 'v1.4.0 跨工程首轮');
+  const read = await fileReader(commit, description);
   const [core, suite, gradingText, evaluationText, implementationTexts] = await Promise.all([
     archivedCore(read, gradingPath), read('model/cross-project-cases.json'), read(gradingPath), read(evaluationPath),
     Promise.all(implementationFiles.map(read)),
@@ -131,8 +138,9 @@ async function readCrossProjectBaseline() {
   })));
   const sources = [...fixtures].map(([project, { source, netlist }]) => ({ project, source, netlistSha256: hash(netlist) }));
   return {
-    schema: 3, release: JSON.parse(implementationTexts[0]).version, suite: 'cross-project',
+    schema: 3, release: JSON.parse(implementationTexts[0]).version, suite: 'cross-project', ...(round ? { round } : {}),
     source: sources.map(({ source }) => source), sources, grading: core.grading,
+    commit, core,
     implementationSha256: implementationDigest(implementationTexts),
     suiteSha256: hash(suite), gradingSha256: hash(gradingText), evaluationSha256: hash(evaluationText),
     netlistSha256: hash(JSON.stringify(sources)),
@@ -147,7 +155,23 @@ function loadHistoricalInputs() {
 
 let crossProjectBaseline;
 function loadCrossProjectBaseline() {
-  return crossProjectBaseline ??= readCrossProjectBaseline();
+  return crossProjectBaseline ??= readCrossProjectInputs(baselineCommit, 'v1.4.0 跨工程首轮');
 }
 
-module.exports = { loadHistoricalInputs, loadCrossProjectBaseline };
+let crossProjectConnectivity;
+function loadCrossProjectConnectivity() {
+  return crossProjectConnectivity ??= readCrossProjectInputs(connectivityCommit, 'v1.4.0 跨工程次轮', 'connectivity');
+}
+
+async function loadFrozenEvidenceHelper() {
+  const read = await fileReader(evidenceCommit, 'v1.4.0 本机复核');
+  const files = new Map();
+  const helper = await archivedModule(read, [
+    "export { withCircuitEvidence } from './src/answer-evidence.ts';",
+    "export { default as providers } from './model/providers.cjs';",
+  ].join('\n'), files);
+  return { ...helper, commit: evidenceCommit,
+    dependencies: [...files].sort(([a], [b]) => a.localeCompare(b, 'en')).map(([file, sha256]) => ({ file, sha256 })) };
+}
+
+module.exports = { loadHistoricalInputs, loadCrossProjectBaseline, loadCrossProjectConnectivity, loadFrozenEvidenceHelper };

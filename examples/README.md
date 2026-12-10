@@ -13,8 +13,8 @@
 
 运行 `npm run matrix` 可离线复算首轮、次轮和旧 STM32 样板报告。历史实现由仓库中的固定 Git 提交提供。两轮云端原文、引用和逐题人工复核见 [评测表](../competition/compatibility.md)。
 
-使用已配置的硅基流动 API 密钥重新抽样时，将输出写到新的文件名。
+附加本机复核的两题试验与两轮档案分别保存。可以用原报告的文件路径离线复算。
 
 ```powershell
-node scripts/evaluate.cjs --suite cross-project --round connectivity --provider siliconflow --model deepseek-ai/DeepSeek-V4.1-Flash --out competition/cross-project-connectivity-runs/deepseek-new.json
+node scripts/evidence-trial.cjs --audit competition/evidence-trial-runs/deepseek-v4_1-flash.json
 ```
