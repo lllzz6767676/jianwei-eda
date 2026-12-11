@@ -5,6 +5,7 @@ function createBridge(service, token = randomBytes(16).toString('hex')) {
   const secret = Buffer.from('Bearer ' + token);
   let active = false;
   const server = createServer(async (req, res) => {
+    if (service.viewer && req.url.startsWith('/start/')) return service.viewer(req, res, token);
     // File viewers and the EDA iframe have different origins. Only the paired holder may query.
     res.setHeader('Access-Control-Allow-Origin', '*');
     res.setHeader('Access-Control-Allow-Headers', 'Authorization, Content-Type');

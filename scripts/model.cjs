@@ -220,6 +220,18 @@ function modelCatalog(primary, env = process.env, transport = fetch) {
   return { list, resolve };
 }
 
+function createModelBridge(core, cfg, catalog = modelCatalog(cfg), viewer) {
+  const docs = require('../model/handbooks.cjs').createHandbooks(core);
+  return createBridge({ list: catalog.list, validate: core.validAnalysisContext, lookup:docs.lookup, handbook:docs.read, viewer,
+    analyze: async (model, context, question, materials=[], wantCardSummary=false) => {
+      const results=await Promise.allSettled(materials.map(p=>docs.read(p)));
+      const used=results.flatMap(r=>r.status==='fulfilled' ? [r.value] : []);
+      const answer=await analyze(catalog.resolve(model),context,question,fetch,used,wantCardSummary);
+      return {...answer,handbooks:used.map(d=>({ref:d.ref,model:d.model,pdf:d.pdf,pages:[...new Set(d.pages.map(p=>p.page))]})),
+        manualFailures:results.flatMap((r,i)=>r.status==='rejected' ? [materials[i].ref+' · '+r.reason.message] : [])};
+    } });
+}
+
 async function main(argv = process.argv.slice(2)) {
   const [command, ...rest] = argv;
   if (!command || command === 'help' || command === '--help') return console.log(help);
@@ -230,16 +242,7 @@ async function main(argv = process.argv.slice(2)) {
   const core = await loadCore();
   if (command === 'serve') {
     const cfg = config(args);
-    const catalog = modelCatalog(cfg);
-    const docs=require('../model/handbooks.cjs').createHandbooks(core);
-    const { server, token } = createBridge({ list: catalog.list, validate: core.validAnalysisContext, lookup:docs.lookup, handbook:docs.read,
-      analyze: async (model, context, question, materials=[], wantCardSummary=false) => {
-        const results=await Promise.allSettled(materials.map(p=>docs.read(p)));
-        const used=results.flatMap(r=>r.status==='fulfilled' ? [r.value] : []);
-        const answer=await analyze(catalog.resolve(model),context,question,fetch,used,wantCardSummary);
-        return {...answer,handbooks:used.map(d=>({ref:d.ref,model:d.model,pdf:d.pdf,pages:[...new Set(d.pages.map(p=>p.page))]})),
-          manualFailures:results.flatMap((r,i)=>r.status==='rejected' ? [materials[i].ref+' · '+r.reason.message] : [])};
-      } });
+    const { server, token } = createModelBridge(core, cfg);
     server.on('error', () => { console.error('无法启动配对服务，请检查本机 4186 端口。'); process.exitCode = 1; });
     server.listen(4186, '127.0.0.1', () => console.log('模型服务 ' + new URL(cfg.base).host + ' · 本机配对码 ' + token + '\n打开见微，在入口读取模型并选择分析方式。Ctrl+C 关闭。'));
     return;
@@ -265,5 +268,5 @@ async function main(argv = process.argv.slice(2)) {
   }
 }
 
-module.exports = { loadCore, readCircuit, analyze, revision, ollamaIdentity, checkCase, modelCatalog };
+module.exports = { loadCore, readCircuit, analyze, revision, ollamaIdentity, checkCase, modelCatalog, createModelBridge };
 if (require.main === module) main().catch(error => { console.error(error.message); process.exitCode = 1; });

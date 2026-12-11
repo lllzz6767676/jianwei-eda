@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>见微 · 原理图点读</title>
+<style>
+  *{box-sizing:border-box}body{margin:0;color:#17355a;font:16px/1.6 system-ui,sans-serif}
+  p{margin:24px}iframe{display:block;border:0;width:100%;height:100dvh}
+  [hidden]{display:none}
+</style>
+<p role="status">正在连接本机的见微服务…</p>
+<iframe title="原理图点读" hidden></iframe>
+<script>
+(async () => {
+  const status = document.querySelector('p'), frame = document.querySelector('iframe');
+  const ticket = location.hash.slice(1);
+  history.replaceState(null, '', location.pathname);
+  const storageKey = 'jianwei-local-session';
+  try {
+    let session;
+    if (ticket) {
+      const r = await fetch('/start/pair', {method:'POST', headers:{Authorization:'Bearer ' + ticket}, redirect:'error'});
+      if (!r.ok) throw Error();
+      session = await r.json();
+      try { sessionStorage.setItem(storageKey, JSON.stringify(session)); } catch {}
+    } else {
+      session = JSON.parse(sessionStorage.getItem(storageKey));
+    }
+    if (!session || !/^[a-f0-9]{32}$/.test(session.pair) || !/^\/start\/drawing\/[a-f0-9]{48}$/.test(session.drawingPath)) throw Error();
+    frame.addEventListener('load', () => {
+      const child = frame.contentWindow, form = child.document.querySelector('dialog #ask form');
+      if (!form) { status.hidden = false; status.textContent = '本次服务已更换。请重新运行一键启动命令。'; return; }
+      // The downloadable viewer still uses its normal EDA bridge when shared.
+      const originalFetch = child.fetch.bind(child);
+      if (location.port !== '4186') child.fetch = (input, init) => {
+        const url = typeof input === 'string' ? new URL(input, location.href) : null;
+        if (url?.origin === 'http://127.0.0.1:4186' && ['/models','/analyze','/catalog','/handbook'].includes(url.pathname)) {
+          return originalFetch(new URL(url.pathname, location.origin), init);
+        }
+        return originalFetch(input, init);
+      };
+      form.elements.pair.value = session.pair;
+      form.elements.pair.dispatchEvent(new child.Event('input'));
+      form.elements.load.click();
+      status.hidden = true; frame.hidden = false;
+    }, {once:true});
+    frame.src = session.drawingPath;
+  } catch {
+    status.textContent = '本次启动链接已失效。回到见微命令窗口按回车，可重新打开已配对的点读页。';
+  }
+})();
+</script>
+</html>

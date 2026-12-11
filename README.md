@@ -4,6 +4,12 @@
 
 **工具生态赛道 · #嘉立创EDA AI生态热身赛**
 
+**Windows 一键使用模型**　在 PowerShell 粘贴下面一行。第一次按提示输入自己的硅基流动国内站 API 密钥。启动器会准备运行环境、读取可用模型，并打开已配对的点读示例。选好模型后点「开始」即可。此前已经启用见微的 EDA 客户端也可自动配对。[一键配置、自己的网表与 EDA 首次安装](使用指南.md#windows-一键配置)
+
+```powershell
+$p="$env:TEMP\jianwei-setup.ps1"; curl.exe -fsSL https://github.com/lllzz6767676/jianwei-eda/releases/download/windows-setup-v1.0.0/setup.ps1 -o "$p"; if ($LASTEXITCODE -eq 0) { powershell -NoProfile -ExecutionPolicy Bypass -File "$p" }
+```
+
 **下载与使用**　第一次试用可以只下载一个 HTML，双击后选「仅离线点读」。在自己的原理图里使用时下载扩展；启用云端或本机模型时下载完整 ZIP，使用自己的模型服务。中文指南包含安装步骤、配对、双模型、手册与价格、删除确认、离线转发和故障排查。[中文使用指南](使用指南.md) · [v1.8.7 完整包](https://github.com/lllzz6767676/jianwei-eda/releases/download/v1.8.7/jianwei-1.8.7.zip) · [全部发布文件与校验值](https://github.com/lllzz6767676/jianwei-eda/releases/tag/v1.8.7)
 
 **先试用**　打开装配取舍示例，选「仅离线点读」，点状态灯旁的 R2。选「需要这项功能」，R2 和 D1 都应保留。换成「接受失去这项功能」，分别确认调试和生产验收都用不到这盏灯，两者就会列为省装候选。再点同为 1 kΩ 的 R8，它接到扩展口，外接设备的用途还要确认。整个过程可以断网操作。
