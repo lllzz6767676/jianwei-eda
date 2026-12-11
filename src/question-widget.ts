@@ -47,7 +47,7 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement) {
     <form><div class="ask-fields">
     <div class="model-choices"><label>主模型<select name="primary"></select></label>
     <label>对照模型<select name="second"></select></label></div>
-    <label>分析方式<select name="scope"><option value="selected">点到哪个就分析哪个</option><option value="board">先分析整张原理图</option></select></label>
+    <label>分析方式<select name="scope"><option value="selected">点到哪个就分析哪个</option><option value="board">先分析整图，再随点选分析</option></select></label>
     <small>可先选常用模型。运行「启动云端问答.cmd」或「启动本机问答.cmd」，填配对码后可读取服务中的全部模型。</small>
     <label>本机服务配对码<input name="pair" type="password" required autocomplete="off" spellcheck="false"></label>
     <button type="button" name="load">读取模型</button>
@@ -58,6 +58,7 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement) {
     <p role="status" class="ask-connection"></p>
     <div class="ask-actions"><button type="button" name="offline">仅离线点读</button><button type="submit" disabled>开始</button></div></form>
     <div class="review-body"><p role="status" class="ask-status"></p>
+    <button class="ask-selected" type="button" hidden>分析当前选中项</button>
     <section class="ask-evidence" hidden><h3>本机网表核对</h3><ul></ul></section>
     <div class="ask-answer"></div><button class="review-settings" type="button">更换模型或分析方式</button>
     <div class="review-sources"></div></div></details>`;
@@ -67,8 +68,17 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement) {
   const sources = root.querySelector<HTMLElement>('.review-sources')!;
   const reviewBody = root.querySelector<HTMLElement>('.review-body')!;
   if (archive) reviewBody.append(archive);
+  const boardReport = document.createElement('details');
+  boardReport.className = 'questions board-review';
+  boardReport.hidden = true;
+  const boardStatus = node('p', '');
+  boardStatus.className = 'board-status';
+  boardStatus.setAttribute('role', 'status');
+  const boardResult = node('div', '');
+  boardResult.className = 'board-result';
+  boardReport.append(node('summary', '整图分析'), boardStatus, boardResult);
   const slot = document.createComment('见微分析设置');
-  root.before(slot);
+  root.before(boardReport, slot);
   const dialog = document.createElement('dialog');
   dialog.className = 'reader-start';
   dialog.setAttribute('aria-label','选择模型和分析方式');
@@ -99,6 +109,7 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement) {
   const includeEvidence = field('withEvidence') as HTMLInputElement;
   const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
   const status = root.querySelector<HTMLElement>('.ask-status')!;
+  const analyzeSelected = root.querySelector<HTMLButtonElement>('.ask-selected')!;
   const connection = root.querySelector<HTMLElement>('.ask-connection')!;
   const result = root.querySelector<HTMLElement>('.ask-answer')!;
   const evidence = root.querySelector<HTMLElement>('.ask-evidence')!;
@@ -121,18 +132,22 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement) {
     } catch { /* Current selections remain usable. */ }
   }
   let snapshot: View['analysis'];
-  let key = '';
+  const keys = { selected: '', board: '' };
   let following = false;
-  let generation = 0;
   let debounce: ReturnType<typeof setTimeout> | undefined;
+  type Scope = 'selected' | 'board';
   type LocatedReply = {reply:Reply; ctx:AnalysisContext};
+  const output = {
+    selected: { status, result, generation: 0 },
+    board: { status: boardStatus, result: boardResult, generation: 0 },
+  };
   const cache = new Map<string, LocatedReply[]>();
+  const queued = new Set<Scope>();
   let models: ModelChoice[] = [];
-  let active: AbortController | undefined;
+  let running = false;
   let listing: AbortController | undefined;
-  const context = () => scope.value === 'board' ? snapshot?.board : snapshot?.selected;
-  const contextKey = () => JSON.stringify([context(),scope.value==='board'?snapshot?.pages:undefined,
-    scope.value==='board'?snapshot?.boardManuals:snapshot?.selectedManuals]);
+  const context = (target: Scope) => target === 'board' ? snapshot?.board : snapshot?.selected;
+  const entryScope = () => scope.value === 'board' ? 'board' : 'selected';
   const picked = () => [primary.value, second.value].filter((v, i, a) => v && a.indexOf(v) === i);
   let wantedPrimary = preferred.primary || '', wantedSecond = preferred.second || '';
   function showPresets() {
@@ -148,7 +163,7 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement) {
   showPresets();
 
   function refresh() {
-    const ctx = context();
+    const ctx = context(entryScope());
     const available = Boolean(ctx && assemblyReviewFindings(ctx).length);
     includeEvidence.parentElement!.hidden = !available;
     includeEvidence.disabled = !available;
@@ -160,20 +175,30 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement) {
     destination.textContent = where.length ? '点击后，问题和所选接线将发送至 ' + [...new Set(where)].join('、') + '。' :
       models.length ? '已选模型在本机读取这些接线；报价单和图纸文件不随请求发送。' : '';
     submit.disabled = !primary.value || !pair.value.trim() || !!listing || (scope.value === 'board' && !ctx);
+    analyzeSelected.hidden = !following || !snapshot?.selected || entryScope() !== 'board';
+    boardReport.hidden = !following || entryScope() !== 'board' || !snapshot?.board;
   }
   function showFindings(ctx?: AnalysisContext) {
     const findings = ctx ? assemblyReviewFindings(ctx) : [];
     evidenceList.replaceChildren(...findings.map(finding => node('li', finding)));
     evidence.hidden = !findings.length;
   }
+  function clearOutput(target: Scope) {
+    const area = output[target];
+    area.generation++;
+    queued.delete(target);
+    area.result.replaceChildren();
+    area.status.textContent = '';
+    if (target === 'selected') {
+      clearTimeout(debounce);
+      showFindings(snapshot?.selected);
+    }
+  }
+
   function clearAnswers() {
-    generation++;
-    active?.abort();
-    active = undefined;
-    clearTimeout(debounce);
-    result.replaceChildren();
-    showFindings(following ? context() : snapshot?.selected ?? context());
-    status.textContent = '';
+    clearOutput('selected');
+    clearOutput('board');
+    boardReport.open = false;
     refresh();
   }
   function clearModels() {
@@ -191,7 +216,6 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement) {
   pair.addEventListener('input', clearModels);
   scope.addEventListener('change', () => {
     following = false;
-    key = contextKey();
     clearAnswers();
   });
   primary.addEventListener('change', () => {
@@ -258,9 +282,9 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement) {
   }
   load.addEventListener('click', () => void readModels());
 
-  function showReply(reply: Reply, ctx: AnalysisContext) {
+  function showReply(reply: Reply, ctx: AnalysisContext, parent: HTMLElement) {
     const article = document.createElement('article');
-    article.append(node('strong',reply.model+(ctx.target.startsWith('整图分段 ')?' · '+ctx.target:'')));
+    if (ctx.scope !== 'board') article.append(node('strong', reply.model));
     const review = assemblyReading(ctx, reply);
     if (review.conclusion && review.status) {
       const labels = {verified:'模型的结构化引脚和支路判断已通过当前接线核对', reviewed:'本机核对的焊盘与芯片引脚',
@@ -306,48 +330,62 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement) {
       article.append(details);
     }
     if (!linked.length || linked.length !== ids.size) article.append(node('small', '部分判断缺少可定位的网络引用，请对照原图。'));
-    result.append(article);
+    if (ctx.scope === 'board') {
+      const section = document.createElement('details');
+      section.className = 'board-answer';
+      section.append(node('summary', ctx.target + ' · ' + reply.model), article);
+      parent.append(section);
+    } else parent.append(article);
   }
 
-  async function analyze() {
-    if (active) return;
-    const original = context();
-    const ctx = original && includeEvidence.checked && !includeEvidence.disabled ? withAssemblyReview(original) : original;
+  async function analyze(target: Scope) {
+    const original = context(target);
+    const ctx = original && includeEvidence.checked ? withAssemblyReview(original) : original;
     if (!ctx || !following || !primary.value) return;
-    const asked = question.value.trim() || (scope.value === 'board' ? '分析整张原理图的功能、主要供电和信号路径，指出装配影响和需要查原厂手册的参数。' :
-      '沿实际接线解释当前器件或网络的作用、少装的影响和需要复核的参数。');
-    const sent = generation;
-    const materials = (scope.value==='board' ? snapshot?.boardManuals : snapshot?.selectedManuals)?.slice(0,6) ?? [];
-    const segments=scope.value==='board' && snapshot?.pages?.length ? snapshot.pages : [ctx];
-    const cacheKey = JSON.stringify([picked(),asked,segments,materials]);
-    result.replaceChildren();
-    showFindings(ctx);
-    const prior = cache.get(cacheKey);
-    if (prior) { prior.forEach(r => showReply(r.reply,r.ctx)); status.textContent = '已显示本次会话中相同接线的分析。'; return; }
-    const pending = active = new AbortController();
+    const isBoard = target === 'board';
+    const asked = (target === entryScope() ? question.value.trim() : '') || (isBoard
+      ? '只解释当前网表片段能证实的供电、信号路径及器件作用。用位号和网络给出依据。涉及范围以外的功能、装配影响和数值请说明还需核对的条件。'
+      : '只分析当前选中的器件或网络。先用一两句通俗的话交代它负责什么、少了会失去什么，再列实际引脚和网名说明依据。结合这条支路说明需要核对的条件。其他电路仅在直接影响当前对象时提及。');
+    const area = output[target];
+    const { status, result } = area;
+    const sent = area.generation;
+    const pairingCode = paired;
+    const segments = isBoard && snapshot?.pages?.length ? snapshot.pages : [ctx];
+    const manuals = (isBoard ? snapshot?.boardManuals : snapshot?.selectedManuals) ?? [];
+    const attached = new Set<string>();
+    const parts = segments.map(segment => {
+      const refs = new Set(segment.components.map(line => line.split(/[\s\[]/, 1)[0]));
+      const materials = manuals.filter(part => !isBoard || !!part.ref && refs.has(part.ref) &&
+        (!part.code || !attached.has(part.code))).slice(0, 6);
+      for (const part of materials) if (part.code) attached.add(part.code);
+      return { segment, materials };
+    });
     const choices = picked();
-    const jobs=segments.flatMap(segment=>choices.map(id=>({segment,id})));
+    const cacheKey = JSON.stringify([target, choices, asked, parts]);
+    result.replaceChildren();
+    if (!isBoard) showFindings(ctx);
+    const prior = cache.get(cacheKey);
+    if (prior) {
+      prior.forEach(r => showReply(r.reply, r.ctx, result));
+      status.textContent = '已显示本次会话中相同接线的分析。';
+      return;
+    }
+    const jobs = parts.flatMap(part => choices.map(id => ({ ...part, id })));
     const replies: LocatedReply[] = [];
-    refresh();
-    for (const [i, {segment,id}] of jobs.entries()) {
-      status.textContent = '正在分析 ' + (i + 1) + '/' + jobs.length + ' · ' + id;
-      const deadline = new AbortController();
-      const abort = () => deadline.abort();
-      pending.signal.addEventListener('abort', abort, { once: true });
-      const timer = setTimeout(abort, 605000);
+    for (const [i, {segment,id,materials}] of jobs.entries()) {
+      if (sent !== area.generation) return;
+      status.textContent = '正在分析 ' + segment.target + ' · ' + (i + 1) + '/' + jobs.length;
       try {
-        const data = await post('/analyze', { model: id, context: segment, question: asked, materials }, pair.value.trim(), deadline.signal);
-        if (sent !== generation) break;
+        const data = await post('/analyze', { model: id, context: segment, question: asked, materials }, pairingCode, AbortSignal.timeout(605000));
+        if (sent !== area.generation) return;
         if (typeof data.answer !== 'string' || !Array.isArray(data.citations)) throw new Error('模型回答格式有误。');
         replies.push({reply:data,ctx:segment});
-        showReply(data, segment);
+        showReply(data, segment, result);
       } catch (error) {
-        if (sent !== generation) break;
+        if (sent !== area.generation) return;
         result.append(node('p',segment.target+' · '+ id + ' · ' + printable(error)));
-      } finally { clearTimeout(timer); pending.signal.removeEventListener('abort', abort); }
+      }
     }
-    if (active === pending) active = undefined;
-    if (sent !== generation) return;
     const withText = replies.filter(r => r.reply.answer.trim().length > 0);
     if (replies.length === jobs.length && replies.every(r => r.reply.answer.trim() && !r.reply.error)) {
       if (cache.size >= 24) cache.delete(cache.keys().next().value!);
@@ -366,29 +404,66 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement) {
           (common.length ? '共同引用 ' + common.map(n => n.id).join('、') + '。' : '');
       } else status.textContent = common.length ? '两份回答共同引用 ' + common.map(n => n.id).join('、') + '。可展开接线核对各自的结论。' :
         '两份回答引用了不同的网络，可展开接线逐项核对。';
-    } else status.textContent = '已收到 ' + withText.length + '/' + jobs.length + ' 份模型原文。';
+    } else status.textContent = '已收到 ' + withText.length + '/' + jobs.length + ' 份模型回答 · ' + ctx.target;
     refresh();
   }
+
+  // The bridge serves one inference at a time. Let the outstanding request finish
+  // and send the latest selected object once it is ready.
+  async function runQueued() {
+    if (running || !following) return;
+    const target = queued.has('board') ? 'board' : queued.has('selected') ? 'selected' : undefined;
+    if (!target) return;
+    queued.delete(target);
+    running = true;
+    try { await analyze(target); }
+    catch (error) { output[target].status.textContent = printable(error); }
+    finally { running = false; void runQueued(); }
+  }
+
+  function queue(target: Scope) {
+    if (!following || !context(target)) return;
+    queued.add(target);
+    output[target].status.textContent = '等待分析 ' + context(target)!.target + '…';
+    void runQueued();
+  }
+
+  analyzeSelected.addEventListener('click', () => {
+    if (status.textContent?.match(/正在分析|等待分析/)) return;
+    queue('selected');
+  });
   form.addEventListener('submit', async event => {
     event.preventDefault();
     if (submit.disabled || !dialog.open) return;
     if ((!models.length || paired !== pair.value.trim()) && !await readModels()) return;
     if (!dialog.open || submit.disabled) return;
-    savePreference(); clearAnswers(); following = true; enter();
-    if (context()) void analyze(); else status.textContent = '逐项分析已开启。点选原理图上的元件或线路即可。';
+    savePreference(); clearAnswers(); following = true; enter(); refresh();
+    if (entryScope() === 'board') {
+      status.textContent = '点选元件或连线后，在这里查看对应的模型解释。';
+      queue('board');
+    } else if (context('selected')) queue('selected');
+    else status.textContent = '逐项分析已开启。点选原理图上的元件或线路即可。';
   });
   openSettings();
   if(native && typeof preferred.pair==='string' && preferred.pair){pair.value=preferred.pair;load.click();}
   function update(next?: View['analysis']) {
     snapshot = next;
-    const updated = next ? contextKey() : '';
-    if (key !== updated) {
-      key = updated; clearAnswers();
-      if (following && context()) debounce = setTimeout(() => { void analyze(); }, 350);
-    } else {
-      if (!following) showFindings(snapshot?.selected ?? context());
-      refresh();
+    const boardKey = next ? JSON.stringify([next.board, next.pages, next.boardManuals]) : '';
+    const selectionKey = next?.selected ? JSON.stringify([next.selected, next.selectedManuals]) : '';
+    if (keys.board !== boardKey) {
+      keys.board = boardKey;
+      clearOutput('board');
+      if (entryScope() === 'board') queue('board');
     }
+    if (keys.selected !== selectionKey) {
+      keys.selected = selectionKey;
+      clearOutput('selected');
+      if (following && next?.selected) {
+        status.textContent = '等待分析 ' + next.selected.target + '…';
+        debounce = setTimeout(() => queue('selected'), 350);
+      }
+    }
+    refresh();
   }
   return { mount, update };
 }

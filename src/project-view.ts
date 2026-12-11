@@ -227,7 +227,8 @@ function select() {
   }
   if (art) highlightArt(art, key, card?.assembly);
   else for (const button of drawing.querySelectorAll<HTMLElement>('[data-key]')) button.setAttribute('aria-pressed', String(button.dataset.key === key));
-  reviewPanel.update({ board, boardManuals, pages:segments,selectedManuals:card?.handbook?.materials, selected: part || net ? makeAnalysisContext(index, part ? 'component' : 'net', id) : undefined });
+  reviewPanel.update({ board, boardManuals, pages: segments, selectedManuals: card?.handbook?.materials,
+    selected: part || net ? makeAnalysisContext(index, part ? 'component' : 'net', id, { followConnectedDevices: true }) : undefined });
   showRecords((schematic.records ?? []).filter(r => r.key === key || r.key === 'board'));
 }
 function openPage() {

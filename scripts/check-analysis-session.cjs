@@ -1,7 +1,18 @@
 const assert = require('node:assert/strict');
 const { pathToFileURL } = require('node:url');
 const path = require('node:path');
+const fs = require('node:fs/promises');
 const { startBrowser, until } = require('./browser-test.cjs');
+const { template } = require('./project-template.cjs');
+
+async function currentViewer(name, directory, html) {
+  const archived = await fs.readFile(path.join('build/dist', name), 'utf8');
+  const data = archived.match(/<script type="application\/json" id="project-data">([\s\S]*?)<\/script>/)?.[1];
+  assert(data, '测试案例缺少工程数据 ' + name);
+  const output = path.join(directory, name);
+  await fs.writeFile(output, html.replace('<!--PROJECT_JSON-->', () => data));
+  return output;
+}
 
 async function checkC7Review(browser, url) {
   await browser.cdp('Page.navigate', { url });
@@ -68,9 +79,14 @@ async function checkC7Review(browser, url) {
 }
 
 async function main() {
-  const browser = await startBrowser(),
-    url = pathToFileURL(path.resolve('build/dist/见微-装配取舍示例.html')).href;
+  const directory = await fs.mkdtemp(path.resolve('build/viewer-session-'));
+  const files = [];
+  let browser;
   try {
+    const html = await template();
+    for (const name of ['见微-装配取舍示例.html', '见微-原理图点读示例.html']) files.push(await currentViewer(name, directory, html));
+    const url = pathToFileURL(files[0]).href;
+    browser = await startBrowser();
     await browser.cdp('Page.enable');
     await browser.cdp('Runtime.enable');
     for (const scope of ['selected', 'board']) {
@@ -78,6 +94,8 @@ async function main() {
       await until(() => browser.evaluate(() => !!document.querySelector('dialog[open] #ask')), '见微启动窗口');
       await browser.evaluate(async (scope) => {
         window.mockCalls = [];
+        window.mockQuestions = [];
+        let active = false;
         const preset = 'Qwen/Qwen3.8-27B';
         window.fetch = async (url, init) => {
           if (new URL(url).pathname === '/models')
@@ -87,8 +105,12 @@ async function main() {
             });
           const b = JSON.parse(init.body);
           if (b.model !== preset) throw Error('预选模型与实际请求不符');
+          if (active) throw Error('本机服务仍在处理上一项');
+          active = true;
           window.mockCalls.push(b.context.target);
+          window.mockQuestions.push(b.question);
           await new Promise((r) => setTimeout(r, 490));
+          active = false;
           return Response.json({ model: 'primary', answer: '当前对象 ' + b.context.target, citations: ['N1'] });
         };
         const f = document.querySelector('#ask form'),
@@ -103,6 +125,7 @@ async function main() {
         for (let n = 0; field('primary').disabled && n < 80; n++) await new Promise((r) => setTimeout(r, 10));
         field('scope').value = scope;
         field('scope').dispatchEvent(new Event('change'));
+        if (scope === 'board') field('question').value = '整图的各路供电是什么？';
         f.requestSubmit();
       }, scope);
       await until(
@@ -118,19 +141,26 @@ async function main() {
       await choose('u1');
       await choose('r8');
       await until(
-        () =>
-          browser.evaluate(
-            (scope) =>
-              document
-                .querySelector('.ask-answer')
-                ?.textContent.includes('当前对象 ' + (scope === 'selected' ? 'R8' : '整板')),
-            scope,
-          ),
+        () => browser.evaluate(() => document.querySelector('.ask-answer')?.textContent.includes('当前对象 R8')),
         '当前范围答复',
       );
       let calls = await browser.evaluate(() => window.mockCalls);
-      if (scope === 'board') assert.deepEqual(calls, ['整板']);
-      else {
+      if (scope === 'board') {
+        assert.deepEqual(calls, ['整板', 'R8']);
+        const lanes = await browser.evaluate(() => ({
+          board: document.querySelector('.board-result').textContent,
+          selected: document.querySelector('.ask-answer').textContent,
+          boardOutsideCard: !document.querySelector('#selection .board-review'),
+          boardClosed: !document.querySelector('.board-review').open,
+          questions: window.mockQuestions,
+        }));
+        assert.match(lanes.board, /当前对象 整板/);
+        assert.doesNotMatch(lanes.board, /当前对象 R8/);
+        assert.doesNotMatch(lanes.selected, /当前对象 整板/);
+        assert(lanes.boardOutsideCard && lanes.boardClosed);
+        assert.equal(lanes.questions[0], '整图的各路供电是什么？');
+        assert.match(lanes.questions[1], /当前选中的器件或网络/);
+      } else {
         assert.deepEqual(calls, ['R2', 'R8']);
         await choose('r2');
         await until(
@@ -150,13 +180,15 @@ async function main() {
       }
     }
     await browser.cdp('Emulation.setDeviceMetricsOverride', {width:390,height:520,deviceScaleFactor:1,mobile:false});
-    for (const name of ['见微-原理图点读示例.html','STM32-原理图点读.html']) {
-      await checkC7Review(browser, pathToFileURL(path.resolve('build/dist',name)).href);
+    for (const file of [files[1], path.resolve('build/dist/STM32-原理图点读.html')]) {
+      await checkC7Review(browser, pathToFileURL(file).href);
     }
     assert.deepEqual(browser.errors, []);
     console.log('通过启动选择、整图与逐项分析、窄屏底部开始按钮、EDA 蓝色，以及 C7 在三种模式下的摘要与折叠复核。');
   } finally {
-    await browser.close();
+    await browser?.close();
+    for (const file of files) await fs.unlink(file);
+    await fs.rmdir(directory);
   }
 }
 main().catch((e) => {

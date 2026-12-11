@@ -5,7 +5,7 @@ const path = require('node:path');
 const { parseArgs } = require('node:util');
 const { requestFor } = require('../model/providers.cjs');
 const { analyze } = require('./model.cjs');
-const { fieldMain, loadFieldInputs } = require('./check-field-models.cjs');
+const { fieldMain, loadFieldInputs, loadFieldArchive } = require('./check-field-models.cjs');
 
 const script = 'scripts/check-uno-reasoning.cjs';
 const caseIds = ['uno-on-serial', 'uno-on-io0'];
@@ -25,8 +25,9 @@ function comparable(body) {
   return hash(JSON.stringify(payload));
 }
 
-async function prepare() {
-  const inputs = await loadFieldInputs({suiteFile:'model/uno-cases.json'});
+async function prepare(historical = false) {
+  const suiteFile = 'model/uno-cases.json';
+  const inputs = historical ? await loadFieldArchive('1.8.0', suiteFile) : await loadFieldInputs({suiteFile});
   const previous = await json(path.join(__dirname,'../competition/uno-runs-v1.8.0/kimi.json'));
   const cases = caseIds.map(id => {
     const test = inputs.cases.find(row => row.input.id === id);
@@ -40,7 +41,8 @@ async function prepare() {
     return {...test, input:{...test.input, reasoningRequestSha256:comparable(reasoningBody(body))}};
   });
   assert.equal(cases[0].input.question,cases[1].input.question);
-  const runnerSha256 = hash((await fs.readFile(__filename,'utf8')).replaceAll('\r\n','\n'));
+  const runnerSha256 = hash(inputs.archivedRead ? await inputs.archivedRead(script) :
+    (await fs.readFile(__filename, 'utf8')).replaceAll('\r\n', '\n'));
   return {...inputs, cases, fingerprints:{...inputs.fingerprints, reasoning:{settings, caseIds, runnerSha256}}};
 }
 
@@ -84,14 +86,15 @@ async function run(model, out, inputs) {
 async function main() {
   const {values} = parseArgs({options:{model:{type:'string'},out:{type:'string'},plan:{type:'boolean'},
     audit:{type:'string',multiple:true},review:{type:'string'}}});
-  const inputs = await prepare();
+  const reports = values.audit ? await Promise.all(values.audit.map(json)) : [];
+  const inputs = await prepare(reports.length > 0 && reports.every(report => report.fingerprints?.release === '1.8.0'));
   if (values.plan) {
     assert(Object.keys(values).length === 1);
     return {settings, cases:inputs.cases.map(row => row.input)};
   }
   if (values.audit) {
     assert(!values.model && !values.out);
-    for (const file of values.audit) checkRequest(await json(file),inputs);
+    for (const report of reports) checkRequest(report, inputs);
     return fieldMain(['--suite','uno',...values.audit.flatMap(file => ['--audit',file]),
       ...(values.review ? ['--review',values.review] : [])],{inputs});
   }

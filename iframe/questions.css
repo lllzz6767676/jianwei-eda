@@ -7,14 +7,16 @@
 .model-choices { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,150px),1fr)); gap: 8px; }
 .model-choices label { min-width: 0; }
 .questions button { justify-self: start; padding: 6px 12px; border: 1px solid var(--accent); border-radius: 5px; background: var(--accent); color: var(--paper); font: inherit; cursor: pointer; }
-.questions small, .ask-status, .ask-connection { color: var(--muted); font-size: 12px; }
+.questions small, .ask-status, .ask-connection, .board-status { color: var(--muted); font-size: 12px; }
 .questions code { overflow-wrap: anywhere; }
 .questions button:disabled { opacity: .65; }
 .ask-status:not(:empty), .ask-answer:not(:empty) { margin-top: 10px; }
-.ask-answer ul { padding-left: 20px; margin: 5px 0; overflow-wrap: anywhere; }
-.ask-answer article { border-top: 1px solid var(--line); padding: 9px 0; overflow-wrap: anywhere; }
-.ask-answer article p { white-space: pre-line; line-height: 1.55; margin: 5px 0; }
-.ask-answer details { font-size: .9em; }
+.ask-answer ul, .board-result ul { padding-left: 20px; margin: 5px 0; overflow-wrap: anywhere; }
+.ask-answer article, .board-result article { border-top: 1px solid var(--line); padding: 9px 0; overflow-wrap: anywhere; }
+.ask-answer article p, .board-result article p { white-space: pre-line; line-height: 1.55; margin: 5px 0; }
+.ask-answer details, .board-result details { font-size: .9em; }
+.board-review { margin: 8px 0; }
+.board-answer { border-top: 1px solid var(--line); padding: 7px 0; overflow-wrap: anywhere; }
 .ask-warning { border-left: 3px solid var(--warn); padding-left: 8px; }
 .ask-evidence { margin-top: 10px; padding: 9px 0; border-top: 1px solid var(--line); font-size: .9em; overflow-wrap: anywhere; }
 .ask-evidence h3 { margin: 0; font-size: 1em; }

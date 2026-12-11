@@ -141,7 +141,8 @@ async function refreshSelection(): Promise<void> {
         options:[...index.components.values()].filter(c=>!c.sheetId || c.sheetId===page.uuid).map(c=>({id:c.id,ref:c.ref})) };
     }
     selectedProduct = identity;
-    publish({ card, analysis: { selected: makeAnalysisContext(index, 'component', component.id), board, boardManuals,pages,selectedManuals:card.handbook?.materials }, hint: undefined });
+    publish({ card, analysis: { selected: makeAnalysisContext(index, 'component', component.id, { followConnectedDevices: true }),
+      board, boardManuals, pages, selectedManuals: card.handbook?.materials }, hint: undefined });
     await refreshPrice(ticket, identity);
   } catch (error) {
     if (active && ticket === revision) {

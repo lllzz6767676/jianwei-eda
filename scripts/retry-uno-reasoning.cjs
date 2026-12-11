@@ -7,7 +7,7 @@ const { createInterface } = require('node:readline');
 const { Readable } = require('node:stream');
 const { parseArgs } = require('node:util');
 const { config, infer, requestFor } = require('../model/providers.cjs');
-const { loadFieldInputs } = require('./check-field-models.cjs');
+const { loadFieldInputs, loadFieldArchive } = require('./check-field-models.cjs');
 
 const hash = s => createHash('sha256').update(s).digest('hex');
 const read = async file => JSON.parse(await fs.readFile(file,'utf8'));
@@ -60,7 +60,9 @@ async function prepare(parentFile, id) {
   assert.deepEqual(parent.fingerprints.reasoning.settings,{enable_thinking:true,max_tokens:12288});
   const old = parent.cases.find(row => row.id === id);
   assert(old && !old.modelResult && old.attempts.length === 1 && !old.attempts[0].answer,'只补测一次未取得原文的题。');
-  const {core, cases} = await loadFieldInputs({suiteFile:'model/uno-cases.json'});
+  const suiteFile = 'model/uno-cases.json';
+  const {core, cases} = parent.fingerprints.release === '1.8.0'
+    ? await loadFieldArchive('1.8.0', suiteFile) : await loadFieldInputs({suiteFile});
   const item = cases.find(row => row.input.id === id);
   for (const key of ['promptSha256','netlistSha256','contextSha256','question']) assert.equal(item.input[key],old[key]);
   const query = core.analysisQuery(item.context,item.input.question);

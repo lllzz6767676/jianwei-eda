@@ -31,7 +31,8 @@ const maximumNets = 100;
 const tidy = (value: string | undefined, max = 90) => (value ?? '').replace(/[\r\n\t]+/g, ' ').trim().slice(0, max);
 const byText = (a: string, b: string) => a < b ? -1 : a > b ? 1 : 0;
 
-export function makeAnalysisContext(index: CircuitIndex, scope: AnalysisScope, selector = ''): AnalysisContext {
+export function makeAnalysisContext(index: CircuitIndex, scope: AnalysisScope, selector = '',
+  { followConnectedDevices = false } = {}): AnalysisContext {
   const component = scope === 'component' ? index.components.get(selector) ?? index.componentFor('', selector) : undefined;
   const net = scope === 'net' ? index.nets.get(selector) ?? index.netFor({ name: selector }) : undefined;
   if ((scope === 'component' && !component) || (scope === 'net' && !net)) throw new Error('无法唯一定位所选元件或网络。');
@@ -66,7 +67,12 @@ export function makeAnalysisContext(index: CircuitIndex, scope: AnalysisScope, s
       for (const pin of wire.endpoints) {
         nearby.add(pin.componentId);
         const adjacent = index.netsFor(pin.componentId);
-        if (adjacent.length <= 3) for (const other of adjacent) if (!primary.includes(other)) extra.add(other);
+        // A focused reading can also trace the other side of a nearby small driver or power switch.
+        const driver = followConnectedDevices && component && pin.componentId !== component.id && adjacent.length <= 8 &&
+          /^(?:VOUT|[1-4][AY])$/i.test(pin.pinName ?? '');
+        if (adjacent.length <= 3 || driver) {
+          for (const other of adjacent) if (!primary.includes(other)) extra.add(other);
+        }
       }
     }
   }

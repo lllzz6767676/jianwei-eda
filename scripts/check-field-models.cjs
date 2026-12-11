@@ -112,20 +112,31 @@ async function loadFieldInputs({ read = text, core, implementation, suiteFile = 
     boards: Object.fromEntries(Object.entries(boards).map(([key, { file, data }]) => [key, { file, sha256: hash(data) }])) } };
 }
 
-// Re-run archived answers against the version which generated them, including its exact prompts and scoring inputs.
-let archived171;
-function loadField171() {
-  return archived171 ??= (async () => {
+// Re-run archived answers against the version that generated them.
+const fieldSnapshots = {
+  '1.7.1': '200c857dc45c44c714999267ac44af1e4c8acfc9',
+  '1.8.0': 'b7d656c53ff07d407cc26aa2718f2b99c386c8de',
+};
+const archivedInputs = new Map();
+function loadFieldArchive(version, suiteFile = suite) {
+  need(Object.hasOwn(fieldSnapshots, version), '缺少版本 ' + version + ' 的历史复核资料。');
+  const key = version + ':' + suiteFile;
+  if (!archivedInputs.has(key)) archivedInputs.set(key, (async () => {
     const {fileReader, archivedModule} = require('./evaluate-history.cjs');
-    const read = await fileReader('200c857dc45c44c714999267ac44af1e4c8acfc9', 'v1.7.1 三板实测');
+    const read = await fileReader(fieldSnapshots[version], 'v' + version + ' 实测');
     const files = ['extension.json', 'src/circuit.ts', 'src/analysis.ts', 'src/answer-evidence.ts', 'src/explanations.ts',
-      'src/calculations.ts', 'src/passive-evidence.ts', 'model/providers.cjs', 'model/cloud-models.json', 'scripts/model.cjs'];
+      'src/calculations.ts', 'src/passive-evidence.ts', ...(version === '1.7.1' ? [] : ['src/resistor-arrays.ts']),
+      'model/providers.cjs', 'model/cloud-models.json', 'scripts/model.cjs'];
     const bytes = await Promise.all(files.map(read));
     const digest = createHash('sha256');
     files.forEach((name,i) => digest.update(name + '\0' + bytes[i] + '\0'));
-    return loadFieldInputs({read, core: archivedModule(read, "export * from './src/model-core.ts'"), implementation: digest.digest('hex'), releaseVersion: '1.7.1'});
-  })();
+    const inputs = await loadFieldInputs({ read, core: archivedModule(read, "export * from './src/model-core.ts'"),
+      implementation: digest.digest('hex'), releaseVersion: version, suiteFile });
+    return { ...inputs, archivedRead: read };
+  })());
+  return archivedInputs.get(key);
 }
+const loadField171 = () => loadFieldArchive('1.7.1');
 
 function score(fieldCase, answer, citations, warnings, reviewPending = false) {
   const normalize = source => source.normalize('NFKC').replace(/[`*]/g, '');
@@ -417,7 +428,9 @@ async function fieldMain(argv = process.argv.slice(2), { env = process.env,
       return { fingerprints: inputs.fingerprints, cases: inputs.cases.map(fieldCase => fieldCase.input) };
     }
     const reports = await Promise.all(options.audit.map(async file => JSON.parse(await readFile(path.resolve(file), 'utf8'))));
-    inputs ??= options.suite !== 'uno' && reports.every(row => row?.fingerprints?.release === '1.7.1') ? await loadField171() : await loadFieldInputs({suiteFile});
+    const version = reports[0]?.fingerprints?.release;
+    inputs ??= version !== release && Object.hasOwn(fieldSnapshots, version) && reports.every(row => row?.fingerprints?.release === version)
+      ? await loadFieldArchive(version, suiteFile) : await loadFieldInputs({suiteFile});
     const reviews = options.review ? JSON.parse(await readFile(path.resolve(options.review), 'utf8')) : undefined;
     return reports.length === 1 ? auditFieldRun(reports[0], inputs, reviews) : compareReports(reports, inputs, reviews);
   }
@@ -457,4 +470,4 @@ if (require.main === module) {
     if (result.valid === false || (result.model && result.summary.modelPass !== result.summary.cases)) process.exitCode = 1;
   }).catch(error => { console.error(error.message); process.exitCode = 1; });
 }
-module.exports = { auditFieldRun, fieldMain, loadFieldInputs, loadField171 };
+module.exports = { auditFieldRun, fieldMain, loadFieldInputs, loadField171, loadFieldArchive };

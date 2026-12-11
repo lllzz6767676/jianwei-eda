@@ -2,6 +2,7 @@ const assert = require('node:assert/strict');
 const test = require('node:test');
 const { CircuitIndex, parseJlcNetlist } = require('../build/test/src/circuit.js');
 const { explainComponent, explainNet } = require('../build/test/src/explanations.js');
+const { makeAnalysisContext, validAnalysisContext } = require('../build/test/src/analysis.js');
 const fixture = require('./fixtures/sample.json');
 const host = require('./fixtures/host-netlist.json');
 
@@ -49,6 +50,52 @@ test('复位输入、测试点及缺少接线的器件说明具体能确认的�
   const empty = new CircuitIndex([{id:'x',ref:'Z3',model:'未知器件'}],[]);
   assert.match(explain('Z3',empty).beginner,/Z3.*没有引脚连接记录/);
   assert.doesNotMatch(explain('Z3',empty).beginner,/先按图装|要不要装/);
+});
+
+test('可选模组和相邻器件分别解释供电、收发和测试端，单脚改接后按新线路描述', () => {
+  const parts = [
+    ['radio', 'J5', 'LTE Cat.1 模组'],
+    ['sw', 'U3', 'TPS22965'],
+    ['uart', 'U4', 'SN74LVC2G126'],
+    ['cap', 'C2', '100uF'],
+    ['dp', 'TP2', 'Test Point'],
+    ['dm', 'TP3', 'Test Point'],
+  ].map(([id, ref, model]) => ({id, ref, model}));
+  const net = (name, ...endpoints) => ({
+    name, id: name,
+    endpoints: endpoints.map(([componentId, pin, pinName]) => ({componentId, pin, pinName})),
+  });
+  const nets = [
+    net('GND', ['radio', '2', 'GND'], ['cap', '2'], ['sw', '5', 'GND']),
+    net('CELL_PWR', ['radio','8','BAT'], ['sw','7','VOUT'], ['cap','1']),
+    net('VBAT', ['sw','1','VIN']),
+    net('PWR_EN', ['sw','3','ON']),
+    net('CELL_TX', ['radio','4','TX'], ['uart','5','2A']),
+    net('CELL_RX', ['radio','5','RX'], ['uart','6','1Y']),
+    net('HOST_RX', ['uart','3','2Y']),
+    net('HOST_TX', ['uart','2','1A']),
+    net('CELL_DP', ['radio','6','USB_DP'], ['dp','1']),
+    net('CELL_DM', ['radio','7','USB_DM'], ['dm','1']),
+  ];
+  const index = new CircuitIndex(parts,nets);
+  const radio = explain('J5',index);
+  assert.match(radio.beginner,/4G.*CELL_PWR.*串口.*保留/);
+  assert.match(radio.engineer,/J5\.8.*CELL_PWR.*U3.*J5\.4.*U4\.5.*测试点/);
+  assert.doesNotMatch(radio.engineer,/这块 4G 小板/);
+  assert.match(explain('U3',index).engineer,/VBAT.*CELL_PWR.*J5.*PWR_EN/);
+  assert.match(explain('U4',index).engineer,/HOST_TX → CELL_RX.*CELL_TX → HOST_RX/);
+  assert.match(explain('C2',index).beginner,/J5.*供电线.*放电/);
+  const context = makeAnalysisContext(index, 'component', 'J5', {followConnectedDevices: true});
+  assert.ok(validAnalysisContext(context));
+  assert.ok(context.nets.some(row => row.line.startsWith('HOST_RX =')));
+  assert.ok(context.nets.some(row => row.line.startsWith('VBAT =')));
+  const changed = structuredClone(nets);
+  const power = changed.find(row => row.name === 'CELL_PWR');
+  const [radioPin] = power.endpoints.splice(0,1);
+  changed.push({ id:'ALT_BAT', name:'ALT_BAT', endpoints:[radioPin] });
+  const rewired = explain('J5',new CircuitIndex(parts,changed));
+  assert.match(rewired.engineer,/ALT_BAT/);
+  assert.doesNotMatch(rewired.engineer,/U3 的 VOUT|CELL_PWR/);
 });
 
 test('指示灯支路按实际用途说明省装条件和失去的指示', () => {

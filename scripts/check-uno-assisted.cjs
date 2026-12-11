@@ -4,7 +4,7 @@ const { access, mkdir, mkdtemp, open, readFile, rename, rmdir, unlink, writeFile
 const path = require('node:path');
 const { parseArgs } = require('node:util');
 const esbuild = require('esbuild');
-const { auditFieldRun, fieldMain, loadFieldInputs } = require('./check-field-models.cjs');
+const { auditFieldRun, fieldMain, loadFieldInputs, loadFieldArchive } = require('./check-field-models.cjs');
 
 const root = path.resolve(__dirname, '..');
 const helperFile = 'src/assembly-reading.ts';
@@ -15,13 +15,18 @@ const hash = value => createHash('sha256').update(value).digest('hex');
 const textHash = value => hash(JSON.stringify(value));
 const sourceHash = async file => hash((await readFile(path.join(root, file), 'utf8')).replaceAll('\r\n', '\n'));
 
-async function prepareAssisted() {
-  const [blind, compiled, helperSha256, runnerSha256] = await Promise.all([
-    loadFieldInputs({ suiteFile: 'model/uno-cases.json' }),
-    esbuild.build({ absWorkingDir: root, entryPoints: [helperFile], bundle: true, platform: 'node', format: 'esm', write: false }),
-    sourceHash(helperFile), sourceHash('scripts/check-uno-assisted.cjs'),
-  ]);
-  const { withAssemblyReview } = await import('data:text/javascript;base64,' + Buffer.from(compiled.outputFiles[0].contents).toString('base64'));
+async function prepareAssisted(historical = false) {
+  const suiteFile = 'model/uno-cases.json';
+  const blind = historical ? await loadFieldArchive('1.8.0', suiteFile) : await loadFieldInputs({ suiteFile });
+  const read = blind.archivedRead;
+  const runner = 'scripts/check-uno-assisted.cjs';
+  const [helperSha256, runnerSha256] = await Promise.all([helperFile, runner].map(file =>
+    read ? read(file).then(hash) : sourceHash(file)));
+  const { withAssemblyReview } = read
+    ? await require('./evaluate-history.cjs').archivedModule(read, "export { withAssemblyReview } from './src/assembly-reading.ts'")
+    : await esbuild.build({ absWorkingDir: root, entryPoints: [helperFile], bundle: true,
+      platform: 'node', format: 'esm', write: false }).then(compiled =>
+      import('data:text/javascript;base64,' + Buffer.from(compiled.outputFiles[0].contents).toString('base64')));
   const { core } = blind;
   const cases = caseIds.map(id => {
     const { input, context: original, ...grading } = blind.cases.find(row => row.input.id === id);
@@ -87,11 +92,11 @@ async function main(argv = process.argv.slice(2), runtime = {}) {
   const { values } = parseArgs({ args: argv, options: { plan: { type: 'boolean' }, audit: { type: 'string', multiple: true },
     review: { type: 'string' }, provider: { type: 'string' }, model: { type: 'string' }, jobs: { type: 'string' }, out: { type: 'string' } } });
   const { plan, audit, review, provider, model, jobs = '2', out } = values;
-  const inputs = await prepareAssisted();
+  const reports = audit ? await Promise.all(audit.map(async file => JSON.parse(await readFile(file, 'utf8')))) : [];
+  const inputs = await prepareAssisted(reports.length > 0 && reports.every(report => report.fingerprints?.release === '1.8.0'));
   if (plan || audit) {
     assert(!provider && !model && !out && values.jobs === undefined && !(plan && (audit || review)), '离线核对请使用 --plan 或 --audit。');
     if (plan) return { mode, fingerprints: inputs.fingerprints, cases: inputs.cases.map(row => row.input) };
-    const reports = await Promise.all(audit.map(async file => JSON.parse(await readFile(file, 'utf8'))));
     const reviews = review ? JSON.parse(await readFile(review, 'utf8')) : undefined;
     const errors = [];
     for (const report of reports) {

@@ -42,13 +42,17 @@ async function runCase(browser, token, sample) {
     question.value = sample.question;
     form.requestSubmit();
   }, sample, requestedModel);
-  await until(() => browser.evaluate(() => /^已收到/.test(document.querySelector('.ask-status').textContent)), '模型作答', 180000);
-  await browser.evaluate(() => document.querySelector('.detailed-review > summary').click());
-  const result = await browser.evaluate(() => {
-    const article = document.querySelector('#ask .ask-answer article');
-    if (!article) throw Error(document.querySelector('.ask-answer')?.textContent || '没有模型回答');
+  await until(() => browser.evaluate(scope => {
+    const status = (scope === 'board' && document.querySelector('.board-status')) || document.querySelector('.ask-status');
+    return /^已收到/.test(status.textContent);
+  }, sample.scope), '模型作答', 180000);
+  const result = await browser.evaluate(scope => {
+    const board = scope === 'board' && document.querySelector('.board-review');
+    const answers = board ? board.querySelector('.board-result') : document.querySelector('#ask .ask-answer');
+    const article = answers.querySelector('article');
+    if (!article) throw Error(answers.textContent || '没有模型回答');
     return {
-      model: article.querySelector('strong').textContent,
+      model: board ? article.previousElementSibling.textContent.split(' · ').at(-1) : article.querySelector('strong').textContent,
       answer: [...article.children].find(e => e.tagName === 'P' && !e.className)?.textContent,
       documents: [...article.querySelectorAll('a')].map(a => ({ page: a.textContent, url: a.href })),
       networkEvidence: [...article.querySelectorAll('li')].map(i => i.textContent),

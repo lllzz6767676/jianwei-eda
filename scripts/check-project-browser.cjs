@@ -115,7 +115,7 @@ async function compareModels(browser, question, scope = 'selected') {
   const comparison = await browser.evaluate(async (question, scope) => {
     const widget = document.querySelector('#ask');
     const form = widget.querySelector('form');
-    const answers = widget.querySelector('.ask-answer');
+    const answers = (scope === 'board' && document.querySelector('.board-result')) || widget.querySelector('.ask-answer');
     const named = key => form.elements.namedItem(key);
     const calls = [];
     const actualFetch = window.fetch;

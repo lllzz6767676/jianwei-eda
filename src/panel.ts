@@ -207,7 +207,7 @@ async function preview(): Promise<void> {
     const plan = view.card?.assembly;
     view.assemblyReview = plan ? { token: plan.signature, intent: readIntent(previewIntents.get(plan.signature)) } : undefined;
     view.analysis = { board, pages, boardManuals, selectedManuals: view.card?.handbook?.materials,
-      selected: makeAnalysisContext(index, kind === 'component' ? 'component' : 'net', id) };
+      selected: makeAnalysisContext(index, kind === 'component' ? 'component' : 'net', id, { followConnectedDevices: true }) };
     render(view);
     if (kind === 'component' && component) {
       const price = await prices.resolve(product(component), { online: navigator.onLine });

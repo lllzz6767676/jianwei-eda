@@ -127,5 +127,5 @@ export function boardHandbooks(index: CircuitIndex) {
   }
   const priority = (p: ManualPart) =>
     ['driver', 'reset', 'led', 'device', 'resistor', 'capacitor'].indexOf(p.topic);
-  return [...unique.values()].sort((a, b) => priority(a) - priority(b)).slice(0, 6);
+  return [...unique.values()].sort((a, b) => priority(a) - priority(b));
 }

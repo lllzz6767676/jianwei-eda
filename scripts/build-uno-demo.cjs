@@ -8,7 +8,7 @@ const { parseArgs, promisify } = require('node:util');
 const esbuild = require('esbuild');
 const { template } = require('./project-template.cjs');
 const { applyConnectionChange } = require('./evaluate.cjs');
-const { auditFieldRun, loadFieldInputs } = require('./check-field-models.cjs');
+const { auditFieldRun, loadFieldArchive } = require('./check-field-models.cjs');
 const { loadReading, readingFor } = require('./field-display.cjs');
 const { loadCore } = require('./model.cjs');
 const { main: checkAssisted } = require('./check-uno-assisted.cjs');
@@ -104,7 +104,7 @@ function referencesFor(source, prices, question) {
 }
 
 async function unoInputs() {
-  return loadFieldInputs({ suiteFile: suitePath });
+  return loadFieldArchive('1.8.0', suitePath);
 }
 
 async function readArchive(required = false) {
