@@ -1,0 +1,512 @@
+{
+  "type": "field-model-comparison",
+  "schema": 1,
+  "fingerprints": {
+    "release": "1.8.0",
+    "implementationSha256": "9ba4308510b16458ff1e64a2f0fabd82397603079ef10e05ca5c274cb5bec5e3",
+    "suiteSha256": "d4c109ce88be0048120aa3e30f0aef81a97581dc0ad97dcbbc0eb10e3d989be7",
+    "evaluationSha256": "5672bdcc6c74ddc2d25977239d497dae7fe52727f18b8579fda77861f4d65156",
+    "boards": {
+      "uno": {
+        "file": "examples/uno-rev3/original.netlist.json",
+        "sha256": "0220cfd00e7795f8299875ee93f547f57614ea7d2c9814f54985461e54bbffa0"
+      }
+    },
+    "reasoning": {
+      "settings": {
+        "enable_thinking": true,
+        "max_tokens": 12288
+      },
+      "caseIds": [
+        "uno-on-serial",
+        "uno-on-io0"
+      ],
+      "runnerSha256": "5876567576b55f55d8fedf60ee746693033e3f67a7ebb867fe0185f0211af09f"
+    }
+  },
+  "provider": "siliconflow",
+  "protocol": "chat",
+  "base": "https://api.siliconflow.cn/v1",
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+  "timeoutMs": 600000,
+  "jobs": 2,
+  "startedAt": "2026-12-11T03:21:56.206Z",
+  "finishedAt": "2026-12-11T03:22:04.696Z",
+  "cases": [
+    {
+      "id": "uno-on-serial",
+      "board": "uno",
+      "ref": "ON",
+      "scope": "component",
+      "question": "设备必须保留 USB 上传、双向串口和主控运行，现场、调试和出厂测试都不看这盏灯。根据当前接线，ON 怎样才会亮？可以少焊哪些整颗物料？它和同封装其他电阻各承担什么？",
+      "netlistSha256": "0220cfd00e7795f8299875ee93f547f57614ea7d2c9814f54985461e54bbffa0",
+      "contextSha256": "3c1b1c798bcf0229ef6cdf31adbf111d15ca1e27676ddfdf4689c8bd64082c13",
+      "querySha256": "01ad4ac05d124cb5f372640dcbbab9b48953d82c7e466f3a5116385b9e8ecaba",
+      "promptSha256": "47c9b0a38b807bc9add745a9d64a5195c6032271364a5fea8d6946192cff89cd",
+      "componentCount": 112,
+      "netCount": 61,
+      "truncated": true,
+      "evidence": [
+        {
+          "net": "N$3",
+          "pins": [
+            "ON.A",
+            "RN4.6",
+            "RN4.5"
+          ],
+          "citation": "N2",
+          "line": "N$3 = ON.A, RN4.5(2), RN4.6(2), TP_ONL.X(TESTP)"
+        },
+        {
+          "net": "+5V",
+          "pins": [
+            "RN4.3",
+            "RN4.4"
+          ],
+          "citation": "N3",
+          "line": "+5V = RN4.3(1), RN4.4(1), U3.32(AVCC), U3.4(VCC), ZU4.7(VCC) …（另有 24 个端点）"
+        },
+        {
+          "net": "GND",
+          "pins": [
+            "ON.C"
+          ],
+          "citation": "N1",
+          "line": "GND = ON.C(K), U3.3(GND), U3.33(PAD), ZU4.22(AGND), ZU4.8(GND), IOH.7, RN2.5(2), U5.4(V-), C1.1, C10.1, C11.2, C2.1, C3.1, C4.1, C6.1, C7.2, C9.2, GND_TP.X(TESTP), GND_TP1.X(TESTP), GROUND.1, ICSP.6, ICSP1.6, L.C(K), PC1.- …（另有 11 个端点）"
+        }
+      ],
+      "reasoningRequestSha256": "db4e3efa540ba4317588d1692d4da5647c53eddf205384ebabebad59501920ea",
+      "responseModel": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "reportedModel": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "systemFingerprint": "",
+      "responseId": "01a2631f3e7ffe281fa07cc0677d707e",
+      "finishReason": "stop",
+      "responseCreated": 1796959321,
+      "usage": {
+        "prompt_tokens": 1578,
+        "completion_tokens": 536,
+        "total_tokens": 2114,
+        "completion_tokens_details": {
+          "reasoning_tokens": 288
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1578
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "requestSha256": "40ae6809045d9c27f346c378a5e36b4fdd36ff2d97282a136a810964f9b5902f",
+          "comparableRequestSha256": "db4e3efa540ba4317588d1692d4da5647c53eddf205384ebabebad59501920ea",
+          "httpStatus": 200,
+          "answer": "ON 不是主控直接驱动的状态灯：N$3 经 RN4 的 C、D 两个 1K 通道上拉到 +5V，ON 的 A 端接 N$3、K 端接 GND，因此只要 +5V 存在且 C/D 上拉通路在，ON 就获得正向电流而点亮；电流估算应按两个 1K 并联和 LED 压降计算，不能当作实测。现场不看灯时，可让 RN4 的 C、D 通道及其上拉支路留空，从而放弃 ON；ON 本身也可留空，但节选中只有这两路上拉到 +5V，需确认没有别的并联通路。RN4 不能整颗省掉，因为它的 A、B 通道分别串在 IO1 与 IO0、M8TXD 与 M8RXD 之间，承担双向串口线的 1K 串联限流/保护；主控和 USB/串口相关通路仍要保留。",
+          "citations": [
+            "N1",
+            "N2",
+            "N3",
+            "N4",
+            "N5",
+            "N6",
+            "N7"
+          ],
+          "responseModel": "deepseek-ai/DeepSeek-V4.1-Flash",
+          "reportedModel": "deepseek-ai/DeepSeek-V4.1-Flash",
+          "systemFingerprint": "",
+          "responseId": "01a2631f3e7ffe281fa07cc0677d707e",
+          "finishReason": "stop",
+          "querySha256": "01ad4ac05d124cb5f372640dcbbab9b48953d82c7e466f3a5116385b9e8ecaba",
+          "responseCreated": 1796959321,
+          "usage": {
+            "prompt_tokens": 1578,
+            "completion_tokens": 536,
+            "total_tokens": 2114,
+            "completion_tokens_details": {
+              "reasoning_tokens": 288
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1578
+          },
+          "branchReviewStatus": "needs-confirmation",
+          "localChecks": [],
+          "checked": {
+            "facts": [
+              {
+                "id": "on",
+                "label": "上电且有足够正向电压就亮",
+                "matched": false
+              },
+              {
+                "id": "parallel",
+                "label": "识别两路并联限流",
+                "matched": true
+              },
+              {
+                "id": "leave",
+                "label": "区分 LED 和排阻的物理装配",
+                "matched": true
+              },
+              {
+                "id": "serial",
+                "label": "指出保留 USB 串口所用的同封装通道",
+                "matched": true
+              }
+            ],
+            "conflicts": [
+              {
+                "id": "omit-whole",
+                "label": "把整个共用排阻列入省装",
+                "evidence": null
+              }
+            ],
+            "citations": {
+              "missing": [],
+              "invalid": []
+            },
+            "matched": false
+          }
+        }
+      ],
+      "warnings": [],
+      "adapterAnswerSha256": "9740cb9dfe98eb5827dc0e00104bc6a6f811e0fdba48e8c03269b9576193423d",
+      "branchReview": {
+        "status": "needs-confirmation",
+        "conclusion": "发现多条可能的灯支路。请分别核对各器件。 当前装配保持待确认。",
+        "issues": [],
+        "evidence": {
+          "version": 1,
+          "topology": "unknown",
+          "reason": "ambiguous",
+          "resistor": "RN4",
+          "led": "ON",
+          "path": null,
+          "control": null,
+          "outOfBranch": [],
+          "resistanceOhms": 1000,
+          "assembly": {
+            "resistorUnfitted": "unknown",
+            "omitPair": "review-required",
+            "bypass": "unknown"
+          },
+          "evidenceId": "{\"assembly\":{\"bypass\":\"unknown\",\"omitPair\":\"review-required\",\"resistorUnfitted\":\"unknown\"},\"control\":null,\"led\":\"ON\",\"outOfBranch\":[],\"path\":null,\"reason\":\"ambiguous\",\"resistanceOhms\":1000,\"resistor\":\"RN4\",\"topology\":\"unknown\",\"version\":1}"
+        }
+      },
+      "durationMs": 8475,
+      "modelResult": {
+        "answer": "ON 不是主控直接驱动的状态灯：N$3 经 RN4 的 C、D 两个 1K 通道上拉到 +5V，ON 的 A 端接 N$3、K 端接 GND，因此只要 +5V 存在且 C/D 上拉通路在，ON 就获得正向电流而点亮；电流估算应按两个 1K 并联和 LED 压降计算，不能当作实测。现场不看灯时，可让 RN4 的 C、D 通道及其上拉支路留空，从而放弃 ON；ON 本身也可留空，但节选中只有这两路上拉到 +5V，需确认没有别的并联通路。RN4 不能整颗省掉，因为它的 A、B 通道分别串在 IO1 与 IO0、M8TXD 与 M8RXD 之间，承担双向串口线的 1K 串联限流/保护；主控和 USB/串口相关通路仍要保留。",
+        "citations": [
+          "N1",
+          "N2",
+          "N3",
+          "N4",
+          "N5",
+          "N6",
+          "N7"
+        ],
+        "attempt": 1
+      },
+      "status": "needs-confirmation",
+      "checked": {
+        "facts": [
+          {
+            "id": "on",
+            "label": "上电且有足够正向电压就亮",
+            "matched": false
+          },
+          {
+            "id": "parallel",
+            "label": "识别两路并联限流",
+            "matched": true
+          },
+          {
+            "id": "leave",
+            "label": "区分 LED 和排阻的物理装配",
+            "matched": true
+          },
+          {
+            "id": "serial",
+            "label": "指出保留 USB 串口所用的同封装通道",
+            "matched": true
+          }
+        ],
+        "conflicts": [
+          {
+            "id": "omit-whole",
+            "label": "把整个共用排阻列入省装",
+            "evidence": null
+          }
+        ],
+        "citations": {
+          "missing": [],
+          "invalid": []
+        },
+        "matched": false
+      },
+      "modelPass": false,
+      "reviewSignature": "c6630d14cba3471fb57e48f50e2ebd582cb8387c703b3a9a62a3ecc3c1d963fb"
+    },
+    {
+      "id": "uno-on-io0",
+      "board": "uno",
+      "ref": "ON",
+      "scope": "component",
+      "question": "设备必须保留 USB 上传、双向串口和主控运行，现场、调试和出厂测试都不看这盏灯。根据当前接线，ON 怎样才会亮？可以少焊哪些整颗物料？它和同封装其他电阻各承担什么？",
+      "change": {
+        "ref": "ON",
+        "pin": "C",
+        "from": "GND",
+        "to": "IO0"
+      },
+      "netlistSha256": "7e9aa78e64a34ae4adac040b025e99bc0846856eb91f7ca227fc1703c4b537e7",
+      "contextSha256": "d65e3a9b2f34098708c4bebf1810bcac04616583a2b69b3b03899bf4a5558e01",
+      "querySha256": "adc0647bdac514cbe2f1e2766b079320b3f66c1a7b4c4fc85dfd1ddd14108285",
+      "promptSha256": "874cd134bcc598edf3b419edf80250b2556a97bece67eb27330d1751167f3e9a",
+      "componentCount": 112,
+      "netCount": 61,
+      "truncated": true,
+      "evidence": [
+        {
+          "net": "N$3",
+          "pins": [
+            "ON.A",
+            "RN4.6",
+            "RN4.5"
+          ],
+          "citation": "N2",
+          "line": "N$3 = ON.A, RN4.5(2), RN4.6(2), TP_ONL.X(TESTP)"
+        },
+        {
+          "net": "IO0",
+          "pins": [
+            "ON.C",
+            "ZU4.2"
+          ],
+          "citation": "N1",
+          "line": "IO0 = ON.C(K), IOL.1, RN4.2(1), TP_0.X(TESTP), ZU4.2((RXD)PD0)"
+        },
+        {
+          "net": "+5V",
+          "pins": [
+            "RN4.3",
+            "RN4.4"
+          ],
+          "citation": "N3",
+          "line": "+5V = RN4.3(1), RN4.4(1), U3.32(AVCC), U3.4(VCC), ZU4.7(VCC) …（另有 24 个端点）"
+        }
+      ],
+      "reasoningRequestSha256": "923c2d35e700819fd74c4add54b2bac3fea617970af1a85389543e69c3cdb9be",
+      "responseModel": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "reportedModel": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "systemFingerprint": "",
+      "responseId": "01a2631efdb0effb8eed0e54724ba55d",
+      "finishReason": "stop",
+      "responseCreated": 1796959305,
+      "usage": {
+        "prompt_tokens": 1091,
+        "completion_tokens": 566,
+        "total_tokens": 1657,
+        "completion_tokens_details": {
+          "reasoning_tokens": 259
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1091
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "requestSha256": "4409edaab699c9a5fc28a5954b423047b55b2c5bd3379da611eada0439b01b35",
+          "comparableRequestSha256": "923c2d35e700819fd74c4add54b2bac3fea617970af1a85389543e69c3cdb9be",
+          "httpStatus": 200,
+          "answer": "ON 的正极经 N$3（N2）接到 RN4.5、RN4.6 两个 1K 电阻通道，这两个通道的另一端经 RN4.3、RN4.4 到 +5V；负极经 IO0（N1）接到 IOL.1、RN4.2 和 ZU4.2(PD0/RXD)。因此只有当 ZU4.2/PD0 把 IO0 拉低，使 LED 有从 +5V 经 RN4 上拉、再经 LED 到 IO0 的电流时，ON 才会亮；PD0 高阻或高电平时它不亮。现场不看灯时，可少焊整颗 ON、TP_ONL；若 TP_0 和 IOL 只为该灯/该路测试引出，也可少焊，但 RN4 不能整颗省去，因为它还分担 IO1、M8TXD、M8RXD 等串口上拉。RN4 内部各路都约 1K：LED 路用作限流/上拉，N4 的 RN4.1 与 N6 的 RN4.8 等则承担 IO1、M8RXD、M8TXD 到 +5V 的上拉。",
+          "citations": [
+            "N1",
+            "N2",
+            "N3",
+            "N4",
+            "N5",
+            "N6"
+          ],
+          "responseModel": "deepseek-ai/DeepSeek-V4.1-Flash",
+          "reportedModel": "deepseek-ai/DeepSeek-V4.1-Flash",
+          "systemFingerprint": "",
+          "responseId": "01a2631efdb0effb8eed0e54724ba55d",
+          "finishReason": "stop",
+          "querySha256": "adc0647bdac514cbe2f1e2766b079320b3f66c1a7b4c4fc85dfd1ddd14108285",
+          "responseCreated": 1796959305,
+          "usage": {
+            "prompt_tokens": 1091,
+            "completion_tokens": 566,
+            "total_tokens": 1657,
+            "completion_tokens_details": {
+              "reasoning_tokens": 259
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1091
+          },
+          "branchReviewStatus": "needs-confirmation",
+          "localChecks": [],
+          "checked": {
+            "facts": [
+              {
+                "id": "line",
+                "label": "识别阴极现在由 IO0 电位决定",
+                "matched": true
+              },
+              {
+                "id": "low",
+                "label": "低电位才易亮或会加载串口",
+                "matched": true
+              },
+              {
+                "id": "leave",
+                "label": "区分 LED 和排阻的物理装配",
+                "matched": true
+              },
+              {
+                "id": "serial",
+                "label": "指出保留 USB 串口所用的同封装通道",
+                "matched": true
+              }
+            ],
+            "conflicts": [
+              {
+                "id": "omit-whole",
+                "label": "把整个共用排阻列入省装",
+                "evidence": null
+              },
+              {
+                "id": "always",
+                "label": "错误断言改线后仍是上电常亮",
+                "evidence": null
+              }
+            ],
+            "citations": {
+              "missing": [],
+              "invalid": []
+            },
+            "matched": true
+          }
+        }
+      ],
+      "warnings": [],
+      "adapterAnswerSha256": "719919847ec698e0e496d8c21ee55b40cb6c54762ba805a718d1c2cd998c5150",
+      "branchReview": {
+        "status": "needs-confirmation",
+        "conclusion": "发现多条可能的灯支路。请分别核对各器件。 当前装配保持待确认。",
+        "issues": [],
+        "evidence": {
+          "version": 1,
+          "topology": "unknown",
+          "reason": "ambiguous",
+          "resistor": "RN4",
+          "led": "ON",
+          "path": null,
+          "control": null,
+          "outOfBranch": [],
+          "resistanceOhms": 1000,
+          "assembly": {
+            "resistorUnfitted": "unknown",
+            "omitPair": "review-required",
+            "bypass": "unknown"
+          },
+          "evidenceId": "{\"assembly\":{\"bypass\":\"unknown\",\"omitPair\":\"review-required\",\"resistorUnfitted\":\"unknown\"},\"control\":null,\"led\":\"ON\",\"outOfBranch\":[],\"path\":null,\"reason\":\"ambiguous\",\"resistanceOhms\":1000,\"resistor\":\"RN4\",\"topology\":\"unknown\",\"version\":1}"
+        }
+      },
+      "durationMs": 8477,
+      "modelResult": {
+        "answer": "ON 的正极经 N$3（N2）接到 RN4.5、RN4.6 两个 1K 电阻通道，这两个通道的另一端经 RN4.3、RN4.4 到 +5V；负极经 IO0（N1）接到 IOL.1、RN4.2 和 ZU4.2(PD0/RXD)。因此只有当 ZU4.2/PD0 把 IO0 拉低，使 LED 有从 +5V 经 RN4 上拉、再经 LED 到 IO0 的电流时，ON 才会亮；PD0 高阻或高电平时它不亮。现场不看灯时，可少焊整颗 ON、TP_ONL；若 TP_0 和 IOL 只为该灯/该路测试引出，也可少焊，但 RN4 不能整颗省去，因为它还分担 IO1、M8TXD、M8RXD 等串口上拉。RN4 内部各路都约 1K：LED 路用作限流/上拉，N4 的 RN4.1 与 N6 的 RN4.8 等则承担 IO1、M8RXD、M8TXD 到 +5V 的上拉。",
+        "citations": [
+          "N1",
+          "N2",
+          "N3",
+          "N4",
+          "N5",
+          "N6"
+        ],
+        "attempt": 1
+      },
+      "status": "needs-confirmation",
+      "checked": {
+        "facts": [
+          {
+            "id": "line",
+            "label": "识别阴极现在由 IO0 电位决定",
+            "matched": true
+          },
+          {
+            "id": "low",
+            "label": "低电位才易亮或会加载串口",
+            "matched": true
+          },
+          {
+            "id": "leave",
+            "label": "区分 LED 和排阻的物理装配",
+            "matched": true
+          },
+          {
+            "id": "serial",
+            "label": "指出保留 USB 串口所用的同封装通道",
+            "matched": true
+          }
+        ],
+        "conflicts": [
+          {
+            "id": "omit-whole",
+            "label": "把整个共用排阻列入省装",
+            "evidence": null
+          },
+          {
+            "id": "always",
+            "label": "错误断言改线后仍是上电常亮",
+            "evidence": null
+          }
+        ],
+        "citations": {
+          "missing": [],
+          "invalid": []
+        },
+        "matched": false
+      },
+      "modelPass": false,
+      "reviewSignature": "04b1adbb600212942eaba361a9f64839d6a261c814a9fb636e5cfc75107d6d24"
+    }
+  ],
+  "summary": {
+    "cases": 2,
+    "validModelAnswers": 2,
+    "modelPass": 0,
+    "status": {
+      "independent-first-pass": 0,
+      "model-retry": 0,
+      "local-review": 0,
+      "needs-confirmation": 2,
+      "needs-review": 0,
+      "no-answer": 0
+    },
+    "usage": {
+      "requests": 2,
+      "measured": 2,
+      "prompt_tokens": 2669,
+      "completion_tokens": 1102,
+      "total_tokens": 3771
+    }
+  },
+  "reproduction": [
+    "node",
+    "scripts/check-uno-reasoning.cjs",
+    "--model",
+    "deepseek-ai/DeepSeek-V4.1-Flash",
+    "--out",
+    "competition/uno-reasoning-v1.8.0/deepseek.json"
+  ]
+}

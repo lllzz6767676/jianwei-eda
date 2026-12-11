@@ -53,3 +53,12 @@ e64f3e73c8353cab2523ea3c5a2afbac9ede63fd7d134464b296f0e3eddba5cd  competition/un
 0dd300e8e55c47e48809396b0c593e80e3d0e0a7f007d2e598b3812ece286ee4  competition/uno-assisted-v1.8.0/kimi.json
 1332ef2670fa938b3df7f2580c74515d830cd44476fe168d1719bf57ad3236a3  competition/uno-assisted-v1.8.0/glm.json
 5fdcbd2bde7fdb00a31d75f28b33ecfd3a3b0fdc568903209f897dc7ea6bae61  competition/uno-assisted-v1.8.0/review.json
+5876567576b55f55d8fedf60ee746693033e3f67a7ebb867fe0185f0211af09f  scripts/check-uno-reasoning.cjs
+cca8ccc405b7edbf03d1502d11bc3183076240fdfd46204fbc8b534942eeea04  scripts/retry-uno-reasoning.cjs
+127da0f1281fb171ff425205ee5c0b8e2b4998a99d25711ba7871a9d9740671a  competition/uno-reasoning-v1.8.0/criteria.md
+19c313ce2481632c1a7721e447ab9ca53c31fe4ef5939ae5432c35b877f0680c  competition/uno-reasoning-v1.8.0/README.md
+ee7f3e2cd9d7c81d99572df4394d2d42aaa6e04ac5cc6f6338825c3c936c0e87  competition/uno-reasoning-v1.8.0/deepseek.json
+80d66df1a1042adddf1ba1a5ff08b713ca73e1df2c97a052d9e0b7eaa611febb  competition/uno-reasoning-v1.8.0/xing.json
+20e8232e04890795f84f790237431b604da2e8b516f5368efec4468d7de1fb5b  competition/uno-reasoning-v1.8.0/xing-original-retry.json
+707f02997af132b39016ef57a362cfb275accd4270d28e76b9c57de62f2bc736  competition/uno-reasoning-v1.8.0/xing-original-stream.json
+3ae6c734c25a3a63b44c552173fa438c0f7687a6ba969f02f4835c8363ab734a  competition/uno-reasoning-v1.8.0/review.json

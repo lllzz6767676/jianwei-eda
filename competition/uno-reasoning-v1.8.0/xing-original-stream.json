@@ -1,0 +1,53 @@
+{
+  "type": "uno-reasoning-recovery",
+  "parentReport": "competition/uno-reasoning-v1.8.0/xing.json",
+  "parentReportSha256": "80d66df1a1042adddf1ba1a5ff08b713ca73e1df2c97a052d9e0b7eaa611febb",
+  "model": "XingChenAGI/Xing4.1-Preview",
+  "caseId": "uno-on-serial",
+  "promptSha256": "47c9b0a38b807bc9add745a9d64a5195c6032271364a5fea8d6946192cff89cd",
+  "requestSha256": "e8b044c972cc38f55de162b44af3411b3ab0b75411ef0e81b847f074e6a8c514",
+  "question": "设备必须保留 USB 上传、双向串口和主控运行，现场、调试和出厂测试都不看这盏灯。根据当前接线，ON 怎样才会亮？可以少焊哪些整颗物料？它和同封装其他电阻各承担什么？",
+  "startedAt": "2026-12-11T03:40:37.647Z",
+  "transport": "SSE",
+  "timeoutMs": 600000,
+  "previousFailure": "competition/uno-reasoning-v1.8.0/xing-original-retry.json",
+  "previousFailureSha256": "20e8232e04890795f84f790237431b604da2e8b516f5368efec4468d7de1fb5b",
+  "httpStatus": 200,
+  "streamEvents": 7598,
+  "firstEventMs": 2057,
+  "api": {
+    "reportedModel": "XingChenAGI/Xing4.1-Preview",
+    "responseModel": "XingChenAGI/Xing4.1-Preview",
+    "finishReason": "stop",
+    "systemFingerprint": "",
+    "responseId": "01a2633048460a354acd932d3fbc6b5a",
+    "responseCreated": 1796960438,
+    "usage": {
+      "prompt_tokens": 1515,
+      "completion_tokens": 7597,
+      "total_tokens": 9112,
+      "completion_tokens_details": {
+        "reasoning_tokens": 7323
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 1472
+      },
+      "prompt_cache_hit_tokens": 1472,
+      "prompt_cache_miss_tokens": 43
+    }
+  },
+  "answer": {
+    "answer": "结论：ON 是上电指示灯，+5V 经 RN4 的 C/D 两路 1k 把 N$3 拉高，电流走 +5V→RN4.3/RN4.4→RN4.6/RN4.5→N$3→ON.A→ON.C→GND，所以只要 +5V 在且 N$3 不被外电路拉低，它就亮；节选里没有看到 GPIO 控制它。可省整颗 ON LED，若也不需要 N$3 测试点可省 TP_ONL，但不能省 RN4，因为 RN4 的 A/B 通道是 ZU4 与 U3 之间及 IO0/IO1 的串口通路，省掉会断 N5-N7、N4-N6，破坏 USB 上传和双向串口。RN4 的 C/D 通道承担 ON 的限流/上拉，A 通道接 IO1/ZU4.TXD 与 M8TXD/U3.RXD，B 通道接 IO0/ZU4.RXD 与 M8RXD/U3.TXD；RN2 的其余连接未在节选中给出，不能断言。",
+    "citations": [
+      "N1",
+      "N2",
+      "N3",
+      "N4",
+      "N5",
+      "N6",
+      "N7"
+    ]
+  },
+  "reviewSignature": "ae8ef399ae39df72edb2c75e1f94514bf51bced51b4e0c1690676c5aa91c82d6",
+  "finishedAt": "2026-12-11T03:44:46.336Z"
+}

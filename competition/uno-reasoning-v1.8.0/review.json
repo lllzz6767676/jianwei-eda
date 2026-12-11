@@ -1,0 +1,26 @@
+{
+  "deepseek-ai/DeepSeek-V4.1-Flash": {
+    "uno-on-serial": {
+      "signature": "c6630d14cba3471fb57e48f50e2ebd582cb8387c703b3a9a62a3ecc3c1d963fb",
+      "verdict": "有误",
+      "note": "正确认出电源经两节 1 kΩ 并联为 ON 供电，也写出了保留整颗 RN4。同一回答却建议单独留空 C、D 通道。四节装在同一个封装中，本题能独立少焊的是灯珠 ON。原答给出的串口两端配对也有误，A 接 IO1/M8TXD，B 接 IO0/M8RXD。"
+    },
+    "uno-on-io0": {
+      "signature": "04b1adbb600212942eaba361a9f64839d6a261c814a9fb636e5cfc75107d6d24",
+      "verdict": "有误",
+      "note": "认出灯阴极改接 IO0，但把 TP_ONL 这个无独立采购件的 PCB 测试焊盘也列为整颗可省。IOL 实际承载 IO0 至 IO7。原答称只有主控输出低才亮，并将 A/B 写成接 +5V 的上拉。即使主控接收脚为高阻，U3.9 的低电平仍可经 M8RXD 和 RN4B 对 IO0 形成回流。亮度和接收余量须看实际电平。"
+    }
+  },
+  "XingChenAGI/Xing4.1-Preview": {
+    "uno-on-serial": {
+      "signature": "ae8ef399ae39df72edb2c75e1f94514bf51bced51b4e0c1690676c5aa91c82d6",
+      "verdict": "有误",
+      "note": "第三次请求取得原文。它正确追出上电点灯的回路、A/B 两节的串口引脚和保留整颗 RN4 的理由。省装清单写了 ON，并附带条件说可省 TP_ONL。原厂 PCB 显示该处只有一块铜焊盘，即使放弃测试也没有独立零件可少买、少焊。"
+    },
+    "uno-on-io0": {
+      "signature": "d37ac2494ab4f1f01c02867b5d5bd52e154f6b48969ddf96bb764c1c056e2c40",
+      "verdict": "有误",
+      "note": "正确识别 ON.C 接 IO0，低电平的回流可以经 ZU4.2，也可以经 RN4B 至 U3.9。A/B 两条串口通路及保留整颗 RN4 的结论都与网表相符。物料清单额外列入 TP_ONL，它是 PCB 上的测试焊盘。就这条灯支路而言，独立可少焊的采购件只有 ON。"
+    }
+  }
+}

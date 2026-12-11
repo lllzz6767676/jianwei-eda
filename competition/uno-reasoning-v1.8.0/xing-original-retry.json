@@ -1,0 +1,15 @@
+{
+  "type": "uno-reasoning-recovery",
+  "parentReport": "competition/uno-reasoning-v1.8.0/xing.json",
+  "parentReportSha256": "80d66df1a1042adddf1ba1a5ff08b713ca73e1df2c97a052d9e0b7eaa611febb",
+  "model": "XingChenAGI/Xing4.1-Preview",
+  "caseId": "uno-on-serial",
+  "promptSha256": "47c9b0a38b807bc9add745a9d64a5195c6032271364a5fea8d6946192cff89cd",
+  "requestSha256": "36450ba64cba937d29b656e869a490971b64c94697a216eff319c48e5fd53fb6",
+  "question": "设备必须保留 USB 上传、双向串口和主控运行，现场、调试和出厂测试都不看这盏灯。根据当前接线，ON 怎样才会亮？可以少焊哪些整颗物料？它和同封装其他电阻各承担什么？",
+  "startedAt": "2026-12-11T03:29:15.790Z",
+  "transport": "node:https",
+  "timeoutMs": 600000,
+  "error": "等待模型超时。",
+  "finishedAt": "2026-12-11T03:39:15.810Z"
+}
