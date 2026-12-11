@@ -310,10 +310,17 @@ async function liveReplay(browser, url, archive, id, pageIndex) {
   const sent = await browser.evaluate(() => window.unoReplay);
   assert.deepEqual(sent.rejected, []);
   assert.equal(sent.requests.length, 2);
+  const boardFile = path.resolve(__dirname, '../examples/uno-rev3', input.change ? 'rewired.netlist.json' : 'original.netlist.json');
+  const [core, netlist] = await Promise.all([loadCore(), fs.readFile(boardFile, 'utf8')]);
+  const part = core.parseJlcNetlist(netlist).componentFor('', input.ref);
+  assert(part?.model);
+  assert.deepEqual(sent.requests[0].context, sent.requests[1].context);
   sent.requests.forEach((request, i) => {
     assert.equal(request.model, replies[i].model);
     assert.equal(request.question, input.question);
-    assert.deepEqual(request.context, context);
+    // New exports carry the manufacturer model as well as the historical wiring evidence.
+    const expected = Object.hasOwn(request.context, 'partModel') ? { ...context, partModel: part.model } : context;
+    assert.deepEqual(request.context, expected);
   });
   await showReview(browser);
   for (const [i, reply] of replies.entries()) {

@@ -125,4 +125,4 @@ if (require.main === module) {
   }).catch(error => { console.error(error.message); process.exitCode = 1; });
 }
 
-module.exports = { main };
+module.exports = { main, prepareAssisted };

@@ -6,7 +6,7 @@ const { pathToFileURL } = require('node:url');
 const { parseArgs } = require('node:util');
 const { startBrowser, until, enterOffline } = require('./browser-test.cjs');
 
-const file = path.resolve(__dirname, '../build/dist/见微-装配取舍示例.html');
+const defaultFile = path.resolve(__dirname, '../build/dist/见微-装配取舍示例.html');
 const goal = value => '.assembly [data-goal="' + value + '"]';
 const part = id => '#drawing [data-key="component:' + id + '"]';
 const status = browser => browser.evaluate(() => document.querySelector('.assembly-status')?.textContent);
@@ -31,7 +31,9 @@ async function open(browser, source) {
   await enterOffline(browser.evaluate);
 }
 async function main() {
-  const { values } = parseArgs({options:{native:{type:'string'}}});
+  const { values, positionals } = parseArgs({allowPositionals:true, options:{native:{type:'string'}}});
+  assert(positionals.length <= 1, '可指定一个待检查的装配取舍 HTML。');
+  const file = positionals.length ? path.resolve(positionals[0]) : defaultFile;
   const dir = await fs.mkdtemp(path.join(os.tmpdir(),'jianwei-assembly-'));
   const first = await startBrowser();
   let second, saved;

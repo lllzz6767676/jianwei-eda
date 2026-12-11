@@ -4,9 +4,11 @@
 
 **工具生态赛道 · #嘉立创EDA AI生态热身赛**
 
+**下载与使用**　第一次试用可以只下载一个 HTML，双击后选「仅离线点读」。在自己的原理图里使用时下载扩展；启用云端或本机模型时下载完整 ZIP，使用自己的模型服务。中文指南包含安装步骤、配对、双模型、手册与价格、删除确认、离线转发和故障排查。[中文使用指南](使用指南.md) · [v1.8.7 完整包](https://github.com/lllzz6767676/jianwei-eda/releases/download/v1.8.7/jianwei-1.8.7.zip) · [全部发布文件与校验值](https://github.com/lllzz6767676/jianwei-eda/releases/tag/v1.8.7)
+
 **先试用**　打开装配取舍示例，选「仅离线点读」，点状态灯旁的 R2。选「需要这项功能」，R2 和 D1 都应保留。换成「接受失去这项功能」，分别确认调试和生产验收都用不到这盏灯，两者就会列为省装候选。再点同为 1 kΩ 的 R8，它接到扩展口，外接设备的用途还要确认。整个过程可以断网操作。
 
-[安装 v1.8.7 扩展](build/dist/schematic-reader_v1.8.7.eext) · [UNO 原图点读与双模型对照](build/dist/见微-UNO装配复核.html) · [观看 UNO 操作实录](competition/见微-UNO装配复核.mp4) · [三张真实板点读](build/dist/见微-三张真实板点读.html) · [装配取舍示例](build/dist/见微-装配取舍示例.html) · [整板点读](build/dist/见微-原理图点读示例.html) · [目标验收表](competition/acceptance.md)
+[安装 v1.8.7 扩展](https://github.com/lllzz6767676/jianwei-eda/releases/download/v1.8.7/schematic-reader_v1.8.7.eext) · [下载 UNO 原图点读与双模型对照](https://github.com/lllzz6767676/jianwei-eda/releases/download/v1.8.7/jianwei-uno-demo.html) · [观看 UNO 操作实录](competition/见微-UNO装配复核.mp4) · [三张真实板点读](build/dist/见微-三张真实板点读.html) · [下载装配取舍示例](https://github.com/lllzz6767676/jianwei-eda/releases/download/v1.8.7/jianwei-assembly-demo.html) · [整板点读](build/dist/见微-原理图点读示例.html) · [目标验收表](competition/acceptance.md)
 
 **试试一盏能省的灯和一颗要保留的排阻。** 打开 UNO 点读 HTML，选择「仅离线点读」，点绿灯 ON。产品、调试和验收都用不到上电提示时，可以只省这颗灯。再点图中 RN4 的任意一节，能看到它的四节电阻实际装在同一个八脚封装内。拿掉整颗还会断开 USB 上传所需的两条串口线。切到「单脚改接副本」，同一颗灯接到了共享的 IO0，点亮条件和装配建议随之改变。两图可对照两款模型的原话、引脚依据与工程复核。[独立实板记录和采购差额](competition/uno-evidence.md) · [双模型逐题结果与复跑命令](competition/uno-results.md)
 
@@ -118,7 +120,7 @@ npm run matrix
 
 ## 开发与验证
 
-早期安装包、摘要和 Git 基线日期可在[开发记录](competition/development.md)中核对。项目保存在本地 Git 仓库，按 MIT 许可整理。
+源码和开发历史可在公开仓库核对。早期安装包、摘要及 Git 基线日期见开发记录。[开发记录](competition/development.md) · [GitHub 仓库](https://github.com/lllzz6767676/jianwei-eda)
 
 环境要求 Node.js 22.13 或以上。重建样板测试数据另需 Python 3。
 
@@ -150,6 +152,7 @@ npm run examples -- --netlist build/model-runs/eda-live.json
 
 | 检查 | 结果 |
 | --- | --- |
+| v1.8.7 GitHub 发行文件 | 131 项自动测试通过。断网打开本版装配示例后，在两份独立的浏览器配置间保存并接收方案。UNO 示例核对 16 条历史记录，包含一条明确标记的超时；回放流程未向外部发送请求。使用本版扩展在 EDA V4.1.128 的独立示例工程确认删除状态灯支路后，其余 171 个引脚的网名与原网表一致。[复跑命令](使用指南.md#开发者复跑) |
 | v1.8.0 从原理图删除一项功能 | 在嘉立创 EDA 专业版 4.1.128 的独立工程中选中状态灯支路。取消后仍有原来的 36 个位号。确认后只移除 R14 和 LED1，余下 34 个位号的 171 个引脚逐一对上原来的网名。测试脚本提供选中对象和弹窗选择，正式扩展执行删除，再由宿主导出网表核对。[确认框、删除前后的完整位号](competition/native-feature-removal-v1.8.0.json) |
 | v1.5.0 装配取舍 | 在嘉立创 EDA 专业版 V4.1.128 点选同一支路，依次得到应保留、待确认和省装候选。关闭点读后重开恢复选择。从原生菜单保存的文件在断网浏览器中恢复原图、两项确认和两个候选装配位。 |
 | v1.5.0 单文件交接 | 在独立的 Edge 浏览器之间转交方案，复核 R2/D1、F1、R8 三种结果、引脚依据、390 像素宽界面和撤回操作。运行 `npm run demos` 和 `node scripts/check-assembly-browser.cjs` 即可复验。 |

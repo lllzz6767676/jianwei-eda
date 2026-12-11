@@ -11,7 +11,7 @@ const { applyConnectionChange } = require('./evaluate.cjs');
 const { auditFieldRun, loadFieldArchive } = require('./check-field-models.cjs');
 const { loadReading, readingFor } = require('./field-display.cjs');
 const { loadCore } = require('./model.cjs');
-const { main: checkAssisted } = require('./check-uno-assisted.cjs');
+const { main: checkAssisted, prepareAssisted } = require('./check-uno-assisted.cjs');
 
 const root = path.resolve(__dirname, '..');
 const folder = path.join(root, 'examples', 'uno-rev3');
@@ -149,19 +149,19 @@ async function readAssistedArchive(blind, required) {
   }
   const [audit, plan] = await Promise.all([
     checkAssisted([...files.flatMap(file => ['--audit', path.join(root, file)]), '--review', path.join(root, review)]),
-    checkAssisted(['--plan']),
+    prepareAssisted(true),
   ]);
   assert(audit.valid, [...audit.errors, ...audit.reports.flatMap(report => report.errors)].join('、'));
   assert.equal(audit.mode, assistedMode);
   assert(audit.cases.every(entry => entry.sameInitialRequest === true), '辅助实测的首轮请求需要一致。');
-  assert.deepEqual(plan.cases.map(entry => entry.id), [originalId, variantId]);
-  const cases = plan.cases.map(input => {
+  assert.deepEqual(plan.cases.map(entry => entry.input.id), [originalId, variantId]);
+  const cases = plan.cases.map(({input, context}) => {
     const original = blind.inputs.cases.find(entry => entry.input.id === input.id);
     assert.equal(input.originalContextSha256, original.input.contextSha256);
     assert.equal(input.originalPromptSha256, original.input.promptSha256);
     assert.equal(input.netlistSha256, original.input.netlistSha256);
     assert.equal(input.question, original.input.question);
-    const context = { ...original.context, anchors: [...original.context.anchors, ...input.attachedEvidence] };
+    assert.deepEqual(context.anchors, [...original.context.anchors, ...input.attachedEvidence]);
     assert.equal(sha(JSON.stringify(context)), input.contextSha256);
     return { input, context };
   });
