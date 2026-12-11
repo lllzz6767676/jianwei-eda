@@ -11,7 +11,8 @@ const exec = promisify(execFile);
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const sourcePath = 'upstream/Hardware/ProPrj_stm32_2025-12-13.epro';
 
-async function check({ eda, packagePath, sha256, out }) {
+async function check({ eda, packagePath, sha256, out, featureRemoval = false }) {
+  const phases = featureRemoval ? ['delete-feature'] : ['inspect', 'rewire', 'delete', 'export'];
   const bytes = await fs.readFile(packagePath);
   const packageSha256 = hash(bytes);
   if (sha256 && packageSha256 !== sha256.toLowerCase()) throw new Error('扩展内容与冻结的 SHA-256 不一致');
@@ -60,11 +61,11 @@ async function check({ eda, packagePath, sha256, out }) {
     'if (!tab || !await eda.dmt_EditorControl.waitForDocumentReady(tab)) throw Error("原理图 P1 未就绪");',
     'return {projectId:item.uuid,pageId:page.uuid,page:page.name,version:eda.sys_Environment.getEditorCurrentVersion()};',
   ].join('\n'));
-  const opened = await cli('open');
+  const opened = await cli('open', ...(featureRemoval ? ['--headless', 'true'] : []));
   const sessionId = opened.sessionId;
   assert(sessionId && !before.some(row => row.sessionId === sessionId), 'CLI 返回已有会话，停止验收');
   const testSession = (await cli('session', 'list')).find(row => row.sessionId === sessionId);
-  assert(testSession?.origin === 'cli' && !testSession.headless && !testSession.path, '无法确认新会话与其他工程隔离');
+  assert(testSession?.origin === 'cli' && Boolean(testSession.headless) === featureRemoval && !testSession.path, '无法确认新会话与其他工程隔离');
   const invoke = (file, timeout) => cli('invoke', '--session', sessionId, '--code-file', file, '--timeout', String(timeout));
   let result;
   try {
@@ -97,25 +98,27 @@ async function check({ eda, packagePath, sha256, out }) {
       result.steps.nativeRead = { error: error.message };
       console.log('nativeRead ' + error.message);
     }
-    const selectProgram = path.join(stage, 'select-native-sdk.js');
-    await fs.writeFile(selectProgram, [
-      'if ((await eda.dmt_Schematic.getCurrentSchematicPageInfo())?.uuid !== ' + JSON.stringify(fixture.pageId) + ') throw Error("图页已切换");',
-      'const r14 = (await eda.sch_PrimitiveComponent.getAll()).find(p => p.getState_Designator() === "R14");',
-      'if (!r14) throw Error("原生图页缺少 R14");',
-      'const primitive = r14.getState_PrimitiveId();',
-      'await eda.sch_SelectControl.clearSelected();',
-      'const result = await eda.sch_SelectControl.doSelectPrimitives(primitive);',
-      'return { ref:"R14", applied: Boolean(result), verified: (await eda.sch_SelectControl.getSelectedPrimitives_PrimitiveId()).includes(primitive) };',
-    ].join('\n'));
-    try {
-      result.steps.nativeSelection = await invoke(selectProgram, 16000);
-      assert.equal(result.steps.nativeSelection.verified, true, '宿主未确认原生选择');
-      console.log('nativeSelection 通过');
-    } catch (error) {
-      result.steps.nativeSelection = { error: error.message };
-      console.log('nativeSelection ' + error.message);
+    if (!featureRemoval) {
+      const selectProgram = path.join(stage, 'select-native-sdk.js');
+      await fs.writeFile(selectProgram, [
+        'if ((await eda.dmt_Schematic.getCurrentSchematicPageInfo())?.uuid !== ' + JSON.stringify(fixture.pageId) + ') throw Error("图页已切换");',
+        'const r14 = (await eda.sch_PrimitiveComponent.getAll()).find(p => p.getState_Designator() === "R14");',
+        'if (!r14) throw Error("原生图页缺少 R14");',
+        'const primitive = r14.getState_PrimitiveId();',
+        'await eda.sch_SelectControl.clearSelected();',
+        'const result = await eda.sch_SelectControl.doSelectPrimitives(primitive);',
+        'return { ref:"R14", applied: Boolean(result), verified: (await eda.sch_SelectControl.getSelectedPrimitives_PrimitiveId()).includes(primitive) };',
+      ].join('\n'));
+      try {
+        result.steps.nativeSelection = await invoke(selectProgram, 16000);
+        assert.equal(result.steps.nativeSelection.verified, true, '宿主未确认原生选择');
+        console.log('nativeSelection 通过');
+      } catch (error) {
+        result.steps.nativeSelection = { error: error.message };
+        console.log('nativeSelection ' + error.message);
+      }
     }
-    for (const phase of ['inspect', 'rewire', 'delete', 'export']) {
+    for (const phase of phases) {
       const actualProgram = path.join(stage, 'probe-' + phase + '.js');
       await fs.writeFile(actualProgram, harness
         .replace('__NATIVE_FIXTURE__', () => JSON.stringify(fixture))
@@ -140,7 +143,7 @@ async function check({ eda, packagePath, sha256, out }) {
     }
   } finally {
     const target = (await cli('session', 'list')).find(row => row.sessionId === sessionId);
-    if (target?.origin === 'cli' && !target.headless && (!target.path || path.resolve(target.path).startsWith(stage + path.sep))) {
+    if (target?.origin === 'cli' && Boolean(target.headless) === featureRemoval && (!target.path || path.resolve(target.path).startsWith(stage + path.sep))) {
       await cli('session', 'close', '--session', sessionId, '--destroy');
     }
     const after = await cli('session', 'list');
@@ -151,13 +154,18 @@ async function check({ eda, packagePath, sha256, out }) {
   const record = path.join(stage, 'native-acceptance.json');
   await fs.writeFile(record, JSON.stringify({ ...result, existingSessionsPreserved: true }, null, 2) + '\n');
   console.log(JSON.stringify({ ...result, record: path.relative(root, record), existingSessionsPreserved: true }, null, 2));
-  if (Object.values(result.steps).some(step => step.error) || Object.keys(result.steps).length !== 6) process.exitCode = 1;
+  const required = featureRemoval ? ['nativeRead', ...phases] : ['nativeRead', 'nativeSelection', ...phases];
+  if (required.some(name => !result.steps[name] || result.steps[name].error)) process.exitCode = 1;
 }
 
 if (require.main === module) {
-  const { values } = parseArgs({ options: Object.fromEntries(['eda', 'package', 'sha256', 'out'].map(name => [name, { type:'string' }])) });
+  const { values } = parseArgs({ options: {
+    ...Object.fromEntries(['eda', 'package', 'sha256', 'out'].map(name => [name, { type:'string' }])),
+    'feature-removal': { type: 'boolean' },
+  } });
   if (!values.package) throw new Error('用法 node scripts/check-native-release.cjs --package build/dist/扩展.eext [--sha256 摘要] [--eda EDA.exe]');
   check({ eda: values.eda || process.env.READER_EDA || (process.platform === 'win32' ? 'lceda-pro.exe' : 'lceda-pro'),
-    packagePath: path.resolve(values.package), sha256: values.sha256, out: path.resolve(values.out || 'build/host/native-release') })
+    packagePath: path.resolve(values.package), sha256: values.sha256, out: path.resolve(values.out || 'build/host/native-release'),
+    featureRemoval: values['feature-removal'] })
     .catch(error => { console.error(error.message); process.exitCode = 1; });
 }

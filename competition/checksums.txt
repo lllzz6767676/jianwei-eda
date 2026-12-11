@@ -62,3 +62,4 @@ ee7f3e2cd9d7c81d99572df4394d2d42aaa6e04ac5cc6f6338825c3c936c0e87  competition/un
 20e8232e04890795f84f790237431b604da2e8b516f5368efec4468d7de1fb5b  competition/uno-reasoning-v1.8.0/xing-original-retry.json
 707f02997af132b39016ef57a362cfb275accd4270d28e76b9c57de62f2bc736  competition/uno-reasoning-v1.8.0/xing-original-stream.json
 3ae6c734c25a3a63b44c552173fa438c0f7687a6ba969f02f4835c8363ab734a  competition/uno-reasoning-v1.8.0/review.json
+c7b28aa95e2df1c714a8f50affddede982af41b3cfe52637349169ee7ef2ef1a  competition/native-feature-removal-v1.8.0.json

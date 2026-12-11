@@ -156,28 +156,52 @@ try {
     insist(rewired.info.branchEvidence?.topology === 'supply', '改单脚后点读未更新支路用途');
     return { ...summary(), rewire: { performed: true, from: 'PC13', to: '3V3', otherPinUnchanged: true } };
   }
-  if (phase === 'delete') {
+  if (phase === 'delete' || phase === 'delete-feature') {
+    const feature = phase === 'delete-feature';
+    const scope = feature ? 'feature' : 'part';
+    const expectedRemoved = feature ? ['R14', 'LED1'] : ['R14'];
     const target = await select('R14');
     const token = target.view.assemblyReview?.token;
     insist(token && receive, '无法定位实际菜单绑定的装配操作');
     const before = (await readParts()).map(p => p.getState_Designator()).sort();
+    insist(expectedRemoved.every(ref => before.includes(ref)), '删除前缺少预期位号');
+    async function readWiring() {
+      const file = await real.sch_ManufactureData.getNetlistFile('native-reader-function-removal', 'JLCEDA');
+      const parts = Object.values(JSON.parse(await file.text()).components);
+      const refs = parts.map(part => part.props.Designator).sort();
+      const keptPins = parts.filter(part => !expectedRemoved.includes(part.props.Designator)).flatMap(part =>
+        Object.entries(part.pinInfoMap || {}).map(([pin, data]) => JSON.stringify([part.props.Designator, pin, data.net ?? null]))).sort();
+      return { refs, keptPins };
+    }
+    const originalWiring = feature ? await readWiring() : undefined;
     nextConfirmation = false;
-    receive({ action: 'remove', token, scope: 'part' });
+    receive({ action: 'remove', token, scope });
     await until(() => state.confirmations[0], '删件取消未进入确认流程');
+    insist(expectedRemoved.every(ref => state.confirmations[0].message.includes(ref)), '确认框缺少待删位号');
     await pause();
     const cancelled = (await readParts()).map(p => p.getState_Designator()).sort();
     insist(JSON.stringify(cancelled) === JSON.stringify(before), '取消操作意外改变器件清单');
     await assertFixture();
     nextConfirmation = true;
-    receive({ action: 'remove', token, scope: 'part' });
+    receive({ action: 'remove', token, scope });
     await until(() => state.confirmations[1], '确认删件未进入确认流程');
+    insist(expectedRemoved.every(ref => state.confirmations[1].message.includes(ref)), '执行前的确认框缺少待删位号');
     const after = await until(async () => {
       const remaining = (await readParts()).map(p => p.getState_Designator()).sort();
-      return remaining.includes('R14') ? undefined : remaining;
-    }, '确认后实际原理图仍含 R14');
-    insist(after.includes('LED1') && JSON.stringify(after) === JSON.stringify(before.filter(ref => ref !== 'R14')), '单件删除存在旁路变化');
+      return expectedRemoved.some(ref => remaining.includes(ref)) ? undefined : remaining;
+    }, '确认后实际原理图仍含待删器件');
+    insist(JSON.stringify(after) === JSON.stringify(before.filter(ref => !expectedRemoved.includes(ref))), '其他位号意外变化');
     await assertFixture();
     insist(await pinNet('R14', '2') === undefined, '实际宿主网表仍包含被删除的 R14');
+    if (feature) {
+      const finalWiring = await readWiring();
+      insist(JSON.stringify(originalWiring.refs) === JSON.stringify(before) &&
+        JSON.stringify(finalWiring.refs) === JSON.stringify(after), '原生网表与图页位号不一致');
+      insist(originalWiring.keptPins.length && JSON.stringify(originalWiring.keptPins) === JSON.stringify(finalWiring.keptPins),
+        '余下器件有引脚的网络发生变化');
+      return { ...summary(), confirmation: { dialogs: state.confirmations, before, afterCancel: cancelled,
+        afterConfirm: after, netlistAfter: finalWiring.refs, removed: expectedRemoved, retainedPinsChecked: finalWiring.keptPins.length } };
+    }
     return { ...summary(), confirmation: { dialogs: state.confirmations, unchangedWhenCancelled: true, removed: ['R14'], retained: 'LED1' } };
   }
   insist(phase === 'export', '未知验收环节');
