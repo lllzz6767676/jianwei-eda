@@ -82,6 +82,52 @@ export function sharedOutputFinding(ctx: AnalysisContext) {
     '图示支路都装上并使能时，同一个接口脚在同一时刻只有一个电压，不能分别传送两路独立信号。两个输出电平不同时还可能互相驱动。';
 }
 
+function i2cSides(ctx: AnalysisContext) {
+  if (selectedTranslator(ctx)?.kind !== 'i2c-bidirectional') return [];
+  const nets = observedNets(ctx);
+  return ['A','B'].flatMap(side=>{
+    const port = (name:string) => nets.find(n=>onPart(n,ctx.target,new RegExp('\\('+name+'_?'+side+'\\)$','i')));
+    const clock = port('SCL'), data = port('SDA');
+    return clock && data ? [{side,clock,data}] : [];
+  });
+}
+
+export function i2cBusFinding(ctx: AnalysisContext) {
+  const sides = i2cSides(ctx);
+  if (!sides.length) return;
+  const joined = sides.find(s=>s.clock.id === s.data.id);
+  if (joined) return joined.side + ' 侧时钟脚与数据脚已经同接 ' + joined.clock.name + '，无法分别传送时钟和数据。请核对原图。';
+  const pairs = sides.map(({side,clock,data})=>{
+    const fixed = (n:ObservedNet)=>n.pads.filter(p=>!p.startsWith(ctx.target + '.') && /^U\d+\w*\./i.test(p)).map(p=>p.split('.')[0]);
+    const peers = [...new Set(fixed(clock).filter(ref=>fixed(data).includes(ref)))];
+    return side+' 侧的时钟是 '+clock.name+'（'+clock.id+'），数据是 '+data.name+'（'+data.id+'）。' +
+      (peers.length ? '留空后，'+peers.join('、')+' 在这两根线上的原有接线仍保留。' : '');
+  });
+  return pairs.join('') + '只留空 '+ctx.target+' 会断开它提供的跨侧通信。需要这段通信就保留它；明确放弃后可以把它列为省装候选。时钟和数据必须保持分开，无需跨接焊盘。';
+}
+
+function i2cBridgeConflict(ctx: AnalysisContext, answer: string) {
+  const sides=i2cSides(ctx);
+  if (!sides.length) return false;
+  const escape=(s:string)=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+  const identifiers = (type:'clock'|'data') => {
+    const generic = type === 'clock' ? ['SCL','时钟线','时钟'] : ['SDA','数据线','数据'];
+    const aliases = sides.flatMap(s=>[s[type].id,s[type].name,(type==='clock'?'SCL':'SDA')+'_'+s.side]);
+    return '(?<![A-Za-z0-9_])(?:'+[...new Set([...aliases,...generic])].sort((a,b)=>b.length-a.length).map(escape).join('|')+')(?![A-Za-z0-9_])';
+  };
+  const clock=identifiers('clock'), data=identifiers('data');
+  const join='(?:[（(][^()（）]{0,32}[）)])?(?:这?两?(?:条|根)?(?:网络|线|焊盘|脚)?)?(?:短接|跨接|桥接|直接连|连)?(?:和|与|到|至|跟|及|、|/|↔|→|&|同)';
+  const pair=new RegExp(clock+join+data+'|'+data+join+clock,'i');
+  return answer.split(/[，,。；;！？!？\n]/).some(clause=>{
+    const s=clause.replace(/[\s*`]/g,'');
+    if (!pair.test(s) || !/(?:短接|跨接|桥接|短路|连在一起|连起来|连到一起|并在一起)/.test(s)) return false;
+    if (/禁止|不应|不能|不可|不要|不需要|不(?:必|用|可)|无需|无须|切勿|避免|不能把|勿将|别把|切忌|不短接/.test(s)) return false;
+    if (/分别|逐路|各自/.test(s) && /两侧|[AB]侧/.test(s) && !/互相|彼此|相互|同一根|N\d+/.test(s)) return false;
+    if (/(?:如果|假设|若).*?(?:短接|跨接)|(?:短接|跨接).*?(?:会导致|将导致|会造成|会让|是错误|是危险|后果|风险|就会)/.test(s) && !/必须|建议|应当/.test(s)) return false;
+    return true;
+  });
+}
+
 function enableWiring(ctx: AnalysisContext) {
   const nets = observedNets(ctx);
   const oe = nets.find(n=>onPart(n,ctx.target,/\(OE\)$/i));
@@ -99,6 +145,7 @@ export function translatorProtocol(ctx: AnalysisContext) {
   if (!part) return '';
   const ports = part.kind === 'fixed-a-to-b' ? [...outputContacts(ctx).keys()].sort() : [];
   const wiring = enableWiring(ctx);
+  const i2c = i2cSides(ctx);
   const power = observedNets(ctx).flatMap(n=>n.pins.filter(p=>p.startsWith(ctx.target + '.') && /\(VCC[AB]\)$/.test(p))
     .map(p=>p + ' 接 ' + n.name + '（' + n.id + '）'));
   return '当前所选型号的原厂资料（引脚定义独立于本图接线）：' + part.family + '。' + part.text + ' ' + part.pdf + '#page=' + part.page +
@@ -107,6 +154,7 @@ export function translatorProtocol(ctx: AnalysisContext) {
     (wiring ? '在 deviceCheck 中同时填写 oeNet（OE 的 N编号）和 oeConnection（与本芯片电源脚同网填 supply，与地同网填 ground，其余填 separate-net）。' +
       (wiring.bias ? 'oeBias 填写从 OE 经一颗电阻可到的地或本芯片电源，取 ground 或 supply。' : '') : '') +
     (sharedOutputFinding(ctx) ? '对 contacts 的接口脚逐项比较。在 deviceCheck.samePadIndependent 填写同一接口脚能否在同一时刻传送两路独立电平（布尔值）。在正文回答这一点；涉及分时复用或选装时，给出图中支持该说法的器件或控制信号。' : '') +
+    (i2c.length ? '在 deviceCheck.clockDataBridge 填布尔值：单独留空所选器件后，为维持本侧其他设备通信，是否应该把 I²C 时钟和数据两条线相互短接？分别沿 SCL 和 SDA 查找同侧余下的设备，区别同一信号跨电压域和把不同信号接到一起。' : '') +
     (power.length ? '本图的供电脚为 ' + power.join('，') + '。信号脚的逻辑电压范围与引脚直接接电源是两回事。' : '') +
     '把“怎样才使能”与“图上是否始终使能”分开。独立控制网可能随时间改变，电阻只能提供默认偏置。同网的信号从导线直达芯片脚；并接到地或电源的电阻是支路。若整颗留空，芯片内部的上下拉和输出级也同时移除。' +
     '上述字段要和正文一致。上拉、下拉与信号通路分开描述；留空后只说明失去的通路，跨接的后果另述。';
@@ -123,6 +171,7 @@ export function translatorTextIssues(ctx: AnalysisContext, answer: string) {
   const roleError = clauses.some(s => /(?:是|属于|用作|转(?:换|成|为)|所需的|输出)(?:一[种颗个])?(?:四|4)?(?:通道|路)?(?:的)?RS[-–]?232(?:电平|收发|驱动|接口)?/i.test(s) &&
     !/并非|并不|不是|不能|不可|不应|非RS|而非/i.test(s));
   const warnings:string[] = [];
+  if (i2cBridgeConflict(ctx,answer)) warnings.push('回答建议跨接两种不同的 I²C 信号。SCL 是时钟，SDA 是数据，必须保持分开。请按同侧其余端点重新核对省装后果。');
   if (roleError) warnings.push(part.family + ' 的原厂手册将它列为数字逻辑电平转换器。请按两侧实际供电复核芯片用途和电平。');
   if (clauses.some(s => !/并非|不是|不能说|关闭|关断|禁止|禁用|失能|复位期间|上电期间|高阻/.test(s) && enable.test(s)) ||
       disable.test(answer.replace(/\s/g,''))) warnings.push(part.family + ' 的 OE 极性与原厂手册不符。' + part.text);
@@ -172,6 +221,8 @@ export function translatorCheckIssues(ctx: AnalysisContext, value: unknown) {
   const issues:string[] = [];
   if (check.kind !== part.kind || check.oeActive !== part.active)
     issues.push('请按 ' + part.family + ' 原厂手册复核 deviceCheck 的器件用途和 OE 有效电平。');
+  if (i2cSides(ctx).length && check.clockDataBridge !== false)
+    issues.push('请核对 clockDataBridge，两种不同的 I²C 信号不应互相短接。');
   const wiring = enableWiring(ctx);
   if (wiring && (check.oeNet !== wiring.oe.id || check.oeConnection !== wiring.connection ||
       (wiring.bias && check.oeBias !== wiring.bias)))

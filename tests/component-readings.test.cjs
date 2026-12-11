@@ -169,3 +169,29 @@ test('按完整订货料号核读三极管封装图，发射极改线后撤回�
   parts.q.pinInfoMap[2].net='MEASURE';
   assert.doesNotMatch(card(parts,'q').beginner,/Q9 的开关控制脚/);
 });
+
+test('省去 I²C 跨侧通路时，同侧时钟和数据各自保留，拒绝把两根线短接的模型建议',async()=>{
+  const core = require('../build/test/src/model-core.js');
+  const {assemblyReading} = require('../build/test/src/assembly-reading.js');
+  const {analyze} = require('../scripts/model.cjs'), {config}=require('../model/providers.cjs');
+  const parts={chip:component('U14','TCA9406DCUR',[[1,'SDA_B','HOST_DATA'],[3,'VCCA','3V0'],[4,'SDA_A','TOUCH_D'],[5,'SCL_A','TOUCH_C'],
+    [6,'OE','TOUCH_RST'],[7,'VCCB','3V3'],[8,'SCL_B','HOST_CLK']]),
+    host:component('U3','MCU',[[11,'GPIO','HOST_DATA'],[12,'GPIO','HOST_CLK']]),
+    rtc:component('U5','RTC',[[4,'SDA','HOST_DATA'],[3,'SCL','HOST_CLK']])};
+  const ctx=makeAnalysisContext(parse(parts),'component','U14',{followConnectedDevices:true});
+  const id=name=>ctx.nets.find(n=>n.line.startsWith(name+' =')).id;
+  const c=id('HOST_CLK'),d=id('HOST_DATA'),oe=id('TOUCH_RST'),citations=[c,d,oe];
+  const wrong='可列为省装候选，但必须将 '+c+' 与 '+d+' 网络短接，否则主控侧总线会断开。';
+  const modal=assemblyReading(ctx,{answer:wrong});
+  assert.equal(modal.status,'i2c-bus');assert.match(modal.conclusion,/U3、U5|U5、U3/);
+  assert.match(modal.conclusion,/时钟和数据必须保持分开/);assert(modal.warnings.length);
+  for(const msg of ['必须将 HOST_DATA 短接到 HOST_CLK。','建议把 SDA 和 SCL 短接。',wrong])
+    assert(core.reviewAnalysis(ctx,msg,citations).length);
+  for(const msg of ['不要短接 '+c+' 与 '+d+'。','不能把 SDA 和 SCL 短接。','分别讨论跨接 SDA_A↔SDA_B 或 SCL_A↔SCL_B 的条件。'])
+    assert.deepEqual(core.reviewAnalysis(ctx,msg,citations),[]);
+  const deviceCheck={kind:'i2c-bidirectional',oeActive:'high',oeNet:oe,oeConnection:'separate-net',clockDataBridge:false};
+  assert.deepEqual(core.translatorCheckIssues(ctx,deviceCheck),[]);
+  assert(core.translatorCheckIssues(ctx,{...deviceCheck,clockDataBridge:true}).length);
+  const rejected=await analyze(config({},{}),ctx,'主控侧还需要通信，能短接吗？',async()=>Response.json({message:{content:JSON.stringify({answer:wrong,citations,deviceCheck})}}));
+  assert.equal(rejected.attempts.length,2);assert.equal(rejected.groundStatus,'unverified');assert.equal(rejected.deviceReview.status,'local-review');
+});

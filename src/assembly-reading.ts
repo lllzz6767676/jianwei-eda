@@ -1,10 +1,10 @@
 import type { AnalysisContext } from './analysis';
 import { branchConflicts, circuitFindings, presentBranchReview, withCircuitEvidence } from './answer-evidence';
 import { shuntConclusion, shuntIssues } from './passive-evidence';
-import { sharedOutputFinding, translatorTextIssues } from './translator-reference';
+import { i2cBusFinding, sharedOutputFinding, translatorTextIssues } from './translator-reference';
 
 interface ModelReading { answer: string; branchReview?: unknown; shuntReview?: {status?:string}; warnings?: string[] }
-type ReadingStatus = 'verified' | 'reviewed' | 'local-review' | 'needs-confirmation' | 'package-review' | 'shared-output';
+type ReadingStatus = 'verified' | 'reviewed' | 'local-review' | 'needs-confirmation' | 'package-review' | 'shared-output' | 'i2c-bus';
 
 export function assemblyReviewFindings(ctx: AnalysisContext): string[] {
   return [...circuitFindings(ctx), ...(ctx.shunt ? [shuntConclusion(ctx.shunt)] : []), ...(ctx.packageSummary ? [ctx.packageSummary] : [])];
@@ -50,6 +50,8 @@ export function assemblyReading(ctx: AnalysisContext, reply: ModelReading) {
     }
   }
   const warnings = [...new Set(issues)];
+  const bus = i2cBusFinding(ctx);
+  if (bus) return {status:'i2c-bus' as const,warnings,conclusion:bus};
   const shared = sharedOutputFinding(ctx);
   if (shared) return {status:'shared-output' as const, warnings, conclusion:shared};
   if (ctx.packageSummary) return {status: 'package-review' as const, warnings, conclusion: ctx.packageSummary};

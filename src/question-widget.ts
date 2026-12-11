@@ -312,6 +312,7 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement) {
     if (review.conclusion && review.status) {
       const labels = {verified:'模型的结构化引脚和支路判断已通过当前接线核对', reviewed:'本机核对的焊盘与芯片引脚',
         'shared-output':'本机接线核对 · 多个输出接到同一个接口脚',
+        'i2c-bus':'本机接线核对 · I²C 时钟和数据',
         'local-review':'本机接线结论 · 模型未通过支路核对', 'needs-confirmation':'装配待确认 · 现有接线证据不足',
         'package-review':'本机按同一封装的实际引脚复核'};
       article.append(node('h4', labels[review.status]), node('p', review.conclusion));
