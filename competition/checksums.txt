@@ -66,3 +66,4 @@ c7b28aa95e2df1c714a8f50affddede982af41b3cfe52637349169ee7ef2ef1a  competition/na
 5dca23a36bf88734bd63c119727391018c2a794d039398e798face327968a26b  build/dist/schematic-reader_v1.8.1.eext
 d2fe9b375492d1c19969bb0ba5e968ca75c759d72b33b4c58c1d6e4ef34369ae  build/dist/schematic-reader_v1.8.2.eext
 ad93ab8d94008124705943c4d7de094258fae56819a70084f79ad7cc7800b64a  build/dist/schematic-reader_v1.8.3.eext
+6623b185c4c2804e668337698f6ecea15243d5073ffc5b4666cd8f79c6b8349d  build/dist/schematic-reader_v1.8.4.eext

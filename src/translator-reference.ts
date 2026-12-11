@@ -30,15 +30,29 @@ export function selectedTranslator(ctx: AnalysisContext) {
   return row && translatorReference(row.slice(prefix.length).split(/\s+/,1)[0]) || undefined;
 }
 
-/** Work only with visible, unambiguous endpoints. A resistor to a supply is not a signal route. */
-function outputContacts(ctx: AnalysisContext) {
-  const nets = ctx.nets.map(n => {
+function observedNets(ctx: AnalysisContext) {
+  return ctx.nets.filter(n=>n.line.includes(' = ')).map(n => {
     const split = n.line.indexOf(' = ');
     const name = n.line.slice(0,split).replace(/ \[[^\]]*\]$/,'');
     const pins = n.line.slice(split + 3).split(' …')[0].split(/, (?![^(]*\))/);
-    return { name, pins, pads:pins.map(p => p.split('(')[0]), complete:!n.line.includes(' …') };
+    return { id:n.id, name, pins, pads:pins.map(p => p.split('(')[0]), complete:!n.line.includes(' …') };
   });
-  const supply = (n:typeof nets[number]) => /(?:^|[_+\-])(?:GND|AGND|DGND|VSS|VCC\w*|VDD\w*|VBAT|VBUS|VSYS|\d+(?:V\d+|(?:\.\d+)?V))(?:$|_)/i.test(n.name);
+}
+type ObservedNet = ReturnType<typeof observedNets>[number];
+const supply = (n:ObservedNet) => /(?:^|[_+\-])(?:GND|AGND|DGND|VSS|VCC\w*|VDD\w*|VBAT|VBUS|VSYS|\d+(?:V\d+|(?:\.\d+)?V))(?:$|_)/i.test(n.name);
+const onPart = (n:ObservedNet, target:string, pin:RegExp) => n.pins.some(p=>p.startsWith(target + '.') && pin.test(p));
+
+function resistorNeighbors(start: ObservedNet, nets: ObservedNet[]) {
+  return start.pads.filter(pad=>/^R\d+[A-Z]?\.[12]$/i.test(pad)).flatMap(pad=>{
+    const otherPad = pad.slice(0,-1) + (pad.endsWith('1') ? '2' : '1');
+    const other = nets.find(n=>n !== start && n.pads.includes(otherPad));
+    return other ? [{ref:pad.split('.')[0],other}] : [];
+  });
+}
+
+/** Work only with visible, unambiguous endpoints. A resistor to a supply is not a signal route. */
+function outputContacts(ctx: AnalysisContext) {
+  const nets = observedNets(ctx);
   const socket = (pin:string) => /^(?:J|CN|P)\d+\w*\.[\w-]+$/i.test(pin);
   const results = new Map<string,string>();
   for (const n of nets) {
@@ -46,23 +60,36 @@ function outputContacts(ctx: AnalysisContext) {
     const output = n.pins.find(p => p.startsWith(ctx.target + '.') && /\(B[1-4]Y\)$/i.test(p));
     if (!output) continue;
     const contacts = new Set(n.pads.filter(socket));
-    for (const pad of n.pads.filter(p => /^R\d+[A-Z]?\.[12]$/i.test(p))) {
-      const otherPad = pad.slice(0,-1) + (pad.endsWith('1') ? '2' : '1');
-      const other = nets.find(m => m !== n && m.pads.includes(otherPad));
-      if (other?.complete && !supply(other)) for (const pin of other.pads.filter(socket)) contacts.add(pin);
-    }
+    for (const {other} of resistorNeighbors(n,nets))
+      if (other.complete && !supply(other)) for (const pin of other.pads.filter(socket)) contacts.add(pin);
     if (contacts.size === 1) results.set(output.match(/\((B[1-4]Y)\)$/i)![1].toUpperCase(), [...contacts][0]);
   }
   return results;
+}
+
+function enableWiring(ctx: AnalysisContext) {
+  const nets = observedNets(ctx);
+  const oe = nets.find(n=>onPart(n,ctx.target,/\(OE\)$/i));
+  if (!oe) return;
+  const rail = (n:ObservedNet) => onPart(n,ctx.target,/\(GND\)$/i) || /^(?:[ADP]?GND|VSS|0V|地)$/i.test(n.name) ? 'ground' :
+    onPart(n,ctx.target,/\(VCC[AB]\)$/i) ? 'supply' : undefined;
+  const connection = rail(oe) ?? 'separate-net';
+  const pulls = resistorNeighbors(oe,nets).flatMap(({ref,other})=>rail(other) ? [{ref,to:rail(other)!}] : []);
+  const biases = new Set(pulls.map(p=>p.to));
+  return {oe,connection,bias:biases.size === 1 ? [...biases][0] : undefined};
 }
 
 export function translatorProtocol(ctx: AnalysisContext) {
   const part = selectedTranslator(ctx);
   if (!part) return '';
   const ports = part.kind === 'fixed-a-to-b' ? [...outputContacts(ctx).keys()].sort() : [];
+  const wiring = enableWiring(ctx);
   return '当前所选型号的原厂资料（引脚定义独立于本图接线）：' + part.family + '。' + part.text + ' ' + part.pdf + '#page=' + part.page +
     '\n另外返回 deviceCheck 对象。kind 取 fixed-a-to-b、i2c-bidirectional 或 other；oeActive 取 high 或 low。' +
     (ports.length ? 'contacts 对象内逐一填写 ' + ports.join('、') + ' 在当前网表上直接或经一颗串联电阻到达的接口脚，值用“位号.脚号”。不同通道可能到同一接口脚，不能根据网名补出端点。' : '') +
+    (wiring ? '在 deviceCheck 中同时填写 oeNet（OE 的 N编号）和 oeConnection（与本芯片电源脚同网填 supply，与地同网填 ground，其余填 separate-net）。' +
+      (wiring.bias ? 'oeBias 填写从 OE 经一颗电阻可到的地或本芯片电源，取 ground 或 supply。' : '') : '') +
+    '把“怎样才使能”与“图上是否始终使能”分开。独立控制网可能随时间改变，电阻只能提供默认偏置。同网的信号从导线直达芯片脚；并接到地或电源的电阻是支路。' +
     '上述字段要和正文一致。上拉、下拉与信号通路分开描述；留空后只说明失去的通路，跨接的后果另述。';
 }
 
@@ -80,6 +107,22 @@ export function translatorTextIssues(ctx: AnalysisContext, answer: string) {
   if (roleError) warnings.push(part.family + ' 的原厂手册将它列为数字逻辑电平转换器。请按两侧实际供电复核芯片用途和电平。');
   if (clauses.some(s => !/并非|不是|不能说|关闭|关断|禁止|禁用|失能|复位期间|上电期间|高阻/.test(s) && enable.test(s)) ||
       disable.test(answer.replace(/\s/g,''))) warnings.push(part.family + ' 的 OE 极性与原厂手册不符。' + part.text);
+  const wiring = enableWiring(ctx);
+  if (wiring?.connection === 'separate-net') {
+    const assertsFixed = /(?:直(?:接|连)|硬(?:接|连)|固(?:定|接)|接(?:至|到|在)?|始终(?:为|保持)|恒为|一直为)(?:逻辑)?(?:高|低)电平(?:网络)?/;
+    if (clauses.some(s => (s.includes('OE') || s.includes(wiring.oe.name)) && assertsFixed.test(s) &&
+        !/若|如果|当|假设|上拉|下拉|条件|只有|需要|必须|尚未|不能|并非|不是|未(?:接|能)|才能|时/.test(s)))
+      warnings.push(ctx.target + ' 的 OE 与芯片电源和地均不同网。请区分原厂要求的有效电平、外部偏置与固件实际输出。');
+  }
+  const nets = observedNets(ctx);
+  for (const n of nets.filter(n=>onPart(n,ctx.target,/\((?:A[1-4]|S(?:DA|CL)_[AB])\)$/i))) {
+    for (const {ref,other} of resistorNeighbors(n,nets).filter(r=>supply(r.other))) {
+      const inSeries = new RegExp('(?:经(?:过)?|通过|→)' + ref + '(?![A-Za-z0-9])(?:[（(][^（）()]{1,15}[）)])?(?:(?:上拉|下拉)(?:至|到)?|[→后])?(?:进入|到达|送到|到|至|→)?' +
+        ctx.target.replace(/[.*+?^${}()|[\]\\]/g,'\\$&') + '\\.','i');
+      if (clauses.some(s=>inSeries.test(s)))
+        warnings.push(ref + ' 的另一端在 ' + other.name + ' 上。请把输入信号的直接接线与该电阻的偏置支路分开描述。');
+    }
+  }
   return warnings;
 }
 
@@ -90,6 +133,10 @@ export function translatorCheckIssues(ctx: AnalysisContext, value: unknown) {
   const issues:string[] = [];
   if (check.kind !== part.kind || check.oeActive !== part.active)
     issues.push('请按 ' + part.family + ' 原厂手册复核 deviceCheck 的器件用途和 OE 有效电平。');
+  const wiring = enableWiring(ctx);
+  if (wiring && (check.oeNet !== wiring.oe.id || check.oeConnection !== wiring.connection ||
+      (wiring.bias && check.oeBias !== wiring.bias)))
+    issues.push('请沿 OE 所在网络核对 oeNet、oeConnection 和偏置电阻另一端。网表中的控制网络只证明连接关系。');
   if (part.kind === 'fixed-a-to-b') {
     const contacts = record(check.contacts);
     for (const [port, pad] of outputContacts(ctx)) {

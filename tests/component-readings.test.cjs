@@ -100,7 +100,8 @@ test('型号、使能极性和接口端点分别核对，重试仍错时保留�
   const parts = sample();
   const context = () => makeAnalysisContext(parse(parts),'component','U37',{followConnectedDevices:true});
   const before = context();
-  const checked = {kind:'fixed-a-to-b',oeActive:'high',contacts:{B1Y:'J3.1',B2Y:'J3.2',B3Y:'J3.3',B4Y:'J3.4'}};
+  const checked = {kind:'fixed-a-to-b',oeActive:'high',oeNet:before.nets.find(n=>n.line.startsWith('RUN =')).id,
+    oeConnection:'separate-net',contacts:{B1Y:'J3.1',B2Y:'J3.2',B3Y:'J3.3',B4Y:'J3.4'}};
   assert.deepEqual(core.translatorCheckIssues(before,checked),[]);
   parts.r0.pinInfoMap[2].net = 'DISP_MOSI';
   const changed = context();
@@ -123,6 +124,26 @@ test('型号、使能极性和接口端点分别核对，重试仍错时保留�
   assert.equal(core.translatorReference('TXUN0104PWR').active,'low');
   assert.equal(core.translatorReference('TXU0104RUTR-X'),undefined);
   assert.equal(core.pdfUrl('https://www.ti.com/lit/ds/symlink/unknown.pdf'),undefined);
+});
+
+test('控制端的有效电平、同网供电和经电阻偏置分开验证，输入下拉不是串联信号路径',()=>{
+  const core = require('../build/test/src/model-core.js');
+  const parts = sample();
+  parts.oe = component('R91','100k',[[1,'1','RUN'],[2,'2','GND']]);
+  parts.bias = component('R92','100k',[[1,'1','DISP_SCLK_MCU'],[2,'2','GND']]);
+  parts.control = component('U9','MCU',[[4,'GPIO4','RUN']]);
+  const context = () => makeAnalysisContext(parse(parts),'component','U37',{followConnectedDevices:true});
+  const ctx = context();
+  const cite = [ctx.nets.find(n=>n.line.startsWith('RUN =')).id];
+  assert.equal(core.reviewAnalysis(ctx,'OE 接高电平网络 RUN，确保芯片一直使能。时钟从 U8.1 经 R92 下拉至 U37.2。',cite).length,2);
+  assert.deepEqual(core.reviewAnalysis(ctx,'OE 需要高电平才使能。RUN 有 R91 下拉，实际电平取决于 GPIO4。时钟从 U8.1 直达 U37.2，R92 下拉到地。',cite),[]);
+  const check={kind:'fixed-a-to-b',oeActive:'high',oeNet:cite[0],oeConnection:'separate-net',oeBias:'ground',
+    contacts:{B1Y:'J3.1',B2Y:'J3.2',B3Y:'J3.3',B4Y:'J3.4'}};
+  assert.deepEqual(core.translatorCheckIssues(ctx,check),[]);
+  assert(core.translatorCheckIssues(ctx,{...check,oeBias:'supply'}).length);
+  parts.shift.pinInfoMap[12].net='3V3';
+  const tied=context(), power=tied.nets.find(n=>n.line.startsWith('3V3 =')).id;
+  assert.deepEqual(core.translatorCheckIssues(tied,{...check,oeNet:power,oeConnection:'supply'}),[]);
 });
 
 test('按完整订货料号核读三极管封装图，发射极改线后撤回对地下拉讲解',() => {
