@@ -12,7 +12,7 @@ export const pairedCatalog = (path: string, payload: object) => {
   return post(path, payload, paired, AbortSignal.timeout(60000));
 };
 interface ModelChoice { id: string; label: string; service: string; local: boolean }
-interface Reply { model: string; answer: string; citations: string[]; warnings?: string[]; cardSummary?: CardSummary; groundStatus?: string;
+interface Reply { model: string; answer: string; citations: string[]; warnings?: string[]; cardSummary?: CardSummary; groundStatus?: string; deviceReview?:{status:string};
   branchReview?: unknown; shuntReview?: { status?:string }; error?: string; attempts?: {attempt:number; answer?:string; issue?:string}[];
   handbooks?: {ref:string; model:string; pdf:string; pages:number[]}[]; manualFailures?:string[] }
 
@@ -316,21 +316,25 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement) {
       article.append(node('h4', labels[review.status]), node('p', review.conclusion));
     }
     const warnings = review.warnings;
+    if (reply.deviceReview?.status === 'reviewed' && !warnings.length)
+      article.append(node('small','已核对所选型号的传输方向、OE 有效电平和本次可追到的接口脚。'));
     if (warnings.length) {
       const warning = node('p', '接线复核 · ' + warnings.join(' '));
       warning.className = 'ask-warning';
       article.append(warning);
     }
-    if (review.status || warnings.length) {
+    const failedAttempt = reply.attempts?.some(entry => entry.issue);
+    if (!review.status && !warnings.length) article.append(node('p', reply.answer));
+    if (review.status || warnings.length || failedAttempt) {
       const raw = document.createElement('details');
       raw.append(node('summary', '查看模型原文与重试记录'));
       for (const entry of reply.attempts ?? []) {
         if (entry.issue) raw.append(node('small', '第 ' + entry.attempt + ' 次 · ' + entry.issue));
         if (entry.answer && entry.answer !== reply.answer) raw.append(node('p', entry.answer));
       }
-      raw.append(node('p', reply.answer || reply.error || '没有收到可读的模型正文。'));
+      if (review.status || warnings.length) raw.append(node('p', reply.answer || reply.error || '没有收到可读的模型正文。'));
       article.append(raw);
-    } else article.append(node('p', reply.answer));
+    }
     for (const doc of reply.handbooks??[]) {
       if (!pdfUrl(doc.pdf)) continue;
       const line=node('p',doc.ref+' · '+doc.model+' ');
@@ -427,6 +431,9 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement) {
       const common = ctx.nets.filter(n => replies.every(r => r.reply.citations.includes(n.id)));
       if (withText.length < replies.length) {
         status.textContent = '两款模型中，' + withText.length + ' 款返回了可读原文。缺少原文的模型未计入对照。';
+      } else if (replies.some(r=>r.reply.deviceReview)) {
+        const passed = replies.filter(r=>r.reply.deviceReview?.status === 'reviewed' && !assemblyReading(r.ctx,r.reply).warnings.length).length;
+        status.textContent = '两款模型中，' + passed + ' 款通过本次器件手册和接线核对。';
       } else if (ctx.packageSummary) {
         status.textContent = '两份模型原文均已收起。装配取舍按同一颗封装的实际引脚核对。' +
           (common.length ? '两款模型共同引用 ' + common.map(n => n.id).join('、') + '。' : '');

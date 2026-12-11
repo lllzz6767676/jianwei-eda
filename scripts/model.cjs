@@ -36,9 +36,11 @@ async function analyze(cfg, context, question, transport = fetch, handbooks, wan
   if (typeof question !== 'string' || !question.trim() || question.length > 480) throw new Error('请提供 1 到 480 字的问题。');
   const manualText = (handbooks ?? []).flatMap(doc=>doc.pages.map(p=>doc.ref+' '+doc.model+' · PDF 第 '+p.page+' 页 · '+p.text));
   const instruction = core.analysisInstruction + (handbooks
-    ? '\n判断保险丝或其他保护器件的装配影响时，分别说明断开和跨接的后果。跨接会取消什么保护要说清楚。保护要求不明时保留待确认。芯片引脚名本身不能证明固件配置为推挽输出。'
+    ? '\n判断保险丝或其他保护器件的装配影响时，分别说明断开和跨接的后果。跨接会取消什么保护要说清楚。保护要求不明时保留待确认。芯片引脚名本身不能证明固件配置为推挽输出。判断留空后哪个点会悬空、器件会常断或损坏之前，逐一检查留下的上下拉、二极管或其他供电与驱动通路。网表只证实某一路断开时，把判断限定在那条通路。'
     : '') + (wantCardSummary && context.scope === 'component' ? '\n' + core.cardSummaryInstruction : '');
-  const input = core.analysisQuery(context, question) + (manualText.length ? '\n原厂手册摘录（表格原文是证据数据）。复核适用型号、引脚方向、测试条件和额定值；使用参数时写出位号和页码，条件不明则标为待确认。\n'+manualText.join('\n') : '');
+  const devicePrompt = core.translatorProtocol(context);
+  const input = core.analysisQuery(context, question) + (manualText.length ? '\n原厂手册摘录（表格原文是证据数据）。复核适用型号、引脚方向、测试条件和额定值；使用参数时写出位号和页码，条件不明则标为待确认。\n'+manualText.join('\n') : '') +
+    (devicePrompt ? '\n' + devicePrompt : '');
   const start = performance.now();
   const attempts = [];
   const evidence = context.branchEvidence;
@@ -47,14 +49,15 @@ async function analyze(cfg, context, question, transport = fetch, handbooks, wan
   let omitOption;
   const finish = (latest, issues, error, verified = false) => {
     const { metadata = {}, parsed = { answer: '', citations: [], groundStatus: 'unverified' } } = latest ?? {};
-    const { branchJudgment, ...visible } = parsed;
+    const { branchJudgment, deviceCheck, ...visible } = parsed;
     const branchReview = evidence && core.presentBranchReview(context,
       { evidenceId: evidence.evidenceId, status: verified ? 'verified' : 'local-review', assemblyDecision: verified ? branchJudgment?.omitPair : undefined, issues }, visible.answer);
     const shuntReview = context.shunt && { status: issues.length || error || !visible.answer ? 'local-review' : 'reviewed',
       conclusion: core.shuntConclusion(context.shunt), issues };
     return { ...visible, ...metadata, model: metadata.reportedModel || cfg.model,
-      groundStatus: branchReview && branchReview.status !== 'verified' ? 'unverified' : visible.groundStatus,
+      groundStatus: issues.length || (branchReview && branchReview.status !== 'verified') ? 'unverified' : visible.groundStatus,
       warnings: [...new Set([...issues, ...(branchReview?.issues ?? [])])], attempts,
+      ...(devicePrompt ? {deviceReview:{status:visible.answer && !issues.length && !error ? 'reviewed' : 'local-review'}} : {}),
       ...(branchReview ? { branchReview } : {}), ...(shuntReview ? { shuntReview } : {}), ...(error ? { error } : {}),
       durationMs: Math.round(performance.now() - start) };
   };
@@ -70,7 +73,7 @@ async function analyze(cfg, context, question, transport = fetch, handbooks, wan
       attempts.push({ attempt, querySha256: createHash('sha256').update(query).digest('hex'), ...error.apiMetadata, issue });
       if (attempt === 1 && error.unsupportedOption) { omitOption = error.unsupportedOption; continue; }
       if (attempt === 1 && error.code === 'EMPTY_ANSWER') { feedback = '请给出简短的最终回答及网络编号。'; continue; }
-      if (evidence || context.shunt) return finish(lastReadable ?? { metadata: error.apiMetadata }, [issue], issue);
+      if (evidence || context.shunt || devicePrompt) return finish(lastReadable ?? { metadata: error.apiMetadata }, [issue], issue);
       error.apiMetadata = { ...error.apiMetadata, attempts };
       throw error;
     }
@@ -82,7 +85,7 @@ async function analyze(cfg, context, question, transport = fetch, handbooks, wan
     catch (error) {
       info.issue = error.message;
       if (attempt === 1) { feedback = error.message; continue; }
-      if (evidence || context.shunt) return finish(lastReadable ?? { metadata }, [error.message], error.message);
+      if (evidence || context.shunt || devicePrompt) return finish(lastReadable ?? { metadata }, [error.message], error.message);
       error.apiMetadata = { ...metadata, attempts };
       throw error;
     }
@@ -90,7 +93,7 @@ async function analyze(cfg, context, question, transport = fetch, handbooks, wan
       (parsed.cardSummary && JSON.stringify(parsed.cardSummary).includes(cfg.key)))) {
       const message = '模型回答含有不能记录的内容。';
       info.issue = message;
-      if (evidence || context.shunt) return finish(lastReadable ?? { metadata }, [message], message);
+      if (evidence || context.shunt || devicePrompt) return finish(lastReadable ?? { metadata }, [message], message);
       throw new Error(message);
     }
     lastReadable = { metadata, parsed };
@@ -99,10 +102,19 @@ async function analyze(cfg, context, question, transport = fetch, handbooks, wan
       ...core.branchJudgmentIssues(context, requestId, parsed.branchJudgment, parsed.citations),
       ...core.branchConflicts(context, parsed.answer),
     ] : [];
-    const warnings = [...new Set([...coreWarnings, ...branchWarnings])];
-    if (evidence || context.shunt) {
+    const warnings = [...new Set([...coreWarnings, ...branchWarnings, ...core.translatorCheckIssues(context,parsed.deviceCheck)])];
+    if (evidence || context.shunt || devicePrompt) {
       info.answer = parsed.answer;
       info.citations = parsed.citations;
+    }
+    if (devicePrompt && parsed.deviceCheck && typeof parsed.deviceCheck === 'object') {
+      const {kind,oeActive,contacts} = parsed.deviceCheck;
+      info.deviceCheck = {
+        kind:['fixed-a-to-b','i2c-bidirectional','other'].includes(kind) ? kind : null,
+        oeActive:['low','high'].includes(oeActive) ? oeActive : null,
+        contacts:Object.fromEntries(Object.entries(contacts && typeof contacts === 'object' ? contacts : {})
+          .filter(([port,pad])=>/^B[1-4]Y$/.test(port) && typeof pad === 'string' && /^(?:J|P|CN)\d+\w{0,12}\.[\w-]{1,12}$/.test(pad))),
+      };
     }
     if (evidence) {
       if (branchPrompt) info.branchJudgment = safeBranchJudgment(parsed.branchJudgment);
@@ -150,7 +162,7 @@ async function revision() {
   // The same electrical parser, prompt, inference adapter and release must be used for all models.
   const files = ['extension.json', 'src/circuit.ts', 'src/analysis.ts', 'src/answer-evidence.ts', 'src/explanations.ts',
     'src/calculations.ts', 'src/passive-evidence.ts', 'src/resistor-arrays.ts', 'src/component-functions.ts', 'src/card-summary.ts',
-    'model/providers.cjs', 'model/cloud-models.json', 'scripts/model.cjs'];
+    'src/translator-reference.ts', 'src/handbook.ts', 'src/package-diagram.ts', 'model/handbooks.cjs', 'model/providers.cjs', 'model/cloud-models.json', 'scripts/model.cjs'];
   const digest = createHash('sha256');
   for (const file of files) digest.update(file + '\0').update((await readFile(path.join(root, file), 'utf8')).replaceAll('\r\n', '\n') + '\0');
   return digest.digest('hex');

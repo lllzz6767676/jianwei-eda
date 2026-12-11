@@ -93,3 +93,47 @@ test('核对器件作用时保留手册里的引脚定义和使能条件',() => 
   assert.equal(chosen[0].page,2);
   assert.match(chosen[0].text,/A1 Input.*B1Y Output/);
 });
+
+test('型号、使能极性和接口端点分别核对，重试仍错时保留原文和警示',async () => {
+  const core = require('../build/test/src/model-core.js');
+  const {analyze} = require('../scripts/model.cjs'), {config} = require('../model/providers.cjs');
+  const parts = sample();
+  const context = () => makeAnalysisContext(parse(parts),'component','U37',{followConnectedDevices:true});
+  const before = context();
+  const checked = {kind:'fixed-a-to-b',oeActive:'high',contacts:{B1Y:'J3.1',B2Y:'J3.2',B3Y:'J3.3',B4Y:'J3.4'}};
+  assert.deepEqual(core.translatorCheckIssues(before,checked),[]);
+  parts.r0.pinInfoMap[2].net = 'DISP_MOSI';
+  const changed = context();
+  assert.match(core.translatorCheckIssues(changed,checked).join(' '),/B1Y/);
+  assert.deepEqual(core.translatorCheckIssues(changed,{...checked,contacts:{...checked.contacts,B1Y:'J3.2'}}),[]);
+  const bad = 'U37 是四通道 RS-232 收发器，OE 需为低电平。';
+  assert.equal(core.reviewAnalysis(before,bad,['N1']).length,2);
+  assert.deepEqual(core.reviewAnalysis(before,'U37 不是 RS-232 收发器。OE 低电平时关闭输出。',['N1']),[]);
+  const cfg = config({},{});
+  const response = (answer,deviceCheck) => Response.json({message:{content:JSON.stringify({answer,citations:['N1'],deviceCheck})}});
+  const replies = [response(bad,checked),response('U37 向接口传送四路数字信号，OE 高电平有效。',checked)];
+  const fixed = await analyze(cfg,before,'能省吗？',async()=>replies.shift());
+  assert.equal(fixed.deviceReview.status,'reviewed');
+  assert.equal(fixed.attempts[0].answer,bad);
+  assert.equal(fixed.attempts.length,2);
+  const failed = await analyze(cfg,changed,'能省吗？',async()=>response(bad,checked));
+  assert.equal(failed.deviceReview.status,'local-review');
+  assert.equal(failed.groundStatus,'unverified');
+  assert(failed.warnings.some(msg=>msg.includes('B1Y')));
+  assert.equal(core.translatorReference('TXUN0104PWR').active,'low');
+  assert.equal(core.translatorReference('TXU0104RUTR-X'),undefined);
+  assert.equal(core.pdfUrl('https://www.ti.com/lit/ds/symlink/unknown.pdf'),undefined);
+});
+
+test('按完整订货料号核读三极管封装图，发射极改线后撤回对地下拉讲解',() => {
+  const {packageDiagram} = require('../build/test/src/model-core.js');
+  assert.equal(packageDiagram({code:'C111272',model:'S8050'}).npn.emitter,'2');
+  assert.equal(packageDiagram({code:'C1',model:'S8050'}),undefined);
+  const parts = {q:component('T7','S8050',[[1,'1','DRIVE'],[2,'2','GND'],[3,'3','GATE']],{'Supplier Part':'C111272'}),
+    driver:component('R24','1k',[[1,'1','CTRL'],[2,'2','DRIVE']]),
+    load:component('Q9','AO3401A',[[1,'G','GATE'],[2,'S','VBAT'],[3,'D','OUT']])};
+  assert.match(card(parts,'q').beginner,/Q9 的开关控制脚/);
+  assert.match(card(parts,'q').engineer,/发射极 T7\.2.*GND.*集电极 T7\.3.*GATE/);
+  parts.q.pinInfoMap[2].net='MEASURE';
+  assert.doesNotMatch(card(parts,'q').beginner,/Q9 的开关控制脚/);
+});

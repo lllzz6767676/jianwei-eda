@@ -1,6 +1,7 @@
 import type { AnalysisContext } from './analysis';
 import { branchConflicts, circuitFindings, presentBranchReview, withCircuitEvidence } from './answer-evidence';
 import { shuntConclusion, shuntIssues } from './passive-evidence';
+import { translatorTextIssues } from './translator-reference';
 
 interface ModelReading { answer: string; branchReview?: unknown; shuntReview?: {status?:string}; warnings?: string[] }
 type ReadingStatus = 'verified' | 'reviewed' | 'local-review' | 'needs-confirmation' | 'package-review';
@@ -25,7 +26,7 @@ export function withAssemblyReview(ctx: AnalysisContext): AnalysisContext {
 /** The card's actionable conclusion is generated from the selected circuit. Free text is quoted separately. */
 export function assemblyReading(ctx: AnalysisContext, reply: ModelReading) {
   const branch = presentBranchReview(ctx, reply.branchReview, reply.answer);
-  const issues = [...(reply.warnings ?? []), ...(branch?.issues ?? branchConflicts(ctx, reply.answer))];
+  const issues = [...(reply.warnings ?? []), ...(branch?.issues ?? branchConflicts(ctx, reply.answer)), ...translatorTextIssues(ctx,reply.answer)];
   const sentences = reply.answer.split(/[。；;！？!?\n]/);
   if (branch?.evidence.topology === 'supply' && branch.evidence.path) {
     const path = branch.evidence.path;

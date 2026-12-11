@@ -1,6 +1,8 @@
 import type { CircuitIndex, Component, Net } from './circuit';
 import { kind, ledPath, outputPin, resetInput } from './explanations';
 import { sameProduct } from './catalog';
+import { translatorReference } from './translator-reference';
+import { packageDiagram } from './package-diagram';
 import type { ProductIdentity } from './pricing';
 
 export type Topic = 'led' | 'driver' | 'reset' | 'resistor' | 'capacitor' | 'device';
@@ -46,6 +48,10 @@ export function handbookFor(index: CircuitIndex, target: { part: Component } | {
   if (part) {
     const k = kind(part);
     add(part, k === 'resistor' || k === 'capacitor' || k === 'led' ? k : 'device');
+    const reference = translatorReference(part.model);
+    if (reference) notes.push({ref:part.ref,url:reference.pdf,page:reference.page,section:reference.section,text:reference.text});
+    const diagram = packageDiagram({code:part.partNumber,model:part.model});
+    if (diagram) notes.push({ref:part.ref,url:diagram.url,page:diagram.page,section:diagram.section,text:diagram.text});
   }
   const nets = 'net' in target ? [target.net] : index.netsFor(target.part.id);
   if ('net' in target)

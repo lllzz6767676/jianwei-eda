@@ -1,4 +1,5 @@
 import type { CircuitIndex, Component, Endpoint, Net } from './circuit';
+import { packageDiagram } from './package-diagram';
 
 export interface ConnectedPin { net: Net; endpoint: Endpoint }
 export interface ComponentFunction {
@@ -160,6 +161,26 @@ export function componentFunction(index: CircuitIndex, c: Component, pins: Conne
   const model = metadata(c);
   const read = (re: RegExp) => find(pins,re);
   const gnd = pins.find(ground);
+  const pinout = packageDiagram({code:c.partNumber,model:c.model})?.npn;
+  if (pinout || /\bNPN\b/i.test(model)) {
+    const terminal = (role:'base'|'collector'|'emitter', names:RegExp) => {
+      if (!pinout) return read(names);
+      return pins.find(p=>p.endpoint.pin === pinout[role] && (!label(p) || label(p) === p.endpoint.pin || names.test(label(p))));
+    };
+    const b = terminal('base',/^(?:B|BASE)$/), e = terminal('emitter',/^(?:E|EMITTER)$/), cc = terminal('collector',/^(?:C|COLLECTOR)$/);
+    if (b && e && cc && ground(e) && distinct(b,e,cc) && external(b) && external(cc)) {
+      const gate = cc.net.endpoints.find(p=>p.componentId !== c.id && /^(?:G|GATE)$/i.test(p.pinName ?? ''));
+      const owner = gate && index.components.get(gate.componentId);
+      const load = owner ? owner.ref + ' 的开关控制脚' : name(cc) + ' 这条线';
+      return describe(index,c,[b,e,cc],name(cc) + ' 的受控下拉',
+        '有电流送进这颗三极管的控制脚时，它会把' + load + '的电压拉低。',
+        '要保留这种控制方式就装。留空后，这颗管子就不能再把这里拉低。',
+        '基极 ' + path(c,b) + '，发射极 ' + path(c,e) + '，集电极 ' + path(c,cc) +
+          (gate && owner ? '，同网连接 ' + owner.ref + '.' + gate.pin + '（' + gate.pinName + '）' : '') +
+          '。导通时集电极可经发射极向地放电，留空后仍需核对该网上其余支路。',
+        '按基极串阻和实际驱动电压复核基极电流，结合负载判断能否拉低。');
+    }
+  }
   const vdd = read(/^(?:VDD|VCC)$/), input = read(/^(?:VIN|IN)$/), sw = read(/^SW$/), fb = read(/^FB$/);
   const use = (items:ConnectedPin[], feature:string, role:string, loss:string, verify:string) =>
     describe(index,c,items,feature,role,loss,items.map(p => path(c,p)).join('，') + '。' + verify,verify);

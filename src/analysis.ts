@@ -4,6 +4,7 @@ import type { BranchEvidence } from './answer-evidence';
 import { citeShunt, shuntAnchor, shuntConnections, shuntIssues, validShunt, type ShuntEvidence } from './passive-evidence';
 import { arrayCircuit, arrayContextNets, arrayObservations } from './resistor-arrays';
 import { groundedCardSummary } from './card-summary';
+import { translatorTextIssues } from './translator-reference';
 
 export type AnalysisScope = 'component' | 'net' | 'board';
 interface SeriesPair {
@@ -13,6 +14,7 @@ interface SeriesPair {
 export interface AnalysisContext {
   scope: AnalysisScope;
   target: string;
+  partModel?: string;
   components: string[];
   nets: { id: string; line: string }[];
   traces: string[];
@@ -43,6 +45,7 @@ export function makeAnalysisContext(index: CircuitIndex, scope: AnalysisScope, s
   const target = component ? ref(component) : net ? tidy(net.name || net.id) : '整板';
   const result: AnalysisContext = { scope, target, components: [], nets: [], traces: [], anchors: [], componentCount: index.components.size,
     netCount: index.nets.size, truncated: false };
+  if (component?.model) result.partModel = tidy(component.model);
   const direct = net ? [net] : component ? index.netsFor(component.id) : [...index.nets.values()];
   const primary = [...direct].sort((a, b) => byText(a.id, b.id));
   const nearby = new Set<string>();
@@ -178,6 +181,7 @@ export function makeAnalysisContext(index: CircuitIndex, scope: AnalysisScope, s
 export function validAnalysisContext(value: unknown): value is AnalysisContext {
   const v = record(value);
   const short = (s: unknown, max: number) => typeof s === 'string' && s.length > 0 && s.length <= max;
+  if (v.partModel !== undefined && (v.scope !== 'component' || !short(v.partModel,90))) return false;
   if (!['component', 'net', 'board'].includes(String(v.scope)) || !short(v.target, 225) || typeof v.truncated !== 'boolean' ||
       ![v.componentCount, v.netCount].every(n => typeof n === 'number' && Number.isSafeInteger(n) && n >= 0) ||
       !Array.isArray(v.components) || v.components.length > 150 || !v.components.every(s => short(s, 390)) ||
@@ -217,6 +221,7 @@ export function analysisQuery(ctx: AnalysisContext, question: string): string {
 
 export function reviewAnalysis(ctx: AnalysisContext, answer: string, citations: string[]): string[] {
   const warnings = ctx.shunt ? shuntIssues(ctx.shunt, answer) : [];
+  warnings.push(...translatorTextIssues(ctx,answer));
   if (!citations.length || citations.some(id => !ctx.nets.some(n => n.id === id))) warnings.push('网络引用缺失或超出本次网表范围。');
   const clauses = answer.split(/[。！？；;\n]/);
   if (ctx.components.some(c=>/保险丝|熔断器|\bfuse\b|\bPPTC\b/i.test(c)) &&
@@ -280,5 +285,6 @@ export function readAnalysis(text: string, context: AnalysisContext, wantCardSum
   const cardSummary = wantCardSummary && valid && groundedCardSummary(data.cardSummary,context,citations);
   return { answer: data.answer.trim(), citations, groundStatus: valid ? 'linked' : 'unverified',
     ...(cardSummary ? {cardSummary} : {}),
+    ...(data.deviceCheck === undefined ? {} : {deviceCheck:data.deviceCheck}),
     ...(data.branchJudgment === undefined ? {} : { branchJudgment: data.branchJudgment }) };
 }

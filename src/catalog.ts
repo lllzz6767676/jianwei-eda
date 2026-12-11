@@ -1,4 +1,5 @@
 import { itemUrl, mallLink, type ProductIdentity } from './pricing';
+import { trustedTranslatorPdfs } from './translator-reference';
 
 export interface CatalogItem {
   code: string;
@@ -12,6 +13,7 @@ export type CatalogRead = (url: string) => Promise<string>;
 const normalized = (s: unknown) => (typeof s === 'string' ? s.trim().normalize('NFKC').toUpperCase() : '');
 export function pdfUrl(value: unknown): string | undefined {
   if (typeof value !== 'string') return;
+  if (trustedTranslatorPdfs.includes(value)) return value;
   return /^https:\/\/atta\.szlcsc\.com\/upload\/public\/pdf\/[\w./%-]+\.pdf$/i.test(value) ? value : undefined;
 }
 export function sameProduct(identity: ProductIdentity, row: { code?: string; model?: string }) {

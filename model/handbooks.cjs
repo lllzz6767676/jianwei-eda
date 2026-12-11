@@ -132,9 +132,14 @@ function createHandbooks(core) {
   }
   async function read(p) {
     const item = await catalog.read(p);
-    const url = core.pdfUrl(item.pdf);
+    const reference = core.translatorReference(item.model);
+    const url = core.pdfUrl(item.pdf) || reference?.pdf;
     if (!url) throw Error('商城商品页没有原厂 PDF 链接。');
     const doc = await documentAt(url);
+    const diagram = core.packageDiagram(item);
+    const pages = passages(doc.pages, p);
+    if (diagram && diagram.sha256 === doc.sha256)
+      pages.unshift({page:diagram.page,text:diagram.section + '（人工核读图中标注）· ' + diagram.text});
     return {
       code: item.code,
       model: item.model,
@@ -143,7 +148,7 @@ function createHandbooks(core) {
       sha256: doc.sha256,
       total: doc.total,
       scanned: doc.pages.length,
-      pages: passages(doc.pages, p),
+      pages,
     };
   }
   return { lookup: (p) => catalog.read(p, true), read };
