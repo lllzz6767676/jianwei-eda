@@ -67,6 +67,21 @@ function outputContacts(ctx: AnalysisContext) {
   return results;
 }
 
+/** One pin can carry only one voltage at a time, regardless of the signal names or firmware. */
+export function sharedOutputFinding(ctx: AnalysisContext) {
+  if (selectedTranslator(ctx)?.kind !== 'fixed-a-to-b') return;
+  const byPad = new Map<string,string[]>();
+  for (const [port,pad] of outputContacts(ctx)) {
+    const ports = byPad.get(pad) ?? [];
+    ports.push(port);
+    byPad.set(pad,ports);
+  }
+  const groups = [...byPad].filter(([,ports])=>ports.length > 1);
+  if (!groups.length) return;
+  return groups.map(([pad,ports])=>ctx.target + ' 的 ' + ports.sort().join('、') + ' 都接到接口脚 ' + pad + '。').join('') +
+    '图示支路都装上并使能时，同一个接口脚在同一时刻只有一个电压，不能分别传送两路独立信号。两个输出电平不同时还可能互相驱动。';
+}
+
 function enableWiring(ctx: AnalysisContext) {
   const nets = observedNets(ctx);
   const oe = nets.find(n=>onPart(n,ctx.target,/\(OE\)$/i));
@@ -84,12 +99,16 @@ export function translatorProtocol(ctx: AnalysisContext) {
   if (!part) return '';
   const ports = part.kind === 'fixed-a-to-b' ? [...outputContacts(ctx).keys()].sort() : [];
   const wiring = enableWiring(ctx);
+  const power = observedNets(ctx).flatMap(n=>n.pins.filter(p=>p.startsWith(ctx.target + '.') && /\(VCC[AB]\)$/.test(p))
+    .map(p=>p + ' 接 ' + n.name + '（' + n.id + '）'));
   return '当前所选型号的原厂资料（引脚定义独立于本图接线）：' + part.family + '。' + part.text + ' ' + part.pdf + '#page=' + part.page +
     '\n另外返回 deviceCheck 对象。kind 取 fixed-a-to-b、i2c-bidirectional 或 other；oeActive 取 high 或 low。' +
     (ports.length ? 'contacts 对象内逐一填写 ' + ports.join('、') + ' 在当前网表上直接或经一颗串联电阻到达的接口脚，值用“位号.脚号”。不同通道可能到同一接口脚，不能根据网名补出端点。' : '') +
     (wiring ? '在 deviceCheck 中同时填写 oeNet（OE 的 N编号）和 oeConnection（与本芯片电源脚同网填 supply，与地同网填 ground，其余填 separate-net）。' +
       (wiring.bias ? 'oeBias 填写从 OE 经一颗电阻可到的地或本芯片电源，取 ground 或 supply。' : '') : '') +
-    '把“怎样才使能”与“图上是否始终使能”分开。独立控制网可能随时间改变，电阻只能提供默认偏置。同网的信号从导线直达芯片脚；并接到地或电源的电阻是支路。' +
+    (sharedOutputFinding(ctx) ? '对 contacts 的接口脚逐项比较。在 deviceCheck.samePadIndependent 填写同一接口脚能否在同一时刻传送两路独立电平（布尔值）。在正文回答这一点；涉及分时复用或选装时，给出图中支持该说法的器件或控制信号。' : '') +
+    (power.length ? '本图的供电脚为 ' + power.join('，') + '。信号脚的逻辑电压范围与引脚直接接电源是两回事。' : '') +
+    '把“怎样才使能”与“图上是否始终使能”分开。独立控制网可能随时间改变，电阻只能提供默认偏置。同网的信号从导线直达芯片脚；并接到地或电源的电阻是支路。若整颗留空，芯片内部的上下拉和输出级也同时移除。' +
     '上述字段要和正文一致。上拉、下拉与信号通路分开描述；留空后只说明失去的通路，跨接的后果另述。';
 }
 
@@ -113,8 +132,25 @@ export function translatorTextIssues(ctx: AnalysisContext, answer: string) {
     if (clauses.some(s => (s.includes('OE') || s.includes(wiring.oe.name)) && assertsFixed.test(s) &&
         !/若|如果|当|假设|上拉|下拉|条件|只有|需要|必须|尚未|不能|并非|不是|未(?:接|能)|才能|时/.test(s)))
       warnings.push(ctx.target + ' 的 OE 与芯片电源和地均不同网。请区分原厂要求的有效电平、外部偏置与固件实际输出。');
+    if (wiring.oe.pins.some(p=>!p.startsWith(ctx.target + '.') && /\((?:GPIO\d+|P[A-Z]\d+|MTMS|[AB]\d?Y|OUT)\)$/i.test(p)) &&
+        clauses.some(s=>/(?:当前|现在|目前|实际)(?:接法|配置|状态|电路|图上)?(?:下|中)?[^，。]{0,12}(?:处于|已|始终)(?:开启|关闭|使能|禁用|关断)/.test(s) &&
+          !/尚未驱动|默认|如果|未使能时|取决于/.test(s)))
+      warnings.push(wiring.oe.name + ' 除偏置电阻外还接到控制引脚。实际是否已使能需知道控制端当时的电压。');
   }
   const nets = observedNets(ctx);
+  for (const side of ['A','B']) {
+    const pinName = '(VCC' + side + ')';
+    const rail = nets.find(n=>n.pins.some(p=>p.startsWith(ctx.target + '.') && p.endsWith(pinName)));
+    if (!rail) continue;
+    const direct = new Set(rail.pads.filter(p=>p.startsWith(ctx.target + '.')).map(p=>p.slice(ctx.target.length+1)));
+    const claim = new RegExp(side + '侧[（(](?:引脚|脚|管脚)([\\d、,，和及与 ]+)[）)](?:直接)?接(?:到|至)?[^。；，,]{0,12}电源','gi');
+    if ([...answer.replace(/\s/g,'').matchAll(claim)].some(m=>m[1].match(/\d+/g)?.some(pin=>!direct.has(pin))))
+      warnings.push(ctx.target + ' 的 ' + pinName + ' 接 ' + rail.name + '。请分别核对供电脚号与信号脚号。');
+  }
+  if (answer.split(/[。；;！？\n]/).some(s=>/(?:若|只把|如果)?(?:留空|不装|不焊|移除)/.test(s) &&
+      ['由于','依靠','通过','仍有','仍由','仍靠'].some(word=>s.replace(/\s/g,'').includes(word + ctx.target + '内部')) &&
+      /内部.{0,6}(?:[上下]拉|驱动)/.test(s) && !/随之消失|一并消失|也消失|也移除|不再|失去内部/.test(s)))
+    warnings.push('整颗 ' + ctx.target + ' 留空时，其内部上下拉及输出级也会移除。请沿仍装在板上的器件核对剩余电平。');
   for (const n of nets.filter(n=>onPart(n,ctx.target,/\((?:A[1-4]|S(?:DA|CL)_[AB])\)$/i))) {
     for (const {ref,other} of resistorNeighbors(n,nets).filter(r=>supply(r.other))) {
       const inSeries = new RegExp('(?:经(?:过)?|通过|→)' + ref + '(?![A-Za-z0-9])(?:[（(][^（）()]{1,15}[）)])?(?:(?:上拉|下拉)(?:至|到)?|[→后])?(?:进入|到达|送到|到|至|→)?' +
@@ -123,6 +159,9 @@ export function translatorTextIssues(ctx: AnalysisContext, answer: string) {
         warnings.push(ref + ' 的另一端在 ' + other.name + ' 上。请把输入信号的直接接线与该电阻的偏置支路分开描述。');
     }
   }
+  if (sharedOutputFinding(ctx) && /复用|分时|共享模式/.test(answer) &&
+      !/(?:不能|无法|不可能|不能够|不具备|没有|失去|未形成|不再).{0,18}(?:独立|分别|同时)|(?:不能|无法)各自|(?:不可|不支持)同时/.test(answer))
+    warnings.push('接口脚号相同。请明确两条通道能否同时传送独立信号，并说明原图能证实哪些复用条件。');
   return warnings;
 }
 
@@ -142,6 +181,8 @@ export function translatorCheckIssues(ctx: AnalysisContext, value: unknown) {
     for (const [port, pad] of outputContacts(ctx)) {
       if (contacts[port] !== pad) issues.push('请从 ' + ctx.target + ' 的 ' + port + ' 沿本次网表逐脚复核 contacts 里的接口脚。');
     }
+    if (sharedOutputFinding(ctx) && check.samePadIndependent !== false)
+      issues.push('请核对 samePadIndependent。同一接口脚在给定时刻只能有一个电压。');
   }
   return issues;
 }

@@ -3,7 +3,7 @@
   "uuid": "bd507936888e443db324bd5c52dc9af1",
   "displayName": "见微｜原理图点读与装配取舍",
   "description": "点选元件，按实际接线和本次装板需求判断应保留、可省装或待确认，复核电流和时序，并将图纸与装配方案一起转发。",
-  "version": "1.8.4",
+  "version": "1.8.5",
   "publisher": "原理图点读项目组",
   "engines": { "eda": "^4.1.0" },
   "license": "MIT",

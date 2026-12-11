@@ -106,7 +106,15 @@ test('型号、使能极性和接口端点分别核对，重试仍错时保留�
   parts.r0.pinInfoMap[2].net = 'DISP_MOSI';
   const changed = context();
   assert.match(core.translatorCheckIssues(changed,checked).join(' '),/B1Y/);
-  assert.deepEqual(core.translatorCheckIssues(changed,{...checked,contacts:{...checked.contacts,B1Y:'J3.2'}}),[]);
+  const joined = {...checked,contacts:{...checked.contacts,B1Y:'J3.2'},samePadIndependent:false};
+  assert.deepEqual(core.translatorCheckIssues(changed,joined),[]);
+  assert(core.translatorCheckIssues(changed,{...joined,samePadIndependent:true}).length);
+  const {assemblyReading}=require('../build/test/src/assembly-reading.js');
+  const questionable = assemblyReading(changed,{answer:'两路到同一脚，可能是接口复用，需确认。'});
+  assert.equal(questionable.status,'shared-output');
+  assert.match(questionable.conclusion,/B1Y、B2Y.*J3\.2.*不能分别/);
+  assert(questionable.warnings.length);
+  assert.equal(assemblyReading(before,{answer:'两路各自送到不同引脚。'}).status,undefined);
   const bad = 'U37 是四通道 RS-232 收发器，OE 需为低电平。';
   assert.equal(core.reviewAnalysis(before,bad,['N1']).length,2);
   assert.deepEqual(core.reviewAnalysis(before,'U37 不是 RS-232 收发器。OE 低电平时关闭输出。',['N1']),[]);
@@ -137,6 +145,9 @@ test('控制端的有效电平、同网供电和经电阻偏置分开验证，�
   const cite = [ctx.nets.find(n=>n.line.startsWith('RUN =')).id];
   assert.equal(core.reviewAnalysis(ctx,'OE 接高电平网络 RUN，确保芯片一直使能。时钟从 U8.1 经 R92 下拉至 U37.2。',cite).length,2);
   assert.deepEqual(core.reviewAnalysis(ctx,'OE 需要高电平才使能。RUN 有 R91 下拉，实际电平取决于 GPIO4。时钟从 U8.1 直达 U37.2，R92 下拉到地。',cite),[]);
+  assert(core.reviewAnalysis(ctx,'有偏置电阻，因此当前配置下该芯片处于禁用状态。',cite).length);
+  assert(core.reviewAnalysis(ctx,'A 侧（引脚 2、3）接 3.3V 电源网络。',cite).length);
+  assert(core.reviewAnalysis(ctx,'若留空，由于 U37 内部有弱下拉，接口被拉低。',cite).length);
   const check={kind:'fixed-a-to-b',oeActive:'high',oeNet:cite[0],oeConnection:'separate-net',oeBias:'ground',
     contacts:{B1Y:'J3.1',B2Y:'J3.2',B3Y:'J3.3',B4Y:'J3.4'}};
   assert.deepEqual(core.translatorCheckIssues(ctx,check),[]);

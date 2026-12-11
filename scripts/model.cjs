@@ -108,13 +108,14 @@ async function analyze(cfg, context, question, transport = fetch, handbooks, wan
       info.citations = parsed.citations;
     }
     if (devicePrompt && parsed.deviceCheck && typeof parsed.deviceCheck === 'object') {
-      const {kind,oeActive,oeNet,oeConnection,oeBias,contacts} = parsed.deviceCheck;
+      const {kind,oeActive,oeNet,oeConnection,oeBias,contacts,samePadIndependent} = parsed.deviceCheck;
       info.deviceCheck = {
         kind:['fixed-a-to-b','i2c-bidirectional','other'].includes(kind) ? kind : null,
         oeActive:['low','high'].includes(oeActive) ? oeActive : null,
         oeNet:typeof oeNet === 'string' && /^N\d{1,4}$/.test(oeNet) ? oeNet : null,
         oeConnection:['supply','ground','separate-net'].includes(oeConnection) ? oeConnection : null,
         oeBias:['supply','ground'].includes(oeBias) ? oeBias : null,
+        ...(typeof samePadIndependent === 'boolean' ? {samePadIndependent} : {}),
         contacts:Object.fromEntries(Object.entries(contacts && typeof contacts === 'object' ? contacts : {})
           .filter(([port,pad])=>/^B[1-4]Y$/.test(port) && typeof pad === 'string' && /^(?:J|P|CN)\d+\w{0,12}\.[\w-]{1,12}$/.test(pad))),
       };
