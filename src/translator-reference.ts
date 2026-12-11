@@ -103,29 +103,44 @@ export function i2cBusFinding(ctx: AnalysisContext) {
     return side+' 侧的时钟是 '+clock.name+'（'+clock.id+'），数据是 '+data.name+'（'+data.id+'）。' +
       (peers.length ? '留空后，'+peers.join('、')+' 在这两根线上的原有接线仍保留。' : '');
   });
-  return pairs.join('') + '只留空 '+ctx.target+' 会断开它提供的跨侧通信。需要这段通信就保留它；明确放弃后可以把它列为省装候选。时钟和数据必须保持分开，无需跨接焊盘。';
+  return pairs.join('') + '只留空 '+ctx.target+' 会断开它提供的跨侧通信。需要这段通信就保留它；明确放弃后可以把它列为省装候选。时钟和数据必须保持分开，无需跨接焊盘，也不要把信号线直接接到电源或地。';
 }
 
-function i2cBridgeConflict(ctx: AnalysisContext, answer: string) {
+function i2cBridgeIssues(ctx: AnalysisContext, answer: string) {
   const sides=i2cSides(ctx);
-  if (!sides.length) return false;
+  if (!sides.length) return [];
   const escape=(s:string)=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+  const tokens=(list:string[])=>'(?<![A-Za-z0-9_])(?:'+[...new Set(list)].sort((a,b)=>b.length-a.length).map(escape).join('|')+')(?![A-Za-z0-9_])';
   const identifiers = (type:'clock'|'data') => {
     const generic = type === 'clock' ? ['SCL','时钟线','时钟'] : ['SDA','数据线','数据'];
     const aliases = sides.flatMap(s=>[s[type].id,s[type].name,(type==='clock'?'SCL':'SDA')+'_'+s.side]);
-    return '(?<![A-Za-z0-9_])(?:'+[...new Set([...aliases,...generic])].sort((a,b)=>b.length-a.length).map(escape).join('|')+')(?![A-Za-z0-9_])';
+    return tokens([...aliases,...generic]);
   };
   const clock=identifiers('clock'), data=identifiers('data');
   const join='(?:[（(][^()（）]{0,32}[）)])?(?:这?两?(?:条|根)?(?:网络|线|焊盘|脚)?)?(?:短接|跨接|桥接|直接连|连)?(?:和|与|到|至|跟|及|、|/|↔|→|&|同)';
   const pair=new RegExp(clock+join+data+'|'+data+join+clock,'i');
-  return answer.split(/[，,。；;！？!？\n]/).some(clause=>{
-    const s=clause.replace(/[\s*`]/g,'');
-    if (!pair.test(s) || !/(?:短接|跨接|桥接|短路|连在一起|连起来|连到一起|并在一起)/.test(s)) return false;
-    if (/禁止|不应|不能|不可|不要|不需要|不(?:必|用|可)|无需|无须|切勿|避免|不能把|勿将|别把|切忌|不短接/.test(s)) return false;
-    if (/分别|逐路|各自/.test(s) && /两侧|[AB]侧/.test(s) && !/互相|彼此|相互|同一根|N\d+/.test(s)) return false;
-    if (/(?:如果|假设|若).*?(?:短接|跨接)|(?:短接|跨接).*?(?:会导致|将导致|会造成|会让|是错误|是危险|后果|风险|就会)/.test(s) && !/必须|建议|应当/.test(s)) return false;
-    return true;
-  });
+  const nets=observedNets(ctx);
+  const rails=tokens([...nets.filter(n=>supply(n)||onPart(n,ctx.target,/\((?:VCC[AB]|GND)\)$/i)).flatMap(n=>[n.id,n.name]),'地','地线','电源','3.3V','3.0V','1.8V','VCC','GND']);
+  const signal='(?:'+clock+'|'+data+')';
+  const signalToRail=new RegExp(signal+join+rails+'|'+rails+join+signal,'i');
+  // Lists such as N7↔N3、N8↔N4 describe two separate signal paths.
+  const pathMark='(?:↔|→|<->|[-–—~～])';
+  const sameSignalPairs=new RegExp(clock+pathMark+clock+'|'+data+pathMark+data,'gi');
+  const warnings=new Set<string>();
+  for (const clause of answer.split(/[，,。；;！？!?\n]/)) {
+    const s=clause.replace(/[\s*`]/g,'').replace(sameSignalPairs,'□');
+    if (!/(?:短接|跨接|桥接|短路|连在一起|连起来|连到一起|并在一起|直接(?:接至|接到|接地))/.test(s)) continue;
+    if (/严禁|禁止|不应|不能|不可|不要|不需要|不是把|并非将|不(?:必|用|可)|无需|无须|切勿|避免|勿将|别把|切忌|不短接/.test(s)) continue;
+    if (/(?:如果|假设|若).*?(?:短接|跨接)|(?:短接|跨接).*?(?:会导致|将导致|会造成|会让|是错误|是危险|后果|风险|就会)/.test(s) && !/必须|建议|应当/.test(s)) continue;
+    if (signalToRail.test(s)) warnings.add('回答建议把 I²C 信号直接接至电源或地，会把线固定在一个电平。留空转换器无需这样跨接；请沿现有上拉电阻复核。');
+    const separate=/分别|逐路|各自/.test(s) && /两侧|[AB]侧/.test(s) && !/互相|彼此|相互|同一根|N\d+/.test(s);
+    if (!separate && pair.test(s)) warnings.add('回答建议跨接两种不同的 I²C 信号。SCL 是时钟，SDA 是数据，必须保持分开。请按同侧其余端点重新核对省装后果。');
+  }
+  const hasPullup=(n:ObservedNet)=>resistorNeighbors(n,nets).some(r=>onPart(r.other,ctx.target,/\(VCC[AB]\)$/i));
+  if (sides.some(side=>hasPullup(side.clock)&&hasPullup(side.data)) &&
+      /(?:两侧|外部|全部|所有)的?上拉电阻(?:会|都|均|全部)?(?:失效|消失|被移除)/.test(answer))
+    warnings.add('网表里时钟和数据各有外部电阻接到供电。留空芯片只移除芯片内部的上拉，板上的独立电阻仍在。');
+  return [...warnings];
 }
 
 function enableWiring(ctx: AnalysisContext) {
@@ -171,7 +186,7 @@ export function translatorTextIssues(ctx: AnalysisContext, answer: string) {
   const roleError = clauses.some(s => /(?:是|属于|用作|转(?:换|成|为)|所需的|输出)(?:一[种颗个])?(?:四|4)?(?:通道|路)?(?:的)?RS[-–]?232(?:电平|收发|驱动|接口)?/i.test(s) &&
     !/并非|并不|不是|不能|不可|不应|非RS|而非/i.test(s));
   const warnings:string[] = [];
-  if (i2cBridgeConflict(ctx,answer)) warnings.push('回答建议跨接两种不同的 I²C 信号。SCL 是时钟，SDA 是数据，必须保持分开。请按同侧其余端点重新核对省装后果。');
+  warnings.push(...i2cBridgeIssues(ctx,answer));
   if (roleError) warnings.push(part.family + ' 的原厂手册将它列为数字逻辑电平转换器。请按两侧实际供电复核芯片用途和电平。');
   if (clauses.some(s => !/并非|不是|不能说|关闭|关断|禁止|禁用|失能|复位期间|上电期间|高阻/.test(s) && enable.test(s)) ||
       disable.test(answer.replace(/\s/g,''))) warnings.push(part.family + ' 的 OE 极性与原厂手册不符。' + part.text);

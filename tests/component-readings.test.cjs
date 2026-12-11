@@ -189,6 +189,9 @@ test('省去 I²C 跨侧通路时，同侧时钟和数据各自保留，拒绝�
     assert(core.reviewAnalysis(ctx,msg,citations).length);
   for(const msg of ['不要短接 '+c+' 与 '+d+'。','不能把 SDA 和 SCL 短接。','分别讨论跨接 SDA_A↔SDA_B 或 SCL_A↔SCL_B 的条件。'])
     assert.deepEqual(core.reviewAnalysis(ctx,msg,citations),[]);
+  const ac=id('TOUCH_C'),ad=id('TOUCH_D');
+  assert.deepEqual(core.reviewAnalysis(ctx,'只能把同一信号对应跨接（'+ac+'↔'+c+'、'+ad+'↔'+d+'）。严禁把 SCL 和 SDA 互相短接。',citations),[]);
+  assert(core.reviewAnalysis(ctx,'必须将 TOUCH_C 与 3V3 短接、TOUCH_D 与 3V3 短接。严禁将 SDA 和 SCL 短接。',citations).some(w=>w.includes('电源或地')));
   const deviceCheck={kind:'i2c-bidirectional',oeActive:'high',oeNet:oe,oeConnection:'separate-net',clockDataBridge:false};
   assert.deepEqual(core.translatorCheckIssues(ctx,deviceCheck),[]);
   assert(core.translatorCheckIssues(ctx,{...deviceCheck,clockDataBridge:true}).length);
