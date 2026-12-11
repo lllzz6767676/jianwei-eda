@@ -78,6 +78,50 @@ async function checkC7Review(browser, url) {
   assert.equal(await browser.evaluate(()=>document.querySelector('.detailed-review').open),false);
 }
 
+async function checkShortReading(browser,url) {
+  for (const correct of [true,false]) {
+    await browser.cdp('Page.navigate',{url});
+    await until(() => browser.evaluate(() => document.querySelector('#object-picker')?.options.length > 1), '电阻点读入口');
+    await browser.evaluate(correct => {
+      const f = document.querySelector('#ask form'), model = f.elements.primary.value;
+      const choose = id => { const p=document.querySelector('#object-picker');p.value='component:'+id;p.dispatchEvent(new Event('change')); };
+      window.pickPart = choose;
+      window.shortCalls = [];
+      window.fetch = async (url, init) => {
+        if (new URL(url).pathname === '/models') return Response.json({defaultModel:model,models:[{id:model,label:model,local:true,service:'测试'}]});
+        const {context,cardSummary} = JSON.parse(init.body);
+        window.shortCalls.push([context.target,cardSummary===true]);
+        if(context.target !== 'R8') return Response.json({model,answer:'其他元件的详细复核正文。',citations:['N1']});
+        const one=context.nets.find(n=>n.line.startsWith('AUX_IO =')).id, two=context.nets.find(n=>n.line.startsWith('EXT_IO =')).id;
+        return Response.json({model,groundStatus:'linked',answer:'仅在详细复核中显示的完整正文。',citations:[one,two],
+          cardSummary:{beginner:'主控通过这颗电阻把信号送到外部接口，少装就会断开这条通路。',
+            engineer:'R8.1 接 AUX_IO，R8.2 接 EXT_IO，串在主控和接口之间。',pins:[{pin:'1',net:correct?one:two},{pin:'2',net:two}]}});
+      };
+      choose('r8');
+      f.elements.scope.value='selected';
+      f.elements.scope.dispatchEvent(new Event('change'));
+      f.elements.pair.value='test-short';
+      f.elements.pair.dispatchEvent(new Event('input'));
+      f.requestSubmit();
+    },correct);
+    await until(() => browser.evaluate(() => document.querySelector('.ask-answer')?.textContent.includes('完整正文')), '收到当前器件的原文');
+    const hasSummary = () => browser.evaluate(()=>!!document.querySelector('.reading .summary-source'));
+    assert.equal(await hasSummary(),correct);
+    assert.deepEqual(await browser.evaluate(()=>window.shortCalls),[['R8',true]]);
+    const visible = await browser.evaluate(()=>document.querySelector('#selection').innerText);
+    assert.equal(visible.includes('主控通过这颗电阻'),correct);
+    assert(!visible.includes('完整正文'));
+    await browser.evaluate(()=>document.querySelector('[data-mode="engineer"]').click());
+    assert.equal(await hasSummary(),correct);
+    await browser.evaluate(()=>window.pickPart('r2'));
+    assert.equal(await hasSummary(),false);
+    await until(() => browser.evaluate(()=>document.querySelector('.ask-answer')?.textContent.includes('其他元件')), '切到不同支路');
+    await browser.evaluate(()=>window.pickPart('r8'));
+    await until(() => browser.evaluate(()=>document.querySelector('.ask-status')?.textContent.includes('相同接线')), '重新点选命中缓存');
+    assert.equal(await hasSummary(),correct);
+  }
+}
+
 async function main() {
   const directory = await fs.mkdtemp(path.resolve('build/viewer-session-'));
   const files = [];
@@ -179,12 +223,13 @@ async function main() {
         );
       }
     }
+    await checkShortReading(browser,url);
     await browser.cdp('Emulation.setDeviceMetricsOverride', {width:390,height:520,deviceScaleFactor:1,mobile:false});
     for (const file of [files[1], path.resolve('build/dist/STM32-原理图点读.html')]) {
       await checkC7Review(browser, pathToFileURL(file).href);
     }
     assert.deepEqual(browser.errors, []);
-    console.log('通过启动选择、整图与逐项分析、窄屏底部开始按钮、EDA 蓝色，以及 C7 在三种模式下的摘要与折叠复核。');
+    console.log('通过启动选择、整图与逐项分析、按当前引脚核对模型简述、切换与缓存，以及窄屏和三种点读模式。');
   } finally {
     await browser?.close();
     for (const file of files) await fs.unlink(file);

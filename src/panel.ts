@@ -50,7 +50,7 @@ function render(view: View): void {
   notice.textContent = view.notice ?? '';
   notice.hidden = !view.notice;
   const card = view.card;
-  reviewPanel.update(view.analysis);
+  reviewPanel.update(view.analysis,card?.needsModelSummary);
   if (!card) {
     calculationCache = undefined;
     assemblyCache = undefined;
@@ -74,10 +74,11 @@ function render(view: View): void {
   for (const reading of readings) {
     if (view.mode !== 'both' && view.mode !== reading.mode) continue;
     const section = element('div', undefined, 'reading');
+    section.dataset.mode = reading.mode;
     section.append(element('h2', reading.title), element('p', card[reading.mode]));
     article.append(section);
   }
-  const sources = reviewPanel.mount(article, JSON.stringify([view.mode, view.analysis?.selected, card.title]));
+  const sources = reviewPanel.mount(article, JSON.stringify([view.mode, view.analysis?.selected, card.title]),card);
   const marketKey=JSON.stringify([card.identity, card.handbook,card.title]);
   if (marketCard?.key!==marketKey) marketCard={key:marketKey,sections:catalog.render(card)};
   sources.append(marketCard.sections.manuals);

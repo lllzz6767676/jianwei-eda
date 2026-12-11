@@ -35,6 +35,7 @@ export interface Card {
   detail?: string;
   engineer: string;
   beginner: string;
+  needsModelSummary?: true;
   evidence: string[];
   endpoints: string[];
   mainEndpoints?: string[];
@@ -75,11 +76,13 @@ export function componentCard(index: CircuitIndex, component: Component): Card {
   const explanation = explainComponent(index, component);
   const array = arrayCircuit(index, component);
   if (array) {
+    delete explanation.needsModelSummary;
     const {beginner, engineer, evidence} = arrayObservations(index, array);
     Object.assign(explanation, {beginner, engineer, evidence});
   }
   const shunt = shuntConnections(index, component);
   if (shunt?.kind === 'differential-to-ground') {
+    delete explanation.needsModelSummary;
     const signal = shunt.signal.net.name || shunt.signal.net.id, other = shunt.other.net.name || shunt.other.net.id;
     explanation.beginner = '这颗电阻把 ' + signal + ' 这一根线接到地。配对传信号的另一根线 ' + other + ' 没接到它。电缆末端如果需要一颗跨在两根线之间的电阻，就要先查清接法。';
     explanation.engineer = component.ref + '.' + shunt.signal.endpoint.pin + ' 接 ' + signal + '，另一端接地。差分对的另一个端点为 ' +
@@ -92,7 +95,7 @@ export function componentCard(index: CircuitIndex, component: Component): Card {
     ...explanation,
     handbook: handbookFor(index,{part:component}), identity: product(component),
     calculation: calculateFor(index, { part: component }),
-    assembly: assemblyPlan(index, component),
+    assembly: assemblyPlan(index, component, explanation),
     endpoints: index.netsFor(component.id).flatMap(net => net.endpoints.filter(pin => pin.componentId === component.id)
       .map(pin => `${endpointText(index, pin)} → ${net.name || '未命名网络'}`)),
   };

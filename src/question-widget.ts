@@ -1,5 +1,6 @@
 import type { AnalysisContext } from './analysis';
-import type { View } from './reader';
+import type { Card, View } from './reader';
+import { groundedCardSummary, type CardSummary } from './card-summary';
 import { pdfUrl } from './catalog';
 import { assemblyReading, assemblyReviewFindings, withAssemblyReview } from './assembly-reading';
 import cloudPresets from '../model/cloud-models.json';
@@ -11,7 +12,7 @@ export const pairedCatalog = (path: string, payload: object) => {
   return post(path, payload, paired, AbortSignal.timeout(60000));
 };
 interface ModelChoice { id: string; label: string; service: string; local: boolean }
-interface Reply { model: string; answer: string; citations: string[]; warnings?: string[];
+interface Reply { model: string; answer: string; citations: string[]; warnings?: string[]; cardSummary?: CardSummary; groundStatus?: string;
   branchReview?: unknown; shuntReview?: { status?:string }; error?: string; attempts?: {attempt:number; answer?:string; issue?:string}[];
   handbooks?: {ref:string; model:string; pdf:string; pages:number[]}[]; manualFailures?:string[] }
 
@@ -84,7 +85,27 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement) {
   dialog.setAttribute('aria-label','选择模型和分析方式');
   document.body.append(dialog); dialog.append(root); root.hidden = false;
   let displayed = '';
-  function mount(parent: HTMLElement, identity: string) {
+  let reading: {parent: HTMLElement; card:Card} | undefined;
+  let short: {summary:CardSummary; model:string} | undefined;
+  let needsSummary = false;
+  function paintReading() {
+    if (!reading) return;
+    const {parent,card} = reading;
+    const sections = parent.querySelectorAll<HTMLElement>('.reading[data-mode]');
+    for (const section of sections) {
+      const mode = section.dataset.mode === 'beginner' ? 'beginner' : 'engineer';
+      section.querySelector('p')!.textContent = short?.summary[mode] ?? card[mode];
+      section.querySelector('.summary-source')?.remove();
+    }
+    if (short && sections.length) {
+      const source = node('small','模型简述 · ' + short.model);
+      source.className = 'summary-source';
+      sections[sections.length - 1].append(source);
+    }
+  }
+  function mount(parent: HTMLElement, identity: string, card?: Card) {
+    reading = card?.needsModelSummary ? {parent,card} : undefined;
+    paintReading();
     if (displayed !== identity && !dialog.open) details.open = false;
     displayed = identity;
     parent.append(slot);
@@ -191,6 +212,8 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement) {
     area.status.textContent = '';
     if (target === 'selected') {
       clearTimeout(debounce);
+      short = undefined;
+      paintReading();
       showFindings(snapshot?.selected);
     }
   }
@@ -343,6 +366,12 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement) {
     const ctx = original && includeEvidence.checked ? withAssemblyReview(original) : original;
     if (!ctx || !following || !primary.value) return;
     const isBoard = target === 'board';
+    const getSummary = !isBoard && needsSummary && ctx.scope === 'component';
+    function showSummary(reply: Reply, segment:AnalysisContext) {
+      if (!getSummary || reply.error || reply.warnings?.length || reply.groundStatus !== 'linked') return;
+      const summary = groundedCardSummary(reply.cardSummary,segment,reply.citations);
+      if (summary) { short = {summary,model:reply.model}; paintReading(); }
+    }
     const asked = (target === entryScope() ? question.value.trim() : '') || (isBoard
       ? '只解释当前网表片段能证实的供电、信号路径及器件作用。用位号和网络给出依据。涉及范围以外的功能、装配影响和数值请说明还需核对的条件。'
       : '只分析当前选中的器件或网络。先用一两句通俗的话交代它负责什么、少了会失去什么，再列实际引脚和网名说明依据。结合这条支路说明需要核对的条件。其他电路仅在直接影响当前对象时提及。');
@@ -361,12 +390,13 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement) {
       return { segment, materials };
     });
     const choices = picked();
-    const cacheKey = JSON.stringify([target, choices, asked, parts]);
+    const cacheKey = JSON.stringify([target, choices, asked, parts, getSummary]);
     result.replaceChildren();
     if (!isBoard) showFindings(ctx);
     const prior = cache.get(cacheKey);
     if (prior) {
       prior.forEach(r => showReply(r.reply, r.ctx, result));
+      if (prior[0]) showSummary(prior[0].reply,prior[0].ctx);
       status.textContent = '已显示本次会话中相同接线的分析。';
       return;
     }
@@ -376,10 +406,12 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement) {
       if (sent !== area.generation) return;
       status.textContent = '正在分析 ' + segment.target + ' · ' + (i + 1) + '/' + jobs.length;
       try {
-        const data = await post('/analyze', { model: id, context: segment, question: asked, materials }, pairingCode, AbortSignal.timeout(605000));
+        const data = await post('/analyze', { model: id, context: segment, question: asked, materials,
+          ...(getSummary && id === choices[0] ? {cardSummary:true} : {}) }, pairingCode, AbortSignal.timeout(605000));
         if (sent !== area.generation) return;
         if (typeof data.answer !== 'string' || !Array.isArray(data.citations)) throw new Error('模型回答格式有误。');
         replies.push({reply:data,ctx:segment});
+        if (id === choices[0]) showSummary(data,segment);
         showReply(data, segment, result);
       } catch (error) {
         if (sent !== area.generation) return;
@@ -446,10 +478,11 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement) {
   });
   openSettings();
   if(native && typeof preferred.pair==='string' && preferred.pair){pair.value=preferred.pair;load.click();}
-  function update(next?: View['analysis']) {
+  function update(next?: View['analysis'], requestSummary = false) {
     snapshot = next;
+    needsSummary = requestSummary;
     const boardKey = next ? JSON.stringify([next.board, next.pages, next.boardManuals]) : '';
-    const selectionKey = next?.selected ? JSON.stringify([next.selected, next.selectedManuals]) : '';
+    const selectionKey = next?.selected ? JSON.stringify([next.selected, next.selectedManuals, needsSummary]) : '';
     if (keys.board !== boardKey) {
       keys.board = boardKey;
       clearOutput('board');

@@ -31,7 +31,7 @@ function createBridge(service, token = randomBytes(16).toString('hex')) {
         try { return finish(200, await service.list()); }
         catch (error) { return finish(502, { error: error.message.startsWith('读取云端模型失败') ? error.message : '读取模型失败，请检查已配置的模型服务。' }); }
       }
-      const { context, question, model, product, materials } = JSON.parse(body);
+      const { context, question, model, product, materials, cardSummary } = JSON.parse(body);
       const validProduct=p=>p && typeof p.code==='string' && /^C[1-9]\d{0,12}$/.test(p.code) &&
         typeof p.model==='string' && p.model.length>0 && p.model.length<=160 &&
         (p.url===undefined || typeof p.url==='string' && p.url.length<700) &&
@@ -48,7 +48,7 @@ function createBridge(service, token = randomBytes(16).toString('hex')) {
           typeof question !== 'string' || !question.trim() || question.length > 480) return finish(400, { error: '请选取原理图对象、模型，并填写 480 字以内的问题。' });
       if (active) return finish(429, { error: '模型正在回答另一个问题，请稍后再试。' });
       active = true;
-      try { return finish(200, await service.analyze(model, context, question.trim(),materials)); }
+      try { return finish(200, await service.analyze(model, context, question.trim(),materials,cardSummary === true && context.scope === 'component')); }
       catch (error) { return finish(502, { error: error.message }); }
       finally { active = false; }
     } catch { return finish(400, { error: '请求格式无效。' }); }

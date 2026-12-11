@@ -3,6 +3,7 @@ import { branchAnchor, deriveBranchEvidence, validBranchEvidence } from './answe
 import type { BranchEvidence } from './answer-evidence';
 import { citeShunt, shuntAnchor, shuntConnections, shuntIssues, validShunt, type ShuntEvidence } from './passive-evidence';
 import { arrayCircuit, arrayContextNets, arrayObservations } from './resistor-arrays';
+import { groundedCardSummary } from './card-summary';
 
 export type AnalysisScope = 'component' | 'net' | 'board';
 interface SeriesPair {
@@ -264,7 +265,7 @@ export function reviewAnalysis(ctx: AnalysisContext, answer: string, citations: 
   return warnings;
 }
 
-export function readAnalysis(text: string, context: AnalysisContext) {
+export function readAnalysis(text: string, context: AnalysisContext, wantCardSummary = false) {
   const visible = text.trim().replace(/<think\b[^>]*>[\s\S]*?<\/think>/gi, '').trim()
     .replace(/(?:\s*(?:\[UNUSED_TOKEN_145\]|<\|(?:im_end|eot_id|endoftext)\|>|<\/s>))+$/g, '').trim()
     .replace(/^```(?:json)?\s*([\s\S]*?)\s*```$/i, '$1').trim();
@@ -276,6 +277,8 @@ export function readAnalysis(text: string, context: AnalysisContext) {
       /<\/?(?:think|thinking)\b/i.test(data.answer)) throw new Error('模型返回的结论或引用格式有误。');
   const citations = [...new Set<string>(data.citations)];
   const valid = citations.length > 0 && citations.every(id => context.nets.some(net => net.id === id));
+  const cardSummary = wantCardSummary && valid && groundedCardSummary(data.cardSummary,context,citations);
   return { answer: data.answer.trim(), citations, groundStatus: valid ? 'linked' : 'unverified',
+    ...(cardSummary ? {cardSummary} : {}),
     ...(data.branchJudgment === undefined ? {} : { branchJudgment: data.branchJudgment }) };
 }

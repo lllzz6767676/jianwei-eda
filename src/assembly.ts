@@ -1,5 +1,5 @@
 import type { CircuitIndex, Component, Endpoint, Net } from './circuit';
-import { busPullup, clockOrDataTermination, connections, groundName, kind, ledPath, outputPin, resetInput, reviewConnections, supplyName } from './explanations';
+import { busPullup, clockOrDataTermination, connections, explainComponent, groundName, kind, ledPath, outputPin, resetInput, reviewConnections, supplyName, type Explanation } from './explanations';
 import { calculateFor } from './calculations';
 import { handbookFor } from './handbook';
 import { shuntConnections } from './passive-evidence';
@@ -52,7 +52,7 @@ function link(index: CircuitIndex, net: Net, pins: Endpoint[]) {
   return netName(net) + '　' + pins.map(p => pinLabel(index, p)).join(' ↔ ');
 }
 
-export function assemblyPlan(index: CircuitIndex, part: Component): AssemblyPlan {
+export function assemblyPlan(index: CircuitIndex, part: Component, explanation?: Explanation): AssemblyPlan {
   const pins = connections(index, part);
   function ownLinks() {
     return pins.map(p => {
@@ -194,11 +194,17 @@ export function assemblyPlan(index: CircuitIndex, part: Component): AssemblyPlan
         '留空会去掉这一侧的对地负载。另一根线 ' + netName(shunt.other.net) + ' 没连到这颗电阻。',
         '核对它是单边偏置，还是本应跨在两根线之间的终端电阻。确认电缆两端的接法后再定装配。', '短接会把这一根差分信号线直接接地。');
       const a = netName(pins[0].net), b = netName(pins[1].net);
+      const reading = explanation ?? explainComponent(index,part);
+      if (reading.feature && reading.loss && reading.verify) return finish('unknown',[part],reading.feature,reading.evidence,reading.loss,reading.verify,
+        '短接会绕过 ' + part.ref + '，将 ' + a + ' 和 ' + b + ' 直接相连。',{labels:[a,part.ref,b]});
       const review = reviewConnections(index, part, pins);
       return finish('unknown', [part], part.ref + ' 的装配用途', ownLinks(), review.loss, review.check,
         '跨接焊盘会把 ' + a + ' 与 ' + b + ' 直接相连，绕过 ' + part.ref + '。', { labels: [a, part.ref, b] });
     }
   }
+  const reading = explanation ?? explainComponent(index,part);
+  if (reading.feature && reading.loss && reading.verify)
+    return finish('unknown', [part], reading.feature, reading.evidence, reading.loss, reading.verify);
   const review = reviewConnections(index, part, pins);
   return finish('unknown', [part], part.ref + ' 的装配用途', ownLinks(), review.loss || review.connected, review.check);
 }

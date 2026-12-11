@@ -186,9 +186,10 @@ function renderCard(card: Card, references: ProjectReference[]) {
   for (const reading of readings) {
     if (mode !== 'both' && mode !== reading.mode) continue;
     const section = element('section', undefined, 'reading');
+    section.dataset.mode = reading.mode;
     section.append(element('h3', reading.title), element('p', card[reading.mode])); selection.append(section);
   }
-  const sources = reviewPanel.mount(selection, JSON.stringify([pagesMenu.value, picker.value, mode]));
+  const sources = reviewPanel.mount(selection, JSON.stringify([pagesMenu.value, picker.value, mode]),card);
   const market = catalog.render(card);
   sources.append(market.manuals);
   selection.append(market.price);
@@ -220,15 +221,15 @@ function select() {
   const schematic = pages[Number(pagesMenu.value)].schematic;
   const card = part ? componentCard(index, part) : net ? netCard(index, net) : undefined;
   const custom = part && schematic.partReadings?.[part.id];
-  if (card) renderCard(custom ? { ...card, ...custom } : card, schematic.references ?? []);
+  reviewPanel.update({ board, boardManuals, pages: segments, selectedManuals: card?.handbook?.materials,
+    selected: part || net ? makeAnalysisContext(index, part ? 'component' : 'net', id, { followConnectedDevices: true }) : undefined }, !custom && card?.needsModelSummary);
+  if (card) renderCard(custom ? { ...card, ...custom, needsModelSummary:undefined } : card, schematic.references ?? []);
   else {
     selection.replaceChildren(element('p', '这张图还没有可点读的网表对象。'));
     reviewPanel.mount(selection, 'no-selection');
   }
   if (art) highlightArt(art, key, card?.assembly);
   else for (const button of drawing.querySelectorAll<HTMLElement>('[data-key]')) button.setAttribute('aria-pressed', String(button.dataset.key === key));
-  reviewPanel.update({ board, boardManuals, pages: segments, selectedManuals: card?.handbook?.materials,
-    selected: part || net ? makeAnalysisContext(index, part ? 'component' : 'net', id, { followConnectedDevices: true }) : undefined });
   showRecords((schematic.records ?? []).filter(r => r.key === key || r.key === 'board'));
 }
 function openPage() {

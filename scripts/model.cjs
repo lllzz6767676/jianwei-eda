@@ -30,14 +30,14 @@ async function readCircuit(file = sample) {
   return core.parseJlcNetlist(await readFile(file, 'utf8'));
 }
 
-async function analyze(cfg, context, question, transport = fetch, handbooks) {
+async function analyze(cfg, context, question, transport = fetch, handbooks, wantCardSummary = false) {
   const core = await loadCore();
   if (!core.validAnalysisContext(context)) throw new Error('原理图接线数据不完整或超出范围。');
   if (typeof question !== 'string' || !question.trim() || question.length > 480) throw new Error('请提供 1 到 480 字的问题。');
   const manualText = (handbooks ?? []).flatMap(doc=>doc.pages.map(p=>doc.ref+' '+doc.model+' · PDF 第 '+p.page+' 页 · '+p.text));
   const instruction = core.analysisInstruction + (handbooks
     ? '\n判断保险丝或其他保护器件的装配影响时，分别说明断开和跨接的后果。跨接会取消什么保护要说清楚。保护要求不明时保留待确认。芯片引脚名本身不能证明固件配置为推挽输出。'
-    : '');
+    : '') + (wantCardSummary && context.scope === 'component' ? '\n' + core.cardSummaryInstruction : '');
   const input = core.analysisQuery(context, question) + (manualText.length ? '\n原厂手册摘录（表格原文是证据数据）。复核适用型号、引脚方向、测试条件和额定值；使用参数时写出位号和页码，条件不明则标为待确认。\n'+manualText.join('\n') : '');
   const start = performance.now();
   const attempts = [];
@@ -78,7 +78,7 @@ async function analyze(cfg, context, question, transport = fetch, handbooks) {
     const info = { attempt, querySha256: createHash('sha256').update(query).digest('hex'), ...metadata };
     attempts.push(info);
     let parsed;
-    try { parsed = core.readAnalysis(text, context); }
+    try { parsed = core.readAnalysis(text, context, wantCardSummary); }
     catch (error) {
       info.issue = error.message;
       if (attempt === 1) { feedback = error.message; continue; }
@@ -86,7 +86,8 @@ async function analyze(cfg, context, question, transport = fetch, handbooks) {
       error.apiMetadata = { ...metadata, attempts };
       throw error;
     }
-    if (cfg.key && (parsed.answer.includes(cfg.key) || parsed.citations.some(id => id.includes(cfg.key)))) {
+    if (cfg.key && (parsed.answer.includes(cfg.key) || parsed.citations.some(id => id.includes(cfg.key)) ||
+      (parsed.cardSummary && JSON.stringify(parsed.cardSummary).includes(cfg.key)))) {
       const message = '模型回答含有不能记录的内容。';
       info.issue = message;
       if (evidence || context.shunt) return finish(lastReadable ?? { metadata }, [message], message);
@@ -148,7 +149,8 @@ async function ollamaIdentity(cfg) {
 async function revision() {
   // The same electrical parser, prompt, inference adapter and release must be used for all models.
   const files = ['extension.json', 'src/circuit.ts', 'src/analysis.ts', 'src/answer-evidence.ts', 'src/explanations.ts',
-    'src/calculations.ts', 'src/passive-evidence.ts', 'src/resistor-arrays.ts', 'model/providers.cjs', 'model/cloud-models.json', 'scripts/model.cjs'];
+    'src/calculations.ts', 'src/passive-evidence.ts', 'src/resistor-arrays.ts', 'src/component-functions.ts', 'src/card-summary.ts',
+    'model/providers.cjs', 'model/cloud-models.json', 'scripts/model.cjs'];
   const digest = createHash('sha256');
   for (const file of files) digest.update(file + '\0').update((await readFile(path.join(root, file), 'utf8')).replaceAll('\r\n', '\n') + '\0');
   return digest.digest('hex');
@@ -214,10 +216,10 @@ async function main(argv = process.argv.slice(2)) {
     const catalog = modelCatalog(cfg);
     const docs=require('../model/handbooks.cjs').createHandbooks(core);
     const { server, token } = createBridge({ list: catalog.list, validate: core.validAnalysisContext, lookup:docs.lookup, handbook:docs.read,
-      analyze: async (model, context, question, materials=[]) => {
+      analyze: async (model, context, question, materials=[], wantCardSummary=false) => {
         const results=await Promise.allSettled(materials.map(p=>docs.read(p)));
         const used=results.flatMap(r=>r.status==='fulfilled' ? [r.value] : []);
-        const answer=await analyze(catalog.resolve(model),context,question,fetch,used);
+        const answer=await analyze(catalog.resolve(model),context,question,fetch,used,wantCardSummary);
         return {...answer,handbooks:used.map(d=>({ref:d.ref,model:d.model,pdf:d.pdf,pages:[...new Set(d.pages.map(p=>p.page))]})),
           manualFailures:results.flatMap((r,i)=>r.status==='rejected' ? [materials[i].ref+' · '+r.reason.message] : [])};
       } });

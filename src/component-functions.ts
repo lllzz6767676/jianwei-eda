@@ -1,0 +1,199 @@
+import type { CircuitIndex, Component, Endpoint, Net } from './circuit';
+
+export interface ConnectedPin { net: Net; endpoint: Endpoint }
+export interface ComponentFunction {
+  feature: string;
+  beginner: string;
+  engineer: string;
+  loss: string;
+  verify: string;
+  evidence: string[];
+}
+
+const name = (p: ConnectedPin) => p.net.name || p.net.id;
+const label = (p: ConnectedPin) => (p.endpoint.pinName ?? '').toUpperCase();
+const find = (pins: ConnectedPin[], pattern: RegExp) => pins.find(p => pattern.test(label(p)));
+const ground = (p: ConnectedPin) => /^(?:[ADP]?GND|VSS|0V|地)$/i.test(name(p));
+const external = (p: ConnectedPin) => p.net.endpoints.some(other => other.componentId !== p.endpoint.componentId);
+const distinct = (...pins: ConnectedPin[]) => new Set(pins.map(p => p.net.id)).size === pins.length;
+const metadata = (c?: Component) => c ? [c.model, c.catalogName, c.description, c.value].filter(Boolean).join(' ') : '';
+const pinText = (c: Component, p: ConnectedPin) => c.ref + '.' + p.endpoint.pin + (label(p) ? ' (' + label(p) + ')' : '');
+const path = (c: Component, p: ConnectedPin) => pinText(c,p) + ' 接 ' + name(p);
+
+function describe(index: CircuitIndex, c: Component, pins: ConnectedPin[], feature: string, role: string, loss: string,
+  engineering: string, verify: string): ComponentFunction {
+  const evidence = [...new Set(pins)].map(p => {
+    const peer = p.net.endpoints.find(q => q.componentId !== c.id);
+    return path(c,p) + (peer ? ' ↔ ' + (index.components.get(peer.componentId)?.ref ?? peer.componentId) + '.' + peer.pin +
+      (peer.pinName && peer.pinName !== peer.pin ? ' (' + peer.pinName + ')' : '') : '');
+  });
+  return {feature, beginner:role + loss, engineer:engineering, evidence, loss, verify};
+}
+
+// These are nominal voltages explicitly encoded in a net name. Other names stand as drawn.
+function rail(p: ConnectedPin): string {
+  const match = name(p).match(/(?:^|[_+])(\d+)(?:V(\d+)|(\.\d+)?V)(?:$|_)/i);
+  return match ? match[1] + (match[2] ? '.' + match[2] : match[3] ?? '') + ' V' : name(p);
+}
+
+const signalNames: [RegExp, string][] = [
+  [/(?:^|_)(?:SCLK|SCK)(?:_|$)/i, '时钟'], [/(?:^|_)MOSI(?:_|$)/i, '数据'],
+  [/(?:^|_)DC(?:_|$)/i, '区分命令和数据的信号'], [/(?:^|_)CS(?:_|$)/i, '片选'],
+  [/(?:^|_)(?:RST|RESET)(?:_|$)/i, '复位'], [/(?:^|_)(?:INT|IRQ)(?:_|$)/i, '中断'],
+];
+const signalLabel = (netName: string) => signalNames.find(([pattern]) => pattern.test(netName))?.[1] ?? netName;
+const signalName = (p: ConnectedPin) => signalLabel(name(p));
+
+// Follow at most one discrete series resistor, and never infer a destination through a shared rail.
+function peripheralPins(index: CircuitIndex, start: ConnectedPin) {
+  const paths: {owner:string; signal:string; text:string}[] = [];
+  const terminal = (net: Net, via = '') => {
+    for (const end of net.endpoints) {
+      if (end.componentId === start.endpoint.componentId) continue;
+      const part = index.components.get(end.componentId);
+      if (part && (/^(?:J|CN|P)\d/i.test(part.ref) || /display controller|显示控制器/.test(metadata(part))))
+        paths.push({owner:part.id,signal:signalLabel(net.name),text:via + part.ref + '.' + end.pin});
+    }
+  };
+  terminal(start.net);
+  for (const e of start.net.endpoints) {
+    const r = index.components.get(e.componentId);
+    if (!r || !/^R\d+[A-Z]?$/i.test(r.ref)) continue;
+    const nets = index.netsFor(r.id);
+    if (nets.length !== 2 || nets.some(n => n.endpoints.filter(p => p.componentId === r.id).length !== 1)) continue;
+    const far = nets.find(n => n.id !== start.net.id)!;
+    if (far.endpoints.length > 8 || !/^(?:LCD|DISP|TFT|TP|TOUCH)_/i.test(far.name) ||
+      signalNames.every(([re]) => !re.test(far.name)) || /(?:^|_)(?:VCC|VDD|VCI|IO_\dV)/i.test(far.name)) continue;
+    terminal(far,r.ref + ' → ' + far.name + ' → ');
+  }
+  return paths;
+}
+
+/** Direction comes from paired port pins and the part family, never from pin order or an _MCU suffix. */
+function translator(index: CircuitIndex, c: Component, pins: ConnectedPin[]) {
+  const fixed = /^TXUN?0(?:10[124]|20[24]|304)/i.test(c.model);
+  const i2c = /^TCA9406/i.test(c.model) || /双向电平转换|bidirectional.{0,18}(?:level|voltage) translat/i.test(metadata(c));
+  if (!fixed && !i2c && !/定向.{0,6}电平转换|固定方向电平转换|fixed.direction.{0,20}(?:level|voltage) translat/i.test(metadata(c))) return;
+  const a = find(pins,/^VCCA$/), b = find(pins,/^VCCB$/), oe = find(pins,/^OE$/);
+  if (!a || !b || ground(a) || ground(b)) return;
+  const pairs: {input:ConnectedPin; output:ConnectedPin}[] = [];
+  if (i2c && !fixed) {
+    for (const signal of ['SDA','SCL']) {
+      const input = pins.find(p => label(p).replace(/_/g,'') === signal + 'A');
+      const output = pins.find(p => label(p).replace(/_/g,'') === signal + 'B');
+      if (input && output) pairs.push({input,output});
+    }
+  } else {
+    for (const input of pins) {
+      const m = label(input).match(/^([AB])([1-8]?)$/);
+      if (!m) continue;
+      const out = (m[1] === 'A' ? 'B' : 'A') + m[2] + 'Y';
+      const output = pins.find(p => label(p) === out);
+      if (output) pairs.push({input,output});
+    }
+    pairs.sort((p,q) => label(p.input).localeCompare(label(q.input),'en',{numeric:true}));
+  }
+  if (!pairs.length) return;
+  const live = pairs.filter(({input,output}) => external(input) && external(output) &&
+    distinct(input,output) && [input,output].every(p => !ground(p) && p.net.id !== a.net.id && p.net.id !== b.net.id));
+  const twoWay = i2c && !fixed;
+  const activeHigh = /^TXU0|^TCA9406/i.test(c.model);
+  const activeLow = /^TXUN0104/i.test(c.model);
+  const disabled = oe && ((ground(oe) && activeHigh) || (activeLow && [a.net.id,b.net.id].includes(oe.net.id)));
+  const allAB = live.every(p => label(p.input).startsWith('A'));
+  const destinations = new Map(live.map(({output}) => [output,peripheralPins(index,output)]));
+  const display = live.length > 0 && live.every(({input,output}) =>
+    [input,output].every(p => /^(?:LCD|DISP|TFT)_/i.test(name(p)))) &&
+    destinations.get(live[0].output)!.some(end => live.every(({output}) =>
+      destinations.get(output)!.some(other => other.owner === end.owner && other.signal === signalName(output))));
+  const controllers = live.map(({input}) => input.net.endpoints.filter(e =>
+    /^(?:GPIO\d+|P[A-Z]\d+)$/i.test(e.pinName ?? '') && /^(?:ESP32|STM32|RP2|ATMEGA)|microcontroller|微控制器/i.test(metadata(index.components.get(e.componentId))))
+    .map(e => e.componentId));
+  const fromController = controllers[0]?.some(id => controllers.every(group => group.includes(id))) ?? false;
+  const touch = live.length && live.every(({input,output}) => [input,output].some(p => /^(?:TP|TOUCH)_/i.test(name(p))));
+  const lines = [...new Set(live.map(({input,output}) => signalName(input) === signalName(output) ? signalName(input) : name(input) + ' 到 ' + name(output)))];
+  const crossed = live.find(({output}) => {
+    const ends = destinations.get(output)!;
+    return ends.length && signalName(output) !== name(output) && ends.every(end => end.signal !== signalName(output));
+  });
+  const feature = twoWay ? (touch ? '触摸接口的 I²C 通信' : 'I²C 总线的电平转换') : display ? '屏幕接口的信号电平转换' : touch ? '触摸接口的信号电平转换' : '信号电平转换';
+  const levels = rail(a) + ' 和 ' + rail(b);
+  const screenBus = display && allAB && fromController && ['时钟','数据','片选','区分命令和数据的信号'].every(s => lines.includes(s));
+  let role: string;
+  if (disabled) role = '这颗芯片负责转换信号电压。图上使能脚接到 ' + name(oe!) + '，两侧之间的输出处于关闭状态。';
+  else if (!live.length) role = '这是一颗信号电压转换芯片。当前接线里没有找到两端都连到其他器件的独立信号通路。';
+  else if (twoWay) role = '这颗芯片让' + (touch ? '触摸器件和主板' : '两边的器件') + '用各自的电压收发数据。图上两边用的是 ' + levels + '，接通的有' +
+    live.map(p => label(p.input).startsWith('SDA') ? '数据线' : '时钟线').join('和') + '。';
+  else if (screenBus) role = '主控用 ' + rail(a) + ' 发信号，屏幕接口用 ' + rail(b) +
+    '。这颗芯片把信号电压转到屏幕能接收的范围，主控就能选中屏幕，按时钟节拍发送命令和画面数据。';
+  else if (display && allAB) {
+    const signals = lines.length === 1 ? lines[0] + '信号' : lines.join('、') + '这几路信号';
+    role = (fromController ? '主控用 ' : '输入端用 ') + rail(a) + ' 传信号，屏幕接口用 ' + rail(b) +
+      '。这颗芯片把' + signals + '转换成屏幕能接收的电压。';
+  } else role = '这颗芯片让两侧用各自的电压传信号。' + live.map(({input,output}) =>
+    (touch ? '触摸' + signalName(input) + '从 ' : '从 ') + name(input) + ' 送到 ' + name(output)).join('，') + '。';
+  if (crossed) role += name(crossed.output) + ' 顺着电阻接到接口的' + destinations.get(crossed.output)![0].signal + '线，两端标注的用途不同，要核对接线。';
+  const loss = disabled || !live.length ? '先核对使能和通道接法，再决定是否装配。' :
+    screenBus ? '要靠这个接口刷新画面，就保留它。留空后，主控发出的这些信号到不了屏幕。' :
+    display && allAB ? '要用这条接口' + (lines.length === 1 && lines[0] === '复位' ? '给屏幕复位' : '控制屏幕') + '就保留它。留空后，' + (lines.length === 1 ? '这一路信号' : '这些信号') + '就送不过去了。' :
+    '要保留' + feature + '就装这颗芯片。留空会断开经过它的信号通路。';
+  const arrows = pairs.map(({input,output}) => name(input) + '（' + pinText(c,input) + '）' +
+    (twoWay ? ' ↔ ' : ' → ') + name(output) + '（' + pinText(c,output) + '）' +
+    (input.net.id === output.net.id ? '，两脚已在同一网上' : !external(input) || !external(output) ? '，一侧缺少外部端点' :
+      [input,output].some(p => ground(p) || p.net.id === a.net.id || p.net.id === b.net.id) ? '，其中一端固定接电源或地' : ''));
+  const partial = pairs.findIndex(pair => !live.includes(pair));
+  const example = partial >= 0 ? partial : crossed ? pairs.indexOf(crossed) : 0;
+  const representative = pairs.length <= 2 ? arrows.join('。') : '共 ' + pairs.length + ' 组输入输出。' + arrows[example] +
+    (destinations.get(pairs[example].output)?.length ? '，再经 ' + destinations.get(pairs[example].output)![0].text : '');
+  const enable = oe ? path(c,oe) + (disabled ? '，输出关闭' : activeHigh ? '，高电平使能' : activeLow ? '，低电平使能' : '') + '。' : '';
+  const reading = describe(index,c,[a,b,...pairs.flatMap(p => [p.input,p.output]),...(oe ? [oe] : [])],feature,role,loss,
+    path(c,a) + '，' + path(c,b) + '。' + representative + '。' + enable, '检查两侧电源、收发方向与使能电平。跨接前须核对接收端允许的输入电压。');
+  reading.evidence.push(...arrows);
+  for (const [output,paths] of destinations) for (const end of paths)
+    reading.evidence.push(pinText(c,output) + ' → ' + name(output) + ' → ' + end.text);
+  return reading;
+}
+
+export function componentFunction(index: CircuitIndex, c: Component, pins: ConnectedPin[]): ComponentFunction | undefined {
+  const converted = translator(index,c,pins);
+  if (converted) return converted;
+  const model = metadata(c);
+  const read = (re: RegExp) => find(pins,re);
+  const gnd = pins.find(ground);
+  const vdd = read(/^(?:VDD|VCC)$/), input = read(/^(?:VIN|IN)$/), sw = read(/^SW$/), fb = read(/^FB$/);
+  const use = (items:ConnectedPin[], feature:string, role:string, loss:string, verify:string) =>
+    describe(index,c,items,feature,role,loss,items.map(p => path(c,p)).join('，') + '。' + verify,verify);
+  const data = read(/^SDA$/), clock = read(/^SCL$/), xi = read(/^(?:OSCI|XIN)$/), xo = read(/^(?:OSCO|XOUT)$/);
+  if (vdd && data && clock && xi && xo && distinct(data,clock,xi,xo) && /PCF85(?:063|63)|实时时钟|real.time clock/i.test(model)) {
+    const interrupt = read(/^INT#?$/);
+    return use([vdd,xi,xo,data,clock,...(interrupt?[interrupt]:[])],'时钟和日历',
+      '这颗芯片靠外部晶体计时，主控可以通过两根通信线读写日期和时间。','如果产品需要靠它记住时间，就要装。留空后，主控就读不到这颗时钟。','检查时钟供电和外接晶体，再确认固件是否使用它的计时或闹钟。');
+  }
+  const sense = read(/^SENSE$/), reset = read(/^(?:NRESET|RESET[#_N]*|\/RESET)$/), ct = read(/^CT$/);
+  if (vdd && sense && reset && distinct(sense,reset) && /TPS3890|监控器|supervisor/i.test(model)) return use([sense,reset,...(ct?[ct]:[]),vdd],
+    '电压监控和启动控制','它监看 ' + name(sense) + ' 的电压，通过 ' + name(reset) + ' 控制后面的电路何时可以启动。',
+    '少了它就失去这一级电压监控。后面的电路能否启动，要看控制线还有谁在拉高或拉低。','核对监控门限、输出极性和控制线上已有的上拉。');
+  const micData = read(/^(?:DATA|DOUT)$/), micClock = read(/^(?:CLK|CLOCK)$/);
+  if (vdd && micData && micClock && distinct(micData,micClock) && /麦克风|数字硅麦|microphone|MMICT3902|\bPDM\b/i.test(model)) {
+    return use([vdd,micClock,micData],'数字收音','它把声音变成数字信号，按 ' + name(micClock) + ' 给的节拍从 ' + name(micData) + ' 送出去。',
+      '要用这只麦克风收音就保留它。去掉它，这一路便采不到声音。','核对时钟频率、数据采样边沿和通道选择。');
+  }
+  const battery = read(/^BATS?$/), iset = read(/^ISET$/);
+  if (input && sw && battery && iset && distinct(input,sw,battery) && /ETA6098|电池充电|battery charg/i.test(model))
+    return use([input,sw,battery,iset],'电池充电','这颗芯片从 ' + name(input) + ' 取电，控制给电池充电的过程。',
+      '靠这个入口给电池充电，就要装它。留空会失去这一路充电功能。','按手册和设定电阻复核充电电流，电池电压检测与开关输出分别核对。');
+  if (input && sw && fb && distinct(input,sw,fb) && /PAM2804|LED.{0,10}驱动|LED driver/i.test(model)) {
+    const en = read(/^EN$/);
+    return use([input,sw,fb,...(en?[en]:[])],'LED 电流驱动','它控制送到' + (/LCD_|BACKLIGHT/i.test(name(fb)) ? '屏幕背光灯' : '灯') + '的电流。',
+      '需要这路照明就保留它。留空后，灯失去这一路驱动。','沿 SW 查电感和灯，按 FB 反馈电压与取样电阻复核设定电流。');
+  }
+  const gate = read(/^(?:G|GATE)$/), source = read(/^(?:S|SOURCE)$/), drain = read(/^(?:D|DRAIN)$/);
+  if (gate && source && drain && distinct(gate,source,drain) && /[PN]沟道|MOSFET|AO340[01]/i.test(model)) return use([gate,source,drain],
+    '受控开关通路','它是用电压控制的开关。' + name(gate) + ' 相对 ' + name(source) + ' 的电压决定电流能否经过它在 ' + name(source) + ' 和 ' + name(drain) + ' 之间流动。',
+    '留空会断开这颗开关提供的通路。还要靠这条路送电，就保留它。','检查栅源电压、体二极管方向和其他并联通路。');
+  if (gnd && pins.length === 2 && distinct(...pins) && /^(?:J|CN|P)\d/i.test(c.ref)) {
+    const power = pins.find(p => !ground(p) && /^(?:V(?:BAT|IN|BUS|CC)|\+?\d+(?:\.\d+)?V\d*)$/i.test(name(p)));
+    if (power) return use([power,gnd],'外接电源连接','这是外接' + (/BAT/i.test(name(power)) ? '电池' : '电源') + '的接口，两根线分别接 ' + name(power) + ' 和地。',
+      '要从这个位置接电就装。留空后，这个接口无法使用。','核对插头极性和额定电流。');
+  }
+}

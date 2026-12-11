@@ -9,6 +9,8 @@ const terms = {
   capacitor: /rated voltage|capacitance|bias characteristics|额定电压|电容量|直流偏压/i,
   device: /recommended operating|electrical characteristics|operating conditions|电气特性|工作条件|电学参数/i,
 };
+const pinTable = /pin (?:functions?|descriptions?|definitions?|configurations?|assignment)|pinout|terminal functions?|引脚(?:功能|定义|说明|配置)|管脚(?:功能|定义|排列)/i;
+const pinFunction = /output enable|three.state|high.impedance|\b[AB][1-8]?Y\b|\b(?:base|collector|emitter|anode|cathode)\b|基极|集电极|发射极|阳极|阴极|使能|高阻/i;
 function linesOf(items) {
   const rows = [];
   for (const t of items
@@ -38,11 +40,13 @@ function passages(pages, part) {
     const candidates = [];
     for (let j = 0; j < lines.length; j++) {
       const at = lines[j];
-      if (/\.{5}/.test(at) || (!term.test(at) && !(pin && at.toUpperCase().includes(pin)))) continue;
+      const devicePin = part.topic === 'device' && (pinTable.test(at) || pinFunction.test(at));
+      if (/\.{5}/.test(at) || (!devicePin && !term.test(at) && !(pin && at.toUpperCase().includes(pin)))) continue;
       const context = lines.slice(Math.max(0, j - 2), j + 7).join(' | ');
       if (!/\d/.test(context)) continue;
       const score =
         (term.test(at) ? 4 : 0) +
+        (devicePin && pinFunction.test(context) ? 8 : 0) +
         (pin && context.toUpperCase().includes(pin) ? 6 : 0) +
         (/\b(?:mA|mV|V|kΩ|kΩ|MHz|°C|mW)\b|电压|电流|μA/i.test(context) ? 3 : 0) +
         (/maximum|minimum|typical|极限|Min\b|Max\b|IF\s*=|must not/i.test(context) ? 2 : 0) +

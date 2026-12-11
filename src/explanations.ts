@@ -1,9 +1,14 @@
 import type { CircuitIndex, Component, Endpoint, Net } from './circuit';
+import { componentFunction } from './component-functions';
 
-interface Explanation {
+export interface Explanation {
   engineer: string;
   beginner: string;
   evidence: string[];
+  needsModelSummary?: true;
+  feature?: string;
+  loss?: string;
+  verify?: string;
 }
 
 interface NetExplanation extends Explanation {
@@ -19,10 +24,10 @@ const partPatterns: [PartKind, RegExp][] = [
   ['fuse', /\b(?:fuse|polyfuse|PPTC)\b|\bMF-MSMF\d|保险丝|熔断器|自恢复保险/i],
   ['usb', /\btype[-_ ]?c\b|\b(?:micro|mini)[-_ ]usb\b|\busb[-_ ](?:a|b|connector|receptacle)\b|USB接口/i],
   ['switch', /(?:tactile|push[ -]?button|\bswitch\b|SPST[- ]NO|按钮|按键|开关|^TS[-_]\d)/i],
-  ['led', /(?:\bled\b|light emitting diode|发光二极管|^NCD0603)/i],
-  ['regulator', /(?:\bldo\b|linear (?:voltage )?regulator|线性稳压|^ME6211|^AMS1117|^AP2112)/i],
+  ['led', /(?:\bled\b|light emitting diode|发光二极管|发光颜色[:：]|^NCD0603)/i],
+  ['regulator', /(?:\bldo\b|linear (?:voltage )?regulator|线性稳压|^ME6211|^AMS1117|^AP2112|^TLV755\d{2}P)/i],
   ['mcu', /(?:^STM32|^ATmega|^RP20(?:40|50)|^ESP32(?:[-_]|$)|microcontroller|微控制器|\bMCU\b)/i],
-  ['crystal', /(?:\bcrystal\b|\bxtal\b|晶振|晶体|\d(?:\.\d+)?\s*[kM]Hz\b)/i],
+  ['crystal', /(?:\bcrystal\b|\bxtal\b|晶振(?!类型[:：]外)|晶体(?!管)|^\d+(?:\.\d+)?\s*[kM]Hz\b)/i],
   ['header', /(?:pin header|\bconnector\b|排针|排母|电源接口|接线端子|(?:^|\s)(?:PZ|DZ)254\w*[-_]|2\.54[-_ ]\d+\s*[*xX])/i],
   ['capacitor', /(?:\bcapacitor\b|陶瓷电容|电解电容|\d(?:\.\d+)?\s*[pnumμµ]F\b|^CL\d{2}[A-Z]\d{3}|^GRM\d)/i],
   ['resistor', /(?:\bresistor\b|电阻|[ΩΩ]|\b\d+(?:\.\d+)?\s*[kKmM]?ohms?\b|\b\d+[RKM]\d*\b|^(?:RC\d{4}|\d{4}WGF))/i],
@@ -57,7 +62,10 @@ const me6211Pins: Record<string, PinRole> = { 1: 'vin', 3: 'enable', 5: 'vout' }
 
 export function kind(component?: Component): PartKind {
   if (!component) return 'unknown';
-  const properties = [component.model, component.value ?? '', component.description ?? ''];
+  const properties = [component.model, component.value ?? '', component.description ?? '', component.catalogName ?? ''];
+  // Ratings such as switch frequency and on-resistance describe many ICs and transistors.
+  if (/^[QT]\d/i.test(component.ref) && properties.some(p => /[PN]沟道|MOSFET|晶体管类型|\b(?:NPN|PNP)\b/i.test(p))) return 'unknown';
+  if (/^L\d/i.test(component.ref) && properties.some(p => /电感值|\d\s*[munμµ]H\b/i.test(p))) return 'unknown';
   const identified = partPatterns.find(([, pattern]) => properties.some(property => pattern.test(property)))?.[0];
   if (identified) return identified;
   if (/^R\d+[A-Z]?$/i.test(component.ref)) return 'resistor';
@@ -90,10 +98,11 @@ function chipPin(index: CircuitIndex, net: Net, names: RegExp) {
 export function busPullup(index: CircuitIndex, part: Component, pins = connections(index, part)) {
   if (kind(part) !== 'resistor' || pins.length !== 2 || pins[0].net.id === pins[1].net.id || isZeroOhm(part)) return;
   for (const signal of pins) {
-    const input = chipPin(index, signal.net, /^(?:SCL|SDA)$/i);
+    const input = chipPin(index, signal.net, /^(?:SCL|SDA)(?:[_-][AB])?$/i);
     if (!input || groundName.test(signal.net.name) || supplyName.test(signal.net.name)) continue;
     const far = pins.find(p => p !== signal)!;
-    if (supplyName.test(far.net.name)) return { signal, input, far, rail: far.net };
+    if (!groundName.test(far.net.name) && (supplyName.test(far.net.name) || chipPin(index,far.net,/^(?:VCCA?|VCCB|VDD|VIO)$/i)))
+      return { signal, input, far, rail: far.net };
     if (far.net.endpoints.length !== 2 || groundName.test(far.net.name)) continue;
     const bridgePin = far.net.endpoints.find(p => p.componentId !== part.id);
     const jumper = bridgePin && index.components.get(bridgePin.componentId);
@@ -293,8 +302,9 @@ export function reviewConnections(index: CircuitIndex, part: Component, pins = c
         '先核对 ' + netName(pins[0].net) + ' 和 ' + netName(pins[1].net) + ' 之间是否还需要经过这颗电阻的电流。',
     };
   }
-  if (pins.length === 1 && /^TP\d/i.test(ref) && /测试点|test[\s_-]*point/i.test([part.model, part.value, part.description].join(' '))) {
+  if (pins.length === 1 && /^TP(?:\d|_)/i.test(ref) && (part.bareTestPad || /测试点|test[\s_-]*point/i.test([part.model, part.value, part.description].join(' ')))) {
     const where = netName(pins[0].net);
+    if (part.bareTestPad) return {connected: ref + ' 是留给表笔或探针接触的裸铜焊盘，可以在这里测 ' + where + '。',loss: '制板时就有这块铜，无需买料焊上去。',check: '去掉焊盘会少一个测量位置，先核对调试和出厂检测是否用它。'};
     return { connected: ref + ' 是给表笔或测试探针碰的地方，可以从这里量 ' + where + ' 这条线的电压。',
       loss: '如果这里是裸铜焊盘，做电路板时就已经有了，无需另买零件。',
       check: '如果准备在 ' + ref + ' 上焊测试针，先确认调试或出厂检测是否要从这里测量。' };
@@ -324,13 +334,16 @@ export function reviewConnections(index: CircuitIndex, part: Component, pins = c
       loss: '', check: '要判断少装 ' + ref + ' 会少哪项板上功能，还需核对它在产品中负责的工作。',
     };
   }
-  const important = pins.filter(p => !groundName.test(p.net.name));
-  const distinct = [...new Map((important.length ? important : pins).map(pin => [pin.net.id, pin])).values()];
-  const named = distinct.filter(pin => Boolean(pin.net.name)).slice(0, 3).map(pin => pin.net.name);
-  const connected = named.length
-    ? ref + ' 接到 ' + named.join('、') + '。'
-    : ref + ' 接在 ' + distinct.length + ' 条未命名的线上。';
-  return { connected, loss: '', check: '这些接线还不足以判断省装会少哪项功能。先核对器件型号和这些线在板上的用途。' };
+  const peers = pins.flatMap(pin => pin.net.endpoints.filter(e => e.componentId !== part.id)
+    .map(peer => ({pin,peer})));
+  const preferred = peers.filter(({pin}) => !groundName.test(pin.net.name) && !supplyName.test(pin.net.name));
+  const closest = (preferred.length ? preferred : peers).sort((a,b) => a.pin.net.endpoints.length - b.pin.net.endpoints.length)[0];
+  if (!closest) return {connected: ref + ' 的引脚在这份网表里都没有连到其他器件。', loss: '',
+    check: '请核对这些引脚是否通过其他图页或板外接线参与工作。', limited: true as const};
+  const {pin,peer} = closest;
+  return {connected: ref + ' 的 ' + pin.endpoint.pin + ' 脚与' + plainPin(index,peer) + ' 直接相连。',
+    loss: '留空后，' + ref + ' 不再接入 ' + netName(pin.net) + '。', check: '还需确认这个脚在 ' + (part.model || ref) +
+      ' 上负责输入、输出还是供电，才能判断' + partRef(index,peer) + ' 的哪项功能会受影响。', limited:true as const};
 }
 
 function trace(index: CircuitIndex, net: Net, endpoints: Endpoint[]): string {
@@ -518,6 +531,25 @@ function explainCapacitor(index: CircuitIndex, pins: ConnectedPin[]): Explanatio
   const signal = pins.find(pin => !groundName.test(pin.net.name));
   if (pins.length !== 2 || !ground || !signal) return undefined;
   const { net } = signal;
+  const selected = index.components.get(signal.endpoint.componentId)!;
+  const timed = chipPin(index,net,/^CT$/i);
+  if (timed) {
+    const controller = index.components.get(timed.componentId)!;
+    const switchTime = isLoadSwitch(controller);
+    if (switchTime || /TPS3890|supervisor|监控器/i.test([controller.model,controller.catalogName,controller.description].join(' '))) return {
+      beginner: '这颗电容通过充放电设定' + controller.ref + (switchTime ? ' 接通电源时电压升高得有多快。' : ' 等多久才放开启动或复位信号。') +
+        '留空会改变这个时间。保留原来的启动顺序，就按图装。',
+      engineer: pinText(index,timed) + ' 的 CT 定时端经 ' + selected.ref + ' 接地。按该型号的 CT 公式和有效电容量复核' + (switchTime ? '上升时间与浪涌电流。' : '复位释放延时。'),
+      evidence:evidenceFor(index,[signal,ground],[timed]) };
+  }
+  const pu = chipPin(index,net,/^CHIP_PU$/i);
+  if (pu && /^ESP32/i.test(index.components.get(pu.componentId)?.model ?? '')) {
+    const optional = /not fitted|\bDNP\b|不装|不贴/i.test(selected.description ?? '');
+    return {beginner:(optional ? '图中把这颗电容标为默认不装。' : '') + '它接在主控的启动脚和地之间。装上后，启动线电压上升得更慢。' +
+      (optional ? '按现有方案装板时可以留空，改变配置前要核对主控启动时序。' : '改变这颗电容前，要确认主控仍能按要求启动。'),
+      engineer: pinText(index,pu) + ' 所在的 ' + netName(net) + ' 通过此电容对地充放电。结合上拉和其他复位驱动核对 CHIP_PU 上升沿与上电延时。',
+      evidence:evidenceFor(index,[signal,ground],[pu]) };
+  }
   const load = moduleSupply(index, signal);
   if (load) {
     const ref = partRef(index, load);
@@ -532,16 +564,17 @@ function explainCapacitor(index: CircuitIndex, pins: ConnectedPin[]): Explanatio
     engineer: `该电容从 ${pinText(index, bus)} 所在的 ${netName(net)} 接地，增加总线负载。按实际上拉电阻和总电容复核上升时间，并单独检查芯片供电脚的去耦。`,
     beginner: `现在这颗电容接在传信号的 ${netName(net)} 和地之间。电容充电需要时间，信号从低电压升回高电压会变慢。若原本想给芯片供电补电，应把它接回芯片的电源脚和地之间。`,
     evidence: evidenceFor(index, [signal, ground], [bus]) };
-  const clock = neighbor(index, net, 'mcu', 'hse') ?? neighbor(index, net, 'mcu', 'lse');
-  const crystal = clock && neighbor(index, net, 'crystal');
+  const crystal = neighbor(index, net, 'crystal');
+  const oscillator = chipPin(index,net,/^(?:OSCI|OSCO|XTAL_[NP]|XIN|XOUT)$/i);
+  const clock = neighbor(index, net, 'mcu', 'hse') ?? neighbor(index, net, 'mcu', 'lse') ?? oscillator;
   const reset = neighbor(index, net, 'mcu', 'reset');
-  const mcuSupply = neighbor(index, net, 'mcu', 'supply') ?? chipPin(index, net, /^(?:V\+|VCC|VDD|AVDD|DVDD)(?:[@_]\d+)?$/i);
+  const mcuSupply = neighbor(index, net, 'mcu', 'supply') ?? chipPin(index, net, /^(?:V\+|VCCA?|VCCB|VDD|AVDD|DVDD|VDD3P3)(?:[@_][\w]+)?$/i);
   const regulatorOutput = neighbor(index, net, 'regulator', 'vout');
   const regulatorInput = neighbor(index, net, 'regulator', 'vin');
   const preferred = [crystal, clock, reset, regulatorOutput, regulatorInput, mcuSupply]
     .filter((endpoint): endpoint is Endpoint => Boolean(endpoint));
   const evidence = evidenceFor(index, [ground, signal], preferred);
-  if (crystal) return {
+  if (crystal && (clock || /^Y\d/i.test(partRef(index,crystal)))) return {
     engineer: `该电容由 ${net.name} 接地，为 ${partRef(index, crystal)} 所在的振荡支路提供负载电容。实际负载还受寄生电容和另一端负载影响。`,
     beginner: `晶体 ${partRef(index, crystal)} 有规律地振动，能给芯片提供节拍。这颗电容帮它按设计的频率振动。只要还用 ${partRef(index, crystal)}，就按图装这颗电容。如果程序已改用别的节拍，试过板子也能正常工作，这一组才可以一起省掉。`, evidence,
   };
@@ -622,12 +655,111 @@ function explainHeader(index: CircuitIndex, part: Component, pins: ConnectedPin[
   };
 }
 
+function simpleDevice(index: CircuitIndex, part: Component, pins: ConnectedPin[], type: PartKind): Explanation | undefined {
+  const separate = [...new Map(pins.map(p => [p.net.id,p])).values()];
+  const info = [part.model,part.value,part.catalogName,part.description].join(' ');
+  const evidence = evidenceFor(index,pins);
+  const [a,b] = separate;
+  const point = (p:ConnectedPin) => pinText(index,p.endpoint) + ' 接 ' + netName(p.net);
+  const mapped = separate.map(point).join('，') + '。';
+  const make = (feature:string, role:string, loss:string, verify:string, engineer = mapped) =>
+    ({feature, beginner:role + loss, engineer:engineer + verify, loss, verify, evidence});
+  if (type === 'switch' && separate.length === 2 && /按钮|按键|轻触|tactile|push.?button|SPST[- ]NO/i.test(info)) {
+    const gnd = separate.find(p => groundName.test(p.net.name)), line = separate.find(p => p !== gnd);
+    if (gnd && line) return make('手动按键输入','按下这个按钮时，' + netName(line.net) + ' 被接到地，板上就能读到一次按键。',
+      '少装它，会失去从这里手动触发的功能。','核对松开时的上拉，以及固件给这次按键安排的动作。');
+  }
+  if (type === 'crystal' && /晶体|晶振|crystal|^Y\d/i.test(info + ' ' + part.ref)) {
+    const terminals = separate.filter(p => !groundName.test(p.net.name));
+    if (terminals.length === 2 && terminals.every(p => p.net.endpoints.some(peer => peer.componentId !== part.id))) {
+      const [x,y] = terminals;
+      const clockChip = x.net.endpoints.find(e => /^(?:OSCI|OSCO|XIN|XOUT|XTAL_[NP])$/i.test(e.pinName ?? '') &&
+        y.net.endpoints.some(f => f.componentId === e.componentId && /^(?:OSCI|OSCO|XIN|XOUT|XTAL_[NP])$/i.test(f.pinName ?? '')));
+      const who = clockChip ? partRef(index,clockChip) : '';
+      return make('外部时钟基准','这颗晶体按固定频率振动，给' + (who ? ' ' + who + ' ' : '这路电路') + '提供计时的节拍。',
+        '还要靠这个节拍计时或运行，就保留它。留空会失去这一路时钟。','核对芯片的时钟来源、负载电容和起振条件。',point(x) + '，' + point(y) + '。');
+    }
+  }
+  if (separate.length === 2 && pins.length === 2) {
+    const ends = netName(a.net) + ' 和 ' + netName(b.net);
+    if (type === 'resistor' && !isZeroOhm(part)) {
+      for (const pin of separate) {
+        const other = pin === a ? b : a;
+        const buffer = chipPin(index,pin.net,/^(?:[AB][1-8]?Y|[1-8]Y)$/i);
+        const plug = other.net.endpoints.find(p => /^(?:J|CN|P)\d/i.test(partRef(index,p)));
+        if (buffer && plug && pin.net.endpoints.length === 2 && other.net.endpoints.length === 2) {
+          const line = netName(other.net);
+          return make(line + ' 的串联信号通路',
+            '信号从 ' + partRef(index,buffer) + ' 发出，经过这颗电阻送到接口 ' + partRef(index,plug) + '。电阻的大小也会影响信号电压变化的快慢。',
+            '要用接口的 ' + line + ' 信号，就保留这条通路。只把焊盘留空，信号就送不过去。',
+            '结合实际阻值、驱动能力和走线波形复核边沿。',trace(index,pin.net,[buffer,pin.endpoint]) + '，' + trace(index,other.net,[other.endpoint,plug]) + '。');
+        }
+        const toGround = groundName.test(other.net.name);
+        const feedback = toGround && chipPin(index,pin.net,/^FB$/i);
+        const driver = feedback && index.components.get(feedback.componentId);
+        if (driver && /PAM2804|LED driver|LED.{0,10}驱动/i.test([driver.model,driver.catalogName,driver.description].join(' ')))
+          return make('灯电流检测','灯电流经过这颗电阻时会产生很小的电压。' + driver.ref + ' 读取这个电压，调节送给灯的电流。',
+            '要保留这路灯，就按图装。留空会断开这条回流通路，用导线短接又会丢掉测量电流所需的电压。',
+            '按原厂反馈基准和阻值，用 I ≈ V_FB / R 复核设定电流，并检查电阻功耗。');
+        const control = chipPin(index,pin.net,/^(?:OE|[12]OE|EN|ENABLE|ON|CHIP_PU)$/i);
+        if (control && (toGround || supplyName.test(other.net.name) || chipPin(index,other.net,/^(?:VCC[AB]?|VDD)$/i)))
+          return make(netName(pin.net) + ' 的默认控制电平','没有别的器件主动控制时，这颗电阻让 ' + partRef(index,control) + ' 的控制脚保持' +
+            (toGround ? '低电压' : '接近 ' + netName(other.net) + ' 的电压') + '。',
+            '留空会少掉这一条默认通路。上电时要保持确定的开关状态，就先保留它。','核对使能极性、内部上下拉和上电顺序。');
+      }
+    }
+    if (/^(?:L|FB)\d/i.test(part.ref) && /电感|磁珠|inductor|ferrite|\d\s*(?:[munμµ]H)\b/i.test(info)) {
+      const resonator = separate.find(p => neighbor(index,p.net,'crystal'));
+      const oscillator = separate.find(p => chipPin(index,p.net,/^(?:XTAL_[NP]|OSC(?:I|O)|XIN|XOUT)$/i));
+      if (resonator && oscillator && resonator.net.id !== oscillator.net.id) return make('外部晶体振荡支路',
+        '这颗电感串在晶体和芯片的时钟脚之间。','如果芯片靠这颗晶体运行，就要保留这条通路。留空会断开振荡回路。','核对芯片参考设计、晶体负载与实际起振情况。');
+      const switchEnd = separate.find(p => chipPin(index,p.net,/^(?:SW|LX)$/i));
+      const far = separate.find(p => p !== switchEnd)!;
+      return switchEnd ? make('开关电源的储能通路','这颗电感在开关电源工作时反复存能、放能，把电流送到 ' + netName(far.net) + '。',
+        '这一路要供电，就保留它。留空会切断经过电感的电流。','复核电感量、饱和电流与纹波电流。') :
+        make('串联滤波','它串在 ' + ends + ' 之间，让直流电流通过，同时减小快速变化的电流。',
+          '留空会断开这条通路。短接会失去它的滤波作用。','核对负载电流、直流压降和替换后的噪声。');
+    }
+    const diode = /二极管|rectifier|schottky|diode|^MBR\d|^RB\d|^B5819/i.test(info) && /^D\d/i.test(part.ref) && type !== 'tvs' && type !== 'led';
+    if (diode || type === 'led') {
+      const anode = pins.find(p => ledPolarity(p.endpoint) === 'A'), cathode = pins.find(p => ledPolarity(p.endpoint) === 'K');
+      const forward = anode && cathode ? '从 ' + netName(anode.net) + ' 流向 ' + netName(cathode.net) + ' ' : '在 ' + ends + ' 之间沿一个方向';
+      if (type === 'led') return make('发光指示','电流' + forward + '经过这颗灯时，它会发光。',
+        '留空会失去这盏灯的指示。要省掉它，先确认调试和使用时都用不到这个提示。','复核极性、支路限流和驱动条件。');
+      const reading = make('单向导电通路','这颗二极管让电流' + forward + '通过，也限制反方向的电流。',
+        '留空会断开经过它的这条路。如果用导线接过去，两边就能相互送电。',anode && cathode ? '复核正向压降、反向耐压和其他供电路径。' : '图中只给了数字脚号，须用对应封装的手册确认正负极。');
+      return anode && cathode ? reading : {...reading,needsModelSummary:true};
+    }
+    if (type === 'capacitor') {
+      const gnd = separate.find(p => groundName.test(p.net.name)), line = separate.find(p => p !== gnd)!;
+      if (gnd) {
+        const powerPin = chipPin(index,line.net,/^(?:V(?:IN|OUT|DD|CC|CCA|CCB|IO)|PMID|BATS|IN|OUT)$/i);
+        const rail = powerPin && /^(?:V(?:IN|OUT|DD|CC|CCA|CCB|IO)|PMID|BATS)$/i.test(powerPin.pinName ?? '');
+        if (rail) return make('电源旁路','这颗电容在 ' + netName(line.net) + ' 和地之间存放电荷。用电突然增加时，它可以放电，减小这条线上的电压波动。',
+          '留空不会切断供电，但这条线少了一颗帮助稳住电压的电容。','查同网芯片要求的有效电容量，在负载变化时复测电压。');
+        const analog = /(?:^|_)ADC(?:_|$)/i.test(netName(line.net));
+        return make(analog ? '采样线滤波' : '对地电容','这颗电容让 ' + netName(line.net) + ' 上的电压变化得慢一些。' +
+          (analog ? '板子测电压时，它可以减小短暂波动的影响。' : ''),
+          '少装它，这根线仍然接通，但对快速电压变化的反应会改变。',
+          analog ? '结合信号源阻抗和采样间隔复核稳定时间。' : '结合这根线的驱动阻抗和实际波形确认所需电容量。');
+      }
+      return make('两网间的电容','电容接在 ' + ends + ' 之间。两端电压变化时，它会充放电。',
+        '留空会去掉这条电容支路。保留哪些信号或电源效果，要看两端还接了什么。','复核两端电位差和交流通路。');
+    }
+  }
+  if (pins.length === 3 && /\b(?:NPN|PNP)\b|三极管/i.test(info)) {
+    const reading = make('三极管控制','这颗三极管用较小的控制电流来改变另一条支路的电流。',
+      '留空后，经过这颗管子的控制作用会消失。','按对应封装核对基极、集电极、发射极，再沿各脚确认驱动与负载。');
+    return {...reading,needsModelSummary:true};
+  }
+}
+
 export function explainComponent(index: CircuitIndex, component: Component): Explanation {
   const pins = connections(index, component);
   const evidence = evidenceFor(index, pins);
   const type = kind(component);
   const roleOf = (pin: ConnectedPin) => pinRole(component, pin.endpoint);
-  const functional = cellularReading(index, component, pins) ?? powerPathReading(index, component, pins) ??
+  const functional = componentFunction(index,component,pins) ?? cellularReading(index, component, pins) ?? powerPathReading(index, component, pins) ??
     bufferReading(index, component, pins) ?? displayConnector(index, component, pins);
   if (functional) return functional;
   if (type === 'tvs' && pins.length >= 2) {
@@ -733,6 +865,8 @@ export function explainComponent(index: CircuitIndex, component: Component): Exp
     const explanation = explainHeader(index, component, pins);
     if (explanation) return explanation;
   }
+  const simple = simpleDevice(index,component,pins,type);
+  if (simple) return simple;
   const review = reviewConnections(index, component, pins);
   const keyPins = pins.filter(p => !groundName.test(p.net.name));
   const mapping = (keyPins.length ? keyPins : pins).slice(0, 3).map(p => pinText(index, p.endpoint) + ' → ' + netName(p.net)).join('，');
@@ -744,7 +878,7 @@ export function explainComponent(index: CircuitIndex, component: Component): Exp
       '以两个引脚的实际压差 ΔV 和非零阻值 R 复核电流，I = ΔV / R。');
   }
   return { beginner: review.connected + review.loss + review.check,
-    engineer: engineering, evidence };
+    engineer: engineering, evidence, ...(('limited' in review && review.limited) || (type === 'resistor' && !isZeroOhm(component)) ? {needsModelSummary:true as const} : {}) };
 }
 
 function powerEndpoints(index: CircuitIndex, net: Net): Endpoint[] {

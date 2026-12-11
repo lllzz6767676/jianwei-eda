@@ -215,7 +215,7 @@ function render(): void {
   const entry = current && objects.get(current);
   if (!entry) return;
   const { card, code, href } = entry;
-  reviewPanel.update({ selected: board.analysis.objects[current!], board: board.analysis.board, boardManuals:boardManuals,selectedManuals:card.handbook?.materials });
+  reviewPanel.update({ selected: board.analysis.objects[current!], board: board.analysis.board, boardManuals:boardManuals,selectedManuals:card.handbook?.materials },card.needsModelSummary);
   for (const button of modeButtons) button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
   const article = element('article');
   const head = element('div', undefined, 'part-head');
@@ -226,10 +226,11 @@ function render(): void {
   for (const reading of readings) {
     if (mode !== reading.mode && mode !== 'both') continue;
     const section = element('section', undefined, 'reading');
+    section.dataset.mode = reading.mode;
     section.append(element('h3', reading.title), element('p', card[reading.mode]));
     article.append(section);
   }
-  const sources = reviewPanel.mount(article, JSON.stringify([current, mode]));
+  const sources = reviewPanel.mount(article, JSON.stringify([current, mode]),card);
   const market = catalog.render(card);
   sources.append(market.manuals);
   article.append(market.price);

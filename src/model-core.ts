@@ -2,6 +2,7 @@ import { parseJlcNetlist } from './circuit';
 import { componentCard, netCard } from './reader';
 export * from './questions';
 export * from './analysis';
+export { cardSummaryInstruction } from './card-summary';
 export { shuntConclusion } from './passive-evidence';
 export { branchConflicts, branchJudgmentIssues, branchProtocol, circuitFindings, expectedBranchJudgment, presentBranchReview } from './answer-evidence';
 export { parseJlcNetlist };

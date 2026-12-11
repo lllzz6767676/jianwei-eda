@@ -5,6 +5,8 @@ export interface Component {
   value?: string;
   partNumber?: string;
   description?: string;
+  catalogName?: string;
+  bareTestPad?: true;
   sheetId?: string;
   productUrl?: string;
   resistorSections?: { name: string; pins: [string, string] }[];
@@ -92,6 +94,8 @@ export function componentMetadata(props: Row): Omit<Component, 'id' | 'ref' | 's
     value: firstText(props.Value),
     partNumber: supplierCode && /^C[1-9]\d*$/i.test(supplierCode) ? supplierCode.toUpperCase() : undefined,
     description: firstText(props.Description, props['LCSC Part Name'], props.DeviceName, props.FootprintName),
+    ...(firstText(props['LCSC Part Name']) && firstText(props.Description) ? { catalogName: firstText(props['LCSC Part Name']) } : {}),
+    ...(/^TP(?:\d|_)/i.test(firstText(props.Designator) ?? '') && /^(?:TP|TESTPOINT)[_ -].*NO[_ -]?PASTE/i.test(firstText(props.FootprintName) ?? '') ? {bareTestPad:true as const} : {}),
     productUrl: firstText(props['LCSC URL'], props['Supplier Link'], props['Supplier URL'], props.Datasheet, props.Link),
   };
 }
