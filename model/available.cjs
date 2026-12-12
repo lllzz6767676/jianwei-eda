@@ -53,7 +53,7 @@ async function discover(cfg,transport) {
   return found;
 }
 
-function catalogFor(primary,peers,ordered,transport){
+function catalogFor(primary,peers,ordered,transport,allListed=false){
   let available=new Map(),generation=0;
   async function list(){
     const ticket=++generation;
@@ -69,7 +69,7 @@ function catalogFor(primary,peers,ordered,transport){
     if(ticket!==generation)throw Error('模型列表已更新，请重新读取。');
     if(root.status==='rejected')throw root.reason;
     const supported=root.value;
-    if(primary.profile==='siliconflow'||primary.protocol==='ollama'){
+    if(allListed||primary.profile==='siliconflow'||primary.protocol==='ollama'){
       for(const model of new Set([...ordered,...supported])){
         if(supported.has(model))choices.set(model,{...primary,model});
       }

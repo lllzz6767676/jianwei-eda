@@ -1,0 +1,119 @@
+'use strict';
+const el=id=>document.getElementById(id);
+const token=location.hash.slice(1);
+history.replaceState(null,'','/');
+let saved,session,presets,working=false;
+function status(msg='',bad=false){
+  el('message').textContent=msg;
+  el('message').classList.toggle('bad',bad);
+}
+async function send(action,payload={}){
+  const res=await fetch('/'+action,{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},
+    body:JSON.stringify(payload),cache:'no-store',redirect:'error'}).catch(()=>null);
+  if(!res||!res.ok)throw Error('配置页已失效或服务已关闭。请回到启动窗口按回车，或重新双击启动。');
+  const data=await res.json();
+  if(data.error)throw Error(data.error);
+  return data;
+}
+function busy(on){
+  working=on;el('fields').disabled=on;
+  for(const id of ['demo','change','retry','clear'])el(id).disabled=on;
+}
+async function run(work){
+  if(working)return;
+  busy(true);status();
+  try{await work();}catch(e){status(e.message,true);}finally{busy(false);}
+}
+function resetSecret(){
+  el('key').value='';el('key').type='password';el('show').textContent='显示';
+  el('remember').checked=false;status();
+}
+function update(){
+  resetSecret();
+  const item=presets.find(p=>p.id===el('provider').value);
+  const custom=item.id==='custom';
+  el('custom').hidden=!custom;el('base').disabled=!custom;el('base').required=custom;
+  el('toggle').textContent=custom?'返回常用平台':'用自己的接口地址';
+  el('keyArea').hidden=item.local;el('key').required=!item.local&&!custom;
+  el('key').placeholder=custom?'如服务无需密钥可留空':'粘贴'+item.name+'的 API Key';
+  el('dest').hidden=custom;el('dest').textContent=item.base;
+  el('local').hidden=!item.local;
+}
+function displaySaved(value){
+  saved=value;
+  el('saved').hidden=!saved;
+  el('clear').hidden=!saved;
+  el('restore').hidden=!!saved?.invalid;
+  el('savedName').textContent=saved?.invalid?'记录无法读取，请清除后重新设置。':saved?saved.name+' · '+saved.base:'';
+}
+async function pair(){
+  el('paired').textContent='正在检查 EDA，请稍候…';
+  const reply=await send('pair',{pair:session.pair});
+  el('paired').textContent=reply.paired?'已自动配对。':'尚未配对。请在扩展管理器里启用见微，勾选「允许外部交互」，再点「重新配对 EDA」。也可展开下方的手动配对。';
+  el('retry').hidden=reply.paired;
+}
+async function connected(value,warning=''){
+  session=value;
+  el('setup').hidden=true;el('ready').hidden=false;
+  el('ok').textContent='已连接，读取到 '+value.count+' 个模型';
+  el('who').textContent=value.name+' · '+value.base;
+  el('manual').open=false;
+  el('pairCode').value='';
+  el('models').replaceChildren(...value.models.map(id=>{
+    const row=document.createElement('li');row.textContent=id;return row;
+  }));
+  status(warning,!!warning);
+  // Pairing can wait for an editor. The browser and manual code work meanwhile.
+  el('retry').hidden=true;
+  void pair().catch(()=>{el('retry').hidden=false;el('paired').textContent='未能自动配对，请展开手动配对。';});
+}
+async function connect(reuse){
+  const data=reuse?{saved}:{provider:el('provider').value,key:el('key').value,base:el('base').value,
+    protocol:el('protocol').value,remember:el('remember').checked};
+  status('正在读取平台模型列表，请稍候…');
+  const result=await send(reuse?'restore':'connect',data);
+  resetSecret();displaySaved(result.saved);
+  await connected(result.session,result.warning);
+}
+el('form').onsubmit=e=>{e.preventDefault();void run(()=>connect(false));};
+el('provider').onchange=update;
+el('base').oninput=el('protocol').onchange=resetSecret;
+el('toggle').onclick=()=>{
+  el('provider').value=el('provider').value==='custom'?'deepseek':'custom';update();
+  (el('custom').hidden?el('provider'):el('base')).focus();
+};
+el('show').onclick=()=>{
+  const hide=el('key').type==='text';
+  el('key').type=hide?'password':'text';el('show').textContent=hide?'显示':'隐藏';
+};
+el('restore').onclick=()=>run(()=>connect(true));
+el('forget').onclick=el('clear').onclick=()=>run(async()=>{
+  await send('forget');displaySaved(null);status('已清除本机保存的配置。');
+});
+el('retry').onclick=()=>run(pair);
+el('change').onclick=()=>run(async()=>{
+  await send('disconnect',{pair:session.pair});session=null;
+  el('ready').hidden=true;el('setup').hidden=false;el('pairCode').value='';
+  el('models').replaceChildren();el('manual').open=false;el('copy').textContent='复制配对码';
+  resetSecret();
+});
+el('manual').ontoggle=()=>{
+  el('pairCode').value=el('manual').open&&session?session.pair:'';
+  el('copy').textContent='复制配对码';
+};
+el('copy').onclick=async()=>{
+  try{await navigator.clipboard.writeText(session.pair);el('copy').textContent='已复制';}
+  catch{el('pairCode').select();el('copy').textContent='按 Ctrl + C 复制';}
+};
+el('demo').onclick=()=>run(async()=>{
+  const result=await send('viewer',{pair:session.pair});
+  const link=document.createElement('a');link.href=result.url;link.rel='noopener noreferrer';link.target='_blank';
+  document.body.append(link);link.click();link.remove();
+});
+if(!token)status('请回到启动窗口按回车，重新打开配置页。',true);
+else void run(async()=>{
+  const data=await send('info');presets=data.presets;
+  for(const p of presets)el('provider').add(new Option(p.name,p.id));
+  update();displaySaved(data.saved);
+  if(data.session)await connected(data.session);
+});

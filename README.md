@@ -4,7 +4,11 @@
 
 比如，你用不到板上的指示灯，旁边的电阻也能一起省掉吗？点一下这颗电阻，就能查它是否只给这盏灯限流，还是别的电路也在用它。
 
-**[下载插件 v1.8.9](https://github.com/lllzz6767676/jianwei-eda/releases/download/v1.8.9/schematic-reader_v1.8.9.eext)**　·　[看图安装](使用指南.md#安装到嘉立创-eda)　·　[免安装试用](https://github.com/lllzz6767676/jianwei-eda/releases/download/v1.8.9/jianwei-assembly-demo.html)　·　[接入 AI](#windows-一键使用模型可选)
+**[下载插件 v1.8.9](https://github.com/lllzz6767676/jianwei-eda/releases/download/v1.8.9/schematic-reader_v1.8.9.eext)**　·　[看图安装](使用指南.md#安装到嘉立创-eda)　·　[免安装试用](https://github.com/lllzz6767676/jianwei-eda/releases/download/v1.8.9/jianwei-assembly-demo.html)
+
+**[用自己的 API · 下载 Windows 配置助手](https://github.com/lllzz6767676/jianwei-eda/raw/refs/heads/main/windows/jianwei-api.zip)**　·　**[手动配置 API 图解](使用指南.md#手动配置-api)**
+
+> **已有 DeepSeek、千问、Kimi、豆包等平台的密钥？** 直接用原来的账号，也能接自定义地址或本机模型。无需注册硅基流动。助手内含 v1.8.9 插件，已装好同版插件的用户不用重装。
 
 > **只想先看看效果？** 下载上面的「免安装试用」，用 Edge 或 Chrome 打开，点左下角 **仅离线点读**，再点图上的 **R2**。换成 **R8** 看看，同样是 1 kΩ 的电阻，为什么少焊的影响不同？
 
@@ -26,7 +30,19 @@
 
 ## Windows 一键使用模型（可选）
 
-想让 AI 一起分析，再做下面几步。以下方法适用于 Windows 10 / 11，需要[硅基流动国内站的 API 密钥](https://cloud.siliconflow.cn/account/ak)。[查看详细步骤](使用指南.md#windows-一键配置)
+**[下载 API 配置助手（含插件）](https://github.com/lllzz6767676/jianwei-eda/raw/refs/heads/main/windows/jianwei-api.zip)**　[跟着截图填](使用指南.md#手动配置-api)　[配置自建服务](使用指南.md#自定义接口地址)
+
+1. **解压**整个 ZIP。在 EDA 的 **高级 → 扩展管理器 → 已安装 → 见微 → 配置** 勾选 **允许外部交互**。关掉之前的问答服务窗口。
+2. **双击** `双击配置API.cmd`。首次联网安装依赖，等浏览器自动打开。保留命令窗口。
+3. **选择平台**，粘贴这个平台的 API Key，点 **连接并读取模型**。自建服务点 **用自己的接口地址**。使用本机 Ollama 时不需要云端密钥。
+4. **回到原理图**，重新开启点读。看到已读取模型后，选主模型和分析方式，点 **开始**。还没装 EDA 时，可在助手里点 **打开浏览器点读示例**。
+
+下次仍然双击同一个文件。密钥默认不保存，可以选择让当前 Windows 账号加密记住。读取列表不会提交图纸。点「开始」后会按所选范围发送问题和接线，云端分析可能产生费用。
+
+<details>
+<summary>已在用硅基流动？展开查看原来的 PowerShell 一键命令</summary>
+
+以下命令仅用于[硅基流动国内站](https://cloud.siliconflow.cn/account/ak)，与上面的配置助手任选一种。[查看详细步骤](使用指南.md#windows-一键配置)
 
 1. 打开 **高级 → 扩展管理器 → 已安装 → 见微 → 配置**，勾选 **允许外部交互**。保持 EDA 和原理图打开。
 2. 按 **Win + R**，输入 `powershell`，回车。复制下面整行，粘贴到 PowerShell 后回车。等提示出现，再粘贴自己的 API 密钥并回车。输入时看不到字符是正常的。
@@ -43,6 +59,10 @@ $p="$env:TEMP\jianwei-setup.ps1"; curl.exe -fsSL https://github.com/lllzz6767676
 密钥只填在启动窗口，**不要填进「本机服务配对码」**。云端分析会发送所选范围内的问题和接线资料，可能产生费用。只读取模型列表不会提交分析。
 
 [配对失败或开始按钮是灰色的](使用指南.md#常见问题) · [从旧版升级](使用指南.md#从旧版升级) · [本机模型与手动配置](使用指南.md#用一个或两个模型读图)
+
+</details>
+
+[配对失败或读不到模型](使用指南.md#常见问题) · [命令行手动配置](competition/models.md#切换到云端或自建服务)
 
 ## 示例与更多用法
 
@@ -105,7 +125,7 @@ npm run demos
 <details>
 <summary><strong>手动配置模型与查看对照记录</strong></summary>
 
-已通过 Windows 启动器连接时，可以直接选择对照模型。下面的手动方法适用于[完整包](https://github.com/lllzz6767676/jianwei-eda/releases/download/v1.8.9/jianwei-1.8.9.zip)用户。
+已通过 API 配置助手或 Windows 启动器连接时，可以直接选择对照模型。下面的手动方法适用于[完整包](https://github.com/lllzz6767676/jianwei-eda/releases/download/v1.8.9/jianwei-1.8.9.zip)用户。
 
 ## 用两个模型分析同一张图
 
