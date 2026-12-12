@@ -1,6 +1,8 @@
 const { execFile } = require('node:child_process');
 const { createHash } = require('node:crypto');
 const path = require('node:path');
+const fs = require('node:fs');
+const os = require('node:os');
 const { promisify } = require('node:util');
 const esbuild = require('esbuild');
 
@@ -18,17 +20,40 @@ const implementationFiles = [
 ];
 const hash = text => createHash('sha256').update(text).digest('hex');
 
+// A submission ZIP has the complete Git bundle but no .git directory. Read
+// only the pinned historical objects in an isolated, temporary bare repository.
+// No checkout, existing repository changes or remote access are required.
+let bundledHistory;
+const bundle = path.join(root, '项目开发历史.bundle');
+async function extractHistory() {
+  const base = fs.realpathSync(os.tmpdir());
+  const scratch = fs.mkdtempSync(path.join(base, 'jianwei-history-'));
+  process.once('exit', () => {
+    if (path.dirname(scratch) === base && /^jianwei-history-[\w-]+$/.test(path.basename(scratch))) {
+      try { fs.rmSync(scratch, {recursive: true, force: true, maxRetries: 2}); } catch {}
+    }
+  });
+  const git = ['--no-replace-objects', '--git-dir=' + scratch];
+  const options = {cwd: scratch, windowsHide: true};
+  await exec('git', [...git, 'init', '--bare', '--quiet'], options);
+  await exec('git', [...git, 'bundle', 'unbundle', bundle], options);
+  return git;
+}
+
 async function fileReader(commit, description) {
+  if (!/^[0-9a-f]{40}$/.test(commit)) throw new Error('历史核对需要完整的提交摘要。');
+  let git = ['--no-replace-objects'];
   try {
-    await exec('git', ['cat-file', '-e', commit + '^{commit}'], { cwd: root });
+    if (fs.existsSync(bundle)) git = await (bundledHistory ??= extractHistory());
+    await exec('git', [...git, 'cat-file', '-e', commit + '^{commit}'], { cwd: root, windowsHide: true });
   } catch (cause) {
-    throw new Error('缺少 ' + description + ' 的 Git 提交 ' + commit + '。请在包含该提交的仓库中复算历史报告。', { cause });
+    throw new Error('缺少 ' + description + ' 的 Git 提交 ' + commit + '。请安装 Git，并保留随包的项目开发历史.bundle 或使用完整仓库。', { cause });
   }
   const reads = new Map();
   return file => {
     if (!reads.has(file)) {
-      reads.set(file, exec('git', ['show', commit + ':' + file], {
-        cwd: root, encoding: 'utf8', maxBuffer: 16 * 1024 * 1024,
+      reads.set(file, exec('git', [...git, 'show', commit + ':' + file], {
+        cwd: root, windowsHide: true, encoding: 'utf8', maxBuffer: 16 * 1024 * 1024,
       }).then(({ stdout }) => stdout.replaceAll('\r\n', '\n')));
     }
     return reads.get(file);

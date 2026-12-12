@@ -162,16 +162,17 @@ npm run matrix
 
 ## 开发与验证
 
-源码和开发历史可在公开仓库核对。早期安装包、摘要及 Git 基线日期见开发记录。[开发记录](competition/development.md) · [GitHub 仓库](https://github.com/lllzz6767676/jianwei-eda)
+本版源码和提交记录在完整参赛包中。已发布版本的源码、安装包和历史可在公开仓库核对。[开发记录](competition/development.md) · [GitHub 仓库](https://github.com/lllzz6767676/jianwei-eda)
 
-环境要求 Node.js 22.13 或以上。重建样板测试数据另需 Python 3。
+开发和测试需要 Node.js 22.13 或以上和 Git。重建样板测试数据另需 Python 3。
 
-使用完整参赛 ZIP 时，在解压后的项目目录运行 `git clone -b main 项目开发历史.bundle 见微源码`，再进入 `见微源码` 执行下面的命令。模型记录校验会读取各轮对应的历史提交。
+使用 v2.1.0 参赛 ZIP 时，保留顶层的 `项目开发历史.bundle`，直接在解压后的项目目录运行以下命令。历史模型记录校验会在本机临时目录中读取对应的 Git 提交，无需联网拉取仓库。
 
 ```powershell
 npm ci
 npm run build
 npm test
+npm run check:v210
 npm run preview
 ```
 
