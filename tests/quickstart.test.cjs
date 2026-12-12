@@ -49,8 +49,22 @@ test('EDA 配对保留模型与范围，只经标准输入写入启用的见微�
     const AsyncFunction=Object.getPrototypeOf(async function(){}).constructor;
     return new AsyncFunction('eda',source)(eda);
   };
-  assert(await pairEda('test',pair,{models:[{id:'A'},{id:'B'}],defaultModel:'B'},run));
+  assert(await pairEda('test',pair,run));
   assert.equal(called,1);assert.deepEqual(prefs,{primary:'A',second:'B',scope:'board',feature:true,pair});
+});
+
+test('首次启动没有预读模型列表，自动配对只写入本轮服务配对码',async()=>{
+  const pair='fixture-local-session';
+  let prefs;
+  const run=async(exe,args,source)=>{
+    if(args[0]==='session')return [{status:'alive',sessionId:'one'}];
+    if(args[0]==='functions')return [{uuid:manifest.uuid,isEnable:true,isAllowExternalInteractions:true}];
+    assert(!args.join(' ').includes(pair));
+    const eda={sys_Storage:{getExtensionUserConfig:()=>prefs,setExtensionUserConfig:(key,value)=>{prefs=value;}}};
+    return new (Object.getPrototypeOf(async function(){}).constructor)('eda',source)(eda);
+  };
+  assert(await pairEda('test',pair,run));
+  assert.deepEqual(prefs,{pair});
 });
 
 test('自己的 JLCEDA 网表走发行版模板，保留器件和电气连接',async()=>{

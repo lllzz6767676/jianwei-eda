@@ -25,21 +25,19 @@ function edaCommand(exe, args, input, timeout = 10000) {
   });
 }
 
-async function pairEda(exe, pair, choices, run = edaCommand) {
+async function pairEda(exe, pair, run = edaCommand) {
   const sessions = await run(exe, ['session','list']);
   for (const session of sessions.filter(s => s.status === 'alive' && !s.headless)) {
     const extensions = await run(exe, ['functions','--session',session.sessionId]);
     const reader = extensions.find(e => e.uuid === manifest.uuid);
     if (!reader?.isEnable || !reader.isAllowExternalInteractions) continue;
     const pref = 'jianwei-analysis-entry-v1';
-    const ids = choices.models.map(m => m.id);
-    // CLI stdin keeps even the temporary local pairing code out of process arguments.
+    // The extension validates its saved choices after reading /models. A normal
+    // launch has no discovery result yet. Only send the session code via stdin.
     const source = [
-      'const pref=' + JSON.stringify(pref) + ',pair=' + JSON.stringify(pair) + ',ids=' + JSON.stringify(ids) + ';',
+      'const pref=' + JSON.stringify(pref) + ',pair=' + JSON.stringify(pair) + ';',
       'const old=eda.sys_Storage.getExtensionUserConfig(pref)||{};',
-      'const primary=ids.includes(old.primary)?old.primary:' + JSON.stringify(choices.defaultModel) + ';',
-      'const second=old.second!==primary&&ids.includes(old.second)?old.second:"";',
-      'await eda.sys_Storage.setExtensionUserConfig(pref,{...old,primary,second,scope:old.scope==="board"?"board":"selected",pair});',
+      'await eda.sys_Storage.setExtensionUserConfig(pref,{...old,pair});',
       'return eda.sys_Storage.getExtensionUserConfig(pref)?.pair===pair;',
     ].join('\n');
     if (await run(exe, ['invoke','--session',session.sessionId,'--ext-uuid',manifest.uuid,'--timeout','8000','--code-file','-'],source) === true) return true;
@@ -105,16 +103,24 @@ async function main(argv = process.argv.slice(2)) {
     console.log('4186 端口已有服务；本次浏览器使用独立端口。若要给 EDA 换用本次密钥，关闭旧问答服务后重启本命令。');
   } else {
     console.log('在 EDA 首次使用时，导入此扩展并勾选「允许外部交互」：\n'+path.join(root,'build/dist/schematic-reader_v'+manifest.version+'.eext'));
-    let busy = false;
+    let busy = false, warned = false;
     const check = async () => {
       if (busy) return; busy = true;
       try {
         const exe = await executable();
-        if (exe && await pairEda(exe, token, choices)) {
+        if (exe && await pairEda(exe, token)) {
           clearInterval(timer);
           console.log('EDA 已自动配对。打开原理图，从「高级 → 见微 · 原理图点读 → 开启点读」进入；已开的点读窗口请重开。');
+          return;
         }
-      } catch { /* The desktop app or extension may start after the browser. */ }
+        if (exe && !warned) {
+          console.log('EDA 尚未配对。请检查见微扩展是否启用并允许外部交互，稍后会自动重试。');
+          warned = true;
+        }
+      } catch {
+        if (!warned) console.log('EDA 自动配对未成功。请检查客户端和扩展权限，稍后会自动重试。');
+        warned = true;
+      }
       finally { busy = false; }
     };
     const timer = setInterval(check,15000);timer.unref();void check();
