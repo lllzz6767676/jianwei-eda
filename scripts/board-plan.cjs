@@ -10,7 +10,7 @@ const hash=s=>createHash('sha256').update(s).digest('hex');
 let core;
 async function load(){
   core??=require('esbuild').build({absWorkingDir:root,stdin:{contents:[
-    "export {parseJlcNetlist} from './src/circuit';",
+    "export {parseNativeJlcNetlist as parseJlcNetlist} from './src/native-netlist';",
     "export {parseQuoteSheet} from './src/pricing';",
     "export * from './src/board-plan';",
     "export * from './src/board-cost';"

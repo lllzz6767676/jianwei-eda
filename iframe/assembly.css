@@ -91,3 +91,25 @@ dialog.jw-board[open]{display:flex;flex-direction:column}
   .jw-board .jw-foot button:last-child:nth-child(3){grid-column:1/-1}
 }
 @media(max-height:520px){dialog.jw-board[open]{display:block;overflow-y:auto}.jw-board .jw-scroll{overflow-y:visible}}
+
+.jw-board [hidden]{display:none!important}
+.jw-board .rv-tools{gap:7px;flex-wrap:wrap;margin:0 0 10px}
+.jw-board .rv-tools .rv-import,.jw-board .rv-export:enabled{color:#086ac6;background:#f1f8ff;border-color:#9acffc}
+.jw-board .rv-tools .rv-import{background:#1890ff;color:#fff;border-color:#1890ff}
+.jw-board .rv-tools .rv-export{margin-left:auto}
+.jw-board .rv-help{background:white;padding:8px 12px;border:1px solid #dce7f1;border-radius:7px;margin-bottom:10px}
+.jw-board .rv-help small{color:#65798c}
+.jw-board .rv-notice:empty{display:none}
+.jw-board .rv-notice[role=alert]{color:#914714;background:#fff7e9;padding:10px;border-radius:6px}
+.jw-board.rv-pair .rv-tools{margin-top:-30px;margin-right:70px}
+#revision-open{background:#f3f9ff;color:#0968be;border:1px solid #93ccff;font-size:14px;border-radius:5px;padding:7px 12px;font-weight:600}
+@media(max-width:560px){
+  .jw-board .jw-tabs{gap:0}
+  .jw-board .jw-tabs button{padding:7px 1px;white-space:nowrap}
+  .jw-board .rv-tools button{font-size:12px;flex:auto;padding:5px}
+  .jw-board.rv-pair .rv-tools{margin:6px 0 10px}
+}
+.jw-board .rv-sheets{width:100%;margin:6px 0 12px}
+.jw-board .rv-tools button{white-space:normal}
+
+.jw-board .rv-target{border-color:#1890ff;box-shadow:0 0 0 2px #e6f4ff}

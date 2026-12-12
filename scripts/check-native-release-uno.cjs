@@ -107,6 +107,25 @@ async function main({ eda, out, packagePath, expectedSha }) {
         .replace('__NATIVE_PHASE__', '"uno"')
         .replace('__NATIVE_PACKAGE_ENTRY__', () => entry));
       summary.package = { version: manifest.version, sha256: packageSha256, entrySha256: sha(entry) };
+      const [major,minor]=manifest.version.split('.').map(Number);
+      if(major>2||major===2&&minor>=1){
+        const core=await require('./review-revision.cjs').load();
+        const before=core.readRevision(await fs.readFile(rawNetlist,'utf8'),'原生导出');
+        const unchanged=core.compareRevisions(before,core.readRevision(core.exportRevision(before)));
+        assert.deepEqual(unchanged.changes,[]);
+        // This copy is in memory only. The EDA document and saved source stay unchanged.
+        const copy=structuredClone(data);
+        const lamp=Object.values(copy.components).find(c=>c.props?.Designator==='ON');
+        assert.equal(lamp.pinInfoMap.C.net,'GND');
+        lamp.pinInfoMap.C.net='IO0';
+        const result=core.compareRevisions(before,core.readRevision(JSON.stringify(copy),'内存改接副本'));
+        assert.deepEqual(result.changes.map(c=>[c.field,c.before,c.after]),[['ON.C','GND','IO0']]);
+        assert.deepEqual(result.opportunities.map(f=>[f.refs.join('、'),f.status]),[['ON','blocked'],['RX','stable'],['TX','stable']]);
+        assert.deepEqual([result.wasEligible,result.nowEligible],[3,2]);
+        summary.revision={scope:'宿主原始网表与仅改 ON.C 的内存副本，未写回 EDA。',matched:result.matched,
+          before:result.wasEligible,after:result.nowEligible,change:result.changes[0],
+          outcomes:result.opportunities.map(f=>[f.refs,f.status]),unchangedDifferences:unchanged.changes.length};
+      }
       summary.executionScope = '真实原生图页与网表，正式包处理器读取原生器件对象。测试代码派发选择及面板消息，未安装扩展。';
       try {
         summary.product = await cli('invoke', '--session', id, '--code-file', probe, '--timeout', '42000');

@@ -12,12 +12,13 @@ const name='见微-v'+version+'-试用包.zip';
 const start=[
   '见微 v'+version+' ｜ 原理图点读与装配取舍',
   '',
-  '先解压，再用 Edge 或 Chrome 打开任意一个 HTML，选「仅离线点读」。这三份示例不需要密钥。',
+  '先解压。复核单可直接打开，三个点读示例请用 Edge 或 Chrome 打开，选「仅离线点读」。全部无需密钥。',
   '',
   '1. jianwei-assembly-demo.html',
   '   点 R2，选择要保留还是放弃指示灯。再确认调试和验收是否需要它，看装配建议有什么变化。',
   '2. jianwei-uno-demo.html',
-  '   点 ON，再用右上角图页选择器切换到单脚改线副本。观察灯的负极改接串口后，为什么需要复核。',
+  '   点「对比两版接线」，在 ON 下点「查看原图」或「查看改后」。灯的负极从地改接到 IO0，为什么要暂停省装？',
+  '   只看结论可打开 jianwei-uno-review.html。这份复核单可直接转发。',
   '3. jianwei-handbook-demo.html',
   '   点 R14 看主控引脚的限制，点 R12 看稳压器使能，点 R9 看 USB-C 识别。',
   '',
@@ -29,6 +30,7 @@ const start=[
   '安装到自己的嘉立创 EDA 专业版',
   '   打开原理图，点「高级 → 扩展管理器 → 导入」，选 '+extension+' 并启用。',
   '   在原理图图页选「高级 → 见微 · 原理图点读 → 开启点读」。',
+  '   「整板取舍 → 改版复核」可导出基准，也能直接导入旧版点读 HTML 或 JLCEDA 网表 JSON。升级后请重新确认旧装配选择。',
   '   首次试删除请用副本。确认框会列出准备移除的器件。删除后如提示异常，请先检查原图，必要时撤销。',
   '   整板方案可在二次确认后移除当前图页的候选。每页仅保留最近一次删除前的备份，后续编辑会阻止直接恢复。',
   '   只想给一批板少焊时，保存装配选择即可。离线 HTML 无法修改原图。',
@@ -46,6 +48,7 @@ async function main(){
   const read=file=>readFile(path.join(root,file));
   const sums=new Map((await read('competition/checksums.txt')).toString('utf8').trim().split(/\r?\n/).map(s=>s.split('  ').reverse()));
   const entries=new Map([[extension,'build/dist/'+extension],
+    ['jianwei-uno-review.html','build/dist/v'+version+'/jianwei-uno-review.html'],
     ...['assembly','uno','handbook'].map(k=>'jianwei-'+k+'-demo.html').map(f=>[f,'build/dist/v'+version+'/'+f]),
     ['licenses/Jianwei.txt','LICENSE'],['licenses/Kurisu.txt','upstream/LICENSE'],['licenses/UNO.md','examples/uno-rev3/README.md']]);
   const zip=new JSZip(), opts={date:new Date('2025-01-01T00:00:00Z'),createFolders:false};

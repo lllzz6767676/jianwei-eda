@@ -162,6 +162,17 @@ async function check({ eda, packagePath, sha256, out, featureRemoval = false }) 
       }
       console.log(phase + ' ' + (result.steps[phase].error || '通过'));
     }
+    if(!featureRemoval&&(major>2||major===2&&minor>=1)&&result.original&&result.exported){
+      const {review}=require('./review-revision.cjs');
+      const {report}=await review({before:path.join(stage,'original-export.html'),after:path.join(stage,'offline-export.html')});
+      const moved=report.changes.filter(c=>c.kind==='pin');
+      assert.equal(moved.length,1,'原生导出应仅有一脚改接');
+      assert.deepEqual([moved[0].field,moved[0].before,moved[0].after],['R14.2','PC13','3V3']);
+      const affected=report.opportunities.filter(f=>f.status!=='stable');
+      assert.deepEqual(affected.map(f=>[f.refs.join('、'),f.status]),[['R14、LED1','changed']]);
+      result.revision={matched:report.matched,change:moved[0],affected:affected[0]};
+      console.log('原生图页两次导出已对齐，复核命中 R14.2 的改接。');
+    }
   } finally {
     const target = (await cli('session', 'list')).find(row => row.sessionId === sessionId);
     if (target?.origin === 'cli' && Boolean(target.headless) === featureRemoval && (!target.path || path.resolve(target.path).startsWith(stage + path.sep))) {

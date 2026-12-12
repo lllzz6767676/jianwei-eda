@@ -44,6 +44,7 @@ export interface ProjectData {
   notice?: string;
   catalog?: import('./catalog').CatalogItem[];
   start?: { schematic: string; page: string; object: string; mode: Mode };
+  revisionPair?: {before:string; after:string};
   schematics: SchematicData[];
 }
 

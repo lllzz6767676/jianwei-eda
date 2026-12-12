@@ -71,11 +71,13 @@ export function assemblyPlan(index: CircuitIndex, part: Component, explanation?:
   const finish = (role: AssemblyRole, parts: Component[], feature: string, evidence: string[], loss: string, verify: string,
     short?: string, branch?: AssemblyPlan['branch']): AssemblyPlan => {
     // Electrical IDs, pin names and roles bind a saved choice to the actual branch even when display names match.
-    const proof = parts.map(c => [c.id, c.ref, c.sheetId, c.value, c.model, c.description, connections(index, c)
+    const proof = parts.map(c => [c.id, c.ref, c.sheetId, c.value, c.model, c.description, c.partNumber, c.excluded, c.resistorSections, connections(index, c)
       .map(p => JSON.stringify([p.net.id, p.net.name, p.net.scope, p.endpoint.pin, p.endpoint.pinName])).sort()]);
     const signals = new Set(parts.flatMap(c => index.netsFor(c.id)).filter(n => !groundName.test(n.name) && !supplyName.test(n.name)));
-    const wiring = JSON.stringify([...signals].map(n => JSON.stringify([n.id, n.name, n.scope, n.endpoints.map(p =>
-      JSON.stringify([p.componentId, p.pin, p.pinName, index.components.get(p.componentId)?.model])).sort()])).sort());
+    const wiring = JSON.stringify([...signals].map(n => JSON.stringify([n.id, n.name, n.scope, n.endpoints.map(p => {
+      const peer=index.components.get(p.componentId);
+      return JSON.stringify([p.componentId,p.pin,p.pinName,peer?.ref,peer?.model,peer?.value,peer?.partNumber,peer?.excluded,peer?.resistorSections]);
+    }).sort()])).sort());
     return { role, key: JSON.stringify([role, ...parts.map(c => c.id)]), signature: JSON.stringify([proof, feature, [...evidence].sort()]),
       wiring, feature, parts: parts.map(c => ({ id: c.id, ref: c.ref })), evidence, loss, verify, short, branch,
       ...(parts.some(c=>c.excluded) ? {excluded:parts.filter(c=>c.excluded).map(c=>c.ref).join('、')+' 已标为不装配或不进 BOM。请先确认图纸版本及实际装配状态。'} : {}) };

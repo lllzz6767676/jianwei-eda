@@ -1,4 +1,6 @@
 import { CircuitIndex } from './circuit';
+import { makeRevision } from './revision';
+import { revisionTab } from './revision-widget';
 import { BoardPlan, decision, eligible, isCandidate, type BoardInput, type Feature, type ChoiceInput } from './board-plan';
 import { costCsv, money, validBatch, type CostComparison } from './board-cost';
 import { readIntent, type AssemblyIntent } from './assembly';
@@ -35,7 +37,8 @@ function csv(name:string,data:string){
 }
 export function openBoard(input:BoardInput,actions:Actions) {
   if(document.querySelector('.jw-board'))return;
-  const plan=new BoardPlan(new CircuitIndex(input.components,input.nets),input.entries);
+  const index=new CircuitIndex(input.components,input.nets);
+  const plan=new BoardPlan(index,input.entries);
   const original=new Map(plan.features.map(f=>[f,JSON.stringify(f.intent)]));
   const changes=()=>plan.features.filter(f=>original.get(f)!==JSON.stringify(f.intent)).map(f=>({id:f.id,intent:f.intent}));
   const catalog=[...input.catalog],editable=new Set(input.editable);
@@ -50,12 +53,29 @@ export function openBoard(input:BoardInput,actions:Actions) {
   head.append(heading,btn('关闭',()=>panel.close(),'jw-close'));
   const tabs=el('div','','jw-tabs'),body=el('div','','jw-scroll');
   const features=el('section'),costs=el('section');
-  const tabA=btn('功能清单',()=>tab(false)),tabB=btn('采购对比',()=>tab(true));
-  tabs.append(tabA,tabB);
-  function tab(price:boolean){
-    tabA.setAttribute('aria-pressed',String(!price));tabB.setAttribute('aria-pressed',String(price));
-    features.hidden=price;costs.hidden=!price;body.scrollTop=0;
-    if(price)renderCosts();
+  const revisions=revisionTab(()=>makeRevision(index,input.label,plan),ref=>{
+    filter.value=ref;
+    range.value='all';
+    tab('features');renderList();
+    const row=[...list.querySelectorAll<HTMLElement>('.jw-feature')].find(n=>n.dataset.refs?.split('、').includes(ref));
+    if(row){
+      row.classList.add('rv-target');
+      const facts=row.querySelector('details');
+      if(facts)facts.open=true;
+      row.scrollIntoView({block:'nearest'});
+    }
+  });
+  const tabA=btn('功能清单',()=>tab('features')),tabB=btn('采购对比',()=>tab('costs')),tabC=btn('改版复核',()=>tab('revision'),'rv-open');
+  tabs.append(tabA,tabC,tabB);
+  function tab(view:'features'|'costs'|'revision'){
+    const review=view==='revision';
+    tabA.setAttribute('aria-pressed',String(view==='features'));tabB.setAttribute('aria-pressed',String(view==='costs'));
+    tabC.setAttribute('aria-pressed',String(review));
+    features.hidden=view!=='features';costs.hidden=view!=='costs';revisions.hidden=!review;
+    controls.hidden=summary.hidden=bottom.hidden=review;
+    panel.classList.toggle('rv-active',review);
+    body.scrollTop=0;
+    if(!costs.hidden)renderCosts();
   }
   const summary=el('div','','jw-summary');
   summary.setAttribute('role','status');
@@ -232,9 +252,9 @@ export function openBoard(input:BoardInput,actions:Actions) {
       lines.append(line);
     }
   }
-  body.append(features,costs);
+  body.append(features,revisions,costs);
   const top=el('div','','jw-top');top.append(head,controls,summary,tabs);
   const bottom=el('div','','jw-bottom');bottom.append(selection,foot);
   panel.append(top,body,bottom);document.body.append(panel);
-  tab(false);renderList();refresh();panel.showModal();
+  tab('features');renderList();refresh();panel.showModal();
 }

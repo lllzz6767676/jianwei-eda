@@ -65,9 +65,39 @@ async function main(){
       return requests.at(-1);
     });
     assert.equal(restore.action,'restore');assert.equal(restore.token,'backup');
+    await until(()=>b.evaluate(()=>!document.querySelector('.jw-board')),'等待退出删除面板');
+    const core=await require('./review-revision.cjs').load();
+    const old=await fs.readFile('examples/uno-rev3/original.netlist.json','utf8');
+    const {index}=core.readRevision(await fs.readFile('examples/uno-rev3/rewired.netlist.json','utf8'));
+    const count=await b.evaluate(({components,nets,old})=>{
+      window.eda.sys_FileSystem={saveFile:async(file,name)=>{window.report={name,text:await file.text()};}};
+      document.querySelector('#board-open').click();
+      view({mode:'both',planning:{token:'compare',components,nets,entries:[],catalog:[],quotes:[],editable:[],label:'改版'}});
+      document.querySelector('.rv-open').click();
+      const file=document.querySelector('.rv-tab input[type=file]');
+      const data=new DataTransfer();
+      data.items.add(new File([old],'上版.json',{type:'application/json'}));
+      file.files=data.files;file.dispatchEvent(new Event('change'));
+      return requests.length;
+    },{components:[...index.components.values()],nets:[...index.nets.values()],old});
+    await until(()=>b.evaluate(()=>!!document.querySelector('.rv-tab [data-kind=blocked]')),'上版网表复核');
+    const report=await b.evaluate(async()=>{
+      const pane=document.querySelector('.jw-board');
+      const hidden=!pane.querySelector('.jw-foot').getClientRects().length;
+      const fits=pane.scrollWidth<=pane.clientWidth+1;
+      pane.querySelector('.rv-export').click();
+      await new Promise(resolve=>setTimeout(resolve,80));
+      pane.querySelector('[data-kind=blocked] [data-focus-after]').click();
+      return {hidden,fits,ref:pane.querySelector('.rv-target')?.dataset.refs,requests:requests.length,...window.report};
+    });
+    assert.ok(report.hidden&&report.fits);
+    assert.equal(report.ref,'ON');
+    assert.equal(report.requests,count);
+    assert.equal(report.name,'见微-改版复核.html');
+    assert.match(report.text,/ON\.C/);assert.doesNotMatch(report.text,/<script\b/i);
     assert.deepEqual(b.errors,[]);
     assert.deepEqual(b.loading.filter(url=>!url.startsWith('file:')),[]);
-    console.log('已核对正式包面板。390 px 下保存与删除分开，同页定位、两项条件和恢复消息均通过。');
+    console.log('已核对正式包面板。390 px 下保存与删除分开，同页定位、两项条件、恢复消息、上版导入与只读复核单导出均通过。');
   }finally{await b.close();}
 }
 main().catch(e=>{console.error(e.message.slice(0,450));process.exitCode=1;});
