@@ -5,7 +5,7 @@ import { makeAnalysisContext } from './analysis';
 import { questionWidget } from './question-widget';
 import { calculationWidget } from './calculation-widget';
 import { schematicArt, highlightArt } from './project-art';
-import { assemblyWidget } from './assembly-widget';
+import { assemblyWidget, designWarning } from './assembly-widget';
 import { catalogWidgets } from './catalog-widget';
 import { boardHandbooks, type ManualPart } from './handbook';
 import { boardPages } from './board-pages';
@@ -183,6 +183,7 @@ function nodeForChoice(plan: AssemblyPlan, saved: SavedAssembly, status: string)
 function renderCard(card: Card, references: ProjectReference[]) {
   selection.replaceChildren(element('h2', card.title, 'part-title'));
   if (card.detail) selection.append(element('div', card.detail, 'detail'));
+  designWarning(selection,card.assembly);
   for (const reading of readings) {
     if (mode !== 'both' && mode !== reading.mode) continue;
     const section = element('section', undefined, 'reading');
@@ -193,7 +194,6 @@ function renderCard(card: Card, references: ProjectReference[]) {
   const market = catalog.render(card);
   sources.append(market.manuals);
   selection.append(market.price);
-  showReferences(selection, references);
   const plan = card.assembly;
   if (plan) {
     const choices = currentChoices(), partId = picker.value.slice('component:'.length);
@@ -205,6 +205,7 @@ function renderCard(card: Card, references: ProjectReference[]) {
     });
     selection.append(widget);
   }
+  showReferences(selection, references);
   if (mode !== 'beginner' && card.calculation) {
     let widget = calculationCards.get(picker.value);
     if (!widget) { widget = calculationWidget(card.calculation); calculationCards.set(picker.value, widget); }

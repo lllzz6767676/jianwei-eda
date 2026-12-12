@@ -136,6 +136,13 @@ try {
     const original = await select('R14');
     insist(original.info.branchEvidence?.topology === 'gpio-source', '初始 R14 未识别为 GPIO 源电流支路');
     insist(await pinNet('R14', '2') === 'PC13', '初始 R14.2 未接 PC13');
+    if (fixture.checkRemovalNotice) {
+      insist(original.view.card.assembly?.designIssue?.includes('PC13'), '点读未显示手册限制');
+      const control = await select('R12');
+      insist(control.view.card.assembly?.role === 'enable-bias' && control.view.card.beginner.includes('LDO1'), '稳压器使能脚没有同时反映在点读和装配建议里');
+      const cc = await select('R9');
+      insist(cc.view.card.assembly?.role === 'usb-cc', '没有认出 USB-C 识别电阻');
+    }
     const supply = await select('R13');
     insist(supply.info.branchEvidence?.topology === 'supply', 'R13 未识别为电源指示支路');
     const capacitor = await select('C6');
@@ -154,6 +161,7 @@ try {
     insist(await pinNet('R14', '1') === prior, '改线意外变化了 R14.1');
     const rewired = await select('R14');
     insist(rewired.info.branchEvidence?.topology === 'supply', '改单脚后点读未更新支路用途');
+    if (fixture.checkRemovalNotice) insist(!rewired.view.card.assembly?.designIssue && !rewired.view.card.beginner.includes('PC13'), '改线后仍显示旧的手册限制');
     return { ...summary(), rewire: { performed: true, from: 'PC13', to: '3V3', otherPinUnchanged: true } };
   }
   if (phase === 'delete' || phase === 'delete-feature') {
@@ -173,7 +181,7 @@ try {
         Object.entries(part.pinInfoMap || {}).map(([pin, data]) => JSON.stringify([part.props.Designator, pin, data.net ?? null]))).sort();
       return { refs, keptPins };
     }
-    const originalWiring = feature ? await readWiring() : undefined;
+    const originalWiring = await readWiring();
     nextConfirmation = false;
     receive({ action: 'remove', token, scope });
     await until(() => state.confirmations[0], '删件取消未进入确认流程');
@@ -183,6 +191,7 @@ try {
     insist(JSON.stringify(cancelled) === JSON.stringify(before), '取消操作意外改变器件清单');
     await assertFixture();
     nextConfirmation = true;
+    const noticeStart = state.views.length;
     receive({ action: 'remove', token, scope });
     await until(() => state.confirmations[1], '确认删件未进入确认流程');
     insist(expectedRemoved.every(ref => state.confirmations[1].message.includes(ref)), '执行前的确认框缺少待删位号');
@@ -192,19 +201,21 @@ try {
     }, '确认后实际原理图仍含待删器件');
     insist(JSON.stringify(after) === JSON.stringify(before.filter(ref => !expectedRemoved.includes(ref))), '其他位号意外变化');
     await assertFixture();
-    insist(await pinNet('R14', '2') === undefined, '实际宿主网表仍包含被删除的 R14');
-    if (feature) {
-      const finalWiring = await readWiring();
-      insist(JSON.stringify(originalWiring.refs) === JSON.stringify(before) &&
-        JSON.stringify(finalWiring.refs) === JSON.stringify(after), '原生网表与图页位号不一致');
-      insist(originalWiring.keptPins.length && JSON.stringify(originalWiring.keptPins) === JSON.stringify(finalWiring.keptPins),
-        '余下器件有引脚的网络发生变化');
-      return { ...summary(), confirmation: { dialogs: state.confirmations, before, afterCancel: cancelled,
-        afterConfirm: after, netlistAfter: finalWiring.refs, removed: expectedRemoved, retainedPinsChecked: finalWiring.keptPins.length } };
-    }
-    return { ...summary(), confirmation: { dialogs: state.confirmations, unchangedWhenCancelled: true, removed: ['R14'], retained: 'LED1' } };
+    await until(async () => (await pinNet('R14','2')) === undefined, '实际宿主网表仍包含被删除的 R14');
+    const postCheck = fixture.checkRemovalNotice ? await until(
+      () => state.views.slice(noticeStart).map(v => v.notice).find(s => s && /已核对其余|删除后复查异常|删除后未能/.test(s)),
+      '未收到插件自己的删除复查结果') : undefined;
+    if (fixture.checkRemovalNotice) insist(postCheck.includes('未发现计划外变化'), postCheck);
+    const finalWiring = await readWiring();
+    insist(JSON.stringify(originalWiring.refs) === JSON.stringify(before) &&
+      JSON.stringify(finalWiring.refs) === JSON.stringify(after), '原生网表与图页位号不一致');
+    insist(originalWiring.keptPins.length && JSON.stringify(originalWiring.keptPins) === JSON.stringify(finalWiring.keptPins),
+      '余下器件有引脚的网络发生变化');
+    return { ...summary(), confirmation: { dialogs: state.confirmations, postCheck, before, afterCancel: cancelled,
+      afterConfirm: after, netlistAfter: finalWiring.refs, removed: expectedRemoved, retainedPinsChecked: finalWiring.keptPins.length,
+      unchangedWhenCancelled:true, retained:feature ? undefined : 'LED1' } };
   }
-  insist(phase === 'export', '未知验收环节');
+  insist(phase === 'export' || phase === 'export-original', '未知验收环节');
   await assertFixture();
   await extension.exportProjectHtml();
   insist(exported?.html?.length > 30000, '实际原理图导出未返回完整 HTML');

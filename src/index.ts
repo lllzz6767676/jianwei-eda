@@ -10,7 +10,8 @@ import { captureProject, readSchematicNetlist } from './capture-project';
 import { projectHtml } from './project-data';
 import { AssemblyStore, assemblyScope } from './assembly-store';
 import { readIntent } from './assembly';
-import { confirmRemoval, removalPreview, type RemovalScope } from './removal';
+import { confirmRemoval, removalPreview, removalSnapshot, type RemovalScope } from './removal';
+import { boardContact } from './mounting';
 import { sameProduct, type CatalogItem } from './catalog';
 import { itemUrl } from './pricing';
 import { boardHandbooks, handbookFor } from './handbook';
@@ -152,7 +153,7 @@ async function refreshSelection(): Promise<void> {
       const token = JSON.stringify([scope, page.uuid, component.id, card.assembly.signature, card.assembly.wiring]);
       assemblySelection = { scope, id: component.id, token, page: page.uuid };
       view.assemblyReview = { token, ref: component.ref, intent: readIntent(assemblyChoices.read(scope, card.assembly)),
-        options:[...index.components.values()].filter(c=>!c.sheetId || c.sheetId===page.uuid).map(c=>({id:c.id,ref:c.ref})) };
+        options:[...index.components.values()].filter(c=>!boardContact(index,c) && (!c.sheetId || c.sheetId===page.uuid)).map(c=>({id:c.id,ref:c.ref})) };
     }
     selectedProduct = identity;
     publish({ card, selectionKey: JSON.stringify([page.uuid, 'component', component.id]),
@@ -208,7 +209,7 @@ async function onRequest(message: Request & { online?: boolean }): Promise<void>
 }
 
 async function requestRemoval(token: string, scope: RemovalScope, chosen?:string[]): Promise<void> {
-  const binding = assemblySelection, signature = view.card?.assembly?.signature;
+  const binding = assemblySelection, signature = view.card?.assembly?.signature, wiring = view.card?.assembly?.wiring;
   if (confirmingRemoval || !binding || binding.token !== token || !signature) return;
   confirmingRemoval = true;
   const checkPage = async () => {
@@ -218,14 +219,18 @@ async function requestRemoval(token: string, scope: RemovalScope, chosen?:string
       throw new Error('当前工程或图页已切换，请回到目标元件重新操作。');
     }
   };
-  const read = async () => {
+  const capture = async () => {
     await checkPage();
     const [index, parts] = await Promise.all([readSchematicNetlist(), eda.sch_PrimitiveComponent.getAll()]);
     await checkPage();
-    if (assemblySelection?.token !== token) throw new Error('选中对象已变化，请重新选择要删除的元件。');
-    return removalPreview(index, binding.page, binding.scope, binding.id, signature, scope, parts.map(p => ({
+    return {index, parts: parts.map(p => ({
       id: p.getState_PrimitiveId(), unique: p.getState_UniqueId() || '', ref: p.getState_Designator() || '',
-    })),chosen);
+    }))};
+  };
+  const read = async () => {
+    const {index,parts} = await capture();
+    if (assemblySelection?.token !== token) throw new Error('选中对象已变化，请重新选择要删除的元件。');
+    return removalPreview(index, binding.page, binding.scope, binding.id, signature, scope, parts, chosen, wiring);
   };
   try {
     const notice = await confirmRemoval(read, preview => new Promise(resolve => {
@@ -234,8 +239,8 @@ async function requestRemoval(token: string, scope: RemovalScope, chosen?:string
         preview.loss + '\n本次仅移除列出的器件，保留导线、网络和 PCB。', '确认删除' + (scope === 'part' ? '元件' : '功能'),
         '确认删除 ' + refs, '取消', confirmed => resolve(confirmed === true));
     }), ids => eda.sch_PrimitiveComponent.delete(ids), async () => {
-      await checkPage();
-      return (await eda.sch_PrimitiveComponent.getAll()).map(p => p.getState_PrimitiveId());
+      const {index, parts} = await capture();
+      return removalSnapshot(index, parts);
     });
     if (active) { publish({ notice }); await refreshSelection(); }
   } catch (error) {

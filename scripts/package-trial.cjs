@@ -1,0 +1,57 @@
+// Small offline kit. Only these files may enter the hand-off ZIP.
+const {readFile,writeFile}=require('node:fs/promises');
+const {createHash}=require('node:crypto');
+const path=require('node:path');
+const assert=require('node:assert/strict');
+const JSZip=require('jszip');
+const {createScanner}=require('./release-safety.cjs');
+const root=path.resolve(__dirname,'..');
+const version=require('../extension.json').version;
+const extension='schematic-reader_v'+version+'.eext';
+const name='见微-v'+version+'-试用包.zip';
+const start=[
+  '见微 v'+version+' ｜ 原理图点读与装配取舍',
+  '',
+  '先解压，再用 Edge 或 Chrome 打开任意一个 HTML，选「仅离线点读」。这三份示例不需要密钥。',
+  '',
+  '1. jianwei-assembly-demo.html',
+  '   点 R2，选择要保留还是放弃指示灯。再确认调试和验收是否需要它，看装配建议有什么变化。',
+  '2. jianwei-uno-demo.html',
+  '   点 ON，再用右上角图页选择器切换到单脚改线副本。观察灯的负极改接串口后，为什么需要复核。',
+  '3. jianwei-handbook-demo.html',
+  '   点 R14 看主控引脚的限制，点 R12 看稳压器使能，点 R9 看 USB-C 识别。',
+  '',
+  '安装到自己的嘉立创 EDA 专业版',
+  '   打开原理图，点「高级 → 扩展管理器 → 导入」，选 '+extension+' 并启用。',
+  '   在原理图图页选「高级 → 见微 · 原理图点读 → 开启点读」。',
+  '   首次试删除请用副本。确认框会列出准备移除的器件。删除后如提示异常，请先检查原图，必要时撤销。',
+  '   只想给一批板少焊时，保存装配选择即可。离线 HTML 无法修改原图。',
+  '',
+  '如需模型分析，请从相同版本的完整包启动云端问答或本机问答。试用包不含模型服务或个人配置。',
+  '项目与文档 https://github.com/lllzz6767676/jianwei-eda',
+  '',
+  '见微源码与原创示例采用 MIT 许可。最小系统板由 Kurisu 按 MIT 许可提供，见 licenses 目录。',
+  'Arduino UNO Rev3 原图节选与派生接线资料按 CC BY-SA 4.0 分发，改线副本已标注。见 licenses/UNO.md。',
+  'https://creativecommons.org/licenses/by-sa/4.0/',
+  '',
+].join('\r\n');
+
+async function main(){
+  const read=file=>readFile(path.join(root,file));
+  const sums=new Map((await read('competition/checksums.txt')).toString('utf8').trim().split(/\r?\n/).map(s=>s.split('  ').reverse()));
+  const entries=new Map([[extension,'build/dist/'+extension],
+    ...['assembly','uno','handbook'].map(k=>'jianwei-'+k+'-demo.html').map(f=>[f,'build/dist/v'+version+'/'+f]),
+    ['licenses/Jianwei.txt','LICENSE'],['licenses/Kurisu.txt','upstream/LICENSE'],['licenses/UNO.md','examples/uno-rev3/README.md']]);
+  const zip=new JSZip(), opts={date:new Date('2025-01-01T00:00:00Z'),createFolders:false};
+  zip.file('先读我.txt','\ufeff'+start,opts);
+  for(const [file,source] of entries){
+    const data=await read(source);
+    if(source.startsWith('build/'))assert.equal(createHash('sha256').update(data).digest('hex'),sums.get(source),file+' 未通过版本校验');
+    zip.file(file,data,opts);
+  }
+  const content=await zip.generateAsync({type:'nodebuffer',compression:'DEFLATE'});
+  await createScanner().inspect(name,content);
+  await writeFile(path.join(root,'build/dist',name),content);
+  console.log(name,content.length,createHash('sha256').update(content).digest('hex'));
+}
+main().catch(error=>{console.error(error.message);process.exitCode=1;});

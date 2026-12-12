@@ -1,5 +1,6 @@
 import type { AnalysisContext } from './analysis';
 import { record } from './circuit';
+import { wiringConflicts } from './wiring-review';
 
 export interface CardSummary {
   beginner: string;
@@ -49,5 +50,6 @@ export function groundedCardSummary(raw: unknown, ctx: AnalysisContext, citation
     pins.push({pin,net});
   }
   if (!grounded.size || grounded.size < Math.min(2,direct.size)) return;
+  if (wiringConflicts(ctx,summary.beginner+'。'+summary.engineer).length) return;
   return {beginner:summary.beginner.trim(),engineer:summary.engineer.trim(),pins};
 }

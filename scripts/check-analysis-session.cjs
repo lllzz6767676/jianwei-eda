@@ -79,10 +79,11 @@ async function checkC7Review(browser, url) {
 }
 
 async function checkShortReading(browser,url) {
-  for (const correct of [true,false]) {
+  for (const mode of ['correct','wrong-pin','swapped-summary','swapped-body']) {
+    const correct = mode === 'correct';
     await browser.cdp('Page.navigate',{url});
     await until(() => browser.evaluate(() => document.querySelector('#object-picker')?.options.length > 1), '电阻点读入口');
-    await browser.evaluate(correct => {
+    await browser.evaluate(mode => {
       const f = document.querySelector('#ask form'), model = f.elements.primary.value;
       const choose = id => { const p=document.querySelector('#object-picker');p.value='component:'+id;p.dispatchEvent(new Event('change')); };
       window.pickPart = choose;
@@ -93,9 +94,10 @@ async function checkShortReading(browser,url) {
         window.shortCalls.push([context.target,cardSummary===true]);
         if(context.target !== 'R8') return Response.json({model,answer:'其他元件的详细复核正文。',citations:['N1']});
         const one=context.nets.find(n=>n.line.startsWith('AUX_IO =')).id, two=context.nets.find(n=>n.line.startsWith('EXT_IO =')).id;
-        return Response.json({model,groundStatus:'linked',answer:'仅在详细复核中显示的完整正文。',citations:[one,two],
+        const swapped='R8.1 接 EXT_IO，R8.2 接 AUX_IO，串在主控和接口之间。';
+        return Response.json({model,groundStatus:'linked',answer:'仅在详细复核中显示的完整正文。'+(mode==='swapped-body'?swapped:''),citations:[one,two],
           cardSummary:{beginner:'主控通过这颗电阻把信号送到外部接口，少装就会断开这条通路。',
-            engineer:'R8.1 接 AUX_IO，R8.2 接 EXT_IO，串在主控和接口之间。',pins:[{pin:'1',net:correct?one:two},{pin:'2',net:two}]}});
+            engineer:mode==='swapped-summary'?swapped:'R8.1 接 AUX_IO，R8.2 接 EXT_IO，串在主控和接口之间。',pins:[{pin:'1',net:mode==='wrong-pin'?two:one},{pin:'2',net:two}]}});
       };
       choose('r8');
       f.elements.scope.value='selected';
@@ -103,7 +105,7 @@ async function checkShortReading(browser,url) {
       f.elements.pair.value='test-short';
       f.elements.pair.dispatchEvent(new Event('input'));
       f.requestSubmit();
-    },correct);
+    },mode);
     await until(() => browser.evaluate(() => document.querySelector('.ask-answer')?.textContent.includes('完整正文')), '收到当前器件的原文');
     const hasSummary = () => browser.evaluate(()=>!!document.querySelector('.reading .summary-source'));
     assert.equal(await hasSummary(),correct);

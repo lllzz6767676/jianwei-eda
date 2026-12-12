@@ -83,7 +83,11 @@ async function pluginCards() {
 
 async function verifyOmission(browser, expected) {
   await action(browser, '#selection .assembly [data-goal="omit"]');
-  for (const name of ['noDebug', 'noAcceptance']) await action(browser, '#selection .assembly input[name="' + name + '"]');
+  const hidden = await browser.evaluate(() => document.querySelector('#selection .assembly-checks').hidden);
+  assert.equal(hidden,expected.status==='待确认','与串口共用的线路不应展示勾选后可省装的选项');
+  if (!hidden) {
+    for (const name of ['noDebug', 'noAcceptance']) await action(browser, '#selection .assembly input[name="' + name + '"]');
+  }
   assert.deepEqual(await browser.evaluate(() => ({
     status: document.querySelector('#selection .assembly-status').textContent,
     reason: document.querySelector('#selection .assembly-reason').textContent,

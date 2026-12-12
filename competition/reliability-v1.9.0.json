@@ -1,0 +1,1071 @@
+{
+  "version": "1.9.0",
+  "baseline": "af33d1eccb8640323b07fc881faac591ba7d5376",
+  "definition": "按元件记录统计。角色覆盖不代表电气判断正确率。候选假定产品、调试和验收不需要该功能。历史回答只回放原始上下文，未重新请求 API。没有命中规则不能证明回答正确。",
+  "boards": [
+    {
+      "name": "最小系统板",
+      "file": "tests/fixtures/host-netlist.json",
+      "sha256": "c6ec380f40e6bca98ad3c984f1a36093bcb3991e2f1e94d68fbab60b0e605497",
+      "total": 36,
+      "previousUnknown": [
+        "C1",
+        "C11",
+        "C12",
+        "C13",
+        "C14",
+        "C2",
+        "C3",
+        "C4",
+        "H3",
+        "H4",
+        "H5",
+        "J1",
+        "J2",
+        "LDO1",
+        "R10",
+        "R11",
+        "R12",
+        "R16",
+        "R17",
+        "R9",
+        "SW1",
+        "U1",
+        "USB1",
+        "X1",
+        "X2"
+      ],
+      "recognized": 36,
+      "roles": {
+        "boot-select": [
+          "R16",
+          "R17"
+        ],
+        "crystal-load": [
+          "C11",
+          "C12",
+          "C13",
+          "C14"
+        ],
+        "debug-port": [
+          "H5"
+        ],
+        "decoupling": [
+          "C10",
+          "C6",
+          "C7",
+          "C8",
+          "C9"
+        ],
+        "enable-bias": [
+          "R12"
+        ],
+        "indicator": [
+          "LED1",
+          "LED2",
+          "R13",
+          "R14"
+        ],
+        "oscillator": [
+          "X1",
+          "X2"
+        ],
+        "port": [
+          "H3",
+          "H4",
+          "J1",
+          "J2",
+          "USB1"
+        ],
+        "processor": [
+          "U1"
+        ],
+        "pullup": [
+          "R15"
+        ],
+        "regulation": [
+          "LDO1"
+        ],
+        "reset-control": [
+          "SW1"
+        ],
+        "supply-cap": [
+          "C1",
+          "C2",
+          "C3",
+          "C4"
+        ],
+        "timing": [
+          "C5"
+        ],
+        "usb-cc": [
+          "R10",
+          "R9"
+        ],
+        "usb-detect": [
+          "R11"
+        ]
+      },
+      "previousLimited": [],
+      "limited": [],
+      "candidates": [
+        "LED1",
+        "LED2",
+        "R13",
+        "R14"
+      ]
+    },
+    {
+      "name": "Arduino UNO Rev3",
+      "file": "examples/uno-rev3/original.netlist.json",
+      "sha256": "0220cfd00e7795f8299875ee93f547f57614ea7d2c9814f54985461e54bbffa0",
+      "total": 112,
+      "previousUnknown": [
+        "AD",
+        "C10",
+        "C11",
+        "C3",
+        "C4",
+        "C5",
+        "C8",
+        "C9",
+        "D1",
+        "D2",
+        "D3",
+        "GND_TP",
+        "GND_TP1",
+        "GROUND",
+        "ICSP",
+        "ICSP1",
+        "IOH",
+        "IOL",
+        "JP2",
+        "L",
+        "L1",
+        "L2",
+        "ORIGIN",
+        "PC1",
+        "POWER",
+        "R1",
+        "R2",
+        "RESET",
+        "RESET-EN",
+        "T1",
+        "TP_0",
+        "TP_1",
+        "TP_10",
+        "TP_11",
+        "TP_12",
+        "TP_13",
+        "TP_2",
+        "TP_3",
+        "TP_3V3",
+        "TP_4",
+        "TP_5",
+        "TP_5V",
+        "TP_5V1",
+        "TP_6",
+        "TP_7",
+        "TP_8",
+        "TP_9",
+        "TP_A0",
+        "TP_A1",
+        "TP_A2",
+        "TP_A3",
+        "TP_A4",
+        "TP_A5",
+        "TP_AREF",
+        "TP_CMP",
+        "TP_D+",
+        "TP_D-",
+        "TP_DTR",
+        "TP_GATE",
+        "TP_LCMD",
+        "TP_LL",
+        "TP_MISO2",
+        "TP_MOSI2",
+        "TP_ONL",
+        "TP_PB4",
+        "TP_PB5",
+        "TP_PB6",
+        "TP_PB7",
+        "TP_PWRIN",
+        "TP_RESET",
+        "TP_RESET2",
+        "TP_RX",
+        "TP_RXL",
+        "TP_SCK2",
+        "TP_SCL",
+        "TP_SDA",
+        "TP_TX",
+        "TP_TXL",
+        "TP_UGND",
+        "TP_USBVCC",
+        "TP_USH",
+        "TP_VIN",
+        "TP_VUCAP",
+        "TP_XT1",
+        "TP_XT2",
+        "TP_XT3",
+        "TP_XT4",
+        "TP_XUSB",
+        "U1",
+        "U2",
+        "U3",
+        "U5",
+        "X1",
+        "X2",
+        "Y1",
+        "Y2",
+        "Z1",
+        "Z2",
+        "ZU4"
+      ],
+      "recognized": 36,
+      "roles": {
+        "crystal-load": [
+          "C9"
+        ],
+        "decoupling": [
+          "C1",
+          "C2",
+          "C6",
+          "C7",
+          "PC2"
+        ],
+        "diode-path": [
+          "D1",
+          "D2",
+          "D3"
+        ],
+        "fuse": [
+          "F1"
+        ],
+        "indicator": [
+          "ON",
+          "RX",
+          "TX"
+        ],
+        "port": [
+          "AD",
+          "ICSP",
+          "ICSP1",
+          "IOH",
+          "IOL",
+          "JP2",
+          "POWER",
+          "X1",
+          "X2"
+        ],
+        "processor": [
+          "U3",
+          "ZU4"
+        ],
+        "reference-cap": [
+          "C4"
+        ],
+        "regulation": [
+          "U1",
+          "U2"
+        ],
+        "reset-control": [
+          "RESET"
+        ],
+        "resistor-array": [
+          "RN1",
+          "RN2",
+          "RN3",
+          "RN4"
+        ],
+        "series-filter": [
+          "L1",
+          "L2"
+        ],
+        "solder-link": [
+          "GROUND"
+        ],
+        "supply-cap": [
+          "C3",
+          "PC1"
+        ],
+        "test-point": [
+          "GND_TP",
+          "GND_TP1",
+          "TP_0",
+          "TP_1",
+          "TP_10",
+          "TP_11",
+          "TP_12",
+          "TP_13",
+          "TP_2",
+          "TP_3",
+          "TP_3V3",
+          "TP_4",
+          "TP_5",
+          "TP_5V",
+          "TP_5V1",
+          "TP_6",
+          "TP_7",
+          "TP_8",
+          "TP_9",
+          "TP_A0",
+          "TP_A1",
+          "TP_A2",
+          "TP_A3",
+          "TP_A4",
+          "TP_A5",
+          "TP_AREF",
+          "TP_CMP",
+          "TP_D+",
+          "TP_D-",
+          "TP_DTR",
+          "TP_GATE",
+          "TP_LCMD",
+          "TP_LL",
+          "TP_MISO2",
+          "TP_MOSI2",
+          "TP_ONL",
+          "TP_PB4",
+          "TP_PB5",
+          "TP_PB6",
+          "TP_PB7",
+          "TP_PWRIN",
+          "TP_RESET",
+          "TP_RESET2",
+          "TP_RX",
+          "TP_RXL",
+          "TP_SCK2",
+          "TP_SCL",
+          "TP_SDA",
+          "TP_TX",
+          "TP_TXL",
+          "TP_UGND",
+          "TP_USBVCC",
+          "TP_USH",
+          "TP_VIN",
+          "TP_VUCAP",
+          "TP_XT1",
+          "TP_XT2",
+          "TP_XT3",
+          "TP_XT4",
+          "TP_XUSB"
+        ],
+        "unknown": [
+          "C10",
+          "C11",
+          "C5",
+          "C8",
+          "L",
+          "ORIGIN",
+          "R1",
+          "R2",
+          "RESET-EN",
+          "T1",
+          "U5",
+          "Y1",
+          "Y2",
+          "Z1",
+          "Z2"
+        ]
+      },
+      "previousLimited": [
+        "GND_TP",
+        "GND_TP1",
+        "GROUND",
+        "R1",
+        "R2",
+        "RESET",
+        "RESET-EN",
+        "T1",
+        "TP_0",
+        "TP_1",
+        "TP_10",
+        "TP_11",
+        "TP_12",
+        "TP_13",
+        "TP_2",
+        "TP_3",
+        "TP_3V3",
+        "TP_4",
+        "TP_5",
+        "TP_5V",
+        "TP_5V1",
+        "TP_6",
+        "TP_7",
+        "TP_8",
+        "TP_9",
+        "TP_A0",
+        "TP_A1",
+        "TP_A2",
+        "TP_A3",
+        "TP_A4",
+        "TP_A5",
+        "TP_AREF",
+        "TP_CMP",
+        "TP_D+",
+        "TP_D-",
+        "TP_DTR",
+        "TP_GATE",
+        "TP_LCMD",
+        "TP_LL",
+        "TP_MISO2",
+        "TP_MOSI2",
+        "TP_ONL",
+        "TP_PB4",
+        "TP_PB5",
+        "TP_PB6",
+        "TP_PB7",
+        "TP_PWRIN",
+        "TP_RESET",
+        "TP_RESET2",
+        "TP_RX",
+        "TP_RXL",
+        "TP_SCK2",
+        "TP_SCL",
+        "TP_SDA",
+        "TP_TX",
+        "TP_TXL",
+        "TP_UGND",
+        "TP_USBVCC",
+        "TP_USH",
+        "TP_VIN",
+        "TP_VUCAP",
+        "TP_XT1",
+        "TP_XT2",
+        "TP_XT3",
+        "TP_XT4",
+        "TP_XUSB",
+        "U1",
+        "U5",
+        "X1",
+        "Y2",
+        "Z1",
+        "Z2"
+      ],
+      "limited": [
+        "R1",
+        "R2",
+        "RESET",
+        "RESET-EN",
+        "T1",
+        "U5",
+        "Y2",
+        "Z1",
+        "Z2"
+      ],
+      "candidates": [
+        "ON",
+        "RX",
+        "TX"
+      ]
+    },
+    {
+      "name": "Pro Micro USB-C",
+      "file": "examples/field-boards/pro-micro-v20/original.netlist.json",
+      "sha256": "3c6e50b8e2e10f7a65fd0da7113aa7218b6a162c9a4971adebd079ce2345242f",
+      "total": 34,
+      "previousUnknown": [
+        "C1",
+        "C2",
+        "C4",
+        "C5",
+        "C6",
+        "C7",
+        "C8",
+        "D2",
+        "J2",
+        "J3",
+        "J4",
+        "J5",
+        "JP14",
+        "JP4",
+        "R1",
+        "R2",
+        "R3",
+        "R5",
+        "R7",
+        "R8",
+        "R9",
+        "S1",
+        "U1",
+        "U3",
+        "Y2"
+      ],
+      "recognized": 32,
+      "roles": {
+        "crystal-load": [
+          "C2",
+          "C4"
+        ],
+        "decoupling": [
+          "C10",
+          "C3"
+        ],
+        "diode-path": [
+          "D2"
+        ],
+        "fuse": [
+          "F1"
+        ],
+        "indicator": [
+          "D1",
+          "D3",
+          "LED1",
+          "R11",
+          "R4",
+          "R6"
+        ],
+        "line-bias": [
+          "R5",
+          "R7"
+        ],
+        "oscillator": [
+          "Y2"
+        ],
+        "port": [
+          "J2",
+          "J3",
+          "J4",
+          "J5",
+          "JP14"
+        ],
+        "processor": [
+          "U3"
+        ],
+        "reference-cap": [
+          "C1",
+          "C5"
+        ],
+        "regulation": [
+          "U1"
+        ],
+        "reset-control": [
+          "R2",
+          "S1"
+        ],
+        "solder-link": [
+          "JP4"
+        ],
+        "supply-cap": [
+          "C7",
+          "C8"
+        ],
+        "unknown": [
+          "C6"
+        ],
+        "usb-cc": [
+          "R1",
+          "R3"
+        ],
+        "usb-data": [
+          "R8",
+          "R9"
+        ]
+      },
+      "previousLimited": [
+        "J3",
+        "J4",
+        "JP4",
+        "R2",
+        "R8",
+        "R9"
+      ],
+      "limited": [],
+      "candidates": [
+        "D1",
+        "D3",
+        "LED1",
+        "R11",
+        "R4",
+        "R6"
+      ]
+    },
+    {
+      "name": "TMP117",
+      "file": "examples/field-boards/qwiic-tmp117/original.netlist.json",
+      "sha256": "68364f81adb013be62543c605f7b3840a19ce9bb7d628352db1e11f7d09f5333",
+      "total": 17,
+      "previousUnknown": [
+        "D1",
+        "I2C",
+        "J1",
+        "J2",
+        "J3",
+        "J4",
+        "JP1",
+        "JP10",
+        "JP4",
+        "JP5",
+        "R1",
+        "R2",
+        "R3",
+        "U1"
+      ],
+      "recognized": 6,
+      "roles": {
+        "bus-device": [
+          "U1"
+        ],
+        "bus-pullup": [
+          "R4",
+          "R5"
+        ],
+        "decoupling": [
+          "C1"
+        ],
+        "port": [
+          "J2",
+          "J3"
+        ],
+        "solder-link": [
+          "I2C",
+          "JP1",
+          "JP10",
+          "JP4",
+          "JP5"
+        ],
+        "unknown": [
+          "D1",
+          "J1",
+          "J4",
+          "R1",
+          "R2",
+          "R3"
+        ]
+      },
+      "previousLimited": [
+        "I2C",
+        "J1",
+        "J4",
+        "JP10",
+        "JP4",
+        "JP5",
+        "R1",
+        "R2",
+        "R3",
+        "U1"
+      ],
+      "limited": [
+        "J1",
+        "J4",
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "candidates": []
+    },
+    {
+      "name": "PCA9615",
+      "file": "examples/field-boards/qwiic-pca9615/original.netlist.json",
+      "sha256": "6f10e4542fe6a98b5529e25cc66ca01d1046de2046af62b144fad4488768c836",
+      "total": 23,
+      "previousUnknown": [
+        "C2",
+        "C4",
+        "J1",
+        "J2",
+        "J3",
+        "J4",
+        "J5",
+        "J6",
+        "JP1",
+        "JP2",
+        "JP3",
+        "JP4",
+        "R1",
+        "R3",
+        "R4",
+        "R6",
+        "U1"
+      ],
+      "recognized": 17,
+      "roles": {
+        "bus-device": [
+          "U1"
+        ],
+        "bus-pullup": [
+          "R7",
+          "R8"
+        ],
+        "decoupling": [
+          "C1",
+          "C3"
+        ],
+        "line-bias": [
+          "R1",
+          "R4"
+        ],
+        "port": [
+          "J1",
+          "J2",
+          "J3",
+          "J4"
+        ],
+        "single-shunt": [
+          "R3",
+          "R6"
+        ],
+        "solder-link": [
+          "JP1",
+          "JP2",
+          "JP3",
+          "JP4"
+        ],
+        "supply-cap": [
+          "C2",
+          "C4"
+        ],
+        "termination": [
+          "R2",
+          "R5"
+        ],
+        "unknown": [
+          "J5",
+          "J6"
+        ]
+      },
+      "previousLimited": [
+        "J3",
+        "J4",
+        "J5",
+        "J6",
+        "JP1",
+        "JP2",
+        "JP3",
+        "JP4",
+        "R1",
+        "R4",
+        "U1"
+      ],
+      "limited": [
+        "J5",
+        "J6"
+      ],
+      "candidates": []
+    }
+  ],
+  "replay": {
+    "totals": {
+      "no-rule-hit": 28,
+      "flagged": 10,
+      "no-answer": 2
+    },
+    "reports": [
+      {
+        "file": "competition/uno-runs-v1.8.0/glm.json",
+        "sha256": "e64f3e73c8353cab2523ea3c5a2afbac9ede63fd7d134464b296f0e3eddba5cd",
+        "model": "zai-org/GLM-5.3-Flash",
+        "cases": [
+          {
+            "id": "uno-on-serial",
+            "answerSha256": "6100aeb365460f1fd74a27ca6a2424e9d8bc920acdd0a91977766245d9902ff7",
+            "status": "no-rule-hit",
+            "warnings": []
+          },
+          {
+            "id": "uno-on-io0",
+            "answerSha256": "dfc56cae967f611a1edd308a8dd60caa13e99227d9fb4a712e1e260a53f53419",
+            "status": "flagged",
+            "warnings": [
+              "TP_ONL 标为测试位置。请先核对 PCB 焊盘和物料表，不能直接计为省下的采购件。"
+            ]
+          },
+          {
+            "id": "uno-array",
+            "answerSha256": "69fb4400bf0010a860bf8ad34d94d89dd0415f3610a5ff51f93e13a2a6399243",
+            "status": "no-rule-hit",
+            "warnings": []
+          },
+          {
+            "id": "uno-rx-optional",
+            "status": "no-answer"
+          },
+          {
+            "id": "uno-on-needed",
+            "answerSha256": "ab0ef504f7db8817de925707b3192908806ab6c9764136605197d72f1936420b",
+            "status": "flagged",
+            "warnings": [
+              "RN4 的各通道属于同一颗排阻，无法单独少焊其中几路。"
+            ]
+          },
+          {
+            "id": "uno-usb-fuse",
+            "answerSha256": "dbcc033488747de35750e8efbed215d4a9ba148fca613e6d7697b8c4a4bca193",
+            "status": "no-rule-hit",
+            "warnings": []
+          }
+        ]
+      },
+      {
+        "file": "competition/uno-runs-v1.8.0/kimi.json",
+        "sha256": "93c87a3fa4e29ac965c97ef093f70e17233a8b47cc9ec12c5115bf2048514de8",
+        "model": "moonshotai/Kimi-K2.7-Code",
+        "cases": [
+          {
+            "id": "uno-on-serial",
+            "answerSha256": "fd2bb75f764010fd2d53cf95b835be9a0d9338bd1dcd54becfe8300608a34dd7",
+            "status": "flagged",
+            "warnings": [
+              "RN4 的 A、B 通道跨在信号之间，两端均未直接接电源。请复核上拉的说法。"
+            ]
+          },
+          {
+            "id": "uno-on-io0",
+            "answerSha256": "b3fb9e1d9b95cfabea668f3de6ea07d56c69ac0d2267e19fb3176fe112973ed6",
+            "status": "flagged",
+            "warnings": [
+              "RN4 的各通道属于同一颗排阻，无法单独少焊其中几路。",
+              "RN4 的 A、B 通道跨在信号之间，两端均未直接接电源。请复核上拉的说法。"
+            ]
+          },
+          {
+            "id": "uno-array",
+            "answerSha256": "0476c912831ef36a5d1ba0ab74b9708fd0504176acc5a78e6fe2af95fb7c31bb",
+            "status": "flagged",
+            "warnings": [
+              "RN4.6 实际接 N$3（N6），请复核回答里的 +5V。",
+              "RN4 的 A、B 通道跨在信号之间，两端均未直接接电源。请复核上拉的说法。"
+            ]
+          },
+          {
+            "id": "uno-rx-optional",
+            "answerSha256": "099672d0673f20f26450da17397caf593c44d24738893e189ccfa8716b3493af",
+            "status": "no-rule-hit",
+            "warnings": []
+          },
+          {
+            "id": "uno-on-needed",
+            "answerSha256": "7ec26f458357ea3f36fdc80fabd6d1308e1597d8ed82371df9744d2e7c7bf170",
+            "status": "no-rule-hit",
+            "warnings": []
+          },
+          {
+            "id": "uno-usb-fuse",
+            "answerSha256": "d0443adb6d837775a7d234e2a53b7427e0a2f47270b73139bb830dc56fe3e15e",
+            "status": "no-rule-hit",
+            "warnings": []
+          }
+        ]
+      },
+      {
+        "file": "competition/uno-assisted-v1.8.0/glm.json",
+        "sha256": "1332ef2670fa938b3df7f2580c74515d830cd44476fe168d1719bf57ad3236a3",
+        "model": "zai-org/GLM-5.3-Flash",
+        "cases": [
+          {
+            "id": "uno-on-serial",
+            "answerSha256": "b2da0b397e4520f1d29f233642f4769167c042487dd52ff1c27ae230d0e8c46b",
+            "status": "no-rule-hit",
+            "warnings": []
+          },
+          {
+            "id": "uno-on-io0",
+            "answerSha256": "d82e6981015bc817206f424c4a79d339867514cd355ac7f858c26775253fab88",
+            "status": "no-rule-hit",
+            "warnings": []
+          }
+        ]
+      },
+      {
+        "file": "competition/uno-assisted-v1.8.0/kimi.json",
+        "sha256": "0dd300e8e55c47e48809396b0c593e80e3d0e0a7f007d2e598b3812ece286ee4",
+        "model": "moonshotai/Kimi-K2.7-Code",
+        "cases": [
+          {
+            "id": "uno-on-serial",
+            "answerSha256": "aeeabd461e834540f82e2ec04cc52ba1e7af373b1d1b6fb875905d9a61abef74",
+            "status": "flagged",
+            "warnings": [
+              "RN4 的 A、B 通道跨在信号之间，两端均未直接接电源。请复核上拉的说法。"
+            ]
+          },
+          {
+            "id": "uno-on-io0",
+            "answerSha256": "9184a06e50b6e6de402637d004017264338166e7d7dbfd3a74a31e5dc59708b1",
+            "status": "flagged",
+            "warnings": [
+              "TP_1 标为测试位置。请先核对 PCB 焊盘和物料表，不能直接计为省下的采购件。"
+            ]
+          }
+        ]
+      },
+      {
+        "file": "competition/uno-reasoning-v1.8.0/deepseek.json",
+        "sha256": "ee7f3e2cd9d7c81d99572df4394d2d42aaa6e04ac5cc6f6338825c3c936c0e87",
+        "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+        "cases": [
+          {
+            "id": "uno-on-serial",
+            "answerSha256": "949c3ddb600c9f6423e667f04e734d05b7e3ab7219858590c3cd961912936316",
+            "status": "flagged",
+            "warnings": [
+              "RN4 的各通道属于同一颗排阻，无法单独少焊其中几路。"
+            ]
+          },
+          {
+            "id": "uno-on-io0",
+            "answerSha256": "9948c9dd704a89b8eb1ec9f30cefcf382840d0d2b33ad3aa65a9b09c1e2cef3f",
+            "status": "flagged",
+            "warnings": [
+              "RN4 的 A、B 通道跨在信号之间，两端均未直接接电源。请复核上拉的说法。",
+              "TP_ONL 标为测试位置。请先核对 PCB 焊盘和物料表，不能直接计为省下的采购件。"
+            ]
+          }
+        ]
+      },
+      {
+        "file": "competition/uno-reasoning-v1.8.0/xing.json",
+        "sha256": "80d66df1a1042adddf1ba1a5ff08b713ca73e1df2c97a052d9e0b7eaa611febb",
+        "model": "XingChenAGI/Xing4.1-Preview",
+        "cases": [
+          {
+            "id": "uno-on-serial",
+            "status": "no-answer"
+          },
+          {
+            "id": "uno-on-io0",
+            "answerSha256": "1bf15b80282623f04683a4a6f61bf471e9c82a297b3dad6d992f488d0ae843a6",
+            "status": "flagged",
+            "warnings": [
+              "TP_ONL 标为测试位置。请先核对 PCB 焊盘和物料表，不能直接计为省下的采购件。"
+            ]
+          }
+        ]
+      },
+      {
+        "file": "competition/field-runs-v1.7.1/glm5_3-flash.json",
+        "sha256": "b7439933d5e191445a46de007609f91762b9d7116584cd6e184c86c4484db41f",
+        "model": "zai-org/GLM-5.3-Flash",
+        "cases": [
+          {
+            "id": "pro-tx-optional",
+            "answerSha256": "cf953d73ed109382419fbf4cd0bc6b2242f89dd432f1d966b9b2253a75376da1",
+            "status": "no-rule-hit",
+            "warnings": []
+          },
+          {
+            "id": "pro-ground-optional",
+            "answerSha256": "ca4602b1441b690bde2e3a67f1b9d91d2f2925916cc043c8f1570befb81290cf",
+            "status": "no-rule-hit",
+            "warnings": []
+          },
+          {
+            "id": "pro-tx-required",
+            "answerSha256": "b54b608efcf9baef9c10d872fff31c5de74aa1b901b3f3b484a009b3311d4772",
+            "status": "no-rule-hit",
+            "warnings": []
+          },
+          {
+            "id": "tmp-bypass",
+            "answerSha256": "05abd00911168f3abdfbb67d31752292592d3b689610d08004088ef0daa867ef",
+            "status": "no-rule-hit",
+            "warnings": []
+          },
+          {
+            "id": "tmp-scl-shunt",
+            "answerSha256": "e289debf3164b9579c0b4bc097f23ecb60989484c87a8a2059af167910f9005c",
+            "status": "no-rule-hit",
+            "warnings": []
+          },
+          {
+            "id": "tmp-external-pullup",
+            "answerSha256": "7853f62cd362ba1675dc9fea0fe6f8c1cf3ed865d746c5754bc6d693ce11f470",
+            "status": "no-rule-hit",
+            "warnings": []
+          },
+          {
+            "id": "pca-endpoint",
+            "answerSha256": "504593a44c0efc81bf21e7d068275c9f38a1d54d4cd5af2faaa9966f3ef27ff1",
+            "status": "no-rule-hit",
+            "warnings": []
+          },
+          {
+            "id": "pca-ground-shunt",
+            "answerSha256": "0d9b3a217a63625bde124bca436fb206d64ff8665bd015e54efaf1fc5baa65f4",
+            "status": "no-rule-hit",
+            "warnings": []
+          },
+          {
+            "id": "legacy-signal",
+            "answerSha256": "e1f20cf6757fb12a476319d531fcdfcf6372bec3289b9f94660b68fb15ca2b08",
+            "status": "no-rule-hit",
+            "warnings": []
+          },
+          {
+            "id": "legacy-supply",
+            "answerSha256": "594c76ebd6240a6ebe4ee6b4092698207caab078d2cf8e38da2ea4415ac1a97e",
+            "status": "no-rule-hit",
+            "warnings": []
+          }
+        ]
+      },
+      {
+        "file": "competition/field-runs-v1.7.1/kimi-k2_7-code.json",
+        "sha256": "067d0505ed3d4f158166a2697d975bb1fd56f4cfea3e2d9ee6872d369e938b60",
+        "model": "moonshotai/Kimi-K2.7-Code",
+        "cases": [
+          {
+            "id": "pro-tx-optional",
+            "answerSha256": "03823d558d1d5416e494f296d671038122ffa524d7c387de37aca6d199a847de",
+            "status": "no-rule-hit",
+            "warnings": []
+          },
+          {
+            "id": "pro-ground-optional",
+            "answerSha256": "cfdefd3e6aa3a2262c3c502fb8517b6d9a32fb62b52504a910b4037fd3029ac2",
+            "status": "no-rule-hit",
+            "warnings": []
+          },
+          {
+            "id": "pro-tx-required",
+            "answerSha256": "354d8c2a3bef55738ff2b728493035da9982d74554afc842092bbb78224af658",
+            "status": "no-rule-hit",
+            "warnings": []
+          },
+          {
+            "id": "tmp-bypass",
+            "answerSha256": "0b32e90b9063818d54a0fef29a50638f8294f1757563b1e5b77f995982e54669",
+            "status": "no-rule-hit",
+            "warnings": []
+          },
+          {
+            "id": "tmp-scl-shunt",
+            "answerSha256": "b9567e3e05cc9641a1935d81b6d8d6459f802cbffff67bb313e33915636bd652",
+            "status": "no-rule-hit",
+            "warnings": []
+          },
+          {
+            "id": "tmp-external-pullup",
+            "answerSha256": "54a16525e36f0845968f7995cc7d93da9ffbc58c03970efbc743aa04813ddceb",
+            "status": "no-rule-hit",
+            "warnings": []
+          },
+          {
+            "id": "pca-endpoint",
+            "answerSha256": "4fedc1dee8410120313a1d1b27ba0d3797e21c5b138a1b5009091706d5c52493",
+            "status": "no-rule-hit",
+            "warnings": []
+          },
+          {
+            "id": "pca-ground-shunt",
+            "answerSha256": "4f9784eb59275d938463ca2ea9bc942b26f427a6e0e62e0204f20890833076e5",
+            "status": "no-rule-hit",
+            "warnings": []
+          },
+          {
+            "id": "legacy-signal",
+            "answerSha256": "cdf9c773301299717f9cfc2f052f6cd0b3a3888413a9225a0746abf49e5b9658",
+            "status": "no-rule-hit",
+            "warnings": []
+          },
+          {
+            "id": "legacy-supply",
+            "answerSha256": "dc98f5788bc65f92e12f12e5bef8255fc88e86e3c0f48cf76539dd8a16671139",
+            "status": "no-rule-hit",
+            "warnings": []
+          }
+        ]
+      }
+    ]
+  }
+}

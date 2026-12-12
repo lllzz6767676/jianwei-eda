@@ -1,9 +1,18 @@
-import { assemblyVerdict, canOmit, readIntent, type AssemblyIntent, type AssemblyPlan } from './assembly';
+import { assemblyVerdict, canOmit, readIntent, reviewOnly, type AssemblyIntent, type AssemblyPlan } from './assembly';
 
 function node<K extends keyof HTMLElementTagNameMap>(tag: K, text?: string) {
   const el = document.createElement(tag);
   if (text) el.textContent = text;
   return el;
+}
+
+export function designWarning(parent: HTMLElement, plan?: AssemblyPlan) {
+  if (!plan?.designIssue) return;
+  const warning = node('aside');
+  warning.className = 'design-warning';
+  warning.setAttribute('role','note');
+  warning.append(node('strong','手册限制 · 先核对接法'),node('span',plan.designIssue));
+  parent.append(warning);
 }
 
 export function assemblyWidget(plan: AssemblyPlan, previous: AssemblyIntent | undefined, change: (intent: AssemblyIntent) => void,
@@ -44,7 +53,7 @@ export function assemblyWidget(plan: AssemblyPlan, previous: AssemblyIntent | un
     option.append(input, document.createTextNode(label)); checks.append(option);
   }
   const flag = node('button');
-  if (plan.role === 'unknown') {
+  if (reviewOnly(plan)) {
     flag.type = 'button'; flag.dataset.goal = 'review'; flag.className = 'assembly-flag';
     flag.addEventListener('click', () => update(readIntent({ goal: intent.goal === 'review' ? 'undecided' : 'review' })));
     block.append(flag);
@@ -57,7 +66,7 @@ export function assemblyWidget(plan: AssemblyPlan, previous: AssemblyIntent | un
   details.append(node('summary', '查看接线和少焊的后果'), pins, node('p', plan.loss));
   if (plan.short) details.append(node('p', plan.short));
   details.append(node('p', plan.verify)); block.append(details);
-  if (edit) {
+  if (edit && plan.role !== 'test-point' && plan.role !== 'solder-link') {
     const actions = node('div');
     actions.className = 'assembly-remove';
     const add = (label: string, scope: 'part' | 'feature') => {
@@ -87,8 +96,8 @@ export function assemblyWidget(plan: AssemblyPlan, previous: AssemblyIntent | un
   function display() {
     const verdict = assemblyVerdict(plan, intent);
     status.textContent = verdict.status; status.dataset.status = verdict.status;
-    reason.hidden = plan.role === 'unknown' && intent.goal !== 'review';
-    reason.textContent = plan.role === 'unknown' && intent.goal === 'review'
+    reason.hidden = (plan.role === 'unknown' && intent.goal !== 'review') || verdict.reason===plan.designIssue;
+    reason.textContent = reviewOnly(plan) && intent.goal === 'review'
       ? '已将 ' + plan.parts[0].ref + ' 列入本图的待确认清单。' : verdict.reason;
     flag.textContent = intent.goal === 'review' ? '移出待确认清单' : '列入待确认清单';
     flag.setAttribute('aria-pressed', String(intent.goal === 'review'));

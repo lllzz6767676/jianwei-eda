@@ -374,7 +374,7 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement) {
     const isBoard = target === 'board';
     const getSummary = !isBoard && needsSummary && ctx.scope === 'component';
     function showSummary(reply: Reply, segment:AnalysisContext) {
-      if (!getSummary || reply.error || reply.warnings?.length || reply.groundStatus !== 'linked') return;
+      if (!getSummary || reply.error || reply.groundStatus !== 'linked' || assemblyReading(segment,reply).warnings.length) return;
       const summary = groundedCardSummary(reply.cardSummary,segment,reply.citations);
       if (summary) { short = {summary,model:reply.model}; paintReading(); }
     }
@@ -431,6 +431,7 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement) {
     }
     if (segments.length === 1 && replies.length === 2) {
       const common = ctx.nets.filter(n => replies.every(r => r.reply.citations.includes(n.id)));
+      const flagged = replies.filter(r => assemblyReading(r.ctx,r.reply).warnings.length).length;
       if (withText.length < replies.length) {
         status.textContent = '两款模型中，' + withText.length + ' 款返回了可读原文。缺少原文的模型未计入对照。';
       } else if (replies.some(r=>r.reply.deviceReview)) {
@@ -443,6 +444,8 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement) {
         const passed = replies.filter(r => assemblyReading(ctx, r.reply).status === 'verified').length;
         status.textContent = '两款模型中，' + passed + ' 款的支路判断通过当前接线核对。' +
           (common.length ? '共同引用 ' + common.map(n => n.id).join('、') + '。' : '');
+      } else if (flagged) {
+        status.textContent = '两份回答中有 ' + flagged + ' 份未通过复核。已收起有疑问的原文，请按实际接线核对。';
       } else status.textContent = common.length ? '两份回答共同引用 ' + common.map(n => n.id).join('、') + '。可展开接线核对各自的结论。' :
         '两份回答引用了不同的网络，可展开接线逐项核对。';
     } else status.textContent = '已收到 ' + withText.length + '/' + jobs.length + ' 份模型回答 · ' + ctx.target;

@@ -4,8 +4,9 @@ import { calculateFor } from './calculations';
 import { handbookFor } from './handbook';
 import { shuntConnections } from './passive-evidence';
 import { arrayCircuit, arrayObservations } from './resistor-arrays';
+import { mountingRule, type MountingRole, type MountingRule } from './mounting';
 
-export type AssemblyRole = 'indicator' | 'resistor-array' | 'reset-button' | 'pullup' | 'bus-pullup' | 'termination' | 'decoupling' | 'timing' | 'fuse' | 'protection' | 'unknown';
+export type AssemblyRole = MountingRole | 'indicator' | 'resistor-array' | 'reset-button' | 'pullup' | 'bus-pullup' | 'termination' | 'decoupling' | 'timing' | 'fuse' | 'protection' | 'unknown';
 export interface AssemblyPlan {
   role: AssemblyRole;
   key: string;
@@ -20,6 +21,8 @@ export interface AssemblyPlan {
   verify: string;
   designIssue?: string;
   omissionReview?: string;
+  advice?: string;
+  summary?: MountingRule['summary'];
 }
 export interface AssemblyIntent {
   goal: 'undecided' | 'keep' | 'omit' | 'review';
@@ -34,7 +37,7 @@ export interface SavedAssembly extends AssemblyIntent {
   wiring?: string;
   partId: string;
 }
-export interface AssemblyVerdict { status: '应保留' | '省装候选' | '待确认'; reason: string }
+export interface AssemblyVerdict { status: '应保留' | '建议保留' | '省装候选' | '待确认'; reason: string }
 
 export function readIntent(value?: Partial<AssemblyIntent> | null): AssemblyIntent {
   const goal = value?.goal === 'keep' || value?.goal === 'omit' || value?.goal === 'review' ? value.goal : 'undecided';
@@ -153,6 +156,13 @@ export function assemblyPlan(index: CircuitIndex, part: Component, explanation?:
       }
     }
   }
+  const reading = explanation ?? explainComponent(index,part);
+  const classify = (): AssemblyPlan | undefined => {
+    const rule = mountingRule(index, part, reading, pins);
+    if (!rule) return;
+    const plan = finish(rule.role, [part], rule.feature, rule.evidence, rule.loss, rule.verify, rule.short);
+    return {...plan, advice:rule.advice, summary:rule.summary};
+  };
   if (pins.length === 2 && pins[0].net.id !== pins[1].net.id) {
     if (type === 'fuse') return finish('fuse', [part], '保留 ' + netName(pins[0].net) + ' 与 ' + netName(pins[1].net) + ' 之间的过流保护通路',
       ownLinks(), '焊盘留空会切断经过 ' + part.ref + ' 的这条通路。其他并行供电情况需要另行核对。',
@@ -188,13 +198,14 @@ export function assemblyPlan(index: CircuitIndex, part: Component, explanation?:
           '确认整机在同一条线上有接到相同电压的替代上拉，并在不装本电阻时以实际速率和负载复测电平、上升时间。', '短接电阻会取消限流，芯片拉低这根线时可能产生过大电流。');
       }
       const shunt = shuntConnections(index, part);
-      if (shunt?.kind === 'differential-to-ground') return finish('unknown', [part], part.ref + ' 接在 ' + netName(shunt.signal.net) + ' 和地之间',
+      if (shunt?.kind === 'differential-to-ground') return finish('single-shunt', [part], part.ref + ' 接在 ' + netName(shunt.signal.net) + ' 和地之间',
         [link(index, shunt.signal.net, [shunt.signal.endpoint, shunt.chipSignal]), link(index, shunt.ground.net, [shunt.ground.endpoint]),
           link(index, shunt.other.net, [shunt.other.endpoint])],
         '留空会去掉这一侧的对地负载。另一根线 ' + netName(shunt.other.net) + ' 没连到这颗电阻。',
         '核对它是单边偏置，还是本应跨在两根线之间的终端电阻。确认电缆两端的接法后再定装配。', '短接会把这一根差分信号线直接接地。');
       const a = netName(pins[0].net), b = netName(pins[1].net);
-      const reading = explanation ?? explainComponent(index,part);
+      const identified = classify();
+      if (identified) return identified;
       if (reading.feature && reading.loss && reading.verify) return finish('unknown',[part],reading.feature,reading.evidence,reading.loss,reading.verify,
         '短接会绕过 ' + part.ref + '，将 ' + a + ' 和 ' + b + ' 直接相连。',{labels:[a,part.ref,b]});
       const review = reviewConnections(index, part, pins);
@@ -202,19 +213,25 @@ export function assemblyPlan(index: CircuitIndex, part: Component, explanation?:
         '跨接焊盘会把 ' + a + ' 与 ' + b + ' 直接相连，绕过 ' + part.ref + '。', { labels: [a, part.ref, b] });
     }
   }
-  const reading = explanation ?? explainComponent(index,part);
+  const identified = classify();
+  if (identified) return identified;
   if (reading.feature && reading.loss && reading.verify)
     return finish('unknown', [part], reading.feature, reading.evidence, reading.loss, reading.verify);
   const review = reviewConnections(index, part, pins);
   return finish('unknown', [part], part.ref + ' 的装配用途', ownLinks(), review.loss || review.connected, review.check);
 }
 
+export function reviewOnly(plan: AssemblyPlan) {
+  return plan.role === 'unknown' || plan.role === 'test-point' || plan.role === 'solder-link' || plan.role === 'single-shunt';
+}
+
 export function assemblyVerdict(plan: AssemblyPlan, incoming?: Partial<AssemblyIntent>): AssemblyVerdict {
   const intent = readIntent(incoming);
-  if (plan.role === 'unknown') return { status: '待确认', reason: plan.verify };
+  if (reviewOnly(plan)) return { status: '待确认', reason: plan.verify };
+  if (plan.designIssue && intent.goal !== 'omit') return {status:'待确认',reason:plan.designIssue};
+  if (intent.goal === 'undecided' && plan.advice) return {status:'建议保留',reason:plan.advice};
   if (intent.goal === 'undecided' || intent.goal === 'review') return { status: '待确认', reason: '先选这次装板是否需要「' + plan.feature + '」。' };
   const refs = plan.parts.map(p => p.ref).join('、');
-  if (intent.goal === 'keep' && plan.designIssue) return {status:'待确认',reason:plan.designIssue};
   if (intent.goal === 'keep') return { status: '应保留', reason: '你要保留这项功能。按当前接线，应装上 ' + refs + '。' };
   if (plan.omissionReview) return {status:'待确认', reason:plan.omissionReview};
   if (!canOmit(plan)) return { status: '待确认', reason: plan.loss + plan.verify };
@@ -233,7 +250,7 @@ export function assemblyVerdict(plan: AssemblyPlan, incoming?: Partial<AssemblyI
 
 export function savedAssembly(plan: AssemblyPlan, partId: string, intent: Partial<AssemblyIntent>): SavedAssembly | undefined {
   const normalized = readIntent(intent);
-  if (normalized.goal === 'undecided' || (plan.role === 'unknown') !== (normalized.goal === 'review') || !plan.parts.some(p => p.id === partId)) return;
+  if (normalized.goal === 'undecided' || reviewOnly(plan) !== (normalized.goal === 'review') || !plan.parts.some(p => p.id === partId)) return;
   if (!canOmit(plan)) { normalized.noDebug = false; normalized.noAcceptance = false; }
   if (plan.role === 'bus-pullup') { normalized.noDebug = false; normalized.noAcceptance = false; }
   else { delete normalized.externalPullup; delete normalized.busMeasured; }
@@ -241,13 +258,13 @@ export function savedAssembly(plan: AssemblyPlan, partId: string, intent: Partia
 }
 
 export function canOmit(plan: AssemblyPlan): boolean {
-  return plan.role === 'indicator' || plan.role === 'reset-button' || plan.role === 'bus-pullup';
+  return !plan.omissionReview && (plan.role === 'indicator' || plan.role === 'reset-button' || plan.role === 'bus-pullup');
 }
 
 export function validAssembly(plan: AssemblyPlan, candidate: unknown): SavedAssembly | undefined {
   if (!candidate || typeof candidate !== 'object') return;
   const item = candidate as Partial<SavedAssembly>;
-  if (item.key === plan.key && item.signature === plan.signature && (item.wiring === undefined || item.wiring === plan.wiring) && typeof item.partId === 'string') {
+  if (item.key === plan.key && item.signature === plan.signature && item.wiring === plan.wiring && typeof item.partId === 'string') {
     return savedAssembly(plan, item.partId, item);
   }
 }

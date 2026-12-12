@@ -12,7 +12,7 @@ const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const sourcePath = 'upstream/Hardware/ProPrj_stm32_2025-12-13.epro';
 
 async function check({ eda, packagePath, sha256, out, featureRemoval = false }) {
-  const phases = featureRemoval ? ['delete-feature'] : ['inspect', 'rewire', 'delete', 'export'];
+  const phases = featureRemoval ? ['delete-feature'] : ['inspect', 'export-original', 'rewire', 'delete', 'export'];
   const bytes = await fs.readFile(packagePath);
   const packageSha256 = hash(bytes);
   if (sha256 && packageSha256 !== sha256.toLowerCase()) throw new Error('扩展内容与冻结的 SHA-256 不一致');
@@ -70,6 +70,8 @@ async function check({ eda, packagePath, sha256, out, featureRemoval = false }) 
   let result;
   try {
     const fixture = await invoke(importProgram, 75000);
+    const [major, minor] = manifest.version.split('.').map(Number);
+    fixture.checkRemovalNotice = major > 1 || major === 1 && minor >= 9;
     const files = await fs.readdir(projectFolder, { recursive: true });
     assert(files.some(file => file.endsWith('.eprj3')), '指定隔离目录未发现导入的 EDA 文件夹工程');
     result = {
@@ -142,9 +144,16 @@ async function check({ eda, packagePath, sha256, out, featureRemoval = false }) 
         result.steps[phase] = findings;
         if (exported) {
           assert(exported.html.includes('<svg') || exported.html.includes('\\u003csvg'), '未从原生图页导出 SVG');
-          const html = path.join(stage, 'offline-export.html');
+          const initial = phase === 'export-original';
+          const html = path.join(stage, initial ? 'original-export.html' : 'offline-export.html');
+          const data = exported.html.match(/<script type="application\/json" id="project-data">([\s\S]*?)<\/script>/);
+          assert(data, '缺少导出图页的结构化数据');
+          const parts = JSON.parse(data[1]).schematics.flatMap(s=>s.components);
+          assert.equal(parts.some(p=>p.ref==='R14'),initial,'导出文件中的 R14 与当前图页不同步');
+          assert.equal(parts.length,initial?36:35,'导出文件中器件数量不符合预期');
           await fs.writeFile(html, exported.html, { flag: 'wx' });
-          result.exported = { file: path.relative(root, html), size: Buffer.byteLength(exported.html), sha256: hash(exported.html) };
+          result[initial?'original':'exported'] = { file: path.relative(root, html), componentCount:parts.length,
+            size: Buffer.byteLength(exported.html), sha256: hash(exported.html) };
         }
       } catch (error) {
         result.steps[phase] = { error: error.message };

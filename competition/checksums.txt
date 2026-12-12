@@ -75,3 +75,11 @@ c8ff75156a049bf420d48ab7157700565418ad70f3f1212d303504e504f647a8  build/dist/v1.
 1daa3ff4a11e82ab5f3ecb9917a2c147a4cf3b7253daecdb6dd289f318084f9c  build/dist/schematic-reader_v1.8.8.eext
 33c94b58c766f6aff4ece73916bfdf6d429f0b289bb75e4e2e172dd770904f26  build/dist/v1.8.8/jianwei-assembly-demo.html
 39bfc93e8fbac2826ebfad1feedae2381f939fecb768c4fff400e8884c2fd39b  build/dist/v1.8.8/jianwei-uno-demo.html
+c1643eeafc3c8335e8b4accd4b3c8ae6807dd7de30549f63bb89717f600dfb71  build/dist/schematic-reader_v1.9.0.eext
+aed1ba762808825c7478a604e7c6b765d0fa0b0f869be41ee7e1171318a17ee1  build/dist/v1.9.0/jianwei-assembly-demo.html
+723c0936af3d0daa70d7f436c2863274b31704cb644ef30913f2f436ec0ef581  build/dist/v1.9.0/jianwei-uno-demo.html
+967283e59263ad631db9fb8b444ea7c797098c0bf5867bde94d3d6d295a64cbe  build/dist/v1.9.0/jianwei-handbook-demo.html
+e77212b5eb667da1a03274d2b17d5e45fe276252191c66c2842a4ae950303bf7  competition/reliability-v1.9.0.json
+777135a9712b5f0b3a7e2eaf98cb6f9df722f570a1a24287bbfb3e74c181daaf  competition/native-stm32-v1.9.0.json
+3f5d51253c9b914594721d56a34c161ac05299d46656b4165ebe58b314af7f0c  competition/native-feature-removal-v1.9.0.json
+b7275cfaeb40934e254f50ba8fb8ec8a7c25ed700d508472ec46a98faa980a43  competition/native-uno-v1.9.0.json

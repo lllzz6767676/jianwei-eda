@@ -5,6 +5,7 @@ import { citeShunt, shuntAnchor, shuntConnections, shuntIssues, validShunt, type
 import { arrayCircuit, arrayContextNets, arrayObservations } from './resistor-arrays';
 import { groundedCardSummary } from './card-summary';
 import { translatorTextIssues } from './translator-reference';
+import { wiringConflicts } from './wiring-review';
 
 export type AnalysisScope = 'component' | 'net' | 'board';
 interface SeriesPair {
@@ -221,7 +222,7 @@ export function analysisQuery(ctx: AnalysisContext, question: string): string {
 
 export function reviewAnalysis(ctx: AnalysisContext, answer: string, citations: string[]): string[] {
   const warnings = ctx.shunt ? shuntIssues(ctx.shunt, answer) : [];
-  warnings.push(...translatorTextIssues(ctx,answer));
+  warnings.push(...translatorTextIssues(ctx,answer),...wiringConflicts(ctx,answer));
   if (!citations.length || citations.some(id => !ctx.nets.some(n => n.id === id))) warnings.push('网络引用缺失或超出本次网表范围。');
   const clauses = answer.split(/[。！？；;\n]/);
   if (ctx.components.some(c=>/保险丝|熔断器|\bfuse\b|\bPPTC\b/i.test(c)) &&
@@ -282,7 +283,8 @@ export function readAnalysis(text: string, context: AnalysisContext, wantCardSum
       /<\/?(?:think|thinking)\b/i.test(data.answer)) throw new Error('模型返回的结论或引用格式有误。');
   const citations = [...new Set<string>(data.citations)];
   const valid = citations.length > 0 && citations.every(id => context.nets.some(net => net.id === id));
-  const cardSummary = wantCardSummary && valid && groundedCardSummary(data.cardSummary,context,citations);
+  const cardSummary = wantCardSummary && valid && !wiringConflicts(context,data.answer).length &&
+    groundedCardSummary(data.cardSummary,context,citations);
   return { answer: data.answer.trim(), citations, groundStatus: valid ? 'linked' : 'unverified',
     ...(cardSummary ? {cardSummary} : {}),
     ...(data.deviceCheck === undefined ? {} : {deviceCheck:data.deviceCheck}),

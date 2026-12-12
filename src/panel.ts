@@ -6,7 +6,7 @@ import type { Request, View } from './reader';
 import { questionWidget } from './question-widget';
 import { makeAnalysisContext } from './analysis';
 import { calculationWidget } from './calculation-widget';
-import { assemblyWidget } from './assembly-widget';
+import { assemblyWidget, designWarning } from './assembly-widget';
 import { readIntent, type AssemblyIntent } from './assembly';
 import { catalogWidgets } from './catalog-widget';
 import { boardPages } from './board-pages';
@@ -49,6 +49,10 @@ function render(view: View): void {
   for (const button of modeButtons) button.setAttribute('aria-pressed', String(button.dataset.mode === view.mode));
   notice.textContent = view.notice ?? '';
   notice.hidden = !view.notice;
+  const attention = /^删除后(?:复查异常|未能复查)/.test(view.notice ?? '');
+  notice.classList.toggle('review-alert', attention);
+  if (attention && !notice.hidden) notice.setAttribute('role','alert');
+  else notice.setAttribute('role','status');
   const card = view.card;
   reviewPanel.update(view.analysis,card?.needsModelSummary);
   if (!card) {
@@ -76,6 +80,7 @@ function render(view: View): void {
   const beginner = view.mode === 'beginner';
   if (card.detail) top.append(element('p', beginner && card.kind === 'net' ? `连着 ${card.endpoints.length} 个引脚` : card.detail, 'sub'));
   article.append(top);
+  designWarning(article,card.assembly);
   for (const reading of readings) {
     if (view.mode !== 'both' && view.mode !== reading.mode) continue;
     const section = element('div', undefined, 'reading');

@@ -6,6 +6,10 @@
 .assembly .assembly-path { padding: 4px 7px; border-radius: 4px; background: var(--soft); color: var(--ink); font: 600 12px/1.6 ui-monospace, Consolas, monospace; }
 .assembly-status { padding: 1px 8px; border-radius: 4px; font-size: 13px; background: var(--warn-bg); color: var(--warn); }
 .assembly-status[data-status="应保留"] { background: var(--accent); color: var(--paper); }
+.assembly-status[data-status="建议保留"] { background: var(--soft); color: var(--accent); }
+.design-warning { padding: 9px 11px; margin: 8px 0; background: var(--warn-bg); color: var(--warn); border-left: 3px solid; border-radius: 5px; font-size: 13px; overflow-wrap: anywhere; }
+.design-warning strong { display: block; margin-bottom: 2px; }
+.card > .design-warning { margin: 8px 10px; }
 .assembly-status[data-status="省装候选"] { background: var(--soft); color: var(--brand); }
 .assembly-goals { display: flex; flex-wrap: wrap; gap: 4px; margin: 8px 0; }
 .assembly-goals button, .assembly-flag { border: 1px solid var(--line); border-radius: 5px; color: var(--ink); background: var(--paper); padding: 4px 6px; font: inherit; font-size: 12px; }
