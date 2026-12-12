@@ -83,3 +83,13 @@ e77212b5eb667da1a03274d2b17d5e45fe276252191c66c2842a4ae950303bf7  competition/re
 777135a9712b5f0b3a7e2eaf98cb6f9df722f570a1a24287bbfb3e74c181daaf  competition/native-stm32-v1.9.0.json
 3f5d51253c9b914594721d56a34c161ac05299d46656b4165ebe58b314af7f0c  competition/native-feature-removal-v1.9.0.json
 b7275cfaeb40934e254f50ba8fb8ec8a7c25ed700d508472ec46a98faa980a43  competition/native-uno-v1.9.0.json
+e82d97217d8d5ee87d3b88ff58cc8e62dc380a1b4f9a6806e3957ee1d55eb4b5  build/dist/schematic-reader_v2.0.0.eext
+f434bf24349bb8d87bd2c9508773bef636e2819ef2b5c8861823f7e11df0dee1  build/dist/v2.0.0/jianwei-assembly-demo.html
+3815aab729db0a383402f9477dde5731e4b62ea0a531db7c6f88ca11fb9dde90  build/dist/v2.0.0/jianwei-uno-demo.html
+3713ebc9b6ff44f08437583125340265854714fdf53a999b6a09c65d0c974a15  build/dist/v2.0.0/jianwei-handbook-demo.html
+680d9c85567c8d0cfc2cb8060d7d22e3a0b05168778e905c869ae6c330d7bb1b  examples/catalog-v2.json
+1908966361910e9ad3798fa06aeea751d9be2ebd9dc987b77142791882d9f65f  examples/board-plan-v2.json
+b304177620040c65e297d686e5407ab6b020eec339729b4349b3a1c7a0a7024b  competition/board-comparison-v2.0.0.json
+e8f547a92b32aefbe09f420a93fd6557e6243b4c1753b1a2b31b1a2d0b409669  competition/native-stm32-v2.0.0.json
+8273451dd147e9717f5bba30a02636b65ab19a3e9bab27a241a04a348881dadd  competition/native-feature-removal-v2.0.0.json
+6516db3a49bd40df9a3229442b6961af99779fb91188e389c8da36c0e4d46fdb  competition/native-uno-v2.0.0.json

@@ -42,6 +42,7 @@ async function build() {
     '--out', path.join(outputDir, 'v' + manifest.version, 'jianwei-assembly-demo.html'),
   ], { cwd: root, windowsHide: true, stdio: 'inherit' });
   const output = path.join(outputDir, `${manifest.name}_v${manifest.version}.eext`);
+  await require('./build-board-demo.cjs').build();
   const binary = await zip.generateAsync({ type: 'nodebuffer', compression: 'DEFLATE', streamFiles: true });
   await require('./release-safety.cjs').createScanner().inspect(output, binary);
   await writeFile(output, binary);

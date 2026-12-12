@@ -163,6 +163,7 @@ export async function confirmRemoval(
   confirm: (preview: RemovalPreview) => Promise<boolean>,
   remove: (ids: string[]) => Promise<boolean>,
   existing: () => Promise<RemovalSnapshot | string[]>,
+  beforeWrite?: (ids:string[])=>Promise<void>,
 ): Promise<string> {
   const preview = await read();
   if (!(await confirm(preview))) return '已取消删除。';
@@ -171,6 +172,7 @@ export async function confirmRemoval(
     throw new Error('确认期间图页、元件或接线发生变化，请重新选择。');
   const ids = fresh.targets.map((p) => p.id);
   const refs = fresh.targets.map((p) => p.ref).join('、');
+  await beforeWrite?.(ids);
   let acknowledged = false;
   try {
     acknowledged = await remove(ids);

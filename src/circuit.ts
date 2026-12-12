@@ -7,6 +7,7 @@ export interface Component {
   description?: string;
   catalogName?: string;
   bareTestPad?: true;
+  excluded?: 'dnp' | 'no-bom';
   sheetId?: string;
   productUrl?: string;
   resistorSections?: { name: string; pins: [string, string] }[];
@@ -87,12 +88,18 @@ export function firstText(...values: unknown[]): string | undefined {
 }
 
 export function componentMetadata(props: Row): Omit<Component, 'id' | 'ref' | 'sheetId'> {
+  const flag=(v:unknown)=>String(v??'').trim().toLowerCase();
+  const no=(v:unknown)=>['no','false','0','否'].includes(flag(v));
+  const dnp=[props.DNP,props.DNI,props['Do Not Populate'],props['不贴装']].some(v=>['yes','1','true','是','dnp','dni'].includes(flag(v))) ||
+    no(props.Populate) || ['dnp','dni','不贴装','不装配'].includes(flag(props.Assembly));
+  const noBom=[props['Add into BOM'],props['Add to BOM'],props['BOM'],props['加入BOM']].some(no);
   const supplier = firstText(props.Supplier);
   const supplierCode = firstText(props['LCSC Part #'], props['LCSC Part Number'],
     !supplier || /LCSC|立创/i.test(supplier) ? props['Supplier Part'] : undefined);
   return {
     model: firstText(props['Manufacturer Part'], props['Manufacturer Part Number'], props.model, props.DeviceName, props.Name, props.Value) ?? '',
     value: firstText(props.Value),
+    ...(dnp ? {excluded:'dnp' as const} : noBom ? {excluded:'no-bom' as const} : {}),
     partNumber: supplierCode && /^C[1-9]\d*$/i.test(supplierCode) ? supplierCode.toUpperCase() : undefined,
     description: firstText(props.Description, props['LCSC Part Name'], props.DeviceName, props.FootprintName),
     ...(firstText(props['LCSC Part Name']) && firstText(props.Description) ? { catalogName: firstText(props['LCSC Part Name']) } : {}),

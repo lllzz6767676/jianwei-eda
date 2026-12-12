@@ -6,11 +6,15 @@
 
 ## 安装与点读
 
-**[见微 v1.9.0 插件（.eext）](build/dist/schematic-reader_v1.9.0.eext)** · [看图安装](使用指南.md#安装到嘉立创-eda) · [装配取舍](build/dist/v1.9.0/jianwei-assembly-demo.html) · [改线对比](build/dist/v1.9.0/jianwei-uno-demo.html) · [手册复核](build/dist/v1.9.0/jianwei-handbook-demo.html)
+**[见微 v2.0.0 扩展（.eext）](build/dist/schematic-reader_v2.0.0.eext)** · [看图安装](使用指南.md#安装到嘉立创-eda) · [试算采购差额](build/dist/v2.0.0/jianwei-handbook-demo.html) · [装配取舍](build/dist/v2.0.0/jianwei-assembly-demo.html) · [改线对比](build/dist/v2.0.0/jianwei-uno-demo.html)
 
-v1.9.0 在点读时同时检查元件作用和装配条件。模型把脚号和网名说反时，插件会保留本机讲解。确认删除后，插件会重读图页和网表，核对剩余器件的规格与接线。[五张板、历史回答与宿主验收](competition/v1.9.0.md)
+**取消一盏指示灯，做一块板能省多少钱？** 打开上面的采购示例，选「仅离线点读 → 整板取舍」。在 R13、LED2 这组选择「接受失去」，确认调试和生产验收也用不到它。做 1 块时还要为另一盏灯买同款料，起购数量没变。切到 100 块，两项用料合计预计少付 **¥6.86**。这次快照中主控库存不够 100 块，所以只列 17 项可比小计。[看报价依据与复算过程](competition/v2.0.0.md)
 
-本页上方为仓库内的文件。网页里打开二进制或 HTML 文件后，选 **Download raw file** 保存。需要上一版可用 [v1.8.8 发布页](https://github.com/lllzz6767676/jianwei-eda/releases/tag/v1.8.8)。下方的 Windows 在线安装命令仍绑定该版工具包。
+![整板取舍中两种物料的原需求、方案用量和实际需买数量](docs/installation/board-cost-v200.png)
+
+**用自己的工程**　按当前原理图的各页汇总装配位置。可以只导出取舍清单和 BOM 对比，也可以在 EDA 里复核候选，二次确认后删除当前页的器件。删除前自动备份这页，验证备份失败会停止。每页只保留最近一次备份，后续编辑会阻止直接恢复。[操作与限制](使用指南.md#整板取舍和采购对比)
+
+本页上方为仓库内的文件。网页里打开二进制或 HTML 文件后，选 **Download raw file** 保存。在线发布的旧版可用 [v1.8.8 发布页](https://github.com/lllzz6767676/jianwei-eda/releases/tag/v1.8.8)。下方的 Windows 在线安装命令仍绑定该版工具包。
 
 在嘉立创 EDA **专业版**里离线点读，只需上面的一个文件。无需 API 密钥、Node.js 或命令行。
 
@@ -180,6 +184,7 @@ npm run examples -- --netlist build/model-runs/eda-live.json
 
 | 检查 | 结果 |
 | --- | --- |
+| v2.0.0 整板方案 | 161 项自动测试通过。用五种公开样板的六份网表复算，确认改线后旧方案失效。原生隔离工程中验证单件和整组删除、取消恢复、确认恢复，离线 HTML 和扩展面板另测。[验收证据和运行命令](competition/v2.0.0.md) |
 | v1.9.0 本地验收 | 150 项自动测试通过。五张板按同一网表与 v1.8.8 对照，通用提示由 180 条降到 24 条。三份离线示例通过 Edge 检查。在 EDA V4.1.128 的独立工程中验证改单脚、取消、单件和整组删除，另用 UNO 原生导入检查共享排阻。[记录与复跑方法](competition/v1.9.0.md) |
 | v1.8.8 GitHub 发行文件 | 140 项自动测试通过。Edge 断网验证了两份浏览器配置之间转交装配方案的流程，UNO 示例核对 16 条历史记录，保留一条超时记录。在 EDA V4.1.128 的独立样板上，选区对象与 ID 均指向 R14。改接单脚后讲解随之改变。删除状态灯支路后，其余 171 个引脚保留原网名。 |
 | v1.8.0 从原理图删除一项功能 | 在嘉立创 EDA 专业版 4.1.128 的独立工程中选中状态灯支路。取消后仍有原来的 36 个位号。确认后只移除 R14 和 LED1，余下 34 个位号的 171 个引脚逐一对上原来的网名。测试脚本提供选中对象和弹窗选择，正式扩展执行删除，再由宿主导出网表核对。[确认框、删除前后的完整位号](competition/native-feature-removal-v1.8.0.json) |

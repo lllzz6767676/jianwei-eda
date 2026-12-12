@@ -12,7 +12,9 @@ import { catalogWidgets } from './catalog-widget';
 import { boardPages } from './board-pages';
 import { boardHandbooks } from './handbook';
 import { enableReaderDrag } from './floating-reader';
-import catalogSnapshot from '../examples/catalog-snapshot.json';
+import catalogSnapshot from '../examples/catalog-v2.json';
+import { BoardPlan } from './board-plan';
+import { openBoard } from './board-widget';
 
 const selection = document.querySelector<HTMLElement>('#selection')!;
 const reviewPanel = questionWidget(document.querySelector<HTMLElement>('#ask')!);
@@ -45,7 +47,32 @@ function list(items: string[], className?: string): HTMLUListElement {
   return group;
 }
 
+const recovery=document.querySelector<HTMLElement>('#recovery')!;
+document.querySelector<HTMLButtonElement>('#board-open')!.onclick=()=>{
+  notice.hidden=false;notice.textContent='正在核对当前原理图的功能和料号…';
+  send({action:'plan-scan'});
+};
 function render(view: View): void {
+  const input=view.planning;
+  if(input)openBoard({...input,catalog:[...catalogSnapshot.rows,...input.catalog]},{
+    lookup:catalog.lookup,
+    apply:(_plan,_boards,choices)=>send({action:'plan-save',token:input.token,choices}),
+    remove:choices=>send({action:'plan-delete',token:input.token,choices})
+  });
+  const backup=view.recovery;
+  recovery.hidden=!backup;
+  recovery.replaceChildren();
+  if(backup){
+    const title=element('small','删除前备份 · '+backup.refs.join('、')+' · '+new Date(backup.created).toLocaleString());
+    const save=element('button','导出图页备份');
+    save.onclick=()=>send({action:'backup-file',token:backup.token});
+    recovery.append(title,save);
+    if(backup.ready){
+      const restore=element('button','恢复上次删除…');
+      restore.onclick=()=>send({action:'restore',token:backup.token});
+      recovery.append(restore);
+    }
+  }
   for (const button of modeButtons) button.setAttribute('aria-pressed', String(button.dataset.mode === view.mode));
   notice.textContent = view.notice ?? '';
   notice.hidden = !view.notice;
@@ -233,7 +260,16 @@ async function preview(): Promise<void> {
     }
   }
   send = request => {
-    if (request.action === 'mode') {
+    if (request.action === 'plan-scan') {
+      const plan=new BoardPlan(index);
+      for(const f of plan.features)f.intent=readIntent(previewIntents.get(f.plan.signature));
+      openBoard({...fixture,token:'',label:'预览样板',entries:plan.saved(),catalog:catalogSnapshot.rows,quotes:[]},{
+        lookup:catalog.lookup,apply:next=>{
+          for(const f of next.features)previewIntents.set(f.plan.signature,f.intent);
+          view.notice='当前预览已应用整板方案。';void update();
+        }
+      });
+    } else if (request.action === 'mode') {
       view.mode = request.mode;
       localStorage.setItem(MODE_KEY, request.mode);
       render(view);

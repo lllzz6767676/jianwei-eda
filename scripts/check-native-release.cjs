@@ -71,6 +71,7 @@ async function check({ eda, packagePath, sha256, out, featureRemoval = false }) 
   try {
     const fixture = await invoke(importProgram, 75000);
     const [major, minor] = manifest.version.split('.').map(Number);
+    fixture.v2 = major >= 2;
     fixture.checkRemovalNotice = major > 1 || major === 1 && minor >= 9;
     const files = await fs.readdir(projectFolder, { recursive: true });
     assert(files.some(file => file.endsWith('.eprj3')), '指定隔离目录未发现导入的 EDA 文件夹工程');
@@ -149,8 +150,8 @@ async function check({ eda, packagePath, sha256, out, featureRemoval = false }) 
           const data = exported.html.match(/<script type="application\/json" id="project-data">([\s\S]*?)<\/script>/);
           assert(data, '缺少导出图页的结构化数据');
           const parts = JSON.parse(data[1]).schematics.flatMap(s=>s.components);
-          assert.equal(parts.some(p=>p.ref==='R14'),initial,'导出文件中的 R14 与当前图页不同步');
-          assert.equal(parts.length,initial?36:35,'导出文件中器件数量不符合预期');
+          assert.equal(parts.some(p=>p.ref==='R14'),initial||fixture.v2,'导出文件中的 R14 与当前图页不同步');
+          assert.equal(parts.length,initial||fixture.v2?36:35,'导出文件中器件数量不符合预期');
           await fs.writeFile(html, exported.html, { flag: 'wx' });
           result[initial?'original':'exported'] = { file: path.relative(root, html), componentCount:parts.length,
             size: Buffer.byteLength(exported.html), sha256: hash(exported.html) };

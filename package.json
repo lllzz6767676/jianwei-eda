@@ -1,6 +1,6 @@
 {
   "name": "schematic-reader",
-  "version": "1.9.0",
+  "version": "2.0.0",
   "private": true,
   "license": "MIT",
   "engines": {
@@ -10,6 +10,8 @@
     "build": "tsc --noEmit && node scripts/build.cjs",
     "check:release": "node scripts/release-safety.cjs",
     "check:v190": "node scripts/check-v190.cjs",
+    "check:v200": "node scripts/check-v200.cjs",
+    "plan": "node scripts/board-plan.cjs",
     "test": "tsc -p tsconfig.test.json && node --test tests/*.test.cjs",
     "preview": "node scripts/preview.cjs",
     "share": "node scripts/build-share.cjs",

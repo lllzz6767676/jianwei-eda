@@ -21,6 +21,9 @@ export function readMode(value: unknown): Mode {
 }
 
 export type Request =
+  | { action: 'plan-scan' }
+  | { action: 'plan-save'|'plan-delete'; token:string; choices:import('./board-plan').ChoiceInput[] }
+  | { action: 'restore'|'backup-file'; token:string }
   | { action: 'ready' }
   | { action: 'catalog-record'; record: import('./catalog').CatalogItem }
   | { action: 'mode'; mode: Mode }
@@ -47,6 +50,8 @@ export interface Card {
 }
 
 export interface View {
+  planning?: import('./board-plan').BoardInput;
+  recovery?: import('./page-backup').BackupLabel;
   mode: Mode;
   selectionKey?: string;
   card?: Card;

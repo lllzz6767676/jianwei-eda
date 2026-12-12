@@ -86,7 +86,9 @@ async function main(){
   const original=await fileReader(baseline,'v1.8.8');
   const entry="export {parseJlcNetlist} from './src/circuit.ts';export {componentCard} from './src/reader.ts';export {assemblyVerdict} from './src/assembly.ts';";
   const before=await archivedModule(original,entry);
-  const current=await archivedModule(read,entry+"export {wiringConflicts} from './src/wiring-review.ts';export {assemblyReading} from './src/assembly-reading.ts';");
+  const isCurrent=require('../extension.json').version==='1.9.0';
+  const versionReader=isCurrent?read:await fileReader('113a2a8712cb4899df0218724a02242c4692119d','v1.9.0');
+  const current=await archivedModule(versionReader,entry+"export {wiringConflicts} from './src/wiring-review.ts';export {assemblyReading} from './src/assembly-reading.ts';");
   const rows=await compare(before,current,original);
   const reports=await replay(current), cases=reports.flatMap(r=>r.cases);
   const totals={};
@@ -94,11 +96,11 @@ async function main(){
   assert.equal(cases.length,40);
   assert.ok(reports.some(r=>r.cases.some(c=>c.id==='uno-on-io0' && c.warnings?.some(s=>s.includes('上拉')))));
   assert.ok(reports.some(r=>r.cases.some(c=>c.id==='uno-on-serial' && c.warnings?.some(s=>s.includes('排阻')))));
-  const data={version:require('../extension.json').version,baseline,
+  const data={version:'1.9.0',baseline,
     definition:'按元件记录统计。角色覆盖不代表电气判断正确率。候选假定产品、调试和验收不需要该功能。历史回答只回放原始上下文，未重新请求 API。没有命中规则不能证明回答正确。',
     boards:rows,replay:{totals,reports}};
   if(process.argv.includes('--save')){
-    assert.equal(data.version,'1.9.0');
+    assert.ok(isCurrent,'仅允许在 1.9.0 工作区重建该历史报告');
     await writeFile(path.join(root,output),JSON.stringify(data,null,2)+'\n');
   }else assert.deepEqual(data,JSON.parse(await read(output)),'结果与归档不同');
   console.log('离线回放',cases.length,'条，命中本版接线规则',totals.flagged,'，缺少回答',totals['no-answer'],'。已核对原始网表、提问与上下文。');

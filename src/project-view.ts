@@ -7,6 +7,7 @@ import { calculationWidget } from './calculation-widget';
 import { schematicArt, highlightArt } from './project-art';
 import { assemblyWidget, designWarning } from './assembly-widget';
 import { catalogWidgets } from './catalog-widget';
+import { openBoard } from './board-widget';
 import { boardHandbooks, type ManualPart } from './handbook';
 import { boardPages } from './board-pages';
 import { assemblyPlan, assemblyVerdict, savedAssembly, validAssembly, type AssemblyPlan, type SavedAssembly } from './assembly';
@@ -289,6 +290,22 @@ get('zoom').addEventListener('click', event => {
 });
 pagesMenu.addEventListener('change', openPage);
 picker.addEventListener('change', select);
+get('board-open').addEventListener('click',()=>{
+  const {schematic:s}=pages[Number(pagesMenu.value)],choices=currentChoices();
+  openBoard({token:'',label:s.name||project.title,components:s.components,nets:s.nets,batch:s.batch,
+    entries:[...choices.values()].map(c=>c.saved),catalog:project.catalog??[],quotes:[]},{
+    lookup:catalog.lookup,
+    apply:(plan,boards)=>{
+      choices.clear();
+      for(const saved of plan.saved()){
+        const f=plan.byKey.get(saved.key);
+        if(f)choices.set(saved.key,{plan:f.plan,saved});
+      }
+      s.batch=boards;
+      showPlan();select();
+    }
+  });
+});
 get('save-plan').addEventListener('click', () => {
   const { schematic, page } = pages[Number(pagesMenu.value)];
   const data: ProjectData = { ...project, start: { schematic: schematic.id, page: page.id, object: picker.value, mode },

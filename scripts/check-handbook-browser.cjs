@@ -4,7 +4,7 @@ const path=require('node:path');
 const {startBrowser,until,enterOffline}=require('./browser-test.cjs');
 
 async function main(){
-  const url=pathToFileURL(path.resolve(process.argv[2] || 'build/dist/v1.9.0/jianwei-handbook-demo.html')).href;
+  const url=pathToFileURL(path.resolve(process.argv[2] || 'build/dist/v'+require('../extension.json').version+'/jianwei-handbook-demo.html')).href;
   const b=await startBrowser();
   try {
     await b.cdp('Network.enable');

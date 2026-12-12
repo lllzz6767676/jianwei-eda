@@ -21,6 +21,7 @@ export interface SchematicData {
   partReadings?: Record<string, { engineer: string; beginner: string; evidence?: string[] }>;
   references?: ProjectReference[];
   assemblyChoices?: SavedAssembly[];
+  batch?: number;
 }
 export interface ProjectReference {
   title: string;

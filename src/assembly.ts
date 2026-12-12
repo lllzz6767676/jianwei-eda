@@ -21,6 +21,7 @@ export interface AssemblyPlan {
   verify: string;
   designIssue?: string;
   omissionReview?: string;
+  excluded?: string;
   advice?: string;
   summary?: MountingRule['summary'];
 }
@@ -76,7 +77,8 @@ export function assemblyPlan(index: CircuitIndex, part: Component, explanation?:
     const wiring = JSON.stringify([...signals].map(n => JSON.stringify([n.id, n.name, n.scope, n.endpoints.map(p =>
       JSON.stringify([p.componentId, p.pin, p.pinName, index.components.get(p.componentId)?.model])).sort()])).sort());
     return { role, key: JSON.stringify([role, ...parts.map(c => c.id)]), signature: JSON.stringify([proof, feature, [...evidence].sort()]),
-      wiring, feature, parts: parts.map(c => ({ id: c.id, ref: c.ref })), evidence, loss, verify, short, branch };
+      wiring, feature, parts: parts.map(c => ({ id: c.id, ref: c.ref })), evidence, loss, verify, short, branch,
+      ...(parts.some(c=>c.excluded) ? {excluded:parts.filter(c=>c.excluded).map(c=>c.ref).join('、')+' 已标为不装配或不进 BOM。请先确认图纸版本及实际装配状态。'} : {}) };
   };
   const array = arrayCircuit(index, part);
   if (array) {
@@ -222,11 +224,12 @@ export function assemblyPlan(index: CircuitIndex, part: Component, explanation?:
 }
 
 export function reviewOnly(plan: AssemblyPlan) {
-  return plan.role === 'unknown' || plan.role === 'test-point' || plan.role === 'solder-link' || plan.role === 'single-shunt';
+  return !!plan.excluded || plan.role === 'unknown' || plan.role === 'test-point' || plan.role === 'solder-link' || plan.role === 'single-shunt';
 }
 
 export function assemblyVerdict(plan: AssemblyPlan, incoming?: Partial<AssemblyIntent>): AssemblyVerdict {
   const intent = readIntent(incoming);
+  if (plan.excluded) return {status:'待确认',reason:plan.excluded};
   if (reviewOnly(plan)) return { status: '待确认', reason: plan.verify };
   if (plan.designIssue && intent.goal !== 'omit') return {status:'待确认',reason:plan.designIssue};
   if (intent.goal === 'undecided' && plan.advice) return {status:'建议保留',reason:plan.advice};
@@ -258,7 +261,7 @@ export function savedAssembly(plan: AssemblyPlan, partId: string, intent: Partia
 }
 
 export function canOmit(plan: AssemblyPlan): boolean {
-  return !plan.omissionReview && (plan.role === 'indicator' || plan.role === 'reset-button' || plan.role === 'bus-pullup');
+  return !plan.excluded && !plan.omissionReview && (plan.role === 'indicator' || plan.role === 'reset-button' || plan.role === 'bus-pullup');
 }
 
 export function validAssembly(plan: AssemblyPlan, candidate: unknown): SavedAssembly | undefined {
