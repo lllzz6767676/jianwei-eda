@@ -16,9 +16,13 @@ async function build(){
   data.catalog=require('../examples/catalog-v2.json').rows;
   assert.equal(data.catalog.length,18);
   for(const p of s.components)assert.ok(data.catalog.some(r=>r.code===p.partNumber&&r.model===p.model),p.ref);
+  s.bomExamples={};
+  for(const key of ['original','planned','swapped']){
+    s.bomExamples[key]=(await readFile(path.join(root,'examples/bom-v220',key+'.csv'),'utf8')).replace(/\r\n/g,'\n');
+  }
   data.title='最小系统板 · 装配取舍与采购对比';
   data.notice+=' 报价快照为 2026-12-12，库存与价格会变化。';
-  s.pages[0].note='试一试整板取舍。取消 R13、LED2 指示灯后，对比做 1 块和 100 块的采购差额。';
+  s.pages[0].note='试一试整板取舍。取消 R13、LED2 指示灯后，在「发单核对」对比两张用料相同的清单。';
   // Keep the board copyright when saving another HTML with choices.
   data.notice+='\n\n'+license;
   const content=JSON.stringify(data).replaceAll('<','\\u003c').replace(/\u2028/g,'\\u2028').replace(/\u2029/g,'\\u2029');

@@ -13,7 +13,8 @@ async function load(){
     "export {parseNativeJlcNetlist as parseJlcNetlist} from './src/native-netlist';",
     "export {parseQuoteSheet} from './src/pricing';",
     "export * from './src/board-plan';",
-    "export * from './src/board-cost';"
+    "export * from './src/board-cost';",
+    "export * from './src/bom-review';"
   ].join('\n'),resolveDir:root},bundle:true,platform:'node',target:'node22',format:'esm',write:false})
     .then(b=>import('data:text/javascript;base64,'+Buffer.from(b.outputFiles[0].contents).toString('base64')));
   return core;
@@ -43,18 +44,30 @@ async function compute(options){
       differenceCents:cost.quoted&&cost.changed===0?0:cost.changed&&!cost.unresolved?cost.saving:null,
       basis:'同料合并，两侧均有报价的物料小计。采购预估不含贴片、运费及损耗，差额为负表示多付。'},
     rows:cost.rows};
-  return {report,decisions:plan.decisionsCsv(),bom:c.costCsv(cost)};
+  let reviewCsv;
+  if(options.bom){
+    if(!/\.(csv|tsv|txt)$/i.test(options.bom))throw Error('命令行请传 UTF-8 CSV 或 TSV，XLSX 请在见微「发单核对」里打开。');
+    if((await fs.stat(options.bom)).size>2*1024*1024)throw Error('单板 BOM 超过 2 MB。');
+    const source=await text(options.bom);
+    const review=c.checkBom(plan,c.parseBom(source));
+    const {checks,...stats}=review;
+    report.bomReview={...stats,sha256:hash(source),issues:checks.filter(r=>['差异','待核'].includes(r.level))
+      .map(r=>({ref:r.ref,level:r.level,title:r.title,expected:r.expected,actual:r.actual,lines:r.lines.map(l=>l.line)}))};
+    reviewCsv=c.bomCsv(review);
+  }
+  return {report,decisions:plan.decisionsCsv(),bom:c.costCsv(cost),reviewCsv};
 }
 module.exports={compute};
 if(require.main===module)(async()=>{
-  const {values}=parseArgs({options:Object.fromEntries(['netlist','catalog','quotes','date','choices','boards','out'].map(k=>[k,{type:'string'}]))});
-  if(!values.netlist)throw Error('请指定 --netlist 路径，可选 --boards 数量 --catalog 商城快照 --quotes 报价表 --date YYYY-MM-DD --choices 方案文件 --out 新目录。');
-  const {report,bom,decisions}=await compute(values);
+  const {values}=parseArgs({options:Object.fromEntries(['netlist','catalog','quotes','date','choices','boards','out','bom'].map(k=>[k,{type:'string'}]))});
+  if(!values.netlist)throw Error('请指定 --netlist 路径，可选 --boards 数量 --catalog 商城快照 --quotes 报价表 --date YYYY-MM-DD --choices 方案文件 --bom 单板清单.csv --out 新目录。');
+  const {report,bom,decisions,reviewCsv}=await compute(values);
   if(values.out){
     await fs.mkdir(values.out,{recursive:true});
-    for(const [file,body] of [['plan.json',JSON.stringify(report,null,2)+'\n'],['decisions.csv',decisions],['purchase.csv',bom]])
+    for(const [file,body] of [['plan.json',JSON.stringify(report,null,2)+'\n'],['decisions.csv',decisions],['purchase.csv',bom],...(reviewCsv?[['bom-review.csv',reviewCsv]]:[])])
       await fs.writeFile(path.join(values.out,file),body,{flag:'wx'});
   }
+  if(report.bomReview?.issues.length)process.exitCode=2;
   const {rows,excluded,...summary}=report;
   console.log(JSON.stringify({...summary,excluded:excluded.length},null,2));
 })().catch(e=>{console.error(e.message);process.exitCode=1;});

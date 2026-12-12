@@ -144,7 +144,7 @@ function quoteFromStorage(value: unknown): Quote | undefined {
     ...(entry.minimum?{minimum:entry.minimum}:{}),...(entry.increment?{increment:entry.increment}:{}) };
 }
 
-function tabularRows(text: string, delimiter: string): string[][] {
+export function tabularRows(text: string, delimiter: string, strict = false): string[][] {
   const records: string[][] = [];
   let record: string[] = [];
   let field = '';
@@ -157,8 +157,12 @@ function tabularRows(text: string, delimiter: string): string[][] {
         field += '"';
         index += 1;
       } else if (inQuote || !field.length) {
+        if (strict && inQuote && index+1<text.length && ![delimiter,'\n','\r'].includes(text[index+1])) {
+          throw new Error('BOM 引号后有多余字符，请从原表重新导出。');
+        }
         inQuote = !inQuote;
       } else {
+        if (strict) throw new Error('BOM 引号位置有误，请从原表重新导出。');
         field += character;
       }
     } else if (inQuote) {
@@ -177,7 +181,7 @@ function tabularRows(text: string, delimiter: string): string[][] {
     }
   }
 
-  if (inQuote) throw new Error('报价单里存在未闭合的引号。');
+  if (inQuote) throw new Error(strict ? 'BOM 里存在未闭合的引号。' : '报价单里存在未闭合的引号。');
   record.push(field);
   records.push(record);
   return records;

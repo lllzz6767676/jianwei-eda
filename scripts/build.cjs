@@ -19,6 +19,7 @@ async function build() {
   const entries = new Map([
     ['extension.json', 'extension.json'],
     ['LICENSE', 'LICENSE'],
+    ['THIRD-PARTY-NOTICES.txt', 'THIRD-PARTY-NOTICES.txt'],
     ['dist/index.js', 'dist/index.js'],
     ['iframe/index.html', 'iframe/index.html'],
     ['iframe/theme.css', 'iframe/theme.css'],

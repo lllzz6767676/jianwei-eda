@@ -44,8 +44,8 @@ async function run(){
       matched:r.matched,ref,pin,from,to,feature,expected,actual:r.opportunities[0].status,stable,unchangedDifferences:rt.changes.length});
     console.log(name,ref+'.'+pin,from+' → '+to,feature,expected==='blocked'?'暂停省装':'重新确认',stable+' 项未受影响');
   }
-  const report={version:'2.1.0',scope:'每张公开板配一份受控改接副本。各做正向、反向和未改线基准回读。仅验证指定接线和可评估功能的变化，不代表实板性能。',checks};
-  const out='competition/revision-v2.1.0.json';
+  const report={version,scope:'每张公开板配一份受控改接副本。各做正向、反向和未改线基准回读。仅验证指定接线和可评估功能的变化，不代表实板性能。',checks};
+  const out='competition/revision-v'+version+'.json';
   const base=path.join(root,'build/dist/v'+report.version);
   const pair=core.revisionSources(await fs.readFile(path.join(base,'jianwei-uno-demo.html'),'utf8'));
   assert.equal(pair.length,2);
@@ -55,7 +55,7 @@ async function run(){
   assert.deepEqual(comparison.opportunities.map(f=>[f.refs.join('、'),f.status]),[['ON','blocked'],['RX','stable'],['TX','stable']]);
   const paper=core.reviewHtml(comparison),file=path.join(base,'jianwei-uno-review.html');
   if(process.argv.includes('--save')){
-    assert.equal(version,report.version);
+    assert.equal(version,'2.2.0');
     await fs.writeFile(file,paper);
     await fs.writeFile(path.join(root,out),JSON.stringify(report,null,2)+'\n');
   }else {

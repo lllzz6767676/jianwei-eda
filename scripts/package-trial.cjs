@@ -25,7 +25,9 @@ const start=[
   '   点图上方的「整板取舍」，在 R13、LED2 一组点「接受失去」，勾选调试和生产验收都不用。',
   '   先看 1 块板，再点 100 块和「采购对比」。看同款物料合并、起购量、库存和实际需买数量。',
   '   按 2026-12-12 的示例报价，两项合计预计少付 0 元和 6.86 元。未核价的物料另列，价格仅供演示。',
-  '   「应用方案」后，点「保存带方案的 HTML」可再发给别人。手动导入的私有报价不随图保存。',
+  '   点「发单核对 → 位号放错」。C11702 的总数仍为 1 个，清单写了 R13，方案保留的是 R14。点「查接线」看影响。',
+  '   点「修正位号」，36 个位置应全部相符。也可从 BOM 文件夹导入原始工作簿或两份受控样表。',
+  '   「应用方案」后，点「保存带方案的 HTML」可再发给别人。手动导入的私有报价和清单不随图保存。',
   '',
   '安装到自己的嘉立创 EDA 专业版',
   '   打开原理图，点「高级 → 扩展管理器 → 导入」，选 '+extension+' 并启用。',
@@ -50,7 +52,9 @@ async function main(){
   const entries=new Map([[extension,'build/dist/'+extension],
     ['jianwei-uno-review.html','build/dist/v'+version+'/jianwei-uno-review.html'],
     ...['assembly','uno','handbook'].map(k=>'jianwei-'+k+'-demo.html').map(f=>[f,'build/dist/v'+version+'/'+f]),
-    ['licenses/Jianwei.txt','LICENSE'],['licenses/Kurisu.txt','upstream/LICENSE'],['licenses/UNO.md','examples/uno-rev3/README.md']]);
+    ['BOM/原始清单.xlsx','upstream/Fabrication/BOM_Board1_1_PCB1_1_2025-12-13.xlsx'],
+    ['BOM/位号放错.csv','examples/bom-v220/swapped.csv'],['BOM/修正位号.csv','examples/bom-v220/planned.csv'],
+    ['licenses/ThirdParty.txt','THIRD-PARTY-NOTICES.txt'],['licenses/Jianwei.txt','LICENSE'],['licenses/Kurisu.txt','upstream/LICENSE'],['licenses/UNO.md','examples/uno-rev3/README.md']]);
   const zip=new JSZip(), opts={date:new Date('2025-01-01T00:00:00Z'),createFolders:false};
   zip.file('先读我.txt','\ufeff'+start,opts);
   for(const [file,source] of entries){

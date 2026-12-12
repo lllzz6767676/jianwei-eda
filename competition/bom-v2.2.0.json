@@ -1,0 +1,139 @@
+{
+  "version": "2.2.0",
+  "scope": "公开样板原始 BOM 及受控改表。单板位号和料号核对，未验证实板功能或实际开支。",
+  "netlist": "tests/fixtures/host-netlist.json",
+  "netlistSha256": "c6ec380f40e6bca98ad3c984f1a36093bcb3991e2f1e94d68fbab60b0e605497",
+  "choices": "examples/board-plan-v2.json",
+  "choicesSha256": "1908966361910e9ad3798fa06aeea751d9be2ebd9dc987b77142791882d9f65f",
+  "workbook": "upstream/Fabrication/BOM_Board1_1_PCB1_1_2025-12-13.xlsx",
+  "workbookSha256": "c6e353da42f2c37beb9dfb8d7212af53e634efadd1a8ebe84117456a2bc1aa74",
+  "cases": [
+    {
+      "command": "node scripts/board-plan.cjs --netlist tests/fixtures/host-netlist.json --bom examples/bom-v220/original.csv",
+      "code": 0,
+      "bom": "examples/bom-v220/original.csv",
+      "chosen": false,
+      "review": {
+        "swaps": [],
+        "positions": 36,
+        "retained": 36,
+        "omitted": [],
+        "matched": 36,
+        "differences": 0,
+        "uncertain": 0,
+        "separate": 0,
+        "sha256": "c7bab3de6a3f0f411a6544dda2a70c653245c7c61d6af576233961a7230645b1",
+        "issues": []
+      },
+      "csvSha256": "1fc157ec20eb820ff2174aa26f1e265fa329597ad3a9c6f6a26ebf7dab9ae370"
+    },
+    {
+      "command": "node scripts/board-plan.cjs --netlist tests/fixtures/host-netlist.json --choices examples/board-plan-v2.json --bom examples/bom-v220/original.csv",
+      "code": 2,
+      "bom": "examples/bom-v220/original.csv",
+      "chosen": true,
+      "review": {
+        "swaps": [],
+        "positions": 36,
+        "retained": 34,
+        "omitted": [
+          "R13",
+          "LED2"
+        ],
+        "matched": 34,
+        "differences": 2,
+        "uncertain": 0,
+        "separate": 0,
+        "sha256": "c7bab3de6a3f0f411a6544dda2a70c653245c7c61d6af576233961a7230645b1",
+        "issues": [
+          {
+            "ref": "R13",
+            "level": "差异",
+            "title": "计划不装，清单仍要装",
+            "expected": "省装",
+            "actual": "装",
+            "lines": [
+              13
+            ]
+          },
+          {
+            "ref": "LED2",
+            "level": "差异",
+            "title": "计划不装，清单仍要装",
+            "expected": "省装",
+            "actual": "装",
+            "lines": [
+              9
+            ]
+          }
+        ]
+      },
+      "csvSha256": "746808cbfc9a82d6c902e8068a9b863fb79c23a24f68f95eec06c0554ccbdd38"
+    },
+    {
+      "command": "node scripts/board-plan.cjs --netlist tests/fixtures/host-netlist.json --choices examples/board-plan-v2.json --bom examples/bom-v220/swapped.csv",
+      "code": 2,
+      "bom": "examples/bom-v220/swapped.csv",
+      "chosen": true,
+      "review": {
+        "swaps": [
+          "C11702 用量都是 1 个。清单第 13 行列了 R13，方案要保留的是 R14。"
+        ],
+        "positions": 36,
+        "retained": 34,
+        "omitted": [
+          "R13",
+          "LED2"
+        ],
+        "matched": 34,
+        "differences": 2,
+        "uncertain": 0,
+        "separate": 0,
+        "sha256": "e50f1dbf9d4e8f565e409a4395c0215bb4935a1bd6430117a0e018c0b08d6d06",
+        "issues": [
+          {
+            "ref": "R13",
+            "level": "差异",
+            "title": "计划不装，清单仍要装",
+            "expected": "省装",
+            "actual": "装",
+            "lines": [
+              13
+            ]
+          },
+          {
+            "ref": "R14",
+            "level": "差异",
+            "title": "计划保留，清单里缺这个位号",
+            "expected": "保留",
+            "actual": "未列出",
+            "lines": []
+          }
+        ]
+      },
+      "csvSha256": "d6e8f01bbc34f7593329d33327442d86eb61ea0f4048a591449515124775f4ed"
+    },
+    {
+      "command": "node scripts/board-plan.cjs --netlist tests/fixtures/host-netlist.json --choices examples/board-plan-v2.json --bom examples/bom-v220/planned.csv",
+      "code": 0,
+      "bom": "examples/bom-v220/planned.csv",
+      "chosen": true,
+      "review": {
+        "swaps": [],
+        "positions": 36,
+        "retained": 34,
+        "omitted": [
+          "R13",
+          "LED2"
+        ],
+        "matched": 36,
+        "differences": 0,
+        "uncertain": 0,
+        "separate": 0,
+        "sha256": "ff8fd582ba069b68bd1e3b30e52cdbd063e37eb83b672aa82f5d9716616be89d",
+        "issues": []
+      },
+      "csvSha256": "d06c6f2e42b847ea5dbbc74904b2094f5c016a49218fe94a9ff0b2b34349378b"
+    }
+  ]
+}

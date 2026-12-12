@@ -46,7 +46,7 @@ async function main(){
     await viewport(390,620);
     assert.ok(await size(),'390px 侧栏出现横向滚动');
     await capture('narrow');
-    await b.evaluate(()=>document.querySelector('.jw-tabs button:last-child').click());
+    await b.evaluate(()=>document.querySelector('.jw-tabs .jw-cost-open').click());
     assert.ok(await size());
     const cost=await b.evaluate(()=>document.querySelector('.jw-scroll').innerText);
     assert.match(cost,/库存不足/); assert.match(cost,/需求 200 → 100/);

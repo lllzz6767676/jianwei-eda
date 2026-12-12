@@ -113,3 +113,19 @@ dialog.jw-board[open]{display:flex;flex-direction:column}
 .jw-board .rv-tools button{white-space:normal}
 
 .jw-board .rv-target{border-color:#1890ff;box-shadow:0 0 0 2px #e6f4ff}
+
+.jw-board .bom-source .bom-import{color:#fff;background:#1890ff;border-color:#1890ff;font-weight:600}
+.jw-board .bom-examples{border-top:1px solid #e1eaf3;padding-top:10px}
+.jw-board .bom-tab>p{margin:10px 1px}
+.jw-board .bom-result{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px;background:#e6f4ff;color:#0b659c;padding:10px 14px;border-radius:7px;font-variant-numeric:tabular-nums}
+.jw-board .bom-attention{background:#fff3df;color:#974906}
+.jw-board .bom-result strong{color:inherit;font-size:16px}
+.jw-board .bom-row[data-level=差异],.jw-board .bom-row[data-level=待核]{border-left:3px solid #eda23b}
+.jw-board .bom-row .bom-jump{padding:4px 10px;font-size:13px;color:#0873d1}
+.jw-board .bom-row .jw-path{font:inherit;font-size:13px;margin:3px 0}
+.jw-board .bom-tab .jw-list{min-width:0;grid-template-columns:minmax(0,1fr)}
+@media(max-width:410px){
+  .jw-board .jw-tabs button{font-size:13px;padding-inline:0}
+  .jw-board .bom-examples small{width:100%}
+}
+.jw-board .bom-result p{flex-basis:100%;color:inherit;margin:0}

@@ -1,0 +1,24 @@
+{
+  "version": "2.2.0",
+  "scope": "在断网 Edge 中打开原生工程改线前后分别导出的 HTML，读取同一张原始 XLSX。装配位和物料相同，R14 对应的功能不同。",
+  "app": "4.1.128",
+  "packageSha256": "a20d3dc794e52b4b0a12dccbbdd473f044b8dafa428d9ff22067b5c88c4ddf4e",
+  "workbook": "upstream/Fabrication/BOM_Board1_1_PCB1_1_2025-12-13.xlsx",
+  "workbookSha256": "c6e353da42f2c37beb9dfb8d7212af53e634efadd1a8ebe84117456a2bc1aa74",
+  "checks": [
+    {
+      "file": "original-export.html",
+      "sha256": "723dce1e16edcc47ee1517bcbf7b1234759e0114b00f53ff4a07ee63f68aab79",
+      "matched": 36,
+      "signal": "PC13",
+      "r14": "\"R14\",\"保留\",\"装\",\"一致\",\"保留位相符\",\"位号、编号和型号一致。\",\"C11702\",\"0402WGF1001TCE\",\"C11702\",\"0402WGF1001TCE\",\"13\",\"R14、LED1 · PC13 的状态指示灯 LED1\""
+    },
+    {
+      "file": "offline-export.html",
+      "sha256": "eba83ca86002391db2a475a70cd724bbe69eef3aacd684cc2a894e5e6cb54183",
+      "matched": 36,
+      "signal": "3V3",
+      "r14": "\"R14\",\"保留\",\"装\",\"一致\",\"保留位相符\",\"位号、编号和型号一致。\",\"C11702\",\"0402WGF1001TCE\",\"C11702\",\"0402WGF1001TCE\",\"13\",\"R14、LED1 · 3V3 的电源指示灯 LED1\""
+    }
+  ]
+}
