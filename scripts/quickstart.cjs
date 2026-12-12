@@ -89,8 +89,8 @@ async function main(argv = process.argv.slice(2)) {
   if (!env.SILICONFLOW_API_KEY) throw Error('没有收到硅基流动国内站密钥，请从一键配置命令启动。');
   const cfg = config({provider:'siliconflow',base:'https://api.siliconflow.cn/v1',protocol:'chat'},env);
   const catalog = modelCatalog(cfg, {});
-  const choices = await catalog.list();
-  if (!choices.defaultModel || !choices.models.length) throw Error('当前密钥没有可用的对话模型。');
+  const choices = values['check-only'] ? await catalog.list() : undefined;
+  if (choices && (!choices.defaultModel || !choices.models.length)) throw Error('当前密钥没有可用的对话模型。');
   const core = await loadCore();
   const executable = () => values.eda || runningEditor();
   const viewer = createViewer(await loadDrawing(core, values.netlist), createPageReader(executable, edaCommand));

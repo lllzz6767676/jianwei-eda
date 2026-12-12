@@ -169,7 +169,7 @@ async function revision() {
   const files = ['extension.json', 'src/circuit.ts', 'src/analysis.ts', 'src/answer-evidence.ts', 'src/explanations.ts',
     'src/calculations.ts', 'src/passive-evidence.ts', 'src/resistor-arrays.ts', 'src/component-functions.ts', 'src/card-summary.ts',
     'src/assembly.ts', 'src/mounting.ts', 'src/wiring-review.ts', 'src/assembly-reading.ts',
-    'src/translator-reference.ts', 'src/handbook.ts', 'src/package-diagram.ts', 'model/handbooks.cjs', 'model/providers.cjs', 'model/cloud-models.json', 'scripts/model.cjs'];
+    'src/translator-reference.ts', 'src/handbook.ts', 'src/package-diagram.ts', 'model/handbooks.cjs', 'model/available.cjs', 'model/providers.cjs', 'model/cloud-models.json', 'scripts/model.cjs'];
   const digest = createHash('sha256');
   for (const file of files) digest.update(file + '\0').update((await readFile(path.join(root, file), 'utf8')).replaceAll('\r\n', '\n') + '\0');
   return digest.digest('hex');
@@ -189,47 +189,17 @@ function modelCatalog(primary, env = process.env, transport = fetch) {
     if (split < 1) throw new Error('READER_PEERS 每项请使用 接入配置/模型ID。');
     peers.set(entry, config({ provider: entry.slice(0, split), model: entry.slice(split + 1) }, peerEnv));
   }
-  let available = new Map();
-  async function list() {
-    const choices = new Map();
-    if (primary.protocol === 'ollama') {
-      const data = await ollamaGet(primary, '/api/tags');
-      for (const { name } of data.models ?? []) if (name) choices.set(name, { ...primary, model: name });
-    } else if (primary.profile === 'siliconflow') {
-      const url = primary.base + '/models?type=text&sub_type=chat';
-      const res = await transport(url, { redirect: 'error', signal: AbortSignal.timeout(primary.timeout), headers: { Authorization: 'Bearer ' + primary.key } });
-      if (!res.ok) throw new Error('读取云端模型失败，HTTP ' + res.status + '。请检查国内站 API 密钥和账户。');
-      const { data } = await res.json();
-      if (!Array.isArray(data)) throw new Error('云端没有返回模型列表。');
-      const supported = new Set(data.map(entry => entry?.id).filter(id => typeof id === 'string' && id.length <= 240 &&
-        (!primary.key || !id.includes(primary.key))));
-      for (const name of new Set([...cloudModels.map(m => m.id), ...supported])) {
-        if (supported.has(name)) choices.set(name, { ...primary, model: name });
-      }
-    } else choices.set(primary.model, primary);
-    for (const [id, peer] of peers) choices.set(id, peer);
-    available = choices;
-    return { defaultModel: choices.has(primary.model) ? primary.model : choices.keys().next().value, models: [...choices].map(([id, cfg]) => {
-      const host = new URL(cfg.base).hostname;
-      const local = ['localhost', '127.0.0.1', '[::1]'].includes(host);
-      return { id, label: cfg.model, service: local ? '本机 ' + cfg.profile : host, local };
-    }) };
-  }
-  function resolve(id) {
-    const cfg = available.get(id);
-    if (!cfg) throw new Error('请先读取模型列表，并选择服务提供的模型。');
-    return cfg;
-  }
-  return { list, resolve };
+  return require('../model/available.cjs').catalogFor(primary, peers, cloudModels.map(m=>m.id), transport);
 }
 
 function createModelBridge(core, cfg, catalog = modelCatalog(cfg), viewer) {
   const docs = require('../model/handbooks.cjs').createHandbooks(core);
   return createBridge({ list: catalog.list, validate: core.validAnalysisContext, lookup:docs.lookup, handbook:docs.read, viewer,
     analyze: async (model, context, question, materials=[], wantCardSummary=false) => {
+      const chosen=catalog.resolve(model);
       const results=await Promise.allSettled(materials.map(p=>docs.read(p)));
       const used=results.flatMap(r=>r.status==='fulfilled' ? [r.value] : []);
-      const answer=await analyze(catalog.resolve(model),context,question,fetch,used,wantCardSummary);
+      const answer=await analyze(chosen,context,question,fetch,used,wantCardSummary);
       return {...answer,handbooks:used.map(d=>({ref:d.ref,model:d.model,pdf:d.pdf,pages:[...new Set(d.pages.map(p=>p.page))]})),
         manualFailures:results.flatMap((r,i)=>r.status==='rejected' ? [materials[i].ref+' · '+r.reason.message] : [])};
     } });

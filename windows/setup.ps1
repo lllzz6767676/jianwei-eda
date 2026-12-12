@@ -3,8 +3,8 @@ param([switch]$ReplaceKey, [switch]$CheckOnly, [string]$Netlist, [string]$Eda)
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
-$kitId = '1.1.1'
-$kitHash = 'f2559d658525aea68ba5e37ac76ef3915931cab24944c0f7f0d52e17f96d2de3'
+$kitId = '1.1.2'
+$kitHash = 'cc74a7e02a05ebe80b667fdaf5ce738931c98b98404e77ac648d3c9403062b42'
 $release = "https://github.com/lllzz6767676/jianwei-eda/releases/download/windows-setup-v$kitId"
 $dataRoot = [IO.Path]::GetFullPath((Join-Path $env:LOCALAPPDATA 'Jianwei'))
 $kit = Join-Path $dataRoot "kit-$kitId"

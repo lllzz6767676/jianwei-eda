@@ -109,7 +109,8 @@ function prepareControls(form: HTMLFormElement) {
         option.hidden = !!option.value && !option.text.toLowerCase().includes(term);
       }
     }
-    const hits = [...primary.options].filter(o => !o.hidden).length;
+    search.disabled=primary.disabled;
+    const hits = [...primary.options].filter(o => o.value && !o.hidden).length;
     count.textContent = term ? (hits ? hits + ' 项匹配' : '无匹配') : '';
   };
   search.oninput = filter;
@@ -127,6 +128,7 @@ function prepareControls(form: HTMLFormElement) {
     }
     filter();
   }).observe(primary, {childList:true});
+  filter();
   return load;
 }
 

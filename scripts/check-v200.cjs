@@ -30,9 +30,10 @@ async function main(){
   }
   const data={version:require('../extension.json').version,scope:'可选功能需要使用者另行确认，初始不省装。六份网表来自五种板，其中一份为单脚改接副本。无网络请求。',
     catalogSha256:await sha(cfg.catalog),choicesSha256:await sha(cfg.choices),suite,comparisons};
-  const output=path.join(root,'competition/board-comparison-v2.0.0.json');
+  assert.match(data.version,/^2\.0\.\d+$/);
+  const output=path.join(root,'competition/board-comparison-v'+data.version+'.json');
   if(process.argv.includes('--save')){
-    assert.equal(data.version,'2.0.0');
+    assert.equal(data.version,'2.0.1');
     await writeFile(output,JSON.stringify(data,null,2)+'\n');
   } else assert.deepEqual(JSON.parse(JSON.stringify(data)),JSON.parse(await readFile(output,'utf8')));
   console.log('已核对五种板的六份网表、改线失效和四种批量。差额单位为分，null 表示无法核全。');
