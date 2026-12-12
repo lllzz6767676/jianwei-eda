@@ -35,7 +35,7 @@
 在 PowerShell 运行下面一行，首次按提示输入自己的硅基流动国内站 API 密钥。浏览器右上角可选 **读取 EDA 图页** 或 **打开网表**，也可以直接试用示例。在启动面板搜索模型，选择要先看的元件或网络，点「开始」才会发起分析。[安装、换图与更换密钥](使用指南.md#windows-一键配置)
 
 ```powershell
-$p="$env:TEMP\jianwei-setup.ps1"; curl.exe -fsSL https://github.com/lllzz6767676/jianwei-eda/releases/download/windows-setup-v1.1.2/setup.ps1 -o "$p"; if ($LASTEXITCODE -eq 0 -and (Get-FileHash -LiteralPath $p).Hash -eq "AFFEF89DA3701C6922AF08BCA8985D72A88E75F00DBFC713CDC73E6980C31479") { powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$p" } else { Write-Error "启动器下载或校验失败" }
+$p="$env:TEMP\jianwei-setup.ps1"; curl.exe -fsSL https://github.com/lllzz6767676/jianwei-eda/releases/download/windows-setup-v1.1.3/setup.ps1 -o "$p"; if ($LASTEXITCODE -eq 0 -and (Get-FileHash -LiteralPath $p).Hash -eq "30756F205B89ADB74C60445129F87E82D25FF4655492FAC66B73B5B2DFA4EC0B") { powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$p" } else { Write-Error "启动器下载或校验失败" }
 ```
 
 以后双击 `%LOCALAPPDATA%\Jianwei\start.cmd` 即可启动。浏览器读取的是图页快照，改线后再读一次即可更新。要在原图上点读或确认删除元件，请安装随包的 EDA 扩展。
