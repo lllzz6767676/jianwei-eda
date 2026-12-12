@@ -6,7 +6,9 @@
 
 ## 安装与点读
 
-**[下载见微 v1.8.8 插件（.eext）](https://github.com/lllzz6767676/jianwei-eda/releases/download/v1.8.8/schematic-reader_v1.8.8.eext)** · [看图安装](使用指南.md#安装到嘉立创-eda) · [先试离线示例](https://github.com/lllzz6767676/jianwei-eda/releases/download/v1.8.8/jianwei-assembly-demo.html)
+**[下载见微 v1.8.9 插件（.eext）](https://github.com/lllzz6767676/jianwei-eda/releases/download/v1.8.9/schematic-reader_v1.8.9.eext)** · [看图安装](使用指南.md#安装到嘉立创-eda) · [先试离线示例](https://github.com/lllzz6767676/jianwei-eda/releases/download/v1.8.9/jianwei-assembly-demo.html)
+
+**从旧版升级**　关闭旧的问答服务，重新运行下方 Windows 安装命令一次。在 EDA 里重新导入新版扩展。已转发的 HTML 自带旧程序，需用新版重新导出。
 
 在嘉立创 EDA **专业版**里离线点读，只需上面的一个文件。无需 API 密钥、Node.js 或命令行。
 
@@ -20,19 +22,21 @@
 
 ## Windows 一键使用模型（可选）
 
+点选时先显示本机讲解，旁边的 **模型思考中** 表示正在请求模型。若回答没有通过接线核对，首页保留本机讲解，原文可在「详细复核」查看。读取列表不会逐个发起付费问答，实际调用仍受余额、权限和限流影响。
+
 在 PowerShell 运行下面一行，首次按提示输入自己的硅基流动国内站 API 密钥。浏览器右上角可选 **读取 EDA 图页** 或 **打开网表**，也可以直接试用示例。在启动面板搜索模型，选择要先看的元件或网络，点「开始」才会发起分析。[安装、换图与更换密钥](使用指南.md#windows-一键配置)
 
 ```powershell
-$p="$env:TEMP\jianwei-setup.ps1"; curl.exe -fsSL https://github.com/lllzz6767676/jianwei-eda/releases/download/windows-setup-v1.1.1/setup.ps1 -o "$p"; if ($LASTEXITCODE -eq 0 -and (Get-FileHash -LiteralPath $p).Hash -eq "71CCE61902F6D7B0E584CDD4166E01AFE9CEF769C6B815FB781DE452C9E12886") { powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$p" } else { Write-Error "启动器下载或校验失败" }
+$p="$env:TEMP\jianwei-setup.ps1"; curl.exe -fsSL https://github.com/lllzz6767676/jianwei-eda/releases/download/windows-setup-v1.1.2/setup.ps1 -o "$p"; if ($LASTEXITCODE -eq 0 -and (Get-FileHash -LiteralPath $p).Hash -eq "AFFEF89DA3701C6922AF08BCA8985D72A88E75F00DBFC713CDC73E6980C31479") { powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$p" } else { Write-Error "启动器下载或校验失败" }
 ```
 
 以后双击 `%LOCALAPPDATA%\Jianwei\start.cmd` 即可启动。浏览器读取的是图页快照，改线后再读一次即可更新。要在原图上点读或确认删除元件，请安装随包的 EDA 扩展。
 
-**其他用法**　离线试用可以只下载一个 HTML，双击后选「仅离线点读」。使用本机模型、自建服务或其他厂商的 API，可下载完整 ZIP。[中文使用指南](使用指南.md) · [v1.8.8 完整包](https://github.com/lllzz6767676/jianwei-eda/releases/download/v1.8.8/jianwei-1.8.8.zip) · [全部发布文件与校验值](https://github.com/lllzz6767676/jianwei-eda/releases/tag/v1.8.8)
+**其他用法**　离线试用可以只下载一个 HTML，双击后选「仅离线点读」。使用本机模型、自建服务或其他厂商的 API，可下载完整 ZIP。[中文使用指南](使用指南.md) · [v1.8.9 完整包](https://github.com/lllzz6767676/jianwei-eda/releases/download/v1.8.9/jianwei-1.8.9.zip) · [全部发布文件与校验值](https://github.com/lllzz6767676/jianwei-eda/releases/tag/v1.8.9)
 
 **先试用**　打开装配取舍示例，选「仅离线点读」，点状态灯旁的 R2。选「需要这项功能」，R2 和 D1 都应保留。换成「接受失去这项功能」，分别确认调试和生产验收都用不到这盏灯，两者就会列为省装候选。再点同为 1 kΩ 的 R8，它接到扩展口，外接设备的用途还要确认。整个过程可以断网操作。
 
-[下载 UNO 原图点读与双模型对照](https://github.com/lllzz6767676/jianwei-eda/releases/download/v1.8.8/jianwei-uno-demo.html) · [观看 UNO 操作实录](competition/见微-UNO装配复核.mp4) · [三张真实板点读](build/dist/见微-三张真实板点读.html) · [下载装配取舍示例](https://github.com/lllzz6767676/jianwei-eda/releases/download/v1.8.8/jianwei-assembly-demo.html) · [整板点读](build/dist/见微-原理图点读示例.html) · [目标验收表](competition/acceptance.md)
+[下载 UNO 原图点读与双模型对照](https://github.com/lllzz6767676/jianwei-eda/releases/download/v1.8.9/jianwei-uno-demo.html) · [观看 UNO 操作实录](competition/见微-UNO装配复核.mp4) · [三张真实板点读](build/dist/见微-三张真实板点读.html) · [下载装配取舍示例](https://github.com/lllzz6767676/jianwei-eda/releases/download/v1.8.9/jianwei-assembly-demo.html) · [整板点读](build/dist/见微-原理图点读示例.html) · [目标验收表](competition/acceptance.md)
 
 **试试一盏能省的灯和一颗要保留的排阻。** 打开 UNO 点读 HTML，选择「仅离线点读」，点绿灯 ON。产品、调试和验收都用不到上电提示时，可以只省这颗灯。再点图中 RN4 的任意一节，能看到它的四节电阻实际装在同一个八脚封装内。拿掉整颗还会断开 USB 上传所需的两条串口线。切到「单脚改接副本」，同一颗灯接到了共享的 IO0，点亮条件和装配建议随之改变。两图可对照两款模型的原话、引脚依据与工程复核。[独立实板记录和采购差额](competition/uno-evidence.md) · [双模型逐题结果与复跑命令](competition/uno-results.md)
 
@@ -85,7 +89,7 @@ npm ci
 npm run ai -- serve --provider siliconflow
 ```
 
-打开见微即可预选常用主模型和可选的对照模型。填本机服务配对码并点 **读取模型**，即可查看服务提供的模型。选 **先分析整图，再随点选分析** 时，整图报告在独立的 **整图分析** 中查看。大图按接线分段。点选元件或网络后，**详细复核** 随选区更新。选 **点到哪个就分析哪个** 时直接从当前选区开始。连续点选时，在手头的请求结束后读取最新选区。回到相同接线可复用本次会话完成的回答。
+填本机服务配对码，点 **读取模型**。看到「已连接，已读取 … 个模型」后再选主模型和对照模型。读取失败时会清空选项并禁用「开始」，也可以继续离线点读。选 **先分析整图，再随点选分析** 时，整图报告在独立的 **整图分析** 中查看。大图按接线分段。点选元件或网络后，**详细复核** 随选区更新。选 **点到哪个就分析哪个** 时直接从当前选区开始。连续点选时，在手头的请求结束后读取最新选区。回到相同接线可复用本次会话完成的回答。
 
 选择云端时，界面会显示目的域名及接线范围。模型收到问题、相关网表和取得的原厂手册摘录。两款模型独立作答，回答可展开引脚引用并打开手册原页。报价单由本机读取。API 密钥保留在本机服务。每份回答会经过接线检查，重试后仍有疑点会在回答前标出。
 
@@ -176,6 +180,7 @@ npm run examples -- --netlist build/model-runs/eda-live.json
 
 | 检查 | 结果 |
 | --- | --- |
+| v1.8.9 点读与模型连接 | 145 项自动测试通过。Edge 模拟未连接、配对失败、空列表、过期响应和调用失败，核对切换选区与「模型思考中」提示。新增运放反馈、改线和 SMA 接口回归用例。 |
 | v1.8.8 GitHub 发行文件 | 140 项自动测试通过。Edge 断网验证了两份浏览器配置之间转交装配方案的流程，UNO 示例核对 16 条历史记录，保留一条超时记录。在 EDA V4.1.128 的独立样板上，选区对象与 ID 均指向 R14。改接单脚后讲解随之改变。删除状态灯支路后，其余 171 个引脚保留原网名。[复跑命令](使用指南.md#开发者复跑) |
 | v1.8.0 从原理图删除一项功能 | 在嘉立创 EDA 专业版 4.1.128 的独立工程中选中状态灯支路。取消后仍有原来的 36 个位号。确认后只移除 R14 和 LED1，余下 34 个位号的 171 个引脚逐一对上原来的网名。测试脚本提供选中对象和弹窗选择，正式扩展执行删除，再由宿主导出网表核对。[确认框、删除前后的完整位号](competition/native-feature-removal-v1.8.0.json) |
 | v1.5.0 装配取舍 | 在嘉立创 EDA 专业版 V4.1.128 点选同一支路，依次得到应保留、待确认和省装候选。关闭点读后重开恢复选择。从原生菜单保存的文件在断网浏览器中恢复原图、两项确认和两个候选装配位。 |

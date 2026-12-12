@@ -155,7 +155,68 @@ function translator(index: CircuitIndex, c: Component, pins: ConnectedPin[]) {
   return reading;
 }
 
+// The TLV9062 D package pin table comes from TI SBOS839, section 5.
+// Other op-amps must supply explicit channel labels. A model name alone
+// cannot establish the gain or feedback topology.
+function signalDevice(index:CircuitIndex,c:Component,pins:ConnectedPin[]):ComponentFunction|undefined {
+  const info=metadata(c);
+  const tlv=[c.model,c.value].some(v=>/^TLV9062ID(?:R|T)?$/i.test(v?.trim()||''));
+  const opamp=tlv||/运算放大器|运放|\bop[ -]?amp\b|operational amplifier/i.test(info);
+  if(opamp) {
+    const channels:string[]=[],proof:ConnectedPin[]=[],used:string[]=[];
+    for(const [alias,n,o,m,p] of [['A','1','1','2','3'],['B','2','7','6','5'],['C','3','','',''],['D','4','','','']]){
+      if(tlv&&!o)continue;
+      function get(role:'OUT'|'IN-'|'IN+',num:string){
+        const matches=pins.filter(pin=>{
+          const l=label(pin).replace(/[\s_]/g,'').replace(/[−–]/g,'-');
+          const base=role==='OUT'?'OUT':'IN',sign=role==='OUT'?'':role.slice(-1);
+          if(tlv&&pin.endpoint.pin!==num)return false;
+          if(tlv&&(!l||l===num))return true;
+          const suffixes=alias==='A'?[alias,n,'']:[alias,n];
+          return suffixes.some(x=>[base+x+sign,base+sign+x,x+base+sign].includes(l));
+        });
+        return matches.length===1?matches[0]:undefined;
+      }
+      const out=get('OUT',o),minus=get('IN-',m),plus=get('IN+',p);
+      if(!out||!minus||!plus||new Set([out,minus,plus].map(x=>x.endpoint.pin)).size!==3)continue;
+      proof.push(out,minus,plus);
+      const same=out.net.id===minus.net.id;
+      if(same&&plus.net.id!==out.net.id&&!ground(out)&&!/^(?:VCC|VDD|VSS|\+?\d+V\d*)$/i.test(name(out))){
+        used.push(alias);
+        channels.push(alias+' 路的 '+c.ref+'.'+out.endpoint.pin+' 输出与 '+c.ref+'.'+minus.endpoint.pin+' 反相输入同接 '+name(out)+
+          '，'+c.ref+'.'+plus.endpoint.pin+' 同相输入接 '+name(plus)+'。这是电压跟随器，在线性工作范围内 Vout ≈ Vin，电压增益约为 1。');
+      }else{
+        channels.push(alias+' 路'+[out,minus,plus].map(x=>path(c,x)).join('，')+'。'+
+          (same?'还需核查这一路是否闲置或接到了固定电位。':'输出没有直接接回反相输入，需沿反馈元件复核增益。'));
+      }
+    }
+    const both=tlv||channels.length>1;
+    const loss='少装整颗 '+c.ref+' 会失去它提供的'+(tlv?'两路运放功能。':'信号处理功能。');
+    const check=both?'先核对同一颗芯片内的其他通道，不能只看一路决定省掉整颗芯片。':'先确认这颗芯片的其他通道和前后级都不需要它。';
+    const role=used.length?'这颗芯片的 '+used.join('、')+' 路让输出电压跟着输入电压变化。后面的电路需要电流时，主要由这颗芯片来提供，前面的信号源就不用直接带动它。':
+      '这是'+(tlv?'一颗带两路放大电路的芯片。':'一颗运算放大器。')+'它根据两个输入端的电压差改变输出，具体怎样处理信号取决于周围的接线。';
+    return describe(index,c,proof.length?proof:pins.slice(0,8),used.length?used.join('、')+' 路电压跟随与缓冲':'运算放大器的信号处理',
+      role,loss+check,(tlv?c.ref+' 是双路运算放大器。':'')+(channels.join('')||'当前接线没有给出完整的输入、输出和反馈路径，无法确定闭环增益。')+
+      (tlv?'去掉整颗会同时移除 A、B 两路。':''),'核对供电、输入共模范围、输出摆幅及负载。'+check);
+  }
+  // An SMA connector alone tells us neither the direction nor the remote device.
+  const sma=[c.model,c.value].some(v=>/^(?:KH-)?SMA[-_]KE5\.4$/i.test(v?.trim()||''))||
+    (/(?:^|[^A-Z\d])(?:RP[-_ ]?)?SMA(?:$|[^A-Z\d])/i.test(info)&&/同轴|射频连接器|coaxial|RF connector|SMA[ -]?(?:连接器|插座|母头|公头|jack|socket)/i.test(info));
+  if(!sma)return;
+  const signals=pins.filter(p=>!ground(p));
+  const unique=signals.length===1?signals[0]:undefined;
+  const ends=unique?.net.endpoints.filter(e=>e.componentId!==c.id).slice(0,3).map(e=>(index.components.get(e.componentId)?.ref||e.componentId)+'.'+e.pin);
+  const via=unique?path(c,unique)+(ends?.length?'，同网还连到 '+ends.join('、'):'')+'。':'';
+  const loss='不装它就不能从这个位置接同轴线。';
+  return describe(index,c,[...signals,...pins.filter(ground)].slice(0,8),'SMA 同轴线接口',
+    '这是接同轴线的插座，可以把信号送到板上，也可以把板上的信号引出来。',loss+'如果这里只在调试时用，先确认成品和出厂测试都不需要这个口。',
+    c.ref+' 是 SMA 同轴连接器。'+via+'仅凭接口型号和网名不能确定信号方向，也不能断定这里接天线。'+loss,
+    '沿非地引脚追到前后级，结合封装图核实中心触点和外壳接地。确认外接、调试和验收需求。');
+}
+
 export function componentFunction(index: CircuitIndex, c: Component, pins: ConnectedPin[]): ComponentFunction | undefined {
+  const signal=signalDevice(index,c,pins);
+  if(signal)return signal;
   const converted = translator(index,c,pins);
   if (converted) return converted;
   const model = metadata(c);

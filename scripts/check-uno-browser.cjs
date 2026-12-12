@@ -277,7 +277,7 @@ async function liveReplay(browser, url, archive, id, pageIndex) {
         return Promise.reject(Error('Unexpected HTTP endpoint'));
       }
       if (url.pathname === '/models') return Promise.resolve(Response.json({ defaultModel: replies[0].model,
-        models: replies.map(({ model }) => ({ id: model, label: model, local: true })) }));
+        models: replies.map(({ model }) => ({ id: model, label: model, local: true, service:'离线回放' })) }));
       const body = JSON.parse(init.body);
       window.unoReplay.requests.push(body);
       return Promise.resolve(Response.json(replies.find(reply => reply.model === body.model)));
@@ -294,7 +294,7 @@ async function liveReplay(browser, url, archive, id, pageIndex) {
   await action(browser, 'dialog button[name=load]');
   await until(() => browser.evaluate(model => {
     const dialog = document.querySelector('dialog.reader-start');
-    return dialog.querySelector('.ask-connection').innerText.startsWith('已读取 2 个模型') &&
+    return dialog.querySelector('.ask-connection').innerText.startsWith('已连接，已读取 2 个模型') &&
       !dialog.querySelector('button[type=submit]').disabled &&
       [...dialog.querySelector('select[name=second]').options].some(option => option.value === model && !option.disabled);
   }, replies[1].model), 'the second archived model');

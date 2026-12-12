@@ -18,12 +18,12 @@ async function checkC7Review(browser, url) {
   await browser.cdp('Page.navigate', { url });
   await until(() => browser.evaluate(() => !!document.querySelector('dialog[open] #ask form') &&
     document.querySelector('#object-picker')?.options.length > 1), 'C7 点读入口');
-  const footer = await browser.evaluate(() => {
+  const footer = await browser.evaluate(async () => {
     const form = document.querySelector('#ask form');
     const picker = document.querySelector('#object-picker');
     picker.value = [...picker.options].find(o => /^C7\s/.test(o.textContent.trim())).value;
     picker.dispatchEvent(new Event('change'));
-    const model = form.elements.primary.value;
+    const model = 'review-fixture';
     window.reviewCalls = [];
     window.fetch = async (url, init) => {
       if (new URL(url).pathname === '/models') return Response.json({
@@ -37,6 +37,8 @@ async function checkC7Review(browser, url) {
     form.elements.scope.dispatchEvent(new Event('change'));
     form.elements.pair.value = 'review-test';
     form.elements.pair.dispatchEvent(new Event('input'));
+    form.elements.load.click();
+    for(let n=0;form.elements.primary.disabled&&n<80;n++)await new Promise(r=>setTimeout(r,10));
     const button = form.querySelector('button[type=submit]'), box = button.getBoundingClientRect();
     const x = box.x + box.width / 2, y = box.y + box.height / 2;
     return { label: button.textContent, last: form.lastElementChild.lastElementChild === button, x, y,
@@ -50,7 +52,7 @@ async function checkC7Review(browser, url) {
   await until(() => browser.evaluate(() => !document.querySelector('dialog[open]') &&
     document.querySelector('.ask-answer')?.textContent.includes('复核测试原文 · C7')), '底部开始按钮提交 C7');
   for (const mode of ['beginner', 'engineer', 'both']) {
-    const face = await browser.evaluate(mode => {
+    const face = await browser.evaluate(async mode => {
       document.querySelector('[data-mode="' + mode + '"]').click();
       const card = document.querySelector('#selection'), review = card.querySelector('.detailed-review');
       const readings = [...card.querySelectorAll('.reading')];
@@ -82,8 +84,8 @@ async function checkShortReading(browser,url) {
   for (const correct of [true,false]) {
     await browser.cdp('Page.navigate',{url});
     await until(() => browser.evaluate(() => document.querySelector('#object-picker')?.options.length > 1), '电阻点读入口');
-    await browser.evaluate(correct => {
-      const f = document.querySelector('#ask form'), model = f.elements.primary.value;
+    await browser.evaluate(async correct => {
+      const f = document.querySelector('#ask form'), model = 'summary-fixture';
       const choose = id => { const p=document.querySelector('#object-picker');p.value='component:'+id;p.dispatchEvent(new Event('change')); };
       window.pickPart = choose;
       window.shortCalls = [];
@@ -102,6 +104,8 @@ async function checkShortReading(browser,url) {
       f.elements.scope.dispatchEvent(new Event('change'));
       f.elements.pair.value='test-short';
       f.elements.pair.dispatchEvent(new Event('input'));
+      f.elements.load.click();
+      for(let n=0;f.elements.primary.disabled&&n<80;n++)await new Promise(r=>setTimeout(r,10));
       f.requestSubmit();
     },correct);
     await until(() => browser.evaluate(() => document.querySelector('.ask-answer')?.textContent.includes('完整正文')), '收到当前器件的原文');
@@ -159,14 +163,14 @@ async function main() {
         };
         const f = document.querySelector('#ask form'),
           field = (n) => f.elements.namedItem(n);
-        if (field('primary').disabled || field('primary').options.length < 2 || !f.querySelector('[type=submit]').disabled)
-          throw Error('首次进入时应可预选模型，运行需先配对');
-        field('primary').value = preset;
-        field('primary').dispatchEvent(new Event('change'));
+        if (!field('primary').disabled || field('primary').value || !f.querySelector('[type=submit]').disabled)
+          throw Error('未读取服务前不允许选择模型');
         field('pair').value = 'session-test';
         field('pair').dispatchEvent(new Event('input'));
         field('load').click();
         for (let n = 0; field('primary').disabled && n < 80; n++) await new Promise((r) => setTimeout(r, 10));
+        field('primary').value = preset;
+        field('primary').dispatchEvent(new Event('change'));
         field('scope').value = scope;
         field('scope').dispatchEvent(new Event('change'));
         if (scope === 'board') field('question').value = '整图的各路供电是什么？';

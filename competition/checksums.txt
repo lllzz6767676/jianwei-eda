@@ -75,3 +75,6 @@ c8ff75156a049bf420d48ab7157700565418ad70f3f1212d303504e504f647a8  build/dist/v1.
 1daa3ff4a11e82ab5f3ecb9917a2c147a4cf3b7253daecdb6dd289f318084f9c  build/dist/schematic-reader_v1.8.8.eext
 33c94b58c766f6aff4ece73916bfdf6d429f0b289bb75e4e2e172dd770904f26  build/dist/v1.8.8/jianwei-assembly-demo.html
 39bfc93e8fbac2826ebfad1feedae2381f939fecb768c4fff400e8884c2fd39b  build/dist/v1.8.8/jianwei-uno-demo.html
+48f297b38c8a1d4284812c4ed7e55df3d2f8239e28b057666fa87d332f46f23b  build/dist/schematic-reader_v1.8.9.eext
+56848c0eec17f3c44676d08b3c01422a956cbb3ce85c19ed6ef2ee12a3ea8ccc  build/dist/v1.8.9/jianwei-assembly-demo.html
+79ea791a43b1fc4e8558e837b36859bdd2773692daca436bab7016f9a749f9aa  build/dist/v1.8.9/jianwei-uno-demo.html

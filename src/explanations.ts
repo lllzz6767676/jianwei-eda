@@ -66,6 +66,7 @@ export function kind(component?: Component): PartKind {
   // Ratings such as switch frequency and on-resistance describe many ICs and transistors.
   if (/^[QT]\d/i.test(component.ref) && properties.some(p => /[PN]沟道|MOSFET|晶体管类型|\b(?:NPN|PNP)\b/i.test(p))) return 'unknown';
   if (/^L\d/i.test(component.ref) && properties.some(p => /电感值|\d\s*[munμµ]H\b/i.test(p))) return 'unknown';
+  if (/^(?:KH-)?SMA[-_]KE5\.4$/i.test(component.model)||/运算放大器|运放|同轴连接器|coaxial connector|operational amplifier/i.test(properties.join(' ')))return 'unknown';
   const identified = partPatterns.find(([, pattern]) => properties.some(property => pattern.test(property)))?.[0];
   if (identified) return identified;
   if (/^R\d+[A-Z]?$/i.test(component.ref)) return 'resistor';
@@ -868,10 +869,8 @@ export function explainComponent(index: CircuitIndex, component: Component): Exp
   const simple = simpleDevice(index,component,pins,type);
   if (simple) return simple;
   const review = reviewConnections(index, component, pins);
-  const keyPins = pins.filter(p => !groundName.test(p.net.name));
-  const mapping = (keyPins.length ? keyPins : pins).slice(0, 3).map(p => pinText(index, p.endpoint) + ' → ' + netName(p.net)).join('，');
   const identity = component.ref + (component.value ? '（' + component.value + '）' : '');
-  let engineering = mapping ? '主要端点为 ' + mapping + '。按器件引脚定义复核各网络的用途。' : review.connected;
+  let engineering = review.connected + review.loss + review.check;
   if (type === 'resistor' && pins.length === 2 && pins[0].net.id !== pins[1].net.id) {
     engineering = identity + ' 串接 ' + pins.map(pin => netName(pin.net)).join(' 与 ') + '。留空会断开这条路。' +
       (isZeroOhm(component) ? '这是零欧姆跨接位，核对其装配配置。' :
