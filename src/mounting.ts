@@ -204,7 +204,7 @@ export function mountingRule(index: CircuitIndex, c: Component, reading: Explana
     return explain(rule('bus-device', ref+' 的 I²C 通信','不装将失去该芯片参与的总线功能。','检查芯片用途、地址设定、上拉和其他总线设备。','需要与这颗芯片通信就保留。'),
       '芯片通过 '+net(sda)+' 传数据，靠 '+net(scl)+' 确定读写节拍。去掉它就失去了这颗芯片的功能，其他设备是否受影响还要看各自的接线。');
   }
-  if (port(c) && nets.some(p=>peers(p.net,()=>true).length)) {
+  if (!reading.functional && port(c) && nets.some(p=>peers(p.net,()=>true).length)) {
     const usb=type==='usb', debug=pins.some(p=>peers(p.net,(o,e)=>controller(o)&&pinRole(o,e)==='swdio').length) &&
       pins.some(p=>peers(p.net,(o,e)=>controller(o)&&pinRole(o,e)==='swclk').length);
     const purpose=debug?'SWD 调试连接':usb?'USB 连接':'对外连接';

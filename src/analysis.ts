@@ -5,7 +5,7 @@ import { citeShunt, shuntAnchor, shuntConnections, shuntIssues, validShunt, type
 import { arrayCircuit, arrayContextNets, arrayObservations } from './resistor-arrays';
 import { groundedCardSummary } from './card-summary';
 import { translatorTextIssues } from './translator-reference';
-import { wiringConflicts } from './wiring-review';
+import { signalCheckPrompt, wiringConflicts } from './wiring-review';
 
 export type AnalysisScope = 'component' | 'net' | 'board';
 interface SeriesPair {
@@ -214,6 +214,7 @@ export function analysisQuery(ctx: AnalysisContext, question: string): string {
     '元件', ctx.components.join(' | '), '电气连接', ...ctx.nets.map(net => net.id + ' ' + net.line),
     ...(ctx.traces.length ? ['按器件整理的两端接线（斜线分隔两个引脚）', ...ctx.traces] : []),
     ...(ctx.anchors.length ? ['按引脚索引的接线', ...ctx.anchors] : []),
+    ...signalCheckPrompt(ctx),
     ...(ctx.series ? [
       '核对支路的两个外端和各自所接的网络。只有在这些网络或图上已给出的控制通路中找到信号端点，才能把该信号列入点亮条件。',
       '题目涉及不同电平、供电或装配状态时，逐个检查从供电或驱动端经灯的 A 到 K 再返回电源是否形成闭合路径、是否经过原电阻，以及 A、K 之间是否有足够的正向电压。箭头只按标明的引脚排列。',

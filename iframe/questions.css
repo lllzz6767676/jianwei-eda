@@ -50,7 +50,10 @@
 .reading .reader-indicator{display:inline-flex;align-items:center;font-size:12px;font-weight:500;line-height:1.55;vertical-align:middle;margin-left:8px;background:#f1f5fa;color:#566578;padding:1px 7px;border-radius:4px}
 .reading .reader-indicator[data-state=thinking]{color:#116cc1;background:#e6f7ff}
 .reading .reader-indicator[data-state=thinking]::before{content:"";border:2px solid #aed9ff;border-top-color:#1890ff;width:8px;height:8px;border-radius:100%;margin-right:5px;animation:jw-thinking 1s linear infinite}
-.reading .reader-indicator:is([data-state=partial],[data-state=failed]){color:#99420b;background:#fff5eb}
+.reading .reader-indicator:is([data-state=partial],[data-state=failed],[data-state=review]){color:#99420b;background:#fff5eb}
 .reading .reader-feedback,.reading .summary-source{display:block;color:#566578;font-size:12px;overflow-wrap:anywhere;margin:4px 0}
 @keyframes jw-thinking{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.reading .reader-indicator[data-state=thinking]::before{animation:none}}
+.reading .reader-actions{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:6px 0 2px}
+.reading .reader-actions button{font:inherit;padding:4px 8px;border:1px solid #b5d9ff;color:#116cc1;background:#fff;border-radius:4px;cursor:pointer}
+.reading .reader-actions button:hover,.reading .reader-actions button:focus-visible{border-color:#1890ff;background:#e6f7ff}

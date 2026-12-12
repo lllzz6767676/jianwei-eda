@@ -39,6 +39,8 @@ async function checkC7Review(browser, url) {
     form.elements.pair.dispatchEvent(new Event('input'));
     form.elements.load.click();
     for(let n=0;form.elements.primary.disabled&&n<80;n++)await new Promise(r=>setTimeout(r,10));
+    form.elements.primary.value=model;
+    form.elements.primary.dispatchEvent(new Event('change'));
     const button = form.querySelector('button[type=submit]'), box = button.getBoundingClientRect();
     const x = box.x + box.width / 2, y = box.y + box.height / 2;
     return { label: button.textContent, last: form.lastElementChild.lastElementChild === button, x, y,
@@ -108,9 +110,12 @@ async function checkShortReading(browser,url) {
       f.elements.pair.dispatchEvent(new Event('input'));
       f.elements.load.click();
       for(let n=0;f.elements.primary.disabled&&n<80;n++)await new Promise(r=>setTimeout(r,10));
+      f.elements.primary.value=model;
+      f.elements.primary.dispatchEvent(new Event('change'));
       f.requestSubmit();
     },mode);
     await until(() => browser.evaluate(() => document.querySelector('.ask-answer')?.textContent.includes('完整正文')), '收到当前器件的原文');
+    if(mode==='swapped-body')assert.equal(await browser.evaluate(()=>document.querySelector('.reader-indicator').innerText),'需复核');
     const hasSummary = () => browser.evaluate(()=>!!document.querySelector('.reading .summary-source'));
     assert.equal(await hasSummary(),correct);
     assert.deepEqual(await browser.evaluate(()=>window.shortCalls),[['R8',true]]);

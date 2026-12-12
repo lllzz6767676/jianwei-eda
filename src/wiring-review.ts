@@ -68,6 +68,7 @@ export function wiringConflicts(ctx: AnalysisContext, text: string): string[] {
     }
   }
   if (ctx.packageSummary) packageConflicts(ctx,text,warnings);
+  signalConflicts(ctx,normalized,warnings);
   const pads = new Set(ctx.components.filter(c=>/^\S+ TP_SP$/i.test(c)).map(c=>upper(c.split(' ')[0])));
   if (pads.size) {
     for (const clause of text.split(/[。；;！？\n]/)) {
@@ -77,6 +78,72 @@ export function wiringConflicts(ctx: AnalysisContext, text: string): string[] {
     }
   }
   return [...warnings].slice(0,4);
+}
+
+// A voltage follower transfers a signal between distinct nets. A connector
+// with only one visible contact gives no evidence of an attached cable or load.
+function signalFacts(ctx:AnalysisContext) {
+  if(ctx.scope!=='component'||!ctx.partModel)return;
+  const model=ctx.partModel.trim();
+  if(/^(?:KH-)?SMA[-_]KE5\.4$/i.test(model)&&ctx.nets.length===1){
+    const [row]=ctx.nets;
+    const endpoints=row.line.split(' = ')[1]?.split(', ');
+    if(endpoints?.length===1&&endpoints[0].startsWith(ctx.target+'.'))return {kind:'contact' as const};
+  }
+  if(!/^TLV9062ID(?:R|T)?$/i.test(model))return;
+  const followers:{input:string;output:string}[]=[];
+  for(const [channel,out,minus,plus] of [['A','1','2','3'],['B','7','6','5']]){
+    const find=(pin:string,name:string)=>{
+      const rows=ctx.nets.filter(n=>n.line.split(' = ')[1]?.split(', ').some(value=>
+        [ctx.target+'.'+pin,ctx.target+'.'+pin+'('+name+')'].includes(value)));
+      return rows.length===1?rows[0].id:undefined;
+    };
+    const output=find(out,'OUT'+channel),neg=find(minus,'IN'+channel+'-'),input=find(plus,'IN'+channel+'+');
+    const outputName=ctx.nets.find(n=>n.id===output)?.line.split(' = ')[0]||'';
+    if(input&&output&&output===neg&&input!==output&&!/^(?:[ADP]?GND|0V|VCC|VDD|VSS|地|\+?\d+V\d*)$/i.test(outputName)){
+      followers.push({input,output});
+    }
+  }
+  const singleChannel=ctx.nets.every(n=>n.line.split(' = ')[1]?.split(', ').every(pin=>
+    !pin.startsWith(ctx.target+'.') || /^(?:[1-4]|8)(?:\(|$)/.test(pin.slice(ctx.target.length+1))));
+  if(followers.length)return {kind:'buffer' as const,followers,singleChannel};
+}
+
+export function signalLimit(ctx:AnalysisContext):string|undefined {
+  if(signalFacts(ctx)?.kind==='contact'){
+    return '这里只看到 '+ctx.target+' 的一个接点。少装会失去这个插口，整机能否继续通信，还要看外接设备和是否有其他通路。';
+  }
+}
+
+export function signalCheckPrompt(ctx:AnalysisContext):string[] {
+  const facts=signalFacts(ctx);
+  if(facts?.kind==='contact')return ['把该类接口的一般用途与图中能证实的外接用途分开。只有一个接点时，只说明这个插口本身会失去什么。外设、芯线位置、信号类型和方向均未知，不能据此判断整机功能丧失。'];
+  if(facts?.kind==='buffer')return ['区分信号传递与导线直连。先看输出是否直接反馈到反相输入，再推断闭环电压增益及去掉芯片后损失的功能。不能只按芯片的通用用途猜接法。'];
+  return [];
+}
+
+function signalConflicts(ctx:AnalysisContext,text:string,warnings:Set<string>) {
+  const facts=signalFacts(ctx);
+  if(!facts)return;
+  const clauses=text.replace(/\s/g,'').split(/[。！？；;，,]/);
+  for(const clause of clauses){
+    if(/不能判断|无法判断|无法证明|无法推断|无法确定|不能证明|不可|不应|不一定|不代表|并非|不是|没有|尚未|是否|未知|不确定|而非|并不|未必|不属于|可能|假设|如果|例如|需确认|需核对|若|不要|避免/.test(clause))continue;
+    if(facts.kind==='contact'){
+      if(/(?:整机|整个系统|系统|整板|全板|板子|产品)(?:将|会|就|因此|直接|完全){0,3}(?:失去|丧失|无法|不能|不再具备)/.test(clause))
+        warnings.add(ctx.target+' 的单个接点不能证明整机功能丧失。请只说明这个插口的影响。');
+      if(/不能|无法/.test(clause))continue;
+      if(/(?:外接|连到|连接到|接入|接的是|直接接|接有)(?:了)?(?:外部)?(?:射频)?天线|(?:射频|天线)(?:信号)?(?:通道|链路|通路)(?:会|将|被|物理|直接)?(?:中断|断开|失效)|(?:\d+号?(?:脚|引脚)|引脚\d+)(?:就是|为|是)(?:同轴线)?(?:中心|芯线|外壳|屏蔽)/.test(clause))
+        warnings.add(ctx.target+' 只显示一个接点。可确认少装后这里不能插接同轴线，具体信号、外接设备和触点用途仍需核实。');
+    }else{
+      if(/不能|无法/.test(clause))continue;
+      if(facts.singleChannel&&/(?:作|用|成|是|为|实现|进行|提供|处于|属于)(?:一个|一种|电压)?(?:比较器|比较或放大|比较功能|比较电路|开环放大|正反馈|反相放大)/.test(clause))
+        warnings.add(ctx.target+' 的 A 路输出直接反馈到反相输入。同相输入另接一路，在线性范围内应按单位增益缓冲复核。');
+      for(const m of clause.matchAll(/(?:^|[^\w.])(N\d+)(?:与|和|同|、|到)(N\d+)(?:之间)?(?:本来|原本|会|被|直接|物理)?(?:断开|短接|直连|接通|相连|是同一(?:根线|个网))/gi)){
+        const pair=facts.followers.find(p=>[p.input,p.output].every(id=>id===m[1].toUpperCase()||id===m[2].toUpperCase()));
+        if(pair)warnings.add(pair.input+' 和 '+pair.output+' 是两条不同的网络。移除 '+ctx.target+' 会失去缓冲和信号传递功能，两网原本就没有用导线直连。');
+      }
+    }
+  }
 }
 
 function packageConflicts(ctx:AnalysisContext,text:string,warnings:Set<string>) {
