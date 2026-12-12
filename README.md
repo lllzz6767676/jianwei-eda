@@ -1,42 +1,59 @@
 # 见微｜原理图点读与装配取舍
 
-见微是嘉立创 EDA 专业版的通用原理图扩展。拿到一张 AI 生成的电路图，点选元件或连线，就能看它负责什么、去掉后会失去哪些功能或保护。为了沿用同一张图，可以只在本次装板时省装。决定从设计里取消一项功能时，可以核对相关位号和影响，再次确认后直接从原理图删除选中的器件。工程师接手陌生项目，也能沿实际引脚和网名复核供电、复位和调试支路，把图纸和讲解一并导出给同事。
+**在嘉立创 EDA 专业版里点一下元件，见微会根据实际接线，讲清它有什么用、什么情况下可以省、不焊会影响什么。**
 
-**工具生态赛道 · #嘉立创EDA AI生态热身赛**
+比如，你用不到板上的指示灯，旁边的电阻也能一起省掉吗？点一下这颗电阻，就能查它是否只给这盏灯限流，还是别的电路也在用它。
+
+**[下载插件 v1.8.9](https://github.com/lllzz6767676/jianwei-eda/releases/download/v1.8.9/schematic-reader_v1.8.9.eext)**　·　[看图安装](使用指南.md#安装到嘉立创-eda)　·　[免安装试用](https://github.com/lllzz6767676/jianwei-eda/releases/download/v1.8.9/jianwei-assembly-demo.html)　·　[接入 AI](#windows-一键使用模型可选)
+
+> **只想先看看效果？** 下载上面的「免安装试用」，用 Edge 或 Chrome 打开，点左下角 **仅离线点读**，再点图上的 **R2**。换成 **R8** 看看，同样是 1 kΩ 的电阻，为什么少焊的影响不同？
 
 ## 安装与点读
 
-**[下载见微 v1.8.9 插件（.eext）](https://github.com/lllzz6767676/jianwei-eda/releases/download/v1.8.9/schematic-reader_v1.8.9.eext)** · [看图安装](使用指南.md#安装到嘉立创-eda) · [先试离线示例](https://github.com/lllzz6767676/jianwei-eda/releases/download/v1.8.9/jianwei-assembly-demo.html)
+要在自己的原理图上点读，只需下载 **一个插件文件**。离线点读无需 API 密钥，也不用敲命令。
 
-**从旧版升级**　关闭旧的问答服务，重新运行下方 Windows 安装命令一次。在 EDA 里重新导入新版扩展。已转发的 HTML 自带旧程序，需用新版重新导出。
+1. **下载插件。** 保存 [schematic-reader_v1.8.9.eext](https://github.com/lllzz6767676/jianwei-eda/releases/download/v1.8.9/schematic-reader_v1.8.9.eext)，不用解压或双击。
+2. **导入插件。** 打开嘉立创 EDA **专业版**，进入一张原理图。点顶部 **高级 → 扩展管理器 → 左下角「导入」**，选刚下载的文件。
+3. **确认启用。** 在 **已安装** 里选 **见微**。右侧显示 **已启用** 后，关闭扩展管理器。
+4. **开启点读。** 回到原理图，点 **高级 → 见微 · 原理图点读 → 开启点读**。在弹窗左下角点 **仅离线点读**。
 
-在嘉立创 EDA **专业版**里离线点读，只需上面的一个文件。无需 API 密钥、Node.js 或命令行。
+![在原理图的高级菜单里找到见微，再选开启点读](docs/installation/open.png)
 
-1. 选 **高级 → 扩展管理器**，点左下角 **导入**，选刚下载的 `.eext` 文件。在 **已安装** 中确认见微显示 **已启用**。
-2. 打开工程里的**原理图图页**，选 **高级 → 见微 · 原理图点读 → 开启点读**。
-3. 点窗口左下角 **仅离线点读**，再点图上的元件或导线。窗口里出现对应的位号或网名，就说明点读成功了。
+**怎么知道装好了？** 点图上的一颗电阻，再点另一颗。点读窗口里的位号跟着变，就装好了。[找不到菜单或导入按钮？看分步截图](使用指南.md#安装到嘉立创-eda)
 
-![在原理图图页的高级菜单中开启见微点读](docs/installation/open.png)
-
-想让模型解读原图，可以用下方的 Windows 启动器[自动配对 EDA](使用指南.md#在-eda-原图内使用)，也可以[手动接入云端或本机模型](使用指南.md#用一个或两个模型读图)。
+- **入门** 用通俗的话解释作用和少焊的影响。**工程师** 可以核对引脚、网名和计算依据。
+- **发给同事** 时，在同一菜单点 **导出工程点读 HTML**。对方用浏览器就能点读，无需安装插件。
 
 ## Windows 一键使用模型（可选）
 
-点选时先显示本机讲解，旁边的 **模型思考中** 表示正在请求模型。若回答没有通过接线核对，首页保留本机讲解，原文可在「详细复核」查看。读取列表不会逐个发起付费问答，实际调用仍受余额、权限和限流影响。
+想让 AI 一起分析，再做下面几步。以下方法适用于 Windows 10 / 11，需要[硅基流动国内站的 API 密钥](https://cloud.siliconflow.cn/account/ak)。[查看详细步骤](使用指南.md#windows-一键配置)
 
-在 PowerShell 运行下面一行，首次按提示输入自己的硅基流动国内站 API 密钥。浏览器右上角可选 **读取 EDA 图页** 或 **打开网表**，也可以直接试用示例。在启动面板搜索模型，选择要先看的元件或网络，点「开始」才会发起分析。[安装、换图与更换密钥](使用指南.md#windows-一键配置)
+1. 打开 **高级 → 扩展管理器 → 已安装 → 见微 → 配置**，勾选 **允许外部交互**。保持 EDA 和原理图打开。
+2. 按 **Win + R**，输入 `powershell`，回车。复制下面整行，粘贴到 PowerShell 后回车。等提示出现，再粘贴自己的 API 密钥并回车。输入时看不到字符是正常的。
 
 ```powershell
 $p="$env:TEMP\jianwei-setup.ps1"; curl.exe -fsSL https://github.com/lllzz6767676/jianwei-eda/releases/download/windows-setup-v1.1.3/setup.ps1 -o "$p"; if ($LASTEXITCODE -eq 0 -and (Get-FileHash -LiteralPath $p).Hash -eq "30756F205B89ADB74C60445129F87E82D25FF4655492FAC66B73B5B2DFA4EC0B") { powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$p" } else { Write-Error "启动器下载或校验失败" }
 ```
 
-以后双击 `%LOCALAPPDATA%\Jianwei\start.cmd` 即可启动。浏览器读取的是图页快照，改线后再读一次即可更新。要在原图上点读或确认删除元件，请安装随包的 EDA 扩展。
+3. **保留命令窗口。** 看到 **EDA 已自动配对** 后，回到原理图重新开启点读。只想在浏览器试用，也可以直接用自动打开的示例。
+4. 看到 **已连接，已读取 … 个模型** 后，选一个主模型。分析方式选 **点到哪个就分析哪个**，点 **开始**，再点图上的元件。想同时看两份回答，可以在开始前多选一个对照模型。
 
-**其他用法**　离线试用可以只下载一个 HTML，双击后选「仅离线点读」。使用本机模型、自建服务或其他厂商的 API，可下载完整 ZIP。[中文使用指南](使用指南.md) · [v1.8.9 完整包](https://github.com/lllzz6767676/jianwei-eda/releases/download/v1.8.9/jianwei-1.8.9.zip) · [全部发布文件与校验值](https://github.com/lllzz6767676/jianwei-eda/releases/tag/v1.8.9)
+**下次使用**　按 **Win + R**，输入 `%LOCALAPPDATA%\Jianwei`，回车，双击 `start.cmd`。只用离线点读可以跳过这一步。
 
-**先试用**　打开装配取舍示例，选「仅离线点读」，点状态灯旁的 R2。选「需要这项功能」，R2 和 D1 都应保留。换成「接受失去这项功能」，分别确认调试和生产验收都用不到这盏灯，两者就会列为省装候选。再点同为 1 kΩ 的 R8，它接到扩展口，外接设备的用途还要确认。整个过程可以断网操作。
+密钥只填在启动窗口，**不要填进「本机服务配对码」**。云端分析会发送所选范围内的问题和接线资料，可能产生费用。只读取模型列表不会提交分析。
 
-[下载 UNO 原图点读与双模型对照](https://github.com/lllzz6767676/jianwei-eda/releases/download/v1.8.9/jianwei-uno-demo.html) · [观看 UNO 操作实录](competition/见微-UNO装配复核.mp4) · [三张真实板点读](build/dist/见微-三张真实板点读.html) · [下载装配取舍示例](https://github.com/lllzz6767676/jianwei-eda/releases/download/v1.8.9/jianwei-assembly-demo.html) · [整板点读](build/dist/见微-原理图点读示例.html) · [目标验收表](competition/acceptance.md)
+[配对失败或开始按钮是灰色的](使用指南.md#常见问题) · [从旧版升级](使用指南.md#从旧版升级) · [本机模型与手动配置](使用指南.md#用一个或两个模型读图)
+
+## 示例与更多用法
+
+[下载 UNO 双模型示例](https://github.com/lllzz6767676/jianwei-eda/releases/download/v1.8.9/jianwei-uno-demo.html) · [观看操作实录](competition/见微-UNO装配复核.mp4) · [完整使用指南](使用指南.md) · [全部下载](https://github.com/lllzz6767676/jianwei-eda/releases/tag/v1.8.9)
+
+**工具生态赛道 · #嘉立创EDA AI生态热身赛**　[目标验收表](competition/acceptance.md) · [模型实测记录](competition/compatibility.md)
+
+<details>
+<summary><strong>看真实原理图，比较改线前后的判断</strong></summary>
+
+[三张真实板点读](build/dist/见微-三张真实板点读.html) · [整板点读](build/dist/见微-原理图点读示例.html)
 
 **试试一盏能省的灯和一颗要保留的排阻。** 打开 UNO 点读 HTML，选择「仅离线点读」，点绿灯 ON。产品、调试和验收都用不到上电提示时，可以只省这颗灯。再点图中 RN4 的任意一节，能看到它的四节电阻实际装在同一个八脚封装内。拿掉整颗还会断开 USB 上传所需的两条串口线。切到「单脚改接副本」，同一颗灯接到了共享的 IO0，点亮条件和装配建议随之改变。两图可对照两款模型的原话、引脚依据与工程复核。[独立实板记录和采购差额](competition/uno-evidence.md) · [双模型逐题结果与复跑命令](competition/uno-results.md)
 
@@ -44,10 +61,15 @@ $p="$env:TEMP\jianwei-setup.ps1"; curl.exe -fsSL https://github.com/lllzz6767676
 
 点读文件会在原图上标出选中的电阻、与它串联的灯和两者之间的导线。整板示例保留了一份从 EDA 菜单导出的演示方案，假设产品、调试和生产验收都用不到状态灯。接收方可以修改这一选择，下载自己版本的文件。
 
+</details>
+
+<details>
+<summary><strong>点读、装配选择、删除功能与导出图纸</strong></summary>
+
 ## 在原图上使用见微
 
 1. 按[安装与点读](#安装与点读)打开插件。要联网查商城或调用模型，在扩展配置勾选「允许外部交互」。本机问答服务与扩展请使用同一版本。
-2. 使用模型时，在入口填本机服务配对码，读取模型，选模型与分析方式，点窗口底部的 **开始**。也可选「仅离线点读」直接看图。
+2. Windows 启动器会自动配对。手动启动问答服务时，才需要填写窗口显示的配对码，再点 **读取模型**。选好模型与分析方式后点 **开始**。
 3. 点元件后，**入门**先讲它的作用和少装的影响，**工程师**先按位号、引脚和网名给出简要结论。两种模式都可展开 **详细复核** 查看本机网表、模型原文、手册页及接线依据。双版同显共用一份复核，切换元件时会收起。对本机只能解释部分作用的器件，主模型可补充短讲解。引脚和网名与当前选中项对上后，卡片会显示「模型简述」及模型名。
 4. 在器件卡的 **装配取舍** 中选择需求。点 **查看接线和少焊的后果** 可以对照引脚。对用途不明的器件，点 **列入待确认清单**，让熟悉产品的人接手。
 5. 要改设计，在原生 EDA 器件卡点 **不装配并删除…**。指示灯和串联电阻构成独占支路时，可选 **删除这项功能…** 一起移除。其他功能可在 **自选功能包含的元件** 中勾选同页位号。确认框列出要删的位号和影响，再次确认后才执行，并从原图重新检查实际移除的器件。清理余下的导线、调整网名和同步 PCB 由设计者另行处理。
@@ -77,6 +99,13 @@ npm run demos
 供电、复位、时钟和调试部分参考了立创开发板的中文入门教学及 ST 的 STM32F10xxx 硬件指南。插件根据当前工程的接线生成具体说明。[立创开发板《单片机是什么》](https://openkits-wiki.easyeda.com/zh-hans/fdb/basic/mcu-introduction.html) · [ST《STM32F10xxx 硬件开发指南》](https://shequ.stmicroelectronics.cn/thread-620346-1-1.html)
 
 价格、手册与装配判断显示在所选器件的卡片中。已实测的 V4.1.128 使用可拖动的 EDA 扩展窗口。支持面板接口的版本优先使用右侧面板。原生删件使用专业版的器件删除接口。[官方扩展安装](https://prodocs.lceda.cn/cn/api/user-guide/using-extension.html) · [器件删除 API](https://prodocs.easyeda.com/cn/api/reference/pro-api.sch_primitivecomponent.delete.html)
+
+</details>
+
+<details>
+<summary><strong>手动配置模型与查看对照记录</strong></summary>
+
+已通过 Windows 启动器连接时，可以直接选择对照模型。下面的手动方法适用于[完整包](https://github.com/lllzz6767676/jianwei-eda/releases/download/v1.8.9/jianwei-1.8.9.zip)用户。
 
 ## 用两个模型分析同一张图
 
@@ -110,6 +139,11 @@ v1.4.0 在状态指示灯和按钮复位两份原创网表上，向 DeepSeek、�
 七款有正文的模型都认出了原图由 PC13 驱动 LED1，改接后由 3V3 供电，也都找对了复位按钮和芯片脚号。后续推断出现分歧。例如 GLM 认出了改线后的电源灯，却误称只焊灯、让串联电阻留空会使灯过流。图上两个空焊盘之间没有导体，实际结果是灯不亮。整板题还有模型把标作 `3.3V` 和 `3V3` 的两条网误说成直接相通。
 
 五题的事实和引用均通过自动评分的是 DeepSeek V4.1 Flash，其改线回答还有一句超出接线证据的跨接推断。分享页保留模型原文，在旁边给出逐条复核和图上引脚。动态问答也会根据当前网表提示串联支路、电容或同电压不同网名的对应关系。[五题评分和逐条复核](competition/compatibility.md#对照接线复核模型原文) · [第一轮暴露的问题](competition/history/cloud-v1.3.0/README.md)
+
+</details>
+
+<details>
+<summary><strong>三个复现案例、价格和手册查询</strong></summary>
 
 ## 三个可直接复现的整板案例
 
@@ -145,6 +179,11 @@ npm run matrix
 采购报价单可使用 `购买数量,商品单价` 两列代替数量档和单价，相应价格会标为「报价数量」。价格精确匹配 C 编号和制造商型号，并取最低已记录的数量档。商城报价详情显示适用数量、其他数量档、来源、报价日期和编号。没有编号、没有报价、型号不符和离线分别显示状态。有可用缓存时显示缓存报价与日期。
 
 运行 `node scripts/refresh-public-catalog.cjs` 可按样板网表重新查询商城并更新示例快照。
+
+</details>
+
+<details>
+<summary><strong>开发环境、运行命令与测试记录</strong></summary>
 
 ## 开发与验证
 
@@ -203,6 +242,8 @@ npm run examples -- --netlist build/model-runs/eda-live.json
 ```powershell
 node scripts/check-native-release.cjs --feature-removal --package build/dist/schematic-reader_v1.8.0.eext --sha256 553fab4f1c48fc4dbee082e117d3ac1e79e191a5d88c26fe216a6aa33f5c5c24
 ```
+
+</details>
 
 ## 许可与样板署名
 
