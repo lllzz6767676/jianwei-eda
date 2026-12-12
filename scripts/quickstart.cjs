@@ -6,12 +6,13 @@ const { parseArgs } = require('node:util');
 const { loadCore, modelCatalog, createModelBridge } = require('./model.cjs');
 const { config } = require('../model/providers.cjs');
 const { createViewer } = require('./quickstart-viewer.cjs');
+const { createPageReader } = require('./quickstart-pages.cjs');
 const manifest = require('../extension.json');
 const root = path.resolve(__dirname, '..');
 
-function edaCommand(exe, args, input) {
+function edaCommand(exe, args, input, timeout = 10000) {
   return new Promise((resolve, reject) => {
-    const child = execFile(exe, args, {windowsHide:true, timeout:10000, maxBuffer:8*1024*1024, encoding:'utf8'}, (error, stdout) => {
+    const child = execFile(exe, args, {windowsHide:true, timeout, maxBuffer:96*1024*1024, encoding:'utf8'}, (error, stdout) => {
       if (error) return reject(Error('EDA CLI 未就绪'));
       try {
         const result = JSON.parse(stdout.replace(/^\uFEFF/, ''));
@@ -60,9 +61,7 @@ async function startServer(server, preferredPort = 4186) {
 }
 async function loadDrawing(core, netlist) {
   if (!netlist) return fs.readFile(path.join(root,'build/dist/v1.8.7/jianwei-assembly-demo.html'),'utf8');
-  const board = core.parseJlcNetlist((await fs.readFile(netlist,'utf8')).replace(/^\uFEFF/,''));
-  if (!board.components.size) throw Error('该文件没有可点读的器件，请导出 JLCEDA 格式的 JSON 网表。');
-  const title = path.basename(netlist);
+  const project = core.netlistProject(await fs.readFile(netlist,'utf8'),path.basename(netlist));
   let template;
   try { template = await fs.readFile(path.join(root,'dist/project-template.html'),'utf8'); }
   catch (error) {
@@ -70,8 +69,7 @@ async function loadDrawing(core, netlist) {
     template = await (await require('jszip').loadAsync(await fs.readFile(path.join(root,'build/dist/schematic-reader_v'+manifest.version+'.eext'))))
       .file('viewer/project.html').async('string');
   }
-  return core.projectHtml(template,{title,schematics:[{id:'board',name:title,components:[...board.components.values()],
-    nets:[...board.nets.values()],pages:[{id:'netlist',name:'网表连接视图'}]}]});
+  return core.projectHtml(template,project);
 }
 function openBrowser(url) {
   const child = spawn('rundll32.exe',['url.dll,FileProtocolHandler',url],{windowsHide:true,stdio:'ignore'});
@@ -87,13 +85,15 @@ function runningEditor() {
 async function main(argv = process.argv.slice(2)) {
   const {values} = parseArgs({args:argv, options:{netlist:{type:'string'},eda:{type:'string'},'check-only':{type:'boolean'}}});
   const env = {SILICONFLOW_API_KEY:process.env.SILICONFLOW_API_KEY};
+  delete process.env.SILICONFLOW_API_KEY;
   if (!env.SILICONFLOW_API_KEY) throw Error('没有收到硅基流动国内站密钥，请从一键配置命令启动。');
   const cfg = config({provider:'siliconflow',base:'https://api.siliconflow.cn/v1',protocol:'chat'},env);
   const catalog = modelCatalog(cfg, {});
   const choices = await catalog.list();
   if (!choices.defaultModel || !choices.models.length) throw Error('当前密钥没有可用的对话模型。');
   const core = await loadCore();
-  const viewer = createViewer(await loadDrawing(core, values.netlist));
+  const executable = () => values.eda || runningEditor();
+  const viewer = createViewer(await loadDrawing(core, values.netlist), createPageReader(executable, edaCommand));
   if (values['check-only']) { console.log('已读取 '+choices.models.length+' 个可用模型，点读页面已就绪。'); return; }
   const {server, token} = createModelBridge(core,cfg,catalog,viewer.handle);
   const port = await startServer(server);
@@ -109,7 +109,7 @@ async function main(argv = process.argv.slice(2)) {
     const check = async () => {
       if (busy) return; busy = true;
       try {
-        const exe = values.eda || await runningEditor();
+        const exe = await executable();
         if (exe && await pairEda(exe, token, choices)) {
           clearInterval(timer);
           console.log('EDA 已自动配对。打开原理图，从「高级 → 见微 · 原理图点读 → 开启点读」进入；已开的点读窗口请重开。');
@@ -121,4 +121,4 @@ async function main(argv = process.argv.slice(2)) {
   }
 }
 if (require.main === module) main().catch(error => { console.error(error.message);process.exitCode=1; });
-module.exports = { pairEda, startServer, loadDrawing };
+module.exports = { edaCommand, pairEda, startServer, loadDrawing };

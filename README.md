@@ -4,13 +4,15 @@
 
 **工具生态赛道 · #嘉立创EDA AI生态热身赛**
 
-**Windows 一键使用模型**　在 PowerShell 粘贴下面一行。第一次按提示输入自己的硅基流动国内站 API 密钥。启动器会准备运行环境、读取可用模型，并打开已配对的点读示例。选好模型后点「开始」即可。此前已经启用见微的 EDA 客户端也可自动配对。[一键配置、自己的网表与 EDA 首次安装](使用指南.md#windows-一键配置)
+**Windows 一键使用模型**　在 PowerShell 运行下面一行，首次按提示输入自己的硅基流动国内站 API 密钥。浏览器右上角可选 **读取 EDA 图页** 或 **打开网表**，也可以直接试用示例。在启动面板搜索模型，选择要先看的元件或网络，点「开始」才会发起分析。[安装、换图与更换密钥](使用指南.md#windows-一键配置)
 
 ```powershell
-$p="$env:TEMP\jianwei-setup.ps1"; curl.exe -fsSL https://github.com/lllzz6767676/jianwei-eda/releases/download/windows-setup-v1.0.0/setup.ps1 -o "$p"; if ($LASTEXITCODE -eq 0) { powershell -NoProfile -ExecutionPolicy Bypass -File "$p" }
+$p="$env:TEMP\jianwei-setup.ps1"; curl.exe -fsSL https://github.com/lllzz6767676/jianwei-eda/releases/download/windows-setup-v1.1.0/setup.ps1 -o "$p"; if ($LASTEXITCODE -eq 0 -and (Get-FileHash -LiteralPath $p).Hash -eq "B2CE69E78E5E10F681116B82E35E66B057377C6BE6DB34E06E4AED3111F28CCF") { powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$p" } else { Write-Error "启动器下载或校验失败" }
 ```
 
-**下载与使用**　第一次试用可以只下载一个 HTML，双击后选「仅离线点读」。在自己的原理图里使用时下载扩展；启用云端或本机模型时下载完整 ZIP，使用自己的模型服务。中文指南包含安装步骤、配对、双模型、手册与价格、删除确认、离线转发和故障排查。[中文使用指南](使用指南.md) · [v1.8.7 完整包](https://github.com/lllzz6767676/jianwei-eda/releases/download/v1.8.7/jianwei-1.8.7.zip) · [全部发布文件与校验值](https://github.com/lllzz6767676/jianwei-eda/releases/tag/v1.8.7)
+以后双击 `%LOCALAPPDATA%\Jianwei\start.cmd` 即可启动。浏览器读取的是图页快照，改线后再读一次即可更新。要在原图上点读或确认删除元件，请安装随包的 EDA 扩展。
+
+**其他用法**　离线试用可以只下载一个 HTML，双击后选「仅离线点读」。使用本机模型、自建服务或其他厂商的 API，可下载完整 ZIP。[中文使用指南](使用指南.md) · [v1.8.7 完整包](https://github.com/lllzz6767676/jianwei-eda/releases/download/v1.8.7/jianwei-1.8.7.zip) · [全部发布文件与校验值](https://github.com/lllzz6767676/jianwei-eda/releases/tag/v1.8.7)
 
 **先试用**　打开装配取舍示例，选「仅离线点读」，点状态灯旁的 R2。选「需要这项功能」，R2 和 D1 都应保留。换成「接受失去这项功能」，分别确认调试和生产验收都用不到这盏灯，两者就会列为省装候选。再点同为 1 kΩ 的 R8，它接到扩展口，外接设备的用途还要确认。整个过程可以断网操作。
 

@@ -9,6 +9,7 @@ export { shuntConclusion } from './passive-evidence';
 export { branchConflicts, branchJudgmentIssues, branchProtocol, circuitFindings, expectedBranchJudgment, presentBranchReview } from './answer-evidence';
 export { parseJlcNetlist };
 export { projectHtml } from './project-data';
+export { netlistProject } from './netlist-project';
 export { lookupCatalog, catalogFetch, CatalogCache, pdfUrl } from './catalog';
 
 export function lookupCard(index: ReturnType<typeof parseJlcNetlist>, selector: string) {

@@ -3,9 +3,9 @@ param([switch]$ReplaceKey, [switch]$CheckOnly, [string]$Netlist, [string]$Eda)
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
-$kitId = '1.0.0'
-$kitHash = 'a4b8407a16455a5838d926910808480886b0062e5afc2653f54e4431a2773db0'
-$release = 'https://github.com/lllzz6767676/jianwei-eda/releases/download/windows-setup-v1.0.0'
+$kitId = '1.1.0'
+$kitHash = 'bd0f15d96422e9d06dbbf5c4dbc63604883b67e6dae96a7d3ac97fb27bc32cb4'
+$release = "https://github.com/lllzz6767676/jianwei-eda/releases/download/windows-setup-v$kitId"
 $dataRoot = [IO.Path]::GetFullPath((Join-Path $env:LOCALAPPDATA 'Jianwei'))
 $kit = Join-Path $dataRoot "kit-$kitId"
 $vault = Join-Path $dataRoot 'siliconflow.dpapi'
@@ -19,7 +19,16 @@ function Assert-Child([string]$file) {
 }
 function Get-Archive([string]$url, [string]$hash, [string]$directory) {
     $download = Join-Path $directory 'download.zip'
-    Invoke-WebRequest -Uri $url -UseBasicParsing -OutFile $download -ErrorAction Stop
+    for ($attempt = 1; $attempt -le 3; $attempt++) {
+        try {
+            Invoke-WebRequest -Uri $url -UseBasicParsing -OutFile $download -ErrorAction Stop
+            break
+        } catch {
+            if ($attempt -eq 3) { throw '下载失败，请检查网络后重新运行。' }
+            Write-Host '下载中断，正在重试…'
+            Start-Sleep -Seconds (2 * $attempt)
+        }
+    }
     if ((Get-FileHash -LiteralPath $download -Algorithm SHA256).Hash -ne $hash) { throw '下载文件校验失败，请重新运行。' }
     Add-Type -AssemblyName System.IO.Compression.FileSystem
     $expanded = Join-Path $directory 'expanded'
@@ -67,6 +76,8 @@ function As-Plain([Security.SecureString]$secure) {
 
 try {
     if ($env:OS -ne 'Windows_NT') { throw '这个启动器适用于 Windows。' }
+    # npm and its installation scripts do not need the model credential.
+    $env:SILICONFLOW_API_KEY = $null
     if ($Netlist) { $Netlist = (Resolve-Path -LiteralPath $Netlist).Path }
     if ($Eda) { $Eda = (Resolve-Path -LiteralPath $Eda).Path }
     [void][IO.Directory]::CreateDirectory($dataRoot)
@@ -111,7 +122,14 @@ try {
             $expanded = Get-Archive "$release/jianwei-windows-kit-$kitId.zip" $kitHash $scratch.FullName
             Push-Location -LiteralPath $expanded
             try {
-                & $npm ci --include=dev --no-audit --no-fund
+                Write-Host '正在准备点读和手册查询组件，首次下载可能需要几分钟。'
+                $installArgs = @('ci','--include=dev','--include=optional','--prefer-offline','--no-audit','--no-fund','--no-update-notifier','--fetch-retries=2','--fetch-retry-mintimeout=2000')
+                & $npm @installArgs
+                if ($LASTEXITCODE -ne 0) {
+                    Write-Host '依赖安装未完成，正在复用下载缓存重试一次…'
+                    Start-Sleep -Seconds 2
+                    & $npm @installArgs
+                }
                 if ($LASTEXITCODE -ne 0) { throw '依赖安装失败，请检查 npm 网络连接后重新运行。' }
             } finally { Pop-Location }
             [IO.File]::WriteAllText((Join-Path $expanded '.ready'),$kitHash,$utf8)

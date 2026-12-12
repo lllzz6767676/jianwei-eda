@@ -12,7 +12,7 @@ export async function readSchematicNetlist(): Promise<CircuitIndex> {
   return parseNativeJlcNetlist(text);
 }
 
-async function capturePage(page: IDMT_SchematicPageItem, index: CircuitIndex): Promise<ProjectPage> {
+export async function capturePage(page: IDMT_SchematicPageItem, index: CircuitIndex): Promise<ProjectPage> {
   const result: ProjectPage = { id: page.uuid, name: page.name };
   try { result.svg = await (await eda.sch_ManufactureData.getSvgFile('Jianwei'))?.text(); } catch { /* Connection view is always available. */ }
   if (!result.svg) return result;

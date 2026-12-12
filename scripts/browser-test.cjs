@@ -27,6 +27,11 @@ async function startBrowser() {
   const loading = [];
   let socket;
   const close = async () => {
+    if (socket?.readyState === WebSocket.OPEN) {
+      const closed = new Promise(resolve => socket.addEventListener('close', resolve, {once:true}));
+      socket.send(JSON.stringify({id:-1, method:'Browser.close'}));
+      await Promise.race([closed, delay(1500, undefined, {ref:false})]);
+    }
     socket?.close();
     if (edge.exitCode === null) edge.kill();
     const absolute = path.resolve(profile);
