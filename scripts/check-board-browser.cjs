@@ -52,6 +52,17 @@ async function main(){
     assert.match(cost,/库存不足/); assert.match(cost,/需求 200 → 100/);
     await viewport(1280,880);
     await capture('cost');
+    await b.evaluate(()=>{
+      const date=document.querySelector('.jw-quote input[type=date]');
+      date.value='2026-12-12';
+      const transfer=new DataTransfer();
+      transfer.items.add(new File(['商品编号,型号,阶梯数量,单价,起购数量,购买倍数\nC11702,0402WGF1001TCE,100,0.012321,100,100'],
+        'private-bom.csv',{type:'text/csv'}));
+      document.querySelector('.jw-quote input[type=file]').files=transfer.files;
+      document.querySelector('.jw-quote button:last-child').click();
+    });
+    await until(()=>b.evaluate(()=>document.querySelector('.jw-quote + p').textContent.includes('已读取 1')),'临时报价导入');
+    assert.match(await summary(),/7\.51/);
     const files=await b.evaluate(async()=>{
       const outputs=[],create=URL.createObjectURL.bind(URL);
       URL.createObjectURL=blob=>{outputs.push(blob);return create(blob);};
@@ -63,9 +74,10 @@ async function main(){
       const project=JSON.parse(new DOMParser().parseFromString(html,'text/html').querySelector('#project-data').textContent);
       window.saved=html;
       return {decisions,bom,saved:project.schematics[0].assemblyChoices,batch:project.schematics[0].batch,
-        catalog:project.catalog.length,privateData:/jianwei-before-v2-|api[_-]key\s*=\s*["'][\w-]{18}/i.test(html)};
+        catalog:project.catalog.length,privateData:/private-bom\.csv|0\.012321|jianwei-before-v2-|api[_-]key\s*=\s*["'][\w-]{18}/i.test(html)};
     });
     assert.match(files.decisions,/省装候选/);assert.match(files.bom,/库存不足/);assert.match(files.bom,/C84263/);
+    assert.match(files.bom,/0\.012321/);
     assert.equal(files.batch,100);assert.equal(files.saved.length,1);assert.equal(files.catalog,18);
     assert.equal(files.privateData,false);
     await fs.mkdir('build/host',{recursive:true});
