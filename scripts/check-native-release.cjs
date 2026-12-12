@@ -106,15 +106,26 @@ async function check({ eda, packagePath, sha256, out, featureRemoval = false }) 
         'if (!r14) throw Error("原生图页缺少 R14");',
         'const primitive = r14.getState_PrimitiveId();',
         'await eda.sch_SelectControl.clearSelected();',
-        'const result = await eda.sch_SelectControl.doSelectPrimitives(primitive);',
-        'return { ref:"R14", applied: Boolean(result), verified: (await eda.sch_SelectControl.getSelectedPrimitives_PrimitiveId()).includes(primitive) };',
+        'const control = eda.sch_SelectControl;',
+        'const result = await control.doSelectPrimitives([primitive]);',
+        'const report = {ref:"R14", applied:Boolean(result), verified:false};',
+        // The desktop client may publish the selection one or more frames after the call returns.
+        'for (let attempt=0; attempt<15; attempt++) {',
+        '  const objects = typeof control.getAllSelectedPrimitives === "function" ? await control.getAllSelectedPrimitives() : [];',
+        '  const ids = typeof control.getAllSelectedPrimitives_PrimitiveId === "function" ? await control.getAllSelectedPrimitives_PrimitiveId() : await control.getSelectedPrimitives_PrimitiveId();',
+        '  report.objectCount=objects.length; report.idCount=ids.length;',
+        '  const byObject=objects.some(p=>p.getState_PrimitiveId()===primitive && p.getState_Designator?.()==="R14");',
+        '  if (byObject || ids.includes(primitive)) return {...report, verified:true, byObject, byId:ids.includes(primitive), attempt};',
+        '  await new Promise(resolve => setTimeout(resolve, 100));',
+        '}',
+        'return report;',
       ].join('\n'));
       try {
         result.steps.nativeSelection = await invoke(selectProgram, 16000);
         assert.equal(result.steps.nativeSelection.verified, true, '宿主未确认原生选择');
         console.log('nativeSelection 通过');
       } catch (error) {
-        result.steps.nativeSelection = { error: error.message };
+        result.steps.nativeSelection = { ...result.steps.nativeSelection, error: error.message };
         console.log('nativeSelection ' + error.message);
       }
     }

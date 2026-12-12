@@ -2,6 +2,7 @@ const fs = require('node:fs/promises');
 const path = require('node:path');
 const {createHash} = require('node:crypto');
 const JSZip = require('jszip');
+const manifest = require('../extension.json');
 const root = path.resolve(__dirname,'..');
 
 async function main() {
@@ -11,7 +12,7 @@ async function main() {
   const files = ['package.json','package-lock.json','extension.json','LICENSE',
     'model/providers.cjs','model/bridge.cjs','model/handbooks.cjs','model/cases.json','model/cloud-models.json',
     'scripts/model.cjs','scripts/quickstart.cjs','scripts/quickstart-viewer.cjs','scripts/quickstart-pages.cjs','scripts/quickstart.html',
-    'build/dist/v1.8.7/jianwei-assembly-demo.html','build/dist/schematic-reader_v1.8.7.eext'];
+    'build/dist/v'+manifest.version+'/jianwei-assembly-demo.html','build/dist/schematic-reader_v'+manifest.version+'.eext'];
   // Follow only the three entry points actually used by the installed kit.
   const {metafile} = await require('esbuild').build({absWorkingDir:root,
     entryPoints:['src/model-core.ts','src/capture-active-page.ts','src/quickstart-ui.ts'],
@@ -23,8 +24,13 @@ async function main() {
     zip.file(name, name.endsWith('.eext') ? bytes : bytes.toString('utf8').replace(/\r\n/g,'\n'), {date,createFolders:false});
   }
   const bytes = await zip.generateAsync({type:'nodebuffer',compression:'DEFLATE'});
-  const file = path.join(root,'build/dist/jianwei-windows-kit-'+version+'.zip');
+  const hash = createHash('sha256').update(bytes).digest('hex');
+  const pinned = installer.match(/^\$kitHash = '([a-f0-9]{64})'/im)?.[1]?.toLowerCase();
+  // Do not overwrite a published, hash-pinned installer payload with a development build.
+  const suffix = hash === pinned ? version : 'local-'+manifest.version;
+  const file = path.join(root,'build/dist/jianwei-windows-kit-'+suffix+'.zip');
+  await require('./release-safety.cjs').createScanner().inspect(file,bytes);
   await fs.mkdir(path.dirname(file),{recursive:true}); await fs.writeFile(file,bytes);
-  console.log(path.basename(file),bytes.length,createHash('sha256').update(bytes).digest('hex'));
+  console.log(path.basename(file),bytes.length,hash);
 }
 main().catch(error=>{console.error(error.message);process.exitCode=1;});

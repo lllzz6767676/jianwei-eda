@@ -28,9 +28,9 @@ const priceStatus = {
 let send: (request: Request) => void = () => undefined;
 const catalog = catalogWidgets(catalogSnapshot.rows, record => send({ action: 'catalog-record', record }));
 let marketCard: {key:string; sections:ReturnType<typeof catalog.render>} | undefined;
-let activeTitle: string | undefined;
+let activeSelection: string | undefined;
 let calculationCache: { key: string; widget: HTMLDetailsElement } | undefined;
-let assemblyCache: { token: string; intent: string; widget: HTMLElement } | undefined;
+let assemblyCache: { token: string; intent: string; options?: string; widget: HTMLElement } | undefined;
 
 function element<K extends keyof HTMLElementTagNameMap>(tag: K, text?: string, className?: string): HTMLElementTagNameMap[K] {
   const node = document.createElement(tag);
@@ -54,15 +54,20 @@ function render(view: View): void {
   if (!card) {
     calculationCache = undefined;
     assemblyCache = undefined;
-    activeTitle = undefined;
+    activeSelection = undefined;
     selection.replaceChildren(element('p', view.hint, 'empty'));
     reviewPanel.mount(selection, 'no-selection');
     return;
   }
 
-  const oldDetails = new Set(activeTitle === card.title ? [...selection.querySelectorAll('details[open]')].map(node => node.id) : []);
-  if (activeTitle !== card.title) calculationCache = undefined;
-  activeTitle = card.title;
+  const key = view.selectionKey ?? JSON.stringify([card.kind, card.title, card.identity]);
+  const changed = activeSelection !== key;
+  const oldDetails = new Set(changed ? [] : [...selection.querySelectorAll('details[open]')].map(node => node.id));
+  if (changed) {
+    calculationCache = undefined;
+    assemblyCache = undefined;
+  }
+  activeSelection = key;
   const article = element('article', undefined, 'card');
   const top = element('div', undefined, 'card-top');
   const title = element('h1', card.title);
@@ -85,13 +90,14 @@ function render(view: View): void {
   article.append(marketCard.sections.price);
   const review = view.assemblyReview;
   if (review && card.assembly) {
-    if (!assemblyCache || assemblyCache.token !== review.token || assemblyCache.intent !== JSON.stringify(review.intent)) {
+    const options = JSON.stringify(review.options);
+    if (!assemblyCache || assemblyCache.token !== review.token || assemblyCache.options !== options || assemblyCache.intent !== JSON.stringify(review.intent)) {
       const widget = assemblyWidget(card.assembly, review.intent, intent => {
         if (assemblyCache?.token !== review.token) return;
         assemblyCache.intent = JSON.stringify(intent);
         send({ action: 'assembly', token: review.token, intent });
       }, review.ref ? { ref: review.ref,options:review.options, remove: (scope,chosen) => send({ action: 'remove', token: review.token, scope,chosen }) } : undefined);
-      assemblyCache = { token: review.token, intent: JSON.stringify(review.intent), widget };
+      assemblyCache = { token: review.token, intent: JSON.stringify(review.intent), options, widget };
     }
     article.append(assemblyCache.widget);
   } else assemblyCache = undefined;
@@ -148,6 +154,8 @@ function render(view: View): void {
     article.append(details);
   }
   selection.replaceChildren(article);
+  // Start a new selection at the explanation. Keep the reading position for price and mode updates.
+  if (changed) window.scrollTo(0, 0);
 }
 
 for (const button of modeButtons) button.addEventListener('click', () => send({ action: 'mode', mode: readMode(button.dataset.mode) }));
@@ -201,6 +209,7 @@ async function preview(): Promise<void> {
   async function update() {
     const ticket = ++generation;
     const [kind, ...parts] = picker.value.split(':');
+    view.selectionKey = picker.value;
     const id = parts.join(':');
     const component = index.components.get(id);
     const net = index.nets.get(id);

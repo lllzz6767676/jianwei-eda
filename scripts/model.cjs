@@ -199,7 +199,8 @@ function modelCatalog(primary, env = process.env, transport = fetch) {
       if (!res.ok) throw new Error('读取云端模型失败，HTTP ' + res.status + '。请检查国内站 API 密钥和账户。');
       const { data } = await res.json();
       if (!Array.isArray(data)) throw new Error('云端没有返回模型列表。');
-      const supported = new Set(data.map(entry => entry?.id).filter(id => typeof id === 'string' && id.length <= 240));
+      const supported = new Set(data.map(entry => entry?.id).filter(id => typeof id === 'string' && id.length <= 240 &&
+        (!primary.key || !id.includes(primary.key))));
       for (const name of new Set([...cloudModels.map(m => m.id), ...supported])) {
         if (supported.has(name)) choices.set(name, { ...primary, model: name });
       }

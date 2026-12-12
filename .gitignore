@@ -9,6 +9,13 @@ dist/
 .env.*
 build/model-runs/
 build/video-work/
+build/抖音录屏/
+build/见微抖音成片/
+build/见微横屏讲解/
+*.dpapi
+*.pem
+*.key
+*.pfx
 tmp/
 !build/dist/
 build/dist/schematic-reader_v1.0.1.eext

@@ -140,6 +140,11 @@ async function infer(cfg, instruction, question, transport = fetch, omitOption) 
     if (/^HTTP \d{3} · /.test(error.message)) throw error;
     throw new Error('无法读取模型服务，请检查服务地址、网络和响应格式。');
   }
+  // A proxy can reflect authorization data into IDs even on an empty answer.
+  // Reject it before readReply attaches any provider metadata to a result or error.
+  if (cfg.key && cfg.key.length >= 8 && JSON.stringify(data).includes(cfg.key)) {
+    throw new Error('模型响应含有不能记录的内容。');
+  }
   return readReply(cfg.protocol, data);
 }
 

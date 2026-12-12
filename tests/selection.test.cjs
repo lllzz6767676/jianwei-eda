@@ -53,3 +53,10 @@ test('independent local and global nets remain distinct when display names match
   assert.equal(index.netFor({ name: 'BIAS', sheetId: 'page-a' }), undefined);
   assert.equal(index.netFor({ name: 'BIAS', id: 'b' }), b);
 });
+
+test('a repeated label in the same scope needs an unambiguous net ID', () => {
+  const label = { name: 'BIAS', scope: 'sheet:page-a', sheetId: 'page-a' };
+  const index = new CircuitIndex([], ['first', 'second'].map(id => ({ ...label, id, endpoints: [] })));
+  assert.equal(index.netFor(label), undefined);
+  assert.equal(index.netFor({ ...label, id: 'second' }).id, 'second');
+});

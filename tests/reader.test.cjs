@@ -29,6 +29,18 @@ test('opening from a fresh host session restores the saved mode and releases its
     assert.equal(views.at(-1).mode, 'engineer');
     assert.equal(views.at(-1).analysis.board.scope, 'board');
     assert.equal(listeners.size, 2);
+    const calls = [];
+    global.eda.sch_SelectControl = {
+      getAllSelectedPrimitives: async () => { throw new Error('objects unavailable'); },
+      getAllSelectedPrimitives_PrimitiveId: async () => { calls.push('current'); return []; },
+      getSelectedPrimitives_PrimitiveId: async () => { calls.push('legacy'); return []; },
+    };
+    const refresh = [...listeners.values()][0];
+    await refresh();
+    assert.deepEqual(calls, ['current']);
+    delete global.eda.sch_SelectControl.getAllSelectedPrimitives_PrimitiveId;
+    await refresh();
+    assert.deepEqual(calls, ['current', 'legacy']);
   } finally {
     await closeReader();
     delete global.eda;

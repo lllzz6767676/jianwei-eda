@@ -60,7 +60,7 @@ async function startServer(server, preferredPort = 4186) {
   catch (error) { if (error.code !== 'EADDRINUSE') throw error; return listen(server, 0); }
 }
 async function loadDrawing(core, netlist) {
-  if (!netlist) return fs.readFile(path.join(root,'build/dist/v1.8.7/jianwei-assembly-demo.html'),'utf8');
+  if (!netlist) return fs.readFile(path.join(root,'build/dist/v'+manifest.version+'/jianwei-assembly-demo.html'),'utf8');
   const project = core.netlistProject(await fs.readFile(netlist,'utf8'),path.basename(netlist));
   let template;
   try { template = await fs.readFile(path.join(root,'dist/project-template.html'),'utf8'); }

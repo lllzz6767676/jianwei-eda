@@ -76,13 +76,23 @@ test('接线变动会改变真实输入，整板可直接核对供电、复位�
   assert.equal(core.readAnalysis(JSON.stringify({ answer, citations: ['N888'] }), ctx).groundStatus, 'unverified');
 });
 
+test('服务将凭据放入响应元数据时，正常和空回答都不保留原值', async () => {
+  const key = 'fixture-only-value';
+  const cfg = config({ provider: 'siliconflow' }, { SILICONFLOW_API_KEY: key });
+  for (const content of [final, '']) {
+    await assert.rejects(infer(cfg, '检查', '问题', async () =>
+      Response.json({ id: 'echo-' + key, choices: [{ message: { content } }] })),
+      error => /不能记录/.test(error.message) && !error.apiMetadata && !error.message.includes(key));
+  }
+});
+
 test('云端只列账户支持的对话模型，API Key 仅发至配置的服务', async () => {
   const cfg = config({ provider: 'siliconflow' }, { SILICONFLOW_API_KEY: 'test-value' });
   assert.equal(config({}, { SILICONFLOW_API_KEY: 'test-value' }).profile, 'siliconflow');
   const catalog = modelCatalog(cfg, {}, async (url, options) => {
     assert.equal(url, 'https://api.siliconflow.cn/v1/models?type=text&sub_type=chat');
     assert.equal(options.headers.Authorization, 'Bearer test-value');
-    return Response.json({ data: [{ id: 'zai-org/GLM-5.3-Flash' }, { id: 'Other/Available' }] });
+    return Response.json({ data: [{ id: 'zai-org/GLM-5.3-Flash' }, { id: 'Other/Available' }, { id: 'echo/test-value' }] });
   });
   const list = await catalog.list();
   assert.deepEqual(list.models.map(m => m.id), ['zai-org/GLM-5.3-Flash', 'Other/Available']);

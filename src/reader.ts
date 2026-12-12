@@ -48,6 +48,7 @@ export interface Card {
 
 export interface View {
   mode: Mode;
+  selectionKey?: string;
   card?: Card;
   analysis?: { selected?: AnalysisContext; board: AnalysisContext; pages?:AnalysisContext[]; selectedManuals?: import('./handbook').ManualPart[]; boardManuals?: import('./handbook').ManualPart[] };
   assemblyReview?: { token: string; intent: AssemblyIntent; ref?: string; options?:{id:string;ref:string}[] };

@@ -52,7 +52,14 @@ function publish(update: Partial<View> = {}): void {
 }
 
 async function refreshPrice(ticket: number, identity: ProductIdentity): Promise<void> {
-  const price = await prices.resolve(identity, priceOptions);
+  let price;
+  try {
+    price = await prices.resolve(identity, priceOptions);
+  } catch {
+    if (active && ticket === revision && selectedProduct === identity)
+      publish({ notice: '暂时无法读取价格，仍可查看元件讲解和接线。' });
+    return;
+  }
   if (active && ticket === revision && selectedProduct === identity && view.card?.kind === 'component') {
     publish({ card: { ...view.card, price } });
   }
@@ -94,7 +101,9 @@ async function refreshSelection(): Promise<void> {
         if (typeof eda.sch_SelectControl.getAllSelectedPrimitives === 'function') {
           try { return await eda.sch_SelectControl.getAllSelectedPrimitives(); } catch { /* Try the ID API. */ }
         }
-        const ids = await eda.sch_SelectControl.getSelectedPrimitives_PrimitiveId();
+        const ids = typeof eda.sch_SelectControl.getAllSelectedPrimitives_PrimitiveId === 'function'
+          ? await eda.sch_SelectControl.getAllSelectedPrimitives_PrimitiveId()
+          : await eda.sch_SelectControl.getSelectedPrimitives_PrimitiveId();
         const found = await Promise.all(ids.map(id => eda.sch_Primitive.getPrimitiveByPrimitiveId(id)));
         return found.filter((item): item is ISCH_Primitive => Boolean(item));
       },
@@ -113,7 +122,11 @@ async function refreshSelection(): Promise<void> {
     const net = choice?.kind === 'net' ? await matchNet(index, choice) : undefined;
     const [current, schematic] = await Promise.all([eda.dmt_Schematic.getCurrentSchematicPageInfo(),
       choice?.kind === 'component' ? eda.dmt_Schematic.getCurrentSchematicInfo?.() : undefined]);
-    if (!active || ticket !== revision || page.uuid !== current?.uuid) return;
+    if (!active || ticket !== revision) return;
+    if (page.uuid !== current?.uuid) {
+      publish({ card: undefined, analysis: undefined, hint: '图页已切换，请在当前图页点选元件或导线。' });
+      return;
+    }
     const board = makeAnalysisContext(index, 'board');
     const boardManuals = boardHandbooks(index);
     const pages=boardPages(index,board);
@@ -122,6 +135,7 @@ async function refreshSelection(): Promise<void> {
       return;
     }
     if (choice.kind === 'net') {
+      view.selectionKey = net && JSON.stringify([page.uuid, 'net', net.id]);
       publish(net ? { card: netCard(index, net), analysis: { selected: makeAnalysisContext(index, 'net', net.id), board, boardManuals,pages,selectedManuals:handbookFor(index,{net}).materials }, hint: undefined }
         : { card: undefined, analysis: { board, boardManuals,pages }, hint: `当前网表无法唯一定位「${choice.label.name}」的端点。` });
       return;
@@ -135,13 +149,14 @@ async function refreshSelection(): Promise<void> {
     const card = componentCard(index, component);
     if (card.assembly && schematic?.uuid === page.parentSchematicUuid && schematic.parentProjectUuid) {
       const scope = assemblyScope(schematic.parentProjectUuid, schematic.uuid);
-      const token = JSON.stringify([scope, component.id, card.assembly.signature]);
+      const token = JSON.stringify([scope, page.uuid, component.id, card.assembly.signature, card.assembly.wiring]);
       assemblySelection = { scope, id: component.id, token, page: page.uuid };
       view.assemblyReview = { token, ref: component.ref, intent: readIntent(assemblyChoices.read(scope, card.assembly)),
         options:[...index.components.values()].filter(c=>!c.sheetId || c.sheetId===page.uuid).map(c=>({id:c.id,ref:c.ref})) };
     }
     selectedProduct = identity;
-    publish({ card, analysis: { selected: makeAnalysisContext(index, 'component', component.id, { followConnectedDevices: true }),
+    publish({ card, selectionKey: JSON.stringify([page.uuid, 'component', component.id]),
+      analysis: { selected: makeAnalysisContext(index, 'component', component.id, { followConnectedDevices: true }),
       board, boardManuals, pages, selectedManuals: card.handbook?.materials }, hint: undefined });
     await refreshPrice(ticket, identity);
   } catch (error) {

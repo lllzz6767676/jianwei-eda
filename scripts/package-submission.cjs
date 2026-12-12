@@ -17,9 +17,18 @@ async function main() {
   try {
     const commit = git(['rev-parse', 'HEAD']);
     const branch = git(['branch', '--show-current']);
+    const { checkHistory, createScanner } = require('./release-safety.cjs');
+    const scanner = createScanner();
+    await checkHistory(commit, scanner);
     git(['archive', '--format=zip', '--prefix=' + title + '/', '--output', source, commit]);
     git(['bundle', 'create', bundle, 'HEAD', ...(branch ? ['refs/heads/' + branch] : [])]);
-    const archive = await JSZip.loadAsync(await readFile(source), {checkCRC32: true});
+    if (git(['bundle', 'list-heads', bundle]).split(/\r?\n/).some(line => line.split(' ')[0] !== commit))
+      throw Error('打包期间 Git 版本已变化，请重新打包。');
+    const sourceBytes = await readFile(source);
+    await scanner.inspect('source.zip', sourceBytes);
+    const archive = await JSZip.loadAsync(sourceBytes, {checkCRC32: true});
+    if (JSON.parse(await archive.file(title + '/extension.json').async('string')).version !== version)
+      throw Error('工作目录与打包提交的版本不一致，请核对扩展版本。');
     const checksums = await archive.file(title + '/competition/checksums.txt').async('string');
     for (const row of checksums.trim().split(/\r?\n/)) {
       const [expected, name] = row.split('  ');

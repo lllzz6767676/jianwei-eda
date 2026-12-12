@@ -67,8 +67,9 @@ export class CircuitIndex {
     const matches = [...this.nets.values()].filter(net => net.name === label.name &&
       (!label.scope || !net.scope || net.scope === label.scope) &&
       (!label.sheetId || !net.scope?.startsWith('sheet:') || net.scope === `sheet:${label.sheetId}`));
-    const exactScope = label.scope && matches.find(net => net.scope === label.scope);
-    return exactScope || (matches.length === 1 ? matches[0] : undefined);
+    const scoped = label.scope ? matches.filter(net => net.scope === label.scope) : [];
+    const candidates = scoped.length ? scoped : matches;
+    return candidates.length === 1 ? candidates[0] : undefined;
   }
 }
 

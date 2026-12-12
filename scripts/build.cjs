@@ -34,8 +34,16 @@ async function build() {
   }
   const outputDir = path.join(root, 'build', 'dist');
   await mkdir(outputDir, { recursive: true });
+  // Keep the viewer bundled with the Windows kit in sync with this extension.
+  require('node:child_process').execFileSync(process.execPath, [
+    'scripts/export-project.cjs', '--netlist', 'examples/assembly-options.netlist.json',
+    '--svg', 'examples/assembly-options.svg', '--title', '装配取舍示例',
+    '--catalog', 'examples/catalog-snapshot.json',
+    '--out', path.join(outputDir, 'v' + manifest.version, 'jianwei-assembly-demo.html'),
+  ], { cwd: root, windowsHide: true, stdio: 'inherit' });
   const output = path.join(outputDir, `${manifest.name}_v${manifest.version}.eext`);
   const binary = await zip.generateAsync({ type: 'nodebuffer', compression: 'DEFLATE', streamFiles: true });
+  await require('./release-safety.cjs').createScanner().inspect(output, binary);
   await writeFile(output, binary);
   console.log(`已构建 ${path.relative(root, output)}（${binary.length} 字节）`);
 }
