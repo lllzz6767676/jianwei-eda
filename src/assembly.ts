@@ -1,12 +1,13 @@
 import type { CircuitIndex, Component, Endpoint, Net } from './circuit';
 import { busPullup, clockOrDataTermination, connections, explainComponent, groundName, kind, ledPath, outputPin, resetInput, reviewConnections, supplyName, type Explanation } from './explanations';
+import { parallelPort } from './parallel-port';
 import { calculateFor } from './calculations';
 import { handbookFor } from './handbook';
 import { shuntConnections } from './passive-evidence';
 import { arrayCircuit, arrayObservations } from './resistor-arrays';
 import { mountingRule, type MountingRole, type MountingRule } from './mounting';
 
-export type AssemblyRole = MountingRole | 'indicator' | 'resistor-array' | 'reset-button' | 'pullup' | 'bus-pullup' | 'termination' | 'decoupling' | 'timing' | 'fuse' | 'protection' | 'unknown';
+export type AssemblyRole = MountingRole | 'parallel-port' | 'indicator' | 'resistor-array' | 'reset-button' | 'pullup' | 'bus-pullup' | 'termination' | 'decoupling' | 'timing' | 'fuse' | 'protection' | 'unknown';
 export interface AssemblyPlan {
   role: AssemblyRole;
   key: string;
@@ -23,6 +24,7 @@ export interface AssemblyPlan {
   omissionReview?: string;
   excluded?: string;
   advice?: string;
+  keepPort?: string;
   summary?: MountingRule['summary'];
 }
 export interface AssemblyIntent {
@@ -31,6 +33,8 @@ export interface AssemblyIntent {
   noAcceptance: boolean;
   externalPullup?: true;
   busMeasured?: true;
+  portIndependent?: true;
+  portAccessible?: true;
 }
 export interface SavedAssembly extends AssemblyIntent {
   key: string;
@@ -44,6 +48,8 @@ export function readIntent(value?: Partial<AssemblyIntent> | null): AssemblyInte
   const goal = value?.goal === 'keep' || value?.goal === 'omit' || value?.goal === 'review' ? value.goal : 'undecided';
   return { goal, noDebug: goal === 'omit' && value?.noDebug === true, noAcceptance: goal === 'omit' && value?.noAcceptance === true,
     ...(goal === 'omit' && value?.externalPullup === true ? {externalPullup: true} : {}),
+    ...(goal === 'omit' && value?.portIndependent === true ? {portIndependent:true} : {}),
+    ...(goal === 'omit' && value?.portAccessible === true ? {portAccessible:true} : {}),
     ...(goal === 'omit' && value?.busMeasured === true ? {busMeasured: true} : {}) };
 }
 
@@ -82,6 +88,15 @@ export function assemblyPlan(index: CircuitIndex, part: Component, explanation?:
       wiring, feature, parts: parts.map(c => ({ id: c.id, ref: c.ref })), evidence, loss, verify, short, branch,
       ...(parts.some(c=>c.excluded) ? {excluded:parts.filter(c=>c.excluded).map(c=>c.ref).join('、')+' 已标为不装配或不进 BOM。请先确认图纸版本及实际装配状态。'} : {}) };
   };
+  const pairOfPorts=parallelPort(index,part);
+  if(pairOfPorts){
+    const {reading:r,optional,keep,witness}=pairOfPorts;
+    const plan=finish(optional===part?'parallel-port':'functional',[part],r.feature,r.evidence,r.loss,r.verify);
+    plan.wiring=JSON.stringify([plan.wiring,witness]);
+    if(optional===part)plan.keepPort=keep.ref;
+    else plan.advice=r.loss;
+    return plan;
+  }
   const array = arrayCircuit(index, part);
   if (array) {
     const facts = arrayObservations(index, array);
@@ -245,6 +260,10 @@ export function assemblyVerdict(plan: AssemblyPlan, incoming?: Partial<AssemblyI
       ? { status: '省装候选', reason: '整机已有同电压的上拉，且不装 ' + refs + ' 时该线的实测电平和上升时间都合格。' }
       : { status: '待确认', reason: '确认替代上拉和不焊本电阻时的实测结果后，再决定是否省装。' };
   }
+  if (plan.role==='parallel-port') {
+    if (!intent.portAccessible||!intent.portIndependent) return {status:'待确认',reason:plan.verify};
+    if (intent.noDebug&&intent.noAcceptance)return {status:'省装候选',reason:'只省 '+refs+'，保留 '+plan.keepPort+' 和总线设备。核对上拉，装板后复测供电和通信。'};
+  }
   if (!intent.noDebug || !intent.noAcceptance) {
     const missing = [!intent.noDebug && '调试', !intent.noAcceptance && '生产验收'].filter(Boolean).join('和');
     return { status: '待确认', reason: '已接受失去这项产品功能，还需确认' + missing + '是否依赖它。' };
@@ -256,6 +275,7 @@ export function assemblyVerdict(plan: AssemblyPlan, incoming?: Partial<AssemblyI
 export function savedAssembly(plan: AssemblyPlan, partId: string, intent: Partial<AssemblyIntent>): SavedAssembly | undefined {
   const normalized = readIntent(intent);
   if (normalized.goal === 'undecided' || reviewOnly(plan) !== (normalized.goal === 'review') || !plan.parts.some(p => p.id === partId)) return;
+  if (plan.role!=='parallel-port') { delete normalized.portIndependent; delete normalized.portAccessible; }
   if (!canOmit(plan)) { normalized.noDebug = false; normalized.noAcceptance = false; }
   if (plan.role === 'bus-pullup') { normalized.noDebug = false; normalized.noAcceptance = false; }
   else { delete normalized.externalPullup; delete normalized.busMeasured; }
@@ -263,7 +283,7 @@ export function savedAssembly(plan: AssemblyPlan, partId: string, intent: Partia
 }
 
 export function canOmit(plan: AssemblyPlan): boolean {
-  return !plan.excluded && !plan.omissionReview && (plan.role === 'indicator' || plan.role === 'reset-button' || plan.role === 'bus-pullup');
+  return !plan.excluded && !plan.omissionReview && (plan.role === 'indicator' || plan.role === 'reset-button' || plan.role === 'bus-pullup' || plan.role === 'parallel-port' && !!plan.keepPort);
 }
 
 export function validAssembly(plan: AssemblyPlan, candidate: unknown): SavedAssembly | undefined {

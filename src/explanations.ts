@@ -1,4 +1,6 @@
 import type { CircuitIndex, Component, Endpoint, Net } from './circuit';
+import { parallelPort } from './parallel-port';
+import { sensingDivider, dualChannel } from './topology';
 import { componentFunction } from './component-functions';
 
 export interface Explanation {
@@ -768,7 +770,7 @@ export function explainComponent(index: CircuitIndex, component: Component): Exp
   const evidence = evidenceFor(index, pins);
   const type = kind(component);
   const roleOf = (pin: ConnectedPin) => pinRole(component, pin.endpoint);
-  const functional = componentFunction(index,component,pins) ?? cellularReading(index, component, pins) ?? powerPathReading(index, component, pins) ??
+  const functional = parallelPort(index,component)?.reading ?? dualChannel(index,component) ?? sensingDivider(index,component) ?? componentFunction(index,component,pins) ?? cellularReading(index, component, pins) ?? powerPathReading(index, component, pins) ??
     bufferReading(index, component, pins) ?? displayConnector(index, component, pins);
   if (functional) return {...functional, functional:true};
   if (type === 'tvs' && pins.length >= 2) {

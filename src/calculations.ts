@@ -34,7 +34,7 @@ export function passiveValue(text: string | undefined, type: 'R' | 'C'): number 
   if (Number.isFinite(parsed)) return parsed;
 }
 
-function railVoltage(name: string): number | undefined {
+export function railVoltage(name: string): number | undefined {
   const match = /^(?:V(?:DD|CC|BUS|BAT)[_-])?\+?(\d+(?:\.\d+)?)V(\d*)$/i.exec(name);
   if (!match || (match[1].includes('.') && match[2])) return;
   return Number(match[1] + (match[2] ? '.' + match[2] : ''));

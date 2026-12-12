@@ -40,7 +40,7 @@ async function main(){
   }
   const file=path.join(root,'competition/bom-v'+version+'.json');
   if(process.argv.includes('--save')){
-    assert.equal(version,'2.2.0');
+    assert.equal(version,'2.3.0');
     await writeFile(file,JSON.stringify(fixture,null,2)+'\n');
   }else assert.deepEqual(fixture,JSON.parse(await readFile(file,'utf8')));
 }

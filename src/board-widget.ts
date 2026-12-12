@@ -1,5 +1,6 @@
 import { CircuitIndex } from './circuit';
 import { makeRevision } from './revision';
+import { benchTab } from './bench-widget';
 import { bomTab } from './bom-widget';
 import { revisionTab } from './revision-widget';
 import { BoardPlan, decision, eligible, isCandidate, type BoardInput, type Feature, type ChoiceInput } from './board-plan';
@@ -72,8 +73,10 @@ export function openBoard(input:BoardInput,actions:Actions) {
   const tabA=btn('功能清单',()=>tab('features')),tabB=btn('采购对比',()=>tab('costs')),tabC=btn('改版复核',()=>tab('revision'),'rv-open');
   const tabD=btn('发单核对',()=>tab('bom'),'bom-open');
   tabB.classList.add('jw-cost-open');
-  tabs.append(tabA,tabC,tabB,tabD);
-  function tab(view:'features'|'costs'|'revision'|'bom'){
+  const tabE=btn('实板验收',()=>tab('bench'),'bt-open');
+  const bench=benchTab(index,plan,input.label,()=>quantity.valueAsNumber,csv,()=>tab('features'));
+  tabs.append(tabA,tabC,tabB,tabD,tabE);
+  function tab(view:'features'|'costs'|'revision'|'bom'|'bench'){
     const review=view==='revision';
     tabA.setAttribute('aria-pressed',String(view==='features'));tabB.setAttribute('aria-pressed',String(view==='costs'));
     tabC.setAttribute('aria-pressed',String(review));
@@ -81,7 +84,10 @@ export function openBoard(input:BoardInput,actions:Actions) {
     tabD.setAttribute('aria-pressed',String(view==='bom'));
     bom.panel.hidden=view!=='bom';
     if(!bom.panel.hidden)bom.render();
-    controls.hidden=summary.hidden=bottom.hidden=review||view==='bom';
+    tabE.setAttribute('aria-pressed',String(view==='bench'));
+    bench.panel.hidden=view!=='bench';
+    if(!bench.panel.hidden)bench.render();
+    controls.hidden=summary.hidden=bottom.hidden=review||view==='bom'||view==='bench';
     panel.classList.toggle('rv-active',review);
     body.scrollTop=0;
     if(!costs.hidden)renderCosts();
@@ -167,12 +173,16 @@ export function openBoard(input:BoardInput,actions:Actions) {
         });
         b.dataset.goal=goal;return b;
       };
-      picks.append(pick('keep','需要保留'),pick('omit',bus?'改用外部上拉':'接受失去'),pick('undecided','重置'));
-      function condition(key:'noDebug'|'noAcceptance'|'busMeasured'|'externalPullup',label:string){
+      picks.append(pick('keep','需要保留'),pick('omit',bus?'改用外部上拉':p.keepPort?'仅保留 '+p.keepPort:'接受失去'),pick('undecided','重置'));
+      function condition(key:'portAccessible'|'portIndependent'|'noDebug'|'noAcceptance'|'busMeasured'|'externalPullup',label:string){
         const box=el('input'),item=el('label');
         box.type='checkbox';box.checked=!!f.intent[key];box.name=key;
         box.onchange=()=>{f.intent=readIntent({...f.intent,[key]:box.checked});update();refresh();};
         item.append(box,label);checks.append(item);
+      }
+      if(p.keepPort){
+        condition('portAccessible',p.keepPort+' 可接主机，供电路径已核对');
+        condition('portIndependent','不用此口级联或接入电源');
       }
       if(bus){condition('externalPullup','已有同电压的外部上拉');condition('busMeasured','不装时已实测电平和上升时间合格');}
       else {condition('noDebug','调试用不到');condition('noAcceptance','生产验收用不到');}
@@ -261,7 +271,7 @@ export function openBoard(input:BoardInput,actions:Actions) {
       lines.append(line);
     }
   }
-  body.append(features,revisions,costs,bom.panel);
+  body.append(features,revisions,costs,bom.panel,bench.panel);
   const top=el('div','','jw-top');top.append(head,controls,summary,tabs);
   const bottom=el('div','','jw-bottom');bottom.append(selection,foot);
   panel.append(top,body,bottom);document.body.append(panel);

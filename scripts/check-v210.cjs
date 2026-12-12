@@ -34,7 +34,8 @@ async function run(){
     assert.equal(r.changes.length,1);
     const [changed]=r.changes;
     assert.deepEqual([changed.kind,changed.ref,changed.field.split(' ')[0],changed.before,changed.after],['pin',ref,ref+'.'+pin,from,to]);
-    assert.deepEqual(r.opportunities.filter(f=>f.status!=='stable').map(f=>[f.refs.join('、'),f.status]),[[feature,expected]]);
+    const port=name==='TMP117'?'J3':name==='PCA9615'?'J2':null;
+    assert.deepEqual(r.opportunities.filter(f=>f.status!=='stable').map(f=>[f.refs.join('、'),f.status]),[[feature,expected],...(port?[[port,'changed']]:[])]);
     const reverse=core.compareRevisions(next,old);
     assert.equal(reverse.changes.length,1);
     assert.equal(reverse.changes[0].before,to);assert.equal(reverse.changes[0].after,from);
@@ -55,7 +56,7 @@ async function run(){
   assert.deepEqual(comparison.opportunities.map(f=>[f.refs.join('、'),f.status]),[['ON','blocked'],['RX','stable'],['TX','stable']]);
   const paper=core.reviewHtml(comparison),file=path.join(base,'jianwei-uno-review.html');
   if(process.argv.includes('--save')){
-    assert.equal(version,'2.2.0');
+    assert.equal(version,'2.3.0');
     await fs.writeFile(file,paper);
     await fs.writeFile(path.join(root,out),JSON.stringify(report,null,2)+'\n');
   }else {

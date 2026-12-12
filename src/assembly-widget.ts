@@ -37,15 +37,17 @@ export function assemblyWidget(plan: AssemblyPlan, previous: AssemblyIntent | un
   checks.className = 'assembly-checks';
   reason.className = 'assembly-reason';
   const bus = plan.role === 'bus-pullup';
-  const choices = [['undecided', '还没决定'], ['keep', bus ? '保留本板上拉' : '需要这项功能'], ['omit', bus ? '改用整机上拉' : '接受失去这项功能']] as const;
+  const port=plan.role==='parallel-port';
+  const choices = [['undecided', '还没决定'], ['keep', bus ? '保留本板上拉' : '需要这项功能'], ['omit', bus ? '改用整机上拉' : port?'仅保留 '+plan.keepPort:'接受失去这项功能']] as const;
   for (const [goal, label] of choices) {
     const button = node('button', label);
     button.type = 'button'; button.dataset.goal = goal;
     button.addEventListener('click', () => { if (intent.goal !== goal) update(readIntent({ goal })); });
     goals.append(button);
   }
+  const portChecks=port?[['portAccessible',plan.keepPort+' 可接主机，供电路径已核对'],['portIndependent','不用此口级联或接入电源']] as const:[];
   const conditions = bus ? [['externalPullup', '整机同一条线上有同电压的上拉'], ['busMeasured', '不装此电阻时，工作速率和负载下的电平、上升时间实测合格']] as const :
-    [['noDebug', '调试不用这项功能'], ['noAcceptance', '生产验收不用这项功能']] as const;
+    [...portChecks,['noDebug', '调试不用这项功能'], ['noAcceptance', '生产验收不用这项功能']] as const;
   for (const [key, label] of conditions) {
     const option = node('label'), input = node('input');
     input.type = 'checkbox'; input.name = key;

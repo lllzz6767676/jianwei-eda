@@ -176,11 +176,13 @@ try {
     if (fixture.checkRemovalNotice) insist(!rewired.view.card.assembly?.designIssue && !rewired.view.card.beginner.includes('PC13'), '改线后仍显示旧的手册限制');
     return { ...summary(), staleDecision, rewire: { performed: true, from: 'PC13', to: '3V3', otherPinUnchanged: true } };
   }
-  if (phase === 'delete' || phase === 'delete-feature') {
-    const feature = phase === 'delete-feature';
+  if (phase === 'delete' || phase === 'delete-feature' || phase === 'trim-port') {
+    const port = phase === 'trim-port';
+    const feature = phase === 'delete-feature'||port;
     const scope = feature ? 'feature' : 'part';
-    const expectedRemoved = feature ? ['R14', 'LED1'] : ['R14'];
-    const target = await select('R14');
+    const expectedRemoved = port ? ['J3'] : feature ? ['R14', 'LED1'] : ['R14'];
+    const target = await select(expectedRemoved[0]);
+    if(port)insist(target.view.card.assembly?.keepPort==='J2','没有核对出第二个并联接口 '+target.view.card.engineer);
     const token = target.view.assemblyReview?.token;
     insist(token && receive, '无法定位实际菜单绑定的装配操作');
     const before = (await readParts()).map(p => p.getState_Designator()).sort();
@@ -202,7 +204,7 @@ try {
       const plan=await until(()=>state.views.find(v=>v.planning)?.planning,'未收到整板扫描');
       const id=plan.components.find(c=>expectedRemoved.includes(c.ref))?.id;
       insist(id&&plan.editable.includes(id),'候选不在当前图页');
-      request={action:'plan-delete',token:plan.token,choices:[{id,intent:{goal:'omit',noDebug:true,noAcceptance:true}}]};
+      request={action:'plan-delete',token:plan.token,choices:[{id,intent:{goal:'omit',noDebug:true,noAcceptance:true,...(port?{portIndependent:true,portAccessible:true}:{})}}]};
     }
     nextConfirmation = false;
     receive(request);
@@ -224,14 +226,23 @@ try {
     }, '确认后实际原理图仍含待删器件');
     insist(JSON.stringify(after) === JSON.stringify(before.filter(ref => !expectedRemoved.includes(ref))), '其他位号意外变化');
     await assertFixture();
-    await until(async () => (await pinNet('R14','2')) === undefined, '实际宿主网表仍包含被删除的 R14');
+    await until(async () => (await pinNet(expectedRemoved[0],'2')) === undefined, '实际宿主网表仍包含被删除的器件');
     const postCheck = fixture.checkRemovalNotice ? await until(
       () => state.views.slice(noticeStart).map(v => v.notice).find(s => s && /已核对其余|删除后复查异常|删除后未能/.test(s)),
       '未收到插件自己的删除复查结果') : undefined;
     if (fixture.checkRemovalNotice) insist(postCheck.includes('未发现计划外变化'), postCheck);
     const finalWiring = await readWiring();
-    insist(JSON.stringify(originalWiring.refs) === JSON.stringify(before) &&
-      JSON.stringify(finalWiring.refs) === JSON.stringify(after), '原生网表与图页位号不一致');
+    // EAGLE import also draws numbered supply/ground symbols with no BOM row.
+    // Verify those separately and compare the complete page and netlist deltas.
+    const labels=port?before.filter((ref,i)=>!originalWiring.refs.includes(ref)||before.indexOf(ref)!==i):[];
+    // Both units of the EAGLE drawing frame share a designator. Match their
+    // exact multiplicity on the page before and after, including restoration.
+    insist(labels.every(ref=>/^(GND|SUPPLY)\d+$/.test(ref)||ref==='FRAME1'&&
+      originalWiring.refs.includes(ref)&&before.filter(r=>r===ref).length===2), '出现未知的图页专有图元');
+    insist(JSON.stringify([...originalWiring.refs,...labels].sort()) === JSON.stringify(before) &&
+      JSON.stringify([...finalWiring.refs,...labels].sort()) === JSON.stringify(after) &&
+      JSON.stringify(originalWiring.refs.filter(ref=>!expectedRemoved.includes(ref)))===JSON.stringify(finalWiring.refs),
+      '原生网表与图页位号不一致 '+JSON.stringify({before,after,orig:originalWiring.refs,final:finalWiring.refs}));
     insist(originalWiring.keptPins.length && JSON.stringify(originalWiring.keptPins) === JSON.stringify(finalWiring.keptPins),
       '余下器件有引脚的网络发生变化');
     let restored;

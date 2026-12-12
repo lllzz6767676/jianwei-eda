@@ -129,3 +129,19 @@ dialog.jw-board[open]{display:flex;flex-direction:column}
   .jw-board .bom-examples small{width:100%}
 }
 .jw-board .bom-result p{flex-basis:100%;color:inherit;margin:0}
+
+.jw-board .bt-tab .jw-feature,.jw-board .bt-summary{margin-bottom:10px}
+.jw-board .bt-tab .bt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 14px}
+.jw-board .bt-tab .bt-grid>div{min-width:0}
+.jw-board .bt-tab h3{margin:6px 0;color:#176aa9;font-size:15px}
+.jw-board .bt-tab label{display:block;margin:6px 0;font-size:13px}
+.jw-board .bt-tab label input:not([type=checkbox]){display:block;width:100%;min-width:0;padding:6px;margin:3px 0;box-sizing:border-box}
+.jw-board .bt-measure{border-top:1px solid #d7e4f0;padding:10px 0}
+.jw-board .bt-tab output{color:#176aa9;font-weight:600}
+.jw-board .bt-proof{margin:10px 0}
+.jw-board .bt-export{background:#1890ff;border-color:#1890ff;color:white}
+@media(max-width:490px){
+  .jw-board .jw-tabs{gap:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+  .jw-board .jw-tabs button{font-size:12px;min-width:0;padding:8px 0;white-space:normal}
+  .jw-board .bt-tab .bt-grid{gap:3px 8px}
+}

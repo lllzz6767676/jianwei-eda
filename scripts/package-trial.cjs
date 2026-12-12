@@ -12,7 +12,7 @@ const name='见微-v'+version+'-试用包.zip';
 const start=[
   '见微 v'+version+' ｜ 原理图点读与装配取舍',
   '',
-  '先解压。复核单可直接打开，三个点读示例请用 Edge 或 Chrome 打开，选「仅离线点读」。全部无需密钥。',
+  '先解压。复核单可直接打开，四个点读示例请用 Edge 或 Chrome 打开，选「仅离线点读」。全部无需密钥。',
   '',
   '1. jianwei-assembly-demo.html',
   '   点 R2，选择要保留还是放弃指示灯。再确认调试和验收是否需要它，看装配建议有什么变化。',
@@ -29,6 +29,10 @@ const start=[
   '   点「修正位号」，36 个位置应全部相符。也可从 BOM 文件夹导入原始工作簿或两份受控样表。',
   '   「应用方案」后，点「保存带方案的 HTML」可再发给别人。手动导入的私有报价和清单不随图保存。',
   '',
+  '4. jianwei-field-demo.html',
+  '   在 TMP117 原图上分别点 J3、J2。打开「整板取舍」，对 J3 点「仅保留 J2」，逐项核对供电、级联、调试和验收。',
+  '   在「实板验收」里按两批实际付款和同条件实测填写。凭证只在本机计算摘要。请导出验收单后再退出。见「试板」目录中的说明和空白测量记录。',
+  '',
   '安装到自己的嘉立创 EDA 专业版',
   '   打开原理图，点「高级 → 扩展管理器 → 导入」，选 '+extension+' 并启用。',
   '   在原理图图页选「高级 → 见微 · 原理图点读 → 开启点读」。',
@@ -42,6 +46,7 @@ const start=[
   '',
   '见微源码与原创示例采用 MIT 许可。最小系统板由 Kurisu 按 MIT 许可提供，见 licenses 目录。',
   'Arduino UNO Rev3 原图节选与派生接线资料按 CC BY-SA 4.0 分发，改线副本已标注。见 licenses/UNO.md。',
+  'SparkFun 三张原图及派生网表、转换图页按 CC BY-SA 4.0 分发，来源见 licenses/SparkFun.md 和点读页。',
   'https://creativecommons.org/licenses/by-sa/4.0/',
   '',
 ].join('\r\n');
@@ -51,10 +56,12 @@ async function main(){
   const sums=new Map((await read('competition/checksums.txt')).toString('utf8').trim().split(/\r?\n/).map(s=>s.split('  ').reverse()));
   const entries=new Map([[extension,'build/dist/'+extension],
     ['jianwei-uno-review.html','build/dist/v'+version+'/jianwei-uno-review.html'],
-    ...['assembly','uno','handbook'].map(k=>'jianwei-'+k+'-demo.html').map(f=>[f,'build/dist/v'+version+'/'+f]),
+    ...['assembly','uno','handbook','field'].map(k=>'jianwei-'+k+'-demo.html').map(f=>[f,'build/dist/v'+version+'/'+f]),
+    ['试板/说明.md','examples/tmp117-pilot/README.md'],['试板/空白测量记录.csv','examples/tmp117-pilot/measurements.csv'],
     ['BOM/原始清单.xlsx','upstream/Fabrication/BOM_Board1_1_PCB1_1_2025-12-13.xlsx'],
     ['BOM/位号放错.csv','examples/bom-v220/swapped.csv'],['BOM/修正位号.csv','examples/bom-v220/planned.csv'],
-    ['licenses/ThirdParty.txt','THIRD-PARTY-NOTICES.txt'],['licenses/Jianwei.txt','LICENSE'],['licenses/Kurisu.txt','upstream/LICENSE'],['licenses/UNO.md','examples/uno-rev3/README.md']]);
+    ['licenses/ThirdParty.txt','THIRD-PARTY-NOTICES.txt'],['licenses/Jianwei.txt','LICENSE'],['licenses/Kurisu.txt','upstream/LICENSE'],['licenses/UNO.md','examples/uno-rev3/README.md'],
+    ['licenses/SparkFun.md','examples/field-boards/README.md']]);
   const zip=new JSZip(), opts={date:new Date('2025-01-01T00:00:00Z'),createFolders:false};
   zip.file('先读我.txt','\ufeff'+start,opts);
   for(const [file,source] of entries){
