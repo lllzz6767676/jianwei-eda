@@ -12,7 +12,7 @@ const { startBrowser, until, enterOffline } = require('./browser-test.cjs');
 const { readArchive } = require('./build-uno-demo.cjs');
 const { loadCore } = require('./model.cjs');
 
-const defaultFile = path.resolve(__dirname, '../build/dist/见微-UNO装配复核.html');
+const defaultFile = path.resolve(__dirname, '../build/dist/v'+require('../extension.json').version+'/jianwei-uno-demo.html');
 const { values, positionals } = parseArgs({ allowPositionals: true, options: {
   'require-records': { type: 'boolean' }, screenshot: { type: 'string' }, record: { type: 'string' },
 } });

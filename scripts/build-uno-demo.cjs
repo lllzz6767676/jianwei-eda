@@ -15,7 +15,7 @@ const { main: checkAssisted, prepareAssisted } = require('./check-uno-assisted.c
 
 const root = path.resolve(__dirname, '..');
 const folder = path.join(root, 'examples', 'uno-rev3');
-const destination = path.join(root, 'build', 'dist', '见微-UNO装配复核.html');
+const destination = path.join(root, 'build', 'dist', 'v' + require('../extension.json').version, 'jianwei-uno-demo.html');
 const suitePath = 'model/uno-cases.json';
 const publishedModels = [
   ['kimi.json', 'moonshotai/Kimi-K2.7-Code'],

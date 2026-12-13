@@ -151,3 +151,17 @@ de2ce003e5d1231741b4d181c20928f098ae8eaa72cd56e8c3b32b65b8243e29  competition/na
 c74b940a5e04efe157f2ae5b65ea94c3dd7ed631f90c6332545ee7491881d672  examples/tmp117-pilot/measurements.csv
 ce71197fbef84bde34187a1efa554531f055f6ed6acb1937759c6eb3ad63d8b3  examples/tmp117-pilot/README.md
 0625ebdb2474c73716b7ef54587f3bfad6ddef42604650c558a78887dfe8c9db  build/dist/v2.3.0/jianwei-api.zip
+429f764dd272f466db4a09e7ff5789ac03ad25a655c820eece14228bb15522fd  build/dist/schematic-reader_v2.3.1.eext
+6d25f02a9d4068482d25b7bb28a9cf8f3593710435c802aded537a7a3753e088  build/dist/v2.3.1/jianwei-api.zip
+8257a01853deb3202a20d17002a78d6d56ab6e6ec3371f0fdb258ee91c40f4e0  build/dist/v2.3.1/jianwei-assembly-demo.html
+ac1c93bb3caa3710c8a4e9e6db0ade68da1284c66e76021205510d8e3148b67f  build/dist/v2.3.1/jianwei-field-demo.html
+a011785d116bc3065c929994ed5fde8f6a9c6e2c022ae911c7f9d0fcf8a63fda  build/dist/v2.3.1/jianwei-handbook-demo.html
+31a44a9b8fb0b173953f8e7268da2de604416db063fb1caf8e3fbd4b067a4c45  build/dist/v2.3.1/jianwei-uno-demo.html
+a58a226e15fc35a76307b9846fa37377e17fd2fcd6e88f13deff19d783604f40  build/dist/v2.3.1/jianwei-uno-review.html
+76c60ceb9f9e885ec7f9c66e5557a3e6e859e50b434c92cca0b36c9bfd6716ab  competition/board-comparison-v2.3.1.json
+d1853d966bbf8fb1a1e7d8149f6512f4e8001a5888839e57184963d7c86b339f  competition/native-feature-removal-v2.3.1.json
+9b19da7ac9819f1e1ca7cfc19f0c3fc9a0ea39f7fa713e91340a6aa22c3e5f7a  competition/native-port-v2.3.1.json
+a3e4c4fd71a7f5fa7ea42d46f0bfb504e65a253b13c16c20f1a8ae4cdad64287  competition/native-stm32-v2.3.1.json
+eba8772db498ffa256233a7664cddb0ebadf373cb94a2af63da4eacb03a452e7  competition/native-uno-v2.3.1.json
+aa1a36e90995f38b34f00841941cfc6ebed2711e44ba73db14afb37d0da1391e  competition/revision-v2.3.1.json
+0bf7b1ecf00495d01a4a5f381ccbee135e6b48250a6e8b11f4c0d6aa2d3b96d1  competition/validation-v2.3.1.json

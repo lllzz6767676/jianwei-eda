@@ -33,7 +33,7 @@ async function main(){
   assert.match(data.version,/^2\.[0123]\.\d+$/);
   const output=path.join(root,'competition/board-comparison-v'+data.version+'.json');
   if(process.argv.includes('--save')){
-    assert.equal(data.version,'2.3.0');
+    assert.equal(data.version,'2.3.1');
     await writeFile(output,JSON.stringify(data,null,2)+'\n');
   } else assert.deepEqual(JSON.parse(JSON.stringify(data)),JSON.parse(await readFile(output,'utf8')));
   console.log('已核对五种板的六份网表、改线失效和四种批量。差额单位为分，null 表示无法核全。');

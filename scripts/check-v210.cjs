@@ -56,7 +56,7 @@ async function run(){
   assert.deepEqual(comparison.opportunities.map(f=>[f.refs.join('、'),f.status]),[['ON','blocked'],['RX','stable'],['TX','stable']]);
   const paper=core.reviewHtml(comparison),file=path.join(base,'jianwei-uno-review.html');
   if(process.argv.includes('--save')){
-    assert.equal(version,'2.3.0');
+    assert.equal(version,'2.3.1');
     await fs.writeFile(file,paper);
     await fs.writeFile(path.join(root,out),JSON.stringify(report,null,2)+'\n');
   }else {

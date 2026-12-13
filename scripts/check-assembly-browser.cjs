@@ -6,7 +6,7 @@ const { pathToFileURL } = require('node:url');
 const { parseArgs } = require('node:util');
 const { startBrowser, until, enterOffline } = require('./browser-test.cjs');
 
-const defaultFile = path.resolve(__dirname, '../build/dist/见微-装配取舍示例.html');
+const defaultFile = path.resolve(__dirname, '../build/dist/v'+require('../extension.json').version+'/jianwei-assembly-demo.html');
 const goal = value => '.assembly [data-goal="' + value + '"]';
 const part = id => '#drawing [data-key="component:' + id + '"]';
 const status = browser => browser.evaluate(() => document.querySelector('.assembly-status')?.textContent);

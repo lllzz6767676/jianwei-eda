@@ -324,7 +324,6 @@ get('board-open').addEventListener('click',()=>{
   openBoard({token:'',label:s.name||project.title,components:s.components,nets:s.nets,batch:s.batch,
     entries:[...choices.values()].map(c=>c.saved),catalog:project.catalog??[],quotes:[]},{
     lookup:catalog.lookup,
-    bomExamples:s.bomExamples,
     apply:(plan,boards)=>{
       choices.clear();
       for(const saved of plan.saved()){

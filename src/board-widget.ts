@@ -1,7 +1,5 @@
 import { CircuitIndex } from './circuit';
 import { makeRevision } from './revision';
-import { benchTab } from './bench-widget';
-import { bomTab } from './bom-widget';
 import { revisionTab } from './revision-widget';
 import { BoardPlan, decision, eligible, isCandidate, type BoardInput, type Feature, type ChoiceInput } from './board-plan';
 import { costCsv, money, validBatch, type CostComparison } from './board-cost';
@@ -10,7 +8,6 @@ import { itemUrl, parseQuoteSheet, type ProductIdentity } from './pricing';
 import type { CatalogItem } from './catalog';
 
 interface Actions {
-  bomExamples?:import('./project-data').SchematicData['bomExamples'];
   apply:(plan:BoardPlan,boards:number,changes:ChoiceInput[])=>void;
   remove?:(changes:ChoiceInput[])=>void;
   lookup?:(product:ProductIdentity)=>Promise<CatalogItem>;
@@ -69,25 +66,15 @@ export function openBoard(input:BoardInput,actions:Actions) {
     }
   }
   const revisions=revisionTab(()=>makeRevision(index,input.label,plan),focusRef);
-  const bom=bomTab(plan,focusRef,csv,actions.bomExamples);
   const tabA=btn('功能清单',()=>tab('features')),tabB=btn('采购对比',()=>tab('costs')),tabC=btn('改版复核',()=>tab('revision'),'rv-open');
-  const tabD=btn('发单核对',()=>tab('bom'),'bom-open');
   tabB.classList.add('jw-cost-open');
-  const tabE=btn('实板验收',()=>tab('bench'),'bt-open');
-  const bench=benchTab(index,plan,input.label,()=>quantity.valueAsNumber,csv,()=>tab('features'));
-  tabs.append(tabA,tabC,tabB,tabD,tabE);
-  function tab(view:'features'|'costs'|'revision'|'bom'|'bench'){
+  tabs.append(tabA,tabC,tabB);
+  function tab(view:'features'|'costs'|'revision'){
     const review=view==='revision';
     tabA.setAttribute('aria-pressed',String(view==='features'));tabB.setAttribute('aria-pressed',String(view==='costs'));
     tabC.setAttribute('aria-pressed',String(review));
     features.hidden=view!=='features';costs.hidden=view!=='costs';revisions.hidden=!review;
-    tabD.setAttribute('aria-pressed',String(view==='bom'));
-    bom.panel.hidden=view!=='bom';
-    if(!bom.panel.hidden)bom.render();
-    tabE.setAttribute('aria-pressed',String(view==='bench'));
-    bench.panel.hidden=view!=='bench';
-    if(!bench.panel.hidden)bench.render();
-    controls.hidden=summary.hidden=bottom.hidden=review||view==='bom'||view==='bench';
+    controls.hidden=summary.hidden=bottom.hidden=review;
     panel.classList.toggle('rv-active',review);
     body.scrollTop=0;
     if(!costs.hidden)renderCosts();
@@ -106,7 +93,7 @@ export function openBoard(input:BoardInput,actions:Actions) {
   quantity.oninput=()=>refresh();
   const apply=btn('应用方案',()=>{if(result){actions.apply(plan,result.boards,changes());panel.close();}},'jw-primary');
   const remove=btn('备份并删除候选…',()=>{actions.remove?.(changes());panel.close();},'jw-danger');
-  const download=btn('导出 BOM 对比',()=>{if(result)csv('见微-'+result.boards+'块板-采购对比',costCsv(result));});
+  const download=btn('导出采购对比',()=>{if(result)csv('见微-'+result.boards+'块板-采购对比',costCsv(result));});
   const exports=btn('导出取舍清单',()=>csv('见微-功能取舍',plan.decisionsCsv()));
   foot.append(exports,download,apply);
   if(actions.remove)foot.append(remove);
@@ -271,7 +258,7 @@ export function openBoard(input:BoardInput,actions:Actions) {
       lines.append(line);
     }
   }
-  body.append(features,revisions,costs,bom.panel,bench.panel);
+  body.append(features,revisions,costs);
   const top=el('div','','jw-top');top.append(head,controls,summary,tabs);
   const bottom=el('div','','jw-bottom');bottom.append(selection,foot);
   panel.append(top,body,bottom);document.body.append(panel);

@@ -22,7 +22,6 @@ export interface SchematicData {
   references?: ProjectReference[];
   assemblyChoices?: SavedAssembly[];
   batch?: number;
-  bomExamples?: { original:string; planned:string; swapped:string };
 }
 export interface ProjectReference {
   title: string;

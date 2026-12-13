@@ -66,35 +66,24 @@ async function main(){
     });
     assert.equal(restore.action,'restore');assert.equal(restore.token,'backup');
     await until(()=>b.evaluate(()=>!document.querySelector('.jw-board')),'等待退出删除面板');
-    const book=await fs.readFile('upstream/Fabrication/BOM_Board1_1_PCB1_1_2025-12-13.xlsx');
-    const loaded=await b.evaluate(({components,nets,data})=>{
-      window.eda.sys_FileSystem={saveFile:async(file,name)=>{window.savedBOM={name,text:await file.text()};}};
+    const navigation=await b.evaluate(({components,nets})=>{
       document.querySelector('#board-open').click();
-      view({mode:'both',planning:{token:'audit',components,nets,entries:[],catalog:[],quotes:[],editable:components.map(c=>c.id),label:'单板'}});
-      const card=document.querySelector('[data-refs*="R13"]');
-      for(const sel of ['[data-goal=omit]','[name=noDebug]','[name=noAcceptance]'])card.querySelector(sel).click();
-      document.querySelector('.bom-open').click();
-      const picker=document.querySelector('.bom-tab input[type=file]'),t=new DataTransfer();
-      t.items.add(new File([Uint8Array.from(atob(data),s=>s.charCodeAt(0))],'原始清单.xlsx'));
-      picker.files=t.files;picker.dispatchEvent(new Event('change'));
-      return requests.length;
-    },{components,nets,data:book.toString('base64')});
-    await until(()=>b.evaluate(()=>document.querySelectorAll('.bom-row').length===2),'原始 XLSX 对比方案');
-    const audit=await b.evaluate(async()=>{
-      document.querySelector('.bom-export').click();
-      await new Promise(r=>setTimeout(r,25));
-      const panel=document.querySelector('.jw-board');
-      return {refs:[...panel.querySelectorAll('.bom-row')].map(r=>r.dataset.ref),...window.savedBOM,
-        requests:requests.length,hidden:panel.querySelector('.jw-bottom').hidden,examples:!!panel.querySelector('.bom-examples'),
-        fits:panel.scrollWidth<=panel.clientWidth+1&&panel.querySelector('.jw-tabs').scrollWidth<=panel.clientWidth};
-    });
-    assert.deepEqual(audit.refs,['R13','LED2']);
-    assert.equal(audit.requests,loaded);
-    assert.ok(audit.hidden&&audit.fits&&!audit.examples);
-    assert.equal(audit.name,'见微-单板装配核对.csv');
-    assert.match(audit.text,/计划不装，清单仍要装/);
-    await b.evaluate(()=>document.querySelector('.jw-board .jw-close').click());
-    await until(()=>b.evaluate(()=>!document.querySelector('.jw-board')),'关闭清单核对');
+      view({mode:'both',planning:{token:'navigation',components,nets,entries:[],catalog:[],quotes:[],editable:[],label:'单板'}});
+      const panel=document.querySelector('.jw-board'),tabs=[...panel.querySelectorAll('.jw-tabs button')];
+      const steps=[];
+      for(let i=0;i<10;i++){
+        for(const tab of tabs){
+          tab.click();
+          steps.push(panel.querySelectorAll('.jw-tabs [aria-pressed=true]').length===1&&tab.getAttribute('aria-pressed')==='true'&&
+            panel.querySelectorAll('.jw-scroll > section:not([hidden])').length===1);
+        }
+      }
+      const result={steps,tabs:tabs.map(t=>t.textContent),stale:!!panel.querySelector('.bom-tab,.bt-tab,.bom-open,.bt-open')};
+      panel.querySelector('.jw-close').click();return result;
+    },{components,nets});
+    assert.deepEqual(navigation.tabs,['功能清单','改版复核','采购对比']);
+    assert.ok(navigation.steps.every(Boolean)&&!navigation.stale);
+    await until(()=>b.evaluate(()=>!document.querySelector('.jw-board')),'退出面板');
     const core=await require('./review-revision.cjs').load();
     const old=await fs.readFile('examples/uno-rev3/original.netlist.json','utf8');
     const {index}=core.readRevision(await fs.readFile('examples/uno-rev3/rewired.netlist.json','utf8'));
@@ -126,7 +115,7 @@ async function main(){
     assert.match(report.text,/ON\.C/);assert.doesNotMatch(report.text,/<script\b/i);
     assert.deepEqual(b.errors,[]);
     assert.deepEqual(b.loading.filter(url=>!url.startsWith('file:')),[]);
-    console.log('已核对正式包面板。390 px 下保存与删除分开，同页定位、两项条件、恢复消息、只读 XLSX 与 CSV 导出、上版导入与只读复核单导出均通过。');
+    console.log('已核对正式包面板。390 px 下保存与删除分开，同页定位、两项条件、恢复消息、30 次切换、上版导入与只读复核单导出均通过。');
   }finally{await b.close();}
 }
 main().catch(e=>{console.error(e.message.slice(0,450));process.exitCode=1;});

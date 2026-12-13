@@ -7,7 +7,6 @@ const {makeAnalysisContext,validAnalysisContext} = require('../build/test/src/an
 const {assemblyPlan,assemblyVerdict,canOmit} = require('../build/test/src/assembly');
 const {BoardPlan} = require('../build/test/src/board-plan');
 const {dualChannel,sensingDivider} = require('../build/test/src/topology');
-const {benchReport,benchCsv,checkMeasurement,planForBench} = require('../build/test/src/bench');
 const open = file=>parseNativeJlcNetlist(fs.readFileSync(file,'utf8'));
 const uno = ()=>open('examples/uno-rev3/original.netlist.json');
 const sensor = ()=>open('examples/field-boards/qwiic-tmp117/original.netlist.json');
@@ -105,9 +104,10 @@ test('Qwiic 只提议一个物理接口，少一项确认均不能成为候选',
   for(const key of Object.keys(permit).slice(1)){
     assert.equal(assemblyVerdict(f,{...permit,[key]:false}).status,'待确认');
   }
-  const p=planForBench(setChoice(i),10);
-  assert.match(p.items[0].check,/J2.*读写/);
-  assert.equal(p.items.length,1);
+  const selected=setChoice(i);
+  assert.deepEqual(selected.selected().map(feature=>feature.refs),['J3']);
+  assert.match(selected.decisionsCsv(),/J3.*J2.*通信/);
+  assert.equal(selected.compare(10,[],[]).removed,1);
 });
 test('重复接口必须同型号同网、有完整引脚、且能在同一个 IC 上找到两条信号和供电',()=>{
   for(const mutation of ['id','dnp','model','label','num','device','power','chipDnp','third']){
@@ -140,51 +140,4 @@ test('重载同一方案保留已确认接口，接收芯片或共享网络变�
     if(mode==='ref')part(i,'J2').ref='J1';
     assert.equal(new BoardPlan(i,saved).selected().length,0);
   }
-});
-const scheme=()=>planForBench(setChoice(sensor()),3);
-const measurements=()=>({refs:'J3',item:'温度',unit:'°C',min:'-0.5',max:'0.5',before:'-0.5',after:'0.5'});
-function mock(){
-  const base={lot:'A',count:'3',board:'10',parts:'5.09',assembly:'1.01',other:'0',receipt:'a'.repeat(64)};
-  return {before:base,after:{...base,lot:'B',parts:'4.99',receipt:'b'.repeat(64)},conditions:'测试条件',log:'c'.repeat(64),
-    measures:[measurements()],sameScope:true,sameTest:true};
-}
-test('模拟费用用整分相减，保留每板差额方向并区分费用上升和持平',()=>{
-  const plan=scheme(),d=mock(),r=benchReport(plan,d);
-  assert.equal(r.before,1610);assert.equal(r.delta,10);assert.equal(r.perBoard,0.1/3);
-  d.after.parts='5.09';assert.equal(benchReport(plan,d).status,'登记费用不变');
-  d.after.parts='5.10';assert.equal(benchReport(plan,d).status,'登记费用上升');
-});
-test('缺实付、数量不同、批次重复、口径不同、重复或无效凭证均阻止计算',()=>{
-  const plan=scheme();
-  for(const change of [d=>d.before.board='',d=>d.before.board='-30',d=>d.after.parts='1.234',
-    d=>d.after.lot=' a ',d=>d.before.count='4',d=>d.sameScope=false,d=>d.sameTest=false,d=>d.conditions=' ',
-    d=>d.log=d.before.receipt,d=>d.after.receipt='f',d=>d.measures=[]]){
-    const d=mock();change(d);const r=benchReport(plan,d);
-    assert.equal(r.status,'待补证');assert.equal(r.delta,undefined);assert.equal(r.perBoard,undefined);
-  }
-  assert.equal(benchReport({...plan,items:[]},mock()).delta,undefined);
-});
-test('实测必须在自定合格范围内，空值、颠倒上下限和非数字不算合格',()=>{
-  for(const [edit,expected] of [[{min:''},'待补测'],[{min:'1'},'待补测'],[{before:'-1'},'原板超限'],
-    [{unit:' '},'待补测'],[{before:'Infinity'},'待补测'],[{after:'0x0'},'待补测'],[{after:'1'},'裁剪板超限']]){
-    const d=mock();d.measures.push({...measurements(),...edit});
-    assert.equal(checkMeasurement(d.measures[1]),expected);
-    const r=benchReport(scheme(),d);assert.equal(r.delta,undefined);assert.equal(r.status,expected==='待补测'?'待补证':'实测超限');
-  }
-});
-test('一次裁剪多个功能时，不能用同一功能的重复读数代替其他功能的验收',()=>{
-  const plan=scheme(),d=mock();
-  plan.items.push({...plan.items[0],refs:'R4'});
-  d.measures.push(measurements());
-  assert.equal(benchReport(plan,d).delta,undefined);
-  d.measures[1].refs='R4';
-  assert.equal(benchReport(plan,d).status,'登记费用下降');
-  d.measures.push({...measurements(),refs:'R5'});
-  assert.equal(benchReport(plan,d).delta,undefined);
-});
-test('导出验收阶段与原始输入，防表格公式，不将未齐全的数据算为节省',()=>{
-  const d=mock();d.conditions='=1+1';d.log=undefined;
-  const csv=benchCsv('模拟样本',scheme(),d,'d'.repeat(64));
-  assert.match(csv,/"'=1\+1"/);assert.match(csv,/"原板减裁剪板","待核"/);
-  assert.match(csv,/J2 的供电/);assert.doesNotMatch(csv,/登记费用下降/);
 });
