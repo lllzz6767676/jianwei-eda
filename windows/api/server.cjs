@@ -54,6 +54,10 @@ async function start(options={}){
       session=undefined;
       return {ok:true};
     }
+    if(action==='usage'){
+      if(!session?.info.deepSeekMode||input.pair!==session.token)return {error:'连接已更换，请重新打开配置页。'};
+      return {stats:session.usage()};
+    }
     if(action==='pair'||action==='viewer'){
       if(!session||input.pair!==session.token)return {error:'连接已更换，请重新打开配置页。'};
       if(action==='viewer')return {url:session.viewer.entry(session.port)};
@@ -76,12 +80,12 @@ async function start(options={}){
     cfg.model=choices.defaultModel;
     const core=await loadCore();
     const viewer=createViewer(await loadDrawing(core),createPageReader(find,edaCommand));
-    const {server,token}=createModelBridge(core,cfg,catalog,viewer.handle);
+    const {server,token,usage}=createModelBridge(core,cfg,catalog,viewer.handle,options.transport);
     let actual;
     try{actual=await listen(server,port);}catch(e){
       return {error:e.code==='EADDRINUSE'?'本机 4186 端口已被占用。请关闭旧的见微问答窗口，再点一次连接。':'未能启动本机服务，请检查本机端口。'};
     }
-    session={server,token,viewer,port:actual,info:label(s),count:choices.models.length,
+    session={server,token,viewer,usage,port:actual,info:label(s),count:choices.models.length,
       models:choices.models.map(m=>m.label)};
     let warning='';
     if(action==='connect'&&input.remember===true){
@@ -113,7 +117,7 @@ async function start(options={}){
       }
       const data=JSON.parse(body);
       if(!data||typeof data!=='object')return send(400,{});
-      if(req.url==='/viewer')return send(200,await act('viewer',data));
+      if(req.url==='/viewer'||req.url==='/usage')return send(200,await act(req.url.slice(1),data));
       if(busy)return send(200,{error:'正在处理上一次操作，请稍候。'});
       busy=true;
       try{send(200,await act(req.url.slice(1),data));}finally{busy=false;}

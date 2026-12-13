@@ -1,3 +1,4 @@
+const deepseek = require('./deepseek.cjs');
 const profiles = {
   ollama:     ['ollama', 'http://127.0.0.1:11434'],
   llamacpp:   ['chat', 'http://127.0.0.1:8080/v1'],
@@ -42,7 +43,13 @@ function config(options = {}, env = process.env) {
   if (!key && keyName && !loopback(url.hostname)) throw new Error(`未设置模型密钥。请设置 ${base === defaultUrl ? keyName : 'READER_API_KEY'} 环境变量。`);
   const timeout = Number(options.timeout || env.READER_TIMEOUT_MS || (profile === 'siliconflow' ? 240000 : 90000));
   if (!Number.isInteger(timeout) || timeout < 100 || timeout > 600000) throw new Error('超时毫秒值应在 100 到 600000 之间。');
-  return { profile, protocol, base, model, key, timeout };
+  const cfg={ profile, protocol, base, model, key, timeout };
+  if(deepseek.official(cfg)){
+    const mode=options.deepSeekMode??env.READER_DEEPSEEK_MODE??'fast';
+    if(!['fast','deep'].includes(mode))throw new Error('READER_DEEPSEEK_MODE 仅支持 fast 或 deep。');
+    cfg.deepSeekMode=mode;
+  }
+  return cfg;
 }
 
 const answerSchema = { type: 'object', required: ['answer', 'citations'], properties: {
@@ -68,6 +75,12 @@ function requestFor(cfg, instruction, question, omitOption) {
   if (protocol === 'ollama') return { path: '/api/chat', headers, body: { model, stream: false, messages,
     format: answerSchema, options: { temperature: 0, seed: 42, num_predict: 1200, num_ctx: 8192 } } };
   if (protocol === 'responses') return { path: '/responses', headers, body: { model, instructions: instruction, input: question, store: false } };
+  if (deepseek.official(cfg)) {
+    return { path: '/chat/completions', headers, body: {
+      model, stream: false, ...deepseek.controls(cfg),
+      messages: [{role:'system',content:instruction},{role:'user',content:question}]
+    } };
+  }
   if (cfg.profile === 'siliconflow') {
     const body = { model, messages: [{ role: 'system', content: instruction }, { role: 'user', content: question }],
       stream: false, max_tokens: 4096, temperature: 0, enable_thinking: false, response_format: { type: 'json_object' } };
