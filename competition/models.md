@@ -1,6 +1,6 @@
 # 模型接入与复现
 
-**[下载 Windows 多平台配置助手](../build/dist/v2.3.0/jianwei-api.zip)** · [手动配置 API 图解](../使用指南.md#手动配置-api)
+**[下载 Windows 多平台配置助手](https://github.com/lllzz6767676/jianwei-eda/releases/download/v2.3.0/jianwei-api.zip)** · [手动配置 API 图解](../使用指南.md#手动配置-api)
 
 只想使用插件时，解压后双击 `双击配置API.cmd`。选密钥所属平台，填 API Key，点「连接并读取模型」。每次连接一个平台，可在见微里从同一份列表中选两个模型。自定义平台需要支持模型列表查询。下面的命令供使用源码、配置跨平台对照或复跑测试时参考。
 

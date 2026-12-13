@@ -21,5 +21,9 @@ test('已知本机凭据的常见编码、私有配置和损坏的扩展都阻�
   for (const name of ['build/local-model.json', 'src/.env', 'src/.env.local', 'secret.dpapi', 'test.key'])
     await assert.rejects(scanner.inspect(name, '{}'), /私密配置/);
   await assert.rejects(scanner.inspect('broken.eext', 'no archive'), /压缩包/);
+  const proof = await new JSZip().file('project/问题记录/仅本机/截图.png', 'fixture').generateAsync({ type: 'nodebuffer' });
+  await assert.rejects(scanner.inspect('kit.zip', proof), /仅供本机/);
+  await assert.rejects(scanner.inspect('问题记录\\仅本机\\记录.md', 'fixture'), /仅供本机/);
+  await scanner.inspect('问题记录/README.md', '匿名反馈');
   await scanner.inspect('guide.md', '填写自己的 API 密钥');
 });
