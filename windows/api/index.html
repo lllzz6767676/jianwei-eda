@@ -24,6 +24,11 @@ summary{color:#216da8;font-size:14px;cursor:pointer}details{border-top:1px solid
 #models{display:block;width:100%;max-height:135px;overflow-y:auto;padding-left:18px;font-family:Consolas,monospace;font-size:14px;overflow-wrap:anywhere}#pairCode{margin-top:9px;font-family:Consolas,monospace;font-size:14px}
 .actions{display:flex;gap:10px;align-items:center;justify-content:space-between}.actions button{flex-shrink:0}#paired{font-size:14px;color:#385575}
 [hidden]{display:none!important}@media(max-width:540px){article{padding:22px 18px}header div{padding:12px 16px}header small{display:none}h1{font-size:21px}main{margin-top:21px}.actions{flex-wrap:wrap}}
+#modeHint{margin-top:6px}#meter{border:1px solid var(--line);padding:14px 16px;border-radius:10px;margin:16px 0}
+#meter h2{margin:0}#meterNote{margin-top:8px}#numbers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+#numbers div{display:flex;flex-direction:column;gap:4px}#numbers b{font-size:22px;font-variant-numeric:tabular-nums;line-height:1.2;overflow-wrap:anywhere}
+#numbers div:nth-child(2) b{color:#0874d2}#meterCounts,#meterBreakdown{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+@media(max-width:480px){#numbers b{font-size:17px}#meter{padding:12px}#numbers small{font-size:12px}#numbers{gap:5px}}
 </style>
 </head>
 <body>
@@ -58,6 +63,14 @@ summary{color:#216da8;font-size:14px;cursor:pointer}details{border-top:1px solid
 <div class="line"><label for="key">API 密钥</label><button type="button" id="show">显示</button></div>
 <input id="key" type="password" maxlength="4096" autocomplete="new-password" placeholder="粘贴所选平台的 API Key" spellcheck="false">
 </div>
+<div id="costMode" hidden>
+<label for="deepSeekMode">DeepSeek 分析模式</label>
+<select id="deepSeekMode" aria-describedby="modeHint">
+<option value="fast">日常点读 · 省用量</option>
+<option value="deep">深入复核 · 开启思考</option>
+</select>
+<small id="modeHint"></small>
+</div>
 <p id="local" class="sub" hidden>请先启动本机模型服务，确保已安装模型。</p>
 <label class="check"><input id="remember" type="checkbox">记住本次配置，仅当前 Windows 账号可用</label>
 <button class="primary" id="connect">连接并读取模型</button>
@@ -71,6 +84,18 @@ summary{color:#216da8;font-size:14px;cursor:pointer}details{border-top:1px solid
 <p>选模型和分析方式，点「开始」，再点图上的元件。</p>
 <button type="button" id="retry">重新配对 EDA</button>
 </div>
+<section id="meter" hidden>
+<div class="actions"><h2>本次连接用量</h2><button class="text" type="button" id="refreshUsage">刷新用量</button></div>
+<small id="meterMode"></small>
+<div id="numbers">
+<div><small>输入 tokens</small><b id="meterIn">—</b></div>
+<div><small>输入命中率</small><b id="meterHit">—</b></div>
+<div><small>输出 tokens</small><b id="meterOut">—</b></div>
+</div>
+<small id="meterBreakdown"></small>
+<small id="meterCounts"></small>
+<small id="meterNote" role="status"></small>
+</section>
 <details><summary>查看返回的模型</summary><ul id="models"></ul></details>
 <details id="manual"><summary>手动配对或连接离线 HTML</summary>
 <small>将这次的临时配对码填入「本机服务配对码」，点「读取模型」。配对码只供本机使用，请勿分享。</small>

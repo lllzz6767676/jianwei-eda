@@ -3,7 +3,7 @@ const { randomBytes, timingSafeEqual } = require('node:crypto');
 
 function createBridge(service, token = randomBytes(16).toString('hex')) {
   const secret = Buffer.from('Bearer ' + token);
-  let active = false;
+  let active;
   const server = createServer(async (req, res) => {
     if (service.viewer && req.url.startsWith('/start/')) return service.viewer(req, res, token);
     // File viewers and the EDA iframe have different origins. Only the paired holder may query.
@@ -47,11 +47,20 @@ function createBridge(service, token = randomBytes(16).toString('hex')) {
       if (materials!==undefined && (!Array.isArray(materials) || materials.length>6 || !materials.every(validProduct))) return finish(400,{error:'手册复核对象无效。'});
       if (!service.validate(context) || typeof model !== 'string' || !model || model.length > 480 ||
           typeof question !== 'string' || !question.trim() || question.length > 480) return finish(400, { error: '请选取原理图对象、模型，并填写 480 字以内的问题。' });
-      if (active) return finish(429, { error: '模型正在回答另一个问题，请稍后再试。' });
-      active = true;
-      try { return finish(200, await service.analyze(model, context, question.trim(),materials,cardSummary === true && context.scope === 'component')); }
-      catch (error) { return finish(502, { error: error.message }); }
-      finally { active = false; }
+      // Coalesce identical in-flight reads for the paired connection only.
+      // Different circuits or models keep the existing single-request guard.
+      if (active) {
+        if (active.body !== body || !active.share) return finish(429, { error: '模型正在回答另一个问题，请稍后再试。' });
+        try { return finish(200, service.joined(await active.result)); }
+        catch (error) { return finish(502, { error: error.message }); }
+      }
+      try {
+        const share = service.share?.(model);
+        const result = service.analyze(model, context, question.trim(),materials,cardSummary === true && context.scope === 'component');
+        active = {body,share,result};
+        return finish(200, await result);
+      } catch (error) { return finish(502, { error: error.message }); }
+      finally { active = undefined; }
     } catch { return finish(400, { error: '请求格式无效。' }); }
   });
   server.requestTimeout = 30000;

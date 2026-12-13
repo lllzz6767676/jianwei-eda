@@ -28,6 +28,16 @@ function resetSecret(){
   el('key').value='';el('key').type='password';el('show').textContent='显示';
   el('remember').checked=false;status();
 }
+const modeName=mode=>mode==='deep'?'深入复核':'日常点读';
+function updateBudget(){
+  const official=el('provider').value==='deepseek'||(el('provider').value==='custom'&&
+    el('protocol').value==='chat'&&/^https:\/\/api\.deepseek\.com(?:\/v1)?\/*$/i.test(el('base').value.trim()));
+  el('costMode').hidden=!official;
+  el('modeHint').textContent=el('deepSeekMode').value==='deep'?
+    '适合复杂支路和计算复核。每次最多输出 8,192 tokens，含推理。':
+    '关闭额外思考，保留接线和引用核对。单次点读上限 1,536 tokens，整图每段 2,048。';
+}
+el('deepSeekMode').onchange=updateBudget;
 function update(){
   resetSecret();
   const item=presets.find(p=>p.id===el('provider').value);
@@ -38,13 +48,15 @@ function update(){
   el('key').placeholder=custom?'如服务无需密钥可留空':'粘贴'+item.name+'的 API Key';
   el('dest').hidden=custom;el('dest').textContent=item.base;
   el('local').hidden=!item.local;
+  updateBudget();
 }
 function displaySaved(value){
   saved=value;
   el('saved').hidden=!saved;
   el('clear').hidden=!saved;
   el('restore').hidden=!!saved?.invalid;
-  el('savedName').textContent=saved?.invalid?'记录无法读取，请清除后重新设置。':saved?saved.name+' · '+saved.base:'';
+  el('savedName').textContent=saved?.invalid?'记录无法读取，请清除后重新设置。':saved?saved.name+' · '+saved.base+
+    (saved.deepSeekMode?' · '+modeName(saved.deepSeekMode):''):'';
 }
 async function pair(){
   el('paired').textContent='正在检查 EDA，请稍候…';
@@ -52,11 +64,45 @@ async function pair(){
   el('paired').textContent=reply.paired?'已自动配对。':'尚未配对。请在扩展管理器里启用见微，勾选「允许外部交互」，再点「重新配对 EDA」。也可展开下方的手动配对。';
   el('retry').hidden=reply.paired;
 }
+let checking=false;
+const number=value=>value.toLocaleString('en-US');
+async function usage(){
+  const current=session;
+  if(!current?.deepSeekMode||checking||document.hidden)return;
+  checking=true;
+  try{
+    const {stats:s}=await send('usage',{pair:current.pair});
+    if(session!==current)return;
+    el('meterIn').textContent=s.inputReports?number(s.input):'—';
+    el('meterOut').textContent=s.outputReports?number(s.output):'—';
+    el('meterHit').textContent=s.hitRate===null?'—':s.hitRate.toFixed(1)+'%';
+    const split=s.cacheReports?'命中 '+number(s.hit)+'　未命中 '+number(s.miss):'尚无缓存明细';
+    el('meterBreakdown').textContent=split+(s.reasoningReports?'　输出中推理 '+number(s.reasoning):'');
+    el('meterCounts').textContent='接口请求 '+s.requests+' 次（含重试 '+s.retries+' 次） · 助手复用 '+s.reused+' 次 · 合并 '+s.joined+' 次';
+    const partial=s.cacheReports<s.requests||s.inputReports<s.requests||s.outputReports<s.requests;
+    el('meterNote').textContent=!s.requests?'开始点读后显示平台返回的用量。刷新只读本机，免费。':
+      (partial?'部分请求缺少明细，仅合计已返回的数值。':'')+
+      (s.truncated?'有 '+s.truncated+' 次输出达到上限。':'')+
+      '命中率只计算有明细的输入。助手复用、合并和插件本地复用均不额外调用模型。';
+  }catch{
+    if(session===current)el('meterNote').textContent='暂时无法更新用量，请检查本机连接。';
+  }finally{checking=false;}
+}
+el('refreshUsage').onclick=usage;
+document.addEventListener('visibilitychange',usage);
+setInterval(usage,5000);
 async function connected(value,warning=''){
   session=value;
   el('setup').hidden=true;el('ready').hidden=false;
   el('ok').textContent='已连接，读取到 '+value.count+' 个模型';
   el('who').textContent=value.name+' · '+value.base;
+  el('meter').hidden=!value.deepSeekMode;
+  if(value.deepSeekMode){
+    el('meterMode').textContent='DeepSeek · '+modeName(value.deepSeekMode)+' · 仅统计本次助手连接';
+    for(const id of ['meterIn','meterOut','meterHit'])el(id).textContent='—';
+    for(const id of ['meterBreakdown','meterCounts','meterNote'])el(id).textContent='';
+    void usage();
+  }
   el('manual').open=false;
   el('pairCode').value='';
   el('models').replaceChildren(...value.models.map(id=>{
@@ -69,7 +115,7 @@ async function connected(value,warning=''){
 }
 async function connect(reuse){
   const data=reuse?{saved}:{provider:el('provider').value,key:el('key').value,base:el('base').value,
-    protocol:el('protocol').value,remember:el('remember').checked};
+    protocol:el('protocol').value,deepSeekMode:el('deepSeekMode').value,remember:el('remember').checked};
   status('正在读取平台模型列表，请稍候…');
   const result=await send(reuse?'restore':'connect',data);
   resetSecret();displaySaved(result.saved);
@@ -77,7 +123,7 @@ async function connect(reuse){
 }
 el('form').onsubmit=e=>{e.preventDefault();void run(()=>connect(false));};
 el('provider').onchange=update;
-el('base').oninput=el('protocol').onchange=resetSecret;
+el('base').oninput=el('protocol').onchange=()=>{resetSecret();updateBudget();};
 el('toggle').onclick=()=>{
   el('provider').value=el('provider').value==='custom'?'deepseek':'custom';update();
   (el('custom').hidden?el('provider'):el('base')).focus();

@@ -150,4 +150,4 @@ de2ce003e5d1231741b4d181c20928f098ae8eaa72cd56e8c3b32b65b8243e29  competition/na
 3a0ffab038b201766cbf78e5895b6d0bfba7e0702e0dadc55520171e48162dd7  examples/tmp117-pilot/choices.json
 c74b940a5e04efe157f2ae5b65ea94c3dd7ed631f90c6332545ee7491881d672  examples/tmp117-pilot/measurements.csv
 ce71197fbef84bde34187a1efa554531f055f6ed6acb1937759c6eb3ad63d8b3  examples/tmp117-pilot/README.md
-8282f9781ae505a13b925609bd2336ce03ca96d7bee5fe76d679ea26e5c48920  build/dist/v2.3.0/jianwei-api.zip
+0625ebdb2474c73716b7ef54587f3bfad6ddef42604650c558a78887dfe8c9db  build/dist/v2.3.0/jianwei-api.zip

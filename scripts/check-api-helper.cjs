@@ -6,11 +6,21 @@ const {start}=require(path.resolve(process.argv[2]||'.','windows/api/server.cjs'
 const out=path.resolve('build/host/api-screens');
 async function main(){
   await fs.mkdir(out,{recursive:true});
-  let saved=null,mode='ok',pairs=0,requests=0;
+  let saved=null,mode='ok',pairs=0,requests=0,posts=0;
   const storage={read:async()=>saved,save:async s=>saved=s,clear:async()=>saved=null};
   const source=await start({port:0,storage,editor:async()=>'/test-only',
     pair:async()=>{pairs++;return pairs>1;},
     transport:async(url,opts)=>{
+      if(opts.body){
+        posts++;
+        assert.equal(url,'https://api.deepseek.com/chat/completions');
+        const body=JSON.parse(opts.body);
+        assert.equal(body.thinking.type,'disabled');
+        assert.equal(body.max_tokens,1536);
+        const answer='C6 的两端接到电源与地，负载电流突变时能帮助稳定电压。';
+        return Response.json({model:'model-one',choices:[{finish_reason:'stop',message:{content:JSON.stringify({answer,citations:['N1','N2']})}}],
+          usage:{prompt_cache_hit_tokens:2176,prompt_cache_miss_tokens:10895,completion_tokens:768}});
+      }
       requests++;
       assert(!opts.body);
       assert(url.startsWith('https://api.deepseek.com/')||url.startsWith('http://127.0.0.1:'));
@@ -41,11 +51,15 @@ async function main(){
     assert.equal(await e(()=>document.getElementById('key').type),'password');
     assert.equal(await e(()=>document.getElementById('remember').checked),false);
     assert.equal(requests,0);
+    assert(await visible('costMode'));
+    await set('deepSeekMode','deep');
+    assert.match(await text('modeHint'),/8,192/);
+    await set('deepSeekMode','fast');
     await shot('start');
     await set('key','test-placeholder');await click('toggle');
     assert.equal(await e(()=>document.getElementById('key').value),'');
     await setWidth(390,900);
-    assert(await fits());assert(await visible('base'));
+    assert(await fits());assert(await visible('base'));assert(!await visible('costMode'));
     await shot('custom');
     await set('key','test-placeholder');await set('base','http://127.0.0.1:1234/v1');
     assert.equal(await e(()=>document.getElementById('key').value),'');
@@ -59,6 +73,27 @@ async function main(){
     assert.match(await text('ok'),/2 个模型/);
     assert.equal(await e(()=>document.getElementById('key').value),'');
     assert(await fits());assert.equal(await e(()=>document.getElementById('pairCode').value),'');
+    assert(await visible('meter'));
+    await until(async()=>/尚无缓存明细/.test(await text('meterBreakdown')),'没有统计时不虚报');
+    const core=await require(path.resolve(process.argv[2]||'.','scripts/model.cjs')).loadCore();
+    const ctx=core.makeAnalysisContext(core.parseJlcNetlist(await fs.readFile('tests/fixtures/host-netlist.json','utf8')),'component','C6');
+    const body={context:ctx,question:'这颗电容有什么用？',model:'model-one'};
+    const page=new URL(source.address);
+    const setup=async(route,payload)=>fetch(page.origin+'/'+route,{method:'POST',
+      headers:{Origin:page.origin,Authorization:'Bearer '+page.hash.slice(1),'Content-Type':'application/json'},
+      body:JSON.stringify(payload)}).then(r=>r.json());
+    const {session}=await setup('info',{});
+    const viewer=await setup('viewer',{pair:session.pair});
+    for(let i=0;i<2;i++){
+      const reply=await fetch(new URL(viewer.url).origin+'/analyze',{method:'POST',
+        headers:{Authorization:'Bearer '+session.pair,'Content-Type':'application/json'},body:JSON.stringify(body)});
+      assert.equal(reply.status,200);await reply.json();
+    }
+    await click('refreshUsage');
+    await until(async()=>/16\.6%/.test(await text('meterHit')),'只按输入计算命中率');
+    assert.equal(await text('meterIn'),'13,071');assert.equal(await text('meterOut'),'768');
+    assert.match(await text('meterCounts'),/助手复用 1 次/);
+    assert(await fits());await shot('meter');
     await e(()=>document.querySelector('#manual summary').click());
     await until(()=>e(()=>document.getElementById('pairCode').value.length===32),'展开手动配对');
     await e(()=>document.querySelector('#manual summary').click());
@@ -70,10 +105,11 @@ async function main(){
     await click('change');await idle();assert.equal(await visible('restore'),false);
     await click('toggle');await set('base','http://127.0.0.1:1234/v1');await click('connect');await idle();
     await until(async()=>/已自动配对/.test(await text('paired')),'自建接口配对');assert(await fits());
+    assert(!await visible('meter'));assert.equal(posts,1);
     assert.equal(requests,4);assert.equal(pairs,4);
     assert.deepEqual(b.errors,[]);
     assert.deepEqual(b.loading.filter(url=>!url.startsWith('http://127.0.0.1:')),[]);
-    console.log('已检查 19 个入口、390 px、自定义接口、密钥切换清空、失败重试、自动与手动配对、恢复与清除。仅请求 4 次模拟列表。');
+    console.log('已检查 19 个入口、390 px、自定义接口、密钥切换清空、失败重试、自动与手动配对、恢复与清除。模拟列表 4 次，2 次点读只用 1 次模拟生成，输入命中率 16.6%。');
   }finally{await b.close();await source.close();}
 }
 main().catch(e=>{console.error(String(e.stack).replace(/#[a-f0-9]{48}/g,'#hidden').slice(0,500));process.exitCode=1;});

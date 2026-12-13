@@ -1,6 +1,7 @@
 // The helper reads each selected provider's own list. No key, gateway or peer
 // is read from the user's shell. The EDA extension receives a temporary code.
 const {config,profiles,protocols}=require('../../model/providers.cjs');
+const {official}=require('../../model/deepseek.cjs');
 const {catalogFor}=require('../../model/available.cjs');
 const {execFile}=require('node:child_process');
 const fs=require('node:fs/promises');
@@ -40,12 +41,17 @@ function settings(input){
     if(!['http:','https:'].includes(url.protocol))throw Error('请检查 API 基础地址。');
     base=url.href.replace(/\/+$/,'');
   }else if(!preset.local&&!key)throw Error('请填写所选平台的 API Key。');
-  return {provider,base,protocol,key};
+  const result={provider,base,protocol,key};
+  if(official(result)){
+    if(input.deepSeekMode!==undefined&&!['fast','deep'].includes(input.deepSeekMode))throw Error('请选择 DeepSeek 分析模式。');
+    result.deepSeekMode=input.deepSeekMode??'fast';
+  }
+  return result;
 }
-const label=s=>({provider:s.provider,name:titles[s.provider],base:s.base,protocol:s.protocol});
+const label=s=>({provider:s.provider,name:titles[s.provider],base:s.base,protocol:s.protocol,...(official(s)?{deepSeekMode:s.deepSeekMode??'fast'}:{})});
 function connection(s,transport=fetch){
   // 'discovery' never enters the choices unless returned by the service.
-  const cfg=config({provider:s.provider,base:s.base,protocol:s.protocol,model:'discovery'},
+  const cfg=config({provider:s.provider,base:s.base,protocol:s.protocol,model:'discovery',deepSeekMode:s.deepSeekMode},
     {READER_API_KEY:s.key});
   const catalog=catalogFor(cfg,new Map(),[],transport,true);
   return {cfg,catalog};
