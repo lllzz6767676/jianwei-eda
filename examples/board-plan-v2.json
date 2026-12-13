@@ -1,6 +1,0 @@
-{
-  "netlistSha256": "c6ec380f40e6bca98ad3c984f1a36093bcb3991e2f1e94d68fbab60b0e605497",
-  "choices": [
-    { "ref": "R13", "goal": "omit", "noDebug": true, "noAcceptance": true }
-  ]
-}

@@ -21,9 +21,6 @@ export function readMode(value: unknown): Mode {
 }
 
 export type Request =
-  | { action: 'plan-scan' }
-  | { action: 'plan-save'|'plan-delete'; token:string; choices:import('./board-plan').ChoiceInput[] }
-  | { action: 'restore'|'backup-file'; token:string }
   | { action: 'ready' }
   | { action: 'catalog-record'; record: import('./catalog').CatalogItem }
   | { action: 'mode'; mode: Mode }
@@ -50,8 +47,6 @@ export interface Card {
 }
 
 export interface View {
-  planning?: import('./board-plan').BoardInput;
-  recovery?: import('./page-backup').BackupLabel;
   mode: Mode;
   selectionKey?: string;
   card?: Card;
@@ -94,16 +89,6 @@ export function componentCard(index: CircuitIndex, component: Component): Card {
     explanation.engineer = component.ref + '.' + shunt.signal.endpoint.pin + ' 接 ' + signal + '，另一端接地。差分对的另一个端点为 ' +
       endpointText(index, shunt.other.endpoint) + '（' + other + '）。这颗电阻提供单边负载，是否承担偏置要结合其余端接网络核对。';
   }
-  const assembly = assemblyPlan(index, component, explanation);
-  if (assembly.summary && (explanation.needsModelSummary || assembly.role === 'test-point' || assembly.role === 'solder-link')) {
-    delete explanation.needsModelSummary;
-    Object.assign(explanation, assembly.summary, {evidence:assembly.evidence});
-  }
-  if (assembly.designIssue && assembly.role === 'indicator' && assembly.branch) {
-    const [source, resistor, led] = assembly.branch.labels;
-    explanation.beginner = resistor+' 限制流过指示灯 '+led+' 的电流。图上由芯片的 '+source+' 脚给灯供电，手册不允许这样接。要用灯，先改接法。'+
-      (assembly.omissionReview || '产品、调试和出厂检查都不用这盏灯时，可以考虑把灯和电阻一起留空。');
-  }
   return {
     kind: 'component',
     title: detail ? `${component.ref} ${detail}` : component.ref,
@@ -111,7 +96,7 @@ export function componentCard(index: CircuitIndex, component: Component): Card {
     ...explanation,
     handbook: handbookFor(index,{part:component}), identity: product(component),
     calculation: calculateFor(index, { part: component }),
-    assembly,
+    assembly: assemblyPlan(index, component, explanation),
     endpoints: index.netsFor(component.id).flatMap(net => net.endpoints.filter(pin => pin.componentId === component.id)
       .map(pin => `${endpointText(index, pin)} → ${net.name || '未命名网络'}`)),
   };

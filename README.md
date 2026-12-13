@@ -1,16 +1,14 @@
 # 见微｜原理图点读与装配取舍
 
-**工具生态赛道 · #嘉立创EDA AI生态热身赛**　[版本与下载](https://github.com/lllzz6767676/jianwei-eda/releases/tag/v2.3.0) · [问题记录与复测](问题记录/README.md)
-
 **在嘉立创 EDA 专业版里点一下元件，见微会根据实际接线，讲清它有什么用、什么情况下可以省、不焊会影响什么。**
 
 比如，你用不到板上的指示灯，旁边的电阻也能一起省掉吗？点一下这颗电阻，就能查它是否只给这盏灯限流，还是别的电路也在用它。
 
-**[下载插件 v2.3.0](https://github.com/lllzz6767676/jianwei-eda/releases/download/v2.3.0/schematic-reader_v2.3.0.eext)**　·　[看图安装](使用指南.md#安装到嘉立创-eda)　·　[免安装试用](https://github.com/lllzz6767676/jianwei-eda/releases/download/v2.3.0/jianwei-assembly-demo.html)
+**[下载插件 v1.8.9](https://github.com/lllzz6767676/jianwei-eda/releases/download/v1.8.9/schematic-reader_v1.8.9.eext)**　·　[看图安装](使用指南.md#安装到嘉立创-eda)　·　[免安装试用](https://github.com/lllzz6767676/jianwei-eda/releases/download/v1.8.9/jianwei-assembly-demo.html)
 
-**[用自己的 API · 下载 Windows 配置助手](https://github.com/lllzz6767676/jianwei-eda/releases/download/v2.3.0/jianwei-api.zip)**　·　**[手动配置 API 图解](使用指南.md#手动配置-api)**
+**[用自己的 API · 下载 Windows 配置助手](https://github.com/lllzz6767676/jianwei-eda/raw/refs/heads/main/windows/jianwei-api.zip)**　·　**[手动配置 API 图解](使用指南.md#手动配置-api)**
 
-> **已有 DeepSeek、千问、Kimi、豆包等平台的密钥？** 直接用原来的账号，也能接自定义地址或本机模型。无需注册硅基流动。助手内含 v2.3.0 插件，已装好同版插件的用户不用重装。
+> **已有 DeepSeek、千问、Kimi、豆包等平台的密钥？** 直接用原来的账号，也能接自定义地址或本机模型。无需注册硅基流动。助手内含 v1.8.9 插件，已装好同版插件的用户不用重装。
 
 > **只想先看看效果？** 下载上面的「免安装试用」，用 Edge 或 Chrome 打开，点左下角 **仅离线点读**，再点图上的 **R2**。换成 **R8** 看看，同样是 1 kΩ 的电阻，为什么少焊的影响不同？
 
@@ -18,7 +16,7 @@
 
 要在自己的原理图上点读，只需下载 **一个插件文件**。离线点读无需 API 密钥，也不用敲命令。
 
-1. **下载插件。** 保存 [schematic-reader_v2.3.0.eext](https://github.com/lllzz6767676/jianwei-eda/releases/download/v2.3.0/schematic-reader_v2.3.0.eext)，不用解压或双击。
+1. **下载插件。** 保存 [schematic-reader_v1.8.9.eext](https://github.com/lllzz6767676/jianwei-eda/releases/download/v1.8.9/schematic-reader_v1.8.9.eext)，不用解压或双击。
 2. **导入插件。** 打开嘉立创 EDA **专业版**，进入一张原理图。点顶部 **高级 → 扩展管理器 → 左下角「导入」**，选刚下载的文件。
 3. **确认启用。** 在 **已安装** 里选 **见微**。右侧显示 **已启用** 后，关闭扩展管理器。
 4. **开启点读。** 回到原理图，点 **高级 → 见微 · 原理图点读 → 开启点读**。在弹窗左下角点 **仅离线点读**。
@@ -30,47 +28,9 @@
 - **入门** 用通俗的话解释作用和少焊的影响。**工程师** 可以核对引脚、网名和计算依据。
 - **发给同事** 时，在同一菜单点 **导出工程点读 HTML**。对方用浏览器就能点读，无需安装插件。
 
-## 只接一根线，能去掉第二个接口吗？
-
-打开 [TMP117 原图](https://github.com/lllzz6767676/jianwei-eda/releases/download/v2.3.0/jianwei-field-demo.html)，选「仅离线点读」。分别点 **J3** 和 **J2**，可以看到地、电源、数据和时钟四根线一一相连。只用 J2 时，在「整板取舍」的 J3 一行点 **仅保留 J2**。确认供电、级联、调试和验收都用不到 J3，它才进入候选。
-
-![TMP117 上 J3 的装配条件和保留接口](docs/installation/port-v230.png)
-
-做过试板后，点 **实板验收**。按同一批量填两版实付和测试记录，导出验收单。缺凭证或测量超限时，差额标为待核。随包提供[试板说明](examples/tmp117-pilot/README.md)和[空白记录](examples/tmp117-pilot/measurements.csv)。目前没有这两批实付和实测数据。[操作步骤](使用指南.md#实板验收) · [复核结果](competition/v2.3.0.md)
-
-同样的思路还能防止多删。在 [UNO 示例](https://github.com/lllzz6767676/jianwei-eda/releases/download/v2.3.0/jianwei-uno-demo.html)右侧选择 **U5**。这颗芯片一路带指示灯，另一路还控制电源开关。即使用不到灯，也要保留整颗芯片。
-
-## 数量没错，电阻装对位置了吗？
-
-打开 [发单核对示例](https://github.com/lllzz6767676/jianwei-eda/releases/download/v2.3.0/jianwei-handbook-demo.html)，选择 **仅离线点读 → 整板取舍**。这张板有两颗同款电阻，一颗给电源灯限流，另一颗接在主控的状态灯上。
-
-1. 假设只需要状态灯，在 **R13、LED2** 一组点 **接受失去**，勾选调试和生产验收都用不到它。
-2. 点 **发单核对 → 位号放错**。两张清单都只要 1 颗 C11702，第 13 行却写了 R13。点 R14 旁的 **查接线**，就能看到漏装会影响哪盏灯。
-3. 点 **修正位号**。36 个位置全部相符，包括 34 个保留位和 2 个省装位。
-
-![同一料号用量没变，见微指出写错的清单行和两个位号](docs/installation/bom-v220.png)
-
-换成自己的原理图，点 **导入单板 BOM** 选择 XLSX 或 CSV。核对在本机完成，可导出差异清单。示例用了公开板的原始 BOM 以及两份受控修改的副本。[文件格式与限制](使用指南.md#发单核对) · [查看输入与复跑结果](competition/v2.2.0.md)
-
-## 改版与采购对比
-
-**上次决定不焊的灯，改版后还能省吗？** 打开 [UNO 点读示例](https://github.com/lllzz6767676/jianwei-eda/releases/download/v2.3.0/jianwei-uno-demo.html)，选「仅离线点读 → 对比两版接线」。两版有 112 个共同位号，只改了电源指示灯 ON 的阴极。原来它接地，改后接到串口信号 IO0。少装这盏灯会改变信号线上的负载，要先核对串口接收。RX、TX 两项的已核条件没变。点「查看原图」和「查看改后」可以回到相应支路。
-
-![改版复核中标出 ON.C 改接和需要重新确认的原因](docs/installation/revision-v210.png)
-
-给同事发[这张离线复核单](https://github.com/lllzz6767676/jianwei-eda/releases/download/v2.3.0/jianwei-uno-review.html)就能看明白变化。检查自己的图纸时，打开「整板取舍 → 改版复核」，导入上版的基准、点读 HTML 或 JLCEDA 网表 JSON。对比在本机完成，不需要密钥。[操作与限制](使用指南.md#改版复核) · [五张板的验证结果](competition/v2.1.0.md)
-
-**取消一盏指示灯，做一块板能省多少钱？** 打开上面的采购示例，选「仅离线点读 → 整板取舍」。在 R13、LED2 这组选择「接受失去」，确认调试和生产验收也用不到它。做 1 块时还要为另一盏灯买同款料，起购数量没变。切到 100 块，两项用料合计预计少付 **¥6.86**。这次快照中主控库存不够 100 块，所以只列 17 项可比小计。[看报价依据与复算过程](competition/v2.0.0.md)
-
-![整板取舍中两种物料的原需求、方案用量和实际需买数量](docs/installation/board-cost-v200.png)
-
-**用自己的工程**　按当前原理图的各页汇总装配位置。可以只导出取舍清单和 BOM 对比，也可以在 EDA 里复核候选，二次确认后删除当前页的器件。删除前自动备份这页，验证备份失败会停止。每页只保留最近一次备份，后续编辑会阻止直接恢复。[操作与限制](使用指南.md#整板取舍和采购对比)
-
 ## Windows 一键使用模型（可选）
 
-**从旧版升级**　先退出旧助手，解压下面的同版配置助手，再把包内的插件导入 EDA。仓库 `windows/` 下的历史安装文件和旧版 PowerShell 命令仍对应 v1.8.9。
-
-**[下载 API 配置助手（含插件）](https://github.com/lllzz6767676/jianwei-eda/releases/download/v2.3.0/jianwei-api.zip)**　[跟着截图填](使用指南.md#手动配置-api)　[配置自建服务](使用指南.md#自定义接口地址)
+**[下载 API 配置助手（含插件）](https://github.com/lllzz6767676/jianwei-eda/raw/refs/heads/main/windows/jianwei-api.zip)**　[跟着截图填](使用指南.md#手动配置-api)　[配置自建服务](使用指南.md#自定义接口地址)
 
 1. **解压**整个 ZIP。在 EDA 的 **高级 → 扩展管理器 → 已安装 → 见微 → 配置** 勾选 **允许外部交互**。关掉之前的问答服务窗口。
 2. **双击** `双击配置API.cmd`。首次联网安装依赖，等浏览器自动打开。保留命令窗口。
@@ -82,9 +42,9 @@
 下次仍然双击同一个文件。密钥默认不保存，可以选择让当前 Windows 账号加密记住。读取列表不会提交图纸。点「开始」后会按所选范围发送问题和接线，云端分析可能产生费用。
 
 <details>
-<summary>已发布的旧版 v1.8.9 · 硅基流动 PowerShell 安装命令</summary>
+<summary>已在用硅基流动？展开查看原来的 PowerShell 一键命令</summary>
 
-以下命令仅用于[硅基流动国内站](https://cloud.siliconflow.cn/account/ak)，只会安装旧版工具包，本版请使用上方配置助手。[查看详细步骤](使用指南.md#windows-一键配置)
+以下命令仅用于[硅基流动国内站](https://cloud.siliconflow.cn/account/ak)，与上面的配置助手任选一种。[查看详细步骤](使用指南.md#windows-一键配置)
 
 1. 打开 **高级 → 扩展管理器 → 已安装 → 见微 → 配置**，勾选 **允许外部交互**。保持 EDA 和原理图打开。
 2. 按 **Win + R**，输入 `powershell`，回车。复制下面整行，粘贴到 PowerShell 后回车。等提示出现，再粘贴自己的 API 密钥并回车。输入时看不到字符是正常的。
@@ -106,20 +66,16 @@ $p="$env:TEMP\jianwei-setup.ps1"; curl.exe -fsSL https://github.com/lllzz6767676
 
 [配对失败或读不到模型](使用指南.md#常见问题) · [命令行手动配置](competition/models.md#切换到云端或自建服务)
 
-## 试用反馈与复测
-
-[换模型后还是同一句话](问题记录/01-点读与改线/README.md#jw-01) · [确定模型是否连上](问题记录/02-模型与连接/README.md#jw-08) · [DeepSeek 用量怎么算](问题记录/04-DeepSeek用量/README.md) · [查看 14 条记录和复跑方法](问题记录/README.md)
-
 ## 示例与更多用法
 
-[下载 UNO 双模型示例](https://github.com/lllzz6767676/jianwei-eda/releases/download/v2.3.0/jianwei-uno-demo.html) · [观看操作实录](competition/见微-UNO装配复核.mp4) · [完整使用指南](使用指南.md) · [历史版 v1.8.9](https://github.com/lllzz6767676/jianwei-eda/releases/tag/v1.8.9)
+[下载 UNO 双模型示例](https://github.com/lllzz6767676/jianwei-eda/releases/download/v1.8.9/jianwei-uno-demo.html) · [观看操作实录](competition/见微-UNO装配复核.mp4) · [完整使用指南](使用指南.md) · [全部下载](https://github.com/lllzz6767676/jianwei-eda/releases/tag/v1.8.9)
 
-[目标验收表](competition/acceptance.md) · [模型实测记录](competition/compatibility.md)
+**工具生态赛道 · #嘉立创EDA AI生态热身赛**　[目标验收表](competition/acceptance.md) · [模型实测记录](competition/compatibility.md)
 
 <details>
 <summary><strong>看真实原理图，比较改线前后的判断</strong></summary>
 
-[三张真实板点读](https://github.com/lllzz6767676/jianwei-eda/releases/download/v2.3.0/jianwei-field-demo.html) · [整板点读](build/dist/见微-原理图点读示例.html)
+[三张真实板点读](build/dist/见微-三张真实板点读.html) · [整板点读](build/dist/见微-原理图点读示例.html)
 
 **试试一盏能省的灯和一颗要保留的排阻。** 打开 UNO 点读 HTML，选择「仅离线点读」，点绿灯 ON。产品、调试和验收都用不到上电提示时，可以只省这颗灯。再点图中 RN4 的任意一节，能看到它的四节电阻实际装在同一个八脚封装内。拿掉整颗还会断开 USB 上传所需的两条串口线。切到「单脚改接副本」，同一颗灯接到了共享的 IO0，点亮条件和装配建议随之改变。两图可对照两款模型的原话、引脚依据与工程复核。[独立实板记录和采购差额](competition/uno-evidence.md) · [双模型逐题结果与复跑命令](competition/uno-results.md)
 
@@ -171,7 +127,7 @@ npm run demos
 <details>
 <summary><strong>手动配置模型与查看对照记录</strong></summary>
 
-已通过 API 配置助手或 Windows 启动器连接时，可以直接选择对照模型。下面的手动方法适用于本版完整包用户。
+已通过 API 配置助手或 Windows 启动器连接时，可以直接选择对照模型。下面的手动方法适用于[完整包](https://github.com/lllzz6767676/jianwei-eda/releases/download/v1.8.9/jianwei-1.8.9.zip)用户。
 
 ## 用两个模型分析同一张图
 
@@ -253,19 +209,16 @@ npm run matrix
 
 ## 开发与验证
 
-本版源码和提交记录在完整参赛包中。已发布版本的源码、安装包和历史可在公开仓库核对。[开发记录](competition/development.md) · [GitHub 仓库](https://github.com/lllzz6767676/jianwei-eda)
+源码和开发历史可在公开仓库核对。早期安装包、摘要及 Git 基线日期见开发记录。[开发记录](competition/development.md) · [GitHub 仓库](https://github.com/lllzz6767676/jianwei-eda)
 
-开发和测试需要 Node.js 22.13 或以上和 Git。重建样板测试数据另需 Python 3。
+环境要求 Node.js 22.13 或以上。重建样板测试数据另需 Python 3。
 
-使用 v2.3.0 参赛 ZIP 时，保留顶层的 `项目开发历史.bundle`，直接在解压后的项目目录运行以下命令。历史模型记录校验会在本机临时目录中读取对应的 Git 提交，无需联网拉取仓库。
+使用完整参赛 ZIP 时，在解压后的项目目录运行 `git clone -b main 项目开发历史.bundle 见微源码`，再进入 `见微源码` 执行下面的命令。模型记录校验会读取各轮对应的历史提交。
 
 ```powershell
 npm ci
 npm run build
 npm test
-npm run check:v210
-npm run check:v220
-npm run check:v230
 npm run preview
 ```
 
@@ -288,14 +241,8 @@ npm run examples -- --netlist build/model-runs/eda-live.json
 
 | 检查 | 结果 |
 | --- | --- |
-| v2.3.0 复杂接线与功能裁剪 | 220 项自动测试通过，包含 DeepSeek 用量与用户反馈回归。UNO 双运放验证原图和四种改接，TMP117、PCA9615 各核对 16 组需求组合。在 EDA 隔离副本中删除和恢复 J3。实际降本金额待补证。[记录与复跑](competition/v2.3.0.md) |
-| v2.2.0 发单核对 | 196 项自动测试通过。原始 XLSX 和 CSV 的核对单逐字一致。受控错位表中物料用量未变，定位到 R13、R14 两项差异。改正后 36 位相符。[输入、复跑与局限](competition/v2.2.0.md) |
-| v2.1.0 改版复核 | 180 项自动测试通过。五张板各改一个脚，均定位到该脚，四项暂停省装，一项重新确认。另在 EDA 内导出实际改接前后两版，核对受影响的支路。[输入、步骤与记录](competition/v2.1.0.md) |
-| v2.0.1 点读与复核 | 169 项自动测试通过。Edge 核对连接失败、整图和选区状态、模型下架与双模型单独重试。两款模型在合成接线上返回 12 份回答，离线复核命中 4 份需核对的说法。[样例与验证范围](competition/v2.0.1.md) |
-| v2.0.0 整板方案 | 161 项自动测试通过。用五种公开样板的六份网表复算，确认改线后旧方案失效。原生隔离工程中验证单件和整组删除、取消恢复、确认恢复，离线 HTML 和扩展面板另测。[验收证据和运行命令](competition/v2.0.0.md) |
-| v1.9.0 本地验收 | 150 项自动测试通过。五张板按同一网表与 v1.8.8 对照，通用提示由 180 条降到 24 条。三份离线示例通过 Edge 检查。在 EDA V4.1.128 的独立工程中验证改单脚、取消、单件和整组删除，另用 UNO 原生导入检查共享排阻。[记录与复跑方法](competition/v1.9.0.md) |
 | v1.8.9 点读与模型连接 | 145 项自动测试通过。Edge 模拟未连接、配对失败、空列表、过期响应和调用失败，核对切换选区与「模型思考中」提示。新增运放反馈、改线和 SMA 接口回归用例。 |
-| v1.8.8 GitHub 发行文件 | 140 项自动测试通过。Edge 断网验证了两份浏览器配置之间转交装配方案的流程，UNO 示例核对 16 条历史记录，保留一条超时记录。在 EDA V4.1.128 的独立样板上，选区对象与 ID 均指向 R14。改接单脚后讲解随之改变。删除状态灯支路后，其余 171 个引脚保留原网名。 |
+| v1.8.8 GitHub 发行文件 | 140 项自动测试通过。Edge 断网验证了两份浏览器配置之间转交装配方案的流程，UNO 示例核对 16 条历史记录，保留一条超时记录。在 EDA V4.1.128 的独立样板上，选区对象与 ID 均指向 R14。改接单脚后讲解随之改变。删除状态灯支路后，其余 171 个引脚保留原网名。[复跑命令](使用指南.md#开发者复跑) |
 | v1.8.0 从原理图删除一项功能 | 在嘉立创 EDA 专业版 4.1.128 的独立工程中选中状态灯支路。取消后仍有原来的 36 个位号。确认后只移除 R14 和 LED1，余下 34 个位号的 171 个引脚逐一对上原来的网名。测试脚本提供选中对象和弹窗选择，正式扩展执行删除，再由宿主导出网表核对。[确认框、删除前后的完整位号](competition/native-feature-removal-v1.8.0.json) |
 | v1.5.0 装配取舍 | 在嘉立创 EDA 专业版 V4.1.128 点选同一支路，依次得到应保留、待确认和省装候选。关闭点读后重开恢复选择。从原生菜单保存的文件在断网浏览器中恢复原图、两项确认和两个候选装配位。 |
 | v1.5.0 单文件交接 | 在独立的 Edge 浏览器之间转交方案，复核 R2/D1、F1、R8 三种结果、引脚依据、390 像素宽界面和撤回操作。运行 `npm run demos` 和 `node scripts/check-assembly-browser.cjs` 即可复验。 |

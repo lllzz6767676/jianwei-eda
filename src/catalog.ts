@@ -8,8 +8,6 @@ export interface CatalogItem {
   checkedAt: string;
   pdf?: string;
   minimum?: { quantity: number; increment: number; unit: string; unitPrice?: number; available?: boolean };
-  breaks?: { from: number; through?: number; price: number }[];
-  stock?: number;
 }
 export type CatalogRead = (url: string) => Promise<string>;
 const normalized = (s: unknown) => (typeof s === 'string' ? s.trim().normalize('NFKC').toUpperCase() : '');
@@ -93,21 +91,11 @@ export function withMinimumPrice(row: CatalogItem, response: { code?: number; re
     t.startPurchasedNumber >= 1 && t.startPurchasedNumber <= lots && Number.isSafeInteger(t.endPurchasedNumber) &&
     (t.endPurchasedNumber === -1 || t.endPurchasedNumber >= lots));
   if (matches.length !== 1 || purchaseTotal(m.quantity, matches[0].productPrice) === undefined) return row;
-  const breaks = data.productPriceList.filter(t=>t && Number.isSafeInteger(t.startPurchasedNumber) &&
-    t.startPurchasedNumber>=1 && Number.isSafeInteger(t.endPurchasedNumber) &&
-    (t.endPurchasedNumber===-1 || t.endPurchasedNumber>=t.startPurchasedNumber) &&
-    purchaseTotal(1,t.productPrice)!==undefined).map(t=>({
-      from:t.startPurchasedNumber*m.increment,
-      ...(t.endPurchasedNumber===-1 ? {} : {through:t.endPurchasedNumber*m.increment}),
-      price:t.productPrice
-    }));
-  return { ...row, minimum: { ...m, unitPrice: matches[0].productPrice },
-    ...(breaks.length===data.productPriceList.length ? {breaks} : {}),
-    ...(Number.isSafeInteger(data.validStockNumber) ? {stock:data.validStockNumber} : {}) };
+  return { ...row, minimum: { ...m, unitPrice: matches[0].productPrice } };
 }
 
 // Round once on the merchandise total, including prices smaller than one fen.
-export function purchaseTotal(quantity: number, unitPrice?: number): string | undefined {
+function purchaseTotal(quantity: number, unitPrice?: number): string | undefined {
   if (!Number.isSafeInteger(quantity) || quantity < 1 || typeof unitPrice !== 'number' || !(unitPrice > 0)) return;
   const decimal = /^(\d{1,9})(?:\.(\d{1,8}))?$/.exec(String(unitPrice));
   if (!decimal) return;

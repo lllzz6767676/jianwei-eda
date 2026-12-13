@@ -10,12 +10,7 @@ import { captureProject, readSchematicNetlist } from './capture-project';
 import { projectHtml } from './project-data';
 import { AssemblyStore, assemblyScope } from './assembly-store';
 import { readIntent } from './assembly';
-import { removalPreview } from './removal';
-import { BoardPlan, boardWitness } from './board-plan';
-import { guardedPage, pageIdentity, recoverPage, recoveryFor, removeFromPage } from './host-edits';
-import type { PageIdentity } from './page-backup';
-import type { SavedAssembly } from './assembly';
-import { boardContact } from './mounting';
+import { confirmRemoval, removalPreview, type RemovalScope } from './removal';
 import { sameProduct, type CatalogItem } from './catalog';
 import { itemUrl } from './pricing';
 import { boardHandbooks, handbookFor } from './handbook';
@@ -94,7 +89,6 @@ async function refreshSelection(): Promise<void> {
   selectedProduct = undefined;
   assemblySelection = undefined;
   view.assemblyReview = undefined;
-  view.recovery = undefined;
   try {
     const page = await eda.dmt_Schematic.getCurrentSchematicPageInfo();
     if (!active || ticket !== revision) return;
@@ -127,14 +121,12 @@ async function refreshSelection(): Promise<void> {
     const index = await readSchematicNetlist();
     const net = choice?.kind === 'net' ? await matchNet(index, choice) : undefined;
     const [current, schematic] = await Promise.all([eda.dmt_Schematic.getCurrentSchematicPageInfo(),
-      eda.dmt_Schematic.getCurrentSchematicInfo?.()]);
+      choice?.kind === 'component' ? eda.dmt_Schematic.getCurrentSchematicInfo?.() : undefined]);
     if (!active || ticket !== revision) return;
     if (page.uuid !== current?.uuid) {
       publish({ card: undefined, analysis: undefined, hint: '图页已切换，请在当前图页点选元件或导线。' });
       return;
     }
-    if (schematic?.parentProjectUuid && schematic.uuid === page.parentSchematicUuid)
-      view.recovery=recoveryFor({scope:assemblyScope(schematic.parentProjectUuid,schematic.uuid),page:page.uuid});
     const board = makeAnalysisContext(index, 'board');
     const boardManuals = boardHandbooks(index);
     const pages=boardPages(index,board);
@@ -155,12 +147,12 @@ async function refreshSelection(): Promise<void> {
     }
     const identity = product(component);
     const card = componentCard(index, component);
-    if (card.assembly && schematic?.parentProjectUuid && schematic.uuid === page.parentSchematicUuid) {
+    if (card.assembly && schematic?.uuid === page.parentSchematicUuid && schematic.parentProjectUuid) {
       const scope = assemblyScope(schematic.parentProjectUuid, schematic.uuid);
       const token = JSON.stringify([scope, page.uuid, component.id, card.assembly.signature, card.assembly.wiring]);
       assemblySelection = { scope, id: component.id, token, page: page.uuid };
       view.assemblyReview = { token, ref: component.ref, intent: readIntent(assemblyChoices.read(scope, card.assembly)),
-        options:[...index.components.values()].filter(c=>!boardContact(index,c) && (!c.sheetId || c.sheetId===page.uuid)).map(c=>({id:c.id,ref:c.ref})) };
+        options:[...index.components.values()].filter(c=>!c.sheetId || c.sheetId===page.uuid).map(c=>({id:c.id,ref:c.ref})) };
     }
     selectedProduct = identity;
     publish({ card, selectionKey: JSON.stringify([page.uuid, 'component', component.id]),
@@ -197,18 +189,9 @@ async function onRequest(message: Request & { online?: boolean }): Promise<void>
     if (!await writing && active && current.token === assemblySelection?.token) publish({ notice: '方案已在本次会话中保留。写入扩展配置失败，可导出 HTML 保存。' });
   } else if (message.action === 'catalog-record') {
     const row=message.record;
-    if (row && (selectedProduct && sameProduct(selectedProduct,row) || scan?.products.some(p=>sameProduct(p,row))) &&
-      itemUrl(row.url) && Number.isFinite(Date.parse(row.checkedAt))) catalogRecords.set(row.code,row);
-  } else if (message.action==='remove'||message.action==='restore'||message.action==='backup-file'||
-      message.action==='plan-scan'||message.action==='plan-save'||message.action==='plan-delete') {
-    if(confirmingRemoval)return;
-    confirmingRemoval=true;
-    try {
-      const notice=await edit(message);
-      if (active && notice) {publish({notice});await refreshSelection();}
-    } catch(e){
-      if(active){publish({notice:e instanceof Error?e.message:'无法核对当前原理图，请重新打开图页。'});await refreshSelection();}
-    } finally {confirmingRemoval=false;}
+    if (selectedProduct && row && sameProduct(selectedProduct,row) && itemUrl(row.url) && Number.isFinite(Date.parse(row.checkedAt))) catalogRecords.set(row.code,row);
+  } else if (message.action === 'remove') {
+    if (['part','feature','custom'].includes(message.scope)) await requestRemoval(message.token, message.scope,message.chosen);
   } else if (message.action === 'import') {
     try {
       const count = await prices.importSheet(message.text, {
@@ -224,62 +207,43 @@ async function onRequest(message: Request & { online?: boolean }): Promise<void>
   }
 }
 
-let scan:{p:PageIdentity;token:string;witness:string;entries:SavedAssembly[];products:ProductIdentity[]}|undefined;
-async function edit(m:Extract<Request,{action:'remove'|'plan-scan'|'plan-save'|'plan-delete'|'restore'|'backup-file'}>){
-  if(m.action==='plan-scan'){
-    const p=await pageIdentity(), host=guardedPage(p,()=>active);
-    const {index,parts}=await host.capture();
-    const entries=assemblyChoices.collect(p.scope,index);
-    const editable=parts.flatMap(row=>{
-      const c=row.ref && index.componentFor(row.unique||row.id,row.ref,p.page);
-      return c&&c.ref===row.ref?[c.id]:[];
-    });
-    const components=[...index.components.values()],codes=new Set(components.flatMap(c=>c.partNumber?[c.partNumber]:[]));
-    const quotes=await prices.forCodes(codes);
-    await host.check();
-    const token=Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
-    scan={p,token,witness:boardWitness(index),entries,products:components.map(product)};
-    eda.sys_MessageBus.publish(VIEW_TOPIC,{...view,planning:{token,label:'当前原理图',components,
-      nets:[...index.nets.values()],entries,editable,quotes,catalog:[...catalogRecords.values()].filter(r=>codes.has(r.code))}});
-    return;
-  }
-  if(m.action==='remove'){
-    const b=assemblySelection, plan=view.card?.assembly;
-    if(!b||b.token!==m.token||!plan||!['part','feature','custom'].includes(m.scope))throw Error('请重新点选要操作的元件。');
-    return removeFromPage({scope:b.scope,page:b.page},()=>active,()=>assemblySelection?.token===m.token,
-      ({index,parts})=>removalPreview(index,b.page,b.scope,b.id,plan.signature,m.scope,parts,m.chosen,plan.wiring),m.scope==='part');
-  }
-  if(m.action==='restore'||m.action==='backup-file')return recoverPage(m.action,m.token,()=>active);
-  if(m.action!=='plan-save'&&m.action!=='plan-delete')return;
-  const current=scan;
-  if(!current||current.token!==m.token)throw Error('请重新打开整板取舍，核对最新接线。');
-  const p=current.p;
-  const checked=(index:CircuitIndex)=>{
-    if(boardWitness(index)!==current.witness||JSON.stringify(assemblyChoices.collect(p.scope,index))!==JSON.stringify(current.entries))
-      throw Error('原理图或装配选择已变化，请重新扫描后再继续。');
-    const plan=new BoardPlan(index,current.entries);
-    plan.update(m.choices);
-    return plan;
+async function requestRemoval(token: string, scope: RemovalScope, chosen?:string[]): Promise<void> {
+  const binding = assemblySelection, signature = view.card?.assembly?.signature;
+  if (confirmingRemoval || !binding || binding.token !== token || !signature) return;
+  confirmingRemoval = true;
+  const checkPage = async () => {
+    const page = await eda.dmt_Schematic.getCurrentSchematicPageInfo();
+    const sch = await eda.dmt_Schematic.getCurrentSchematicInfo();
+    if (!active || page?.uuid !== binding.page || !sch || assemblyScope(sch.parentProjectUuid, sch.uuid) !== binding.scope) {
+      throw new Error('当前工程或图页已切换，请回到目标元件重新操作。');
+    }
   };
-  if(m.action==='plan-save'){
-    const {index}=await guardedPage(p,()=>active&&scan===current).capture();
-    const plan=checked(index), ids=new Set(m.choices.map(c=>c.id));
-    const writes=plan.features.filter(f=>ids.has(f.id)).map(f=>assemblyChoices.put(p.scope,f.plan,f.id,f.intent));
-    const ok=(await Promise.all(writes)).every(Boolean);
-    scan=undefined;
-    return ok?'已保存整板方案。原理图和 PCB 均未改动。':'方案已在本次会话中保留。配置写入失败，可导出 HTML 保存。';
-  }
-  return removeFromPage(p,()=>active,()=>current===scan,({index,parts})=>{
-    const chosen=checked(index).selected();
-    if(!chosen.length)throw Error('当前方案没有满足省装条件的功能。');
-    const first=chosen[0];
-    const row=removalPreview(index,p.page,p.scope,first.id,first.plan.signature,'custom',parts,chosen.flatMap(f=>f.members));
-    return {...row,feature:'移除 '+chosen.length+' 项功能',loss:chosen.map(f=>f.refs+' · '+f.plan.loss).join('\n')};
-  },false);
+  const read = async () => {
+    await checkPage();
+    const [index, parts] = await Promise.all([readSchematicNetlist(), eda.sch_PrimitiveComponent.getAll()]);
+    await checkPage();
+    if (assemblySelection?.token !== token) throw new Error('选中对象已变化，请重新选择要删除的元件。');
+    return removalPreview(index, binding.page, binding.scope, binding.id, signature, scope, parts.map(p => ({
+      id: p.getState_PrimitiveId(), unique: p.getState_UniqueId() || '', ref: p.getState_Designator() || '',
+    })),chosen);
+  };
+  try {
+    const notice = await confirmRemoval(read, preview => new Promise(resolve => {
+      const refs = preview.targets.map(p => p.ref).join('、');
+      eda.sys_Dialog.showConfirmationMessage('将从当前原理图删除 ' + refs + '。\n' + preview.feature + '。\n' +
+        preview.loss + '\n本次仅移除列出的器件，保留导线、网络和 PCB。', '确认删除' + (scope === 'part' ? '元件' : '功能'),
+        '确认删除 ' + refs, '取消', confirmed => resolve(confirmed === true));
+    }), ids => eda.sch_PrimitiveComponent.delete(ids), async () => {
+      await checkPage();
+      return (await eda.sch_PrimitiveComponent.getAll()).map(p => p.getState_PrimitiveId());
+    });
+    if (active) { publish({ notice }); await refreshSelection(); }
+  } catch (error) {
+    if (active) publish({ notice: error instanceof Error ? error.message : '当前无法核对删除结果，请检查图页。' });
+  } finally { confirmingRemoval = false; }
 }
 
 function stopListening(): void {
-  scan=undefined;
   active = false;
   ++revision;
   selectedProduct = undefined;

@@ -63,8 +63,7 @@ function installer(input,digest){
 }
 async function build(){
   const manifest=require('../extension.json');
-  assert.match(manifest.version,/^\d+\.\d+\.\d+$/);
-  assert.equal(manifest.version,require('../package.json').version);
+  assert.equal(manifest.version,'1.8.9','Public helper targets v1.8.9 only');
   const ext='schematic-reader_v'+manifest.version+'.eext';
   const result=execFileSync(process.execPath,['scripts/package-quickstart.cjs'],{encoding:'utf8',cwd:root,windowsHide:true});
   const name=result.trim().split(' ')[0];
@@ -76,8 +75,7 @@ async function build(){
   }
   const data=await kit.generateAsync({type:'nodebuffer',compression:'DEFLATE'});
   const extension=await kit.file('build/dist/'+ext).async('nodebuffer');
-  const hashes=(await readText('competition/checksums.txt')).split('\n');
-  assert.ok(hashes.includes(sha(extension)+'  build/dist/'+ext),'请核对同版插件及其发布校验值');
+  assert.equal(sha(extension),'48f297b38c8a1d4284812c4ed7e55df3d2f8239e28b057666fa87d332f46f23b');
   const archive=new JSZip();
   archive.file('双击配置API.cmd',win([
     '@echo off','setlocal','cd /d "%~dp0"',
@@ -104,8 +102,7 @@ async function build(){
   ].join('\n')),opts);
   const bytes=await archive.generateAsync({type:'nodebuffer',compression:'DEFLATE'});
   await require('./release-safety.cjs').createScanner().inspect('jianwei-api.zip',bytes);
-  const out='build/dist/v'+manifest.version+'/jianwei-api.zip';
-  await fs.writeFile(path.join(root,out),bytes);
-  console.log(out,bytes.length,sha(bytes));
+  await fs.writeFile(path.join(root,'windows/jianwei-api.zip'),bytes);
+  console.log('windows/jianwei-api.zip',bytes.length,sha(bytes));
 }
 build().catch(e=>{console.error(e.message);process.exitCode=1;});

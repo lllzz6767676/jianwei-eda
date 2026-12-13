@@ -22,7 +22,6 @@ async function main(){
             case 'offline':throw new TypeError('network failure');
             case 'auth':return Response.json({error:'unauthorized'},{status:401});
             case 'empty':return Response.json({models:[]});
-            case 'changed':return Response.json({models:[item('replacement')],defaultModel:'replacement'});
             case 'broken':return new Response('???');
             case 'later':return new Promise(resolve=>window.finishList=()=>resolve(Response.json({models:[item('stale')]})));
             default:return Response.json({models:[item('real-choice'),item('real-choice'),item('other')],defaultModel:'real-choice'});
@@ -86,59 +85,8 @@ async function main(){
     await until(async()=>await badge()==='分析失败','失败提示');
     assert.match(await b.evaluate(()=>document.querySelector('.reader-feedback').innerText),/权限/);
     assert.equal(await b.evaluate(()=>document.querySelector('#selection .reading p').textContent),next);
-    const waitCalls=n=>until(()=>b.evaluate(n=>window.calls.length===n,n),'收到第 '+n+' 个请求');
-    const finish=fail=>b.evaluate(fail=>finishAsk(fail),fail);
-    await b.evaluate(()=>document.querySelector('.reader-retry').click());
-    await waitCalls(3);await finish(false);
-    await until(async()=>await badge()==='分析完成','重试成功');
-    assert.deepEqual(await b.evaluate(()=>window.calls[1]),await b.evaluate(()=>window.calls[2]));
-    await b.evaluate(()=>{window.stage='changed';document.querySelector('.review-settings').click();});
-    await until(()=>b.evaluate(()=>!state().loading),'更新模型列表');
-    assert.deepEqual(await b.evaluate(()=>[f.primary.value,f.second.disabled,f.primary.form.querySelector('[type=submit]').disabled]),['',true,true]);
-    assert.match(await b.evaluate(()=>state().status),/上次选择不在/);
-    assert.equal(await b.evaluate(()=>window.calls.length),3);
-    await read('ok');
-    await b.evaluate(()=>{
-      f.primary.value='real-choice';f.primary.dispatchEvent(new Event('change'));
-      f.second.value='other';f.second.dispatchEvent(new Event('change'));
-      f.primary.form.requestSubmit();
-    });
-    await waitCalls(4);await finish(false);
-    await waitCalls(5);await finish(true);
-    await until(async()=>await badge()==='部分失败','对照模型失败');
-    assert.match(await b.evaluate(()=>document.querySelector('.reader-retry').innerText),/只重试失败/);
-    await b.evaluate(()=>document.querySelector('.reader-retry').click());
-    await waitCalls(6);await finish(false);
-    await until(async()=>await badge()==='分析完成','仅重试失败模型');
-    assert.deepEqual(await b.evaluate(()=>window.calls.slice(3).map(c=>c.model)),['real-choice','other','other']);
-    assert.equal(await b.evaluate(()=>document.querySelectorAll('.ask-answer article').length),2);
-    await b.evaluate(()=>{
-      const p=document.querySelector('#object-picker');
-      p.value=[...p.options].find(o=>o.value.startsWith('component:')&&o.value!==p.value).value;
-      p.dispatchEvent(new Event('change'));
-    });
-    await waitCalls(7);await finish(true);
-    await waitCalls(8);await finish(false);
-    await until(async()=>await badge()==='部分失败','主模型失败');
-    await b.evaluate(()=>document.querySelector('.reader-retry').click());
-    await waitCalls(9);await finish(false);
-    await until(async()=>await badge()==='分析完成','只补主模型');
-    assert.deepEqual(await b.evaluate(()=>window.calls.slice(6).map(c=>c.model)),['real-choice','other','real-choice']);
-    await b.evaluate(()=>document.querySelector('.review-settings').click());
-    await until(()=>b.evaluate(()=>!state().loading),'重开面板');
-    await b.evaluate(()=>{
-      f.second.value='';f.second.dispatchEvent(new Event('change'));
-      f.scope.value='board';f.scope.dispatchEvent(new Event('change'));
-      f.primary.form.requestSubmit();
-    });
-    await waitCalls(10);
-    assert.equal(await badge(),'模型思考中');
-    assert.match(await b.evaluate(()=>document.querySelector('.reader-feedback').innerText),/整图分析/);
-    await finish(true);
-    await until(async()=>await badge()==='分析失败','整图失败立即可见');
-    assert.match(await b.evaluate(()=>document.querySelector('.reader-feedback').innerText),/权限/);
     assert.deepEqual(b.errors,[]);
-    console.log('通过未连接、配对过期、空列表、格式错误、刷新清空、旧请求迟到、仅选真实返回项、思考中、整图失败可见、双模型分别失败并只重试失败项。');
+    console.log('通过未连接、配对过期、空列表、格式错误、刷新清空、旧请求迟到、仅选真实返回项、思考中与失败可见。');
   }finally{await b.close();}
 }
 main().catch(e=>{console.error(e.message.slice(0,500));process.exitCode=1;});

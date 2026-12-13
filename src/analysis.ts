@@ -2,11 +2,9 @@ import { CircuitIndex, Component, Endpoint, Net, record } from './circuit';
 import { branchAnchor, deriveBranchEvidence, validBranchEvidence } from './answer-evidence';
 import type { BranchEvidence } from './answer-evidence';
 import { citeShunt, shuntAnchor, shuntConnections, shuntIssues, validShunt, type ShuntEvidence } from './passive-evidence';
-import { arrayCircuit, arrayContextNets, arrayObservations, type ArrayCircuit } from './resistor-arrays';
-import { groundName, supplyName } from './explanations';
+import { arrayCircuit, arrayContextNets, arrayObservations } from './resistor-arrays';
 import { groundedCardSummary } from './card-summary';
 import { translatorTextIssues } from './translator-reference';
-import { signalCheckPrompt, wiringConflicts } from './wiring-review';
 
 export type AnalysisScope = 'component' | 'net' | 'board';
 interface SeriesPair {
@@ -54,29 +52,6 @@ export function makeAnalysisContext(index: CircuitIndex, scope: AnalysisScope, s
   const extra = new Set<Net>();
   const shunt = component && shuntConnections(index, component);
   const array = component && arrayCircuit(index, component);
-  // Expand only the particular resistor sections touching a signal pin on
-  // the selected IC. A reference to a package alone does not connect its pads.
-  const adjacentSections: ArrayCircuit[] = [];
-  if (component && !array && /^(?:U|IC)\d/i.test(component.ref)) {
-    const seen = new Set<string>();
-    const signals = new Set(primary.filter(w => w.endpoints.length <= 8 && !groundName.test(w.name) && !supplyName.test(w.name)));
-    for (const wire of signals) {
-      for (const end of wire.endpoints) {
-        const pack = index.components.get(end.componentId);
-        if (!pack?.resistorSections || pack.excluded || seen.has(pack.id) || seen.size >= 4) continue;
-        seen.add(pack.id);
-        const circuit = arrayCircuit(index,pack);
-        if (!circuit) continue;
-        const sections = circuit.sections.filter(s => s.ends.every(Boolean) && s.ends.some(p => p && signals.has(p.net)));
-        if (!sections.length) continue;
-        adjacentSections.push({pack,sections});
-        nearby.add(pack.id);
-        for (const section of sections) for (const pad of section.ends) {
-          if (pad && !primary.includes(pad.net)) extra.add(pad.net);
-        }
-      }
-    }
-  }
   if (array) {
     nearby.add(array.pack.id);
     for (const wire of arrayContextNets(index,array)) {
@@ -142,15 +117,14 @@ export function makeAnalysisContext(index: CircuitIndex, scope: AnalysisScope, s
   const shown = new Set(wires.slice(0, result.nets.length));
   const label = (wire: Net) => tidy(wire.name || wire.id);
   const ids = new Map([...shown].map((wire, i) => [wire, result.nets[i].id]));
-  for (const linked of array ? [array] : adjacentSections) {
-    for (const section of linked.sections) {
+  if (array) {
+    for (const section of array.sections) {
       const [left,right] = section.ends;
       if (!left || !right || !ids.has(left.net) || !ids.has(right.net)) continue;
-      if (result.anchors.length >= 14) break;
-      result.anchors.push('同一物理排阻 ' + ref(linked.pack) + ' 的 ' + section.name + ' 通道：' + pinText(left.endpoint) + ' → ' + label(left.net) + ' [' + ids.get(left.net) + ']；' + pinText(right.endpoint) + ' → ' + label(right.net) + ' [' + ids.get(right.net) + ']');
+      result.anchors.push('同一物理排阻 ' + ref(array.pack) + ' 的 ' + section.name + ' 通道：' + pinText(left.endpoint) + ' → ' + label(left.net) + ' [' + ids.get(left.net) + ']；' + pinText(right.endpoint) + ' → ' + label(right.net) + ' [' + ids.get(right.net) + ']');
     }
     // This conclusion is shown in the local viewer. Only the pad observations above enter the model request.
-    if (array && result.anchors.length) result.packageSummary = arrayObservations(index,array).engineer;
+    if (result.anchors.length) result.packageSummary = arrayObservations(index,array).engineer;
   }
   if (shunt) {
     const proof = citeShunt(shunt, target, ids, pinText);
@@ -239,7 +213,6 @@ export function analysisQuery(ctx: AnalysisContext, question: string): string {
     '元件', ctx.components.join(' | '), '电气连接', ...ctx.nets.map(net => net.id + ' ' + net.line),
     ...(ctx.traces.length ? ['按器件整理的两端接线（斜线分隔两个引脚）', ...ctx.traces] : []),
     ...(ctx.anchors.length ? ['按引脚索引的接线', ...ctx.anchors] : []),
-    ...signalCheckPrompt(ctx),
     ...(ctx.series ? [
       '核对支路的两个外端和各自所接的网络。只有在这些网络或图上已给出的控制通路中找到信号端点，才能把该信号列入点亮条件。',
       '题目涉及不同电平、供电或装配状态时，逐个检查从供电或驱动端经灯的 A 到 K 再返回电源是否形成闭合路径、是否经过原电阻，以及 A、K 之间是否有足够的正向电压。箭头只按标明的引脚排列。',
@@ -248,7 +221,7 @@ export function analysisQuery(ctx: AnalysisContext, question: string): string {
 
 export function reviewAnalysis(ctx: AnalysisContext, answer: string, citations: string[]): string[] {
   const warnings = ctx.shunt ? shuntIssues(ctx.shunt, answer) : [];
-  warnings.push(...translatorTextIssues(ctx,answer),...wiringConflicts(ctx,answer));
+  warnings.push(...translatorTextIssues(ctx,answer));
   if (!citations.length || citations.some(id => !ctx.nets.some(n => n.id === id))) warnings.push('网络引用缺失或超出本次网表范围。');
   const clauses = answer.split(/[。！？；;\n]/);
   if (ctx.components.some(c=>/保险丝|熔断器|\bfuse\b|\bPPTC\b/i.test(c)) &&
@@ -309,8 +282,7 @@ export function readAnalysis(text: string, context: AnalysisContext, wantCardSum
       /<\/?(?:think|thinking)\b/i.test(data.answer)) throw new Error('模型返回的结论或引用格式有误。');
   const citations = [...new Set<string>(data.citations)];
   const valid = citations.length > 0 && citations.every(id => context.nets.some(net => net.id === id));
-  const cardSummary = wantCardSummary && valid && !wiringConflicts(context,data.answer).length &&
-    groundedCardSummary(data.cardSummary,context,citations);
+  const cardSummary = wantCardSummary && valid && groundedCardSummary(data.cardSummary,context,citations);
   return { answer: data.answer.trim(), citations, groundStatus: valid ? 'linked' : 'unverified',
     ...(cardSummary ? {cardSummary} : {}),
     ...(data.deviceCheck === undefined ? {} : {deviceCheck:data.deviceCheck}),

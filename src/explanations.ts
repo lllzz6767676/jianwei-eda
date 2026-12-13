@@ -1,6 +1,4 @@
 import type { CircuitIndex, Component, Endpoint, Net } from './circuit';
-import { parallelPort } from './parallel-port';
-import { sensingDivider, dualChannel } from './topology';
 import { componentFunction } from './component-functions';
 
 export interface Explanation {
@@ -8,7 +6,6 @@ export interface Explanation {
   beginner: string;
   evidence: string[];
   needsModelSummary?: true;
-  functional?: true;
   feature?: string;
   loss?: string;
   verify?: string;
@@ -78,7 +75,7 @@ export function kind(component?: Component): PartKind {
   return 'unknown';
 }
 
-export function pinRole(component: Component, endpoint: Endpoint): PinRole | undefined {
+function pinRole(component: Component, endpoint: Endpoint): PinRole | undefined {
   const symbolRole = pinPatterns.find(([, pattern]) => pattern.test(endpoint.pinName ?? ''))?.[0];
   if (symbolRole && symbolRole !== 'gpio') return symbolRole;
   if (/^STM32F103C[8B]T\d/i.test(component.model)) return stm32Pins[endpoint.pin] ?? symbolRole;
@@ -236,8 +233,7 @@ function cellularReading(index: CircuitIndex, part: Component, pins: ConnectedPi
     engineer: `${part.ref}.${power.endpoint.pin} 为电池侧供电脚，接 ${netName(power.net)}${source ? '，由 ' + partRef(index, source) + ' 的 ' + (source.pinName ?? source.pin) + ' 供电' : ''}。串口接线为 ${path}。${testText}`,
     evidence: evidenceFor(index, [power, tx, rx, ...usb, ground], source ? [source] : []),
     loss: `移除 ${part.ref} 会失去板上通过该核心板提供的 4G 通信。`,
-    feature: part.ref + ' 的蜂窝通信',
-    verify: '要一并移除相关供电、串口或维护器件，先确认它们是否还服务其他功能，以及固件是否依赖这块小板。',
+    check: '要一并移除相关供电、串口或维护器件，先确认它们是否还服务其他功能，以及固件是否依赖这块小板。',
   };
 }
 
@@ -269,9 +265,6 @@ function powerPathReading(index: CircuitIndex, part: Component, pins: ConnectedP
       ? '开关节点 ' + netName(sw!.net) + ' 经 ' + partRef(index, inductor.endpoint) + ' 到 ' + netName(output.net) + '，' + pinText(index, output.endpoint) + ' 在此取反馈。'
       : pinText(index, output.endpoint) + ' 接 ' + netName(output.net) + (load ? '，给 ' + pinText(index, load) + ' 供电。' : '。')}${enable ? '控制脚接 ' + netName(enable.net) + '。' : ''}`,
     evidence: evidenceFor(index, [input, ...(sw ? [sw] : []), output, ...(enable ? [enable] : [])], load ? [load] : []),
-    feature: netName(input.net) + ' 向 ' + netName(output.net) + ' 的' + (switched ? '受控供电' : '降压供电'),
-    loss: '留空后，经过 ' + part.ref + ' 的这一路供电断开。不能据此推断整板都没电。',
-    verify: '核对同网负载、使能电平和备用电源，确认其他电源不会从输出端倒灌。',
   };
 }
 
@@ -290,9 +283,6 @@ function bufferReading(index: CircuitIndex, part: Component, pins: ConnectedPin[
     beginner: '这颗芯片让信号沿各自的方向通过。少了它，从 ' + channels.map(c => netName(c.input.net)).join('、') + ' 经过这里的信号就传不过去。',
     engineer: `这是两路输出可关断的缓冲器。已接通路为 ${path}。${enables.length ? '使能网为 ' + enables.join('、') + '，OE 为高时对应输出开启。' : ''}`,
     evidence: evidenceFor(index, channels.flatMap(c => [c.input, c.output, ...(c.enable ? [c.enable] : [])])),
-    feature: part.ref + ' 的信号缓冲',
-    loss: '移除后会同时断开这些通道的传输路径。' + path + '。',
-    verify: '逐路核对使能、两侧工作电压和其他接收端，不能把两侧直接相连。',
   };
 }
 
@@ -321,7 +311,7 @@ export function reviewConnections(index: CircuitIndex, part: Component, pins = c
       check: '如果准备在 ' + ref + ' 上焊测试针，先确认调试或出厂检测是否要从这里测量。' };
   }
   const modem = cellularReading(index, part, pins);
-  if (modem) return { connected: modem.engineer, loss: modem.loss, check: modem.verify };
+  if (modem) return { connected: modem.engineer, loss: modem.loss, check: modem.check };
   if (type === 'unknown' && /^U\d/i.test(ref)) {
     const supply = pins.find(p => pinRole(part, p.endpoint) === 'supply' && !groundName.test(p.net.name));
     const powerText = supply ? ref + ' 从 ' + netName(supply.net) + ' 取电。' : '';
@@ -389,7 +379,7 @@ function resistorPaths(index: CircuitIndex, net: Net): { local: Endpoint; remote
   });
 }
 
-export function isZeroOhm(component: Component): boolean {
+function isZeroOhm(component: Component): boolean {
   return /^0+(?:[.,]0+)?\s*(?:[ΩΩ]|ohms?|R0*)?$/i.test((component.value || component.model).trim());
 }
 
@@ -770,9 +760,9 @@ export function explainComponent(index: CircuitIndex, component: Component): Exp
   const evidence = evidenceFor(index, pins);
   const type = kind(component);
   const roleOf = (pin: ConnectedPin) => pinRole(component, pin.endpoint);
-  const functional = parallelPort(index,component)?.reading ?? dualChannel(index,component) ?? sensingDivider(index,component) ?? componentFunction(index,component,pins) ?? cellularReading(index, component, pins) ?? powerPathReading(index, component, pins) ??
+  const functional = componentFunction(index,component,pins) ?? cellularReading(index, component, pins) ?? powerPathReading(index, component, pins) ??
     bufferReading(index, component, pins) ?? displayConnector(index, component, pins);
-  if (functional) return {...functional, functional:true};
+  if (functional) return functional;
   if (type === 'tvs' && pins.length >= 2) {
     const ground = pins.find(p => groundName.test(p.net.name));
     const protectedLines = [...new Map(pins.filter(p => !groundName.test(p.net.name) && !supplyName.test(p.net.name))

@@ -11,7 +11,7 @@ const { template } = require('./project-template.cjs');
 
 const root = path.resolve(__dirname, '..');
 const boards = path.join(root, 'examples', 'field-boards');
-const output = path.join(root, 'build', 'dist', 'v'+require('../extension.json').version, 'jianwei-field-demo.html');
+const output = path.join(root, 'build', 'dist', '见微-三张真实板点读.html');
 const exec = promisify(execFile);
 const normalize = text => text.replaceAll('\r\n', '\n');
 const sha = text => createHash('sha256').update(text).digest('hex');
@@ -25,7 +25,7 @@ const views = [
     cases: ['pro-tx-optional', 'pro-tx-required'], art: true },
   { id: 'pro-micro-r6-ground', board: 'pro-micro', title: 'Pro Micro USB-C', page: '改接副本 · R6.1 接 GND',
     cases: ['pro-ground-optional'], variant: 'pro-ground-optional' },
-  { id: 'qwiic-tmp117', board: 'tmp117', title: 'TMP117 温度传感器', page: '原图 · 点 J3 和 J2 比较接线',
+  { id: 'qwiic-tmp117', board: 'tmp117', title: 'TMP117 温度传感器', page: '原版网表连接视图',
     cases: ['tmp-bypass', 'tmp-external-pullup'] },
   { id: 'qwiic-pca9615', board: 'pca9615', title: 'PCA9615 差分 I²C', page: '原版网表连接视图', cases: ['pca-endpoint'] },
   { id: 'qwiic-tmp117-c1-scl', board: 'tmp117', title: 'TMP117 温度传感器', page: '改接副本 · C1.1 接 SCL',
@@ -107,21 +107,6 @@ async function viewData(suite, entry) {
   return applyConnectionChange(original, variant.change);
 }
 
-// The SVG comes from an isolated EDA import of the public EAGLE file.
-// Only the export's geometry and a reference map are distributed.
-async function sensorSheet(index) {
-  const base = path.join(boards, 'qwiic-tmp117', 'eda-sheet');
-  const svg = normalize(await fs.readFile(base + '.svg', 'utf8'));
-  const { componentIds, wireIds, netPins, svgSha256 } = JSON.parse(await fs.readFile(base + '.json', 'utf8'));
-  const assert = require('node:assert/strict');
-  assert.equal(sha(svg), svgSha256);
-  assert.deepEqual(new Set(Object.values(componentIds)), new Set(index.components.keys()));
-  assert.deepEqual(new Set(Object.values(wireIds)), new Set(index.nets.keys()));
-  assert.deepEqual(netPins, Object.fromEntries([...index.nets].map(([id,n]) =>
-    [id, n.endpoints.map(e => e.componentId + '.' + e.pin).sort()])));
-  return { svg, componentIds, wireIds };
-}
-
 async function main() {
   const { values } = parseArgs({ options: { 'require-records': { type: 'boolean' } } });
   const archive = await readArchive(values['require-records']);
@@ -145,12 +130,11 @@ async function main() {
       const text = await viewData(suite, entry);
       const index = lib.parseJlcNetlist(text);
       return { id: entry.id, name: entry.title, components: [...index.components.values()], nets: [...index.nets.values()],
-        pages: [{ id: 'sheet', name: entry.page, ...entry.id === 'qwiic-tmp117' ? await sensorSheet(index) : { svg: entry.art ? art : undefined } }], records: pageRecords(entry, text, index, archive) };
+        pages: [{ id: 'sheet', name: entry.page, svg: entry.art ? art : undefined }], records: pageRecords(entry, text, index, archive) };
     }));
     const notice = [
       '三张原版低压硬件由 SparkFun Electronics 设计。Pro Micro 延续 Team Arduino 的原始 Arduino Mini 设计。硬件原图与派生接线资料采用 CC BY-SA 4.0。',
-      'TMP117 根据 SparkFun 的 EAGLE 文件在嘉立创 EDA 专业版中转换，按位号和引脚回对全部网络。点 J3 可核对 J2 的四根并联线。改接副本仅显示实际连接。',
-      'Pro Micro 原图页显示厂商 PDF 的发送指示灯支路节选，可点击 R6、D3 及该支路三条导线。右侧列表提供完整上游网表。',
+      '原图页显示厂商 PDF 的发送指示灯支路节选，可点击 R6、D3 及该支路三条导线。右侧列表提供完整上游网表。',
       '切换图页可比较三份单引脚改接副本。Pro Micro 的 R6.1 改接 GND，TMP117 的 C1.1 改接 SCL，PCA9615 的 R2.1 改接 GND。',
       ...(archive ? ['在已保存实测的器件下展开「详细复核」，可查阅双模型原答、网络引用、自动核对和人工复核。'] : []),
       '',
@@ -162,7 +146,7 @@ async function main() {
     const withCredit = page.replace('<pre id="project-notice" hidden></pre>', '<pre id="project-notice" hidden></pre>' +
       '<p>硬件及其派生接线资料采用 <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener noreferrer">CC BY-SA 4.0</a>，见微点读软件采用下方 MIT 许可。</p>');
     const html = lib.projectHtml(withCredit, { id: 'field-boards', title: '三张真实板点读', notice, schematics,
-      start: { schematic: 'qwiic-tmp117', page: 'sheet', object: 'component:J3', mode: 'both' } });
+      start: { schematic: 'pro-micro-v20', page: 'sheet', object: 'component:R6', mode: 'both' } });
     await fs.mkdir(path.dirname(output), { recursive: true });
     await fs.writeFile(pending, html, { flag: 'wx' });
     await fs.rename(pending, output);

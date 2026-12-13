@@ -5,12 +5,8 @@ import { makeAnalysisContext } from './analysis';
 import { questionWidget } from './question-widget';
 import { calculationWidget } from './calculation-widget';
 import { schematicArt, highlightArt } from './project-art';
-import { assemblyWidget, designWarning } from './assembly-widget';
+import { assemblyWidget } from './assembly-widget';
 import { catalogWidgets } from './catalog-widget';
-import { openBoard } from './board-widget';
-import { openRevisionPair } from './revision-widget';
-import { makeRevision } from './revision';
-import { BoardPlan } from './board-plan';
 import { boardHandbooks, type ManualPart } from './handbook';
 import { boardPages } from './board-pages';
 import { assemblyPlan, assemblyVerdict, savedAssembly, validAssembly, type AssemblyPlan, type SavedAssembly } from './assembly';
@@ -187,7 +183,6 @@ function nodeForChoice(plan: AssemblyPlan, saved: SavedAssembly, status: string)
 function renderCard(card: Card, references: ProjectReference[]) {
   selection.replaceChildren(element('h2', card.title, 'part-title'));
   if (card.detail) selection.append(element('div', card.detail, 'detail'));
-  designWarning(selection,card.assembly);
   for (const reading of readings) {
     if (mode !== 'both' && mode !== reading.mode) continue;
     const section = element('section', undefined, 'reading');
@@ -198,6 +193,7 @@ function renderCard(card: Card, references: ProjectReference[]) {
   const market = catalog.render(card);
   sources.append(market.manuals);
   selection.append(market.price);
+  showReferences(selection, references);
   const plan = card.assembly;
   if (plan) {
     const choices = currentChoices(), partId = picker.value.slice('component:'.length);
@@ -209,7 +205,6 @@ function renderCard(card: Card, references: ProjectReference[]) {
     });
     selection.append(widget);
   }
-  showReferences(selection, references);
   if (mode !== 'beginner' && card.calculation) {
     let widget = calculationCards.get(picker.value);
     if (!widget) { widget = calculationWidget(card.calculation); calculationCards.set(picker.value, widget); }
@@ -293,49 +288,6 @@ get('zoom').addEventListener('click', event => {
 });
 pagesMenu.addEventListener('change', openPage);
 picker.addEventListener('change', select);
-if(project.revisionPair){
-  const {before,after}=project.revisionPair;
-  const original=project.schematics.find(s=>s.id===before),variant=project.schematics.find(s=>s.id===after);
-  if(original&&variant&&original!==variant){
-    const compare=element('button','对比两版接线');compare.type='button';compare.id='revision-open';
-    get('board-open').before(compare);
-    const side=(s:SchematicData)=>{
-      const circuit=new CircuitIndex(s.components,s.nets);
-      const saved=[...choicesFor(s,circuit).values()].map(c=>c.saved);
-      return makeRevision(circuit,s.name,new BoardPlan(circuit,saved));
-    };
-    compare.onclick=()=>openRevisionPair({
-      before:side(original),after:side(variant),
-      focus:(name,ref)=>{
-        const s=name==='before'?original:variant;
-        const p=s.components.find(c=>c.ref===ref);
-        if(!p)return;
-        const page=s.pages.find(v=>v.id===p.sheetId)||s.pages[0];
-        pagesMenu.value=String(pages.findIndex(row=>row.schematic===s&&row.page===page));
-        opening={schematic:s.id,page:page.id,object:'component:'+p.id,mode};
-        openPage();
-        selection.scrollIntoView({block:'nearest'});
-      }
-    });
-  }
-}
-get('board-open').addEventListener('click',()=>{
-  const {schematic:s}=pages[Number(pagesMenu.value)],choices=currentChoices();
-  openBoard({token:'',label:s.name||project.title,components:s.components,nets:s.nets,batch:s.batch,
-    entries:[...choices.values()].map(c=>c.saved),catalog:project.catalog??[],quotes:[]},{
-    lookup:catalog.lookup,
-    bomExamples:s.bomExamples,
-    apply:(plan,boards)=>{
-      choices.clear();
-      for(const saved of plan.saved()){
-        const f=plan.byKey.get(saved.key);
-        if(f)choices.set(saved.key,{plan:f.plan,saved});
-      }
-      s.batch=boards;
-      showPlan();select();
-    }
-  });
-});
 get('save-plan').addEventListener('click', () => {
   const { schematic, page } = pages[Number(pagesMenu.value)];
   const data: ProjectData = { ...project, start: { schematic: schematic.id, page: page.id, object: picker.value, mode },
