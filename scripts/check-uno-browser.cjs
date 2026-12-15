@@ -12,7 +12,7 @@ const { startBrowser, until, enterOffline } = require('./browser-test.cjs');
 const { readArchive } = require('./build-uno-demo.cjs');
 const { loadCore } = require('./model.cjs');
 
-const defaultFile = path.resolve(__dirname, '../build/dist/见微-UNO装配复核.html');
+const defaultFile = path.resolve(__dirname, '../build/dist/v'+require('../extension.json').version+'/jianwei-uno-demo.html');
 const { values, positionals } = parseArgs({ allowPositionals: true, options: {
   'require-records': { type: 'boolean' }, screenshot: { type: 'string' }, record: { type: 'string' },
 } });
@@ -83,7 +83,11 @@ async function pluginCards() {
 
 async function verifyOmission(browser, expected) {
   await action(browser, '#selection .assembly [data-goal="omit"]');
-  for (const name of ['noDebug', 'noAcceptance']) await action(browser, '#selection .assembly input[name="' + name + '"]');
+  const hidden = await browser.evaluate(() => document.querySelector('#selection .assembly-checks').hidden);
+  assert.equal(hidden,expected.status==='待确认','与串口共用的线路不应展示勾选后可省装的选项');
+  if (!hidden) {
+    for (const name of ['noDebug', 'noAcceptance']) await action(browser, '#selection .assembly input[name="' + name + '"]');
+  }
   assert.deepEqual(await browser.evaluate(() => ({
     status: document.querySelector('#selection .assembly-status').textContent,
     reason: document.querySelector('#selection .assembly-reason').textContent,
@@ -283,15 +287,16 @@ async function liveReplay(browser, url, archive, id, pageIndex) {
       return Promise.resolve(Response.json(replies.find(reply => reply.model === body.model)));
     };
     const form = document.querySelector('dialog form');
-    form.elements.pair.value = token;
-    form.elements.pair.dispatchEvent(new Event('input'));
     form.elements.question.value = question;
     form.elements.scope.value = 'selected';
     form.elements.scope.dispatchEvent(new Event('change'));
     form.elements.withEvidence.checked = assisted;
     form.elements.withEvidence.dispatchEvent(new Event('change'));
+    if (form.elements.pair) {
+      form.elements.pair.value = token;
+      form.elements.load.click();
+    } else form.dispatchEvent(new CustomEvent('jianwei-session', {detail:token}));
   }, replies, token, input.question, Boolean(archive.mode));
-  await action(browser, 'dialog button[name=load]');
   await until(() => browser.evaluate(model => {
     const dialog = document.querySelector('dialog.reader-start');
     return dialog.querySelector('.ask-connection').innerText.startsWith('已连接，已读取 2 个模型') &&

@@ -1,5 +1,7 @@
 const assert = require('node:assert/strict');
-const { spawn } = require('node:child_process');
+const { once } = require('node:events');
+const { loadCore, createModelBridge } = require('./model.cjs');
+const { config } = require('../model/providers.cjs');
 const fs = require('node:fs/promises');
 const path = require('node:path');
 const { pathToFileURL } = require('node:url');
@@ -26,11 +28,13 @@ async function runCase(browser, token, sample) {
     const picker = document.getElementById('object-picker');
     picker.value = object;
     picker.dispatchEvent(new Event('change'));
-    const { pair, load } = document.querySelector('#ask form').elements;
-    pair.value = token;
-    load.click();
+    const form = document.querySelector('#ask form');
+    if (form.elements.pair) {
+      form.elements.pair.value = token;
+      form.elements.load.click();
+    } else form.dispatchEvent(new CustomEvent('jianwei-session', {detail:token}));
   }, token, sample.object);
-  await until(() => browser.evaluate(() => /^已读取/.test(document.querySelector('.ask-connection').textContent)), '读取模型', 35000);
+  await until(() => browser.evaluate(() => /已读取/.test(document.querySelector('.ask-connection').textContent)), '读取模型', 35000);
   await browser.evaluate((sample, id) => {
     const form = document.querySelector('#ask form');
     const { primary, second, scope, question } = form.elements;
@@ -69,21 +73,13 @@ async function main() {
   if (!process.env.SILICONFLOW_API_KEY) throw Error('请先通过云端启动器设置 SILICONFLOW_API_KEY，再从新终端运行。');
   const output = path.resolve(process.argv[2] || 'build/model-runs/v1.6-live-session.json');
   await fs.mkdir(path.dirname(output), { recursive: true });
-  const child = spawn(process.execPath, ['scripts/model.cjs', 'serve', '--provider', 'siliconflow',
-    '--base', 'https://api.siliconflow.cn/v1', '--protocol', 'chat'], {
-    cwd: root, stdio: ['ignore', 'pipe', 'ignore'], windowsHide: true,
-  });
-  let token = '', tail = '', browser;
-  child.stdout.on('data', chunk => {
-    tail = (tail + chunk).slice(-1800);
-    token = tail.match(/本机配对码 ([a-f0-9]+)/)?.[1] || token;
-  });
+  const cfg = config({provider:'siliconflow', base:'https://api.siliconflow.cn/v1', protocol:'chat'});
+  const {server, token} = createModelBridge(await loadCore(), cfg);
+  let browser;
   const record = { release: require('../extension.json').version, provider: 'SiliconFlow', runs: [] };
   try {
-    await until(() => {
-      if (child.exitCode !== null) throw Error('服务未启动。请检查本机 4186 端口是否被占用。');
-      return token;
-    }, '启动专用本机服务', 14000);
+    server.listen(4186, '127.0.0.1');
+    await once(server, 'listening');
     browser = await startBrowser();
     await browser.cdp('Page.enable');
     await browser.cdp('Runtime.enable');
@@ -95,7 +91,9 @@ async function main() {
       console.log(sample.scope, run.failure || (run.networkEvidence.length + ' 条接线引用，' + run.documents.length + ' 个手册页链接'));
     }
   } finally {
-    try { await browser?.close(); } finally { child.kill(); }
+    server.close();
+    server.closeAllConnections();
+    await browser?.close();
   }
 }
 main().catch(error => { console.error(error.message); process.exitCode = 1; });

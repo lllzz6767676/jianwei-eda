@@ -9,6 +9,7 @@ const root = path.resolve(__dirname,'..');
 const run = promisify(execFile);
 
 async function main() {
+  const out = process.argv[2] ? path.resolve(process.argv[2]) : path.join(root,'build/dist');
   const dir = await fs.mkdtemp(path.join(os.tmpdir(),'jianwei-examples-'));
   const rewired = path.join(dir,'status-rewired.netlist.json');
   try {
@@ -23,7 +24,7 @@ async function main() {
     ];
     for (const [name,title,netlist,...options] of items) {
       const {stdout} = await run(process.execPath,['scripts/export-project.cjs','--netlist',netlist,...options,
-        '--title',title,'--catalog','examples/catalog-snapshot.json','--out','build/dist/见微-'+name+'.html'],{cwd:root,windowsHide:true});
+        '--title',title,'--catalog','examples/catalog-snapshot.json','--out',path.join(out,'见微-'+name+'.html')],{cwd:root,windowsHide:true});
       process.stdout.write(stdout);
     }
   } finally {

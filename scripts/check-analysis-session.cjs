@@ -35,10 +35,14 @@ async function checkC7Review(browser, url) {
     };
     form.elements.scope.value = 'selected';
     form.elements.scope.dispatchEvent(new Event('change'));
-    form.elements.pair.value = 'review-test';
-    form.elements.pair.dispatchEvent(new Event('input'));
-    form.elements.load.click();
+    if (form.elements.pair) {
+      // Archived standalone readers still use the original form.
+      form.elements.pair.value = 'review-test';
+      form.elements.load.click();
+    } else form.dispatchEvent(new CustomEvent('jianwei-session', {detail:'review-test'}));
     for(let n=0;form.elements.primary.disabled&&n<80;n++)await new Promise(r=>setTimeout(r,10));
+    form.elements.primary.value=model;
+    form.elements.primary.dispatchEvent(new Event('change'));
     const button = form.querySelector('button[type=submit]'), box = button.getBoundingClientRect();
     const x = box.x + box.width / 2, y = box.y + box.height / 2;
     return { label: button.textContent, last: form.lastElementChild.lastElementChild === button, x, y,
@@ -81,10 +85,11 @@ async function checkC7Review(browser, url) {
 }
 
 async function checkShortReading(browser,url) {
-  for (const correct of [true,false]) {
+  for (const mode of ['correct','wrong-pin','swapped-summary','swapped-body']) {
+    const correct = mode === 'correct';
     await browser.cdp('Page.navigate',{url});
     await until(() => browser.evaluate(() => document.querySelector('#object-picker')?.options.length > 1), '电阻点读入口');
-    await browser.evaluate(async correct => {
+    await browser.evaluate(async mode => {
       const f = document.querySelector('#ask form'), model = 'summary-fixture';
       const choose = id => { const p=document.querySelector('#object-picker');p.value='component:'+id;p.dispatchEvent(new Event('change')); };
       window.pickPart = choose;
@@ -95,20 +100,22 @@ async function checkShortReading(browser,url) {
         window.shortCalls.push([context.target,cardSummary===true]);
         if(context.target !== 'R8') return Response.json({model,answer:'其他元件的详细复核正文。',citations:['N1']});
         const one=context.nets.find(n=>n.line.startsWith('AUX_IO =')).id, two=context.nets.find(n=>n.line.startsWith('EXT_IO =')).id;
-        return Response.json({model,groundStatus:'linked',answer:'仅在详细复核中显示的完整正文。',citations:[one,two],
+        const swapped='R8.1 接 EXT_IO，R8.2 接 AUX_IO，串在主控和接口之间。';
+        return Response.json({model,groundStatus:'linked',answer:'仅在详细复核中显示的完整正文。'+(mode==='swapped-body'?swapped:''),citations:[one,two],
           cardSummary:{beginner:'主控通过这颗电阻把信号送到外部接口，少装就会断开这条通路。',
-            engineer:'R8.1 接 AUX_IO，R8.2 接 EXT_IO，串在主控和接口之间。',pins:[{pin:'1',net:correct?one:two},{pin:'2',net:two}]}});
+            engineer:mode==='swapped-summary'?swapped:'R8.1 接 AUX_IO，R8.2 接 EXT_IO，串在主控和接口之间。',pins:[{pin:'1',net:mode==='wrong-pin'?two:one},{pin:'2',net:two}]}});
       };
       choose('r8');
       f.elements.scope.value='selected';
       f.elements.scope.dispatchEvent(new Event('change'));
-      f.elements.pair.value='test-short';
-      f.elements.pair.dispatchEvent(new Event('input'));
-      f.elements.load.click();
+      f.dispatchEvent(new CustomEvent('jianwei-session', {detail:'test-short'}));
       for(let n=0;f.elements.primary.disabled&&n<80;n++)await new Promise(r=>setTimeout(r,10));
+      f.elements.primary.value=model;
+      f.elements.primary.dispatchEvent(new Event('change'));
       f.requestSubmit();
-    },correct);
+    },mode);
     await until(() => browser.evaluate(() => document.querySelector('.ask-answer')?.textContent.includes('完整正文')), '收到当前器件的原文');
+    if(mode==='swapped-body')assert.equal(await browser.evaluate(()=>document.querySelector('.reader-indicator').innerText),'需复核');
     const hasSummary = () => browser.evaluate(()=>!!document.querySelector('.reading .summary-source'));
     assert.equal(await hasSummary(),correct);
     assert.deepEqual(await browser.evaluate(()=>window.shortCalls),[['R8',true]]);
@@ -165,9 +172,7 @@ async function main() {
           field = (n) => f.elements.namedItem(n);
         if (!field('primary').disabled || field('primary').value || !f.querySelector('[type=submit]').disabled)
           throw Error('未读取服务前不允许选择模型');
-        field('pair').value = 'session-test';
-        field('pair').dispatchEvent(new Event('input'));
-        field('load').click();
+        f.dispatchEvent(new CustomEvent('jianwei-session', {detail:'session-test'}));
         for (let n = 0; field('primary').disabled && n < 80; n++) await new Promise((r) => setTimeout(r, 10));
         field('primary').value = preset;
         field('primary').dispatchEvent(new Event('change'));

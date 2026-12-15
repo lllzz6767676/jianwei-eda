@@ -1,0 +1,300 @@
+{
+  "sourceCommit": "4a6b8866265c710142a8373eee99692979c7d06d",
+  "cases": [
+    {
+      "org": "adafruit",
+      "repo": "Adafruit-Circuit-Playground-Express-PCB",
+      "commit": "2962c0cb972e031d070303bbeda3ed95a2098951",
+      "schematic": "Adafruit Circuit Playground Express.sch",
+      "sha256": "7d3dadba8147bb3239c5a4c3401fd8a17fd65bc106498505477086b0ae4dd077",
+      "sheets": 1,
+      "protect": [
+        "F1",
+        "IC2",
+        "U2",
+        "R4",
+        "U3",
+        "U$5",
+        "IC4",
+        "U4",
+        "LED4",
+        "SP1"
+      ],
+      "targets": [
+        [
+          "U2",
+          "C",
+          "3.3V",
+          "光照"
+        ],
+        [
+          "R4",
+          "1",
+          "GND",
+          "光照"
+        ],
+        [
+          "IC2",
+          "1",
+          "N$15",
+          "音频"
+        ],
+        [
+          "U3",
+          "5",
+          "3.3V",
+          "稳压"
+        ],
+        [
+          "LED4",
+          "3",
+          "N$20",
+          "彩灯"
+        ],
+        [
+          "R5",
+          "2",
+          "N$10",
+          "指示"
+        ]
+      ]
+    },
+    {
+      "org": "adafruit",
+      "repo": "Adafruit-PyBadge-PCB",
+      "commit": "992e322d5b4b0b9a2b60a809ba2ebaa2b0cfe090",
+      "schematic": "Adafruit PyBadge.sch",
+      "sha256": "bcba00d94035ad16df4e854074632ff9a5a07401dfcf6f55bb0603d94f8d4c76",
+      "sheets": 1,
+      "protect": [
+        "U3",
+        "R8",
+        "U4",
+        "R3",
+        "IC1",
+        "LED2",
+        "IC2",
+        "U$24",
+        "U1",
+        "LCD1"
+      ],
+      "targets": [
+        [
+          "R2",
+          "2",
+          "CHG_LED",
+          "充电灯"
+        ],
+        [
+          "R8",
+          "1",
+          "CHG_RATE",
+          "充电电流"
+        ],
+        [
+          "IC1",
+          "9",
+          "BUTTON_OUT",
+          "按键采集"
+        ],
+        [
+          "R3",
+          "1",
+          "GND",
+          "光照"
+        ],
+        [
+          "IC2",
+          "6",
+          "SPKR-",
+          "音频"
+        ],
+        [
+          "LED2",
+          "3",
+          "N$4",
+          "彩灯"
+        ]
+      ]
+    },
+    {
+      "org": "adafruit",
+      "repo": "Adafruit-PyPortal-PCB",
+      "commit": "90d9aa7ba3f892fd4adb31815c99ede26c10757c",
+      "schematic": "Adafruit PyPortal.sch",
+      "sha256": "e6fc1077994e71ae5d1c4b1b7e4f08d78760206d7642426b6e436a317a8f1a0d",
+      "sheets": 3,
+      "protect": [
+        "U$2",
+        "U$24",
+        "U1",
+        "R6",
+        "U2",
+        "U3",
+        "U4",
+        "R8",
+        "X1",
+        "IC2",
+        "X6",
+        "PTC1"
+      ],
+      "targets": [
+        [
+          "U1",
+          "5",
+          "3.3V",
+          "稳压"
+        ],
+        [
+          "R8",
+          "1",
+          "GND",
+          "光照"
+        ],
+        [
+          "X1",
+          "2",
+          "SD_CS",
+          "存储卡"
+        ],
+        [
+          "IC2",
+          "6",
+          "SPRK-",
+          "音频"
+        ],
+        [
+          "R6",
+          "1",
+          "3.3V",
+          "复位"
+        ],
+        [
+          "U3",
+          "2",
+          "SDA",
+          "温度"
+        ]
+      ]
+    },
+    {
+      "org": "sparkfun",
+      "repo": "SparkFun_Artemis_Global_Tracker",
+      "commit": "3212a30d17952d89d7fb301f154e82907fe01a70",
+      "schematic": "Hardware/SparkFun_Artemis_Global_Tracker.sch",
+      "sha256": "4d3aaf25053893b89d0fbde0cb1074e4b83e6e28c74fe73aafd14692ae5b4fea",
+      "sheets": 2,
+      "protect": [
+        "B1",
+        "R26",
+        "R28",
+        "U4",
+        "U6",
+        "U7",
+        "U8",
+        "U9",
+        "U10",
+        "J1",
+        "U2",
+        "U3"
+      ],
+      "targets": [
+        [
+          "R29",
+          "1",
+          "N$41",
+          "充电灯"
+        ],
+        [
+          "R28",
+          "1",
+          "GND",
+          "充电电流"
+        ],
+        [
+          "R26",
+          "2",
+          "3.3V",
+          "复位"
+        ],
+        [
+          "U6",
+          "7",
+          "ARTEMIS_D9_SDA",
+          "环境"
+        ],
+        [
+          "B1",
+          "+",
+          "V_BCKP",
+          "备用"
+        ],
+        [
+          "QWIIC",
+          "3",
+          "ARTEMIS_D40_SDA4",
+          "总线"
+        ]
+      ]
+    },
+    {
+      "org": "sparkfun",
+      "repo": "SparkFun_Thing_Plus_ESP32_WROOM_C",
+      "commit": "b5be8ef9be3940a1f722ff05084ec9b136def615",
+      "schematic": "Hardware/SparkFun_Thing_Plus_ESP32_WROOM_C.sch",
+      "sha256": "b1185ca3c0313fd79a3022bb3219f285812aa046fdaec676fa1bab6081382bf9",
+      "sheets": 1,
+      "protect": [
+        "U1",
+        "R6",
+        "U2",
+        "R2",
+        "U4",
+        "U3",
+        "U5",
+        "J1",
+        "J2",
+        "U7",
+        "J3"
+      ],
+      "targets": [
+        [
+          "R3",
+          "1",
+          "N$4",
+          "充电灯"
+        ],
+        [
+          "R6",
+          "1",
+          "GND",
+          "充电电流"
+        ],
+        [
+          "U4",
+          "2",
+          "V_BATT",
+          "电量"
+        ],
+        [
+          "J2",
+          "2",
+          "ESP_5/SD_CS",
+          "存储卡"
+        ],
+        [
+          "J3",
+          "3",
+          "ESP_21/TP_SDA",
+          "总线"
+        ],
+        [
+          "R2",
+          "2",
+          "3.3V",
+          "使能"
+        ]
+      ]
+    }
+  ]
+}

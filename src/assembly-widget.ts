@@ -1,9 +1,18 @@
-import { assemblyVerdict, canOmit, readIntent, type AssemblyIntent, type AssemblyPlan } from './assembly';
+import { assemblyVerdict, canOmit, readIntent, reviewOnly, type AssemblyIntent, type AssemblyPlan } from './assembly';
 
 function node<K extends keyof HTMLElementTagNameMap>(tag: K, text?: string) {
   const el = document.createElement(tag);
   if (text) el.textContent = text;
   return el;
+}
+
+export function designWarning(parent: HTMLElement, plan?: AssemblyPlan) {
+  if (!plan?.designIssue) return;
+  const warning = node('aside');
+  warning.className = 'design-warning';
+  warning.setAttribute('role','note');
+  warning.append(node('strong','手册限制 · 先核对接法'),node('span',plan.designIssue));
+  parent.append(warning);
 }
 
 export function assemblyWidget(plan: AssemblyPlan, previous: AssemblyIntent | undefined, change: (intent: AssemblyIntent) => void,
@@ -28,15 +37,17 @@ export function assemblyWidget(plan: AssemblyPlan, previous: AssemblyIntent | un
   checks.className = 'assembly-checks';
   reason.className = 'assembly-reason';
   const bus = plan.role === 'bus-pullup';
-  const choices = [['undecided', '还没决定'], ['keep', bus ? '保留本板上拉' : '需要这项功能'], ['omit', bus ? '改用整机上拉' : '接受失去这项功能']] as const;
+  const port=plan.role==='parallel-port';
+  const choices = [['undecided', '还没决定'], ['keep', bus ? '保留本板上拉' : '需要这项功能'], ['omit', bus ? '改用整机上拉' : port?'仅保留 '+plan.keepPort:'接受失去这项功能']] as const;
   for (const [goal, label] of choices) {
     const button = node('button', label);
     button.type = 'button'; button.dataset.goal = goal;
     button.addEventListener('click', () => { if (intent.goal !== goal) update(readIntent({ goal })); });
     goals.append(button);
   }
+  const portChecks=port?[['portAccessible',plan.keepPort+' 可接主机，供电路径已核对'],['portIndependent','不用此口级联或接入电源']] as const:[];
   const conditions = bus ? [['externalPullup', '整机同一条线上有同电压的上拉'], ['busMeasured', '不装此电阻时，工作速率和负载下的电平、上升时间实测合格']] as const :
-    [['noDebug', '调试不用这项功能'], ['noAcceptance', '生产验收不用这项功能']] as const;
+    [...portChecks,['noDebug', '调试不用这项功能'], ['noAcceptance', '生产验收不用这项功能']] as const;
   for (const [key, label] of conditions) {
     const option = node('label'), input = node('input');
     input.type = 'checkbox'; input.name = key;
@@ -44,7 +55,7 @@ export function assemblyWidget(plan: AssemblyPlan, previous: AssemblyIntent | un
     option.append(input, document.createTextNode(label)); checks.append(option);
   }
   const flag = node('button');
-  if (plan.role === 'unknown') {
+  if (reviewOnly(plan)) {
     flag.type = 'button'; flag.dataset.goal = 'review'; flag.className = 'assembly-flag';
     flag.addEventListener('click', () => update(readIntent({ goal: intent.goal === 'review' ? 'undecided' : 'review' })));
     block.append(flag);
@@ -57,7 +68,7 @@ export function assemblyWidget(plan: AssemblyPlan, previous: AssemblyIntent | un
   details.append(node('summary', '查看接线和少焊的后果'), pins, node('p', plan.loss));
   if (plan.short) details.append(node('p', plan.short));
   details.append(node('p', plan.verify)); block.append(details);
-  if (edit) {
+  if (edit && plan.role !== 'test-point' && plan.role !== 'solder-link') {
     const actions = node('div');
     actions.className = 'assembly-remove';
     const add = (label: string, scope: 'part' | 'feature') => {
@@ -87,8 +98,8 @@ export function assemblyWidget(plan: AssemblyPlan, previous: AssemblyIntent | un
   function display() {
     const verdict = assemblyVerdict(plan, intent);
     status.textContent = verdict.status; status.dataset.status = verdict.status;
-    reason.hidden = plan.role === 'unknown' && intent.goal !== 'review';
-    reason.textContent = plan.role === 'unknown' && intent.goal === 'review'
+    reason.hidden = (plan.role === 'unknown' && intent.goal !== 'review') || verdict.reason===plan.designIssue;
+    reason.textContent = reviewOnly(plan) && intent.goal === 'review'
       ? '已将 ' + plan.parts[0].ref + ' 列入本图的待确认清单。' : verdict.reason;
     flag.textContent = intent.goal === 'review' ? '移出待确认清单' : '列入待确认清单';
     flag.setAttribute('aria-pressed', String(intent.goal === 'review'));

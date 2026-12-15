@@ -1,0 +1,143 @@
+{
+  "sourceCommit": "cc8eee29fd5715da473ea1790f3bf5d53d87fb40",
+  "cases": [
+    {
+      "org": "adafruit",
+      "repo": "Adafruit-CLUE-PCB",
+      "commit": "ce323d9f40e63fbe0ae231c9287abce5d2070663",
+      "schematic": "Adafruit CLUE nRF52840 Express.sch",
+      "sha256": "99a6b75cd03a1df2519a7a4c73651da035d1ad1a11790cbd9e06e2edfb138322",
+      "sheets": 1,
+      "protect": [
+        "U2",
+        "X1",
+        "MDBT1",
+        "IC2",
+        "IC4",
+        "DISPLAY2",
+        "U1",
+        "U3",
+        "U4",
+        "CONN1"
+      ],
+      "targets": [
+        [
+          "IC2",
+          "1",
+          "QSPI_CS",
+          "闪存"
+        ],
+        [
+          "IC4",
+          "4",
+          "PDM_DAT",
+          "麦克风"
+        ],
+        [
+          "CONN1",
+          "3",
+          "D20/SDA",
+          "总线"
+        ],
+        [
+          "U2",
+          "5",
+          "3.3V",
+          "稳压"
+        ]
+      ]
+    },
+    {
+      "org": "adafruit",
+      "repo": "Adafruit-Feather-nRF52840-Sense-PCB",
+      "commit": "afeb0acb67e98c807cfdfbf7b5fe5e6e49490796",
+      "schematic": "Adafruit Feather nRF52840 Sense Rev C.sch",
+      "sha256": "31000e6f43f780affe149887180adfc2c6c9e330987063730370dd9b950871b3",
+      "sheets": 1,
+      "protect": [
+        "U3",
+        "U2",
+        "X1",
+        "MDBT1",
+        "IC2",
+        "IC4",
+        "R4",
+        "U1",
+        "U4",
+        "U5"
+      ],
+      "targets": [
+        [
+          "U3",
+          "5",
+          "N$12",
+          "充电"
+        ],
+        [
+          "IC2",
+          "6",
+          "QSPI_SCK",
+          "闪存"
+        ],
+        [
+          "IC4",
+          "3",
+          "PDM_CLK",
+          "麦克风"
+        ],
+        [
+          "R4",
+          "2",
+          "GND",
+          "充电电流"
+        ]
+      ]
+    },
+    {
+      "org": "adafruit",
+      "repo": "Adafruit-Metro-RP2040-PCB",
+      "commit": "9fe571ea428c5c2bc1b7593dadf61e8ef804f480",
+      "schematic": "Adafruit Metro RP2040.sch",
+      "sha256": "9cd726273bfcf0257d6d3414780a56ccb5ce3817636960779d1d62c826665955",
+      "sheets": 1,
+      "protect": [
+        "X3",
+        "U2",
+        "U1",
+        "F2",
+        "IC2",
+        "U6",
+        "X1",
+        "CONN1",
+        "Y1",
+        "SWD"
+      ],
+      "targets": [
+        [
+          "CONN1",
+          "3",
+          "SDA",
+          "总线"
+        ],
+        [
+          "LED2",
+          "1",
+          "NEOPIX",
+          "彩灯"
+        ],
+        [
+          "U6",
+          "6",
+          "QSPI_SCK",
+          "闪存"
+        ],
+        [
+          "X1",
+          "2",
+          "SDCS/SDIO_DAT3",
+          "存储卡"
+        ]
+      ]
+    }
+  ]
+}

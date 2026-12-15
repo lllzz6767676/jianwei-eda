@@ -384,8 +384,10 @@ async function main() {
       return Response.json({ model: payload.model, answer: payload.model + ' 的独立模拟回复', citations: ['N1'] });
     };
     try {
-      named('pair').value = 'test-pair';
-      named('load').click();
+      if (named('pair')) {
+        named('pair').value = 'test-pair';
+        named('load').click();
+      } else form.dispatchEvent(new CustomEvent('jianwei-session', {detail:'test-pair'}));
       for (let i = 0; i < 50 && named('primary').disabled; i++) await new Promise(resolve => setTimeout(resolve, 10));
       named('second').value = 'second';
       named('second').dispatchEvent(new Event('change'));

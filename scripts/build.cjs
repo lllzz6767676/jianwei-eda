@@ -12,13 +12,21 @@ async function build() {
   await mkdir(path.join(root, 'dist'), { recursive: true });
   await Promise.all([
     require('./project-template.cjs').template().then(html => writeFile(path.join(root, 'dist/project-template.html'), html)),
-    esbuild.build({ ...common, entryPoints: ['src/index.ts'], outfile: 'dist/index.js', globalName: 'edaEsbuildExportName' }),
+    esbuild.build({ ...common, minify: true, charset: 'utf8', entryPoints: ['src/index.ts'], outfile: 'dist/index.js', globalName: 'edaEsbuildExportName' }),
     esbuild.build({ ...common, entryPoints: ['src/panel.ts'], outfile: 'dist/panel.js' }),
   ]);
 
+  // Native acceptance invokes the exact shipped entry and the JSON-escaped
+  // viewer together. Reserve space for the session and page identifiers.
+  const [entry, viewer, harness] = await Promise.all(['dist/index.js', 'dist/project-template.html',
+    'scripts/check-native-release-entry.js'].map(file=>readFile(path.join(root,file),'utf8')));
+  const size = Buffer.byteLength(entry)+Buffer.byteLength(JSON.stringify(viewer))+Buffer.byteLength(harness);
+  if (size + 16384 > 1048576) throw new Error('EDA CLI 组合验收脚本超过体积预算，需缩小扩展入口或查看器。');
+  console.log('EDA CLI 验收代码估算 '+size+' 字节，已另预留 16 KiB。');
   const entries = new Map([
     ['extension.json', 'extension.json'],
     ['LICENSE', 'LICENSE'],
+    ['THIRD-PARTY-NOTICES.txt', 'THIRD-PARTY-NOTICES.txt'],
     ['dist/index.js', 'dist/index.js'],
     ['iframe/index.html', 'iframe/index.html'],
     ['iframe/theme.css', 'iframe/theme.css'],
@@ -42,6 +50,7 @@ async function build() {
     '--out', path.join(outputDir, 'v' + manifest.version, 'jianwei-assembly-demo.html'),
   ], { cwd: root, windowsHide: true, stdio: 'inherit' });
   const output = path.join(outputDir, `${manifest.name}_v${manifest.version}.eext`);
+  await require('./build-board-demo.cjs').build();
   const binary = await zip.generateAsync({ type: 'nodebuffer', compression: 'DEFLATE', streamFiles: true });
   await require('./release-safety.cjs').createScanner().inspect(output, binary);
   await writeFile(output, binary);

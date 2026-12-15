@@ -24,12 +24,12 @@ async function step(label, action, ms = 6500) {
   }
 }
 async function until(read, message) {
-  for (let i = 0; i < 55; i++) {
+  for (let i = 0; i < (fixture.v2 ? 115 : 55); i++) {
     const result = await read();
     if (result) return result;
     await pause();
   }
-  throw new Error(message);
+  throw new Error(message + (state.views.at(-1)?.notice || ""));
 }
 async function assertFixture() {
   const [project, page] = await step('确认当前项目和图页', () =>
@@ -81,7 +81,7 @@ const adapter = {
   },
   sys_Window: { open() { throw new Error('专项测试禁用外部窗口'); } },
 };
-const auditedNamespaces = ['dmt_Project', 'dmt_Schematic', 'dmt_EditorControl', 'sch_SelectControl', 'sch_Primitive',
+const auditedNamespaces = ['sys_FileManager', 'dmt_Project', 'dmt_Schematic', 'dmt_EditorControl', 'sch_SelectControl', 'sch_Primitive',
   'sch_PrimitiveComponent', 'sch_PrimitiveAttribute', 'sch_PrimitiveWire', 'sch_ManufactureData', 'sch_Net', 'sch_Netlist'];
 const guardedEda = { ...Object.fromEntries(auditedNamespaces.map(name => [name, real[name]])), ...adapter };
 const denyNetwork = () => { state.networkCalls++; throw new Error('专项测试禁用扩展 HTTP'); };
@@ -136,6 +136,13 @@ try {
     const original = await select('R14');
     insist(original.info.branchEvidence?.topology === 'gpio-source', '初始 R14 未识别为 GPIO 源电流支路');
     insist(await pinNet('R14', '2') === 'PC13', '初始 R14.2 未接 PC13');
+    if (fixture.checkRemovalNotice) {
+      insist(original.view.card.assembly?.designIssue?.includes('PC13'), '点读未显示手册限制');
+      const control = await select('R12');
+      insist(control.view.card.assembly?.role === 'enable-bias' && control.view.card.beginner.includes('LDO1'), '稳压器使能脚没有同时反映在点读和装配建议里');
+      const cc = await select('R9');
+      insist(cc.view.card.assembly?.role === 'usb-cc', '没有认出 USB-C 识别电阻');
+    }
     const supply = await select('R13');
     insist(supply.info.branchEvidence?.topology === 'supply', 'R13 未识别为电源指示支路');
     const capacitor = await select('C6');
@@ -148,19 +155,34 @@ try {
     insist(await pinNet('R14', '2') === 'PC13', '改线前 R14.2 已离开 PC13');
     const stub = (await real.sch_PrimitiveWire.getAll()).find(wire => wire.getState_PrimitiveId() === 'e1785');
     insist(stub?.getState_Net() === 'PC13', '未找到历史核对的 PC13 走线段 e1785');
+    let oldPlan,staleDecision;
+    if(fixture.v2){
+      await select('R14');
+      receive({action:'plan-scan'});
+      oldPlan=await until(()=>state.views.find(v=>v.planning)?.planning,'改线前扫描无返回');
+    }
     const prior = await pinNet('R14', '1');
     await real.sch_PrimitiveWire.modify(stub.getState_PrimitiveId(), { net: '3V3' });
     await until(async () => await pinNet('R14', '2') === '3V3', '改线后宿主网表未出现预期变更');
     insist(await pinNet('R14', '1') === prior, '改线意外变化了 R14.1');
+    if(oldPlan){
+      const id=oldPlan.components.find(c=>['R14','LED1'].includes(c.ref)).id;
+      receive({action:'plan-delete',token:oldPlan.token,choices:[{id,intent:{goal:'omit',noDebug:true,noAcceptance:true}}]});
+      staleDecision=await until(()=>state.views.find(v=>v.notice?.includes('原理图或装配选择已变化'))?.notice,'未拦截旧方案');
+      insist(!state.confirmations.length&&await pinNet('R14','2')==='3V3','旧方案进入了写入流程');
+    }
     const rewired = await select('R14');
     insist(rewired.info.branchEvidence?.topology === 'supply', '改单脚后点读未更新支路用途');
-    return { ...summary(), rewire: { performed: true, from: 'PC13', to: '3V3', otherPinUnchanged: true } };
+    if (fixture.checkRemovalNotice) insist(!rewired.view.card.assembly?.designIssue && !rewired.view.card.beginner.includes('PC13'), '改线后仍显示旧的手册限制');
+    return { ...summary(), staleDecision, rewire: { performed: true, from: 'PC13', to: '3V3', otherPinUnchanged: true } };
   }
-  if (phase === 'delete' || phase === 'delete-feature') {
-    const feature = phase === 'delete-feature';
+  if (phase === 'delete' || phase === 'delete-feature' || phase === 'trim-port') {
+    const port = phase === 'trim-port';
+    const feature = phase === 'delete-feature'||port;
     const scope = feature ? 'feature' : 'part';
-    const expectedRemoved = feature ? ['R14', 'LED1'] : ['R14'];
-    const target = await select('R14');
+    const expectedRemoved = port ? ['J3'] : feature ? ['R14', 'LED1'] : ['R14'];
+    const target = await select(expectedRemoved[0]);
+    if(port)insist(target.view.card.assembly?.keepPort==='J2','没有核对出第二个并联接口 '+target.view.card.engineer);
     const token = target.view.assemblyReview?.token;
     insist(token && receive, '无法定位实际菜单绑定的装配操作');
     const before = (await readParts()).map(p => p.getState_Designator()).sort();
@@ -171,19 +193,31 @@ try {
       const refs = parts.map(part => part.props.Designator).sort();
       const keptPins = parts.filter(part => !expectedRemoved.includes(part.props.Designator)).flatMap(part =>
         Object.entries(part.pinInfoMap || {}).map(([pin, data]) => JSON.stringify([part.props.Designator, pin, data.net ?? null]))).sort();
-      return { refs, keptPins };
+      const pins = parts.flatMap(part => Object.entries(part.pinInfoMap || {}).map(([pin,data]) =>
+        JSON.stringify([part.props.Designator,pin,data.net??null]))).sort();
+      return { refs, keptPins, pins };
     }
-    const originalWiring = feature ? await readWiring() : undefined;
+    const originalWiring = await readWiring();
+    let request={ action:'remove', token, scope };
+    if (fixture.v2 && feature) {
+      receive({action:'plan-scan'});
+      const plan=await until(()=>state.views.find(v=>v.planning)?.planning,'未收到整板扫描');
+      const id=plan.components.find(c=>expectedRemoved.includes(c.ref))?.id;
+      insist(id&&plan.editable.includes(id),'候选不在当前图页');
+      request={action:'plan-delete',token:plan.token,choices:[{id,intent:{goal:'omit',noDebug:true,noAcceptance:true,...(port?{portIndependent:true,portAccessible:true}:{})}}]};
+    }
     nextConfirmation = false;
-    receive({ action: 'remove', token, scope });
+    receive(request);
     await until(() => state.confirmations[0], '删件取消未进入确认流程');
     insist(expectedRemoved.every(ref => state.confirmations[0].message.includes(ref)), '确认框缺少待删位号');
+    if(fixture.v2)await until(()=>state.views.some(v=>v.notice==='已取消删除。'),'没有取消提示');
     await pause();
     const cancelled = (await readParts()).map(p => p.getState_Designator()).sort();
     insist(JSON.stringify(cancelled) === JSON.stringify(before), '取消操作意外改变器件清单');
     await assertFixture();
     nextConfirmation = true;
-    receive({ action: 'remove', token, scope });
+    const noticeStart = state.views.length;
+    receive(request);
     await until(() => state.confirmations[1], '确认删件未进入确认流程');
     insist(expectedRemoved.every(ref => state.confirmations[1].message.includes(ref)), '执行前的确认框缺少待删位号');
     const after = await until(async () => {
@@ -192,19 +226,46 @@ try {
     }, '确认后实际原理图仍含待删器件');
     insist(JSON.stringify(after) === JSON.stringify(before.filter(ref => !expectedRemoved.includes(ref))), '其他位号意外变化');
     await assertFixture();
-    insist(await pinNet('R14', '2') === undefined, '实际宿主网表仍包含被删除的 R14');
-    if (feature) {
-      const finalWiring = await readWiring();
-      insist(JSON.stringify(originalWiring.refs) === JSON.stringify(before) &&
-        JSON.stringify(finalWiring.refs) === JSON.stringify(after), '原生网表与图页位号不一致');
-      insist(originalWiring.keptPins.length && JSON.stringify(originalWiring.keptPins) === JSON.stringify(finalWiring.keptPins),
-        '余下器件有引脚的网络发生变化');
-      return { ...summary(), confirmation: { dialogs: state.confirmations, before, afterCancel: cancelled,
-        afterConfirm: after, netlistAfter: finalWiring.refs, removed: expectedRemoved, retainedPinsChecked: finalWiring.keptPins.length } };
+    await until(async () => (await pinNet(expectedRemoved[0],'2')) === undefined, '实际宿主网表仍包含被删除的器件');
+    const postCheck = fixture.checkRemovalNotice ? await until(
+      () => state.views.slice(noticeStart).map(v => v.notice).find(s => s && /已核对其余|删除后复查异常|删除后未能/.test(s)),
+      '未收到插件自己的删除复查结果') : undefined;
+    if (fixture.checkRemovalNotice) insist(postCheck.includes('未发现计划外变化'), postCheck);
+    const finalWiring = await readWiring();
+    // EAGLE import also draws numbered supply/ground symbols with no BOM row.
+    // Verify those separately and compare the complete page and netlist deltas.
+    const labels=port?before.filter((ref,i)=>!originalWiring.refs.includes(ref)||before.indexOf(ref)!==i):[];
+    // Both units of the EAGLE drawing frame share a designator. Match their
+    // exact multiplicity on the page before and after, including restoration.
+    insist(labels.every(ref=>/^(GND|SUPPLY)\d+$/.test(ref)||ref==='FRAME1'&&
+      originalWiring.refs.includes(ref)&&before.filter(r=>r===ref).length===2), '出现未知的图页专有图元');
+    insist(JSON.stringify([...originalWiring.refs,...labels].sort()) === JSON.stringify(before) &&
+      JSON.stringify([...finalWiring.refs,...labels].sort()) === JSON.stringify(after) &&
+      JSON.stringify(originalWiring.refs.filter(ref=>!expectedRemoved.includes(ref)))===JSON.stringify(finalWiring.refs),
+      '原生网表与图页位号不一致 '+JSON.stringify({before,after,orig:originalWiring.refs,final:finalWiring.refs}));
+    insist(originalWiring.keptPins.length && JSON.stringify(originalWiring.keptPins) === JSON.stringify(finalWiring.keptPins),
+      '余下器件有引脚的网络发生变化');
+    let restored;
+    if(fixture.v2) {
+      const backup=await until(()=>state.views.slice(noticeStart).find(v=>v.recovery?.ready)?.recovery,'缺少删除前备份');
+      insist(JSON.stringify([...backup.refs].sort())===JSON.stringify([...expectedRemoved].sort()),'恢复清单不符');
+      const restore={action:'restore',token:backup.token};
+      nextConfirmation=false;receive(restore);
+      await until(()=>state.views.some(v=>v.notice==='已取消恢复。'),'未收到取消恢复结果');
+      insist(JSON.stringify(await readWiring())===JSON.stringify(finalWiring),'取消恢复改变了接线');
+      await assertFixture();
+      nextConfirmation=true;receive(restore);
+      const notice=await until(()=>state.views.find(v=>v.notice?.startsWith('已恢复 '))?.notice,'恢复后未通过插件检查');
+      const actual=await readWiring();
+      insist(JSON.stringify(actual)===JSON.stringify(originalWiring),'恢复后原生引脚网名不同');
+      insist(JSON.stringify((await readParts()).map(p=>p.getState_Designator()).sort())===JSON.stringify(before),'恢复后位号不符');
+      restored={notice,components:actual.refs.length,pins:actual.pins.length,unchangedWhenCancelled:true,boardPlan:feature};
     }
-    return { ...summary(), confirmation: { dialogs: state.confirmations, unchangedWhenCancelled: true, removed: ['R14'], retained: 'LED1' } };
+    return { ...summary(), restored, confirmation: { dialogs: state.confirmations, postCheck, before, afterCancel: cancelled,
+      afterConfirm: after, netlistAfter: finalWiring.refs, removed: expectedRemoved, retainedPinsChecked: finalWiring.keptPins.length,
+      unchangedWhenCancelled:true, retained:feature ? undefined : 'LED1' } };
   }
-  insist(phase === 'export', '未知验收环节');
+  insist(phase === 'export' || phase === 'export-original', '未知验收环节');
   await assertFixture();
   await extension.exportProjectHtml();
   insist(exported?.html?.length > 30000, '实际原理图导出未返回完整 HTML');

@@ -72,3 +72,38 @@ test('SMA 接口按型号与接线解释，不把二极管或别的同位号件�
   assert.doesNotMatch(rf.engineer,/主要端点为|信号输出口|接入天线/);
   assert.doesNotMatch(card('RF4','SMAJ5.0A',[['5','5','x']]).engineer,/同轴/);
 });
+
+test('复核运放回答时区分缓冲信号传递和导线直连，反馈改线后不套用原来的判断',()=>{
+  const {wiringConflicts,signalCheckPrompt}=require('../build/test/src/wiring-review');
+  const ctx={scope:'component',target:'U6',partModel:'TLV9062IDR',components:['U6 TLV9062IDR'],anchors:[],
+    nets:[{id:'N1',line:'$1N72 = U6.3(INA+)'},{id:'N2',line:'$1N73 = U6.1(OUTA), U6.2(INA-)'}]};
+  assert.ok(signalCheckPrompt(ctx).length);
+  for(const answer of ['少装则N1与N2断开，信号丢失。','N2 和 N1 直接相连。']){
+    assert.match(wiringConflicts(ctx,answer).join(''),/两条不同的网络/);
+  }
+  assert.deepEqual(wiringConflicts(ctx,'N1 与 N2 不是同一根线。少装后，N1 的信号不能通过 U6 传到 N2。'),[]);
+  assert.match(wiringConflicts(ctx,'构成比较或放大功能。').join(''),/单位增益缓冲/);
+  assert.deepEqual(wiringConflicts(ctx,'这一路是跟随器，并非用作比较器。'),[]);
+  assert.deepEqual(wiringConflicts({...ctx,nets:[...ctx.nets,{id:'N4',line:'X = U6.7(OUTB)'}]},'B 路用作比较器。'),[]);
+  ctx.nets[1].line='$1N73 = U6.1(OUTA)';
+  ctx.nets.push({id:'N3',line:'$1N74 = U6.2(INA-)'});
+  assert.deepEqual(signalCheckPrompt(ctx),[]);
+  assert.deepEqual(wiringConflicts(ctx,'N1与N2断开'),[]);
+});
+test('单点同轴接口不能凭型号断言外接天线或具体触点，保留一般用途的讲解',()=>{
+  const {wiringConflicts}=require('../build/test/src/wiring-review');
+  const ctx={scope:'component',target:'J9',partModel:'KH-SMA-KE5.4',components:['J9 KH-SMA-KE5.4'],anchors:[],
+    nets:[{id:'N1',line:'$1N91 = J9.5'}]};
+  const {assemblyReading}=require('../build/test/src/assembly-reading');
+  const limit=assemblyReading(ctx,{answer:'只知道这里能连接一根同轴线。'});
+  assert.equal(limit.status,'needs-confirmation');
+  assert.match(limit.conclusion,/只看到 J9 的一个接点/);
+  assert.match(wiringConflicts(ctx,'系统失去射频通信能力。').join(''),/整机功能/);
+  assert.deepEqual(wiringConflicts(ctx,'不能证明系统失去射频通信能力。'),[]);
+  for(const answer of ['少装将导致射频链路物理断开。','J9 外接天线。','5号脚是芯线。']){
+    assert.match(wiringConflicts(ctx,answer).join(''),/只显示一个接点/);
+  }
+  assert.deepEqual(wiringConflicts(ctx,'J9 是 SMA 射频连接器，常用于连接同轴线。无法确定是否外接天线。'),[]);
+  ctx.nets[0].line+=', ANT1.1';
+  assert.deepEqual(wiringConflicts(ctx,'J9 外接天线。'),[]);
+});

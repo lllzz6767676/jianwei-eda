@@ -18,7 +18,7 @@ function createBridge(service, token = randomBytes(16).toString('hex')) {
     if (req.method === 'OPTIONS') return res.writeHead(204).end();
     if (req.method !== 'POST') return finish(405, {});
     const auth = Buffer.from(req.headers.authorization || '');
-    if (auth.length !== secret.length || !timingSafeEqual(auth, secret)) return finish(401, { error: '配对码已失效或输入有误。请使用当前终端显示的配对码。' });
+    if (auth.length !== secret.length || !timingSafeEqual(auth, secret)) return finish(401, { error: '本机连接已失效，请重新连接见微服务。' });
     let body = '';
     let bytes = 0;
     try {

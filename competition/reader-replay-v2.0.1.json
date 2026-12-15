@@ -1,0 +1,225 @@
+{
+  "version": "2.0.1",
+  "service": "SiliconFlow",
+  "source": "2026-12-12 开发期间三轮真实调用。使用独立构造的局部接线，三轮的提示和自动核对规则有调整。按最终规则回放各轮最后返回的原文。缺少警告不代表电气正确，接口接点不全时仍需确认。",
+  "cases": [
+    {
+      "scope": "component",
+      "target": "U6",
+      "components": [
+        "U6 TLV9062IDR"
+      ],
+      "nets": [
+        {
+          "id": "N1",
+          "line": "$1N72 = U6.3(INA+)"
+        },
+        {
+          "id": "N2",
+          "line": "$1N73 = U6.1(OUTA), U6.2(INA-)"
+        }
+      ],
+      "traces": [],
+      "anchors": [],
+      "componentCount": 2,
+      "netCount": 3,
+      "truncated": false,
+      "partModel": "TLV9062IDR"
+    },
+    {
+      "scope": "component",
+      "target": "J9",
+      "components": [
+        "J9 KH-SMA-KE5.4"
+      ],
+      "nets": [
+        {
+          "id": "N1",
+          "line": "$1N91 = J9.5"
+        }
+      ],
+      "traces": [],
+      "anchors": [],
+      "componentCount": 2,
+      "netCount": 3,
+      "truncated": false,
+      "partModel": "KH-SMA-KE5.4"
+    }
+  ],
+  "question": "只根据这颗器件的型号和给出的接线，说明它如何工作和少装会失去什么，指出接线无法证明的部分。用 120 字以内的中文回答。",
+  "runs": [
+    {
+      "round": 1,
+      "reports": [
+        {
+          "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+          "ref": "U6",
+          "http": 200,
+          "originalGroundStatus": "linked",
+          "answer": "U6是双运放TLV9062IDR，但网表只接出A通道：N2把OUTA与INA-直接相连，构成单位增益跟随器，INA+接N1信号，故输出跟随N1电压。少装U6会失去这路缓冲，N1信号无法经U6送到N2。网表不能证明B通道、供电脚及固件配置，也不能证明实际增益或负载。",
+          "citations": [
+            "N1",
+            "N2"
+          ],
+          "attempts": 1,
+          "reviewWarnings": []
+        },
+        {
+          "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+          "ref": "J9",
+          "http": 200,
+          "originalGroundStatus": "linked",
+          "answer": "J9 是 SMA 同轴连接器，仅见第5脚接网络 N1（$1N91），其余脚未在网表出现。它用于把外部同轴线芯/屏蔽接入该节点；少装则 N1 失去这路外部连接，相关信号无法经 J9 进出。网表不能证明各脚对应芯线还是外壳、屏蔽是否接地，也不能证明实际装配与固件用途。",
+          "citations": [
+            "N1"
+          ],
+          "attempts": 1,
+          "reviewWarnings": []
+        },
+        {
+          "model": "Qwen/Qwen3.8-27B",
+          "ref": "U6",
+          "http": 200,
+          "originalGroundStatus": "linked",
+          "answer": "U6是TLV9062IDR双运放，此处仅接A通道。INA+接N1，INA-与OUTA共接N2，构成电压跟随器，输出跟随输入。少装则N1与N2断开，信号丢失。网表未显示电源引脚，无法证明供电及B通道状态。",
+          "citations": [
+            "N1",
+            "N2"
+          ],
+          "attempts": 1,
+          "reviewWarnings": [
+            "N1 和 N2 是两条不同的网络。移除 U6 会失去缓冲和信号传递功能，两网原本就没有用导线直连。"
+          ]
+        },
+        {
+          "model": "Qwen/Qwen3.8-27B",
+          "ref": "J9",
+          "http": 200,
+          "originalGroundStatus": "linked",
+          "answer": "J9是SMA射频连接器，N1连接其5号引脚，用于传输高频信号。少装将导致射频链路物理断开，信号无法进出。仅凭型号和单点接线，无法证明内部阻抗匹配、接地屏蔽结构及具体信号流向。",
+          "citations": [
+            "N1"
+          ],
+          "attempts": 1,
+          "reviewWarnings": [
+            "J9 只显示一个接点。可确认少装后这里不能插接同轴线，具体信号、外接设备和触点用途仍需核实。"
+          ]
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "reports": [
+        {
+          "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+          "ref": "U6",
+          "http": 200,
+          "originalGroundStatus": "linked",
+          "answer": "U6是TLV9062运放，接成电压跟随器：N1($1N72)进同相输入U6.3，输出U6.1经N2($1N73)回接反相输入U6.2，输出跟随N1电压，起缓冲隔离作用。少装U6则N1与N2间无器件通路，缓冲和信号传递都失去，两网本就未直连。网表不能证明供电、负载及固件配置。",
+          "citations": [
+            "N1",
+            "N2"
+          ],
+          "attempts": 2,
+          "reviewWarnings": []
+        },
+        {
+          "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+          "ref": "J9",
+          "http": 200,
+          "originalGroundStatus": "linked",
+          "answer": "J9 是 SMA 同轴连接器，图中仅第5脚接网络 N1（$1N91），其余脚未在网表出现。它一般用于射频/同轴电缆接口，但此接线只证明第5脚与 N1 相连，不能证明外设、芯线位置、信号类型或方向。少装 J9 会使 N1 失去该连接器接点，具体功能损失无法由网表确定。",
+          "citations": [
+            "N1"
+          ],
+          "attempts": 1,
+          "reviewWarnings": []
+        },
+        {
+          "model": "Qwen/Qwen3.8-27B",
+          "ref": "U6",
+          "http": 200,
+          "originalGroundStatus": "linked",
+          "answer": "U6是TLV9062IDR运放，N1接同相端，N2接反相端与输出，构成比较或放大功能。少装后N1与N2间无器件导通，失去信号处理。网表未显示电源引脚，无法证明供电正常；N1与N2为不同网络，非直连。",
+          "citations": [
+            "N1",
+            "N2"
+          ],
+          "attempts": 1,
+          "reviewWarnings": [
+            "U6 的 A 路输出直接反馈到反相输入。同相输入另接一路，在线性范围内应按单位增益缓冲复核。"
+          ]
+        },
+        {
+          "model": "Qwen/Qwen3.8-27B",
+          "ref": "J9",
+          "http": 200,
+          "originalGroundStatus": "linked",
+          "answer": "J9 是 SMA 射频连接器，用于同轴电缆物理连接。少装后无法插入同轴线，射频信号无法接入或输出。仅凭单点接线无法确定具体信号类型、方向或外接设备。",
+          "citations": [
+            "N1"
+          ],
+          "attempts": 2,
+          "reviewWarnings": []
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "reports": [
+        {
+          "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+          "ref": "U6",
+          "http": 200,
+          "originalGroundStatus": "linked",
+          "answer": "U6.1(OUTA)与U6.2(INA-)同接N2，构成单位增益跟随器：N1经INA+输入，输出跟随其电压。少装U6则N1信号无法经此缓冲送到N2，跟随功能丢失。网表不能证明供电、负载及固件配置。",
+          "citations": [
+            "N1",
+            "N2"
+          ],
+          "attempts": 1,
+          "reviewWarnings": []
+        },
+        {
+          "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+          "ref": "J9",
+          "http": 200,
+          "originalGroundStatus": "linked",
+          "answer": "J9 是 SMA 同轴连接器，N1 只把 J9.5 接到 $1N91，图中没有芯线、屏蔽层或外设信息，因此只能确认这一脚有外部连线，不能证明信号类型、方向或芯线位置。少装 J9 会失去该接口及 N1 上 $1N91 经 J9.5 的外接通路；其余用途无法由网表判断。",
+          "citations": [
+            "N1"
+          ],
+          "attempts": 1,
+          "reviewWarnings": []
+        },
+        {
+          "model": "Qwen/Qwen3.8-27B",
+          "ref": "U6",
+          "http": 200,
+          "originalGroundStatus": "linked",
+          "answer": "U6 为运放，N1 接同相端，N2 接输出与反相端，构成单位增益电压跟随器，实现信号缓冲与隔离。少装 U6 将失去该缓冲功能，N1 与 N2 间无直连，信号无法传递。网表未显示电源及地连接，无法证明其供电正常或具体偏置状态。",
+          "citations": [
+            "N1",
+            "N2"
+          ],
+          "attempts": 2,
+          "reviewWarnings": []
+        },
+        {
+          "model": "Qwen/Qwen3.8-27B",
+          "ref": "J9",
+          "http": 200,
+          "originalGroundStatus": "linked",
+          "answer": "J9是SMA射频接口，用于连接外部射频线缆。图中仅证实引脚5连接至网络$1N91，无法证明信号方向、频率或具体功能。少装该接口将导致射频信号无法接入或输出，系统失去射频通信能力。",
+          "citations": [
+            "N1"
+          ],
+          "attempts": 1,
+          "reviewWarnings": [
+            "J9 的单个接点不能证明整机功能丧失。请只说明这个插口的影响。"
+          ]
+        }
+      ]
+    }
+  ]
+}

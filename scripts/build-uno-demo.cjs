@@ -15,7 +15,7 @@ const { main: checkAssisted, prepareAssisted } = require('./check-uno-assisted.c
 
 const root = path.resolve(__dirname, '..');
 const folder = path.join(root, 'examples', 'uno-rev3');
-const destination = path.join(root, 'build', 'dist', '见微-UNO装配复核.html');
+const destination = path.join(root, 'build', 'dist', 'v' + require('../extension.json').version, 'jianwei-uno-demo.html');
 const suitePath = 'model/uno-cases.json';
 const publishedModels = [
   ['kimi.json', 'moonshotai/Kimi-K2.7-Code'],
@@ -320,6 +320,7 @@ async function buildUno({ required = false, out = destination } = {}) {
     const html = projectHtml(uno, {
       id: 'uno-rev3-a000066', title: 'Arduino UNO Rev3 装配复核',
       notice: '硬件原图与 CAD 由 Arduino 发布，型号 A000066 / UNO-TH_Rev3e。官方许可 CC BY-SA 4.0。原图节选经裁切加入热点。单脚改接副本用于接线对照。见微阅读器代码采用 MIT 许可。',
+      revisionPair: {before:'uno-original',after:'uno-io0'},
       schematics, start: { schematic: 'uno-original', page: 'board', object: schematics[0].pages[0].startObject, mode: 'both' },
     });
     await fs.mkdir(path.dirname(out), { recursive: true });

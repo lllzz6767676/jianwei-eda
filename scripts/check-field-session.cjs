@@ -105,11 +105,12 @@ async function installMock(browser) {
 
 async function startAnalysis(browser) {
   await browser.evaluate(token => {
-    const input = document.querySelector('dialog input[name="pair"]');
-    input.value = token;
-    input.dispatchEvent(new Event('input'));
+    const form = document.querySelector('dialog form');
+    if (form.elements.pair) {
+      form.elements.pair.value = token;
+      form.elements.load.click();
+    } else form.dispatchEvent(new CustomEvent('jianwei-session', {detail:token}));
   }, privateValue);
-  await click(browser, 'dialog button[name="load"]');
   await until(() => browser.evaluate(() => document.querySelector('dialog select[name="second"]')?.querySelector('option[value="beta"]')), 'two mock models');
   await browser.evaluate(() => {
     const second = document.querySelector('dialog select[name="second"]');
@@ -144,6 +145,12 @@ function readReview(browser) {
 
 async function testRace(browser) {
   await installMock(browser);
+  const serial = await browser.evaluate(() => !document.querySelector('dialog form').elements.pair);
+  // The sensor demo opens on J3. The delayed replies exercise Pro Micro R6.
+  if (await browser.evaluate(() => JSON.parse(document.querySelector('#project-data').textContent).start?.schematic === 'qwiic-tmp117')) {
+    assert.equal(await browser.evaluate(() => document.querySelector('#object-picker').value), 'component:J3');
+    await choosePage(browser, 0);
+  }
   assert.equal(await browser.evaluate(() => document.querySelector('#object-picker').value), 'component:R6');
   await startAnalysis(browser);
   assert(await browser.evaluate(() => !window.fieldSession.calls[0].settled));
@@ -151,14 +158,23 @@ async function testRace(browser) {
   await choosePage(browser, 1);
   await choosePart(browser, 'R6');
   await showReview(browser);
+  if (serial) {
+    // The current bridge runs one request at a time. Hold the old reply past
+    // the selection debounce, verify the new request queues, then release it.
+    await delay(450);
+    assert.match((await readReview(browser)).status, /等待分析 R6/);
+    assert.equal(await browser.evaluate(() => window.fieldSession.calls.length), 1);
+    await browser.evaluate(() => window.fieldSession.finishOriginal());
+  }
   const current = await until(async () => {
     const review = await readReview(browser);
     return review.replies.length === 2 && review;
-  }, 'rewired answers arrive while the original HTTP stays held');
+  }, 'answers for the new wiring');
   const requestState = await browser.evaluate(() => ({ calls: window.fieldSession.calls, held: !window.fieldSession.holdReleased }));
-  assert.equal(requestState.held, true);
-  assert.equal(requestState.calls[0].settled, false);
-  assert.equal(requestState.calls[0].aborted, true);
+  assert.equal(requestState.held, !serial);
+  assert.equal(requestState.calls[0].settled, serial);
+  assert.equal(requestState.calls[0].aborted, !serial);
+  assert.doesNotMatch(JSON.stringify(current.replies), new RegExp(heldText));
   assert.deepEqual(requestState.calls.map(call => [call.model, call.outer]), [['alpha', 'TXLED'], ['alpha', 'GND'], ['beta', 'GND']]);
   assert.deepEqual(requestState.calls[1].context, requestState.calls[2].context);
   const firstProof = requestState.calls[0].context.branchEvidence;
@@ -181,7 +197,7 @@ async function testRace(browser) {
   assert.match((await readReview(browser)).body, new RegExp(oldText));
   await click(browser, '#ask .ask-answer article:first-child details:first-of-type > summary');
 
-  await browser.evaluate(() => { window.fieldSession.finishOriginal(); });
+  if (!serial) await browser.evaluate(() => { window.fieldSession.finishOriginal(); });
   await delay(100);
   assert(await browser.evaluate(() => window.fieldSession.calls[0].settled));
   assert.deepEqual((await readReview(browser)).replies, current.replies);
@@ -304,7 +320,8 @@ async function testPublishedRecords(browser) {
     const records = pageRecords(entry, text, core.parseJlcNetlist(text), archive);
     assert.equal(project.schematics[page].id, entry.id);
     assert.deepEqual(project.schematics[page].records, JSON.parse(JSON.stringify(records)));
-    assert.equal(Boolean(project.schematics[page].pages[0].svg), Boolean(entry.art));
+    const sensorArt = entry.id === 'qwiic-tmp117' && project.start?.schematic === entry.id;
+    assert.equal(Boolean(project.schematics[page].pages[0].svg), Boolean(entry.art || sensorArt));
     await choosePage(browser, page);
     const keys = new Set(records.map(record => record.key));
     for (const key of keys) {

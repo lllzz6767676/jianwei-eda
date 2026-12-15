@@ -24,3 +24,6 @@ build/dist/schematic-reader_v1.1.1.eext
 build/dist/*.zip
 build/local-model.json
 sample/cli-converted/*_backup/
+
+# Private screenshots and follow-up notes from reviewers
+/问题记录/仅本机/

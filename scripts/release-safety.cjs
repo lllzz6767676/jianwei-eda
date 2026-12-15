@@ -37,6 +37,7 @@ function createScanner(env = process.env) {
   async function inspect(name, bytes, depth = 0) {
     const data = Buffer.isBuffer(bytes) ? bytes : Buffer.from(bytes);
     if (sensitive(Buffer.from(name)) || sensitive(data, name)) throw Error('发现疑似密钥，已中止打包。匹配内容已隐藏。');
+    if (/(?:^|[/\\])问题记录[/\\]仅本机(?:[/\\]|$)/.test(name)) throw Error('检测到仅供本机复核的反馈资料，已中止打包。');
     if (privateFile.test(name)) throw Error('检测到私密配置文件，已中止打包。');
     files++;
     if (data.subarray(0, 4).equals(Buffer.from([80, 75, 3, 4])) || /\.(?:eext|zip)$/i.test(name)) {
@@ -55,7 +56,7 @@ function createScanner(env = process.env) {
 // Inspect the exact commit and its ancestors before generating a bundle. Use one Git process
 // and keep at most one uncompressed Git object at a time.
 async function checkHistory(rev = 'HEAD', scanner = createScanner()) {
-  const git = args => execFileSync('git', args, { cwd: root, windowsHide: true, maxBuffer: 32 * 1024 * 1024 });
+  const git = args => execFileSync('git', ['-c', 'core.quotepath=false', ...args], { cwd: root, windowsHide: true, maxBuffer: 32 * 1024 * 1024 });
   const objects = git(['rev-list', '--objects', rev]).toString('utf8').trim().split('\n');
   const ids = objects.map(line => line.split(' ', 1)[0]);
   const child = spawn('git', ['cat-file', '--batch'], { cwd: root, windowsHide: true, stdio: ['pipe', 'pipe', 'ignore'] });

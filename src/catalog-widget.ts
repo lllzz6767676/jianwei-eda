@@ -148,5 +148,10 @@ export function catalogWidgets(initial: CatalogItem[] = [], onRecord?: (record: 
     }
     return { price: block, manuals };
   }
-  return { render, get: (identity: ProductIdentity) => cache.get(identity) };
+  return { render, get: (identity: ProductIdentity) => cache.get(identity),
+    async lookup(identity:ProductIdentity) {
+      const row=await cache.read(identity,true);
+      onRecord?.(row);
+      return row;
+    } };
 }

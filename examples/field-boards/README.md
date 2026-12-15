@@ -8,6 +8,8 @@
 | SparkFun TMP117 温度传感器，SEN‑15805 | [Sparkfun_TMP117_Qwiic.sch](https://github.com/sparkfun/SparkFun_High_Precision_Temperature_Sensor_TMP117_Qwiic/blob/aa763eaee71d9245e5c31daa6883f6f5c6186f16/Hardware/Sparkfun_TMP117_Qwiic.sch) | [原版](qwiic-tmp117/original.netlist.json) |
 | SparkFun PCA9615 差分 I²C 转接板，BOB‑14589 | [SparkFun_Differential_I2C_Breakout_PCA9615_Qwiic.sch](https://github.com/sparkfun/SparkFun_Differential_I2C_Breakout_PCA9615_Qwiic/blob/49600312278fdb7ca43ea27716a2875781affc55/Hardware/SparkFun_Differential_I2C_Breakout_PCA9615_Qwiic.sch) | [原版](qwiic-pca9615/original.netlist.json) |
 
+TMP117 的 `eda-sheet.svg` 由嘉立创 EDA 专业版 V4.1.128 导入同目录 EAGLE 文件后生成。`eda-sheet.json` 将图元映射到原始位号与网名，低有效中断符号按上游记法还原。构建时逐一比对 17 个电气元件与 12 条网络的引脚集合。两份文件与原图一样按 CC BY-SA 4.0 提供。
+
 ## 接线与装配复核
 
 - **Pro Micro USB‑C v20，D3 与 R6。** 原图的路径是 `VCC → D3.A → D3.C(K) → N$7 → R6.2 → R6.1 → TXLED → U3.22(PD5)`。在供电有效且 PD5 配为输出并拉低时，PD5 吸收电流，绿色 D3 点亮。需要这个发出指示时，D3 和 1 kΩ 的 R6 都应保留。如完全用不到这项指示，可以两件一起省装。若只装 D3，R6 两焊盘留空时支路开路。改接副本只把 `R6.1` 从 `TXLED` 改到 `GND`，D3 由足够的 `VCC` 电压点亮，`TXLED` 保留自己的 U3.22 端点。原图另有一条 `3.3V → R11 → LED1 → GND` 的电源灯支路。 [SparkFun 接线指南](https://learn.sparkfun.com/tutorials/qwiic-pro-micro-usb-c-atmega32u4-hookup-guide/all)

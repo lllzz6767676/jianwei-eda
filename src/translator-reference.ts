@@ -103,7 +103,7 @@ export function i2cBusFinding(ctx: AnalysisContext) {
     return side+' 侧的时钟是 '+clock.name+'（'+clock.id+'），数据是 '+data.name+'（'+data.id+'）。' +
       (peers.length ? '留空后，'+peers.join('、')+' 在这两根线上的原有接线仍保留。' : '');
   });
-  return pairs.join('') + '只留空 '+ctx.target+' 会断开它提供的跨侧通信。需要这段通信就保留它；明确放弃后可以把它列为省装候选。时钟和数据必须保持分开，无需跨接焊盘，也不要把信号线直接接到电源或地。';
+  return pairs.join('') + '只留空 '+ctx.target+' 会断开它提供的跨侧通信。需要这段通信就保留它。放弃这项功能后，还要检查两侧的上拉和其他设备能否正常工作。时钟和数据必须保持分开，无需跨接焊盘，也不要把信号线直接接到电源或地。';
 }
 
 function i2cBridgeIssues(ctx: AnalysisContext, answer: string) {

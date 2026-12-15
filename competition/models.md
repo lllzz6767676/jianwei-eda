@@ -1,14 +1,14 @@
 # 模型接入与复现
 
-**[下载 Windows 多平台配置助手](https://github.com/lllzz6767676/jianwei-eda/raw/refs/heads/main/windows/jianwei-api.zip)** · [手动配置 API 图解](../使用指南.md#手动配置-api)
+**[下载 Windows 多平台配置助手](../build/dist/v2.5.0/jianwei-api.zip)** · [手动配置 API 图解](../使用指南.md#手动配置-api)
 
 只想使用插件时，解压后双击 `双击配置API.cmd`。选密钥所属平台，填 API Key，点「连接并读取模型」。每次连接一个平台，可在见微里从同一份列表中选两个模型。自定义平台需要支持模型列表查询。下面的命令供使用源码、配置跨平台对照或复跑测试时参考。
 
 ## 配置助手的验证范围
 
-- 助手含公开版 v1.8.9 插件，首次启动安装本机依赖，不要求硅基流动账号。平台预设、接口协议和模型开发方是不同概念。
+- 助手含本版 v2.5.0 插件，首次启动安装本机依赖，不要求硅基流动账号。平台预设、接口协议和模型开发方是不同概念。
 - 19 个选项包含 15 个云服务配置、3 个本机工具和 1 个自定义入口。OpenAI 的两种协议各占一个选项。这里的数量只描述配置入口。
-- 使用模拟响应核对全部入口和六种协议的列表过滤、请求头、权限失败、账号切换和临时配对。另用本机模拟的 OpenAI 兼容接口提交两次相同的原理图问题，检查请求是否送达各自选定的模型。硅基流动另实读模型列表。以上检查不计入厂商实测成绩。
+- 使用模拟响应核对全部入口和六种协议的列表过滤、请求头、权限失败、账号切换和临时配对。另用本机模拟的 OpenAI 兼容接口提交两次相同的原理图问题，检查请求是否送达各自选定的模型。公开版 v1.8.9 曾读取硅基流动模型列表。v2.5.0 重测使用隔离环境和模拟接口，未新增付费模型实测。以上检查不计入厂商实测成绩。
 - 云端和本地服务都要成功返回可用列表。实际分析还取决于账号余额、权限、平台限流及模型能否遵循输出格式。
 
 在仓库根目录安装好依赖后，可用以下命令复跑。界面检查需要 Windows 和 Edge。命令本身只使用测试数据，不要求用户密钥。
@@ -53,13 +53,13 @@ npm run ai -- ask --provider ollama --model deepseek-r1:7b --netlist "./项目�
 
 `--select board` 读取整板，`component:R14` 或 `net:NRST` 聚焦一个器件或网络。多个图页存在同名项时可以用内部 ID。省略 `--netlist` 时使用随项目提供的 STM32 样板。命令输出 JSON，其中记录模型生成的回答和引用。
 
-在嘉立创 EDA 扩展或分享 HTML 的界面使用本机模型时，先在项目根目录启动配对服务。
+在嘉立创 EDA 扩展或分享 HTML 的界面使用本机模型时，先在项目根目录启动本机服务。
 
 ```powershell
 npm run ai -- serve --provider ollama --model deepseek-r1:7b
 ```
 
-打开见微会先出现模型选择。填入终端显示的配对码，点「读取模型」，即可选择本机 Ollama 已安装的模型。随后选「先分析整张原理图」或「点到哪个就分析哪个」。阅读时可点「更换模型或分析方式」。
+在 EDA 中启用见微，勾选「允许外部交互」。开启点读后会自动读取本机 Ollama 已安装的模型。也可以在终端按回车打开浏览器点读页，点「打开图纸」载入工程点读 HTML 或 JLCEDA 网表。选好模型与分析方式，点「开始」。阅读时可点「更换模型或分析方式」。
 
 ### 切换到云端或自建服务
 
@@ -70,13 +70,13 @@ npm run ai -- serve --provider anthropic --model "<模型 ID>"
 npm run ai -- serve --provider custom --protocol chat --base "http://127.0.0.1:8000/v1" --model "<本机服务中的模型 ID>"
 ```
 
-也可设置 `READER_PROVIDER`、`READER_MODEL`、`READER_PROTOCOL`、`READER_BASE_URL` 和 `READER_TIMEOUT_MS`。自定义地址若需要密钥，请设置 `READER_API_KEY`。改用第三方网关时，客户端不会自动把原厂密钥带到新地址。命令行密钥、配对码和原始供应商错误正文不会进入运行报告。
+也可设置 `READER_PROVIDER`、`READER_MODEL`、`READER_PROTOCOL`、`READER_BASE_URL` 和 `READER_TIMEOUT_MS`。自定义地址若需要密钥，请设置 `READER_API_KEY`。改用第三方网关时，客户端不会自动把原厂密钥带到新地址。命令行密钥、临时连接凭据和原始供应商错误正文不会进入运行报告。
 
 ### 用硅基流动国内站的同一个账号切换模型
 
-在硅基流动国内站创建 API Key，保存在启动配对服务的终端环境变量 `SILICONFLOW_API_KEY` 中。项目使用国内站 `https://api.siliconflow.cn/v1` 的 OpenAI 兼容接口。来自多个开发方的模型可走同一个平台账号，模型用量与费用在硅基流动查询。 [国内站接入](https://docs.siliconflow.cn/docs/usercases/use-siliconcloud-in-KiloCode) · [费用账单](https://docs.siliconflow.cn/docs/userguide/faqs/misc_finance)
+在硅基流动国内站创建 API Key，保存在启动本机服务的终端环境变量 `SILICONFLOW_API_KEY` 中。项目使用国内站 `https://api.siliconflow.cn/v1` 的 OpenAI 兼容接口。来自多个开发方的模型可走同一个平台账号，模型用量与费用在硅基流动查询。 [国内站接入](https://docs.siliconflow.cn/docs/usercases/use-siliconcloud-in-KiloCode) · [费用账单](https://docs.siliconflow.cn/docs/userguide/faqs/misc_finance)
 
-启动配对服务后，在界面输入本机配对码，点击「读取模型」。服务通过 `GET /v1/models?type=text&sub_type=chat` 读取该账号的对话模型，将返回的 `data[].id` 放入选择列表。提问后才会发送推理请求。也可以在 PowerShell 7 直接核对账号的模型 ID。密钥留在当前终端的环境变量中，列表命令只显示模型 ID。
+启动本机服务后，打开点读设置，等待模型列表自动加载。服务通过 `GET /v1/models?type=text&sub_type=chat` 读取该账号的对话模型，将返回的 `data[].id` 放入选择列表。提问后才会发送推理请求。也可以在 PowerShell 7 直接核对账号的模型 ID。密钥留在当前终端的环境变量中，列表命令只显示模型 ID。
 
 ```powershell
 $env:SILICONFLOW_API_KEY = Read-Host -MaskInput '硅基流动国内站 API Key'

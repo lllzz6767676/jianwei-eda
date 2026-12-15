@@ -58,11 +58,26 @@ function displaySaved(value){
   el('savedName').textContent=saved?.invalid?'记录无法读取，请清除后重新设置。':saved?saved.name+' · '+saved.base+
     (saved.deepSeekMode?' · '+modeName(saved.deepSeekMode):''):'';
 }
+let retryTimer;
 async function pair(){
-  el('paired').textContent='正在检查 EDA，请稍候…';
-  const reply=await send('pair',{pair:session.pair});
-  el('paired').textContent=reply.paired?'已自动配对。':'尚未配对。请在扩展管理器里启用见微，勾选「允许外部交互」，再点「重新配对 EDA」。也可展开下方的手动配对。';
-  el('retry').hidden=reply.paired;
+  const current = session;
+  clearTimeout(retryTimer);
+  el('retry').hidden = true;
+  el('paired').textContent = '正在连接 EDA…';
+  try {
+    const reply = await send('pair', {pair:current.pair});
+    if (session !== current) return;
+    if (reply.paired) {
+      el('paired').textContent = 'EDA 已连接。';
+      return;
+    }
+    el('paired').textContent = '等待 EDA 连接。请在扩展管理器中启用见微，勾选「允许外部交互」。助手会自动重试。';
+    retryTimer = setTimeout(pair, 15000);
+  } catch (error) {
+    if (session !== current) return;
+    el('paired').textContent = error.message;
+  }
+  el('retry').hidden = false;
 }
 let checking=false;
 const number=value=>value.toLocaleString('en-US');
@@ -103,15 +118,11 @@ async function connected(value,warning=''){
     for(const id of ['meterBreakdown','meterCounts','meterNote'])el(id).textContent='';
     void usage();
   }
-  el('manual').open=false;
-  el('pairCode').value='';
   el('models').replaceChildren(...value.models.map(id=>{
     const row=document.createElement('li');row.textContent=id;return row;
   }));
   status(warning,!!warning);
-  // Pairing can wait for an editor. The browser and manual code work meanwhile.
-  el('retry').hidden=true;
-  void pair().catch(()=>{el('retry').hidden=false;el('paired').textContent='未能自动配对，请展开手动配对。';});
+  void pair();
 }
 async function connect(reuse){
   const data=reuse?{saved}:{provider:el('provider').value,key:el('key').value,base:el('base').value,
@@ -139,18 +150,11 @@ el('forget').onclick=el('clear').onclick=()=>run(async()=>{
 el('retry').onclick=()=>run(pair);
 el('change').onclick=()=>run(async()=>{
   await send('disconnect',{pair:session.pair});session=null;
-  el('ready').hidden=true;el('setup').hidden=false;el('pairCode').value='';
-  el('models').replaceChildren();el('manual').open=false;el('copy').textContent='复制配对码';
+  clearTimeout(retryTimer);
+  el('ready').hidden=true;el('setup').hidden=false;
+  el('models').replaceChildren();
   resetSecret();
 });
-el('manual').ontoggle=()=>{
-  el('pairCode').value=el('manual').open&&session?session.pair:'';
-  el('copy').textContent='复制配对码';
-};
-el('copy').onclick=async()=>{
-  try{await navigator.clipboard.writeText(session.pair);el('copy').textContent='已复制';}
-  catch{el('pairCode').select();el('copy').textContent='按 Ctrl + C 复制';}
-};
 el('demo').onclick=()=>run(async()=>{
   const result=await send('viewer',{pair:session.pair});
   const link=document.createElement('a');link.href=result.url;link.rel='noopener noreferrer';link.target='_blank';

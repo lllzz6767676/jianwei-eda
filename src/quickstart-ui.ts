@@ -129,7 +129,6 @@ function prepareControls(form: HTMLFormElement) {
     filter();
   }).observe(primary, {childList:true});
   filter();
-  return load;
 }
 
 // Keep pairing and any fallback port in the live frame only. Exported HTML
@@ -147,13 +146,8 @@ function pairFrame(next: HTMLIFrameElement, pair: string) {
     return originalFetch(input, init);
   };
   child.document.querySelector('.top')?.remove();
-  const input = form.querySelector<HTMLInputElement>('input[name=pair]')!;
-  const label = input.closest('label')!;
-  if (label.previousElementSibling?.matches('small')) label.previousElementSibling.remove();
-  label.style.display = 'none';
-  input.value = pair;
-  input.dispatchEvent(new child.Event('input'));
-  prepareControls(form).click();
+  prepareControls(form);
+  form.dispatchEvent(new child.CustomEvent('jianwei-session', { detail: pair }));
 }
 
 async function show(html: string, pair: string, title: string, initial: boolean) {
@@ -190,6 +184,25 @@ async function busy(text: string, action: () => Promise<void>) {
   }
 }
 
+// Never load the submitted page in a frame with an active session. Only its
+// drawing data is passed to the local viewer. Old single sheets open as netlists.
+function savedProject(contents: string, filename: string): ProjectData {
+  const data = /<script type="application\/json" id="(project|board)-data">([^<]*)<\/script>/.exec(contents);
+  if (!data) throw Error('请选用见微导出的点读 HTML 或 JLCEDA 网表。');
+  try {
+    const input = JSON.parse(data[2]);
+    const project: ProjectData = data[1] === 'project' ? input : {
+      title: filename.replace(/\.html?$/i, '') + ' · 网表',
+      schematics: [{ id: 'board', name: '原理图', components: input.components, nets: input.nets,
+        pages: [{ id: 'netlist', name: '接线' }] }],
+    };
+    if (typeof project.title !== 'string' || !Array.isArray(project.schematics) || !project.schematics.length ||
+      !project.schematics.every(s => Array.isArray(s.pages) && s.pages.length &&
+        Array.isArray(s.components) && Array.isArray(s.nets))) throw Error();
+    return project;
+  } catch { throw Error('点读文件里的图纸数据不完整，请重新导出。'); }
+}
+
 void busy('正在连接本机的见微服务…', async () => {
   const session = await connect();
   const response = await fetch(session.drawingPath, { redirect: 'error' });
@@ -212,10 +225,16 @@ void busy('正在连接本机的见微服务…', async () => {
     const selected = file.files?.[0];
     file.value = '';
     if (!selected) return;
-    void busy('正在本机解析网表…', async () => {
-      if (selected.size > 32 * 1024 * 1024) throw Error('网表超过 32 MB，请按原理图分别导出。');
+    void busy('正在本机读取图纸…', async () => {
+      if (selected.size > 32 * 1024 * 1024) throw Error('文件超过 32 MB，请按原理图分别导出。');
+      const contents = await selected.text();
+      if (/\.html?$/i.test(selected.name)) {
+        const project = savedProject(contents, selected.name);
+        await display(project, project.title);
+        return;
+      }
       let project: ProjectData;
-      try { project = netlistProject(await selected.text(), selected.name); }
+      try { project = netlistProject(contents, selected.name); }
       catch { throw Error('未识别到有效接线。请从嘉立创 EDA 导出 JLCEDA 格式的 JSON 网表，再选择该文件。'); }
       await display(project, project.title + ' · 网表');
     });

@@ -54,6 +54,7 @@ async function analyze(cfg, context, question, transport = fetch, handbooks, wan
   const finish = (latest, issues, error, verified = false) => {
     const { metadata = {}, parsed = { answer: '', citations: [], groundStatus: 'unverified' } } = latest ?? {};
     const { branchJudgment, deviceCheck, ...visible } = parsed;
+    if (issues.length || error) delete visible.cardSummary;
     const branchReview = evidence && core.presentBranchReview(context,
       { evidenceId: evidence.evidenceId, status: verified ? 'verified' : 'local-review', assemblyDecision: verified ? branchJudgment?.omitPair : undefined, issues }, visible.answer);
     const shuntReview = context.shunt && { status: issues.length || error || !visible.answer ? 'local-review' : 'reviewed',
@@ -120,7 +121,7 @@ async function analyze(cfg, context, question, transport = fetch, handbooks, wan
       ...core.branchConflicts(context, parsed.answer),
     ] : [];
     const warnings = [...new Set([...coreWarnings, ...branchWarnings, ...core.translatorCheckIssues(context,parsed.deviceCheck)])];
-    if (evidence || context.shunt || devicePrompt) {
+    if (evidence || context.shunt || devicePrompt || warnings.length) {
       info.answer = parsed.answer;
       info.citations = parsed.citations;
     }
@@ -184,6 +185,7 @@ async function revision() {
   // The same electrical parser, prompt, inference adapter and release must be used for all models.
   const files = ['extension.json', 'src/circuit.ts', 'src/analysis.ts', 'src/answer-evidence.ts', 'src/explanations.ts',
     'src/calculations.ts', 'src/passive-evidence.ts', 'src/resistor-arrays.ts', 'src/component-functions.ts', 'src/card-summary.ts',
+    'src/assembly.ts', 'src/mounting.ts', 'src/wiring-review.ts', 'src/assembly-reading.ts',
     'src/translator-reference.ts', 'src/handbook.ts', 'src/package-diagram.ts', 'model/handbooks.cjs', 'model/available.cjs', 'model/providers.cjs', 'model/deepseek.cjs', 'model/cloud-models.json', 'scripts/model.cjs'];
   const digest = createHash('sha256');
   for (const file of files) digest.update(file + '\0').update((await readFile(path.join(root, file), 'utf8')).replaceAll('\r\n', '\n') + '\0');
@@ -238,10 +240,7 @@ async function main(argv = process.argv.slice(2)) {
   const core = await loadCore();
   if (command === 'serve') {
     const cfg = config(args);
-    const { server, token } = createModelBridge(core, cfg);
-    server.on('error', () => { console.error('无法启动配对服务，请检查本机 4186 端口。'); process.exitCode = 1; });
-    server.listen(4186, '127.0.0.1', () => console.log('模型服务 ' + new URL(cfg.base).host + ' · 本机配对码 ' + token + '\n打开见微，在入口读取模型并选择分析方式。Ctrl+C 关闭。'));
-    return;
+    return require('./quickstart.cjs').serveReader(core, cfg, {netlist:args.netlist});
   }
   if (!['examples', 'ask'].includes(command)) throw new Error(help);
   const index = await readCircuit(args.netlist);

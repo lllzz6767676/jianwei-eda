@@ -9,7 +9,7 @@ async function main(){
   let saved=null,mode='ok',pairs=0,requests=0,posts=0;
   const storage={read:async()=>saved,save:async s=>saved=s,clear:async()=>saved=null};
   const source=await start({port:0,storage,editor:async()=>'/test-only',
-    pair:async()=>{pairs++;return pairs>1;},
+    pair:async()=>{pairs++;return pairs!==1 && pairs!==3;},
     transport:async(url,opts)=>{
       if(opts.body){
         posts++;
@@ -69,10 +69,12 @@ async function main(){
     assert.match(await text('message'),/密钥/);
     assert.equal(saved,null);assert.equal(pairs,0);assert.equal(await visible('ready'),false);
     mode='ok';await click('connect');
-    await until(()=>visible('retry'),'显示手动配对入口');
+    await until(()=>visible('retry'),'显示重新连接入口');
     assert.match(await text('ok'),/2 个模型/);
     assert.equal(await e(()=>document.getElementById('key').value),'');
-    assert(await fits());assert.equal(await e(()=>document.getElementById('pairCode').value),'');
+    assert(await fits());
+    assert.equal(await e(()=>document.querySelector('#pairCode, #manual, #copy')), null);
+    assert.match(await text('paired'), /允许外部交互.*自动重试/);
     assert(await visible('meter'));
     await until(async()=>/尚无缓存明细/.test(await text('meterBreakdown')),'没有统计时不虚报');
     const core=await require(path.resolve(process.argv[2]||'.','scripts/model.cjs')).loadCore();
@@ -94,22 +96,22 @@ async function main(){
     assert.equal(await text('meterIn'),'13,071');assert.equal(await text('meterOut'),'768');
     assert.match(await text('meterCounts'),/助手复用 1 次/);
     assert(await fits());await shot('meter');
-    await e(()=>document.querySelector('#manual summary').click());
-    await until(()=>e(()=>document.getElementById('pairCode').value.length===32),'展开手动配对');
-    await e(()=>document.querySelector('#manual summary').click());
-    await until(()=>e(()=>!document.getElementById('pairCode').value),'折叠后清空临时配对码');
-    await click('retry');await idle();assert.match(await text('paired'),/已自动配对/);
+    assert(!await e(secret=>document.body.innerText.includes(secret),session.pair));
+    await click('retry');await idle();assert.match(await text('paired'),/EDA 已连接/);
     await click('change');await idle();assert(await visible('restore'));
-    await click('restore');await idle();await until(async()=>/已自动配对/.test(await text('paired')),'恢复后重新配对');
+    await click('restore');await idle();
+    await until(()=>visible('retry'),'恢复时 EDA 尚未就绪');
+    await until(async()=>/EDA 已连接/.test(await text('paired')),'EDA 就绪后自动重试',22000);
+    assert.equal(await visible('retry'),false);
     await click('clear');await idle();assert.equal(saved,null);
     await click('change');await idle();assert.equal(await visible('restore'),false);
     await click('toggle');await set('base','http://127.0.0.1:1234/v1');await click('connect');await idle();
-    await until(async()=>/已自动配对/.test(await text('paired')),'自建接口配对');assert(await fits());
+    await until(async()=>/EDA 已连接/.test(await text('paired')),'自建接口连接');assert(await fits());
     assert(!await visible('meter'));assert.equal(posts,1);
-    assert.equal(requests,4);assert.equal(pairs,4);
+    assert.equal(requests,4);assert.equal(pairs,5);
     assert.deepEqual(b.errors,[]);
     assert.deepEqual(b.loading.filter(url=>!url.startsWith('http://127.0.0.1:')),[]);
-    console.log('已检查 19 个入口、390 px、自定义接口、密钥切换清空、失败重试、自动与手动配对、恢复与清除。模拟列表 4 次，2 次点读只用 1 次模拟生成，输入命中率 16.6%。');
+    console.log('已检查 19 个入口、390 px、自定义接口、密钥切换清空、失败重试、自动连接、恢复与清除。模拟列表 4 次，2 次点读只用 1 次模拟生成，输入命中率 16.6%。');
   }finally{await b.close();await source.close();}
 }
 main().catch(e=>{console.error(String(e.stack).replace(/#[a-f0-9]{48}/g,'#hidden').slice(0,500));process.exitCode=1;});

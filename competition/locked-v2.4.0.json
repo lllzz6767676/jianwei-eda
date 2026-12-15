@@ -1,0 +1,233 @@
+{
+  "sourceCommit": "10b2f5f98577447bb18ae1ec94200c4211a1e7b0",
+  "checks": [
+    {
+      "source": "https://github.com/adafruit/Adafruit-INA228-PCB/blob/61b0d990f8e5f2e6df1ee5d270c501d17f53242d/Adafruit%20INA228%20I2C%20Power%20Monitor.sch",
+      "name": "Adafruit INA228 I2C Power Monitor.sch",
+      "sha256": "6c7b2fc20bd76c625ed2baba31768c375dedf84773201805be8ce34e1984ffc2",
+      "components": 14,
+      "protect": [
+        "IC1",
+        "R1",
+        "R6",
+        "X1"
+      ],
+      "evidence": "R1 跨 IC1 的 VIN+ 和 VIN−，R6 同时给通信线和地址提供偏置。",
+      "expected": [
+        "D1+R7"
+      ],
+      "matched": [
+        "D1+R7"
+      ],
+      "extra": [],
+      "forbidden": [],
+      "selected": [],
+      "unrelatedCalc": [],
+      "response": {
+        "subject": "R1",
+        "feature": "电流采样电阻",
+        "detected": "R1 的装配用途",
+        "beginner": "R1 把 VIN- 这条线连到VIN+ 这条线。少焊 R1，经过这颗电阻的路就断了。先核对 VIN- 和 VIN+ 之间是否还需要经过这颗电阻的电流。",
+        "engineer": "R1（HoLLR2512-2W-15mR-1%） 串接 VIN- 与 VIN+。留空会断开这条路。以两个引脚的实际压差 ΔV 和非零阻值 R 复核电流，I = ΔV / R。",
+        "basicMatch": false,
+        "engineeringMatch": false
+      }
+    },
+    {
+      "source": "https://github.com/adafruit/Adafruit-INA260-PCB/blob/6fbc2f2fd8afe26760e791ae2f3d00977a3f1d6b/Adafruit%20INA260.sch",
+      "name": "Adafruit INA260.sch",
+      "sha256": "49f15dcbe09648500a4bcb3fab4da1d2b9463162a39f248d0b4e47c885cc5d34",
+      "components": 13,
+      "protect": [
+        "IC1",
+        "R3",
+        "R4",
+        "X1"
+      ],
+      "evidence": "R1、R2 分别从 VCC 接到 SDA 和 SCL。R3、R4 是地址脚到地的通路。",
+      "expected": [
+        "R1",
+        "R2"
+      ],
+      "matched": [
+        "R1",
+        "R2"
+      ],
+      "extra": [],
+      "forbidden": [],
+      "selected": [],
+      "unrelatedCalc": [],
+      "response": {
+        "subject": "IC1",
+        "feature": "电流与功率检测",
+        "detected": "IC1 的装配用途",
+        "beginner": "IC1 的 7 脚与接口 JP2 的 5 脚 直接相连。留空后，IC1 不再接入 ALERT。还需确认这个脚在 INA260 上负责输入、输出还是供电，才能判断JP2 的哪项功能会受影响。",
+        "engineer": "IC1 的 7 脚与接口 JP2 的 5 脚 直接相连。留空后，IC1 不再接入 ALERT。还需确认这个脚在 INA260 上负责输入、输出还是供电，才能判断JP2 的哪项功能会受影响。",
+        "basicMatch": false,
+        "engineeringMatch": false
+      }
+    },
+    {
+      "source": "https://github.com/adafruit/Adafruit-INA3221-Breakout-PCB/blob/8512a5309b714b62bf669fd1b85787a5ef051a16/Adafruit%20INA3221%20Breakout.sch",
+      "name": "Adafruit INA3221 Breakout.sch",
+      "sha256": "5b220f3ca45d2bb55e6aaf0f95c9727e584ac0a76c8f5a3abf316d820a4c6cfa",
+      "components": 17,
+      "protect": [
+        "R5",
+        "R1",
+        "R2",
+        "R3",
+        "R6",
+        "IC1",
+        "J1",
+        "J2",
+        "J3"
+      ],
+      "evidence": "R5、R1、R2 依次跨第 1、2、3 通道输入。R6 同时服务通信、灯和地址。",
+      "expected": [],
+      "matched": [],
+      "extra": [],
+      "forbidden": [],
+      "selected": [],
+      "unrelatedCalc": [],
+      "response": {
+        "subject": "R5",
+        "feature": "电流采样电阻",
+        "detected": "R5 的装配用途",
+        "beginner": "R5 把 VIN-1 这条线连到VIN+1 这条线。少焊 R5，经过这颗电阻的路就断了。先核对 VIN-1 和 VIN+1 之间是否还需要经过这颗电阻的电流。",
+        "engineer": "R5（0.05ohm） 串接 VIN-1 与 VIN+1。留空会断开这条路。以两个引脚的实际压差 ΔV 和非零阻值 R 复核电流，I = ΔV / R。",
+        "basicMatch": false,
+        "engineeringMatch": false
+      }
+    },
+    {
+      "source": "https://github.com/adafruit/Adafruit-Power-Relay-FeatherWing-PCB/blob/f975014d53db224ea030fcb11ea0412fb34c8d45/Adafruit%20PowerRelay%20Wing.sch",
+      "name": "Adafruit PowerRelay Wing.sch",
+      "sha256": "09b93a20af89497d8d20015264ca3ff73094b6012c126ed7e25ccb8db58b499a",
+      "components": 23,
+      "protect": [
+        "U$1",
+        "Q1",
+        "D1",
+        "R1",
+        "R2"
+      ],
+      "evidence": "Q1 集电极和线圈、D1 同网。指示灯另有焊桥，不能连线圈控制一起裁掉。",
+      "expected": [],
+      "matched": [],
+      "extra": [],
+      "forbidden": [],
+      "selected": [],
+      "unrelatedCalc": [],
+      "response": {
+        "subject": "Q1",
+        "feature": "继电器驱动",
+        "detected": "N$4 的受控下拉",
+        "beginner": "有电流送进这颗三极管的控制脚时，它会把N$4 这条线的电压拉低。要保留这种控制方式就装。留空后，这颗管子就不能再把这里拉低。",
+        "engineer": "基极 Q1.1 (B) 接 N$22，发射极 Q1.2 (E) 接 GND，集电极 Q1.3 (C) 接 N$4。导通时集电极可经发射极向地放电，留空后仍需核对该网上其余支路。",
+        "basicMatch": false,
+        "engineeringMatch": false
+      }
+    },
+    {
+      "source": "https://github.com/sparkfun/Qwiic_Joystick/blob/872ce30c7db70375220e67d78398a19f7c60b9ab/Hardware/Qwiic%20Joystick_Eagle/Qwiic%20Joystick.sch",
+      "name": "Hardware/Qwiic Joystick_Eagle/Qwiic Joystick.sch",
+      "sha256": "208c3e6add22aab057ddc77aca1a3d92ee5d8c8e084aea271a7f68ec340ff965",
+      "components": 13,
+      "protect": [
+        "S1",
+        "U2",
+        "R8",
+        "J6"
+      ],
+      "evidence": "J6 为烧录接口，U2 的 PB0、PB2 共用通信和编程线。R6 只接电源和 D1。",
+      "expected": [
+        "D1+R6"
+      ],
+      "matched": [
+        "D1+R6"
+      ],
+      "extra": [],
+      "forbidden": [],
+      "selected": [],
+      "unrelatedCalc": [],
+      "response": {
+        "subject": "S1",
+        "feature": "摇杆",
+        "detected": "S1 的装配用途",
+        "beginner": "S1 的 H2 脚与U2 的 3 脚（PB4） 直接相连。留空后，S1 不再接入 HORIZONTAL。还需确认这个脚在 JOYSTICK_THUMB 上负责输入、输出还是供电，才能判断U2 的哪项功能会受影响。",
+        "engineer": "S1 的 H2 脚与U2 的 3 脚（PB4） 直接相连。留空后，S1 不再接入 HORIZONTAL。还需确认这个脚在 JOYSTICK_THUMB 上负责输入、输出还是供电，才能判断U2 的哪项功能会受影响。",
+        "basicMatch": false,
+        "engineeringMatch": false
+      }
+    },
+    {
+      "source": "https://github.com/sparkfun/Qwiic_Proximity_Sensor/blob/af01991774b84238a18030e7f02f67c530ec456c/Hardware/Qwiic%20Proximity%20Sensor%20-%20VCNL4040.sch",
+      "name": "Hardware/Qwiic Proximity Sensor - VCNL4040.sch",
+      "sha256": "60b745cf4decafb6cf0bd4e8c1a22d5e97432769f42d3311d27dc9a86e5aaaf9",
+      "components": 14,
+      "protect": [
+        "U2",
+        "J2",
+        "R1"
+      ],
+      "evidence": "两只接口逐脚并联，U2 同时提供 SDA、SCL、VDD、GND。保留 J2 时可以评估 J4。",
+      "expected": [
+        "J4",
+        "D1+R3"
+      ],
+      "matched": [
+        "J4",
+        "D1+R3"
+      ],
+      "extra": [
+        "R4",
+        "R5"
+      ],
+      "forbidden": [],
+      "selected": [],
+      "unrelatedCalc": [],
+      "response": {
+        "subject": "U2",
+        "feature": "接近传感器",
+        "detected": "U2 的 I²C 通信",
+        "beginner": "芯片通过 SDA 传数据，靠 SCL 确定读写节拍。去掉它就失去了这颗芯片的功能，其他设备是否受影响还要看各自的接线。",
+        "engineer": "SDA　U2.7 (SDA) ↔ R4.1 ↔ J2.3。SCL　U2.8 (SCL) ↔ R5.1 ↔ J2.4。GND　U2.1 (GND) ↔ J2.1 ↔ J3.1 (GND)。不装将失去该芯片参与的总线功能。检查芯片用途、地址设定、上拉和其他总线设备。",
+        "basicMatch": false,
+        "engineeringMatch": false
+      }
+    },
+    {
+      "source": "https://github.com/sparkfun/Qwiic_Scale/blob/ab136d756a781f9ff104c225318d1604af385aac/Hardware/Qwiic_Scale.sch",
+      "name": "Hardware/Qwiic_Scale.sch",
+      "sha256": "cf0af9cd355648e56298580aaa822646dfd0b38716a44f55ebf5ee45292bf7a4",
+      "components": 21,
+      "protect": [
+        "U1",
+        "R9",
+        "R10",
+        "J7"
+      ],
+      "evidence": "R9、R10 串入差分输入。J7 为传感器接口。R1 与 D1 为电源指示支路。",
+      "expected": [
+        "D1+R1"
+      ],
+      "matched": [
+        "D1+R1"
+      ],
+      "extra": [],
+      "forbidden": [],
+      "selected": [],
+      "unrelatedCalc": [],
+      "response": {
+        "subject": "U1",
+        "feature": "称重",
+        "detected": "U1 的装配用途",
+        "beginner": "U1 的 6 脚与C10 的 1 脚 直接相连。留空后，U1 不再接入 N$11。还需确认这个脚在 NAU7802 上负责输入、输出还是供电，才能判断C10 的哪项功能会受影响。",
+        "engineer": "U1 的 6 脚与C10 的 1 脚 直接相连。留空后，U1 不再接入 N$11。还需确认这个脚在 NAU7802 上负责输入、输出还是供电，才能判断C10 的哪项功能会受影响。",
+        "basicMatch": false,
+        "engineeringMatch": false
+      }
+    }
+  ]
+}

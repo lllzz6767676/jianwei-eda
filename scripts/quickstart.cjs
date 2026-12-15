@@ -3,7 +3,6 @@ const fs = require('node:fs/promises');
 const path = require('node:path');
 const readline = require('node:readline');
 const { parseArgs } = require('node:util');
-const { loadCore, modelCatalog, createModelBridge } = require('./model.cjs');
 const { config } = require('../model/providers.cjs');
 const { createViewer } = require('./quickstart-viewer.cjs');
 const { createPageReader } = require('./quickstart-pages.cjs');
@@ -70,17 +69,21 @@ async function loadDrawing(core, netlist) {
   return core.projectHtml(template,project);
 }
 function openBrowser(url) {
-  const child = spawn('rundll32.exe',['url.dll,FileProtocolHandler',url],{windowsHide:true,stdio:'ignore'});
-  child.on('error', () => console.error('系统浏览器未能打开，请检查 Windows 默认浏览器，再在此窗口按回车。'));
+  const [program, ...args] = process.platform === 'win32' ? ['rundll32.exe','url.dll,FileProtocolHandler',url]
+    : [process.platform === 'darwin' ? 'open' : 'xdg-open', url];
+  const child = spawn(program,args,{windowsHide:true,stdio:'ignore'});
+  child.on('error', () => console.error('系统浏览器未能打开，请检查默认浏览器，再在此窗口按回车。'));
   child.unref();
 }
 function runningEditor() {
+  if (process.platform !== 'win32') return;
   const script = "[Console]::OutputEncoding=[Text.Encoding]::UTF8; Get-Process -Name lceda-pro -ErrorAction SilentlyContinue | Where-Object Path | Select-Object -First 1 -ExpandProperty Path";
   return new Promise(resolve => execFile('powershell.exe',['-NoProfile','-NonInteractive','-Command',script],
     {windowsHide:true,timeout:5000,encoding:'utf8'}, (_error,stdout) => resolve(stdout.trim() || undefined)));
 }
 
 async function main(argv = process.argv.slice(2)) {
+  const { loadCore, modelCatalog } = require('./model.cjs');
   const {values} = parseArgs({args:argv, options:{netlist:{type:'string'},eda:{type:'string'},'check-only':{type:'boolean'}}});
   const env = {SILICONFLOW_API_KEY:process.env.SILICONFLOW_API_KEY};
   delete process.env.SILICONFLOW_API_KEY;
@@ -90,19 +93,29 @@ async function main(argv = process.argv.slice(2)) {
   const choices = values['check-only'] ? await catalog.list() : undefined;
   if (choices && (!choices.defaultModel || !choices.models.length)) throw Error('当前密钥没有可用的对话模型。');
   const core = await loadCore();
-  const executable = () => values.eda || runningEditor();
-  const viewer = createViewer(await loadDrawing(core, values.netlist), createPageReader(executable, edaCommand));
-  if (values['check-only']) { console.log('已读取 '+choices.models.length+' 个可用模型，点读页面已就绪。'); return; }
-  const {server, token} = createModelBridge(core,cfg,catalog,viewer.handle);
-  const port = await startServer(server);
+  if (values['check-only']) {
+    createViewer(await loadDrawing(core, values.netlist));
+    console.log('已读取 '+choices.models.length+' 个可用模型，点读页面已就绪。');
+    return;
+  }
+  await serveReader(core, cfg, {catalog, eda:values.eda, netlist:values.netlist, launchViewer:true});
+}
+
+async function serveReader(core, cfg, {catalog, eda, netlist, launchViewer = false} = {}) {
+  const executable = () => eda || process.env.READER_EDA || runningEditor();
+  const viewer = createViewer(await loadDrawing(core, netlist), createPageReader(executable, edaCommand));
+  const {server, token} = require('./model.cjs').createModelBridge(core,cfg,catalog,viewer.handle);
+  let port;
+  try { port = launchViewer ? await startServer(server) : await listen(server, 4186); }
+  catch { throw Error('无法启动见微服务，请检查本机 4186 端口。'); }
   const launch = () => openBrowser(viewer.entry(port));
-  launch();
-  console.log('浏览器已自动配对。选择模型和分析方式，再点「开始」。按回车重新打开，Ctrl+C 结束本次服务。');
+  if (launchViewer) launch();
+  console.log('模型服务 ' + new URL(cfg.base).host + ' 已启动。按回车打开浏览器点读，Ctrl+C 结束服务。');
   if (process.stdin.isTTY) readline.createInterface({input:process.stdin}).on('line',launch);
   if (port !== 4186) {
     console.log('4186 端口已有服务；本次浏览器使用独立端口。若要给 EDA 换用本次密钥，关闭旧问答服务后重启本命令。');
   } else {
-    console.log('在 EDA 首次使用时，导入此扩展并勾选「允许外部交互」：\n'+path.join(root,'build/dist/schematic-reader_v'+manifest.version+'.eext'));
+    console.log('首次使用时，请导入下方扩展并勾选「允许外部交互」。\n'+path.join(root,'build/dist/schematic-reader_v'+manifest.version+'.eext'));
     let busy = false, warned = false;
     const check = async () => {
       if (busy) return; busy = true;
@@ -110,15 +123,15 @@ async function main(argv = process.argv.slice(2)) {
         const exe = await executable();
         if (exe && await pairEda(exe, token)) {
           clearInterval(timer);
-          console.log('EDA 已自动配对。打开原理图，从「高级 → 见微 · 原理图点读 → 开启点读」进入；已开的点读窗口请重开。');
+          console.log('EDA 已连接。打开原理图，从「高级 → 见微 · 原理图点读 → 开启点读」进入。');
           return;
         }
         if (exe && !warned) {
-          console.log('EDA 尚未配对。请检查见微扩展是否启用并允许外部交互，稍后会自动重试。');
+          console.log('等待 EDA 连接。请检查见微扩展是否启用并允许外部交互，稍后会自动重试。');
           warned = true;
         }
       } catch {
-        if (!warned) console.log('EDA 自动配对未成功。请检查客户端和扩展权限，稍后会自动重试。');
+        if (!warned) console.log('EDA 连接未成功。请检查客户端和扩展权限，稍后会自动重试。');
         warned = true;
       }
       finally { busy = false; }
@@ -127,4 +140,4 @@ async function main(argv = process.argv.slice(2)) {
   }
 }
 if (require.main === module) main().catch(error => { console.error(error.message);process.exitCode=1; });
-module.exports = { edaCommand, pairEda, startServer, loadDrawing, openBrowser, runningEditor };
+module.exports = { edaCommand, pairEda, startServer, serveReader, loadDrawing, openBrowser, runningEditor };

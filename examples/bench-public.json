@@ -1,0 +1,19 @@
+{
+  "current": {
+    "source": "https://www.defproc.co.uk/tutorial/how-to-reduce-arduino-uno-power-usage-by-95/",
+    "scope": "DefProc 表 4，Arduino Uno，DC 圆孔输入，Blink，断开常亮电源灯 ON。未披露样本数和实物版次。",
+    "supplyV": 12,
+    "rows": [
+      { "blink": "L 熄灭", "originalMA": 53, "modifiedMA": 46 },
+      { "blink": "L 点亮", "originalMA": 55, "modifiedMA": 48 }
+    ]
+  },
+  "expense": {
+    "source": "https://wiki.lckfb.com/zh-hans/fdb/cost.html",
+    "scope": "立创开发板天空星·筑基学习板，首批的 PCB、SMT 加工、商城现货元件三项小计。只录入原版，仅限这三项。",
+    "units": 1000,
+    "pcbCNY": "9554.54",
+    "assemblyCNY": "39460.53",
+    "stockCNY": "76775.56"
+  }
+}

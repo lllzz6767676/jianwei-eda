@@ -17,6 +17,8 @@ export interface Quote {
   source: string;
   url?: string;
   tiers: QuoteTier[];
+  minimum?: number;
+  increment?: number;
 }
 
 export interface OnlineQuote {
@@ -137,10 +139,12 @@ function quoteFromStorage(value: unknown): Quote | undefined {
     tiers.push(tier);
   }
   if (!tiers.length || new Set(tiers.map((tier) => tier.quantity)).size !== tiers.length) return undefined;
-  return { code, model, quotedAt, source, url: itemUrl(entry.url), tiers: tiers.sort((a, b) => a.quantity - b.quantity) };
+  if ([entry.minimum,entry.increment].some(n=>n!==undefined && (!Number.isSafeInteger(n)||n<1))) return;
+  return { code, model, quotedAt, source, url: itemUrl(entry.url), tiers: tiers.sort((a, b) => a.quantity - b.quantity),
+    ...(entry.minimum?{minimum:entry.minimum}:{}),...(entry.increment?{increment:entry.increment}:{}) };
 }
 
-function tabularRows(text: string, delimiter: string): string[][] {
+export function tabularRows(text: string, delimiter: string, strict = false): string[][] {
   const records: string[][] = [];
   let record: string[] = [];
   let field = '';
@@ -153,8 +157,12 @@ function tabularRows(text: string, delimiter: string): string[][] {
         field += '"';
         index += 1;
       } else if (inQuote || !field.length) {
+        if (strict && inQuote && index+1<text.length && ![delimiter,'\n','\r'].includes(text[index+1])) {
+          throw new Error('BOM 引号后有多余字符，请从原表重新导出。');
+        }
         inQuote = !inQuote;
       } else {
+        if (strict) throw new Error('BOM 引号位置有误，请从原表重新导出。');
         field += character;
       }
     } else if (inQuote) {
@@ -173,7 +181,7 @@ function tabularRows(text: string, delimiter: string): string[][] {
     }
   }
 
-  if (inQuote) throw new Error('报价单里存在未闭合的引号。');
+  if (inQuote) throw new Error(strict ? 'BOM 里存在未闭合的引号。' : '报价单里存在未闭合的引号。');
   record.push(field);
   records.push(record);
   return records;
@@ -184,6 +192,8 @@ const columns = {
   model: ['商品型号', '匹配型号', '商城型号', '制造商型号', '制造商料号', '厂家型号', '厂家料号', 'Manufacturer Part', '型号', 'MPN'],
   tier: ['阶梯数量', '数量档', '起订量', '起购数量', '最小起订量', 'MOQ'],
   order: ['购买数量', '报价数量', '数量'],
+  minimum: ['起购数量','最小起订量','最少购买量','MOQ','起订量'],
+  increment: ['购买倍数','订购倍数','起购倍数','包装倍数','采购步长'],
   price: ['人民币单价', '商品单价', '商品单价(元)', '含税单价', '单价(含税)', '单价(元)', '单价(人民币)', '价格(元)', '报价单价', '单价'],
   currency: ['币种', '货币', 'Currency'],
   url: ['商品链接', '商品网址', '商品详情链接'],
@@ -206,11 +216,13 @@ function sheetHeader(records: string[][]) {
   for (const [row, record] of records.entries()) {
     const code = columnIndex(record, columns.code);
     const model = columnIndex(record, columns.model);
-    const tier = columnIndex(record, columns.tier);
     const order = columnIndex(record, columns.order);
+    // A separate MOQ does not turn a one-off purchase price into an open tier.
+    const tier = columnIndex(record, order>=0?['阶梯数量','数量档']:columns.tier);
     const price = columnIndex(record, columns.price);
     if (code >= 0 && model >= 0 && price >= 0 && (tier >= 0 || order >= 0)) {
-      return { row, code, model, tier, order, price, currency: columnIndex(record, columns.currency), url: columnIndex(record, columns.url) };
+      return { row, code, model, tier, order, price, minimum: columnIndex(record,columns.minimum),
+        increment:columnIndex(record,columns.increment), currency: columnIndex(record, columns.currency), url: columnIndex(record, columns.url) };
     }
   }
   return undefined;
@@ -256,12 +268,22 @@ export function parseQuoteSheet(text: string, metadata: ImportMetadata): Quote[]
       throw new Error(`报价单第 ${index + 1} 行缺少有效的商品编号、型号、数量或人民币单价。`);
     }
 
+    const readCount=(i:number)=>{
+      if(i<0||!clean(row[i]))return undefined;
+      const n=parseTier(row[i],'1','tier')?.quantity;
+      if(!n)throw new Error('报价单第 '+(index+1)+' 行起购数量或购买倍数无效。');
+      return n;
+    };
+    const minimum=header.minimum===header.tier ? undefined : readCount(header.minimum);
+    const increment=readCount(header.increment);
     const quote = quotes.get(code);
     if (!quote) {
-      quotes.set(code, { code, model, quotedAt, source, url, tiers: [tier] });
+      quotes.set(code, { code, model, quotedAt, source, url, tiers: [tier],
+        ...(minimum?{minimum}:{}),...(increment?{increment}:{}) });
       continue;
     }
-    if (productModel(quote.model) !== productModel(model) || (quote.url && url && quote.url !== url)) {
+    if (productModel(quote.model) !== productModel(model) || (quote.url && url && quote.url !== url) ||
+        (minimum && quote.minimum && minimum!==quote.minimum) || (increment && quote.increment && increment!==quote.increment)) {
       throw new Error(`报价单第 ${index + 1} 行的 ${code} 型号或商品链接与同一料号之前的记录冲突。`);
     }
     const existingTier = quote.tiers.find((item) => item.quantity === tier.quantity);
@@ -270,6 +292,8 @@ export function parseQuoteSheet(text: string, metadata: ImportMetadata): Quote[]
     }
     if (!existingTier) quote.tiers.push(tier);
     quote.url ||= url;
+    if(minimum)quote.minimum=minimum;
+    if(increment)quote.increment=increment;
   }
   if (!quotes.size) throw new Error('报价单没有可导入的商品行。');
   return [...quotes.values()].map((quote) => ({ ...quote, tiers: quote.tiers.sort((a, b) => a.quantity - b.quantity) }));
@@ -304,6 +328,11 @@ export class PriceBook {
 
   async importSheet(text: string, metadata: ImportMetadata): Promise<number> {
     return this.save(parseQuoteSheet(text, metadata));
+  }
+
+  async forCodes(codes:Set<string>):Promise<Quote[]> {
+    await this.initialize();
+    return [...this.cache.values()].filter(q=>codes.has(q.code));
   }
 
   private save(quotes: Quote[]): Promise<number> {

@@ -1,0 +1,630 @@
+{
+  "release": "2.4.0",
+  "packageSha256": "1c2499d2c5d643b4abf63d6a47a9030458f2ac80cecbbe1000607047448f3513",
+  "entrySha256": "ae57dcf719bb4b8f78ee0b3f14552289f8cd56a7acfb293a18933aea20733ecc",
+  "appVersion": "4.1.128",
+  "mode": "HALF_OFFLINE",
+  "sourcePath": "upstream/Hardware/ProPrj_stm32_2025-12-13.epro",
+  "sourceSha256": "66e823abdfdf5571b7648eb047586b3c74efeb98731ec41bb0ddaccf7c3a834e",
+  "page": "P1",
+  "scope": "官方本地导入与真实原理图 SDK。正式包点读处理器使用宿主返回的真实器件，监听注册、选择派发、消息、对话框选择、保存目的地和偏好由隔离测试提供。",
+  "steps": {
+    "nativeRead": {
+      "componentCount": 36,
+      "r14Pin2": "PC13",
+      "netlistComponentCount": 36
+    },
+    "nativeSelection": {
+      "ref": "R14",
+      "applied": true,
+      "verified": true,
+      "objectCount": 1,
+      "idCount": 1,
+      "byObject": true,
+      "byId": true,
+      "attempt": 0
+    },
+    "inspect": {
+      "phase": "inspect",
+      "handlers": [
+        "activate",
+        "closeReader",
+        "exportProjectHtml",
+        "openReader"
+      ],
+      "selected": [
+        {
+          "ref": "R14",
+          "title": "R14 1kΩ",
+          "topology": "gpio-source",
+          "componentCount": 36,
+          "netCount": 51,
+          "endpoints": [
+            "R14 · 1 → $1N1788",
+            "R14 · 2 → PC13"
+          ],
+          "selectedPins": {
+            "resistorOuter": {
+              "componentId": "gge12",
+              "pin": "2",
+              "label": "R14.2",
+              "name": "2"
+            },
+            "resistorJunction": {
+              "componentId": "gge12",
+              "pin": "1",
+              "label": "R14.1",
+              "name": "1"
+            },
+            "anode": {
+              "componentId": "gge13",
+              "pin": "2",
+              "label": "LED1.2",
+              "name": "A"
+            },
+            "cathode": {
+              "componentId": "gge13",
+              "pin": "1",
+              "label": "LED1.1",
+              "name": "K"
+            }
+          }
+        },
+        {
+          "ref": "R12",
+          "title": "R12 1kΩ",
+          "topology": null,
+          "componentCount": 36,
+          "netCount": 51,
+          "endpoints": [
+            "R12 · 1 → +5V",
+            "R12 · 2 → $1N1175"
+          ],
+          "selectedPins": null
+        },
+        {
+          "ref": "R9",
+          "title": "R9 5.1kΩ",
+          "topology": null,
+          "componentCount": 36,
+          "netCount": 51,
+          "endpoints": [
+            "R9 · 2 → GND",
+            "R9 · 1 → $1N481"
+          ],
+          "selectedPins": null
+        },
+        {
+          "ref": "R13",
+          "title": "R13 1kΩ",
+          "topology": "supply",
+          "componentCount": 36,
+          "netCount": 51,
+          "endpoints": [
+            "R13 · 1 → $1N1790",
+            "R13 · 2 → 3V3"
+          ],
+          "selectedPins": {
+            "resistorOuter": {
+              "componentId": "gge11",
+              "pin": "2",
+              "label": "R13.2",
+              "name": "2"
+            },
+            "resistorJunction": {
+              "componentId": "gge11",
+              "pin": "1",
+              "label": "R13.1",
+              "name": "1"
+            },
+            "anode": {
+              "componentId": "gge14",
+              "pin": "2",
+              "label": "LED2.2",
+              "name": "A"
+            },
+            "cathode": {
+              "componentId": "gge14",
+              "pin": "1",
+              "label": "LED2.1",
+              "name": "K"
+            }
+          }
+        },
+        {
+          "ref": "C6",
+          "title": "C6 100nF",
+          "topology": null,
+          "componentCount": 36,
+          "netCount": 51,
+          "endpoints": [
+            "C6 · 1 → GND",
+            "C6 · 2 → 3V3"
+          ],
+          "selectedPins": null
+        }
+      ],
+      "nativeDocumentReady": true,
+      "extensionNetworkRequests": 0,
+      "frames": [
+        {
+          "url": "/iframe/index.html",
+          "width": 390,
+          "height": 620,
+          "id": "reader-panel"
+        },
+        {
+          "url": "/iframe/index.html",
+          "width": 390,
+          "height": 620,
+          "id": "reader-panel"
+        },
+        {
+          "url": "/iframe/index.html",
+          "width": 390,
+          "height": 620,
+          "id": "reader-panel"
+        },
+        {
+          "url": "/iframe/index.html",
+          "width": 390,
+          "height": 620,
+          "id": "reader-panel"
+        },
+        {
+          "url": "/iframe/index.html",
+          "width": 390,
+          "height": 620,
+          "id": "reader-panel"
+        }
+      ],
+      "messages": []
+    },
+    "export-original": {
+      "phase": "export-original",
+      "handlers": [
+        "activate",
+        "closeReader",
+        "exportProjectHtml",
+        "openReader"
+      ],
+      "selected": [],
+      "nativeDocumentReady": true,
+      "extensionNetworkRequests": 0,
+      "frames": [],
+      "messages": []
+    },
+    "rewire": {
+      "phase": "rewire",
+      "handlers": [
+        "activate",
+        "closeReader",
+        "exportProjectHtml",
+        "openReader"
+      ],
+      "selected": [
+        {
+          "ref": "R14",
+          "title": "R14 1kΩ",
+          "topology": "gpio-source",
+          "componentCount": 36,
+          "netCount": 51,
+          "endpoints": [
+            "R14 · 1 → $1N1788",
+            "R14 · 2 → PC13"
+          ],
+          "selectedPins": {
+            "resistorOuter": {
+              "componentId": "gge12",
+              "pin": "2",
+              "label": "R14.2",
+              "name": "2"
+            },
+            "resistorJunction": {
+              "componentId": "gge12",
+              "pin": "1",
+              "label": "R14.1",
+              "name": "1"
+            },
+            "anode": {
+              "componentId": "gge13",
+              "pin": "2",
+              "label": "LED1.2",
+              "name": "A"
+            },
+            "cathode": {
+              "componentId": "gge13",
+              "pin": "1",
+              "label": "LED1.1",
+              "name": "K"
+            }
+          }
+        },
+        {
+          "ref": "R14",
+          "title": "R14 1kΩ",
+          "topology": "supply",
+          "componentCount": 36,
+          "netCount": 51,
+          "endpoints": [
+            "R14 · 2 → 3V3",
+            "R14 · 1 → $1N1788"
+          ],
+          "selectedPins": {
+            "resistorOuter": {
+              "componentId": "gge12",
+              "pin": "2",
+              "label": "R14.2",
+              "name": "2"
+            },
+            "resistorJunction": {
+              "componentId": "gge12",
+              "pin": "1",
+              "label": "R14.1",
+              "name": "1"
+            },
+            "anode": {
+              "componentId": "gge13",
+              "pin": "2",
+              "label": "LED1.2",
+              "name": "A"
+            },
+            "cathode": {
+              "componentId": "gge13",
+              "pin": "1",
+              "label": "LED1.1",
+              "name": "K"
+            }
+          }
+        }
+      ],
+      "nativeDocumentReady": true,
+      "extensionNetworkRequests": 0,
+      "frames": [
+        {
+          "url": "/iframe/index.html",
+          "width": 390,
+          "height": 620,
+          "id": "reader-panel"
+        },
+        {
+          "url": "/iframe/index.html",
+          "width": 390,
+          "height": 620,
+          "id": "reader-panel"
+        }
+      ],
+      "messages": [],
+      "staleDecision": "原理图或装配选择已变化，请重新扫描后再继续。",
+      "rewire": {
+        "performed": true,
+        "from": "PC13",
+        "to": "3V3",
+        "otherPinUnchanged": true
+      }
+    },
+    "delete": {
+      "phase": "delete",
+      "handlers": [
+        "activate",
+        "closeReader",
+        "exportProjectHtml",
+        "openReader"
+      ],
+      "selected": [
+        {
+          "ref": "R14",
+          "title": "R14 1kΩ",
+          "topology": "supply",
+          "componentCount": 36,
+          "netCount": 51,
+          "endpoints": [
+            "R14 · 2 → 3V3",
+            "R14 · 1 → $1N1788"
+          ],
+          "selectedPins": {
+            "resistorOuter": {
+              "componentId": "gge12",
+              "pin": "2",
+              "label": "R14.2",
+              "name": "2"
+            },
+            "resistorJunction": {
+              "componentId": "gge12",
+              "pin": "1",
+              "label": "R14.1",
+              "name": "1"
+            },
+            "anode": {
+              "componentId": "gge13",
+              "pin": "2",
+              "label": "LED1.2",
+              "name": "A"
+            },
+            "cathode": {
+              "componentId": "gge13",
+              "pin": "1",
+              "label": "LED1.1",
+              "name": "K"
+            }
+          }
+        }
+      ],
+      "nativeDocumentReady": true,
+      "extensionNetworkRequests": 0,
+      "frames": [
+        {
+          "url": "/iframe/index.html",
+          "width": 390,
+          "height": 620,
+          "id": "reader-panel"
+        }
+      ],
+      "messages": [],
+      "restored": {
+        "notice": "已恢复 R14。已核对器件、接线和图元位置。",
+        "components": 36,
+        "pins": 175,
+        "unchangedWhenCancelled": true,
+        "boardPlan": false
+      },
+      "confirmation": {
+        "dialogs": [
+          {
+            "message": "将从当前原理图删除 R14。\n3V3 的电源指示灯 LED1。\n空着 R14 的焊盘，这条串联支路就断了，LED1 不会亮。省掉整组会失去这盏灯的指示。\n保留导线和 PCB。确认后在扩展配置中备份本图页，替换本页上一次备份。",
+            "title": "确认删除元件",
+            "confirm": "确认删除 R14",
+            "cancel": "取消",
+            "proceeded": false
+          },
+          {
+            "message": "将从当前原理图删除 R14。\n3V3 的电源指示灯 LED1。\n空着 R14 的焊盘，这条串联支路就断了，LED1 不会亮。省掉整组会失去这盏灯的指示。\n保留导线和 PCB。确认后在扩展配置中备份本图页，替换本页上一次备份。",
+            "title": "确认删除元件",
+            "confirm": "确认删除 R14",
+            "cancel": "取消",
+            "proceeded": true
+          },
+          {
+            "message": "将用删除前的图页备份恢复 R14。只恢复当前原理图图页，PCB 不变。",
+            "title": "恢复上次删除",
+            "confirm": "确认恢复",
+            "cancel": "取消",
+            "proceeded": false
+          },
+          {
+            "message": "将用删除前的图页备份恢复 R14。只恢复当前原理图图页，PCB 不变。",
+            "title": "恢复上次删除",
+            "confirm": "确认恢复",
+            "cancel": "取消",
+            "proceeded": true
+          }
+        ],
+        "postCheck": "已从原理图删除 R14。已核对其余 35 个器件和 170 个已连接引脚，未发现计划外变化。 已备份本页，可恢复上次删除。",
+        "before": [
+          "C1",
+          "C10",
+          "C11",
+          "C12",
+          "C13",
+          "C14",
+          "C2",
+          "C3",
+          "C4",
+          "C5",
+          "C6",
+          "C7",
+          "C8",
+          "C9",
+          "H3",
+          "H4",
+          "H5",
+          "J1",
+          "J2",
+          "LDO1",
+          "LED1",
+          "LED2",
+          "R10",
+          "R11",
+          "R12",
+          "R13",
+          "R14",
+          "R15",
+          "R16",
+          "R17",
+          "R9",
+          "SW1",
+          "U1",
+          "USB1",
+          "X1",
+          "X2"
+        ],
+        "afterCancel": [
+          "C1",
+          "C10",
+          "C11",
+          "C12",
+          "C13",
+          "C14",
+          "C2",
+          "C3",
+          "C4",
+          "C5",
+          "C6",
+          "C7",
+          "C8",
+          "C9",
+          "H3",
+          "H4",
+          "H5",
+          "J1",
+          "J2",
+          "LDO1",
+          "LED1",
+          "LED2",
+          "R10",
+          "R11",
+          "R12",
+          "R13",
+          "R14",
+          "R15",
+          "R16",
+          "R17",
+          "R9",
+          "SW1",
+          "U1",
+          "USB1",
+          "X1",
+          "X2"
+        ],
+        "afterConfirm": [
+          "C1",
+          "C10",
+          "C11",
+          "C12",
+          "C13",
+          "C14",
+          "C2",
+          "C3",
+          "C4",
+          "C5",
+          "C6",
+          "C7",
+          "C8",
+          "C9",
+          "H3",
+          "H4",
+          "H5",
+          "J1",
+          "J2",
+          "LDO1",
+          "LED1",
+          "LED2",
+          "R10",
+          "R11",
+          "R12",
+          "R13",
+          "R15",
+          "R16",
+          "R17",
+          "R9",
+          "SW1",
+          "U1",
+          "USB1",
+          "X1",
+          "X2"
+        ],
+        "netlistAfter": [
+          "C1",
+          "C10",
+          "C11",
+          "C12",
+          "C13",
+          "C14",
+          "C2",
+          "C3",
+          "C4",
+          "C5",
+          "C6",
+          "C7",
+          "C8",
+          "C9",
+          "H3",
+          "H4",
+          "H5",
+          "J1",
+          "J2",
+          "LDO1",
+          "LED1",
+          "LED2",
+          "R10",
+          "R11",
+          "R12",
+          "R13",
+          "R15",
+          "R16",
+          "R17",
+          "R9",
+          "SW1",
+          "U1",
+          "USB1",
+          "X1",
+          "X2"
+        ],
+        "removed": [
+          "R14"
+        ],
+        "retainedPinsChecked": 173,
+        "unchangedWhenCancelled": true,
+        "retained": "LED1"
+      }
+    },
+    "export": {
+      "phase": "export",
+      "handlers": [
+        "activate",
+        "closeReader",
+        "exportProjectHtml",
+        "openReader"
+      ],
+      "selected": [],
+      "nativeDocumentReady": true,
+      "extensionNetworkRequests": 0,
+      "frames": [],
+      "messages": []
+    }
+  },
+  "original": {
+    "file": "build\\host\\qa-v240\\native-rc3\\stm32\\native-release-pMJez2\\original-export.html",
+    "componentCount": 36,
+    "size": 796636,
+    "sha256": "a5373af5db1ac82bd8ff664e517caf9ffb56c0b6e9c442ab83859cf2e541c124"
+  },
+  "exported": {
+    "file": "build\\host\\qa-v240\\native-rc3\\stm32\\native-release-pMJez2\\offline-export.html",
+    "componentCount": 36,
+    "size": 796634,
+    "sha256": "304223f0d97644a9a8be13c06b6affb691950511cf9f09a3fbec354e30a040a1"
+  },
+  "revision": {
+    "matched": 36,
+    "change": {
+      "kind": "pin",
+      "ref": "R14",
+      "field": "R14.2",
+      "before": "PC13",
+      "after": "3V3",
+      "peers": [
+        "R13.2",
+        "R15.2",
+        "H3.1",
+        "H4.1",
+        "C6.2",
+        "C7.2"
+      ]
+    },
+    "affected": {
+      "refs": [
+        "R14",
+        "LED1"
+      ],
+      "recorded": false,
+      "before": [
+        "PC13",
+        "R14",
+        "LED1",
+        "GND"
+      ],
+      "after": [
+        "3V3",
+        "R14",
+        "LED1",
+        "GND"
+      ],
+      "feature": "3V3 的电源指示灯 LED1",
+      "loss": "空着 R14 的焊盘，这条串联支路就断了，LED1 不会亮。省掉整组会失去这盏灯的指示。",
+      "status": "changed",
+      "reason": "器件信息或引脚接线有变化。确认调试和生产验收是否用这盏灯观察运行状态。"
+    }
+  },
+  "existingSessionsPreserved": true
+}

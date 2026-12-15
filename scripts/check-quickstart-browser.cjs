@@ -53,13 +53,13 @@ async function check() {
     const paired=title=>until(()=>browser.evaluate((title,model)=>{
       const f=document.querySelector('iframe:not([hidden])')?.contentDocument?.querySelector('dialog[open] form');
       return document.querySelector('#source').textContent.includes(title) && f?.elements.primary.value===model &&
-        !f.querySelector('button[type=submit]').disabled && !f.elements.pair.getClientRects().length;
+        !f.querySelector('button[type=submit]').disabled && !f.elements.pair;
     },title,model),'切换图纸后已配对 · '+title);
-    const upload=contents=>browser.evaluate(contents=>{
+    const upload=(contents,name='自选电路.netlist.json')=>browser.evaluate((contents,name)=>{
       const input=document.querySelector('#file'),transfer=new DataTransfer();
-      transfer.items.add(new File([contents],'自选电路.netlist.json'));
+      transfer.items.add(new File([contents],name));
       input.files=transfer.files;input.dispatchEvent(new Event('change'));
-    },contents);
+    },contents,name);
     const warning=text=>until(()=>browser.evaluate(text=>!document.querySelector('#notice').hidden &&
       document.querySelector('#notice.error')?.textContent.includes(text),text),'错误提示 · '+text);
     const click=selector=>browser.evaluate(selector=>document.querySelector(selector).click(),selector);
@@ -100,6 +100,18 @@ async function check() {
     assert(!content.includes('start-object') && !content.includes('entry-filter'));
     assert(!content.includes(bridge.token) && !content.includes(new URL(entry).hash.slice(1)));
     assert(!content.includes('127.0.0.1:'+port));assert(content.includes('127.0.0.1:4186'));
+    await click('#reset');await paired('装配取舍示例');
+    await upload('<p>其他网页</p>','invalid.html');await warning('点读 HTML');
+    const board = '<script type="application/json" id="board-data">';
+    await upload(board+'{}</script>', '空白.html');await warning('数据不完整');
+    await upload(board+JSON.stringify(project.schematics[0])+'</script>', '旧单页.html');
+    await paired('旧单页 · 网表');
+    assert((await network()).includes('REWIRED'));
+    await upload(content+'<script>parent.injected=true</script>', '保存的点读.html');
+    await paired('改线副本');
+    assert((await network()).includes('REWIRED'));
+    assert(!await browser.evaluate(()=>window.injected));
+    assert.deepEqual(calls,['R2'],'导入点读文件后必须重新确认开始');
     assert.deepEqual(browser.errors,[]);
     console.log('浏览器实测通过，已验证配对、网表导入、异常保留、多窗口选择、改线切换、开始前零分析请求和无配对信息的导出。');
   } finally {

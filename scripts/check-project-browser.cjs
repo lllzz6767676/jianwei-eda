@@ -111,28 +111,38 @@ function hasPins(context, network, ...pins) {
 async function compareModels(browser, question, scope = 'selected') {
   if (!await browser.evaluate(() => document.querySelector('#ask details')?.open)) await spot(browser, '#ask details > summary');
   await until(() => browser.evaluate(() => document.querySelector('#ask details').open), 'model panel');
+  // Reopening with a paired session triggers /models immediately, before the form is visible.
+  await browser.evaluate(() => {
+    window.restoreProjectFetch = window.fetch;
+    window.projectTestCalls = [];
+    window.fetch = async (input, init) => {
+      if (new URL(input).pathname === '/models') return Response.json({defaultModel: 'alpha',
+        models: ['alpha','beta'].map(id => ({id, label: id, local: true, service: '测试'}))});
+      const payload = JSON.parse(init.body);
+      window.projectTestCalls.push(payload);
+      return Response.json({model: payload.model, answer: '独立测试答复 ' + payload.model, citations: ['N1']});
+    };
+  });
   await spot(browser, '.review-settings');
   const comparison = await browser.evaluate(async (question, scope) => {
     const widget = document.querySelector('#ask');
     const form = widget.querySelector('form');
     const answers = (scope === 'board' && document.querySelector('.board-result')) || widget.querySelector('.ask-answer');
     const named = key => form.elements.namedItem(key);
-    const calls = [];
-    const actualFetch = window.fetch;
-    window.fetch = async (input, init) => {
-      if (new URL(input).pathname === '/models') return Response.json({ defaultModel: 'alpha', models: ['alpha', 'beta'].map(id => ({ id, label: id, local: true, service: '测试' })) });
-      const payload = JSON.parse(init.body);
-      calls.push(payload);
-      return Response.json({ model: payload.model, answer: `独立测试答复 ${payload.model}`, citations: ['N1'] });
-    };
+    const calls = window.projectTestCalls;
     const settle = async predicate => {
       const start = Date.now();
       while (!predicate() && Date.now() - start < 3000) await new Promise(resolve => setTimeout(resolve, 15));
       return predicate();
     };
     try {
-      named('pair').value = 'browser-test';
-      named('load').click();
+      if (!named('pair')) {
+        if (named('primary').disabled) form.dispatchEvent(new CustomEvent('jianwei-session', {detail:'browser-test'}));
+      } else if (!named('pair').value) {
+        named('pair').value = 'browser-test';
+        named('pair').dispatchEvent(new Event('input'));
+        named('load').click();
+      }
       if (!await settle(() => !named('second').disabled)) throw Error('models unavailable');
       named('second').value = 'beta';
       named('second').dispatchEvent(new Event('change'));
@@ -142,7 +152,7 @@ async function compareModels(browser, question, scope = 'selected') {
       form.requestSubmit();
       if (!await settle(() => answers.querySelectorAll('article').length === 2)) throw Error('missing model replies');
       return { calls, answers: answers.textContent };
-    } finally { window.fetch = actualFetch; }
+    } finally { window.fetch = window.restoreProjectFetch; delete window.restoreProjectFetch; delete window.projectTestCalls; }
   }, question, scope);
   assert.deepEqual(comparison.calls.map(call => call.model), ['alpha', 'beta']);
   assert.deepEqual(comparison.calls.map(call => call.question), [question, question]);

@@ -1,6 +1,7 @@
 import type { AnalysisContext } from './analysis';
 import type { Card, View } from './reader';
 import { groundedCardSummary, type CardSummary } from './card-summary';
+import { signalLimit } from './wiring-review';
 import { pdfUrl } from './catalog';
 import { assemblyReading, assemblyReviewFindings, withAssemblyReview } from './assembly-reading';
 
@@ -32,7 +33,7 @@ async function post(path: string, payload: object, pair: string, signal: AbortSi
   const request = typeof eda !== 'undefined' && eda.sys_ClientUrl ? eda.sys_ClientUrl.request(url, 'POST', body, { headers })
     : fetch(url, { method: 'POST', headers, body, signal, credentials: 'omit', redirect: 'error' });
   const response = await Promise.race([request, aborted]);
-  if (response.status===401)throw Error('未连接，配对码错误或已失效，请重新配对。');
+  if (response.status === 401) throw Error('连接已过期，请在配置助手中重新连接。');
   const data = await response.json().catch(()=>null);
   if (!response.ok) throw new Error(typeof data?.error === 'string' ? data.error : '服务返回 HTTP '+response.status+'，请检查模型服务。');
   if(!data||typeof data!=='object')throw Error('服务返回的内容无法读取。');
@@ -47,9 +48,7 @@ function printable(error: unknown): string {
 export function questionWidget(root: HTMLElement, archive?: HTMLElement) {
   root.innerHTML = `<details class="questions detailed-review" open><summary>开始使用见微</summary>
     <form><div class="ask-fields">
-    <small>先启动见微的本机服务，输入窗口中的配对码，再读取当前服务提供的模型。</small>
-    <label>本机服务配对码<input name="pair" type="password" required autocomplete="off" spellcheck="false"></label>
-    <button type="button" name="load">读取模型</button>
+    <button type="button" name="load">刷新模型</button>
     <div class="model-choices"><label>主模型<select name="primary"></select></label>
     <label>对照模型<select name="second"></select></label></div>
     <label>分析方式<select name="scope"><option value="selected">点到哪个就分析哪个</option><option value="board">先分析整图，再随点选分析</option></select></label>
@@ -89,8 +88,16 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement) {
   let reading: {parent: HTMLElement; card:Card} | undefined;
   let short: {summary:CardSummary; model:string} | undefined;
   let needsSummary = false;
-  type Phase='idle'|'waiting'|'thinking'|'done'|'failed'|'partial'|'cache';
+  type Phase='idle'|'waiting'|'thinking'|'done'|'failed'|'partial'|'cache'|'review';
   let phase:Phase='idle', phaseDetail='', currentModel='';
+  let boardPhase:Phase='idle', boardNote='';
+  function markBoard(next:Phase,note=''){
+    boardPhase=next;boardNote=note;
+    const title=next==='thinking'?' · 模型思考中':next==='waiting'?' · 等待模型':next==='done'||next==='cache'?' · 已完成':
+      next==='partial'?' · 部分失败':next==='failed'?' · 失败':'';
+    boardReport.querySelector('summary')!.textContent='整图分析'+title;
+    if(phase==='idle')paintReading();
+  }
   function mark(next:Phase,detail='',model=''){
     phase=next;phaseDetail=detail;currentModel=model;paintReading();
   }
@@ -104,18 +111,38 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement) {
       section.querySelectorAll('.summary-source,.reader-indicator,.reader-feedback').forEach(el=>el.remove());
     }
     if(!sections.length)return;
-    const busy=phase==='thinking'||phase==='waiting';
-    const label=phase==='thinking'?'模型思考中':phase==='waiting'?'等待模型':phase==='failed'?'分析失败':
-      phase==='partial'?'部分失败':phase==='cache'?'已读缓存':phase==='done'?'分析完成':'本机讲解';
-    const badge=node('small',label);badge.className='reader-indicator';badge.dataset.state=phase;
+    const onBoard=phase==='idle'&&boardPhase!=='idle';
+    const state=onBoard?boardPhase:phase;
+    const busy=state==='thinking'||state==='waiting';
+    const label=state==='thinking'?'模型思考中':state==='waiting'?'等待模型':state==='failed'?'分析失败':
+      state==='review'?'需复核':state==='partial'?'部分失败':state==='cache'?'已读缓存':state==='done'?'分析完成':'本机讲解';
+    const badge=node('small',label);badge.className='reader-indicator';badge.dataset.state=state;
     badge.setAttribute('role','status');
     if(currentModel)badge.title=currentModel;
     sections[0].firstElementChild?.after(badge);
-    const note=busy?(short?'主模型已返回，正在等待对照结果。':'先显示本机讲解。')+phaseDetail:phaseDetail;
+    const note=onBoard?'整图分析 · '+boardNote:busy?(short?'主模型已返回，正在等待对照结果。':'先显示本机讲解。')+phaseDetail:phaseDetail;
     if(note){
       const line=node('small',note);
-      line.className='reader-feedback';line.dataset.state=phase;
-      line.setAttribute('role',phase==='failed'||phase==='partial'?'alert':'status');
+      line.className='reader-feedback';line.dataset.state=state;
+      const failed=state==='failed'||state==='partial';
+      line.setAttribute('role',failed?'alert':'status');
+      if(failed&&following){
+        const action=node('span','');action.className='reader-actions';
+        if(!onBoard&&retrySelection&&validChoice()){
+          const retry=node('button',state==='partial'?'只重试失败的模型':'重新分析');
+          retry.type='button';retry.className='reader-retry';
+          retry.onclick=()=>{
+            if(!parent.contains(retry)||!retrySelection||!following||!validChoice())return;
+            queue('selected');
+          };
+          action.append(retry);
+        }
+        const change=node('button','检查连接或换模型');
+        change.type='button';change.className='reader-reconnect';
+        change.onclick=()=>settings.click();
+        action.append(change);
+        line.append(action);
+      }
       sections[sections.length-1].append(line);
     }
     if (short && sections.length) {
@@ -135,6 +162,7 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement) {
     return sources;
   }
   function enter() {
+    clearInterval(sessionWatch);
     if (dialog.open) { dialog.close(); slot.after(root); }
     heading.textContent = '详细复核';
     heading.removeAttribute('tabindex');
@@ -142,7 +170,8 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement) {
     details.open = false;
   }
   const field = (name: string) => form.elements.namedItem(name)!;
-  const pair = field('pair') as HTMLInputElement;
+  const fields = form.querySelector<HTMLElement>('.ask-fields')!;
+  const offlineButton = field('offline') as HTMLButtonElement;
   const question = field('question') as HTMLTextAreaElement;
   const load = field('load') as HTMLButtonElement;
   const primary = field('primary') as HTMLSelectElement;
@@ -160,17 +189,23 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement) {
   const destination = root.querySelector<HTMLElement>('.ask-destination')!;
   const preferenceKey='jianwei-analysis-entry-v1';
   const native=typeof eda!=='undefined' && !!eda.sys_Storage;
-  let preferred:{primary?:string;second?:string;scope?:string;pair?:string}={};
-  try {
-    const stored=native?eda.sys_Storage.getExtensionUserConfig(preferenceKey):JSON.parse(localStorage.getItem(preferenceKey)||'{}');
-    if(stored && typeof stored==='object') preferred=stored;
-  } catch { /* Storage may be disabled for a file viewer. */ }
+  function preferences(): {primary?:string; second?:string; scope?:string; pair?:string} {
+    try {
+      const stored = native ? eda.sys_Storage.getExtensionUserConfig(preferenceKey)
+        : JSON.parse(localStorage.getItem(preferenceKey) || '{}');
+      if (stored && typeof stored === 'object') return stored;
+    } catch { /* Offline reading also works without storage. */ }
+    return {};
+  }
+  const preferred = preferences();
+  let session = '';
+  let sessionWatch: ReturnType<typeof setInterval> | undefined;
   if(preferred.scope==='board')scope.value='board';
   function savePreference() {
-    preferred={primary:primary.value,second:second.value,scope:scope.value};
+    const choices = {primary:primary.value, second:second.value, scope:scope.value};
     try {
-      if (native) void Promise.resolve(eda.sys_Storage.setExtensionUserConfig(preferenceKey,{...preferred,pair:paired})).catch(()=>{});
-      else localStorage.setItem(preferenceKey,JSON.stringify(preferred));
+      if (native) void Promise.resolve(eda.sys_Storage.setExtensionUserConfig(preferenceKey, {...preferences(), ...choices})).catch(()=>{});
+      else localStorage.setItem(preferenceKey, JSON.stringify(choices));
     } catch { /* Current selections remain usable. */ }
   }
   let snapshot: View['analysis'];
@@ -184,6 +219,9 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement) {
     board: { status: boardStatus, result: boardResult, generation: 0 },
   };
   const cache = new Map<string, LocatedReply[]>();
+  // Keep successes only within this exact selection, question and pair of models.
+  // The user must explicitly request a retry. Partial results never enter the cache.
+  let retrySelection:{key:string; successes:Map<number,LocatedReply>}|undefined;
   const queued = new Set<Scope>();
   let models: ModelChoice[] = [];
   let running = false;
@@ -203,11 +241,10 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement) {
     connection.setAttribute('role',state==='error'?'alert':'status');
   }
   function validChoice(){
-    return !listing&&!!paired&&paired===pair.value.trim()&&models.some(m=>m.id===primary.value)&&
+    return !listing&&!!paired&&paired===session&&models.some(m=>m.id===primary.value)&&
       (!second.value||primary.value!==second.value&&models.some(m=>m.id===second.value));
   }
   resetModels();
-  connectionNote('未连接。读取成功后才能选择模型。','waiting');
 
   function refresh() {
     const ctx = context(entryScope());
@@ -236,9 +273,10 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement) {
     queued.delete(target);
     area.result.replaceChildren();
     area.status.textContent = '';
-    if(target==='board')boardReport.querySelector('summary')!.textContent='整图分析';
+    if(target==='board')markBoard('idle');
     if (target === 'selected') {
       clearTimeout(debounce);
+      retrySelection=undefined;
       short = undefined;
       mark('idle');
       showFindings(snapshot?.selected);
@@ -260,10 +298,8 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement) {
     models = [];
     resetModels();
     load.disabled = false;
-    connectionNote(pair.value.trim()?'配对码已填写，请读取模型。':'未连接。请填写本机服务配对码。','waiting');
     clearAnswers();
   }
-  pair.addEventListener('input', clearModels);
   scope.addEventListener('change', () => {
     following = false;
     clearAnswers();
@@ -271,6 +307,7 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement) {
   primary.addEventListener('change', () => {
     following = false;
     wantedPrimary = primary.value;
+    second.disabled=models.length<2||!primary.value;
     for (const option of second.options) option.disabled = option.value === primary.value;
     if (second.value === primary.value) {second.value = ''; wantedSecond = '';}
     clearAnswers();
@@ -280,6 +317,32 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement) {
     following = false; clearAnswers();
   });
   const settings = root.querySelector<HTMLButtonElement>('.review-settings')!;
+  function sessionKey(value: unknown) {
+    return typeof value === 'string' ? value.trim() : '';
+  }
+  function connect(token: string) {
+    session = token;
+    fields.hidden = submit.hidden = !session;
+    if (session) {
+      void readModels();
+      return;
+    }
+    clearModels();
+    connectionNote(native
+      ? '可直接离线点读。使用 AI 时，请在扩展配置中勾选「允许外部交互」，再用配置助手连接模型。'
+      : '可直接离线点读。使用 AI 时，请从配置助手打开浏览器点读，点「打开图纸」选择此文件。', 'waiting');
+  }
+  function syncEditor() {
+    const token = sessionKey(preferences().pair);
+    if (token === session) return false;
+    connect(token);
+    return true;
+  }
+  // Only the running local viewer supplies a browser session. Exported files
+  // contain neither a credential nor a way to obtain one from the bridge.
+  if (!native) form.addEventListener('jianwei-session', event => {
+    if (dialog.open) connect(sessionKey((event as CustomEvent).detail));
+  });
   function openSettings() {
     dialog.append(root);
     heading.textContent = '开始使用见微';
@@ -287,22 +350,21 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement) {
     form.hidden = false;
     details.open = true;
     dialog.showModal();
-    (primary.disabled?pair:primary).focus({preventScroll:true});
+    connect(native ? sessionKey(preferences().pair) : session);
+    if (native) sessionWatch = setInterval(syncEditor, 2000);
+    offlineButton.focus({preventScroll:true});
   }
-  settings.addEventListener('click',()=>{
-    openSettings();
-    if(pair.value.trim())void readModels();
-  });
+  settings.addEventListener('click', openSettings);
   heading.addEventListener('click', event => { if (dialog.open) event.preventDefault(); });
   const offline = () => {
     if(listing)clearModels();
     following=false;clearAnswers();enter();
   };
-  (field('offline') as HTMLButtonElement).addEventListener('click', offline);
+  offlineButton.addEventListener('click', offline);
   dialog.addEventListener('cancel', event => { event.preventDefault(); offline(); });
 
   async function readModels() {
-    if (!pair.value.trim()) {clearModels();connectionNote('未连接，请先填写配对码。','error');pair.reportValidity(); return false; }
+    if (!session) return false;
     clearModels();
     const pending = listing = new AbortController();
     const timer = setTimeout(() => pending.abort(), 18000);
@@ -311,7 +373,7 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement) {
     submit.disabled = true;
     connectionNote('正在连接服务并读取模型…','pending');
     try {
-      const data = await post('/models', {}, pair.value.trim(), pending.signal);
+      const data = await post('/models', {}, session, pending.signal);
       if (pending !== listing) return false;
       if(!Array.isArray(data.models))throw Error('服务没有返回模型列表。');
       const ids=new Set<string>();
@@ -327,12 +389,16 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement) {
         primary.append(new Option(label, m.id));
         second.append(new Option(label, m.id));
       }
-      primary.value = models.some(m => m.id === wantedPrimary) ? wantedPrimary :
-        models.some(m => m.id === data.defaultModel) ? data.defaultModel : models[0].id;
+      if(wantedPrimary && !models.some(m=>m.id===wantedPrimary)){
+        const placeholder=new Option('上次的模型不可用，请重新选择','');
+        placeholder.disabled=true;
+        primary.prepend(placeholder);
+        primary.value='';
+      } else primary.value=wantedPrimary || (models.some(m=>m.id===data.defaultModel)?data.defaultModel:models[0].id);
       if (models.some(m=>m.id===wantedSecond) && wantedSecond!==primary.value) second.value=wantedSecond;
-      paired = pair.value.trim();
+      paired = session;
       primary.disabled = false;
-      second.disabled = models.length < 2;
+      second.disabled = models.length < 2 || !primary.value;
       for (const option of second.options) option.disabled = option.value === primary.value;
       const missing = [wantedPrimary, wantedSecond].filter(id=>id && !models.some(m=>m.id===id));
       connectionNote('已连接，已读取 '+models.length+' 个模型。'+
@@ -348,7 +414,9 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement) {
     }
     finally { clearTimeout(timer); if (pending === listing) { listing = undefined; load.disabled = false; refresh(); } }
   }
-  load.addEventListener('click', () => void readModels());
+  load.addEventListener('click', () => {
+    if (!native || !syncEditor()) void readModels();
+  });
 
   function showReply(reply: Reply, ctx: AnalysisContext, parent: HTMLElement) {
     const article = document.createElement('article');
@@ -418,13 +486,14 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement) {
     if (!ctx || !following) return;
     if(!validChoice()){
       output[target].status.textContent='未连接，请重新读取模型。';
-      if(target==='selected')mark('failed','未连接，请在详细复核中重新读取模型。');
+      if(target==='selected')mark('failed','未连接，请重新读取模型。');
+      else markBoard('failed','未连接，请重新读取模型。');
       return;
     }
     const isBoard = target === 'board';
     const getSummary = !isBoard && needsSummary && ctx.scope === 'component';
     function showSummary(reply: Reply, segment:AnalysisContext) {
-      if (!getSummary || reply.error || reply.warnings?.length || reply.groundStatus !== 'linked') return;
+      if (!getSummary || reply.error || reply.groundStatus !== 'linked' || assemblyReading(segment,reply).warnings.length) return;
       const summary = groundedCardSummary(reply.cardSummary,segment,reply.citations);
       if (summary) { short = {summary,model:reply.model}; paintReading(); }
     }
@@ -453,18 +522,33 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement) {
     function complete(items:LocatedReply[],expected:number,cached=false,failure=''){
       const readable=items.filter(x=>!!x.reply.answer.trim()&&!x.reply.error);
       const errors=items.find(x=>x.reply.error)?.reply.error;
-      const reason=errors||failure||'模型没有返回可读内容。';
+      const reason=failure||errors||'模型没有返回可读内容。';
       if(!readable.length) {
         const tip='模型调用失败。'+reason;
         status.textContent=tip;
-        if(!isBoard)mark('failed',tip);
+        if(isBoard)markBoard('failed',tip);
+        else mark('failed',tip);
         return;
       }
-      if(isBoard)return;
+      if(isBoard){
+        if(readable.length!==expected)markBoard('partial','已收到 '+readable.length+'/'+expected+' 份结果。'+reason);
+        else markBoard(cached?'cache':'done','结果见「整图分析」。点选元件可单独分析。');
+        return;
+      }
       const from=readable.map(x=>x.reply.model).join('、');
       if(readable.length!==expected){mark('partial','仅收到部分结果。'+reason+' 可展开详细复核。',from);return;}
+      const boundary=signalLimit(readable[0].ctx);
+      if(boundary){
+        mark('review',boundary+' 模型原文见详细复核。',from);
+        return;
+      }
+      const flagged=readable.filter(x=>x.reply.groundStatus==='unverified'||assemblyReading(x.ctx,x.reply).warnings.length);
+      if(flagged.length){
+        mark('review',flagged.map(x=>x.reply.model).join('、')+' 的回答有待核对的内容。请展开详细复核查看依据。',from);
+        return;
+      }
       const note=short?(cached?'复用本次会话中相同接线的结果。':''):
-        getSummary?'没有通过接线核对的模型简述，保留本机讲解。原文见详细复核。':'上方为本机讲解，模型回答见详细复核。';
+        (getSummary?'模型简述未通过接线核对，保留本机讲解。':'上方为本机讲解。')+from+' 的回答见详细复核。';
       mark(cached?'cache':'done',note,from);
     }
     if (prior) {
@@ -476,27 +560,40 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement) {
     }
     const jobs = parts.flatMap(part => choices.map(id => ({ ...part, id })));
     const replies: LocatedReply[] = [];
+    const previous=!isBoard&&retrySelection?.key===cacheKey?retrySelection.successes:undefined;
+    const successes=new Map<number,LocatedReply>();
+    if(!isBoard)retrySelection=undefined;
     let failure='';
     for (const [i, {segment,id,materials}] of jobs.entries()) {
       if (sent !== area.generation) return;
+      const existing=previous?.get(i);
+      if(existing){
+        replies.push(existing);successes.set(i,existing);
+        if(id===choices[0])showSummary(existing.reply,segment);
+        showReply(existing.reply,segment,result);
+        continue;
+      }
       status.textContent = '正在分析 ' + segment.target + ' · ' + (i + 1) + '/' + jobs.length;
-      if(isBoard)boardReport.querySelector('summary')!.textContent='整图分析 · 模型思考中';
+      if(isBoard)markBoard('thinking','先显示本机讲解。'+(i+1)+'/'+jobs.length+' · '+id);
       else mark('thinking',(jobs.length>1?(i+1)+'/'+jobs.length+' · ':'')+id,id);
       try {
         const data = await post('/analyze', { model: id, context: segment, question: asked, materials,
           ...(getSummary && id === choices[0] ? {cardSummary:true} : {}) }, pairingCode, AbortSignal.timeout(605000));
         if (sent !== area.generation) return;
         if (typeof data.answer !== 'string' || !Array.isArray(data.citations)) throw new Error('模型回答格式有误。');
-        replies.push({reply:data,ctx:segment});
-        if (id === choices[0]) showSummary(data,segment);
         showReply(data, segment, result);
+        const located={reply:data,ctx:segment};
+        replies.push(located);
+        if(data.answer.trim()&&!data.error)successes.set(i,located);
+        else failure=id+' · '+(data.error||'模型没有返回可读内容。');
+        if (id === choices[0]) showSummary(data,segment);
       } catch (error) {
         if (sent !== area.generation) return;
-        failure=printable(error);
-        result.append(node('p',segment.target+' · '+ id + ' · ' + failure));
+        failure=id+' · '+printable(error);
+        result.append(node('p',segment.target+' · '+failure));
       }
     }
-    if(isBoard)boardReport.querySelector('summary')!.textContent=replies.length===jobs.length&&replies.every(x=>x.reply.answer.trim()&&!x.reply.error)?'整图分析 · 已完成':'整图分析 · 有请求失败';
+    if(!isBoard&&successes.size!==jobs.length)retrySelection={key:cacheKey,successes};
     const withText = replies.filter(r => r.reply.answer.trim().length > 0);
     if (replies.length === jobs.length && replies.every(r => r.reply.answer.trim() && !r.reply.error)) {
       if (cache.size >= 24) cache.delete(cache.keys().next().value!);
@@ -504,6 +601,7 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement) {
     }
     if (segments.length === 1 && replies.length === 2) {
       const common = ctx.nets.filter(n => replies.every(r => r.reply.citations.includes(n.id)));
+      const flagged = replies.filter(r => assemblyReading(r.ctx,r.reply).warnings.length).length;
       if (withText.length < replies.length) {
         status.textContent = '两款模型中，' + withText.length + ' 款返回了可读原文。缺少原文的模型未计入对照。';
       } else if (replies.some(r=>r.reply.deviceReview)) {
@@ -516,6 +614,8 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement) {
         const passed = replies.filter(r => assemblyReading(ctx, r.reply).status === 'verified').length;
         status.textContent = '两款模型中，' + passed + ' 款的支路判断通过当前接线核对。' +
           (common.length ? '共同引用 ' + common.map(n => n.id).join('、') + '。' : '');
+      } else if (flagged) {
+        status.textContent = '两份回答中有 ' + flagged + ' 份未通过复核。已收起有疑问的原文，请按实际接线核对。';
       } else status.textContent = common.length ? '两份回答共同引用 ' + common.map(n => n.id).join('、') + '。可展开接线核对各自的结论。' :
         '两份回答引用了不同的网络，可展开接线逐项核对。';
     } else status.textContent = '已收到 ' + withText.length + '/' + jobs.length + ' 份模型回答 · ' + ctx.target;
@@ -537,7 +637,7 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement) {
       if(output[target].generation===stamp){
         output[target].status.textContent=printable(error);
         if(target==='selected')mark('failed',printable(error));
-        else boardReport.querySelector('summary')!.textContent='整图分析 · 失败';
+        else markBoard('failed',printable(error));
       }
     }
     finally { running = false; void runQueued(); }
@@ -546,7 +646,8 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement) {
   function queue(target: Scope) {
     if (!following || !context(target)) return;
     queued.add(target);
-    if(target==='selected')mark('waiting');
+    if(target==='selected')mark('waiting',boardPhase==='thinking'?'整图请求结束后分析当前选区。':'');
+    else markBoard('waiting','等待本机服务。');
     output[target].status.textContent = '等待分析 ' + context(target)!.target + '…';
     void runQueued();
   }
@@ -558,6 +659,7 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement) {
   form.addEventListener('submit', async event => {
     event.preventDefault();
     if (submit.disabled || !dialog.open) return;
+    if (native && syncEditor()) return;
     if (!validChoice()) {connectionNote('尚未读取模型，请先连接。','error');refresh();return;}
     if (!dialog.open || submit.disabled) return;
     savePreference(); clearAnswers(); following = true; enter(); refresh();
@@ -568,7 +670,6 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement) {
     else status.textContent = '逐项分析已开启。点选原理图上的元件或线路即可。';
   });
   openSettings();
-  if(native && typeof preferred.pair==='string' && preferred.pair){pair.value=preferred.pair;load.click();}
   function update(next?: View['analysis'], requestSummary = false) {
     snapshot = next;
     needsSummary = requestSummary;

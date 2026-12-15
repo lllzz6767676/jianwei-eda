@@ -14,6 +14,21 @@ export function calculationWidget(plan: Calculation): HTMLDetailsElement {
   const entries: Record<string, string> = {};
   const update = () => result.textContent = evaluateCalculation(plan, entries).join('\n');
   details.append(summary, branch, assumption);
+  if(plan.type==='i2c'){
+    const source=document.createElement('a');
+    source.href='https://www.ti.com/lit/an/slva689/slva689.pdf#page=3';
+    source.target='_blank';source.rel='noopener noreferrer';
+    source.textContent='公式来源 · TI 上拉电阻计算，第 3 页';
+    details.append(source);
+  }
+  if(plan.type==='sense'){
+    const source=document.createElement('a');
+    const is219=plan.family==='219';
+    source.href=is219?'https://www.ti.com/lit/ds/symlink/ina219.pdf#page=21':'https://www.ti.com/lit/ds/symlink/ina226.pdf#page=5';
+    source.target='_blank';source.rel='noopener noreferrer';
+    source.textContent=is219?'量程来源 · TI INA219 第 21 页':'量程来源 · TI INA226 第 5 页';
+    details.append(source);
+  }
   for (const item of plan.fields) {
     const label = document.createElement('label');
     label.textContent = item.label + ' (' + item.unit + ')';

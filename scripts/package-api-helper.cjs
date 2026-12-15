@@ -63,7 +63,8 @@ function installer(input,digest){
 }
 async function build(){
   const manifest=require('../extension.json');
-  assert.equal(manifest.version,'1.8.9','Public helper targets v1.8.9 only');
+  assert.match(manifest.version,/^\d+\.\d+\.\d+$/);
+  assert.equal(manifest.version,require('../package.json').version);
   const ext='schematic-reader_v'+manifest.version+'.eext';
   const result=execFileSync(process.execPath,['scripts/package-quickstart.cjs'],{encoding:'utf8',cwd:root,windowsHide:true});
   const name=result.trim().split(' ')[0];
@@ -75,7 +76,8 @@ async function build(){
   }
   const data=await kit.generateAsync({type:'nodebuffer',compression:'DEFLATE'});
   const extension=await kit.file('build/dist/'+ext).async('nodebuffer');
-  assert.equal(sha(extension),'48f297b38c8a1d4284812c4ed7e55df3d2f8239e28b057666fa87d332f46f23b');
+  const hashes=(await readText('competition/checksums.txt')).split('\n');
+  assert.ok(hashes.includes(sha(extension)+'  build/dist/'+ext),'请核对同版插件及其发布校验值');
   const archive=new JSZip();
   archive.file('双击配置API.cmd',win([
     '@echo off','setlocal','cd /d "%~dp0"',
@@ -92,9 +94,9 @@ async function build(){
     '2. 在嘉立创 EDA 专业版打开原理图，点「高级 → 扩展管理器 → 导入」，选同包 .eext。启用后在「配置」勾选「允许外部交互」。',
     '3. 关闭旧问答窗口，双击「双击配置API.cmd」。首次联网安装需要几分钟。保留命令窗口。',
     '4. 在弹出的本机网页选择平台，填这个平台的 API Key，点「连接并读取模型」。自建服务选「用自己的接口地址」。',
-    '5. 配对成功后回到原理图，从「高级 → 见微 · 原理图点读 → 开启点读」进入。选模型和分析方式，再点「开始」。',
+    '5. 看到「EDA 已连接」后回到原理图，从「高级 → 见微 · 原理图点读 → 开启点读」进入。选模型和分析方式，再点「开始」。',
     '直连 DeepSeek 默认用日常点读。复杂问题可在连接前选深入复核，推理会消耗更多输出。',
-    '已装同版插件无需重装。连接后可在配置页看本次连接的用量和输入命中率。',
+    '如果点读窗口仍要求输入配对码，请重新导入本包中的插件。配置页可查看用量和输入命中率。',
     '读取列表不发图纸。云端分析会按选择发送问题和接线，可能产生费用。只用你信任的地址。',
     '下次双击同一个文件即可。密钥默认不保存，勾选记住时使用当前 Windows 账号加密，可在助手中清除。',
     '确认只用一个本机服务窗口。用完按 Ctrl+C 结束。使用说明 https://github.com/lllzz6767676/jianwei-eda',
@@ -102,7 +104,8 @@ async function build(){
   ].join('\n')),opts);
   const bytes=await archive.generateAsync({type:'nodebuffer',compression:'DEFLATE'});
   await require('./release-safety.cjs').createScanner().inspect('jianwei-api.zip',bytes);
-  await fs.writeFile(path.join(root,'windows/jianwei-api.zip'),bytes);
-  console.log('windows/jianwei-api.zip',bytes.length,sha(bytes));
+  const out='build/dist/v'+manifest.version+'/jianwei-api.zip';
+  await fs.writeFile(path.join(root,out),bytes);
+  console.log(out,bytes.length,sha(bytes));
 }
 build().catch(e=>{console.error(e.message);process.exitCode=1;});

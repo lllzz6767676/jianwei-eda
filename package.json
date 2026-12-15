@@ -1,6 +1,6 @@
 {
   "name": "schematic-reader",
-  "version": "1.8.9",
+  "version": "2.5.0",
   "private": true,
   "license": "MIT",
   "engines": {
@@ -9,6 +9,16 @@
   "scripts": {
     "build": "tsc --noEmit && node scripts/build.cjs",
     "check:release": "node scripts/release-safety.cjs",
+    "check:v190": "node scripts/check-v190.cjs",
+    "check:v200": "node scripts/check-v200.cjs",
+    "plan": "node scripts/board-plan.cjs",
+    "review": "node scripts/review-revision.cjs",
+    "check:v210": "node scripts/check-v210.cjs",
+    "check:v230": "node scripts/check-v230.cjs",
+    "check:v231": "node scripts/check-v231.cjs",
+    "check:v240:browser": "node scripts/check-v240-browser.cjs",
+    "check:v250": "node scripts/check-v250.cjs",
+    "check:v240": "node scripts/check-v240.cjs",
     "test": "tsc -p tsconfig.test.json && node --test tests/*.test.cjs",
     "preview": "node scripts/preview.cjs",
     "share": "node scripts/build-share.cjs",

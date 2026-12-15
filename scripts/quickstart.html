@@ -31,9 +31,9 @@
   <span id="source">原理图点读与装配取舍</span>
   <nav hidden aria-label="切换图纸">
     <button id="reset" hidden>返回初始图</button>
-    <button id="open"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18V5h7l2 3h8v3M3 19h16l3-8H6z"/></svg>打开网表</button>
+    <button id="open" title="打开见微点读 HTML 或 JLCEDA 网表"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18V5h7l2 3h8v3M3 19h16l3-8H6z"/></svg>打开图纸</button>
     <button id="eda"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h20v13H2zM8 21h8m-4-4v4M6 10h4l2-3 2 6 2-3h2"/></svg>读取 EDA 图页</button>
-    <input type="file" accept=".json,.net,.netlist,application/json" id="file" hidden>
+    <input type="file" accept=".json,.net,.netlist,.html,.htm,application/json,text/html" id="file" hidden>
   </nav>
 </header>
 <div id="notice"><span role="status">正在连接本机的见微服务…</span><button id="dismiss" hidden aria-label="关闭提示">×</button></div>

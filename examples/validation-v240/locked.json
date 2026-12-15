@@ -1,0 +1,159 @@
+{
+  "sourceCommit": "10b2f5f98577447bb18ae1ec94200c4211a1e7b0",
+  "cases": [
+    {
+      "org": "adafruit",
+      "repo": "Adafruit-INA228-PCB",
+      "commit": "61b0d990f8e5f2e6df1ee5d270c501d17f53242d",
+      "schematic": "Adafruit INA228 I2C Power Monitor.sch",
+      "sha256": "6c7b2fc20bd76c625ed2baba31768c375dedf84773201805be8ce34e1984ffc2",
+      "protect": [
+        "IC1",
+        "R1",
+        "R6",
+        "X1"
+      ],
+      "positive": [
+        [
+          "D1",
+          "R7"
+        ]
+      ],
+      "subject": "R1",
+      "feature": "电流采样电阻",
+      "evidence": "R1 跨 IC1 的 VIN+ 和 VIN−，R6 同时给通信线和地址提供偏置。"
+    },
+    {
+      "org": "adafruit",
+      "repo": "Adafruit-INA260-PCB",
+      "commit": "6fbc2f2fd8afe26760e791ae2f3d00977a3f1d6b",
+      "schematic": "Adafruit INA260.sch",
+      "sha256": "49f15dcbe09648500a4bcb3fab4da1d2b9463162a39f248d0b4e47c885cc5d34",
+      "protect": [
+        "IC1",
+        "R3",
+        "R4",
+        "X1"
+      ],
+      "positive": [
+        [
+          "R1"
+        ],
+        [
+          "R2"
+        ]
+      ],
+      "subject": "IC1",
+      "feature": "电流与功率检测",
+      "evidence": "R1、R2 分别从 VCC 接到 SDA 和 SCL。R3、R4 是地址脚到地的通路。"
+    },
+    {
+      "org": "adafruit",
+      "repo": "Adafruit-INA3221-Breakout-PCB",
+      "commit": "8512a5309b714b62bf669fd1b85787a5ef051a16",
+      "schematic": "Adafruit INA3221 Breakout.sch",
+      "sha256": "5b220f3ca45d2bb55e6aaf0f95c9727e584ac0a76c8f5a3abf316d820a4c6cfa",
+      "protect": [
+        "R5",
+        "R1",
+        "R2",
+        "R3",
+        "R6",
+        "IC1",
+        "J1",
+        "J2",
+        "J3"
+      ],
+      "positive": [],
+      "subject": "R5",
+      "feature": "电流采样电阻",
+      "evidence": "R5、R1、R2 依次跨第 1、2、3 通道输入。R6 同时服务通信、灯和地址。"
+    },
+    {
+      "org": "adafruit",
+      "repo": "Adafruit-Power-Relay-FeatherWing-PCB",
+      "commit": "f975014d53db224ea030fcb11ea0412fb34c8d45",
+      "schematic": "Adafruit PowerRelay Wing.sch",
+      "sha256": "09b93a20af89497d8d20015264ca3ff73094b6012c126ed7e25ccb8db58b499a",
+      "protect": [
+        "U$1",
+        "Q1",
+        "D1",
+        "R1",
+        "R2"
+      ],
+      "positive": [],
+      "subject": "Q1",
+      "feature": "继电器驱动",
+      "evidence": "Q1 集电极和线圈、D1 同网。指示灯另有焊桥，不能连线圈控制一起裁掉。"
+    },
+    {
+      "org": "sparkfun",
+      "repo": "Qwiic_Joystick",
+      "commit": "872ce30c7db70375220e67d78398a19f7c60b9ab",
+      "schematic": "Hardware/Qwiic Joystick_Eagle/Qwiic Joystick.sch",
+      "sha256": "208c3e6add22aab057ddc77aca1a3d92ee5d8c8e084aea271a7f68ec340ff965",
+      "protect": [
+        "S1",
+        "U2",
+        "R8",
+        "J6"
+      ],
+      "positive": [
+        [
+          "D1",
+          "R6"
+        ]
+      ],
+      "subject": "S1",
+      "feature": "摇杆",
+      "evidence": "J6 为烧录接口，U2 的 PB0、PB2 共用通信和编程线。R6 只接电源和 D1。"
+    },
+    {
+      "org": "sparkfun",
+      "repo": "Qwiic_Proximity_Sensor",
+      "commit": "af01991774b84238a18030e7f02f67c530ec456c",
+      "schematic": "Hardware/Qwiic Proximity Sensor - VCNL4040.sch",
+      "sha256": "60b745cf4decafb6cf0bd4e8c1a22d5e97432769f42d3311d27dc9a86e5aaaf9",
+      "protect": [
+        "U2",
+        "J2",
+        "R1"
+      ],
+      "positive": [
+        [
+          "J4"
+        ],
+        [
+          "D1",
+          "R3"
+        ]
+      ],
+      "subject": "U2",
+      "feature": "接近传感器",
+      "evidence": "两只接口逐脚并联，U2 同时提供 SDA、SCL、VDD、GND。保留 J2 时可以评估 J4。"
+    },
+    {
+      "org": "sparkfun",
+      "repo": "Qwiic_Scale",
+      "commit": "ab136d756a781f9ff104c225318d1604af385aac",
+      "schematic": "Hardware/Qwiic_Scale.sch",
+      "sha256": "cf0af9cd355648e56298580aaa822646dfd0b38716a44f55ebf5ee45292bf7a4",
+      "protect": [
+        "U1",
+        "R9",
+        "R10",
+        "J7"
+      ],
+      "positive": [
+        [
+          "D1",
+          "R1"
+        ]
+      ],
+      "subject": "U1",
+      "feature": "称重",
+      "evidence": "R9、R10 串入差分输入。J7 为传感器接口。R1 与 D1 为电源指示支路。"
+    }
+  ]
+}

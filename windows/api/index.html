@@ -21,7 +21,7 @@ label,.line{display:flex;align-items:center;gap:8px}label{font-weight:600;margin
 #restore{margin-top:10px}.help{margin-top:12px;text-align:center}#message{margin-top:12px;color:#0874d2;font-size:14px}#message:empty{display:none}#message.bad{color:#a1440e;background:#fff3e8;border-radius:7px;padding:10px}
 fieldset{border:0;min-width:0;padding:0;margin:0}footer{text-align:center;font-size:13px;color:var(--muted);margin:17px 0}#custom small{color:#976520;margin-top:6px}
 summary{color:#216da8;font-size:14px;cursor:pointer}details{border-top:1px solid #e8eef6;margin-top:15px;padding-top:12px}
-#models{display:block;width:100%;max-height:135px;overflow-y:auto;padding-left:18px;font-family:Consolas,monospace;font-size:14px;overflow-wrap:anywhere}#pairCode{margin-top:9px;font-family:Consolas,monospace;font-size:14px}
+#models{display:block;width:100%;max-height:135px;overflow-y:auto;padding-left:18px;font-family:Consolas,monospace;font-size:14px;overflow-wrap:anywhere}
 .actions{display:flex;gap:10px;align-items:center;justify-content:space-between}.actions button{flex-shrink:0}#paired{font-size:14px;color:#385575}
 [hidden]{display:none!important}@media(max-width:540px){article{padding:22px 18px}header div{padding:12px 16px}header small{display:none}h1{font-size:21px}main{margin-top:21px}.actions{flex-wrap:wrap}}
 #modeHint{margin-top:6px}#meter{border:1px solid var(--line);padding:14px 16px;border-radius:10px;margin:16px 0}
@@ -80,9 +80,9 @@ summary{color:#216da8;font-size:14px;cursor:pointer}details{border-top:1px solid
 <h1 id="ok"></h1><small id="who"></small>
 <div class="tips"><strong>在 EDA 中点读</strong>
 <p id="paired" role="status"></p>
-<p>打开原理图，点「高级 → 见微 · 原理图点读 → 开启点读」。如果窗口已打开，先关闭再开启。</p>
+<p>打开原理图，点「高级 → 见微 · 原理图点读 → 开启点读」。</p>
 <p>选模型和分析方式，点「开始」，再点图上的元件。</p>
-<button type="button" id="retry">重新配对 EDA</button>
+<button type="button" id="retry">重新连接 EDA</button>
 </div>
 <section id="meter" hidden>
 <div class="actions"><h2>本次连接用量</h2><button class="text" type="button" id="refreshUsage">刷新用量</button></div>
@@ -97,10 +97,8 @@ summary{color:#216da8;font-size:14px;cursor:pointer}details{border-top:1px solid
 <small id="meterNote" role="status"></small>
 </section>
 <details><summary>查看返回的模型</summary><ul id="models"></ul></details>
-<details id="manual"><summary>手动配对或连接离线 HTML</summary>
-<small>将这次的临时配对码填入「本机服务配对码」，点「读取模型」。配对码只供本机使用，请勿分享。</small>
-<input id="pairCode" aria-label="本机临时配对码" readonly><button id="copy" type="button" class="text">复制配对码</button></details>
 <button id="demo" class="primary" type="button">打开浏览器点读示例</button>
+<small class="help">在示例页点「打开图纸」可载入点读 HTML 或 JLCEDA 网表。</small>
 <small class="help">点「开始」后，相关接线可能发给所选平台并产生费用。</small>
 <div class="actions"><button id="change" type="button" class="text">断开并更换平台</button><button id="clear" type="button" class="text">清除本机记录</button></div>
 </section>
