@@ -13,8 +13,18 @@ const total=(items,fn)=>items.reduce((n,b)=>n+fn(b),0);
 const sum=fn=>total(all,fn);
 const pending=b=>b.after?.pending??b.pending;
 const count=b=>b.after?.components??b.parts;
+const proofs=all.flatMap(b=>b.resolved);
+assert.equal(proofs.length,112);
+const changes=total(proofs,p=>p.changes.length);
+const baseline=require('../competition/wiring-v2.4.1.json');
+const before=[...baseline.boards,...baseline.additional,...require('../competition/external-v2.4.1.json').boards];
+all.forEach((b,i)=>{
+  assert.equal(b.id??b.name,before[i].id??before[i].name);
+  assert.equal(b.netlistSha256??b.sha256,before[i].netlistSha256??before[i].sha256);
+  assert.deepEqual(b.resolved.map(p=>p.ref).sort(),pending(before[i]));
+  assert.deepEqual(pending(b),[]);
+});
 const choices=all.flatMap(b=>b.confirmedThenRechecked);
-const fixed=total(spark,b=>b.before.needsSummary-b.after.needsSummary);
 for(const b of all){
   assert.equal(pending(b).length,b.after?.needsSummary??b.limited);
   if(b.before){
@@ -26,10 +36,10 @@ const links=['wiring','external'].map(s=>'['+s+']('+s+'-v'+version+'.json)');
 const output=[
   '# 原理图 v'+version+' · 逐图复核清单','',
   '共 '+all.length+' 张图，'+sum(count)+' 条器件记录，其中 '+sum(b=>pending(b).length)+' 条仍带有需要补充讲解的标记。清单中的位号应结合接线和器件资料继续核对。未列出的器件也需要独立检查。','',
-  '前 '+spark.length+' 张和 v2.3.1 对照，待补充数量减少 '+fixed+' 条。另 '+x.boards.length+' 张仅展示当前结果。查看[来源与上游版本](../examples/validation-v240/README.md)和两份原始记录 '+links.join('、')+'。','',
+  '和 v2.4.1 逐项核对 '+proofs.length+' 条。每条核对预期用途、两版说明、少装影响、全部接线和端点排列。共改接 '+changes+' 次，每次均从原始图开始，核对依据随线更新。部分端点改接不会改变整个器件的用途。查看[来源与上游版本](../examples/validation-v240/README.md)和两份原始记录 '+links.join('、')+'。','',
   '| 原图 | 器件记录 | 先前待补 | 本版待补 | 仍需补充讲解的位号 |',
   '| --- | ---: | ---: | ---: | --- |',
-  ...all.map(b=>'| '+(b.id??b.name)+' | '+count(b)+' | '+(b.before?.needsSummary??'—')+' | '+pending(b).length+' | '+(pending(b).join('、')||'—')+' |'),
+  ...all.map((b,i)=>'| '+(b.id??b.name)+' | '+count(b)+' | '+pending(before[i]).length+' | '+pending(b).length+' | '+(pending(b).join('、')||'—')+' |'),
   '','## 接线和装配选择','',
   '- 对 '+choices.length+' 组可评估的功能逐组确认条件、保存、重新载入。再分别撤回某项条件 '+total(choices,c=>c.fields.length)+' 次，单独改接组内引脚 '+total(choices,c=>c.pins.length)+' 次，原选择均失效。条件由测试程序构造，没有进行现场测量。',
   '- 双接口专项有 '+total(w.mutations,m=>m.revisionTests.length)+' 次改接。电流检测专项有 '+total(x.boards,b=>b.sense?.counterexamples.length??0)+' 次改接。各专项使用的样板和引脚可能重叠，不能相加推算泛化准确率。',
@@ -42,6 +52,6 @@ const output=[
 ].join('\n')+'\n';
 const dest=root+'/coverage-v'+version+'.md';
 if(process.argv.includes('--save')){
-  assert.equal(version,'2.4.1');fs.writeFileSync(dest,output);
+  assert.equal(version,'2.5.0');fs.writeFileSync(dest,output);
 }else assert.equal(fs.readFileSync(dest,'utf8').replaceAll('\r\n','\n'),output);
 console.log(all.length+' 张图，'+sum(count)+' 个位置，'+sum(b=>pending(b).length)+' 项待补充，'+choices.length+' 组选择。');

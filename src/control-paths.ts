@@ -131,7 +131,7 @@ function pull(t:Trace){
       '控制芯片还没输出信号时，电阻让信号开关的这个控制脚保持低电压。',
       t.endpoint(selector)+' 下拉到地。实际通道还要结合另一只控制脚的状态。',
       '不装可能让开机时选中的通路不确定。','复核两个控制脚的上电电平。');
-    const b=t.one(x,(d,a)=>/NPN/i.test(id(d))&&label(a)==='B'),cpu=t.one(y,logic);
+    const b=t.one(x,(d,a)=>/NPN/i.test(id(d))&&label(a)==='B'),cpu=signal(y)?t.one(y,logic):undefined;
     if(!b||!cpu||!signal(y))continue;
     const q=t.owner(b),collector=t.by(q,/^C$/),e=t.by(q,/^E$/);
     if(!collector||!e||!ground(e)||!distinct(collector,b,e,cpu))continue;

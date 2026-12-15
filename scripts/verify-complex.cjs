@@ -25,6 +25,7 @@ async function main(){
   const input=JSON.parse(fs.readFileSync(0,'utf8'));
   assert.equal(input.length,cases.length);
   const results=[];
+  const initial=compare?(unseen?require('../competition/unseen-frozen-v2.5.0.json'):require('../competition/complex-frozen-v2.5.0.json')).results:undefined;
   for(const [k,{name,netlist}] of input.entries()){
     const {protect,sha256,targets,schematic,sheets}=cases[k];
     assert.equal(sha256,netlist.source.sha256);assert.equal(schematic,name);
@@ -50,14 +51,23 @@ async function main(){
         after:{detected:after.assembly.feature,beginner:after.beginner,engineer:after.engineer,evidence:after.evidence}});
     }
     const pending=parts.filter((_,n)=>cards[n].needsModelSummary).map(p=>p.ref).sort();
+    let recovered;
+    if(compare){
+      recovered=initial[k].pending.map(ref=>{
+        const a=api.componentCard(i,i.componentFor('',ref));
+        assert(!a.needsModelSummary&&a.evidence.length&&a.assembly.verify&&a.assembly.loss,name+' '+ref);
+        assert(!candidates.flat().includes(ref),name+' '+ref+' 新讲解不应改变省装资格');
+        return {ref,feature:a.assembly.feature,beginner:a.beginner,engineer:a.engineer,evidence:a.evidence,verify:a.assembly.verify};
+      });
+    }
     const confirmedThenRechecked=require('./check-choice-reset.cjs')(api,src);
     results.push({name,source:netlist.source.schematic,sha256,sheets,components:parts.length,nets:i.nets.size,pending,protect,
-      candidates,forbidden,checks,confirmedThenRechecked});
+      candidates,forbidden,checks,...(compare?{recovered}:{}),confirmedThenRechecked});
     console.log(name,parts.length,pending.length,'pending','protected conflicts',forbidden,'potential',candidates);
     console.log(checks.map(q=>q.ref+' '+q.detected+' '+(q.matched?'✓':'?')+(q.changed?'Δ':'=')).join(' / '));
   }
-  if(compare&&!unseen){
-    const frozen=require('../competition/complex-frozen-v2.5.0.json').results;
+  if(compare){
+    const frozen=initial;
     assert.equal(frozen.length,results.length);
     for(const [k,b] of results.entries()){
       const prior=frozen[k];
@@ -69,7 +79,7 @@ async function main(){
       for(const q of b.checks){
         assert(q.matched&&q.changed,b.name+' '+q.ref+' 缺少双版功能或改线后仍沿用旧解释');
         if(q.role==='存储卡')assert.match(q.after.detected,/片选路径待核对/);
-        if(q.role==='彩灯')assert.doesNotMatch(q.after.beginner,/后面的灯即使有电/);
+        if(q.role==='彩灯'&&!unseen)assert.doesNotMatch(q.after.beginner,/后面的灯即使有电/);
         if(['温度','环境','电量','总线','稳压','音频'].includes(q.role))assert.match(q.after.detected,/只有一个端点/);
       }
     }

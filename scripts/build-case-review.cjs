@@ -2,7 +2,7 @@
 const fs=require('node:fs'),assert=require('node:assert/strict');
 const {version}=require('../extension.json');
 const old=require('../competition/locked-v2.4.0.json');
-const updated=require('../competition/locked-v2.4.1.json');
+const updated=require('../competition/locked-v2.5.0.json');
 assert.equal(version,updated.version);assert.equal(old.sourceCommit,updated.sourceCommit);
 const order=[3,2,1,0,5,4,6];
 const labels=['外接采样电阻','内置采样电阻','三路电流检测','继电器驱动','摇杆与按压','接近与环境光','称重电桥'];
@@ -39,15 +39,15 @@ summary{cursor:pointer;color:#126dc7}a{color:#116ac6}details p{margin:6px 0}foot
 @media(max-width:760px){header div,main{padding-left:13px;padding-right:13px}h1{font-size:22px}h2{font-size:19px}.grid{grid-template-columns:1fr;gap:10px;margin-top:12px}
 nav{display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:5px}nav button{font-size:13px;line-height:1.4;margin:0;padding:7px 5px;gap:3px}nav b{min-width:25px}article{padding:13px}.box{padding:12px}.top button{padding:4px 13px}header div{gap:7px}header small{font-size:12px}}
 </style>
-<header><div><strong>见微</strong>原理图点读<small>离线记录 · v2.4.1</small></div></header>
+<header><div><strong>见微</strong>原理图点读<small>离线记录 · v2.5.0</small></div></header>
 <main><h1>换一根线，原来的解释还成立吗？</h1>
 <p class="intro">7 张公开图，每张选一个器件。对照同一份网表的两版讲解，再把一只脚改接到独立的新网络，检查原判断是否撤回。</p>
 <div class="grid"><nav aria-label="选择原理图"></nav><article aria-live="polite">
 <div class="top"><h2 id="title"></h2><div id="mode"><button data-mode="beginner">入门</button><button data-mode="engineer">工程师</button></div></div>
 <p class="facts" id="facts"></p>
 <div class="box before"><h3>v2.4.0 · 原接线</h3><p id="old"></p></div>
-<div class="box now"><h3>v2.4.1 · 原接线</h3><p id="new"></p></div>
-<div class="box change"><h3>v2.4.1 · 改动一个引脚</h3><p id="wire"></p><p id="after"></p></div>
+<div class="box now"><h3>v2.5.0 · 原接线</h3><p id="new"></p></div>
+<div class="box change"><h3>v2.5.0 · 改动一个引脚</h3><p id="wire"></p><p id="after"></p></div>
 <details><summary>查看原始文件、装配范围与校验值</summary><p><a id="origin" target="_blank" rel="noreferrer"></a>（联网查看）</p><p id="check"></p><p id="candidate"></p><small id="sha"></small></details>
 </article></div>
 <footer>讲解来自本机规则，原文按测试记录显示。两版都未把预先指定的 ${count('protect')} 个位置列为省装候选。本轮原图已用于修正规则，仅反映这些案例。新网络 JW_SINGLE_WIRE_CHANGE 只用于构造反例。此页不会修改原图或调用模型。</footer></main>

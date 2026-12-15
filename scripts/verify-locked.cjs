@@ -73,7 +73,7 @@ async function main(){
   }
   const output=JSON.parse(JSON.stringify({sourceCommit,...(compare?{version:require('../extension.json').version}:{}),checks}));
   const path=compare?'competition/locked-v'+output.version+'.json':'competition/locked-v2.4.0.json';
-  if(compare)assert.equal(output.version,'2.4.1');
+  if(compare)assert.equal(output.version,'2.5.0');
   if(process.argv.includes('--save'))fs.writeFileSync(path,JSON.stringify(output,null,2)+'\n');
   else assert.deepEqual(JSON.parse(fs.readFileSync(path,'utf8')),output);
   assert(checks.every(c=>!c.selected.length&&!c.forbidden.length&&!c.unrelatedCalc.length),'存在错选或套用不适用的计算，请复核');

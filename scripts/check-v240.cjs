@@ -62,7 +62,7 @@ async function main(){
       assert(preview.items[0].edges.find(e=>e.name==='SCK').remaining.some(t=>t.startsWith('Q1.')));
       assert.equal(preview.items[0].status,'review');
     }
-    boards.push({id,confirmedThenRechecked:checkChoiceReset(api,source),netlistSha256:createHash('sha256').update(source).digest('hex'),before,after:stats,
+    boards.push({id,resolved:require('./check-resolved.cjs')(api,id,JSON.parse(source),index,plan),confirmedThenRechecked:checkChoiceReset(api,source),netlistSha256:createHash('sha256').update(source).digest('hex'),before,after:stats,
       sample:{ref,beginner:card.beginner,engineer:card.engineer,evidence:card.evidence}});
     schematics.push({id,name:label,components:[...index.components.values()],nets:[...index.nets.values()],
       pages:[{id:'netlist',name:'接线视图',note,startObject:'component:'+ref}]});
@@ -84,7 +84,7 @@ async function main(){
       const device=api.componentCard(index,index.componentFor('','U1'));
       assert.match(device.engineer,/I²C 与 SPI/);
     }
-    additional.push({id,confirmedThenRechecked:checkChoiceReset(api,source),netlistSha256:createHash('sha256').update(source).digest('hex'),
+    additional.push({id,resolved:require('./check-resolved.cjs')(api,id,JSON.parse(source),index,plan),confirmedThenRechecked:checkChoiceReset(api,source),netlistSha256:createHash('sha256').update(source).digest('hex'),
       before:inspect(old,source).stats,after:stats,modeReview:pulls.filter(f=>f.plan.busReview==='mux').map(f=>f.refs)});
   }
   // Each variant starts from its original, changing exactly one assignment.
@@ -134,7 +134,7 @@ async function main(){
   const page=api.projectHtml(await template(),{id:'wiring-lab',title:'见微 · 六张公开板复核',notice,schematics,
     start:{schematic:cases[0][0],page:'netlist',object:'component:R1',mode:'both'}});
   if(process.argv.includes('--save')){
-    assert.equal(version,'2.4.1');
+    assert.equal(version,'2.5.0');
     fs.mkdirSync(path.dirname(variant),{recursive:true});
     fs.writeFileSync(output,JSON.stringify(report,null,2)+'\n');fs.writeFileSync(variant,page);
   }else{

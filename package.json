@@ -1,6 +1,6 @@
 {
   "name": "schematic-reader",
-  "version": "2.4.1",
+  "version": "2.5.0",
   "private": true,
   "license": "MIT",
   "engines": {
@@ -17,6 +17,7 @@
     "check:v230": "node scripts/check-v230.cjs",
     "check:v231": "node scripts/check-v231.cjs",
     "check:v240:browser": "node scripts/check-v240-browser.cjs",
+    "check:v250": "node scripts/check-v250.cjs",
     "check:v240": "node scripts/check-v240.cjs",
     "test": "tsc -p tsconfig.test.json && node --test tests/*.test.cjs",
     "preview": "node scripts/preview.cjs",

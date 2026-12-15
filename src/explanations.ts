@@ -13,6 +13,7 @@ import {loadReading} from './load-reading';
 import {powerPaths} from './power-paths';
 import {interfacePaths} from './interface-paths';
 import {controlPaths} from './control-paths';
+import {modulePaths} from './module-paths';
 import {signalPaths} from './signal-paths';
 import {portReading} from './port-reading';
 
@@ -814,7 +815,7 @@ export function explainComponent(index: CircuitIndex, component: Component): Exp
     bufferReading(index, component, pins) ?? displayConnector(index, component, pins);
   if (functional) return {...functional, functional:true};
   const context = new Trace(index,component,pins);
-  const device = isolatedTerminal(context) ?? signalPaths(context) ?? powerPaths(context) ?? interfacePaths(context) ?? controlPaths(context) ?? portReading(context);
+  const device = isolatedTerminal(context) ?? signalPaths(context) ?? powerPaths(context) ?? interfacePaths(context) ?? controlPaths(context) ?? modulePaths(context) ?? portReading(context);
   if (device) return {...device,functional:true,branchReading:true};
   if (type === 'tvs' && pins.length >= 2) {
     const ground = pins.find(p => groundName.test(p.net.name));

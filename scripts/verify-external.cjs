@@ -31,7 +31,7 @@ async function verify(){
     const cards=parts.map(c=>api.componentCard(i,c));
     for(const card of cards)assert(card.beginner.trim()&&card.engineer.trim());
     const limited=cards.filter(b=>b.needsModelSummary).length;
-    const trace={name,source:netlist.source.schematic,sha256:netlist.source.sha256,parts:parts.length,limited,protect,
+    const trace={name,resolved:require('./check-resolved.cjs')(api,name,netlist,i,p),source:netlist.source.schematic,sha256:netlist.source.sha256,parts:parts.length,limited,protect,
       pending:parts.filter((_,n)=>cards[n].needsModelSummary).map(p=>p.ref).sort(),
       conditional:flags.map(f=>[f.refs,f.plan.role]),unclassified:p.features.filter(f=>f.plan.role==='unknown').map(f=>f.refs)};
     if(name.includes('INA219')){
@@ -64,7 +64,7 @@ async function verify(){
   }
   const output='competition/external-v'+version+'.json';
   if(process.argv.includes('--save')){
-    assert.equal(version,'2.4.1');
+    assert.equal(version,'2.5.0');
     fs.writeFileSync(output,JSON.stringify(report,null,2)+'\n');
   }else assert.deepEqual(JSON.parse(read(output)),report);
 }

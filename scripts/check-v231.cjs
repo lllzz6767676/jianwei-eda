@@ -29,7 +29,7 @@ async function verify() {
   for(const f of Object.values(zip.files)) {
     if(!f.dir)assert.doesNotMatch(readable(await f.async('string')),obsolete,f.name);
   }
-  const demos = ['assembly-demo','handbook-demo','field-demo','lab-demo','uno-demo','uno-review','cases']
+  const demos = ['assembly-demo','handbook-demo','field-demo','lab-demo','uno-demo','uno-review','cases','branches']
     .map(id=>'jianwei-'+id+'.html');
   for(const file of demos){
     const source=checked(dir+'/'+file).toString();

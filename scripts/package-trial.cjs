@@ -14,7 +14,8 @@ const start=[
   '',
   '先解压。复核单可直接打开，五个点读示例请用 Edge 或 Chrome 打开，选「仅离线点读」。全部无需密钥。',
   '',
-  '先看 jianwei-cases.html。切换入门、工程师，比较七张公开图改接一脚前后的实际讲解。',
+  '先看 jianwei-branches.html。按位号查看 112 条原讲解补充记录，以及新图改接引脚前后的判断。',
+  '打开 jianwei-cases.html 还可以比较七张公开图的原版与新版讲解。',
   '',
   '1. jianwei-assembly-demo.html',
   '   点 R2，选择要保留还是放弃指示灯。再确认调试和验收是否需要它，看装配建议有什么变化。',
@@ -60,6 +61,7 @@ async function main(){
   const read=file=>readFile(path.join(root,file));
   const sums=new Map((await read('competition/checksums.txt')).toString('utf8').trim().split(/\r?\n/).map(s=>s.split('  ').reverse()));
   const entries=new Map([[extension,'build/dist/'+extension],
+    ['jianwei-branches.html','build/dist/v'+version+'/jianwei-branches.html'],
     ['jianwei-cases.html','build/dist/v'+version+'/jianwei-cases.html'],
     ['jianwei-uno-review.html','build/dist/v'+version+'/jianwei-uno-review.html'],
     ...['assembly','uno','handbook','field','lab'].map(k=>'jianwei-'+k+'-demo.html').map(f=>[f,'build/dist/v'+version+'/'+f]),

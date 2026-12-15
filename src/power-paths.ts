@@ -118,7 +118,7 @@ function switched(t:Trace){
     const cpu=t.one(x,logic);
     if(!cpu)continue;
     const r=t.one(x,resistance),far=r&&t.far(r);
-    if(ground(y)&&r&&far&&t.one(far,(_,a)=>label(a)==='B')){
+    if(ground(y)&&r&&far&&t.one(far,(d,a)=>/NPN/i.test(id(d))&&label(a)==='B')){
       return t.make('开关控制信号下拉',[cpu,r,far],
         '芯片刚通电时可能还没给出命令。这颗电阻先把通往开关管的控制线拉低。',
         t.endpoint(cpu)+' 经 '+t.owner(r).ref+' 送往开关管基极，'+part.ref+' 提供默认低电平。',
