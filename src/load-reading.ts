@@ -28,10 +28,13 @@ function backup(t:Trace){
 }
 
 function lampPath(t:Trace,x:Pin,y:Pin){
-  const led=t.one(x,d=>kind(d)==='led'&&!bridge(d));
-  if(!led||t.near(x).length!==1)return;
+  const link=t.near(x).length===1?t.one(x,bridge):undefined;
+  const inner=link?t.far(link):x;
+  if(!inner||!distinct(inner,y))return;
+  const led=t.one(inner,d=>kind(d)==='led'&&!bridge(d));
+  if(!led||t.near(inner).length!==1)return;
   const end=t.far(led),pol=ledPolarity(led.endpoint);
-  if(!end||!pol||ledPolarity(end.endpoint)!==(pol==='A'?'K':'A')||!distinct(x,y,end))return;
+  if(!end||!pol||ledPolarity(end.endpoint)!==(pol==='A'?'K':'A')||!distinct(x,y,end)||!distinct(inner,y,end))return;
   // Never infer a connection across a jumper. Include the bridge condition
   // in both explanations and do not grant an omission proposal.
   const via=(p:Pin)=>{
@@ -41,16 +44,20 @@ function lampPath(t:Trace,x:Pin,y:Pin){
     if(far)return {j,p:far};
   };
   const an=via(pol==='A'?y:end),ka=via(pol==='K'?y:end);
-  if(!an||!ka||an.j&&ka.j||!distinct(an.p,ka.p,x))return;
-  const a=an.p,k=ka.p,j=an.j??ka.j;
+  if(!an||!ka||link&&(!signal(inner)||!signal(x))||[an.j,ka.j,link].filter(Boolean).length>1||!distinct(an.p,ka.p,x)||!distinct(an.p,ka.p,inner))return;
+  const a=an.p,k=ka.p,j=an.j??ka.j??link;
   const ledRef=t.owner(led).ref;
   const drive=t.near(a,logic)[0],sink=t.near(k,logic)[0];
   const q=t.one(k,(d,p)=>npn(d)&&label(p)==='C');
   const winding=t.one(k,coil);
   const gate=t.one(a,(d,p)=>/MOSFET[-_]N|AO34/i.test(id(d))&&label(p)==='G');
   let mode='',info='',proof:Pin|undefined;
-  if(high(a)&&ground(k)&&j){
+  if(high(a)&&ground(k)&&!j&&/3V3SW|EXT_PWR/i.test(net(a))){
+    mode='受控电源指示';info='灯能反映这路电源上有没有电压，不能用来证明所有负载工作正常。';
+  }else if(high(a)&&ground(k)&&j){
     mode='电源指示';info='接通电源时，灯可以亮起来。灯亮只能说明这条路有电流。';
+  }else if(high(a)&&signal(k)&&sink&&label(sink)==='PGOOD'){
+    mode='电源状态指示';proof=sink;info='芯片把状态脚拉低时灯可能点亮。灯亮代表什么，还要核对信号极性。';
   }else if(high(a)&&signal(k)&&q&&winding){
     mode='继电器驱动指示';proof=winding;info='它能显示控制线圈的开关是否在导通。灯亮也不能证明里面的金属触点已经接好。';
   }else if(high(a)&&signal(k)&&sink&&label(sink)==='STAT'&&/MCP738|CHARG/i.test(id(t.owner(sink)))){
@@ -59,11 +66,11 @@ function lampPath(t:Trace,x:Pin,y:Pin){
     mode='串口活动指示';proof=sink;info='传数据时，信号电压降得足够低，灯就会有电流通过。灯闪不代表数据一定传对了。';
   }else if(ground(k)&&signal(a)&&j&&gate){
     mode='开关控制指示';proof=gate;info='灯跟着开关的控制信号亮灭。它不直接测量外接负载有没有工作。';
-  }else if(ground(k)&&signal(a)&&drive&&/^(?:STAT(?:_?LED)?|PWR_LED|STATUS|LED\d*)$/i.test(net(a))){
+  }else if(ground(k)&&signal(a)&&drive&&(/(?:^|[_/])(?:STAT(?:_?LED)?|PWR_LED|STATUS|LED\d*)$/i.test(net(a))||/(?:^|[_/])(?:D\d+|GPIO\d+|P[A-Z]\d+)$/i.test(net(a)))){
     mode='控制器状态指示';proof=drive;info='由芯片控制灯的亮灭。具体表示哪种状态，要看程序。';
   }else return;
   const when=j?'焊桥 '+t.owner(j).ref+' 接通时，':'';
-  return t.make(mode+'灯限流',[led,end,j,a,k,proof,q],
+  return t.make(mode+'灯限流',[led,end,j,inner,a,k,proof,q],
     when+'这颗电阻限制流过 '+ledRef+' 的电流。'+info,
     when+'正向电流路径为 '+net(a)+' → '+(pol==='A'?t.part.ref+' → '+ledRef:ledRef+' → '+t.part.ref)+' → '+net(k)+'。'+
     (proof?'信号端接 '+t.endpoint(proof)+'。':'')+info,

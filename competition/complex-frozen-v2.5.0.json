@@ -1,0 +1,1351 @@
+{
+  "sourceCommit": "4a6b8866265c710142a8373eee99692979c7d06d",
+  "version": "frozen",
+  "results": [
+    {
+      "name": "Adafruit Circuit Playground Express.sch",
+      "source": "https://github.com/adafruit/Adafruit-Circuit-Playground-Express-PCB/blob/2962c0cb972e031d070303bbeda3ed95a2098951/Adafruit%20Circuit%20Playground%20Express.sch",
+      "sha256": "7d3dadba8147bb3239c5a4c3401fd8a17fd65bc106498505477086b0ae4dd077",
+      "sheets": 1,
+      "components": 70,
+      "nets": 57,
+      "pending": [
+        "3.3VTAP",
+        "3V3TAP2",
+        "D6",
+        "F1",
+        "GND3TAP",
+        "GNDTAP",
+        "GNDTAP2",
+        "IC1",
+        "IC2",
+        "IO10",
+        "IO12",
+        "IO9",
+        "LED1",
+        "LED10",
+        "LED2",
+        "LED3",
+        "LED4",
+        "LED5",
+        "LED6",
+        "LED7",
+        "LED8",
+        "LED9",
+        "R1",
+        "R10",
+        "R4",
+        "R5",
+        "R7",
+        "R8",
+        "R9",
+        "RX",
+        "SCL",
+        "SDA",
+        "SP1",
+        "SW1",
+        "SW2",
+        "SWITCH",
+        "THM1",
+        "TX",
+        "U$5",
+        "U1",
+        "U2",
+        "U4",
+        "VCC2"
+      ],
+      "protect": [
+        "F1",
+        "IC2",
+        "U2",
+        "R4",
+        "U3",
+        "U$5",
+        "IC4",
+        "U4",
+        "LED4",
+        "SP1"
+      ],
+      "candidates": [
+        [
+          "R2"
+        ],
+        [
+          "R3",
+          "PWR"
+        ],
+        [
+          "R6"
+        ]
+      ],
+      "forbidden": [],
+      "checks": [
+        {
+          "ref": "U2",
+          "pad": "C",
+          "from": "3.3V",
+          "role": "光照",
+          "detected": "U2 的装配用途",
+          "basic": false,
+          "technical": false,
+          "matched": false,
+          "changed": false,
+          "beginner": "U2 的 E 脚与R4 的 2 脚 直接相连。留空后，U2 不再接入 A8_LIGHT。还需确认这个脚在 LIGHT_ALS-PT19-315C 上负责输入、输出还是供电，才能判断R4 的哪项功能会受影响。",
+          "engineer": "U2 的 E 脚与R4 的 2 脚 直接相连。留空后，U2 不再接入 A8_LIGHT。还需确认这个脚在 LIGHT_ALS-PT19-315C 上负责输入、输出还是供电，才能判断R4 的哪项功能会受影响。",
+          "evidence": [
+            "U2 · C ↔ R3 · 2 ↔ C6 · 1（3.3V）",
+            "U2 · E ↔ R4 · 2 ↔ U$5 · 16/PA11/I11/AIN19/SERCOM0+2.3/I2SF0（A8_LIGHT）"
+          ],
+          "after": {
+            "detected": "U2 的装配用途",
+            "beginner": "U2 的 E 脚与R4 的 2 脚 直接相连。留空后，U2 不再接入 A8_LIGHT。还需确认这个脚在 LIGHT_ALS-PT19-315C 上负责输入、输出还是供电，才能判断R4 的哪项功能会受影响。",
+            "engineer": "U2 的 E 脚与R4 的 2 脚 直接相连。留空后，U2 不再接入 A8_LIGHT。还需确认这个脚在 LIGHT_ALS-PT19-315C 上负责输入、输出还是供电，才能判断R4 的哪项功能会受影响。",
+            "evidence": [
+              "U2 · C（JW_ISOLATED_PIN）",
+              "U2 · E ↔ R4 · 2 ↔ U$5 · 16/PA11/I11/AIN19/SERCOM0+2.3/I2SF0（A8_LIGHT）"
+            ]
+          }
+        },
+        {
+          "ref": "R4",
+          "pad": "1",
+          "from": "GND",
+          "role": "光照",
+          "detected": "R4 的装配用途",
+          "basic": false,
+          "technical": false,
+          "matched": false,
+          "changed": false,
+          "beginner": "R4 把 地线 GND连到A8_LIGHT 这条线。少焊 R4，经过这颗电阻的路就断了。先核对 GND 和 A8_LIGHT 之间是否还需要经过这颗电阻的电流。",
+          "engineer": "R4（10K） 串接 GND 与 A8_LIGHT。留空会断开这条路。以两个引脚的实际压差 ΔV 和非零阻值 R 复核电流，I = ΔV / R。",
+          "evidence": [
+            "R4 · 1 ↔ C4 · 2 ↔ PWR · C/K（GND）",
+            "R4 · 2 ↔ U2 · E ↔ U$5 · 16/PA11/I11/AIN19/SERCOM0+2.3/I2SF0（A8_LIGHT）"
+          ],
+          "after": {
+            "detected": "R4 的装配用途",
+            "beginner": "R4 把 A8_LIGHT 这条线连到JW_ISOLATED_PIN 这条线。少焊 R4，经过这颗电阻的路就断了。先核对 A8_LIGHT 和 JW_ISOLATED_PIN 之间是否还需要经过这颗电阻的电流。",
+            "engineer": "R4（10K） 串接 A8_LIGHT 与 JW_ISOLATED_PIN。留空会断开这条路。以两个引脚的实际压差 ΔV 和非零阻值 R 复核电流，I = ΔV / R。",
+            "evidence": [
+              "R4 · 2 ↔ U2 · E ↔ U$5 · 16/PA11/I11/AIN19/SERCOM0+2.3/I2SF0（A8_LIGHT）",
+              "R4 · 1（JW_ISOLATED_PIN）"
+            ]
+          }
+        },
+        {
+          "ref": "IC2",
+          "pad": "1",
+          "from": "N$15",
+          "role": "音频",
+          "detected": "IC2 的装配用途",
+          "basic": false,
+          "technical": false,
+          "matched": false,
+          "changed": false,
+          "beginner": "IC2 的 1 脚与SP1 的 + 脚 直接相连。留空后，IC2 不再接入 N$15。还需确认这个脚在 PAM8301 上负责输入、输出还是供电，才能判断SP1 的哪项功能会受影响。",
+          "engineer": "IC2 的 1 脚与SP1 的 + 脚 直接相连。留空后，IC2 不再接入 N$15。还需确认这个脚在 PAM8301 上负责输入、输出还是供电，才能判断SP1 的哪项功能会受影响。",
+          "evidence": [
+            "IC2 · 5/VDD ↔ C4 · 1 ↔ C5 · 1（VCC）",
+            "IC2 · 2/GND ↔ C4 · 2 ↔ PWR · C/K（GND）",
+            "IC2 · 1/VO_N ↔ SP1 · +（N$15）",
+            "IC2 · 6/VO_P ↔ SP1 · -（N$9）",
+            "IC2 · 4//SD ↔ U$5 · 45/PA30/I10/SECOM1.2/SWCLK ↔ TP5 · P$1（SWCLK/SPK_SD）",
+            "IC2 · 3/IN ↔ R1 · 2（N$8）"
+          ],
+          "after": {
+            "detected": "IC2 的装配用途",
+            "beginner": "IC2 的 6 脚与SP1 的 - 脚 直接相连。留空后，IC2 不再接入 N$9。还需确认这个脚在 PAM8301 上负责输入、输出还是供电，才能判断SP1 的哪项功能会受影响。",
+            "engineer": "IC2 的 6 脚与SP1 的 - 脚 直接相连。留空后，IC2 不再接入 N$9。还需确认这个脚在 PAM8301 上负责输入、输出还是供电，才能判断SP1 的哪项功能会受影响。",
+            "evidence": [
+              "IC2 · 5/VDD ↔ C4 · 1 ↔ C5 · 1（VCC）",
+              "IC2 · 2/GND ↔ C4 · 2 ↔ PWR · C/K（GND）",
+              "IC2 · 6/VO_P ↔ SP1 · -（N$9）",
+              "IC2 · 4//SD ↔ U$5 · 45/PA30/I10/SECOM1.2/SWCLK ↔ TP5 · P$1（SWCLK/SPK_SD）",
+              "IC2 · 1/VO_N（JW_ISOLATED_PIN）",
+              "IC2 · 3/IN ↔ R1 · 2（N$8）"
+            ]
+          }
+        },
+        {
+          "ref": "U3",
+          "pad": "5",
+          "from": "3.3V",
+          "role": "稳压",
+          "detected": "VCC 到 3.3V 的稳压供电",
+          "basic": false,
+          "technical": true,
+          "matched": false,
+          "changed": true,
+          "beginner": "这颗芯片从 VCC 取电，把电压稳住后送到 3.3V 这条线。靠它供电的零件还要用，就保留它。要省掉它，得先确认另一个电源能给这条线提供合适的电压和足够的电流。",
+          "engineer": "线性稳压器的输入 1 脚接 VCC，输出 5 脚接 3.3V。使能脚接 VCC。稳压成立需要合适的输入压差、负载及电容。",
+          "evidence": [
+            "U3 · 1/IN ↔ C4 · 1 ↔ C5 · 1（VCC）",
+            "U3 · 5/OUT ↔ R3 · 2 ↔ C6 · 1（3.3V）",
+            "U3 · 3/EN ↔ C4 · 1 ↔ C5 · 1（VCC）"
+          ],
+          "after": {
+            "detected": "VCC 到 JW_ISOLATED_PIN 的稳压供电",
+            "beginner": "这颗芯片从 VCC 取电，把电压稳住后送到 JW_ISOLATED_PIN 这条线。靠它供电的零件还要用，就保留它。要省掉它，得先确认另一个电源能给这条线提供合适的电压和足够的电流。",
+            "engineer": "线性稳压器的输入 1 脚接 VCC，输出 5 脚接 JW_ISOLATED_PIN。使能脚接 VCC。稳压成立需要合适的输入压差、负载及电容。",
+            "evidence": [
+              "U3 · 1/IN ↔ C4 · 1 ↔ C5 · 1（VCC）",
+              "U3 · 5/OUT（JW_ISOLATED_PIN）",
+              "U3 · 3/EN ↔ C4 · 1 ↔ C5 · 1（VCC）"
+            ]
+          }
+        },
+        {
+          "ref": "LED4",
+          "pad": "3",
+          "from": "N$20",
+          "role": "彩灯",
+          "detected": "LED4 的装配用途",
+          "basic": false,
+          "technical": false,
+          "matched": false,
+          "changed": false,
+          "beginner": "LED4 的 1 脚与LED3 的 3 脚（DO） 直接相连。留空后，LED4 不再接入 N$19。还需确认这个脚在 WS2812B 上负责输入、输出还是供电，才能判断LED3 的哪项功能会受影响。",
+          "engineer": "LED4 的 1 脚与LED3 的 3 脚（DO） 直接相连。留空后，LED4 不再接入 N$19。还需确认这个脚在 WS2812B 上负责输入、输出还是供电，才能判断LED3 的哪项功能会受影响。",
+          "evidence": [
+            "LED4 · 4/GND ↔ C4 · 2 ↔ PWR · C/K（GND）",
+            "LED4 · 2/VDD ↔ R3 · 2 ↔ C6 · 1（3.3V）",
+            "LED4 · 1/DI ↔ LED3 · 3/DO（N$19）",
+            "LED4 · 3/DO ↔ LED5 · 1/DI（N$20）"
+          ],
+          "after": {
+            "detected": "LED4 的装配用途",
+            "beginner": "LED4 的 1 脚与LED3 的 3 脚（DO） 直接相连。留空后，LED4 不再接入 N$19。还需确认这个脚在 WS2812B 上负责输入、输出还是供电，才能判断LED3 的哪项功能会受影响。",
+            "engineer": "LED4 的 1 脚与LED3 的 3 脚（DO） 直接相连。留空后，LED4 不再接入 N$19。还需确认这个脚在 WS2812B 上负责输入、输出还是供电，才能判断LED3 的哪项功能会受影响。",
+            "evidence": [
+              "LED4 · 4/GND ↔ C4 · 2 ↔ PWR · C/K（GND）",
+              "LED4 · 2/VDD ↔ R3 · 2 ↔ C6 · 1（3.3V）",
+              "LED4 · 1/DI ↔ LED3 · 3/DO（N$19）",
+              "LED4 · 3/DO（JW_ISOLATED_PIN）"
+            ]
+          }
+        },
+        {
+          "ref": "R5",
+          "pad": "2",
+          "from": "N$10",
+          "role": "指示",
+          "detected": "R5 的装配用途",
+          "basic": false,
+          "technical": false,
+          "matched": false,
+          "changed": false,
+          "beginner": "R5 把 L 的 A 脚连到U$5 的 26 脚（PA17/I2C/I1/SERCOM1+3.1）。少焊 R5，经过这颗电阻的路就断了。先核对 N$10 和 D13_LED 之间是否还需要经过这颗电阻的电流。",
+          "engineer": "R5（1K） 串接 N$10 与 D13_LED。留空会断开这条路。以两个引脚的实际压差 ΔV 和非零阻值 R 复核电流，I = ΔV / R。",
+          "evidence": [
+            "R5 · 2 ↔ L · A（N$10）",
+            "R5 · 1 ↔ U$5 · 26/PA17/I2C/I1/SERCOM1+3.1（D13_LED）"
+          ],
+          "after": {
+            "detected": "R5 的装配用途",
+            "beginner": "R5 把 U$5 的 26 脚（PA17/I2C/I1/SERCOM1+3.1）连到JW_ISOLATED_PIN 这条线。少焊 R5，经过这颗电阻的路就断了。先核对 D13_LED 和 JW_ISOLATED_PIN 之间是否还需要经过这颗电阻的电流。",
+            "engineer": "R5（1K） 串接 D13_LED 与 JW_ISOLATED_PIN。留空会断开这条路。以两个引脚的实际压差 ΔV 和非零阻值 R 复核电流，I = ΔV / R。",
+            "evidence": [
+              "R5 · 1 ↔ U$5 · 26/PA17/I2C/I1/SERCOM1+3.1（D13_LED）",
+              "R5 · 2（JW_ISOLATED_PIN）"
+            ]
+          }
+        }
+      ],
+      "confirmedThenRechecked": [
+        {
+          "refs": "R2",
+          "role": "bus-pullup",
+          "fields": [
+            "externalPullup",
+            "busMeasured"
+          ],
+          "pins": [
+            [
+              "R2",
+              "1",
+              "3.3V"
+            ],
+            [
+              "R2",
+              "2",
+              "LIS_SDA"
+            ]
+          ]
+        },
+        {
+          "refs": "R3、PWR",
+          "role": "indicator",
+          "fields": [
+            "noDebug",
+            "noAcceptance"
+          ],
+          "pins": [
+            [
+              "R3",
+              "1",
+              "N$1"
+            ],
+            [
+              "R3",
+              "2",
+              "3.3V"
+            ],
+            [
+              "PWR",
+              "A",
+              "N$1"
+            ],
+            [
+              "PWR",
+              "C",
+              "GND"
+            ]
+          ]
+        },
+        {
+          "refs": "R6",
+          "role": "bus-pullup",
+          "fields": [
+            "externalPullup",
+            "busMeasured"
+          ],
+          "pins": [
+            [
+              "R6",
+              "1",
+              "3.3V"
+            ],
+            [
+              "R6",
+              "2",
+              "LIS_SCL"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Adafruit PyBadge.sch",
+      "source": "https://github.com/adafruit/Adafruit-PyBadge-PCB/blob/992e322d5b4b0b9a2b60a809ba2ebaa2b0cfe090/Adafruit%20PyBadge.sch",
+      "sha256": "bcba00d94035ad16df4e854074632ff9a5a07401dfcf6f55bb0603d94f8d4c76",
+      "sheets": 1,
+      "components": 84,
+      "nets": 86,
+      "pending": [
+        "A",
+        "B",
+        "DOWN",
+        "IC1",
+        "IC2",
+        "LCD1",
+        "LED1",
+        "LED2",
+        "LED3",
+        "LED4",
+        "LED5",
+        "LEFT",
+        "MS1",
+        "NEOPIX",
+        "R12",
+        "R15",
+        "R16",
+        "R5",
+        "R6",
+        "R9",
+        "RIGHT",
+        "SELECT",
+        "SENSE",
+        "SP1",
+        "START",
+        "SW11",
+        "U$13",
+        "U1",
+        "U3",
+        "U4",
+        "UP"
+      ],
+      "protect": [
+        "U3",
+        "R8",
+        "U4",
+        "R3",
+        "IC1",
+        "LED2",
+        "IC2",
+        "U$24",
+        "U1",
+        "LCD1"
+      ],
+      "candidates": [],
+      "forbidden": [],
+      "checks": [
+        {
+          "ref": "R2",
+          "pad": "2",
+          "from": "CHG_LED",
+          "role": "充电灯",
+          "detected": "充电状态指示灯限流",
+          "basic": true,
+          "technical": true,
+          "matched": true,
+          "changed": true,
+          "beginner": "这颗电阻限制流过 CHG 的电流。充电芯片把这根线拉低时，灯就有电流通过。它显示充电状态，不负责给电池充电。留空会断开这一路指示。短接会失去限流，可能损坏灯或驱动脚。",
+          "engineer": "正向电流路径为 VBUS → CHG → R2 → CHG_LED。信号端接 U3.1 (STAT)。充电芯片把这根线拉低时，灯就有电流通过。它显示充电状态，不负责给电池充电。留空会断开这一路指示。短接会失去限流，可能损坏灯或驱动脚。 接线为 CHG_LED ↔ R2.2，N$1 ↔ R2.1。",
+          "evidence": [
+            "CHG_LED ↔ R2.2 ↔ U3.1 (STAT)",
+            "N$1 ↔ R2.1 ↔ CHG.C (K)",
+            "VBUS ↔ CHG.A"
+          ],
+          "after": {
+            "detected": "R2 的装配用途",
+            "beginner": "R2 把 CHG 的 C 脚（K）连到JW_ISOLATED_PIN 这条线。少焊 R2，经过这颗电阻的路就断了。先核对 N$1 和 JW_ISOLATED_PIN 之间是否还需要经过这颗电阻的电流。",
+            "engineer": "R2（1K） 串接 N$1 与 JW_ISOLATED_PIN。留空会断开这条路。以两个引脚的实际压差 ΔV 和非零阻值 R 复核电流，I = ΔV / R。",
+            "evidence": [
+              "R2 · 1 ↔ CHG · C/K（N$1）",
+              "R2 · 2（JW_ISOLATED_PIN）"
+            ]
+          }
+        },
+        {
+          "ref": "R8",
+          "pad": "1",
+          "from": "CHG_RATE",
+          "role": "充电电流",
+          "detected": "充电电流设置",
+          "basic": true,
+          "technical": false,
+          "matched": false,
+          "changed": true,
+          "beginner": "充电芯片会根据这颗电阻的大小决定充电电流。少装会改变充电设定。即便不需要充电指示灯，也应保留这颗电阻。",
+          "engineer": "R8.1 (1) 接 CHG_RATE，R8.2 (2) 接 GND。U3.5 (PROG) 经 R8 接地。少装会改变充电设定。即便不需要充电指示灯，也应保留这颗电阻。",
+          "evidence": [
+            "R8.1 (1) → CHG_RATE ↔ U3.5 (PROG)",
+            "R8.2 (2) → GND ↔ C7.2 (2)、C8.2 (2)、L.C (K)"
+          ],
+          "after": {
+            "detected": "R8 的装配用途",
+            "beginner": "R8 把 地线 GND连到JW_ISOLATED_PIN 这条线。少焊 R8，经过这颗电阻的路就断了。先核对 GND 和 JW_ISOLATED_PIN 之间是否还需要经过这颗电阻的电流。",
+            "engineer": "R8（4.7K） 串接 GND 与 JW_ISOLATED_PIN。留空会断开这条路。以两个引脚的实际压差 ΔV 和非零阻值 R 复核电流，I = ΔV / R。",
+            "evidence": [
+              "R8 · 2 ↔ C7 · 2 ↔ C8 · 2（GND）",
+              "R8 · 1（JW_ISOLATED_PIN）"
+            ]
+          }
+        },
+        {
+          "ref": "IC1",
+          "pad": "9",
+          "from": "BUTTON_OUT",
+          "role": "按键采集",
+          "detected": "IC1 的装配用途",
+          "basic": false,
+          "technical": false,
+          "matched": false,
+          "changed": false,
+          "beginner": "IC1 的 9 脚与U$24 的 59 脚（PB30/I14/SERCOM5.1/SWO） 直接相连。留空后，IC1 不再接入 BUTTON_OUT。还需确认这个脚在 74*165 上负责输入、输出还是供电，才能判断U$24 的哪项功能会受影响。",
+          "engineer": "IC1 的 9 脚与U$24 的 59 脚（PB30/I14/SERCOM5.1/SWO） 直接相连。留空后，IC1 不再接入 BUTTON_OUT。还需确认这个脚在 74*165 上负责输入、输出还是供电，才能判断U$24 的哪项功能会受影响。",
+          "evidence": [
+            "IC1 · 16/VCC ↔ C7 · 1 ↔ C8 · 1（+3V3）",
+            "IC1 · 8/GND ↔ C7 · 2 ↔ C8 · 2（GND）",
+            "IC1 · 10/SER ↔ C7 · 2 ↔ C8 · 2（GND）",
+            "IC1 · 15/INH ↔ C7 · 2 ↔ C8 · 2（GND）",
+            "IC1 · 11/A ↔ LEFT · A/P ↔ LEFT · A'/P1（BUTTON0）",
+            "IC1 · 12/B ↔ UP · A/P ↔ UP · A'/P1（BUTTON1）",
+            "IC1 · 13/C ↔ DOWN · A/P ↔ DOWN · A'/P1（BUTTON2）",
+            "IC1 · 14/D ↔ RIGHT · A/P ↔ RIGHT · A'/P1（BUTTON3）"
+          ],
+          "after": {
+            "detected": "IC1 的装配用途",
+            "beginner": "IC1 的 2 脚与U$24 的 60 脚（PB31/I15/SERCOM5.0） 直接相连。留空后，IC1 不再接入 BUTTON_CLK。还需确认这个脚在 74*165 上负责输入、输出还是供电，才能判断U$24 的哪项功能会受影响。",
+            "engineer": "IC1 的 2 脚与U$24 的 60 脚（PB31/I15/SERCOM5.0） 直接相连。留空后，IC1 不再接入 BUTTON_CLK。还需确认这个脚在 74*165 上负责输入、输出还是供电，才能判断U$24 的哪项功能会受影响。",
+            "evidence": [
+              "IC1 · 16/VCC ↔ C7 · 1 ↔ C8 · 1（+3V3）",
+              "IC1 · 8/GND ↔ C7 · 2 ↔ C8 · 2（GND）",
+              "IC1 · 10/SER ↔ C7 · 2 ↔ C8 · 2（GND）",
+              "IC1 · 15/INH ↔ C7 · 2 ↔ C8 · 2（GND）",
+              "IC1 · 11/A ↔ LEFT · A/P ↔ LEFT · A'/P1（BUTTON0）",
+              "IC1 · 12/B ↔ UP · A/P ↔ UP · A'/P1（BUTTON1）",
+              "IC1 · 13/C ↔ DOWN · A/P ↔ DOWN · A'/P1（BUTTON2）",
+              "IC1 · 14/D ↔ RIGHT · A/P ↔ RIGHT · A'/P1（BUTTON3）"
+            ]
+          }
+        },
+        {
+          "ref": "R3",
+          "pad": "1",
+          "from": "GND",
+          "role": "光照",
+          "detected": "R3 的装配用途",
+          "basic": false,
+          "technical": false,
+          "matched": false,
+          "changed": false,
+          "beginner": "芯片从 A7_LIGHT 读信号时，如果外部暂时没有信号，这颗电阻让它保持接近 GND 的电压。这个输入还要用，就先保留电阻。想省掉时，先确认有别的电路能稳住它的电压。",
+          "engineer": "R3 在 A7_LIGHT 和 GND 间提供下拉路径。U$24 · 5/PB04/I4/AIN6 处于高阻输入时，该路径可建立默认电平。",
+          "evidence": [
+            "R3 · 1 ↔ C7 · 2 ↔ C8 · 2（GND）",
+            "R3 · 2 ↔ U$24 · 5/PB04/I4/AIN6 ↔ U4 · 1_E/E（A7_LIGHT）"
+          ],
+          "after": {
+            "detected": "R3 的装配用途",
+            "beginner": "R3 把 A7_LIGHT 这条线连到JW_ISOLATED_PIN 这条线。少焊 R3，经过这颗电阻的路就断了。先核对 A7_LIGHT 和 JW_ISOLATED_PIN 之间是否还需要经过这颗电阻的电流。",
+            "engineer": "R3（10K） 串接 A7_LIGHT 与 JW_ISOLATED_PIN。留空会断开这条路。以两个引脚的实际压差 ΔV 和非零阻值 R 复核电流，I = ΔV / R。",
+            "evidence": [
+              "R3 · 2 ↔ U4 · 1_E/E ↔ U$24 · 5/PB04/I4/AIN6（A7_LIGHT）",
+              "R3 · 1（JW_ISOLATED_PIN）"
+            ]
+          }
+        },
+        {
+          "ref": "IC2",
+          "pad": "6",
+          "from": "SPKR-",
+          "role": "音频",
+          "detected": "IC2 的装配用途",
+          "basic": false,
+          "technical": false,
+          "matched": false,
+          "changed": false,
+          "beginner": "IC2 的 4 脚与U$24 的 51 脚（PA27/I11） 直接相连。留空后，IC2 不再接入 SPKR_EN。还需确认这个脚在 PAM8301 上负责输入、输出还是供电，才能判断U$24 的哪项功能会受影响。",
+          "engineer": "IC2 的 4 脚与U$24 的 51 脚（PA27/I11） 直接相连。留空后，IC2 不再接入 SPKR_EN。还需确认这个脚在 PAM8301 上负责输入、输出还是供电，才能判断U$24 的哪项功能会受影响。",
+          "evidence": [
+            "IC2 · 2/GND ↔ C7 · 2 ↔ C8 · 2（GND）",
+            "IC2 · 5/VDD ↔ U2 · 1/IN ↔ LED1 · 2/VDD（V+）",
+            "IC2 · 1/VO_N ↔ U$13 · 1 ↔ SJ2 · 1（SPKR+）",
+            "IC2 · 6/VO_P ↔ U$13 · 2 ↔ SP1 · +（SPKR-）",
+            "IC2 · 4//SD ↔ U$24 · 51/PA27/I11（SPKR_EN）",
+            "IC2 · 3/IN ↔ R12 · 2（N$10）"
+          ],
+          "after": {
+            "detected": "IC2 的装配用途",
+            "beginner": "IC2 的 4 脚与U$24 的 51 脚（PA27/I11） 直接相连。留空后，IC2 不再接入 SPKR_EN。还需确认这个脚在 PAM8301 上负责输入、输出还是供电，才能判断U$24 的哪项功能会受影响。",
+            "engineer": "IC2 的 4 脚与U$24 的 51 脚（PA27/I11） 直接相连。留空后，IC2 不再接入 SPKR_EN。还需确认这个脚在 PAM8301 上负责输入、输出还是供电，才能判断U$24 的哪项功能会受影响。",
+            "evidence": [
+              "IC2 · 2/GND ↔ C7 · 2 ↔ C8 · 2（GND）",
+              "IC2 · 5/VDD ↔ U2 · 1/IN ↔ LED1 · 2/VDD（V+）",
+              "IC2 · 1/VO_N ↔ U$13 · 1 ↔ SJ2 · 1（SPKR+）",
+              "IC2 · 4//SD ↔ U$24 · 51/PA27/I11（SPKR_EN）",
+              "IC2 · 3/IN ↔ R12 · 2（N$10）",
+              "IC2 · 6/VO_P（JW_ISOLATED_PIN）"
+            ]
+          }
+        },
+        {
+          "ref": "LED2",
+          "pad": "3",
+          "from": "N$4",
+          "role": "彩灯",
+          "detected": "LED2 的装配用途",
+          "basic": false,
+          "technical": false,
+          "matched": false,
+          "changed": false,
+          "beginner": "LED2 的 1 脚与LED1 的 3 脚（DO） 直接相连。留空后，LED2 不再接入 N$3。还需确认这个脚在 WS2812B 上负责输入、输出还是供电，才能判断LED1 的哪项功能会受影响。",
+          "engineer": "LED2 的 1 脚与LED1 的 3 脚（DO） 直接相连。留空后，LED2 不再接入 N$3。还需确认这个脚在 WS2812B 上负责输入、输出还是供电，才能判断LED1 的哪项功能会受影响。",
+          "evidence": [
+            "LED2 · 4/GND ↔ C7 · 2 ↔ C8 · 2（GND）",
+            "LED2 · 2/VDD ↔ U2 · 1/IN ↔ LED1 · 2/VDD（V+）",
+            "LED2 · 1/DI ↔ LED1 · 3/DO（N$3）",
+            "LED2 · 3/DO ↔ LED3 · 1/DI ↔ R9 · 2（N$4）"
+          ],
+          "after": {
+            "detected": "LED2 的装配用途",
+            "beginner": "LED2 的 1 脚与LED1 的 3 脚（DO） 直接相连。留空后，LED2 不再接入 N$3。还需确认这个脚在 WS2812B 上负责输入、输出还是供电，才能判断LED1 的哪项功能会受影响。",
+            "engineer": "LED2 的 1 脚与LED1 的 3 脚（DO） 直接相连。留空后，LED2 不再接入 N$3。还需确认这个脚在 WS2812B 上负责输入、输出还是供电，才能判断LED1 的哪项功能会受影响。",
+            "evidence": [
+              "LED2 · 4/GND ↔ C7 · 2 ↔ C8 · 2（GND）",
+              "LED2 · 2/VDD ↔ U2 · 1/IN ↔ LED1 · 2/VDD（V+）",
+              "LED2 · 1/DI ↔ LED1 · 3/DO（N$3）",
+              "LED2 · 3/DO（JW_ISOLATED_PIN）"
+            ]
+          }
+        }
+      ],
+      "confirmedThenRechecked": []
+    },
+    {
+      "name": "Adafruit PyPortal.sch",
+      "source": "https://github.com/adafruit/Adafruit-PyPortal-PCB/blob/90d9aa7ba3f892fd4adb31815c99ede26c10757c/Adafruit%20PyPortal.sch",
+      "sha256": "e6fc1077994e71ae5d1c4b1b7e4f08d78760206d7642426b6e436a317a8f1a0d",
+      "sheets": 3,
+      "components": 74,
+      "nets": 75,
+      "pending": [
+        "CON1",
+        "IC1",
+        "IC2",
+        "LED1",
+        "NEOPIX",
+        "R1",
+        "R11",
+        "R12",
+        "R13",
+        "R14",
+        "R2",
+        "R21",
+        "R3",
+        "R4",
+        "R5",
+        "R7",
+        "SENSE",
+        "SP1",
+        "TP5",
+        "U$24",
+        "U2",
+        "U4",
+        "X1"
+      ],
+      "protect": [
+        "U$2",
+        "U$24",
+        "U1",
+        "R6",
+        "U2",
+        "U3",
+        "U4",
+        "R8",
+        "X1",
+        "IC2",
+        "X6",
+        "PTC1"
+      ],
+      "candidates": [
+        [
+          "R10",
+          "L"
+        ],
+        [
+          "R16"
+        ],
+        [
+          "R17"
+        ]
+      ],
+      "forbidden": [],
+      "checks": [
+        {
+          "ref": "U1",
+          "pad": "5",
+          "from": "3.3V",
+          "role": "稳压",
+          "detected": "+5V 到 3.3V 的稳压供电",
+          "basic": false,
+          "technical": true,
+          "matched": false,
+          "changed": true,
+          "beginner": "这颗芯片从 +5V 取电，把电压稳住后送到 3.3V 这条线。靠它供电的零件还要用，就保留它。要省掉它，得先确认另一个电源能给这条线提供合适的电压和足够的电流。",
+          "engineer": "线性稳压器的输入 1 脚接 +5V，输出 5 脚接 3.3V。使能脚接 +5V。稳压成立需要合适的输入压差、负载及电容。",
+          "evidence": [
+            "U1 · 1/IN ↔ R1 · 1 ↔ R2 · 1（+5V）",
+            "U1 · 5/OUT ↔ C3 · 1 ↔ C4 · 1（3.3V）",
+            "U1 · 3/EN ↔ R1 · 1 ↔ R2 · 1（+5V）"
+          ],
+          "after": {
+            "detected": "+5V 到 JW_ISOLATED_PIN 的稳压供电",
+            "beginner": "这颗芯片从 +5V 取电，把电压稳住后送到 JW_ISOLATED_PIN 这条线。靠它供电的零件还要用，就保留它。要省掉它，得先确认另一个电源能给这条线提供合适的电压和足够的电流。",
+            "engineer": "线性稳压器的输入 1 脚接 +5V，输出 5 脚接 JW_ISOLATED_PIN。使能脚接 +5V。稳压成立需要合适的输入压差、负载及电容。",
+            "evidence": [
+              "U1 · 1/IN ↔ R1 · 1 ↔ R2 · 1（+5V）",
+              "U1 · 5/OUT（JW_ISOLATED_PIN）",
+              "U1 · 3/EN ↔ R1 · 1 ↔ R2 · 1（+5V）"
+            ]
+          }
+        },
+        {
+          "ref": "R8",
+          "pad": "1",
+          "from": "GND",
+          "role": "光照",
+          "detected": "R8 的装配用途",
+          "basic": false,
+          "technical": false,
+          "matched": false,
+          "changed": false,
+          "beginner": "芯片从 LIGHT 读信号时，如果外部暂时没有信号，这颗电阻让它保持接近 GND 的电压。这个输入还要用，就先保留电阻。想省掉时，先确认有别的电路能稳住它的电压。",
+          "engineer": "R8 在 LIGHT 和 GND 间提供下拉路径。U$2 · 16/PA07/I7/AIN7/SERCOM0.3 处于高阻输入时，该路径可建立默认电平。",
+          "evidence": [
+            "R8 · 1 ↔ Q1 · E ↔ C3 · 2（GND）",
+            "R8 · 2 ↔ U$2 · 16/PA07/I7/AIN7/SERCOM0.3 ↔ U4 · 1_E/E（LIGHT）"
+          ],
+          "after": {
+            "detected": "R8 的装配用途",
+            "beginner": "R8 把 LIGHT 这条线连到JW_ISOLATED_PIN 这条线。少焊 R8，经过这颗电阻的路就断了。先核对 LIGHT 和 JW_ISOLATED_PIN 之间是否还需要经过这颗电阻的电流。",
+            "engineer": "R8（10K） 串接 LIGHT 与 JW_ISOLATED_PIN。留空会断开这条路。以两个引脚的实际压差 ΔV 和非零阻值 R 复核电流，I = ΔV / R。",
+            "evidence": [
+              "R8 · 2 ↔ U$2 · 16/PA07/I7/AIN7/SERCOM0.3 ↔ U4 · 1_E/E（LIGHT）",
+              "R8 · 1（JW_ISOLATED_PIN）"
+            ]
+          }
+        },
+        {
+          "ref": "X1",
+          "pad": "2",
+          "from": "SD_CS",
+          "role": "存储卡",
+          "detected": "X1 的装配用途",
+          "basic": false,
+          "technical": false,
+          "matched": false,
+          "changed": false,
+          "beginner": "X1 的 CD2 脚与U$2 的 2 脚（PA01/EINT1/SERCOM1.1） 直接相连。留空后，X1 不再接入 CARDDET。还需确认这个脚在 MICROSD 上负责输入、输出还是供电，才能判断U$2 的哪项功能会受影响。",
+          "engineer": "X1 的 CD2 脚与U$2 的 2 脚（PA01/EINT1/SERCOM1.1） 直接相连。留空后，X1 不再接入 CARDDET。还需确认这个脚在 MICROSD 上负责输入、输出还是供电，才能判断U$2 的哪项功能会受影响。",
+          "evidence": [
+            "X1 · 6/GND@3 ↔ Q1 · E ↔ C3 · 2（GND）",
+            "X1 · MT2/GND@1 ↔ Q1 · E ↔ C3 · 2（GND）",
+            "X1 · MT1/GND@2 ↔ Q1 · E ↔ C3 · 2（GND）",
+            "X1 · 4/SD_VDD ↔ C3 · 1 ↔ C4 · 1（3.3V）",
+            "X1 · 2/CS ↔ U$2 · 59/PB30/I14/SERCOM5.1/SWO ↔ R18 · 2（SD_CS）",
+            "X1 · 3/DATA_IN ↔ U$24 · 34/SDI ↔ U$2 · 29/PA12/I12/I2C/SERCOM2.0+4.1（MOSI）",
+            "X1 · 5/SCLK ↔ U$2 · 30/PA13/I13/I2C/SERCOM2.1+4.0 ↔ SJ3 · 2（SCK）",
+            "X1 · 7/DATA_OUT ↔ U$24 · 33/SDO ↔ U$2 · 31/PA14/I14/SERCOM2+4.2（MISO）"
+          ],
+          "after": {
+            "detected": "X1 的装配用途",
+            "beginner": "X1 的 CD2 脚与U$2 的 2 脚（PA01/EINT1/SERCOM1.1） 直接相连。留空后，X1 不再接入 CARDDET。还需确认这个脚在 MICROSD 上负责输入、输出还是供电，才能判断U$2 的哪项功能会受影响。",
+            "engineer": "X1 的 CD2 脚与U$2 的 2 脚（PA01/EINT1/SERCOM1.1） 直接相连。留空后，X1 不再接入 CARDDET。还需确认这个脚在 MICROSD 上负责输入、输出还是供电，才能判断U$2 的哪项功能会受影响。",
+            "evidence": [
+              "X1 · 6/GND@3 ↔ Q1 · E ↔ C3 · 2（GND）",
+              "X1 · MT2/GND@1 ↔ Q1 · E ↔ C3 · 2（GND）",
+              "X1 · MT1/GND@2 ↔ Q1 · E ↔ C3 · 2（GND）",
+              "X1 · 4/SD_VDD ↔ C3 · 1 ↔ C4 · 1（3.3V）",
+              "X1 · 2/CS（JW_ISOLATED_PIN）",
+              "X1 · 3/DATA_IN ↔ U$24 · 34/SDI ↔ U$2 · 29/PA12/I12/I2C/SERCOM2.0+4.1（MOSI）",
+              "X1 · 5/SCLK ↔ U$2 · 30/PA13/I13/I2C/SERCOM2.1+4.0 ↔ SJ3 · 2（SCK）",
+              "X1 · 7/DATA_OUT ↔ U$24 · 33/SDO ↔ U$2 · 31/PA14/I14/SERCOM2+4.2（MISO）"
+            ]
+          }
+        },
+        {
+          "ref": "IC2",
+          "pad": "6",
+          "from": "SPRK-",
+          "role": "音频",
+          "detected": "IC2 的装配用途",
+          "basic": false,
+          "technical": false,
+          "matched": false,
+          "changed": false,
+          "beginner": "IC2 的 3 脚与R21 的 2 脚 直接相连。留空后，IC2 不再接入 N$11。还需确认这个脚在 PAM8301 上负责输入、输出还是供电，才能判断R21 的哪项功能会受影响。",
+          "engineer": "IC2 的 3 脚与R21 的 2 脚 直接相连。留空后，IC2 不再接入 N$11。还需确认这个脚在 PAM8301 上负责输入、输出还是供电，才能判断R21 的哪项功能会受影响。",
+          "evidence": [
+            "IC2 · 5/VDD ↔ R1 · 1 ↔ R2 · 1（+5V）",
+            "IC2 · 2/GND ↔ Q1 · E ↔ C3 · 2（GND）",
+            "IC2 · 4//SD ↔ U$2 · 51/PA27/I11 ↔ R22 · 2（SPK_SD）",
+            "IC2 · 1/VO_N ↔ SP1 · + ↔ CON1 · 2（SPKR+）",
+            "IC2 · 3/IN ↔ R21 · 2（N$11）",
+            "IC2 · 6/VO_P ↔ CON1 · 1 ↔ SJ4 · 1（SPRK-）"
+          ],
+          "after": {
+            "detected": "IC2 的装配用途",
+            "beginner": "IC2 的 3 脚与R21 的 2 脚 直接相连。留空后，IC2 不再接入 N$11。还需确认这个脚在 PAM8301 上负责输入、输出还是供电，才能判断R21 的哪项功能会受影响。",
+            "engineer": "IC2 的 3 脚与R21 的 2 脚 直接相连。留空后，IC2 不再接入 N$11。还需确认这个脚在 PAM8301 上负责输入、输出还是供电，才能判断R21 的哪项功能会受影响。",
+            "evidence": [
+              "IC2 · 5/VDD ↔ R1 · 1 ↔ R2 · 1（+5V）",
+              "IC2 · 2/GND ↔ Q1 · E ↔ C3 · 2（GND）",
+              "IC2 · 4//SD ↔ U$2 · 51/PA27/I11 ↔ R22 · 2（SPK_SD）",
+              "IC2 · 1/VO_N ↔ SP1 · + ↔ CON1 · 2（SPKR+）",
+              "IC2 · 3/IN ↔ R21 · 2（N$11）",
+              "IC2 · 6/VO_P（JW_ISOLATED_PIN）"
+            ]
+          }
+        },
+        {
+          "ref": "R6",
+          "pad": "1",
+          "from": "3.3V",
+          "role": "复位",
+          "detected": "复位上拉与充电延时",
+          "basic": true,
+          "technical": true,
+          "matched": true,
+          "changed": true,
+          "beginner": "把复位线拉低可以让芯片重新启动。这颗电阻让复位线在松开后升回高电压。还要给电容充电，所以电压会慢慢升高。少装后若没有别的上拉，芯片可能一直处在复位状态。",
+          "engineer": "U$2.52 (!RESET) 由 3.3V 经 R6 上拉。与 C17 构成 RC 网络。仅按图上两件的标称值，τ = R6 × C17 = 10K × 0.1uF ≈ 1 ms。实际复位时长还要看输入阈值。少装后若没有别的上拉，芯片可能一直处在复位状态。 接线为 3.3V ↔ R6.1，!RESET ↔ R6.2。",
+          "evidence": [
+            "3.3V ↔ R6.1",
+            "!RESET ↔ R6.2 ↔ U$2.52 (!RESET) ↔ C17.2",
+            "GND ↔ C17.1"
+          ],
+          "after": {
+            "detected": "R6 的装配用途",
+            "beginner": "R6 把 !RESET 这条线连到JW_ISOLATED_PIN 这条线。少焊 R6，经过这颗电阻的路就断了。先核对 !RESET 和 JW_ISOLATED_PIN 之间是否还需要经过这颗电阻的电流。",
+            "engineer": "R6（10K） 串接 !RESET 与 JW_ISOLATED_PIN。留空会断开这条路。以两个引脚的实际压差 ΔV 和非零阻值 R 复核电流，I = ΔV / R。",
+            "evidence": [
+              "R6 · 2 ↔ RESET · B/S ↔ RESET · B'/S1（!RESET）",
+              "R6 · 1（JW_ISOLATED_PIN）"
+            ]
+          }
+        },
+        {
+          "ref": "U3",
+          "pad": "2",
+          "from": "SDA",
+          "role": "温度",
+          "detected": "U3 的 I²C 通信",
+          "basic": false,
+          "technical": false,
+          "matched": false,
+          "changed": false,
+          "beginner": "芯片通过 SDA 传数据，靠 SCL 确定读写节拍。去掉它就失去了这颗芯片的功能，其他设备是否受影响还要看各自的接线。",
+          "engineer": "SDA　U3.2 (SDA) ↔ U$2.63 (PB02/I2/AIN14/SERCOM5.0) ↔ I2C.3 (SDA)。SCL　U3.1 (SCL) ↔ U$2.64 (PB03/I3/AIN15/SERCOM5.1) ↔ I2C.4 (SCL)。GND　U3.7 (GND) ↔ Q1.E ↔ C3.2。不装将失去该芯片参与的总线功能。检查芯片用途、地址设定、上拉和其他总线设备。",
+          "evidence": [
+            "SDA　U3.2 (SDA) ↔ U$2.63 (PB02/I2/AIN14/SERCOM5.0) ↔ I2C.3 (SDA)",
+            "SCL　U3.1 (SCL) ↔ U$2.64 (PB03/I3/AIN15/SERCOM5.1) ↔ I2C.4 (SCL)",
+            "GND　U3.7 (GND) ↔ Q1.E ↔ C3.2"
+          ],
+          "after": {
+            "detected": "U3 的 I²C 通信",
+            "beginner": "芯片通过 JW_ISOLATED_PIN 传数据，靠 SCL 确定读写节拍。去掉它就失去了这颗芯片的功能，其他设备是否受影响还要看各自的接线。",
+            "engineer": "JW_ISOLATED_PIN　U3.2 (SDA)。SCL　U3.1 (SCL) ↔ U$2.64 (PB03/I3/AIN15/SERCOM5.1) ↔ I2C.4 (SCL)。GND　U3.7 (GND) ↔ Q1.E ↔ C3.2。不装将失去该芯片参与的总线功能。检查芯片用途、地址设定、上拉和其他总线设备。",
+            "evidence": [
+              "JW_ISOLATED_PIN　U3.2 (SDA)",
+              "SCL　U3.1 (SCL) ↔ U$2.64 (PB03/I3/AIN15/SERCOM5.1) ↔ I2C.4 (SCL)",
+              "GND　U3.7 (GND) ↔ Q1.E ↔ C3.2"
+            ]
+          }
+        }
+      ],
+      "confirmedThenRechecked": [
+        {
+          "refs": "R10、L",
+          "role": "indicator",
+          "fields": [
+            "noDebug",
+            "noAcceptance"
+          ],
+          "pins": [
+            [
+              "R10",
+              "1",
+              "D13"
+            ],
+            [
+              "R10",
+              "2",
+              "N$8"
+            ],
+            [
+              "L",
+              "A",
+              "N$8"
+            ],
+            [
+              "L",
+              "C",
+              "GND"
+            ]
+          ]
+        },
+        {
+          "refs": "R16",
+          "role": "bus-pullup",
+          "fields": [
+            "externalPullup",
+            "busMeasured"
+          ],
+          "pins": [
+            [
+              "R16",
+              "1",
+              "3.3V"
+            ],
+            [
+              "R16",
+              "2",
+              "SCL"
+            ]
+          ]
+        },
+        {
+          "refs": "R17",
+          "role": "bus-pullup",
+          "fields": [
+            "externalPullup",
+            "busMeasured"
+          ],
+          "pins": [
+            [
+              "R17",
+              "1",
+              "3.3V"
+            ],
+            [
+              "R17",
+              "2",
+              "SDA"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Hardware/SparkFun_Artemis_Global_Tracker.sch",
+      "source": "https://github.com/sparkfun/SparkFun_Artemis_Global_Tracker/blob/3212a30d17952d89d7fb301f154e82907fe01a70/Hardware/SparkFun_Artemis_Global_Tracker.sch",
+      "sha256": "4d3aaf25053893b89d0fbde0cb1074e4b83e6e28c74fe73aafd14692ae5b4fea",
+      "sheets": 2,
+      "components": 135,
+      "nets": 101,
+      "pending": [
+        "!RESET",
+        "B1",
+        "EN",
+        "J1",
+        "J13",
+        "J7",
+        "J8",
+        "J9",
+        "R1",
+        "R10",
+        "R11",
+        "R12",
+        "R13",
+        "R15",
+        "R16",
+        "R17",
+        "R19",
+        "R21",
+        "R22",
+        "R23",
+        "R24",
+        "R25",
+        "R29",
+        "R30",
+        "R31",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9",
+        "SC1+",
+        "SC1-",
+        "SC2+",
+        "U11",
+        "U12",
+        "U2",
+        "U3",
+        "U5"
+      ],
+      "protect": [
+        "B1",
+        "R26",
+        "R28",
+        "U4",
+        "U6",
+        "U7",
+        "U8",
+        "U9",
+        "U10",
+        "J1",
+        "U2",
+        "U3"
+      ],
+      "candidates": [],
+      "forbidden": [],
+      "checks": [
+        {
+          "ref": "R29",
+          "pad": "1",
+          "from": "N$41",
+          "role": "充电灯",
+          "detected": "R29 的装配用途",
+          "basic": false,
+          "technical": false,
+          "matched": false,
+          "changed": false,
+          "beginner": "R29 把 U9 的 1 脚（STAT）连到D9 的 C 脚（K）。少焊 R29，经过这颗电阻的路就断了。先核对 N$41 和 N$40 之间是否还需要经过这颗电阻的电流。",
+          "engineer": "R29（1k） 串接 N$41 与 N$40。留空会断开这条路。以两个引脚的实际压差 ΔV 和非零阻值 R 复核电流，I = ΔV / R。",
+          "evidence": [
+            "R29 · 1 ↔ U9 · 1/STAT（N$41）",
+            "R29 · 2 ↔ D9 · C/K（N$40）"
+          ],
+          "after": {
+            "detected": "R29 的装配用途",
+            "beginner": "R29 把 JW_ISOLATED_PIN 这条线连到D9 的 C 脚（K）。少焊 R29，经过这颗电阻的路就断了。先核对 JW_ISOLATED_PIN 和 N$40 之间是否还需要经过这颗电阻的电流。",
+            "engineer": "R29（1k） 串接 JW_ISOLATED_PIN 与 N$40。留空会断开这条路。以两个引脚的实际压差 ΔV 和非零阻值 R 复核电流，I = ΔV / R。",
+            "evidence": [
+              "R29 · 1（JW_ISOLATED_PIN）",
+              "R29 · 2 ↔ D9 · C/K（N$40）"
+            ]
+          }
+        },
+        {
+          "ref": "R28",
+          "pad": "1",
+          "from": "GND",
+          "role": "充电电流",
+          "detected": "充电电流设置",
+          "basic": true,
+          "technical": false,
+          "matched": false,
+          "changed": true,
+          "beginner": "充电芯片会根据这颗电阻的大小决定充电电流。少装会改变充电设定。即便不需要充电指示灯，也应保留这颗电阻。",
+          "engineer": "R28.2 (2) 接 N$39，R28.1 (1) 接 GND。U9.5 (PROG) 经 R28 接地。少装会改变充电设定。即便不需要充电指示灯，也应保留这颗电阻。",
+          "evidence": [
+            "R28.2 (2) → N$39 ↔ U9.5 (PROG)",
+            "R28.1 (1) → GND ↔ I2C.1 (1)、D1.C (K)、R5.1 (1)"
+          ],
+          "after": {
+            "detected": "R28 的装配用途",
+            "beginner": "R28 把 U9 的 5 脚（PROG）连到JW_ISOLATED_PIN 这条线。少焊 R28，经过这颗电阻的路就断了。先核对 N$39 和 JW_ISOLATED_PIN 之间是否还需要经过这颗电阻的电流。",
+            "engineer": "R28（2.0K） 串接 N$39 与 JW_ISOLATED_PIN。留空会断开这条路。以两个引脚的实际压差 ΔV 和非零阻值 R 复核电流，I = ΔV / R。",
+            "evidence": [
+              "R28 · 2 ↔ U9 · 5/PROG（N$39）",
+              "R28 · 1（JW_ISOLATED_PIN）"
+            ]
+          }
+        },
+        {
+          "ref": "R26",
+          "pad": "2",
+          "from": "3.3V",
+          "role": "复位",
+          "detected": "复位线的默认高电平",
+          "basic": true,
+          "technical": true,
+          "matched": true,
+          "changed": true,
+          "beginner": "这颗电阻从 3.3V 给复位线提供上拉，让复位线没人控制时也能保持高电平。少装可能让复位线受干扰，先保留。",
+          "engineer": "R26.1 (1) 接 ARTEMIS_!RESET，R26.2 (2) 接 3.3V。U4.20 (!RESET) 由 R26 上拉。少装可能让复位线受干扰，先保留。",
+          "evidence": [
+            "R26.1 (1) → ARTEMIS_!RESET ↔ !RESET.1 (1)、U4.20 (!RESET)、U7.~RST (!RST)",
+            "R26.2 (2) → 3.3V ↔ I2C.2 (2)、R1.2 (2)、U2.6 (VSEL)"
+          ],
+          "after": {
+            "detected": "R26 的装配用途",
+            "beginner": "R26 把 ARTEMIS_!RESET 这条线连到JW_ISOLATED_PIN 这条线。少焊 R26，经过这颗电阻的路就断了。先核对 ARTEMIS_!RESET 和 JW_ISOLATED_PIN 之间是否还需要经过这颗电阻的电流。",
+            "engineer": "R26（100k） 串接 ARTEMIS_!RESET 与 JW_ISOLATED_PIN。留空会断开这条路。以两个引脚的实际压差 ΔV 和非零阻值 R 复核电流，I = ΔV / R。",
+            "evidence": [
+              "R26 · 1 ↔ !RESET · 1 ↔ U4 · 20/!RESET（ARTEMIS_!RESET）",
+              "R26 · 2（JW_ISOLATED_PIN）"
+            ]
+          }
+        },
+        {
+          "ref": "U6",
+          "pad": "7",
+          "from": "ARTEMIS_D9_SDA",
+          "role": "环境",
+          "detected": "U6 的 I²C 通信",
+          "basic": false,
+          "technical": false,
+          "matched": false,
+          "changed": false,
+          "beginner": "芯片通过 ARTEMIS_D9_SDA 传数据，靠 ARTEMIS_D8_SCL 确定读写节拍。去掉它就失去了这颗芯片的功能，其他设备是否受影响还要看各自的接线。",
+          "engineer": "ARTEMIS_D9_SDA　U6.7 (SDA) ↔ I2C.3 ↔ U4.2 (SDA/CS)。ARTEMIS_D8_SCL　U6.8 (SCL) ↔ I2C.4 ↔ U4.32 (SCL/CLK)。GND　U6.3 (GND) ↔ I2C.1 ↔ D1.C (K)。不装将失去该芯片参与的总线功能。检查芯片用途、地址设定、上拉和其他总线设备。",
+          "evidence": [
+            "ARTEMIS_D9_SDA　U6.7 (SDA) ↔ I2C.3 ↔ U4.2 (SDA/CS)",
+            "ARTEMIS_D8_SCL　U6.8 (SCL) ↔ I2C.4 ↔ U4.32 (SCL/CLK)",
+            "GND　U6.3 (GND) ↔ I2C.1 ↔ D1.C (K)"
+          ],
+          "after": {
+            "detected": "U6 的 I²C 通信",
+            "beginner": "芯片通过 JW_ISOLATED_PIN 传数据，靠 ARTEMIS_D8_SCL 确定读写节拍。去掉它就失去了这颗芯片的功能，其他设备是否受影响还要看各自的接线。",
+            "engineer": "JW_ISOLATED_PIN　U6.7 (SDA)。ARTEMIS_D8_SCL　U6.8 (SCL) ↔ I2C.4 ↔ U4.32 (SCL/CLK)。GND　U6.3 (GND) ↔ I2C.1 ↔ D1.C (K)。不装将失去该芯片参与的总线功能。检查芯片用途、地址设定、上拉和其他总线设备。",
+            "evidence": [
+              "JW_ISOLATED_PIN　U6.7 (SDA)",
+              "ARTEMIS_D8_SCL　U6.8 (SCL) ↔ I2C.4 ↔ U4.32 (SCL/CLK)",
+              "GND　U6.3 (GND) ↔ I2C.1 ↔ D1.C (K)"
+            ]
+          }
+        },
+        {
+          "ref": "B1",
+          "pad": "+",
+          "from": "V_BCKP",
+          "role": "备用",
+          "detected": "B1 的装配用途",
+          "basic": false,
+          "technical": false,
+          "matched": false,
+          "changed": false,
+          "beginner": "B1 的 + 脚与R15 的 1 脚 直接相连。留空后，B1 不再接入 V_BCKP。还需确认这个脚在 ML414H_IV01E_BATTERY 上负责输入、输出还是供电，才能判断R15 的哪项功能会受影响。",
+          "engineer": "B1 的 + 脚与R15 的 1 脚 直接相连。留空后，B1 不再接入 V_BCKP。还需确认这个脚在 ML414H_IV01E_BATTERY 上负责输入、输出还是供电，才能判断R15 的哪项功能会受影响。",
+          "evidence": [
+            "B1 · - ↔ I2C · 1 ↔ D1 · C/K（GND）",
+            "B1 · + ↔ R15 · 1 ↔ D12 · A（V_BCKP）"
+          ],
+          "after": {
+            "detected": "B1 的装配用途",
+            "beginner": "B1 的 - 脚与I2C 的 1 脚 直接相连。留空后，B1 不再接入 GND。还需确认这个脚在 ML414H_IV01E_BATTERY 上负责输入、输出还是供电，才能判断I2C 的哪项功能会受影响。",
+            "engineer": "B1 的 - 脚与I2C 的 1 脚 直接相连。留空后，B1 不再接入 GND。还需确认这个脚在 ML414H_IV01E_BATTERY 上负责输入、输出还是供电，才能判断I2C 的哪项功能会受影响。",
+            "evidence": [
+              "B1 · - ↔ I2C · 1 ↔ D1 · C/K（GND）",
+              "B1 · +（JW_ISOLATED_PIN）"
+            ]
+          }
+        },
+        {
+          "ref": "QWIIC",
+          "pad": "3",
+          "from": "ARTEMIS_D40_SDA4",
+          "role": "总线",
+          "detected": "QWIIC 的对外连接（ARTEMIS_D39_SCL4、ARTEMIS_D40_SDA4）",
+          "basic": true,
+          "technical": false,
+          "matched": false,
+          "changed": true,
+          "beginner": "这排金属针是留给外面接线用的。比如第 2 根针，连着图上标为 3.3V 的电源线。少装就不能从这里接线。先确认供电、通信和调试都不经过它。",
+          "engineer": "此排针引出 4 个原理图网络。具体 GPIO 的程序功能由固件决定。",
+          "evidence": [
+            "QWIIC · 1 ↔ I2C · 1 ↔ D1 · C/K（GND）",
+            "QWIIC · 2 ↔ I2C · 2 ↔ R1 · 2（3.3V）",
+            "QWIIC · 4 ↔ U7 · ~D39/(SCL4/SCK4/TX1)~D39（ARTEMIS_D39_SCL4）",
+            "QWIIC · 3 ↔ U7 · D40/(SDA4/SDI4/RX1)D40（ARTEMIS_D40_SDA4）"
+          ],
+          "after": {
+            "detected": "QWIIC 的对外连接（ARTEMIS_D39_SCL4、JW_ISOLATED_PIN）",
+            "beginner": "这排金属针是留给外面接线用的。比如第 2 根针，连着图上标为 3.3V 的电源线。少装就不能从这里接线。先确认供电、通信和调试都不经过它。",
+            "engineer": "此排针引出 4 个原理图网络。具体 GPIO 的程序功能由固件决定。",
+            "evidence": [
+              "QWIIC · 1 ↔ I2C · 1 ↔ D1 · C/K（GND）",
+              "QWIIC · 2 ↔ I2C · 2 ↔ R1 · 2（3.3V）",
+              "QWIIC · 4 ↔ U7 · ~D39/(SCL4/SCK4/TX1)~D39（ARTEMIS_D39_SCL4）",
+              "QWIIC · 3（JW_ISOLATED_PIN）"
+            ]
+          }
+        }
+      ],
+      "confirmedThenRechecked": []
+    },
+    {
+      "name": "Hardware/SparkFun_Thing_Plus_ESP32_WROOM_C.sch",
+      "source": "https://github.com/sparkfun/SparkFun_Thing_Plus_ESP32_WROOM_C/blob/b5be8ef9be3940a1f722ff05084ec9b136def615/Hardware/SparkFun_Thing_Plus_ESP32_WROOM_C.sch",
+      "sha256": "b1185ca3c0313fd79a3022bb3219f285812aa046fdaec676fa1bab6081382bf9",
+      "sheets": 1,
+      "components": 48,
+      "nets": 51,
+      "pending": [
+        "D5",
+        "J5",
+        "Q2",
+        "R17",
+        "R18",
+        "R3",
+        "R4",
+        "R7"
+      ],
+      "protect": [
+        "U1",
+        "R6",
+        "U2",
+        "R2",
+        "U4",
+        "U3",
+        "U5",
+        "J1",
+        "J2",
+        "U7",
+        "J3"
+      ],
+      "candidates": [
+        [
+          "R34",
+          "D12"
+        ]
+      ],
+      "forbidden": [],
+      "checks": [
+        {
+          "ref": "R3",
+          "pad": "1",
+          "from": "N$4",
+          "role": "充电灯",
+          "detected": "R3 的装配用途",
+          "basic": false,
+          "technical": false,
+          "matched": false,
+          "changed": false,
+          "beginner": "R3 把 D1 的 A 脚连到JP2 的 1 脚。少焊 R3，经过这颗电阻的路就断了。先核对 CHG_LED 和 N$4 之间是否还需要经过这颗电阻的电流。",
+          "engineer": "R3（1k） 串接 CHG_LED 与 N$4。留空会断开这条路。以两个引脚的实际压差 ΔV 和非零阻值 R 复核电流，I = ΔV / R。",
+          "evidence": [
+            "R3 · 2 ↔ D1 · A（CHG_LED）",
+            "R3 · 1 ↔ JP2 · 1（N$4）"
+          ],
+          "after": {
+            "detected": "R3 的装配用途",
+            "beginner": "R3 把 D1 的 A 脚连到JW_ISOLATED_PIN 这条线。少焊 R3，经过这颗电阻的路就断了。先核对 CHG_LED 和 JW_ISOLATED_PIN 之间是否还需要经过这颗电阻的电流。",
+            "engineer": "R3（1k） 串接 CHG_LED 与 JW_ISOLATED_PIN。留空会断开这条路。以两个引脚的实际压差 ΔV 和非零阻值 R 复核电流，I = ΔV / R。",
+            "evidence": [
+              "R3 · 2 ↔ D1 · A（CHG_LED）",
+              "R3 · 1（JW_ISOLATED_PIN）"
+            ]
+          }
+        },
+        {
+          "ref": "R6",
+          "pad": "1",
+          "from": "GND",
+          "role": "充电电流",
+          "detected": "充电电流设置",
+          "basic": true,
+          "technical": false,
+          "matched": false,
+          "changed": true,
+          "beginner": "充电芯片会根据这颗电阻的大小决定充电电流。少装会改变充电设定。即便不需要充电指示灯，也应保留这颗电阻。",
+          "engineer": "R6.2 (2) 接 N$14，R6.1 (1) 接 GND。U1.5 (PROG) 经 R6 接地。少装会改变充电设定。即便不需要充电指示灯，也应保留这颗电阻。",
+          "evidence": [
+            "R6.2 (2) → N$14 ↔ U1.5 (PROG)",
+            "R6.1 (1) → GND ↔ C7.2 (2)、C10.2 (2)、U1.2 (VSS)"
+          ],
+          "after": {
+            "detected": "R6 的装配用途",
+            "beginner": "R6 把 U1 的 5 脚（PROG）连到JW_ISOLATED_PIN 这条线。少焊 R6，经过这颗电阻的路就断了。先核对 N$14 和 JW_ISOLATED_PIN 之间是否还需要经过这颗电阻的电流。",
+            "engineer": "R6（2.0k） 串接 N$14 与 JW_ISOLATED_PIN。留空会断开这条路。以两个引脚的实际压差 ΔV 和非零阻值 R 复核电流，I = ΔV / R。",
+            "evidence": [
+              "R6 · 2 ↔ U1 · 5/PROG（N$14）",
+              "R6 · 1（JW_ISOLATED_PIN）"
+            ]
+          }
+        },
+        {
+          "ref": "U4",
+          "pad": "2",
+          "from": "V_BATT",
+          "role": "电量",
+          "detected": "U4 的 I²C 通信",
+          "basic": false,
+          "technical": false,
+          "matched": false,
+          "changed": false,
+          "beginner": "芯片通过 ESP_21/TP_SDA 传数据，靠 ESP_22/TP_SCL 确定读写节拍。去掉它就失去了这颗芯片的功能，其他设备是否受影响还要看各自的接线。",
+          "engineer": "ESP_21/TP_SDA　U4.8 (SDA) ↔ J3.3 ↔ U2.33 (SDA/IO21)。ESP_22/TP_SCL　U4.7 (SCL) ↔ J3.4 ↔ U2.36 (SCL/IO22)。GND　U4.9 (GND) ↔ C7.2 ↔ C10.2。不装将失去该芯片参与的总线功能。检查芯片用途、地址设定、上拉和其他总线设备。",
+          "evidence": [
+            "ESP_21/TP_SDA　U4.8 (SDA) ↔ J3.3 ↔ U2.33 (SDA/IO21)",
+            "ESP_22/TP_SCL　U4.7 (SCL) ↔ J3.4 ↔ U2.36 (SCL/IO22)",
+            "GND　U4.9 (GND) ↔ C7.2 ↔ C10.2"
+          ],
+          "after": {
+            "detected": "U4 的 I²C 通信",
+            "beginner": "芯片通过 ESP_21/TP_SDA 传数据，靠 ESP_22/TP_SCL 确定读写节拍。去掉它就失去了这颗芯片的功能，其他设备是否受影响还要看各自的接线。",
+            "engineer": "ESP_21/TP_SDA　U4.8 (SDA) ↔ J3.3 ↔ U2.33 (SDA/IO21)。ESP_22/TP_SCL　U4.7 (SCL) ↔ J3.4 ↔ U2.36 (SCL/IO22)。GND　U4.9 (GND) ↔ C7.2 ↔ C10.2。不装将失去该芯片参与的总线功能。检查芯片用途、地址设定、上拉和其他总线设备。",
+            "evidence": [
+              "ESP_21/TP_SDA　U4.8 (SDA) ↔ J3.3 ↔ U2.33 (SDA/IO21)",
+              "ESP_22/TP_SCL　U4.7 (SCL) ↔ J3.4 ↔ U2.36 (SCL/IO22)",
+              "GND　U4.9 (GND) ↔ C7.2 ↔ C10.2"
+            ]
+          }
+        },
+        {
+          "ref": "J2",
+          "pad": "2",
+          "from": "ESP_5/SD_CS",
+          "role": "存储卡",
+          "detected": "存储卡接口",
+          "basic": true,
+          "technical": true,
+          "matched": true,
+          "changed": false,
+          "beginner": "这个卡座让板子读写存储卡。时钟线还连到其他零件，不能把整条线一起删掉。不装卡座就不能在这里插卡保存数据。",
+          "engineer": "J2.4 (VCC) 接 3.3V，J2.5 (CLK/SCK) 接 ESP_18/TP_SCK，J2.3 (CMD/SDI) 接 ESP_23/TP_PICO，J2.7 (DAT0/SDO) 接 ESP_19/TP_POCI。同一时钟线上还接有 U2.30 (SCK3/IO18)、J5.18 (SCK)。SPI 或 SD 模式要查固件。不装卡座就不能在这里插卡保存数据。",
+          "evidence": [
+            "J2.4 (VCC) → 3.3V ↔ C10.1 (1)、R2.2 (2)、C1.1 (1)",
+            "J2.5 (CLK/SCK) → ESP_18/TP_SCK ↔ U2.30 (SCK3/IO18)、J5.18 (SCK)",
+            "J2.3 (CMD/SDI) → ESP_23/TP_PICO ↔ U2.37 (PICO3/IO23)、J5.17 (PICO)",
+            "J2.7 (DAT0/SDO) → ESP_19/TP_POCI ↔ U2.31 (POCI3/IO19)、J5.16 (POCI)",
+            "J2.6 (GND) → GND ↔ C7.2 (2)、C10.2 (2)、U1.2 (VSS)"
+          ],
+          "after": {
+            "detected": "存储卡接口",
+            "beginner": "这个卡座让板子读写存储卡。时钟线还连到其他零件，不能把整条线一起删掉。不装卡座就不能在这里插卡保存数据。",
+            "engineer": "J2.4 (VCC) 接 3.3V，J2.5 (CLK/SCK) 接 ESP_18/TP_SCK，J2.3 (CMD/SDI) 接 ESP_23/TP_PICO，J2.7 (DAT0/SDO) 接 ESP_19/TP_POCI。同一时钟线上还接有 U2.30 (SCK3/IO18)、J5.18 (SCK)。SPI 或 SD 模式要查固件。不装卡座就不能在这里插卡保存数据。",
+            "evidence": [
+              "J2.4 (VCC) → 3.3V ↔ C10.1 (1)、R2.2 (2)、C1.1 (1)",
+              "J2.5 (CLK/SCK) → ESP_18/TP_SCK ↔ U2.30 (SCK3/IO18)、J5.18 (SCK)",
+              "J2.3 (CMD/SDI) → ESP_23/TP_PICO ↔ U2.37 (PICO3/IO23)、J5.17 (PICO)",
+              "J2.7 (DAT0/SDO) → ESP_19/TP_POCI ↔ U2.31 (POCI3/IO19)、J5.16 (POCI)",
+              "J2.6 (GND) → GND ↔ C7.2 (2)、C10.2 (2)、U1.2 (VSS)"
+            ]
+          }
+        },
+        {
+          "ref": "J3",
+          "pad": "3",
+          "from": "ESP_21/TP_SDA",
+          "role": "总线",
+          "detected": "J3 的对外连接（QWIIC_PWR、ESP_21/TP_SDA、ESP_22/TP_SCL）",
+          "basic": true,
+          "technical": false,
+          "matched": false,
+          "changed": true,
+          "beginner": "这排金属针是留给外面接线用的。比如第 2 根针，连着图上标为 QWIIC_PWR 的线。少装就不能从这里接线。先确认供电、通信和调试都不经过它。",
+          "engineer": "此排针引出 4 个原理图网络。具体 GPIO 的程序功能由固件决定。",
+          "evidence": [
+            "J3 · 1 ↔ C7 · 2 ↔ C10 · 2（GND）",
+            "J3 · 2 ↔ C3 · 1 ↔ U5 · 5/OUT（QWIIC_PWR）",
+            "J3 · 3 ↔ U4 · 8/SDA ↔ U2 · 33/SDA/IO21（ESP_21/TP_SDA）",
+            "J3 · 4 ↔ U4 · 7/SCL ↔ U2 · 36/SCL/IO22（ESP_22/TP_SCL）"
+          ],
+          "after": {
+            "detected": "J3 的对外连接（QWIIC_PWR、JW_ISOLATED_PIN、ESP_22/TP_SCL）",
+            "beginner": "这排金属针是留给外面接线用的。比如第 2 根针，连着图上标为 QWIIC_PWR 的线。少装就不能从这里接线。先确认供电、通信和调试都不经过它。",
+            "engineer": "此排针引出 4 个原理图网络。具体 GPIO 的程序功能由固件决定。",
+            "evidence": [
+              "J3 · 1 ↔ C7 · 2 ↔ C10 · 2（GND）",
+              "J3 · 2 ↔ C3 · 1 ↔ U5 · 5/OUT（QWIIC_PWR）",
+              "J3 · 3（JW_ISOLATED_PIN）",
+              "J3 · 4 ↔ U4 · 7/SCL ↔ U2 · 36/SCL/IO22（ESP_22/TP_SCL）"
+            ]
+          }
+        },
+        {
+          "ref": "R2",
+          "pad": "2",
+          "from": "3.3V",
+          "role": "使能",
+          "detected": "!RESET! 的默认控制电平",
+          "basic": false,
+          "technical": true,
+          "matched": false,
+          "changed": true,
+          "beginner": "没有别的器件主动控制时，这颗电阻让 U2 的控制脚保持接近 3.3V 的电压。留空会少掉这一条默认通路。上电时要保持确定的开关状态，就先保留它。",
+          "engineer": "R2 · 2 接 3.3V，R2 · 1 接 !RESET!。核对使能极性、内部上下拉和上电顺序。",
+          "evidence": [
+            "R2 · 2 ↔ C10 · 1 ↔ C1 · 1（3.3V）",
+            "R2 · 1 ↔ Q2 · 3/C ↔ S4 · 3/2（!RESET!）"
+          ],
+          "after": {
+            "detected": "R2 的装配用途",
+            "beginner": "R2 把 !RESET! 这条线连到JW_ISOLATED_PIN 这条线。少焊 R2，经过这颗电阻的路就断了。先核对 !RESET! 和 JW_ISOLATED_PIN 之间是否还需要经过这颗电阻的电流。",
+            "engineer": "R2（10k） 串接 !RESET! 与 JW_ISOLATED_PIN。留空会断开这条路。以两个引脚的实际压差 ΔV 和非零阻值 R 复核电流，I = ΔV / R。",
+            "evidence": [
+              "R2 · 1 ↔ Q2 · 3/C ↔ S4 · 3/2（!RESET!）",
+              "R2 · 2（JW_ISOLATED_PIN）"
+            ]
+          }
+        }
+      ],
+      "confirmedThenRechecked": [
+        {
+          "refs": "R34、D12",
+          "role": "indicator",
+          "fields": [
+            "noDebug",
+            "noAcceptance"
+          ],
+          "pins": [
+            [
+              "R34",
+              "1",
+              "N$1"
+            ],
+            [
+              "R34",
+              "2",
+              "N$30"
+            ],
+            [
+              "D12",
+              "A",
+              "N$30"
+            ],
+            [
+              "D12",
+              "C",
+              "GND"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

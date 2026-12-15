@@ -7,7 +7,7 @@ export function portReading(t:Trace){
   const pad=(n:number)=>p.find(a=>a.endpoint.pin===String(n));
   const contact=(a:Pin)=>!/^(?:MT|MOUNT|SHIELD|TAB)\d*$/i.test(label(a));
   const g=p.find(a=>contact(a)&&ground(a)),v=p.find(a=>contact(a)&&high(a));
-  const onPin=(x:Pin)=>t.one(x,logic);
+  const onPin=(x:Pin)=>t.one(x,logic)??t.near(x,(d,p)=>logic(d)&&resetLabel(label(p)))[0];
   const named=(pattern:RegExp)=>p.find(a=>pattern.test(net(a)));
 
   if(p.length===1&&/CONN_0?1\b|single[- ]pin|单针/i.test(model)){
@@ -20,7 +20,7 @@ export function portReading(t:Trace){
     const point=t.endpoint(chip);
     if(resetLabel(label(chip)))return t.make('复位脚引出点',[chip],
       '这一个接点把芯片的复位脚引了出来，外面可以从这里让芯片重新启动。',
-      ref+' 与 '+point+' 同网，是复位线的外接入口。端点本身不负责产生复位脉冲。',
+      ref+' 与 '+t.near(x,(d,p)=>logic(d)&&resetLabel(label(p))).map(a=>t.endpoint(a)).join('、')+' 同网，外接复位可能影响线上所有器件。',
       '不焊接针就少了从这里复位的办法，其他复位电路不会因此被拆掉。','核对下载器、外接按键及调试夹具是否需要此点。');
     if(irqLabel(label(chip))||irqLabel(net(x))){
       const alert=/ALERT/i.test(net(x)+label(chip));
@@ -58,6 +58,14 @@ export function portReading(t:Trace){
   });
   const data=bus('SDA'),clock=bus('SCL');
   if(data&&clock&&distinct(data,clock)){
+    if(/QWIIC[_ -]CONNECTOR/i.test(model)&&pad(1)===g&&pad(2)===v&&pad(3)===data&&pad(4)===clock&&
+      g&&v&&distinct(g,v,data,clock)){
+      const peer=t.near(data,logic).find(a=>t.near(clock,d=>d===t.owner(a)).length);
+      if(peer)return t.make('两线通信与供电接口',[peer,...t.near(clock,d=>d===t.owner(peer))],
+        '这个插座给外接设备送电，还用两根线传数据和读写节拍。板上已有设备和它共用这两根线。',
+        ref+' 引出 '+net(data)+'、'+net(clock)+'、'+net(v)+' 和地。两条通信线同时接到 '+t.owner(peer).ref+'。接口供电和总线上拉需分别确认。',
+        '少装会失去这个外接入口。不能因为不用插座就删掉共用的通信线。','确认供电方向、其他总线设备和接线顺序。');
+    }
     if(/FEATHERWING|HEADER[-_ ]?1X/i.test(model)&&named(/^USB$/i)&&named(/^VBAT$/)&&named(/^EN$/)){
       const companion=t.near(data,d=>/FEATHERWING|HEADER[-_ ]?1X/i.test(id(d))).find(q=>
         t.near(clock,d=>d===t.owner(q)).length);
@@ -119,7 +127,7 @@ export function portReading(t:Trace){
     if(input&&out&&en&&distinct(input,out,g)&&input.net===en.net&&high(input)&&high(out)&&t.near(out).length)
       return t.make('常使能稳压输出',[...t.near(out).slice(0,2)],
         '它把输入的电压调到板上另一组零件需要的电压。开关控制脚接在输入电源上，通电时通常就开始工作。',
-        ref+' 从 '+net(input)+' 向 '+net(out)+' 供电，EN 与输入同网。网名只代表标称电压，实际输出还取决于压差和负载。',
+        '稳压器 '+ref+' 从 '+net(input)+' 向 '+net(out)+' 供电，EN 与输入同网。网名只代表标称电压，实际输出还取决于压差和负载。',
         '不装会少掉这路供电。直接用导线代替可能把输入电压送到低压器件上。','核实实装稳压器、输入范围、负载和温升。');
   }
   if(/CON_JST|JST[ -]?PH|Leiterplattenklemme|TERMBLOCK/i.test(model)&&v){

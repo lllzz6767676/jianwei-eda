@@ -7,9 +7,13 @@ import { parallelPort } from './parallel-port';
 import { sensingDivider, dualChannel } from './topology';
 import { componentFunction } from './component-functions';
 
-import {Trace} from './branch-context';
+import {Trace,isolatedTerminal} from './branch-context';
 import {biasReading} from './bias-reading';
 import {loadReading} from './load-reading';
+import {powerPaths} from './power-paths';
+import {interfacePaths} from './interface-paths';
+import {controlPaths} from './control-paths';
+import {signalPaths} from './signal-paths';
 import {portReading} from './port-reading';
 
 export interface Explanation {
@@ -750,7 +754,7 @@ function simpleDevice(index: CircuitIndex, part: Component, pins: ConnectedPin[]
             '按原厂反馈基准和阻值，用 I ≈ V_FB / R 复核设定电流，并检查电阻功耗。');
         const control = chipPin(index,pin.net,/^(?:OE|[12]OE|EN|ENABLE|ON|CHIP_PU)$/i);
         if (control && (toGround || supplyName.test(other.net.name) || chipPin(index,other.net,/^(?:VCC[AB]?|VDD)$/i)))
-          return make(netName(pin.net) + ' 的默认控制电平','没有别的器件主动控制时，这颗电阻让 ' + partRef(index,control) + ' 的控制脚保持' +
+          return make(netName(pin.net) + ' 的默认控制电平','没有别的器件主动控制时，这颗电阻让 ' + partRef(index,control) + ' 的开启控制脚保持' +
             (toGround ? '低电压' : '接近 ' + netName(other.net) + ' 的电压') + '。',
             '留空会少掉这一条默认通路。上电时要保持确定的开关状态，就先保留它。','核对使能极性、内部上下拉和上电顺序。');
       }
@@ -809,6 +813,9 @@ export function explainComponent(index: CircuitIndex, component: Component): Exp
   const functional = sensePath(index,component)?.reading ?? instrument(index,component,pins) ?? parallelPort(index,component)?.reading ?? dualChannel(index,component) ?? sensingDivider(index,component) ?? peripheral(index,component,pins) ?? componentFunction(index,component,pins) ?? cellularReading(index, component, pins) ?? powerPathReading(index, component, pins) ??
     bufferReading(index, component, pins) ?? displayConnector(index, component, pins);
   if (functional) return {...functional, functional:true};
+  const context = new Trace(index,component,pins);
+  const device = isolatedTerminal(context) ?? signalPaths(context) ?? powerPaths(context) ?? interfacePaths(context) ?? controlPaths(context) ?? portReading(context);
+  if (device) return {...device,functional:true,branchReading:true};
   if (type === 'tvs' && pins.length >= 2) {
     const ground = pins.find(p => groundName.test(p.net.name));
     const protectedLines = [...new Map(pins.filter(p => !groundName.test(p.net.name) && !supplyName.test(p.net.name))
@@ -850,7 +857,7 @@ export function explainComponent(index: CircuitIndex, component: Component): Exp
     const enableText = bias ? `使能脚经 ${partRef(index, bias.local)} 上拉至 ${bias.remote.net.name}。` : enable ? `使能脚接 ${netName(enable.net)}。` : '';
     if (input && output && input.net.id !== output.net.id) return {
       engineer: `线性稳压器的输入 ${input.endpoint.pin} 脚接 ${netName(input.net)}，输出 ${output.endpoint.pin} 脚接 ${netName(output.net)}。${enableText}稳压成立需要合适的输入压差、负载及电容。`,
-      beginner: `这颗芯片从 ${netName(input.net)} 取电，把电压稳住后送到 ${netName(output.net)} 这条线。靠它供电的零件还要用，就保留它。要省掉它，得先确认另一个电源能给这条线提供合适的电压和足够的电流。`,
+      beginner: `这颗芯片从 ${netName(input.net)} 取电，把电压调稳后送到 ${netName(output.net)} 这条线。靠它供电的零件还要用，就保留它。要省掉它，得先确认另一个电源能给这条线提供合适的电压和足够的电流。`,
       evidence: evidenceFor(index, [input, output, ...(enable ? [enable] : []), ...(bias ? [bias.remote] : [])]),
     };
   } else if (type === 'switch') {
@@ -912,8 +919,7 @@ export function explainComponent(index: CircuitIndex, component: Component): Exp
     const explanation = explainHeader(index, component, pins);
     if (explanation) return explanation;
   }
-  const context = new Trace(index,component,pins);
-  const branch = portReading(context) ?? loadReading(context) ?? biasReading(context);
+  const branch = loadReading(context) ?? biasReading(context);
   if (branch) return {...branch,functional:true,branchReading:true};
   const simple = simpleDevice(index,component,pins,type);
   if (simple) return simple;

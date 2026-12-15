@@ -54,6 +54,24 @@ async function main(){
     console.log(name,parts.length,pending.length,'pending','protected conflicts',forbidden,'potential',candidates);
     console.log(checks.map(q=>q.ref+' '+q.detected+' '+(q.matched?'✓':'?')+(q.changed?'Δ':'=')).join(' / '));
   }
+  if(compare){
+    const frozen=require('../competition/complex-frozen-v2.5.0.json').results;
+    assert.equal(frozen.length,results.length);
+    for(const [k,b] of results.entries()){
+      const prior=frozen[k];
+      assert.equal(prior.sha256,b.sha256);
+      assert.equal(prior.components,b.components);
+      assert.equal(prior.nets,b.nets);
+      assert.deepEqual(b.pending,[],b.name+' 仍待补充');
+      assert.deepEqual(b.candidates,prior.candidates,b.name+' 候选发生变化，请单独审查');
+      for(const q of b.checks){
+        assert(q.matched&&q.changed,b.name+' '+q.ref+' 缺少双版功能或改线后仍沿用旧解释');
+        if(q.role==='存储卡')assert.match(q.after.detected,/片选路径待核对/);
+        if(q.role==='彩灯')assert.doesNotMatch(q.after.beginner,/后面的灯即使有电/);
+        if(['温度','环境','电量','总线','稳压','音频'].includes(q.role))assert.match(q.after.detected,/只有一个端点/);
+      }
+    }
+  }
   const version=compare?require('../extension.json').version:'frozen';
   const output={sourceCommit,version,results};
   const file='competition/complex-'+(compare?'v'+version:version+'-v2.5.0')+'.json';

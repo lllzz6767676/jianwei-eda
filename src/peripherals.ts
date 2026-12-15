@@ -1,6 +1,7 @@
 import type { CircuitIndex,Component,Endpoint } from './circuit';
 import type { ConnectedPin,ComponentFunction } from './component-functions';
 import { connections, groundName, supplyName, kind, isZeroOhm, resetInput } from './explanations';
+import {passiveValue} from './calculations';
 import {busPin,alternateBus} from './i2c-signals';
 
 // Explanations require matching pin roles on the particular package and
@@ -42,7 +43,7 @@ export function peripheral(index:CircuitIndex,c:Component,pins:ConnectedPin[]):C
     }
   }
   if(ic&&g&&/MCP7383[12]/.test(model)){
-    const prog=pin(/^PROG$/),stat=pin(/^STAT$/),vin=pin(/^VIN$/),bat=pin(/^VBAT$/);
+    const prog=pin(/^PROG$/),stat=pin(/^STAT$/),vin=pin(/^(?:VIN|VDD)$/),bat=pin(/^VBAT$/);
     if(vin&&bat&&stat&&prog&&apart(g,vin,bat,stat,prog)&&[vin,bat,prog].every(live))
       return explain([vin,bat,prog,stat,g],'充电管理','它控制从输入电源到电池的充电过程。',trace(vin,bat,prog,stat)+'PROG 支路用于设置充电电流，STAT 反映状态。',
         '只想去掉充电指示灯时，充电芯片和设定电流的电阻仍要保留。','核对完整型号、充电条件、温升和电池规格。');
@@ -66,9 +67,14 @@ export function peripheral(index:CircuitIndex,c:Component,pins:ConnectedPin[]):C
       for(const ep of peers(a)){
         const dev=index.components.get(ep.componentId)!;
         const terminal=(ep.pinName||'').toUpperCase();
-        if(terminal==='PROG'&&grounded(b)&&/MCP7383[12]/i.test(dev.model))
-          return explain([a,b],'充电电流设置','充电芯片会根据这颗电阻的大小决定充电电流。',trace(a,b)+endpoint(ep)+' 经 '+c.ref+' 接地。',
+        if(terminal==='PROG'&&grounded(b)&&/MCP7383[12](?!\d)/i.test(dev.model)){
+          const r=passiveValue(c.value,'R');
+          const detail=r&&r>=2000&&r<=67000&&peers(a).length===1&&a.net.endpoints.length===2?
+            '按 Microchip DS20001984H 的恒流设定关系，I_REG ≈ 1000 / R_PROG(kΩ) = 1000 / '+r/1000+' ≈ '+Number((1e6/r).toPrecision(3))+' mA。实际电流还受输入、温度和充电阶段限制。':
+            '实际充电电流需结合 PROG 总阻值和具体型号核对。';
+          return explain([a,b],'充电电流设置','充电芯片会根据这颗电阻的大小决定充电电流。',trace(a,b)+endpoint(ep)+' 经 '+c.ref+' 接地并设定充电电流。'+detail,
             '少装会改变充电设定。即便不需要充电指示灯，也应保留这颗电阻。','按充电芯片手册核对阻值和电池允许电流。');
+        }
         if(terminal==='S'&&/MOSFET[-_]NCH/i.test(dev.model)){
           const other=connections(index,dev);
           const gate=other.find(p=>label(p)==='G'&&p.net.id===b.net.id),d=other.find(p=>label(p)==='D');
@@ -92,12 +98,19 @@ export function peripheral(index:CircuitIndex,c:Component,pins:ConnectedPin[]):C
         '少装会失去这条 USB 串口通道。若下载程序或看日志靠它，就要保留。','核对下载方式、复位控制和串口电平。');
     }
   }
-  if(/MICRO[-_ ]?SD|TF[-_ ]?CARD/.test(model)&&g&&v){
-    const ck=pin(/(?:^|\/)(?:SCK|CLK)$/),cmd=pin(/^(?:CMD|MOSI)(?:\/|$)/),data=pin(/^(?:DAT0|MISO)(?:\/|$)/);
-    if(ck&&cmd&&data&&[ck,cmd,data].every(p=>live(p)&&signal(p))&&apart(ck,cmd,data,g,v)){
+  if(/MICRO[-_ ]?SD|TF[-_ ]?CARD/.test(model)&&g){
+    const rail=v??pin(/^SD_VDD$/),ck=pin(/(?:^|\/)(?:SCK|SCLK|CLK)$/),cmd=pin(/^(?:CMD|MOSI|DATA_IN)(?:\/|$)/),data=pin(/^(?:DAT0|MISO|DATA_OUT)(?:\/|$)/);
+    const cs=pin(/(?:^|\/)!?CS!?$/);
+    if(rail&&ck&&cmd&&data&&[ck,cmd,data].every(p=>live(p)&&signal(p))&&apart(ck,cmd,data,g,rail)){
       const shared=peers(ck).length>1;
-      return explain([v,ck,cmd,data,g],'存储卡接口','这个卡座让板子读写存储卡。'+(shared?'时钟线还连到其他零件，不能把整条线一起删掉。':''),
-        trace(v,ck,cmd,data)+'同一时钟线上还接有 '+peers(ck).map(endpoint).join('、')+'。SPI 或 SD 模式要查固件。',
+      const host=(p:ConnectedPin)=>peers(p).filter(e=>/^(?:IC|U)\$?\d/i.test(index.components.get(e.componentId)!.ref));
+      const controlled=cs&&signal(cs)&&apart(cs,ck,cmd,data,g,rail)&&host(cs).some(h=>[ck,data,cmd].every(p=>host(p).some(q=>h.componentId===q.componentId)));
+      if(cs&&!controlled)return explain([rail,cs,ck,cmd,data,g],'存储卡片选路径待核对',
+        '这是存储卡的插座。时钟线和数据线还在，但没找到同一个主控能直接选中这张卡的接线。',
+        trace(cs,ck,cmd,data)+'无法确认 SPI 片选回到同一主控。检查是否改用 SD 模式或经过其他器件。',
+        '先别按通信正常来删减这一路。','核实片选、上拉和控制器工作模式。');
+      return explain([rail,ck,cmd,data,g,...(cs?[cs]:[])],'存储卡接口','这个卡座让板子读写存储卡。'+(shared?'时钟线还连到其他零件，不能把整条线一起删掉。':''),
+        trace(rail,ck,cmd,data,...(cs?[cs]:[]))+'时钟线还接有 '+peers(ck).map(endpoint).join('、')+'。SPI 或 SD 模式要查固件。',
         '不装卡座就不能在这里插卡保存数据。','核对日志、启动、升级需求和共用总线。');
     }
   }
