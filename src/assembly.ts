@@ -1,4 +1,5 @@
 import type { CircuitIndex, Component, Endpoint, Net } from './circuit';
+import { instrument } from './instrumentation';
 import { sensePath } from './current-sense';
 import { busPullup, clockOrDataTermination, connections, explainComponent, groundName, kind, ledPath, outputPin, resetInput, reviewConnections, supplyName, type Explanation } from './explanations';
 import { parallelPort } from './parallel-port';
@@ -97,6 +98,13 @@ export function assemblyPlan(index: CircuitIndex, part: Component, explanation?:
     const plan=finish('functional',[part],s.feature,s.evidence,s.loss,s.verify,
       sense.r===part?'短接将旁路采样电阻，原来的电流换算失效。':undefined);
     plan.advice=s.loss;
+    return plan;
+  }
+  const measurement=instrument(index,part,pins);
+  if(measurement){
+    const {feature,evidence,loss,verify}=measurement;
+    const plan=finish('functional',[part],feature,evidence,loss,verify);
+    plan.advice=loss;
     return plan;
   }
   const pairOfPorts=parallelPort(index,part);

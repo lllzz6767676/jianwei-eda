@@ -3,7 +3,7 @@
   "uuid": "bd507936888e443db324bd5c52dc9af1",
   "displayName": "见微｜原理图点读与装配取舍",
   "description": "按接线点读原理图，对比改版前后的引脚和装配条件，核算批量采购差额。删除前备份当前图页，支持复查与恢复。",
-  "version": "2.4.0",
+  "version": "2.4.1",
   "publisher": "原理图点读项目组",
   "engines": { "eda": "^4.1.0" },
   "license": "MIT",

@@ -1,0 +1,338 @@
+{
+  "version": "2.4.1",
+  "scope": "公开原图与受控改接副本，离线复核双运放、并联接口和装配选择。",
+  "dual": {
+    "file": "examples/uno-rev3/original.netlist.json",
+    "sha256": "0220cfd00e7795f8299875ee93f547f57614ea7d2c9814f54985461e54bbffa0",
+    "checks": [
+      "A 路等压估算",
+      "B 路电压跟随器",
+      "B 路经排阻驱动灯"
+    ],
+    "trials": [
+      {
+        "change": null,
+        "expected": [
+          true,
+          true,
+          true
+        ],
+        "actual": [
+          true,
+          true,
+          true
+        ],
+        "text": "A 路 U5.3 接 CMP，由 VIN 经 RN1A（1 ↔ 8，10K）、RN1B（2 ↔ 7，10K） 分压。U5.2 接 +3V3，U5.1 经 GATE_CMD 接 T1.3 栅极。忽略输入电流与误差，两端等压时 VIN ≈ 3.3 × (10000 + 10000) / 10000 = 6.6 V。B 路 U5.5 接 SCK，U5.7 输出与 U5.6 反相输入同接 L13，经 RN2A 驱动 L 指示灯。线性范围内为电压跟随器，Vout ≈ Vin。两路共用同一封装。"
+      },
+      {
+        "change": [
+          "U5",
+          "6",
+          "L13",
+          "GND"
+        ],
+        "expected": [
+          true,
+          false,
+          false
+        ],
+        "actual": [
+          true,
+          false,
+          false
+        ],
+        "text": "A 路 U5.3 接 CMP，由 VIN 经 RN1A（1 ↔ 8，10K）、RN1B（2 ↔ 7，10K） 分压。U5.2 接 +3V3，U5.1 经 GATE_CMD 接 T1.3 栅极。忽略输入电流与误差，两端等压时 VIN ≈ 3.3 × (10000 + 10000) / 10000 = 6.6 V。B 路同相输入 SCK，反相输入 GND，输出 L13。不能确认电压跟随。两路共用同一封装。"
+      },
+      {
+        "change": [
+          "RN1",
+          "8",
+          "VIN",
+          "GND"
+        ],
+        "expected": [
+          false,
+          true,
+          true
+        ],
+        "actual": [
+          false,
+          true,
+          true
+        ],
+        "text": "A 路同相输入 CMP，反相输入 +3V3，输出 GATE_CMD。现有接线不足以判定切换条件。B 路 U5.5 接 SCK，U5.7 输出与 U5.6 反相输入同接 L13，经 RN2A 驱动 L 指示灯。线性范围内为电压跟随器，Vout ≈ Vin。两路共用同一封装。"
+      },
+      {
+        "change": [
+          "T1",
+          "3",
+          "GATE_CMD",
+          "GND"
+        ],
+        "expected": [
+          false,
+          true,
+          true
+        ],
+        "actual": [
+          false,
+          true,
+          true
+        ],
+        "text": "A 路同相输入 CMP，反相输入 +3V3，输出 GATE_CMD。现有接线不足以判定切换条件。B 路 U5.5 接 SCK，U5.7 输出与 U5.6 反相输入同接 L13，经 RN2A 驱动 L 指示灯。线性范围内为电压跟随器，Vout ≈ Vin。两路共用同一封装。"
+      },
+      {
+        "change": [
+          "RN2",
+          "8",
+          "L13",
+          "GND"
+        ],
+        "expected": [
+          true,
+          true,
+          false
+        ],
+        "actual": [
+          true,
+          true,
+          false
+        ],
+        "text": "A 路 U5.3 接 CMP，由 VIN 经 RN1A（1 ↔ 8，10K）、RN1B（2 ↔ 7，10K） 分压。U5.2 接 +3V3，U5.1 经 GATE_CMD 接 T1.3 栅极。忽略输入电流与误差，两端等压时 VIN ≈ 3.3 × (10000 + 10000) / 10000 = 6.6 V。B 路 U5.5 接 SCK，U5.7 输出与 U5.6 反相输入同接 L13。线性范围内为电压跟随器，Vout ≈ Vin。两路共用同一封装。"
+      }
+    ],
+    "anchors": [
+      "同一物理排阻 RN1 的 A 通道：RN1.1 → CMP [N3]；RN1.8(2) → VIN [N10]",
+      "同一物理排阻 RN1 的 B 通道：RN1.2(1) → CMP [N3]；RN1.7(2) → GND [N5]",
+      "同一物理排阻 RN2 的 A 通道：RN2.1 → N$1 [N8]；RN2.8(2) → L13 [N6]"
+    ]
+  },
+  "ports": [
+    {
+      "file": "examples/field-boards/qwiic-tmp117/original.netlist.json",
+      "sha256": "68364f81adb013be62543c605f7b3840a19ce9bb7d628352db1e11f7d09f5333",
+      "keep": "J2",
+      "remove": "J3",
+      "proof": [
+        "J2.1 ↔ GND ↔ J3.1",
+        "J2.2 ↔ 3.3V ↔ J3.2",
+        "J2.3 ↔ SDA ↔ J3.3",
+        "J2.4 ↔ SCL ↔ J3.4",
+        "U1.6（SDA）接 SDA，U1.1（SCL）接 SCL。"
+      ],
+      "requirements": [
+        "portAccessible",
+        "portIndependent",
+        "noDebug",
+        "noAcceptance"
+      ],
+      "cases": [
+        {
+          "mask": 0,
+          "selected": []
+        },
+        {
+          "mask": 1,
+          "selected": []
+        },
+        {
+          "mask": 2,
+          "selected": []
+        },
+        {
+          "mask": 3,
+          "selected": []
+        },
+        {
+          "mask": 4,
+          "selected": []
+        },
+        {
+          "mask": 5,
+          "selected": []
+        },
+        {
+          "mask": 6,
+          "selected": []
+        },
+        {
+          "mask": 7,
+          "selected": []
+        },
+        {
+          "mask": 8,
+          "selected": []
+        },
+        {
+          "mask": 9,
+          "selected": []
+        },
+        {
+          "mask": 10,
+          "selected": []
+        },
+        {
+          "mask": 11,
+          "selected": []
+        },
+        {
+          "mask": 12,
+          "selected": []
+        },
+        {
+          "mask": 13,
+          "selected": []
+        },
+        {
+          "mask": 14,
+          "selected": []
+        },
+        {
+          "mask": 15,
+          "selected": [
+            "J3"
+          ]
+        }
+      ],
+      "blocked": [
+        [
+          "J2",
+          "3",
+          "SDA",
+          "GND"
+        ],
+        [
+          "J2",
+          "4",
+          "SCL",
+          "SDA"
+        ],
+        [
+          "J3",
+          "3",
+          "SDA",
+          "GND"
+        ],
+        [
+          "J3",
+          "4",
+          "SCL",
+          "SDA"
+        ]
+      ]
+    },
+    {
+      "file": "examples/field-boards/qwiic-pca9615/original.netlist.json",
+      "sha256": "6f10e4542fe6a98b5529e25cc66ca01d1046de2046af62b144fad4488768c836",
+      "keep": "J1",
+      "remove": "J2",
+      "proof": [
+        "J1.1 ↔ GND ↔ J2.1",
+        "J1.2 ↔ VDD_A ↔ J2.2",
+        "J1.3 ↔ SDA ↔ J2.3",
+        "J1.4 ↔ SCL ↔ J2.4",
+        "U1.2（SDA）接 SDA，U1.4（SCL）接 SCL。"
+      ],
+      "requirements": [
+        "portAccessible",
+        "portIndependent",
+        "noDebug",
+        "noAcceptance"
+      ],
+      "cases": [
+        {
+          "mask": 0,
+          "selected": []
+        },
+        {
+          "mask": 1,
+          "selected": []
+        },
+        {
+          "mask": 2,
+          "selected": []
+        },
+        {
+          "mask": 3,
+          "selected": []
+        },
+        {
+          "mask": 4,
+          "selected": []
+        },
+        {
+          "mask": 5,
+          "selected": []
+        },
+        {
+          "mask": 6,
+          "selected": []
+        },
+        {
+          "mask": 7,
+          "selected": []
+        },
+        {
+          "mask": 8,
+          "selected": []
+        },
+        {
+          "mask": 9,
+          "selected": []
+        },
+        {
+          "mask": 10,
+          "selected": []
+        },
+        {
+          "mask": 11,
+          "selected": []
+        },
+        {
+          "mask": 12,
+          "selected": []
+        },
+        {
+          "mask": 13,
+          "selected": []
+        },
+        {
+          "mask": 14,
+          "selected": []
+        },
+        {
+          "mask": 15,
+          "selected": [
+            "J2"
+          ]
+        }
+      ],
+      "blocked": [
+        [
+          "J1",
+          "3",
+          "SDA",
+          "GND"
+        ],
+        [
+          "J1",
+          "4",
+          "SCL",
+          "SDA"
+        ],
+        [
+          "J2",
+          "3",
+          "SDA",
+          "GND"
+        ],
+        [
+          "J2",
+          "4",
+          "SCL",
+          "SDA"
+        ]
+      ]
+    }
+  ]
+}

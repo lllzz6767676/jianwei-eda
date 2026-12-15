@@ -1,0 +1,447 @@
+{
+  "version": "2.4.1",
+  "boards": [
+    {
+      "name": "Adafruit ATECC608.sch",
+      "source": "https://github.com/adafruit/Adafruit-ATECC608-PCB/blob/1535820f36fb71b8a76cebc654b934e32a760c9c/Adafruit%20ATECC608.sch",
+      "sha256": "1a49e85351f617e9050bc425570bd378447361d3790166d3a1c84be67b721f77",
+      "parts": 10,
+      "limited": 3,
+      "protect": [
+        "ECC1",
+        "C1",
+        "C2"
+      ],
+      "pending": [
+        "CONN3",
+        "CONN4",
+        "ECC1"
+      ],
+      "conditional": [
+        [
+          "R3、D1",
+          "indicator"
+        ]
+      ],
+      "unclassified": [
+        "CONN3",
+        "CONN4",
+        "ECC1"
+      ],
+      "confirmedThenRechecked": [
+        {
+          "refs": "R3、D1",
+          "role": "indicator",
+          "fields": [
+            "noDebug",
+            "noAcceptance"
+          ],
+          "pins": [
+            [
+              "R3",
+              "1",
+              "N$1"
+            ],
+            [
+              "R3",
+              "2",
+              "GND"
+            ],
+            [
+              "D1",
+              "A",
+              "VCC"
+            ],
+            [
+              "D1",
+              "C",
+              "N$1"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Adafruit INA219 STEMMA QT.sch",
+      "source": "https://github.com/adafruit/Adafruit-INA219-Current-Sensor-PCB/blob/f7ef6a540648572549d64ff2b9b1932f17173e40/Adafruit%20INA219%20STEMMA%20QT.sch",
+      "sha256": "aae501499a55fb911ec5418e81642cc26a381a5ff33407b0273707c4cdc962fd",
+      "parts": 13,
+      "limited": 4,
+      "protect": [
+        "R5",
+        "J1",
+        "U1",
+        "R6"
+      ],
+      "pending": [
+        "CONN3",
+        "CONN4",
+        "J1",
+        "R6"
+      ],
+      "conditional": [
+        [
+          "R7、D1",
+          "indicator"
+        ]
+      ],
+      "unclassified": [
+        "CONN3",
+        "CONN4",
+        "J1",
+        "R6"
+      ],
+      "sense": {
+        "inputs": {
+          "amps": "2",
+          "power": "0.25",
+          "span": "160"
+        },
+        "lines": [
+          "ΔV = I × R，P = I² × R。",
+          "压降 = 2 A × 0.1 Ω = 200 mV。",
+          "耗散 = (2 A)² × 0.1 Ω = 0.4 W。",
+          "按 +1% 估算，最大阻值 0.101 Ω，压降 202 mV，耗散 0.404 W。",
+          "量程对应电流 = 160 mV / 0.101 Ω = 1.58416 A。超过测量量程，读数可能饱和。",
+          "功率对应电流 = √(0.25 W / 0.101 Ω) = 1.57329 A。超过降额后的允许耗散。"
+        ],
+        "counterexamples": [
+          [
+            "R5",
+            "1",
+            "VIN-",
+            "REWIRED"
+          ],
+          [
+            "R5",
+            "2",
+            "VIN+",
+            "REWIRED"
+          ],
+          [
+            "U1",
+            "VIN+",
+            "VIN+",
+            "REWIRED"
+          ],
+          [
+            "U1",
+            "VIN-",
+            "VIN-",
+            "REWIRED"
+          ]
+        ]
+      },
+      "confirmedThenRechecked": [
+        {
+          "refs": "R7、D1",
+          "role": "indicator",
+          "fields": [
+            "noDebug",
+            "noAcceptance"
+          ],
+          "pins": [
+            [
+              "R7",
+              "1",
+              "VCC"
+            ],
+            [
+              "R7",
+              "2",
+              "N$3"
+            ],
+            [
+              "D1",
+              "A",
+              "N$3"
+            ],
+            [
+              "D1",
+              "C",
+              "GND"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Adafruit_INA219_CurPowerMonitor.sch",
+      "source": "https://github.com/adafruit/Adafruit-INA219-Current-Sensor-PCB/blob/f7ef6a540648572549d64ff2b9b1932f17173e40/Adafruit_INA219_CurPowerMonitor.sch",
+      "sha256": "8da488ab8567b9c7a5952bb51ecea77ad4451b5ec4f4896dc41ae22c3c26888e",
+      "parts": 11,
+      "limited": 3,
+      "protect": [
+        "R5",
+        "J1",
+        "U1",
+        "R1",
+        "R2"
+      ],
+      "pending": [
+        "J1",
+        "R1",
+        "R2"
+      ],
+      "conditional": [
+        [
+          "R3",
+          "bus-pullup"
+        ],
+        [
+          "R4",
+          "bus-pullup"
+        ]
+      ],
+      "unclassified": [
+        "J1",
+        "R1",
+        "R2"
+      ],
+      "sense": {
+        "inputs": {
+          "amps": "2",
+          "power": "0.25",
+          "span": "160"
+        },
+        "lines": [
+          "ΔV = I × R，P = I² × R。",
+          "压降 = 2 A × 0.1 Ω = 200 mV。",
+          "耗散 = (2 A)² × 0.1 Ω = 0.4 W。",
+          "按 +1% 估算，最大阻值 0.101 Ω，压降 202 mV，耗散 0.404 W。",
+          "量程对应电流 = 160 mV / 0.101 Ω = 1.58416 A。超过测量量程，读数可能饱和。",
+          "功率对应电流 = √(0.25 W / 0.101 Ω) = 1.57329 A。超过降额后的允许耗散。"
+        ],
+        "counterexamples": [
+          [
+            "R5",
+            "1",
+            "VIN-",
+            "REWIRED"
+          ],
+          [
+            "R5",
+            "2",
+            "VIN+",
+            "REWIRED"
+          ],
+          [
+            "U1",
+            "VIN+",
+            "VIN+",
+            "REWIRED"
+          ],
+          [
+            "U1",
+            "VIN-",
+            "VIN-",
+            "REWIRED"
+          ]
+        ]
+      },
+      "confirmedThenRechecked": [
+        {
+          "refs": "R3",
+          "role": "bus-pullup",
+          "fields": [
+            "externalPullup",
+            "busMeasured"
+          ],
+          "pins": [
+            [
+              "R3",
+              "1",
+              "SCL"
+            ],
+            [
+              "R3",
+              "2",
+              "VCC"
+            ]
+          ]
+        },
+        {
+          "refs": "R4",
+          "role": "bus-pullup",
+          "fields": [
+            "externalPullup",
+            "busMeasured"
+          ],
+          "pins": [
+            [
+              "R4",
+              "1",
+              "SDA"
+            ],
+            [
+              "R4",
+              "2",
+              "VCC"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "INA219 FeatherWing.sch",
+      "source": "https://github.com/adafruit/Adafruit-INA219-Current-Sensor-PCB/blob/f7ef6a540648572549d64ff2b9b1932f17173e40/INA219%20FeatherWing.sch",
+      "sha256": "f0c9cf1b5a1b18dfb217215f5ac85741c3e5c4468ab210ae88a9b32565f8c212",
+      "parts": 12,
+      "limited": 5,
+      "protect": [
+        "R5",
+        "J1",
+        "U1",
+        "R6"
+      ],
+      "pending": [
+        "J1",
+        "JP1",
+        "MS1",
+        "R6",
+        "SW1"
+      ],
+      "conditional": [],
+      "unclassified": [
+        "J1",
+        "JP1",
+        "MS1",
+        "R6",
+        "SW1"
+      ],
+      "sense": {
+        "inputs": {
+          "amps": "2",
+          "power": "0.25",
+          "span": "160"
+        },
+        "lines": [
+          "ΔV = I × R，P = I² × R。",
+          "压降 = 2 A × 0.1 Ω = 200 mV。",
+          "耗散 = (2 A)² × 0.1 Ω = 0.4 W。",
+          "按 +1% 估算，最大阻值 0.101 Ω，压降 202 mV，耗散 0.404 W。",
+          "量程对应电流 = 160 mV / 0.101 Ω = 1.58416 A。超过测量量程，读数可能饱和。",
+          "功率对应电流 = √(0.25 W / 0.101 Ω) = 1.57329 A。超过降额后的允许耗散。"
+        ],
+        "counterexamples": [
+          [
+            "R5",
+            "1",
+            "VIN-",
+            "REWIRED"
+          ],
+          [
+            "R5",
+            "2",
+            "VIN+",
+            "REWIRED"
+          ],
+          [
+            "U1",
+            "VIN+",
+            "VIN+",
+            "REWIRED"
+          ],
+          [
+            "U1",
+            "VIN-",
+            "VIN-",
+            "REWIRED"
+          ]
+        ]
+      },
+      "confirmedThenRechecked": []
+    },
+    {
+      "name": "Adafruit MOSFET Driver STEMMA Breakout.sch",
+      "source": "https://github.com/adafruit/Adafruit-MOSFET-Driver-STEMMA-PCB/blob/ea11049753a79330cc2651df233909c0191a5af4/Adafruit%20MOSFET%20Driver%20STEMMA%20Breakout.sch",
+      "sha256": "060ad3b4c60060b010c848af54d3dd6ae5e0caa04dde70944635ca2b8e01d81f",
+      "parts": 14,
+      "limited": 5,
+      "protect": [
+        "Q1",
+        "R2",
+        "D3",
+        "X1",
+        "X4"
+      ],
+      "pending": [
+        "R1",
+        "R2",
+        "R3",
+        "X1",
+        "X4"
+      ],
+      "conditional": [],
+      "unclassified": [
+        "C1",
+        "D1",
+        "D2",
+        "R1",
+        "R2",
+        "R3",
+        "X1",
+        "X4"
+      ],
+      "confirmedThenRechecked": []
+    },
+    {
+      "name": "Adafruit QT 5-3V Shifter.sch",
+      "source": "https://github.com/adafruit/Adafruit-QT-5-3V-Shifter-PCB/blob/1b59f72ce55b4b116f2b8756c4eefdb9fa2e4eb3/Adafruit%20QT%205-3V%20Shifter.sch",
+      "sha256": "1fc30acd667e9076c2404f8349897626b00e89ae54e3c48289bd34891a1f3939",
+      "parts": 13,
+      "limited": 5,
+      "protect": [
+        "R3",
+        "Q2",
+        "U2",
+        "CONN3",
+        "CONN4"
+      ],
+      "pending": [
+        "CONN3",
+        "CONN4",
+        "R1",
+        "R3",
+        "U2"
+      ],
+      "conditional": [],
+      "unclassified": [
+        "CONN3",
+        "CONN4",
+        "D1",
+        "R1",
+        "R3",
+        "U2"
+      ],
+      "confirmedThenRechecked": []
+    },
+    {
+      "name": "Adafruit Qwiic Stemma QT Breakout.sch",
+      "source": "https://github.com/adafruit/Adafruit-Qwiic-Stemma-QT-Breakout-Board-PCB/blob/da06d4686b1067d85027d88b1607fdd3d8d6a381/Adafruit%20Qwiic%20Stemma%20QT%20Breakout.sch",
+      "sha256": "4ff17ed92d8ca93fc56e7c4b2eab8ff8edd3a1ba99b22e82eebb5ffffee190aa",
+      "parts": 9,
+      "limited": 4,
+      "protect": [
+        "CONN5",
+        "JP1",
+        "C1"
+      ],
+      "pending": [
+        "CONN5",
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "conditional": [],
+      "unclassified": [
+        "CONN5",
+        "D1",
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "confirmedThenRechecked": []
+    }
+  ]
+}

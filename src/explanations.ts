@@ -1,5 +1,6 @@
 import type { CircuitIndex, Component, Endpoint, Net } from './circuit';
 import { matchedPin, multiplexedBus } from './i2c-signals';
+import { instrument } from './instrumentation';
 import { sensePath } from './current-sense';
 import { peripheral } from './peripherals';
 import { parallelPort } from './parallel-port';
@@ -799,7 +800,7 @@ export function explainComponent(index: CircuitIndex, component: Component): Exp
   const evidence = evidenceFor(index, pins);
   const type = kind(component);
   const roleOf = (pin: ConnectedPin) => pinRole(component, pin.endpoint);
-  const functional = sensePath(index,component)?.reading ?? parallelPort(index,component)?.reading ?? dualChannel(index,component) ?? sensingDivider(index,component) ?? peripheral(index,component,pins) ?? componentFunction(index,component,pins) ?? cellularReading(index, component, pins) ?? powerPathReading(index, component, pins) ??
+  const functional = sensePath(index,component)?.reading ?? instrument(index,component,pins) ?? parallelPort(index,component)?.reading ?? dualChannel(index,component) ?? sensingDivider(index,component) ?? peripheral(index,component,pins) ?? componentFunction(index,component,pins) ?? cellularReading(index, component, pins) ?? powerPathReading(index, component, pins) ??
     bufferReading(index, component, pins) ?? displayConnector(index, component, pins);
   if (functional) return {...functional, functional:true};
   if (type === 'tvs' && pins.length >= 2) {

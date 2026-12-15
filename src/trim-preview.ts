@@ -27,7 +27,11 @@ const topics:Topic[]=[
   {keys:['蜂鸣器','提示音'],match:(f,p)=>has(p,/BUZZER|蜂鸣/i)},
   {keys:['主控','MCU'],match:(f,p)=>p.some(x=>kind(x)==='mcu')||/主控/.test(f.plan.feature)},
   {keys:['运动传感器','IMU','陀螺仪'],match:(f,p)=>/运动传感器/.test(f.plan.feature)||has(p,/\bIMU\b|ICM[-_ ]?20|LSM6|MPU[-_ ]?60/i)},
-  {keys:['电流检测','电流测量','电流采样'],match:f=>/电流采样电阻|电流与功率检测/.test(f.plan.feature)},
+  {keys:['电流检测','电流测量','电流采样'],match:f=>/电流采样电阻|电流与功率检测|外接分流器的电流检测/.test(f.plan.feature)},
+  {keys:['继电器','继电器控制'],match:(f,p)=>/继电器线圈/.test(f.plan.feature)||has(p,/RELAY|继电器/i)},
+  {keys:['摇杆','双轴摇杆'],match:f=>f.plan.feature==='双轴摇杆'},
+  {keys:['称重','电子秤'],match:f=>f.plan.feature==='称重电桥差分采样'},
+  {keys:['接近检测','接近传感器','环境光'],match:f=>f.plan.feature==='接近与环境光传感器'},
   {keys:['温度传感器','测温'],match:(f,p)=>has(p,/TMP1\d{2}|MCP9808|SHT[34]|温度传感器/i)},
   {keys:['4G','蜂窝通信','4G模块'],match:(f,p)=>has(p,/ML307|EC20|SIM7[0-9]{3}|\bLTE\b/i)||/蜂窝|4G 模/.test(f.plan.feature)},
 ];

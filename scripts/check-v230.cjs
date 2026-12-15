@@ -84,7 +84,7 @@ async function main(){
     dual:{...uno.source,checks:['A 路等压估算','B 路电压跟随器','B 路经排阻驱动灯'],trials,anchors},ports};
   const file='competition/validation-v'+version+'.json';
   if(process.argv.includes('--save')){
-    assert.equal(version,'2.4.0');
+    assert.equal(version,'2.4.1');
     fs.writeFileSync(path.join(root,file),JSON.stringify(report,null,2)+'\n');
   }else{
     assert.deepEqual(JSON.parse(read(file)),report);

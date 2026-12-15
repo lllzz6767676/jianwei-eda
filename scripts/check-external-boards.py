@@ -16,7 +16,10 @@ parser = argparse.ArgumentParser()
 parser.add_argument("--download", action="store_true")
 parser.add_argument("--save", action="store_true")
 parser.add_argument("--locked", action="store_true")
+parser.add_argument("--compare", action="store_true")
 args = parser.parse_args()
+if args.compare and not args.locked:
+    parser.error("--compare requires --locked")
 cases = []
 manifest = ROOT / "examples/validation-v240" / ("locked.json" if args.locked else "external.json")
 spec = json.loads(manifest.read_text(encoding="utf8"))
@@ -47,4 +50,6 @@ for item in (spec["cases"] if args.locked else spec):
     data = convert(raw, source, "see upstream", source["repository"])
     cases.append({"netlist": data, "protect": item["protect"], "name": file})
 command = ["node", "scripts/verify-locked.cjs" if args.locked else "scripts/verify-external.cjs"] + (["--save"] if args.save else [])
+if args.compare:
+    command.append("--compare")
 raise SystemExit(subprocess.run(command, cwd=ROOT, input=json.dumps(cases).encode()).returncode)
