@@ -18,7 +18,12 @@ parser.add_argument("--save", action="store_true")
 parser.add_argument("--locked", action="store_true")
 parser.add_argument("--compare", action="store_true")
 parser.add_argument("--complex", action="store_true")
+parser.add_argument("--unseen", action="store_true")
 args = parser.parse_args()
+if args.unseen:
+    if args.complex:
+        parser.error("Select one group")
+    args.complex = True
 if args.complex and args.locked:
     parser.error("Select one board group")
 if args.compare and not (args.locked or args.complex):
@@ -26,7 +31,7 @@ if args.compare and not (args.locked or args.complex):
 cases = []
 manifest = ROOT / "examples/validation-v240" / ("locked.json" if args.locked else "external.json")
 if args.complex:
-    manifest = ROOT / "examples/validation-v250/complex.json"
+    manifest = ROOT / "examples/validation-v250" / ("unseen.json" if args.unseen else "complex.json")
 spec = json.loads(manifest.read_text(encoding="utf8"))
 for item in (spec["cases"] if args.locked or args.complex else spec):
     org = item.get("org", "adafruit")
@@ -58,6 +63,8 @@ for item in (spec["cases"] if args.locked or args.complex else spec):
     cases.append({"netlist": data, "protect": item["protect"], "name": file})
 runner = "verify-locked" if args.locked else "verify-complex" if args.complex else "verify-external"
 command = ["node", "scripts/" + runner + ".cjs"] + (["--save"] if args.save else [])
+if args.unseen:
+    command.append("--unseen")
 if args.compare:
     command.append("--compare")
 raise SystemExit(subprocess.run(command, cwd=ROOT, input=json.dumps(cases).encode()).returncode)

@@ -2,8 +2,10 @@
 // the frozen version's first run. A text match is a screen, never accuracy.
 const fs=require('node:fs'),assert=require('node:assert/strict');
 const {fileReader,archivedModule}=require('./evaluate-history.cjs');
-const {cases,sourceCommit}=require('../examples/validation-v250/complex.json');
+const unseen=process.argv.includes('--unseen');
+const {cases,sourceCommit}=unseen?require('../examples/validation-v250/unseen.json'):require('../examples/validation-v250/complex.json');
 const terms={
+  闪存:/闪存|断电后内容|程序或数据/,麦克风:/麦克风|声音/,充电:/充电/,
   光照:/光照|亮度|光线|感光|光敏|照明强度/,音频:/音频|喇叭|扬声器|声音|音量|功放/,
   稳压:/稳压|调节电压|电压调|调到|供电电压|降压/,彩灯:/彩灯|灯串|彩色|灯珠|串接的灯/,
   指示:/指示|发光|灯/,充电灯:/充电.*(?:灯|状态|指示)|灯.*充电/,
@@ -54,7 +56,7 @@ async function main(){
     console.log(name,parts.length,pending.length,'pending','protected conflicts',forbidden,'potential',candidates);
     console.log(checks.map(q=>q.ref+' '+q.detected+' '+(q.matched?'✓':'?')+(q.changed?'Δ':'=')).join(' / '));
   }
-  if(compare){
+  if(compare&&!unseen){
     const frozen=require('../competition/complex-frozen-v2.5.0.json').results;
     assert.equal(frozen.length,results.length);
     for(const [k,b] of results.entries()){
@@ -74,7 +76,7 @@ async function main(){
   }
   const version=compare?require('../extension.json').version:'frozen';
   const output={sourceCommit,version,results};
-  const file='competition/complex-'+(compare?'v'+version:version+'-v2.5.0')+'.json';
+  const file='competition/'+(unseen?'unseen-':'complex-')+(compare?'v'+version:version+'-v2.5.0')+'.json';
   if(process.argv.includes('--save')){
     if(!compare&&fs.existsSync(file))assert.deepEqual(JSON.parse(fs.readFileSync(file)),output);
     else fs.writeFileSync(file,JSON.stringify(output,null,2)+'\n');
