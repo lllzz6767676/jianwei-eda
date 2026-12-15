@@ -7,7 +7,13 @@ import { parallelPort } from './parallel-port';
 import { sensingDivider, dualChannel } from './topology';
 import { componentFunction } from './component-functions';
 
+import {Trace} from './branch-context';
+import {biasReading} from './bias-reading';
+import {loadReading} from './load-reading';
+import {portReading} from './port-reading';
+
 export interface Explanation {
+  branchReading?: true;
   engineer: string;
   beginner: string;
   evidence: string[];
@@ -906,6 +912,9 @@ export function explainComponent(index: CircuitIndex, component: Component): Exp
     const explanation = explainHeader(index, component, pins);
     if (explanation) return explanation;
   }
+  const context = new Trace(index,component,pins);
+  const branch = portReading(context) ?? loadReading(context) ?? biasReading(context);
+  if (branch) return {...branch,functional:true,branchReading:true};
   const simple = simpleDevice(index,component,pins,type);
   if (simple) return simple;
   const review = reviewConnections(index, component, pins);

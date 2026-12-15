@@ -68,6 +68,39 @@ export function arrayObservations(index: CircuitIndex, circuit: ArrayCircuit) {
   const serial = used.filter(s => s.ends.every(e => e?.net.endpoints.some(p => serialPin(p, index))));
   const shared = serial.length ? serial.map(s => s.name).join('、') + ' 通道连接串口信号。需要这些串口通路时应保留整个 ' + pack.ref + '。' :
     '拆下 ' + pack.ref + ' 会同时断开其各节电阻。省料要按整颗封装计算。';
+  if (!lamp && !pack.excluded && used.length===sections.length) {
+    const pull:string[]=[],address:string[]=[],extra:string[]=[],rails=new Set<string>();
+    for (const {name,ends} of used) {
+      const [a,b]=ends;
+      if (!a || !b) continue;
+      const rail=[a,b].find(p=>groundName.test(p.net.name)||supplyName.test(p.net.name));
+      if(!rail)continue;
+      const target=rail===a?b:a;
+      if(groundName.test(target.net.name)||supplyName.test(target.net.name))continue;
+      for(const e of target.net.endpoints){
+        const peer=index.components.get(e.componentId);
+        if(!peer||peer===pack||peer.excluded)continue;
+        const pin=(e.pinName||e.pin).toUpperCase();
+        if(supplyName.test(rail.net.name)&&/^(SCL|SDA)$/.test(pin)&&new RegExp('^'+pin+'(?:$|_)','i').test(target.net.name)){
+          pull.push(name+' 将 '+netName(target.net)+' 上拉到 '+netName(rail.net));rails.add(rail.net.id);
+        }else if(groundName.test(rail.net.name)&&/^A[01]$/.test(pin)&&/INA(?:219|226)/i.test([peer.model,peer.value].join(' '))){
+          address.push(name+' 下拉 '+peer.ref+' 的地址脚 '+pin);
+        }else continue;
+        extra.push(name+'　'+netName(target.net)+' ↔ '+peer.ref+'.'+e.pin+' ('+pin+')');
+        break;
+      }
+    }
+    if(pull.length){
+      const part=address.length?'和地址下拉':'';
+      const loss='拆掉整颗会一并失去这些电阻，可能导致通信失败'+(part?'或地址变化':'')+'。';
+      return {evidence:[...evidence,...extra],feature:'排阻的总线上拉'+part,
+        beginner:'几个电阻装在同一颗 '+pack.ref+' 里。其中有的让通信线在被放开后回到高电压。'+
+          (part?'还有的给芯片选择通信地址。':'')+(rails.size>1?'两边接的电源不同，要分开看。':'')+loss,
+        engineer:pack.ref+' 有 '+sections.length+' 节。'+pull.concat(address).join('，')+'。'+
+          (rails.size>1?'上拉分属不同电源网，不能直接按并联计算。':'')+loss,
+        loss,verify:'逐节核实上拉电源、地址位、其他并联电阻及剩余通道用途。'};
+    }
+  }
   if (!lamp) return {evidence, beginner: '图上分开画的 ' + sections.length + ' 个电阻装在同一颗 ' + pack.ref + ' 里。' + shared,
     engineer: pack.ref + ' 含 ' + sections.length + ' 节独立电阻，图中有 ' + used.length + ' 节的两端分别接到不同网络。' + shared,
     feature: pack.ref + ' 的整颗排阻', loss: shared, verify: '按引脚逐节核对两端的网络、串口和其他仍需保留的用途。'};

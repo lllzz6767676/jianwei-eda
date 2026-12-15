@@ -111,7 +111,7 @@ export function componentMetadata(props: Row): Omit<Component, 'id' | 'ref' | 's
 function resistorSections(props: Row, raw: unknown): Component['resistorSections'] {
   const spec = [props.DeviceName, props.Description, props['LCSC Part Name'], props['Manufacturer Part'], props.model].join(' ');
   const documentedFamily = /\bCA[TY]16-\d{3,4}[FJG]4LF\b/i.test(spec);
-  if (!documentedFamily && !/array.{0,12}resistor|resistor.{0,12}(?:array|network)|\b4R-N\b|排阻|电阻阵列/i.test(spec)) return;
+  if (!documentedFamily && !/array.{0,12}resistor|resistor.{0,12}(?:array|network)|\b4R-N\b|resistor[ _-]*(?:\d+)?packs?\b|排阻|电阻阵列/i.test(spec)) return;
   if (!raw || typeof raw !== 'object') return;
   const pins = Object.entries(raw).map(([key, value]) => {
     const pin = record(value);
@@ -122,7 +122,7 @@ function resistorSections(props: Row, raw: unknown): Component['resistorSections
   if (pins.some(p => p.gate || p.terminal)) {
     const gates = new Map<string, typeof pins>();
     for (const pin of pins) {
-      if (!pin.gate || !/^[\w-]{1,20}$/.test(pin.gate) || !['1','2'].includes(pin.terminal ?? '')) return;
+      if (!pin.gate || !/^[\w$-]{1,20}$/.test(pin.gate) || !['1','2'].includes(pin.terminal ?? '')) return;
       const group = gates.get(pin.gate) ?? [];
       group.push(pin); gates.set(pin.gate, group);
     }

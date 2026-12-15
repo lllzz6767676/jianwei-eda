@@ -202,6 +202,11 @@ export function assemblyPlan(index: CircuitIndex, part: Component, explanation?:
     }
   }
   const reading = explanation ?? explainComponent(index,part);
+  if (reading.branchReading && reading.feature && reading.loss && reading.verify) {
+    const plan=finish('functional',[part],reading.feature,reading.evidence,reading.loss,reading.verify);
+    plan.advice=reading.loss;
+    return plan;
+  }
   const classify = (): AssemblyPlan | undefined => {
     const rule = mountingRule(index, part, reading, pins);
     if (!rule) return;
