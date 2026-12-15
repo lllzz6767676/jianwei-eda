@@ -60,7 +60,7 @@ dialog.jw-board[open]{display:flex;flex-direction:column}
 .jw-board .jw-summary strong{display:block;font-size:20px}
 .jw-board .jw-summary small{margin:0}
 .jw-board .jw-summary>div:last-of-type strong{color:#116cc1}
-.jw-board .jw-primary{background:#1890ff;color:white;border-color:#1890ff;font:inherit;font-weight:600;margin-left:auto}
+.jw-board .tw-run,.jw-board .jw-primary{background:#1890ff;color:white;border-color:#1890ff;font:inherit;font-weight:600;margin-left:auto}
 .jw-board .jw-danger,.jw-board .jw-caution{color:#a34810}
 .jw-board .jw-danger{border-color:#f0c6aa}
 .jw-board .jw-selection{max-height:56px;overflow:auto;margin:0 0 7px}
@@ -118,3 +118,13 @@ dialog.jw-board[open]{display:flex;flex-direction:column}
   .jw-board .jw-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
   .jw-board .jw-tabs button{font-size:13px;min-width:0;padding:8px 0}
 }
+.jw-board .jw-trim{background:#fff;border:1px solid #c6def8;border-radius:9px;margin-bottom:10px;padding:9px 12px;overflow-wrap:anywhere}
+.jw-board .jw-trim>summary{font-weight:600;color:#1890ff;cursor:pointer}
+.jw-board .jw-trim form{display:flex;flex-wrap:wrap;gap:8px;align-items:end}
+.jw-board .jw-trim label{display:grid;gap:4px;flex:1 1 185px;min-width:0}
+.jw-board .jw-trim input{width:100%;min-width:0;box-sizing:border-box}
+.jw-board .tw-output:not(:empty){margin:12px 0 4px}
+.jw-board .tw-card{border-top:1px solid #cfe1f6;margin-top:10px;padding-top:10px}
+.jw-board .tw-card p,.jw-board .jw-trim p{margin:6px 0}
+.jw-board .tw-card details{font-size:13px;margin:8px 0}
+.jw-board .tw-peer{background:#eff7ff;border-left:3px solid #1890ff;padding:6px 10px}

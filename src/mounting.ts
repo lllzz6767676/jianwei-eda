@@ -198,7 +198,7 @@ export function mountingRule(index: CircuitIndex, c: Component, reading: Explana
   }
   const line=(name:string)=>pins.find(p=>pin(p.endpoint)===name);
   const sda=line('SDA'), scl=line('SCL');
-  if(!port(c) && !controller(c) && gnd && sda && scl && sda.net.id!==scl.net.id && signal(sda)&&signal(scl)
+  if(!reading.functional && !port(c) && !controller(c) && gnd && sda && scl && sda.net.id!==scl.net.id && signal(sda)&&signal(scl)
     && pins.some(p=>/^(?:VCC|V\+|VDD[AB]?)$/.test(pin(p.endpoint))) && /^U\d|^IC\d/i.test(c.ref)) {
     proof(sda);proof(scl);proof(gnd);
     return explain(rule('bus-device', ref+' 的 I²C 通信','不装将失去该芯片参与的总线功能。','检查芯片用途、地址设定、上拉和其他总线设备。','需要与这颗芯片通信就保留。'),

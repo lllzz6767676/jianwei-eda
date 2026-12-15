@@ -1,0 +1,62 @@
+[
+  {
+    "title": "Qwiic_Keypad",
+    "author": "SparkFun Electronics",
+    "repository": "https://github.com/sparkfun/Qwiic_Keypad",
+    "commit": "3c219d96fedc362823868bff1757e3e6ec07d017",
+    "sha256": "c0062316e6e891d2898415903194570a32907a6b1789337758201a926f714920",
+    "schematic": "Hardware/Qwiic_keypad.sch",
+    "schematicUrl": "https://github.com/sparkfun/Qwiic_Keypad/blob/3c219d96fedc362823868bff1757e3e6ec07d017/Hardware/Qwiic_keypad.sch",
+    "id": "Qwiic_Keypad"
+  },
+  {
+    "title": "Qwiic_Relay",
+    "author": "SparkFun Electronics",
+    "repository": "https://github.com/sparkfun/Qwiic_Relay",
+    "commit": "68fed0ebfe4ea963a69497c696047c61dd3f1b70",
+    "sha256": "a4b8c86832512c284634a2d040d071303ced8144226c656c53ea7c227de1e56a",
+    "schematic": "Hardware/Qwiic_Relay.sch",
+    "schematicUrl": "https://github.com/sparkfun/Qwiic_Relay/blob/68fed0ebfe4ea963a69497c696047c61dd3f1b70/Hardware/Qwiic_Relay.sch",
+    "id": "Qwiic_Relay"
+  },
+  {
+    "title": "SparkFun_Qwiic_6DoF_ISM330DHCX",
+    "author": "SparkFun Electronics",
+    "repository": "https://github.com/sparkfun/SparkFun_Qwiic_6DoF_ISM330DHCX",
+    "commit": "f848874e34e034c00f4e4b8a50d073738f87817b",
+    "sha256": "1d8ded5e9d0621fc91fb329e79b6db0f2e3a2de9c20a6ac33522f7904457b919",
+    "schematic": "Hardware/Qwiic Micro/SparkFun_6DoF_ISM330DHCX_Qwiic_Micro.sch",
+    "schematicUrl": "https://github.com/sparkfun/SparkFun_Qwiic_6DoF_ISM330DHCX/blob/f848874e34e034c00f4e4b8a50d073738f87817b/Hardware/Qwiic%20Micro/SparkFun_6DoF_ISM330DHCX_Qwiic_Micro.sch",
+    "id": "SparkFun_Qwiic_6DoF_ISM330DHCX-micro"
+  },
+  {
+    "title": "SparkFun_Qwiic_6DoF_ISM330DHCX",
+    "author": "SparkFun Electronics",
+    "repository": "https://github.com/sparkfun/SparkFun_Qwiic_6DoF_ISM330DHCX",
+    "commit": "f848874e34e034c00f4e4b8a50d073738f87817b",
+    "sha256": "4f1b5240a1add0acba7e1a4d39779221fd2aac74e099ee13f36fdee43a32031f",
+    "schematic": "Hardware/Qwiic/SparkFun_6DoF_ISM330DHCX.sch",
+    "schematicUrl": "https://github.com/sparkfun/SparkFun_Qwiic_6DoF_ISM330DHCX/blob/f848874e34e034c00f4e4b8a50d073738f87817b/Hardware/Qwiic/SparkFun_6DoF_ISM330DHCX.sch",
+    "id": "SparkFun_Qwiic_6DoF_ISM330DHCX-full"
+  },
+  {
+    "title": "SparkFun_Qwiic_Pressure_Sensor_BMP384",
+    "author": "SparkFun Electronics",
+    "repository": "https://github.com/sparkfun/SparkFun_Qwiic_Pressure_Sensor_BMP384",
+    "commit": "1c8760b268bb4a6e29c42cfcd8dbe696ea46ce3a",
+    "sha256": "e66972789844e7e1448833d2aead11260cd1f04b2c00413975876d99d70eafc7",
+    "schematic": "Hardware/Qwiic 1x1/BMP384 Breakout.sch",
+    "schematicUrl": "https://github.com/sparkfun/SparkFun_Qwiic_Pressure_Sensor_BMP384/blob/1c8760b268bb4a6e29c42cfcd8dbe696ea46ce3a/Hardware/Qwiic%201x1/BMP384%20Breakout.sch",
+    "id": "SparkFun_Qwiic_Pressure_Sensor_BMP384-full"
+  },
+  {
+    "title": "SparkFun_Qwiic_Pressure_Sensor_BMP384",
+    "author": "SparkFun Electronics",
+    "repository": "https://github.com/sparkfun/SparkFun_Qwiic_Pressure_Sensor_BMP384",
+    "commit": "1c8760b268bb4a6e29c42cfcd8dbe696ea46ce3a",
+    "sha256": "ff99faa0ea826b108b0784f67be8f09b83f62249ea2db826fc7793fe961308f5",
+    "schematic": "Hardware/Qwiic Micro/BMP384 Breakout.sch",
+    "schematicUrl": "https://github.com/sparkfun/SparkFun_Qwiic_Pressure_Sensor_BMP384/blob/1c8760b268bb4a6e29c42cfcd8dbe696ea46ce3a/Hardware/Qwiic%20Micro/BMP384%20Breakout.sch",
+    "id": "SparkFun_Qwiic_Pressure_Sensor_BMP384-micro"
+  }
+]

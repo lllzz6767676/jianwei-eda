@@ -1,5 +1,7 @@
 import type { CircuitIndex, Component, Net } from './circuit';
-import { connections, groundName, kind, ledPath, resetInput, supplyName } from './explanations';
+import {sensePath,senseCalc,evaluateSense} from './current-sense';
+import {busCalculation, evaluateBus} from './i2c-review';
+import { busPullup, connections, groundName, kind, ledPath, resetInput, supplyName } from './explanations';
 import { isF103, isNcdLed } from './handbook';
 
 export interface CalcField {
@@ -11,7 +13,9 @@ export interface CalcField {
 }
 export interface Calculation {
   internalPullup?: { min:number; typical:number; max:number };
-  type: 'led' | 'rc';
+  type: 'led' | 'rc' | 'i2c' | 'sense';
+  family?: '219' | '226';
+  bus?: {blocked?:boolean;keys:string[];ref:string;omit?:string;cap:number};
   title: string;
   branch: string;
   assumption: string;
@@ -66,7 +70,7 @@ function ledCalculation(index: CircuitIndex, part: Component): Calculation | und
   if (gpio) fields.push(field('pinLimit', gpio.net.name + ' 引脚允许' + (ground ? '输出' : '吸收') + '电流（选填）', 'mA'));
   return { type: 'led', title: '指示灯电流复核', branch: [power?.net.name ?? gpio!.net.name,
     resistor.ref + ' 与 ' + led.ref + ' 在 ' + (junction.net.name || junction.net.id) + ' 串联', ground?.net.name ?? gpio!.net.name].join(' → '),
-    assumption: '按灯持续点亮、正向导通估算。压降应取对应工作电流和温度下的值。允许电流请查器件推荐工作条件。', fields };
+    assumption: (path.feed?'仅在焊桥 '+path.feed.jumper.ref+' 连通时计算，焊桥断开时此支路无电流。':'')+'按灯持续点亮、正向导通估算。压降应取对应工作电流和温度下的值。允许电流请查器件推荐工作条件。', fields };
 }
 
 function rcCalculation(index: CircuitIndex, net: Net): Calculation | undefined {
@@ -108,10 +112,14 @@ function rcCalculation(index: CircuitIndex, net: Net): Calculation | undefined {
 }
 
 export function calculateFor(index: CircuitIndex, target: { part: Component } | { net: Net }): Calculation | undefined {
-  if ('net' in target) return rcCalculation(index, target.net);
+  if ('net' in target) return rcCalculation(index, target.net) ?? busCalculation(index,target.net);
   const part = target.part;
+  const sense=sensePath(index,part);
+  if(sense)return senseCalc(sense,passiveValue);
   const led = ledCalculation(index, part);
   if (led) return led;
+  const pull=busPullup(index,part);
+  if(pull)return busCalculation(index,pull.signal.net,part);
   const k = kind(part);
   if (k !== 'switch' && k !== 'capacitor' && k !== 'resistor') return;
   for (const net of index.netsFor(part.id)) {
@@ -126,12 +134,15 @@ export function evaluateCalculation(plan: Calculation, entries: Record<string, s
   const values: Record<string, number> = {};
   for (const item of plan.fields) {
     const raw = (entries[item.key] ?? (item.value === undefined ? '' : String(item.value))).trim();
-    if (!raw) { if (!item.key.endsWith('Limit')) missing.push(item.label); continue; }
+    if (!raw) { if (!item.key.endsWith('Limit') && item.key!=='other') missing.push(item.label); continue; }
     const n = Number(raw);
-    if (!Number.isFinite(n) || n < 0 || (n === 0 && item.key !== 'vol')) return [item.label + ' 输入无效，请填写' + (item.key === 'vol' ? '非负' : '正') + '数，单位 ' + item.unit + '。'];
+    const allowZero=item.key==='vol'||item.key==='tol';
+    if (!Number.isFinite(n) || n < 0 || (n === 0 && !allowZero)) return [item.label + ' 输入无效，请填写' + (allowZero ? '非负' : '正') + '数，单位 ' + item.unit + '。'];
     values[item.key] = n;
   }
   const fmt = (v: number) => Number(v.toPrecision(5)).toString();
+  if(plan.type==='sense')return evaluateSense(plan,values).concat(missing.length?['待确认 · '+missing.join('、')]:[]);
+  if(plan.type==='i2c')return evaluateBus(plan,values).concat(missing.length?['待确认 · '+missing.join('、')]:[]);
   const { R, C, vs, vf, threshold, vol = 0 } = values;
   const result: string[] = [];
   if (plan.type === 'rc') {

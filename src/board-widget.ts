@@ -1,3 +1,4 @@
+import { trimWidget } from './trim-widget';
 import { CircuitIndex } from './circuit';
 import { makeRevision } from './revision';
 import { revisionTab } from './revision-widget';
@@ -36,7 +37,10 @@ function csv(name:string,data:string){
   setTimeout(()=>URL.revokeObjectURL(link.href),30000);
 }
 export function openBoard(input:BoardInput,actions:Actions) {
-  if(document.querySelector('.jw-board'))return;
+  // close() clears .open immediately, but its close event runs in a later
+  // task. A rapid page switch must never reuse the previous circuit.
+  if(document.querySelector('.jw-board[open]'))return;
+  for(const stale of document.querySelectorAll('.jw-board:not([open])'))stale.remove();
   const index=new CircuitIndex(input.components,input.nets);
   const plan=new BoardPlan(index,input.entries);
   const original=new Map(plan.features.map(f=>[f,JSON.stringify(f.intent)]));
@@ -126,7 +130,8 @@ export function openBoard(input:BoardInput,actions:Actions) {
     const option=el('option',label);option.value=id;range.append(option);
   }
   search.append(filter,range);
-  features.append(search,list);
+  const preview=trimWidget(index,plan,focusRef);
+  features.append(preview.box,search,list);
   function card(f:Feature){
     const row=el('div','','jw-feature'),p=f.plan;
     row.dataset.refs=f.refs;
@@ -155,7 +160,7 @@ export function openBoard(input:BoardInput,actions:Actions) {
       const pick=(goal:AssemblyIntent['goal'],label:string)=>{
         const b=btn(label,()=>{
           if(f.intent.goal===goal)return;
-          f.intent=readIntent({goal});checks.querySelectorAll('input').forEach(i=>i.checked=false);
+          preview.clear();f.intent=readIntent({goal});checks.querySelectorAll('input').forEach(i=>i.checked=false);
           update();refresh();
         });
         b.dataset.goal=goal;return b;
@@ -164,7 +169,7 @@ export function openBoard(input:BoardInput,actions:Actions) {
       function condition(key:'portAccessible'|'portIndependent'|'noDebug'|'noAcceptance'|'busMeasured'|'externalPullup',label:string){
         const box=el('input'),item=el('label');
         box.type='checkbox';box.checked=!!f.intent[key];box.name=key;
-        box.onchange=()=>{f.intent=readIntent({...f.intent,[key]:box.checked});update();refresh();};
+        box.onchange=()=>{preview.clear();f.intent=readIntent({...f.intent,[key]:box.checked});update();refresh();};
         item.append(box,label);checks.append(item);
       }
       if(p.keepPort){

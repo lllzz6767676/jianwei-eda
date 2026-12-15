@@ -213,7 +213,7 @@ function renderCard(card: Card, references: ProjectReference[]) {
   if (mode !== 'beginner' && card.calculation) {
     let widget = calculationCards.get(picker.value);
     if (!widget) { widget = calculationWidget(card.calculation); calculationCards.set(picker.value, widget); }
-    sources.append(widget);
+    sources.prepend(widget);
   }
   showDetails(sources, '对照网表接线', card.evidence);
   showDetails(sources, '全部端点（' + card.endpoints.length + '）', card.endpoints);

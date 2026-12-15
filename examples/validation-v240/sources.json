@@ -1,0 +1,56 @@
+[
+  {
+    "title": "OpenLog_Artemis",
+    "author": "SparkFun Electronics",
+    "repository": "https://github.com/sparkfun/OpenLog_Artemis",
+    "commit": "f9c8e66b7da6f27a4bf9be55016c5b9231b9fb22",
+    "sha256": "8eba99f8c440298df9b2c5b8b5af55034636d8ca0e9ad5910fc0ecde76352531",
+    "schematic": "Hardware/SparkFun_Artemis_OpenLog.sch",
+    "schematicUrl": "https://github.com/sparkfun/OpenLog_Artemis/blob/f9c8e66b7da6f27a4bf9be55016c5b9231b9fb22/Hardware/SparkFun_Artemis_OpenLog.sch"
+  },
+  {
+    "title": "Qwiic_Button",
+    "author": "SparkFun Electronics",
+    "repository": "https://github.com/sparkfun/Qwiic_Button",
+    "commit": "e89a82fe2ddb293bfe0d6d9f63ccf4782a77c359",
+    "sha256": "25bc8fdd93d1510385b9621aece5b182ba709d6c7d31f36d6d3152237e1ecb0d",
+    "schematic": "Hardware/Qwiic_Button.sch",
+    "schematicUrl": "https://github.com/sparkfun/Qwiic_Button/blob/e89a82fe2ddb293bfe0d6d9f63ccf4782a77c359/Hardware/Qwiic_Button.sch"
+  },
+  {
+    "title": "Qwiic_Micro_OLED",
+    "author": "SparkFun Electronics",
+    "repository": "https://github.com/sparkfun/Qwiic_Micro_OLED",
+    "commit": "c3ee0d437bd69ed8c1e5bce32e425c81365d2e21",
+    "sha256": "c88909cd17a131c820f016075bf8ef047f0723c099f6d52c1805d9abb9f99edb",
+    "schematic": "Hardware/Qwiic_OLED_Breakout.sch",
+    "schematicUrl": "https://github.com/sparkfun/Qwiic_Micro_OLED/blob/c3ee0d437bd69ed8c1e5bce32e425c81365d2e21/Hardware/Qwiic_OLED_Breakout.sch"
+  },
+  {
+    "title": "Qwiic_Twist",
+    "author": "SparkFun Electronics",
+    "repository": "https://github.com/sparkfun/Qwiic_Twist",
+    "commit": "f9bbde3fad9b549a7cbdb31b192a003f8ffae182",
+    "sha256": "2afd89dd49a475c41da70d2f1560173acd1cf91c5db2c142bdde63b15516a1d7",
+    "schematic": "Hardware/Qwiic Twist.sch",
+    "schematicUrl": "https://github.com/sparkfun/Qwiic_Twist/blob/f9bbde3fad9b549a7cbdb31b192a003f8ffae182/Hardware/Qwiic%20Twist.sch"
+  },
+  {
+    "title": "SparkFun_Qwiic_Buzzer",
+    "author": "SparkFun Electronics",
+    "repository": "https://github.com/sparkfun/SparkFun_Qwiic_Buzzer",
+    "commit": "c6be60f1dea6db2bfb4b55cf7b543160fb68c8b6",
+    "sha256": "55d225fa059b45c984131e5133b1d04e57d596d58f6437e116ebb83d9fa704ec",
+    "schematic": "Hardware/SparkFun_Qwiic_Buzzer.sch",
+    "schematicUrl": "https://github.com/sparkfun/SparkFun_Qwiic_Buzzer/blob/c6be60f1dea6db2bfb4b55cf7b543160fb68c8b6/Hardware/SparkFun_Qwiic_Buzzer.sch"
+  },
+  {
+    "title": "Temperature_Sensor_TMP102_Qwiic",
+    "author": "SparkFun Electronics",
+    "repository": "https://github.com/sparkfun/Temperature_Sensor_TMP102_Qwiic",
+    "commit": "24c9eabdab49e98ae49cbbc4b0808b097c4f4112",
+    "sha256": "b626acdabc45193f6e4d06f20a42e3d62a1fcddbffb77cc1684f1728c586a7a9",
+    "schematic": "Hardware/SparkFun_TMP102_Qwiic.sch",
+    "schematicUrl": "https://github.com/sparkfun/Temperature_Sensor_TMP102_Qwiic/blob/24c9eabdab49e98ae49cbbc4b0808b097c4f4112/Hardware/SparkFun_TMP102_Qwiic.sch"
+  }
+]

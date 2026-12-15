@@ -13,6 +13,7 @@ async function load(){
     "export {parseNativeJlcNetlist as parseJlcNetlist} from './src/native-netlist';",
     "export {parseQuoteSheet} from './src/pricing';",
     "export * from './src/board-plan';",
+    "export {previewTrim} from './src/trim-preview';",
     "export * from './src/board-cost';",
   ].join('\n'),resolveDir:root},bundle:true,platform:'node',target:'node22',format:'esm',write:false})
     .then(b=>import('data:text/javascript;base64,'+Buffer.from(b.outputFiles[0].contents).toString('base64')));
@@ -22,7 +23,8 @@ async function compute(options){
   const c=await load();
   const netlist=await text(options.netlist);
   const netlistSha256=hash(netlist);
-  const plan=new c.BoardPlan(c.parseJlcNetlist(netlist));
+  const index=c.parseJlcNetlist(netlist);
+  const plan=new c.BoardPlan(index);
   const rows=options.catalog?JSON.parse(await text(options.catalog)).rows:[];
   if(!Array.isArray(rows))throw Error('商城快照缺少 rows。');
   const quotes=options.quotes?c.parseQuoteSheet(await text(options.quotes),{quotedAt:options.date,source:'手动导入'}):[];
@@ -37,7 +39,7 @@ async function compute(options){
     }));
   }
   const cost=plan.compare(Number(options.boards??1),rows,quotes);
-  const report={version,netlistSha256,eligible:plan.features.filter(c.eligible).map(f=>f.refs),selected:plan.selected().map(f=>f.refs),
+  const report={version,netlistSha256,...(options.omit||options.keep?{preview:c.previewTrim(index,plan,options.omit||'',options.keep||'')}:{}),eligible:plan.features.filter(c.eligible).map(f=>f.refs),selected:plan.selected().map(f=>f.refs),
     excluded:plan.excluded,summary:{boards:cost.boards,positions:cost.positions,removed:cost.removed,lines:cost.rows.length,
       quoted:cost.quoted,unresolvedChanges:cost.unresolved,beforeCents:cost.before,afterCents:cost.after,
       differenceCents:cost.quoted&&cost.changed===0?0:cost.changed&&!cost.unresolved?cost.saving:null,
@@ -47,8 +49,8 @@ async function compute(options){
 }
 module.exports={compute};
 if(require.main===module)(async()=>{
-  const {values}=parseArgs({options:Object.fromEntries(['netlist','catalog','quotes','date','choices','boards','out'].map(k=>[k,{type:'string'}]))});
-  if(!values.netlist)throw Error('请指定 --netlist 路径，可选 --boards 数量 --catalog 商城快照 --quotes 报价表 --date YYYY-MM-DD --choices 方案文件 --out 新目录。');
+  const {values}=parseArgs({options:Object.fromEntries(['netlist','catalog','quotes','date','choices','boards','omit','keep','out'].map(k=>[k,{type:'string'}]))});
+  if(!values.netlist)throw Error('请指定 --netlist 路径，可选 --boards 数量 --catalog 商城快照 --quotes 报价表 --date YYYY-MM-DD --choices 方案文件 --omit 预演去掉的功能 --keep 要保留的功能 --out 新目录。');
   const {report,bom,decisions}=await compute(values);
   if(values.out){
     await fs.mkdir(values.out,{recursive:true});

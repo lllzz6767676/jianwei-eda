@@ -138,7 +138,7 @@ function render(view: View): void {
   if (view.mode !== 'beginner' && card.calculation) {
     const key = JSON.stringify([card.calculation, view.analysis?.selected]);
     if (calculationCache?.key !== key) calculationCache = { key, widget: calculationWidget(card.calculation) };
-    sources.append(calculationCache.widget);
+    sources.prepend(calculationCache.widget);
   }
   if (card.kind === 'net' && keyEndpoints.length) {
     const section = element('div');

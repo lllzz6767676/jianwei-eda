@@ -1,0 +1,87 @@
+[
+  {
+    "repo": "Adafruit-ATECC608-PCB",
+    "commit": "1535820f36fb71b8a76cebc654b934e32a760c9c",
+    "schematic": "Adafruit ATECC608.sch",
+    "sha256": "1a49e85351f617e9050bc425570bd378447361d3790166d3a1c84be67b721f77",
+    "protect": [
+      "ECC1",
+      "C1",
+      "C2"
+    ]
+  },
+  {
+    "repo": "Adafruit-INA219-Current-Sensor-PCB",
+    "commit": "f7ef6a540648572549d64ff2b9b1932f17173e40",
+    "schematic": "Adafruit INA219 STEMMA QT.sch",
+    "sha256": "aae501499a55fb911ec5418e81642cc26a381a5ff33407b0273707c4cdc962fd",
+    "protect": [
+      "R5",
+      "J1",
+      "U1",
+      "R6"
+    ]
+  },
+  {
+    "repo": "Adafruit-INA219-Current-Sensor-PCB",
+    "commit": "f7ef6a540648572549d64ff2b9b1932f17173e40",
+    "schematic": "Adafruit_INA219_CurPowerMonitor.sch",
+    "sha256": "8da488ab8567b9c7a5952bb51ecea77ad4451b5ec4f4896dc41ae22c3c26888e",
+    "protect": [
+      "R5",
+      "J1",
+      "U1",
+      "R1",
+      "R2"
+    ]
+  },
+  {
+    "repo": "Adafruit-INA219-Current-Sensor-PCB",
+    "commit": "f7ef6a540648572549d64ff2b9b1932f17173e40",
+    "schematic": "INA219 FeatherWing.sch",
+    "sha256": "f0c9cf1b5a1b18dfb217215f5ac85741c3e5c4468ab210ae88a9b32565f8c212",
+    "protect": [
+      "R5",
+      "J1",
+      "U1",
+      "R6"
+    ]
+  },
+  {
+    "repo": "Adafruit-MOSFET-Driver-STEMMA-PCB",
+    "commit": "ea11049753a79330cc2651df233909c0191a5af4",
+    "schematic": "Adafruit MOSFET Driver STEMMA Breakout.sch",
+    "sha256": "060ad3b4c60060b010c848af54d3dd6ae5e0caa04dde70944635ca2b8e01d81f",
+    "protect": [
+      "Q1",
+      "R2",
+      "D3",
+      "X1",
+      "X4"
+    ]
+  },
+  {
+    "repo": "Adafruit-QT-5-3V-Shifter-PCB",
+    "commit": "1b59f72ce55b4b116f2b8756c4eefdb9fa2e4eb3",
+    "schematic": "Adafruit QT 5-3V Shifter.sch",
+    "sha256": "1fc30acd667e9076c2404f8349897626b00e89ae54e3c48289bd34891a1f3939",
+    "protect": [
+      "R3",
+      "Q2",
+      "U2",
+      "CONN3",
+      "CONN4"
+    ]
+  },
+  {
+    "repo": "Adafruit-Qwiic-Stemma-QT-Breakout-Board-PCB",
+    "commit": "da06d4686b1067d85027d88b1607fdd3d8d6a381",
+    "schematic": "Adafruit Qwiic Stemma QT Breakout.sch",
+    "sha256": "4ff17ed92d8ca93fc56e7c4b2eab8ff8edd3a1ba99b22e82eebb5ffffee190aa",
+    "protect": [
+      "CONN5",
+      "JP1",
+      "C1"
+    ]
+  }
+]

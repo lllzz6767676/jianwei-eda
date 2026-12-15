@@ -90,7 +90,7 @@ export function firstText(...values: unknown[]): string | undefined {
 export function componentMetadata(props: Row): Omit<Component, 'id' | 'ref' | 'sheetId'> {
   const flag=(v:unknown)=>String(v??'').trim().toLowerCase();
   const no=(v:unknown)=>['no','false','0','否'].includes(flag(v));
-  const dnp=[props.DNP,props.DNI,props['Do Not Populate'],props['不贴装']].some(v=>['yes','1','true','是','dnp','dni'].includes(flag(v))) ||
+  const dnp=['dnp','dni','不贴装','不装配'].includes(flag(props.Value))||[props.DNP,props.DNI,props['Do Not Populate'],props['不贴装']].some(v=>['yes','1','true','是','dnp','dni'].includes(flag(v))) ||
     no(props.Populate) || ['dnp','dni','不贴装','不装配'].includes(flag(props.Assembly));
   const noBom=[props['Add into BOM'],props['Add to BOM'],props['BOM'],props['加入BOM']].some(no);
   const supplier = firstText(props.Supplier);

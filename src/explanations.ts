@@ -1,4 +1,7 @@
 import type { CircuitIndex, Component, Endpoint, Net } from './circuit';
+import { matchedPin, multiplexedBus } from './i2c-signals';
+import { sensePath } from './current-sense';
+import { peripheral } from './peripherals';
 import { parallelPort } from './parallel-port';
 import { sensingDivider, dualChannel } from './topology';
 import { componentFunction } from './component-functions';
@@ -102,7 +105,10 @@ function chipPin(index: CircuitIndex, net: Net, names: RegExp) {
 export function busPullup(index: CircuitIndex, part: Component, pins = connections(index, part)) {
   if (kind(part) !== 'resistor' || pins.length !== 2 || pins[0].net.id === pins[1].net.id || isZeroOhm(part)) return;
   for (const signal of pins) {
-    const input = chipPin(index, signal.net, /^(?:SCL|SDA)(?:[_-][AB])?$/i);
+    const input = signal.net.endpoints.find(e=>{
+      const c=index.components.get(e.componentId);
+      return c&&!c.excluded&&(/^(?:U|IC)\d/i.test(c.ref)||kind(c)==='mcu')&&matchedPin(e.pinName,signal.net.name);
+    });
     if (!input || groundName.test(signal.net.name) || supplyName.test(signal.net.name)) continue;
     const far = pins.find(p => p !== signal)!;
     if (!groundName.test(far.net.name) && (supplyName.test(far.net.name) || chipPin(index,far.net,/^(?:VCCA?|VCCB|VDD|VIO)$/i)))
@@ -110,7 +116,7 @@ export function busPullup(index: CircuitIndex, part: Component, pins = connectio
     if (far.net.endpoints.length !== 2 || groundName.test(far.net.name)) continue;
     const bridgePin = far.net.endpoints.find(p => p.componentId !== part.id);
     const jumper = bridgePin && index.components.get(bridgePin.componentId);
-    if (!jumper || !/jumper|solder.?bridge|焊桥|跳线/i.test([jumper.model, jumper.description].join(' '))) continue;
+    if (!jumper || jumper.excluded || !/jumper|solder.?bridge|焊桥|跳线/i.test([jumper.model, jumper.description].join(' '))) continue;
     const otherPins = connections(index, jumper);
     const supplyPins = otherPins.filter(p => supplyName.test(p.net.name));
     if (otherPins.length > 3 || supplyPins.length !== 1) continue;
@@ -404,6 +410,20 @@ export function ledPolarity(endpoint: Endpoint): 'A' | 'K' | undefined {
   if (['K', 'C', 'CATHODE', '阴极', '负极'].includes(label)) return 'K';
 }
 
+// Two-terminal normally closed solder link in a private power-light path.
+// The jumper itself stays on the board, and its fitted state is not observable.
+function lightFeed(index:CircuitIndex,entry:ConnectedPin) {
+  const net=entry.net;
+  if(net.scope==='global'||net.scope==='cross-page'||net.endpoints.length!==2)return;
+  const peer=net.endpoints.find(e=>e.componentId!==entry.endpoint.componentId);
+  const jumper=peer&&index.components.get(peer.componentId);
+  if(!jumper||jumper.excluded||!/^JUMPER-SMT[_-]2[_-]NC(?:[_-]|$)/i.test(jumper.model))return;
+  const contacts=connections(index,jumper);
+  const rail=contacts.find(p=>supplyName.test(p.net.name));
+  if(!rail||contacts.length!==2||rail.net.id===net.id||rail.endpoint.pin===peer!.pin)return;
+  return {jumper,rail,entry,peer:peer!};
+}
+
 export function ledPath(index: CircuitIndex, component: Component, pins = connections(index, component)) {
   const selfKind = kind(component);
   if (selfKind !== 'led' && selfKind !== 'resistor') return;
@@ -425,8 +445,9 @@ export function ledPath(index: CircuitIndex, component: Component, pins = connec
     const gpio = gpioPins[0];
     const power = outer.find(pin => supplyName.test(pin.net.name));
     const ground = outer.find(pin => groundName.test(pin.net.name));
+    const feed=ground&&!power&&!gpio?lightFeed(index,outer.find(p=>p!==ground)!):undefined;
     if (gpioPins.length > 1 || (gpio && (gpio === power || gpio === ground))) continue;
-    if ((!gpio || (!power && !ground)) && (!power || !ground)) continue;
+    if (!feed && (!gpio || (!power && !ground)) && (!power || !ground)) continue;
 
     const led = selfKind === 'led' ? component : partner;
     const resistor = selfKind === 'resistor' ? component : partner;
@@ -437,10 +458,11 @@ export function ledPath(index: CircuitIndex, component: Component, pins = connec
     const ledOuter = selfKind === 'led' ? selfOuter : partnerOuter;
     const ledOuterPolarity = ledPolarity(ledOuter.endpoint);
     if (!ledOuterPolarity || !ledPolarity(ledPin) || ledPolarity(ledPin) === ledOuterPolarity) continue;
-    const positive = power ?? gpio;
+    const positive = power ?? feed?.entry ?? gpio;
     // The outside LED pin is the anode on the high side and the cathode on the low side.
     if (ledOuterPolarity === 'A' && ledOuter !== positive || ledOuterPolarity === 'K' && ledOuter === positive) continue;
-    return { resistor, led, ledPin, ledOuter, junction, partnerPin, outer, power, ground, gpio, selfOuter, partnerOuter };
+    if(feed&&(!/^(?:[0-9]+([.][0-9]+)?[kK]?|[0-9]+[kKR][0-9]+)(?:ohms?|Ω)?$/i.test((resistor.value||resistor.model).trim())||/背光|红外|光耦|infrared|backlight|opto/i.test(feed.rail.net.name)))continue;
+    return { resistor, led, ledPin, ledOuter, junction, partnerPin, outer, power:power??feed?.rail, ground, gpio, selfOuter, partnerOuter, feed };
   }
 }
 
@@ -462,6 +484,11 @@ function ledBranch(index: CircuitIndex, component: Component, pins: ConnectedPin
       ? `${purpose}${resistor.ref} 让流过灯的电流别太大。要用这盏灯，就把电阻也装上。${omission}`
       : `${purpose}装灯时要一起装 ${resistor.ref}，让流过灯的电流别太大。焊接前对准图上标出的阳极和阴极。${omission}`;
     const assembly = resistor.ref + ' 的两只焊盘留空时，这条支路断开，灯不会亮。用导线短接两只焊盘，会绕过限流电阻，灯或驱动端可能过流。';
+    if(branch.feed){
+      const {jumper,rail,peer,entry}=branch.feed;
+      const condition='只有焊桥 '+jumper.ref+' 连通，电流才能从 '+rail.net.name+' 经过这条支路。';
+      return {engineer:condition+limited+assembly,beginner:condition+beginner+'焊桥本身不用买。',evidence:[trace(index,rail.net,[rail.endpoint]),trace(index,entry.net,[peer,entry.endpoint]),trace(index,junction.net,[junction.endpoint,partnerPin]),...evidenceFor(index,outer)]};
+    }
     return { engineer: limited + assembly, beginner: beginner + assembly, evidence: [trace(index, junction.net, [junction.endpoint, partnerPin]), ...evidenceFor(index, outer)] };
 }
 
@@ -477,9 +504,11 @@ function explainResistor(index: CircuitIndex, component: Component, pins: Connec
   const pullup = busPullup(index, component, pins);
   if (pullup) {
     const path = pullup.jumper ? '在 ' + pullup.jumper.ref + ' 对应焊盘连通时，' : '';
+    const mux=multiplexedBus(index,pullup.signal.net);
     return { engineer: path + component.ref + ' 将 ' + pinText(index, pullup.input) + ' 所在的 ' + netName(pullup.signal.net) +
-        ' 上拉至 ' + netName(pullup.rail) + '。可按并联电阻和总线电容估算上升时间，再以目标速率和满负载实测。',
-      beginner: path + '没有芯片把 ' + netName(pullup.signal.net) + ' 拉低时，这颗电阻让它回到高电压，下一位数据才能正常传送。整机已有接到同一电压的上拉，而且少焊它时通信电平和上升时间都合格，才可以省掉这颗。',
+        ' 上拉至 ' + netName(pullup.rail) + '。'+(mux?'引脚可复用，先核对固件是否启用了开漏总线。':'')+'可按并联电阻和总线电容估算上升时间，再以目标速率和满负载实测。',
+      beginner: path + '芯片停止把 ' + netName(pullup.signal.net) + ' 拉到低电压后，这颗电阻给线上的电容充电，让电压升回去。少了它，电压可能升得太慢，下一位数据就会读错。'+
+        (mux?'这个脚还能做别的事，确认程序怎么用它之前先保留。':'只有其他电阻能接替它，而且少焊后实测电压和上升速度都合格，才考虑省掉。'),
       evidence: [...evidenceFor(index, pins, [pullup.input]), ...(pullup.supply ? [trace(index, pullup.rail, [pullup.supply.endpoint])] : [])] };
   }
   const bootPin = pins.find(pin => neighbor(index, pin.net, 'mcu', 'boot'));
@@ -662,7 +691,7 @@ function explainHeader(index: CircuitIndex, part: Component, pins: ConnectedPin[
     : '';
   return {
     engineer: `此排针引出 ${new Set(pins.map(pin => pin.net.id)).size} 个原理图网络。具体 GPIO 的程序功能由固件决定。`,
-    beginner: `这排金属针是留给外面接线用的。${pinExample}如果成品和测试时都用不到这里的接线，可以不焊这排针。`, evidence: evidenceFor(index, pins),
+    beginner: `这排金属针是留给外面接线用的。${pinExample}少装就不能从这里接线。先确认供电、通信和调试都不经过它。`, evidence: evidenceFor(index, pins),
   };
 }
 
@@ -770,7 +799,7 @@ export function explainComponent(index: CircuitIndex, component: Component): Exp
   const evidence = evidenceFor(index, pins);
   const type = kind(component);
   const roleOf = (pin: ConnectedPin) => pinRole(component, pin.endpoint);
-  const functional = parallelPort(index,component)?.reading ?? dualChannel(index,component) ?? sensingDivider(index,component) ?? componentFunction(index,component,pins) ?? cellularReading(index, component, pins) ?? powerPathReading(index, component, pins) ??
+  const functional = sensePath(index,component)?.reading ?? parallelPort(index,component)?.reading ?? dualChannel(index,component) ?? sensingDivider(index,component) ?? peripheral(index,component,pins) ?? componentFunction(index,component,pins) ?? cellularReading(index, component, pins) ?? powerPathReading(index, component, pins) ??
     bufferReading(index, component, pins) ?? displayConnector(index, component, pins);
   if (functional) return {...functional, functional:true};
   if (type === 'tvs' && pins.length >= 2) {

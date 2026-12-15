@@ -1,6 +1,8 @@
 import type { CircuitIndex, Component, Endpoint, Net } from './circuit';
+import { sensePath } from './current-sense';
 import { busPullup, clockOrDataTermination, connections, explainComponent, groundName, kind, ledPath, outputPin, resetInput, reviewConnections, supplyName, type Explanation } from './explanations';
 import { parallelPort } from './parallel-port';
+import { inspectPullups } from './i2c-review';
 import { calculateFor } from './calculations';
 import { handbookFor } from './handbook';
 import { shuntConnections } from './passive-evidence';
@@ -22,6 +24,7 @@ export interface AssemblyPlan {
   verify: string;
   designIssue?: string;
   omissionReview?: string;
+  busReview?: 'conflict' | 'mux';
   excluded?: string;
   advice?: string;
   keepPort?: string;
@@ -88,6 +91,14 @@ export function assemblyPlan(index: CircuitIndex, part: Component, explanation?:
       wiring, feature, parts: parts.map(c => ({ id: c.id, ref: c.ref })), evidence, loss, verify, short, branch,
       ...(parts.some(c=>c.excluded) ? {excluded:parts.filter(c=>c.excluded).map(c=>c.ref).join('、')+' 已标为不装配或不进 BOM。请先确认图纸版本及实际装配状态。'} : {}) };
   };
+  const sense=sensePath(index,part);
+  if(sense){
+    const s=sense.reading;
+    const plan=finish('functional',[part],s.feature,s.evidence,s.loss,s.verify,
+      sense.r===part?'短接将旁路采样电阻，原来的电流换算失效。':undefined);
+    plan.advice=s.loss;
+    return plan;
+  }
   const pairOfPorts=parallelPort(index,part);
   if(pairOfPorts){
     const {reading:r,optional,keep,witness}=pairOfPorts;
@@ -125,6 +136,13 @@ export function assemblyPlan(index: CircuitIndex, part: Component, explanation?:
       '确认调试和生产验收是否用这盏灯观察运行状态。',
       '用导线跨接 ' + lamp.resistor.ref + ' 会绕过限流电阻，可能损坏灯或驱动脚。',
       { labels: [netName(rOuter.net), lamp.resistor.ref, lamp.led.ref, netName(lOuter.net)], junction: lamp.junction.net.id });
+    if(lamp.feed){
+      const {jumper,rail,peer,entry}=lamp.feed;
+      plan.evidence.unshift(link(index,rail.net,[rail.endpoint]),link(index,entry.net,[peer,entry.endpoint]));
+      plan.verify='先核对 '+jumper.ref+' 是否连通。焊桥留在板上，只核算灯和限流电阻。'+plan.verify;
+      plan.branch={labels:[netName(rail.net),jumper.ref,...(lamp.selfOuter===entry?[lamp.resistor.ref,lamp.led.ref]:[lamp.led.ref,lamp.resistor.ref]),netName(lamp.ground!.net)],junction:lamp.junction.net.id};
+      plan.wiring=JSON.stringify([plan.wiring,jumper.id,jumper.model,jumper.ref,rail.net.id,rail.net.name,rail.endpoint.pin]);
+    }
     const issue=handbookFor(index,{part}).notes.find(n=>n.conflict);
     if (issue) plan.designIssue=issue.ref+' · '+issue.text+'（手册第 '+issue.page+' 页）';
     if (lamp.gpio && control) {
@@ -212,9 +230,19 @@ export function assemblyPlan(index: CircuitIndex, part: Component, explanation?:
         const evidence = [link(index, pull.signal.net, [pull.signal.endpoint, pull.input]),
           link(index, pull.far.net, [pull.far.endpoint, ...(pull.bridgePin ? [pull.bridgePin] : [])])];
         if (pull.supply) evidence.push(link(index, pull.rail, [pull.supply.endpoint]));
-        return finish('bus-pullup', [part], netName(pull.signal.net) + ' 通过 ' + part.ref + ' 回到 ' + netName(pull.rail),
+        const scan=inspectPullups(index,pull.signal.net);
+        const plan=finish('bus-pullup', [part], netName(pull.signal.net) + ' 通过 ' + part.ref + ' 回到 ' + netName(pull.rail),
           evidence, (pull.jumper ? '在 ' + pull.jumper.ref + ' 对应焊盘连通时，' : '') + '留空这颗电阻会去掉本板给这根线提供的上拉，其他线仍要单独检查。',
           '确认整机在同一条线上有接到相同电压的替代上拉，并在不装本电阻时以实际速率和负载复测电平、上升时间。', '短接电阻会取消限流，芯片拉低这根线时可能产生过大电流。');
+        if(scan)plan.wiring=JSON.stringify([plan.wiring,scan.witness]);
+        if(scan?.problems.length){
+          plan.busReview='conflict';plan.omissionReview=scan.problems.join('');
+        }
+        else if(scan?.mux){
+          plan.busReview='mux';plan.omissionReview='这根线接到复用引脚。先核对固件的开漏配置和其他功能对上拉的要求，暂不列为省装候选。';
+        }
+        if(scan)plan.wiring=JSON.stringify([plan.wiring,scan.paths.map(({part:p,path:q})=>[p.id,q.rail.id,q.rail.name,q.jumper?.id,q.supply?.endpoint.pin,q.bridgePin?.pin]).sort()]);
+        return plan;
       }
       const shunt = shuntConnections(index, part);
       if (shunt?.kind === 'differential-to-ground') return finish('single-shunt', [part], part.ref + ' 接在 ' + netName(shunt.signal.net) + ' 和地之间',

@@ -29,7 +29,7 @@ async function verify() {
   for(const f of Object.values(zip.files)) {
     if(!f.dir)assert.doesNotMatch(readable(await f.async('string')),obsolete,f.name);
   }
-  const demos = ['assembly-demo','handbook-demo','field-demo','uno-demo','uno-review']
+  const demos = ['assembly-demo','handbook-demo','field-demo','lab-demo','uno-demo','uno-review']
     .map(id=>'jianwei-'+id+'.html');
   for(const file of demos){
     const source=checked(dir+'/'+file).toString();
@@ -80,6 +80,6 @@ async function verify() {
     assert((await trial.file(extName).async('nodebuffer')).equals(ext));
     for(const file of demos)assert((await trial.file(file).async('nodebuffer')).equals(read(dir+'/'+file)));
   }
-  console.log('v'+version+' 插件、助手、四份示例、复核单和四份原生记录校验通过。');
+  console.log('v'+version+' 插件、助手、五份示例、复核单和四份原生记录校验通过。');
 }
 verify().catch(e=>{console.error(e.message.slice(0,240));process.exitCode=1;});

@@ -99,6 +99,14 @@ export function componentCard(index: CircuitIndex, component: Component): Card {
     delete explanation.needsModelSummary;
     Object.assign(explanation, assembly.summary, {evidence:assembly.evidence});
   }
+  if (assembly.role === 'bus-pullup' && assembly.omissionReview) {
+    const mux = assembly.busReview === 'mux';
+    const effect = mux ? '这个脚还能做别的事。要先确认程序怎么用它，再决定能不能少装。' :
+      '这根线上还有需要检查的接线。先按图保留，不要用普通上拉电阻的算法判断能否少装。';
+    explanation.beginner = component.ref + ' 让芯片松开这根线后，线上的电压可以升回去。' + effect;
+    explanation.engineer = assembly.feature + '。' + assembly.omissionReview +
+      (mux ? '下方仅按开漏总线估算。' : '暂不按单电源并联上拉计算。');
+  }
   if (assembly.designIssue && assembly.role === 'indicator' && assembly.branch) {
     const [source, resistor, led] = assembly.branch.labels;
     explanation.beginner = resistor+' 限制流过指示灯 '+led+' 的电流。图上由芯片的 '+source+' 脚给灯供电，手册不允许这样接。要用灯，先改接法。'+

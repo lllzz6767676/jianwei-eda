@@ -37,6 +37,14 @@ async function main(){
       view({mode:'both',planning:{token:'scan',components,nets,entries:[],catalog:[],quotes:[],editable,label:'样板'}});
       const panel=document.querySelector('.jw-board');
       const del=panel.querySelector('.jw-danger');
+      const trim=panel.querySelector('.jw-trim');
+      trim.open=true;
+      trim.querySelector('[name=omit]').value='电源灯';
+      trim.querySelector('[name=keep]').value='R14';
+      const before=requests.length;
+      trim.querySelector('.tw-run').click();
+      if(!trim.querySelector('.tw-output').textContent.includes('R13、LED2')||!del.disabled||before!==requests.length)throw Error('预演结果异常或改动了已选项');
+      trim.open=false;
       const card=panel.querySelector('[data-refs*="LED2"]');
       const states=[del.disabled];
       card.querySelector('[data-goal=omit]').click();

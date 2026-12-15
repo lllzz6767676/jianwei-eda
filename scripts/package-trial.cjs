@@ -12,7 +12,7 @@ const name='见微-v'+version+'-试用包.zip';
 const start=[
   '见微 v'+version+' ｜ 原理图点读与装配取舍',
   '',
-  '先解压。复核单可直接打开，四个点读示例请用 Edge 或 Chrome 打开，选「仅离线点读」。全部无需密钥。',
+  '先解压。复核单可直接打开，五个点读示例请用 Edge 或 Chrome 打开，选「仅离线点读」。全部无需密钥。',
   '',
   '1. jianwei-assembly-demo.html',
   '   点 R2，选择要保留还是放弃指示灯。再确认调试和验收是否需要它，看装配建议有什么变化。',
@@ -30,6 +30,11 @@ const start=[
   '4. jianwei-field-demo.html',
   '   在 TMP117 原图上分别点 J3、J2。打开「整板取舍」，对 J3 点「仅保留 J2」，逐项核对供电、级联、调试和验收。',
   '',
+  '5. jianwei-lab-demo.html',
+  '   点 R1，打开「详细复核 → I²C 上拉复核」，试填 4700 Ω、100 pF、300 ns。再切换数据记录板，用「按功能预演」检查去掉存储卡、保留主控的影响。',
+  '',
+  '   第七页是自建电流采样教学例。点 R8，展开详细复核，填 2 A、160 mV 和 0.25 W，查看测量量程和功率的限制。',
+  '',
   '安装到自己的嘉立创 EDA 专业版',
   '   打开原理图，点「高级 → 扩展管理器 → 导入」，选 '+extension+' 并启用。',
   '   在原理图图页选「高级 → 见微 · 原理图点读 → 开启点读」。',
@@ -44,6 +49,7 @@ const start=[
   '见微源码与原创示例采用 MIT 许可。最小系统板由 Kurisu 按 MIT 许可提供，见 licenses 目录。',
   'Arduino UNO Rev3 原图节选与派生接线资料按 CC BY-SA 4.0 分发，改线副本已标注。见 licenses/UNO.md。',
   'SparkFun 三张原图及派生网表、转换图页按 CC BY-SA 4.0 分发，来源见 licenses/SparkFun.md 和点读页。',
+  '另有六张 SparkFun 原理图的接线视图，来源和许可见 licenses/Lab.md 与 licenses/Lab-upstream.md。',
   'https://creativecommons.org/licenses/by-sa/4.0/',
   '',
 ].join('\r\n');
@@ -53,8 +59,9 @@ async function main(){
   const sums=new Map((await read('competition/checksums.txt')).toString('utf8').trim().split(/\r?\n/).map(s=>s.split('  ').reverse()));
   const entries=new Map([[extension,'build/dist/'+extension],
     ['jianwei-uno-review.html','build/dist/v'+version+'/jianwei-uno-review.html'],
-    ...['assembly','uno','handbook','field'].map(k=>'jianwei-'+k+'-demo.html').map(f=>[f,'build/dist/v'+version+'/'+f]),
+    ...['assembly','uno','handbook','field','lab'].map(k=>'jianwei-'+k+'-demo.html').map(f=>[f,'build/dist/v'+version+'/'+f]),
     ['licenses/ThirdParty.txt','THIRD-PARTY-NOTICES.txt'],['licenses/Jianwei.txt','LICENSE'],['licenses/Kurisu.txt','upstream/LICENSE'],['licenses/UNO.md','examples/uno-rev3/README.md'],
+    ['licenses/Lab.md','examples/validation-v240/README.md'],['licenses/Lab-upstream.md','examples/validation-v240/Qwiic_Button/LICENSE.upstream.md'],
     ['licenses/SparkFun.md','examples/field-boards/README.md']]);
   const zip=new JSZip(), opts={date:new Date('2025-01-01T00:00:00Z'),createFolders:false};
   zip.file('先读我.txt','\ufeff'+start,opts);

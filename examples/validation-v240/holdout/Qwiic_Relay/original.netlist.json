@@ -1,0 +1,800 @@
+{
+  "version": "2.0.0",
+  "source": {
+    "name": "Qwiic_Relay",
+    "author": "SparkFun Electronics",
+    "commit": "68fed0ebfe4ea963a69497c696047c61dd3f1b70",
+    "schematic": "https://github.com/sparkfun/Qwiic_Relay/blob/68fed0ebfe4ea963a69497c696047c61dd3f1b70/Hardware/Qwiic_Relay.sch",
+    "sha256": "a4b8c86832512c284634a2d040d071303ced8144226c656c53ea7c227de1e56a",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "transformation": "EAGLE schematic electrical connections converted to JLCEDA JSON shape"
+  },
+  "components": {
+    "K1": {
+      "props": {
+        "Designator": "K1",
+        "DeviceName": "RELAY-SPDT",
+        "Value": "",
+        "Description": "SPDT Electromechanical Relay SparkFun Products",
+        "FootprintName": "RELAY_G5LE",
+        "EAGLE library": "SparkFun-Electromechanical",
+        "EAGLE device": ""
+      },
+      "pinInfoMap": {
+        "2": {
+          "name": "COIL1",
+          "number": "2",
+          "net": "N$7",
+          "eagleGate": "K$1",
+          "eaglePin": "COIL1",
+          "eagleDirection": "pas"
+        },
+        "5": {
+          "name": "COIL2",
+          "number": "5",
+          "net": "N$2",
+          "eagleGate": "K$1",
+          "eaglePin": "COIL2",
+          "eagleDirection": "pas"
+        },
+        "1": {
+          "name": "MAIN",
+          "number": "1",
+          "net": "COM",
+          "eagleGate": "K$1",
+          "eaglePin": "MAIN",
+          "eagleDirection": "pas"
+        },
+        "4": {
+          "name": "NC",
+          "number": "4",
+          "net": "NC",
+          "eagleGate": "K$1",
+          "eaglePin": "NC",
+          "eagleDirection": "pas"
+        },
+        "3": {
+          "name": "NO",
+          "number": "3",
+          "net": "NO",
+          "eagleGate": "K$1",
+          "eaglePin": "NO",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "D1": {
+      "props": {
+        "Designator": "D1",
+        "DeviceName": "DIODE-SCHOTTKY",
+        "Value": "1A/23V/620mV",
+        "Description": "Schottky diode",
+        "FootprintName": "SOD-323",
+        "EAGLE library": "SparkFun-DiscreteSemi",
+        "EAGLE device": "-BAT20J"
+      },
+      "pinInfoMap": {
+        "A": {
+          "name": "A",
+          "number": "A",
+          "net": "N$2",
+          "eagleGate": "G$1",
+          "eaglePin": "A",
+          "eagleDirection": "pas"
+        },
+        "C": {
+          "name": "C",
+          "number": "C",
+          "net": "N$7",
+          "eagleGate": "G$1",
+          "eaglePin": "C",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "R2": {
+      "props": {
+        "Designator": "R2",
+        "DeviceName": "330OHM",
+        "Value": "330",
+        "Description": "330Ω resistor",
+        "FootprintName": "0603",
+        "EAGLE library": "SparkFun-Resistors",
+        "EAGLE device": "-0603-1/10W-1%"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "N$1",
+          "eagleGate": "G$1",
+          "eaglePin": "1",
+          "eagleDirection": "pas"
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "RELAY_CTR",
+          "eagleGate": "G$1",
+          "eaglePin": "2",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "J2": {
+      "props": {
+        "Designator": "J2",
+        "DeviceName": "QWIIC_CONNECTOR",
+        "Value": "",
+        "Description": "SparkFun I 2 C Standard Qwiic Connector",
+        "FootprintName": "1X04_1MM_RA",
+        "EAGLE library": "SparkFun-Connectors",
+        "EAGLE device": "JS-1MM"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "GND",
+          "eagleGate": "G$1",
+          "eaglePin": "1",
+          "eagleDirection": "pwr"
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "3.3V",
+          "eagleGate": "G$1",
+          "eaglePin": "2",
+          "eagleDirection": "pwr"
+        },
+        "3": {
+          "name": "3",
+          "number": "3",
+          "net": "SDA",
+          "eagleGate": "G$1",
+          "eaglePin": "3",
+          "eagleDirection": "pas"
+        },
+        "4": {
+          "name": "4",
+          "number": "4",
+          "net": "SCL",
+          "eagleGate": "G$1",
+          "eaglePin": "4",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "D2": {
+      "props": {
+        "Designator": "D2",
+        "DeviceName": "LED-BLUE",
+        "Value": "BLUE",
+        "Description": "Blue SMD LED",
+        "FootprintName": "LED-0603",
+        "EAGLE library": "SparkFun-LED",
+        "EAGLE device": "0603"
+      },
+      "pinInfoMap": {
+        "A": {
+          "name": "A",
+          "number": "A",
+          "net": "3.3V",
+          "eagleGate": "G$1",
+          "eaglePin": "A",
+          "eagleDirection": "pas"
+        },
+        "C": {
+          "name": "K",
+          "number": "C",
+          "net": "N$8",
+          "eagleGate": "G$1",
+          "eaglePin": "C",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "R4": {
+      "props": {
+        "Designator": "R4",
+        "DeviceName": "330OHM",
+        "Value": "330",
+        "Description": "330Ω resistor",
+        "FootprintName": "0603",
+        "EAGLE library": "SparkFun-Resistors",
+        "EAGLE device": "-0603-1/10W-1%"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "N$2",
+          "eagleGate": "G$1",
+          "eaglePin": "1",
+          "eagleDirection": "pas"
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "N$8",
+          "eagleGate": "G$1",
+          "eaglePin": "2",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "C1": {
+      "props": {
+        "Designator": "C1",
+        "DeviceName": "10UF",
+        "Value": "10uF",
+        "Description": "10.0µF ceramic capacitors",
+        "FootprintName": "0603",
+        "EAGLE library": "SparkFun-Capacitors",
+        "EAGLE device": "-0603-6.3V-20%"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "3.3V",
+          "eagleGate": "G$1",
+          "eaglePin": "1",
+          "eagleDirection": "pas"
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "GND",
+          "eagleGate": "G$1",
+          "eaglePin": "2",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "J3": {
+      "props": {
+        "Designator": "J3",
+        "DeviceName": "QWIIC_CONNECTOR",
+        "Value": "",
+        "Description": "SparkFun I 2 C Standard Qwiic Connector",
+        "FootprintName": "1X04_1MM_RA",
+        "EAGLE library": "SparkFun-Connectors",
+        "EAGLE device": "JS-1MM"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "GND",
+          "eagleGate": "G$1",
+          "eaglePin": "1",
+          "eagleDirection": "pwr"
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "3.3V",
+          "eagleGate": "G$1",
+          "eaglePin": "2",
+          "eagleDirection": "pwr"
+        },
+        "3": {
+          "name": "3",
+          "number": "3",
+          "net": "SDA",
+          "eagleGate": "G$1",
+          "eaglePin": "3",
+          "eagleDirection": "pas"
+        },
+        "4": {
+          "name": "4",
+          "number": "4",
+          "net": "SCL",
+          "eagleGate": "G$1",
+          "eaglePin": "4",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "R1": {
+      "props": {
+        "Designator": "R1",
+        "DeviceName": "10OHM",
+        "Value": "10",
+        "Description": "10Ω resistor",
+        "FootprintName": "0603",
+        "EAGLE library": "SparkFun-Resistors",
+        "EAGLE device": "-0603-1/10W-5%"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "N$7",
+          "eagleGate": "G$1",
+          "eaglePin": "1",
+          "eagleDirection": "pas"
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "3.3V",
+          "eagleGate": "G$1",
+          "eaglePin": "2",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "R6": {
+      "props": {
+        "Designator": "R6",
+        "DeviceName": "2.2KOHM",
+        "Value": "2.2k",
+        "Description": "2.2kΩ resistor",
+        "FootprintName": "0603",
+        "EAGLE library": "SparkFun-Resistors",
+        "EAGLE device": "-0603-1/10W-1%"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "SCL",
+          "eagleGate": "G$1",
+          "eaglePin": "1",
+          "eagleDirection": "pas"
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "N$10",
+          "eagleGate": "G$1",
+          "eaglePin": "2",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "R7": {
+      "props": {
+        "Designator": "R7",
+        "DeviceName": "2.2KOHM",
+        "Value": "2.2k",
+        "Description": "2.2kΩ resistor",
+        "FootprintName": "0603",
+        "EAGLE library": "SparkFun-Resistors",
+        "EAGLE device": "-0603-1/10W-1%"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "SDA",
+          "eagleGate": "G$1",
+          "eaglePin": "1",
+          "eagleDirection": "pas"
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "N$4",
+          "eagleGate": "G$1",
+          "eaglePin": "2",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "JP7": {
+      "props": {
+        "Designator": "JP7",
+        "DeviceName": "JUMPER-SMT_3_2-NC_TRACE",
+        "Value": "JUMPER-SMT_3_2-NC_TRACE_NO-SILK",
+        "Description": "Normally closed trace jumper (2 of 2 connections)",
+        "FootprintName": "SMT-JUMPER_3_2-NC_TRACE_NO-SILK",
+        "EAGLE library": "SparkFun-Jumpers",
+        "EAGLE device": "_NO-SILK"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "N$4",
+          "eagleGate": "G$1",
+          "eaglePin": "1",
+          "eagleDirection": "pas"
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "3.3V",
+          "eagleGate": "G$1",
+          "eaglePin": "2",
+          "eagleDirection": "pas"
+        },
+        "3": {
+          "name": "3",
+          "number": "3",
+          "net": "N$10",
+          "eagleGate": "G$1",
+          "eaglePin": "3",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "J4": {
+      "props": {
+        "Designator": "J4",
+        "DeviceName": "AVR_SPI_PROG_3X2",
+        "Value": "",
+        "Description": "AVR ISP 6 Pin",
+        "FootprintName": "2X3_TEST_POINTS",
+        "EAGLE library": "SparkFun-Connectors",
+        "EAGLE device": "TESTPOINTS"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "MISO",
+          "eagleGate": "G$1",
+          "eaglePin": "1",
+          "eagleDirection": "pas"
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "3.3V",
+          "eagleGate": "G$1",
+          "eaglePin": "2",
+          "eagleDirection": "pas"
+        },
+        "3": {
+          "name": "3",
+          "number": "3",
+          "net": "SCL",
+          "eagleGate": "G$1",
+          "eaglePin": "3",
+          "eagleDirection": "pas"
+        },
+        "4": {
+          "name": "4",
+          "number": "4",
+          "net": "SDA",
+          "eagleGate": "G$1",
+          "eaglePin": "4",
+          "eagleDirection": "pas"
+        },
+        "5": {
+          "name": "5",
+          "number": "5",
+          "net": "!RESET",
+          "eagleGate": "G$1",
+          "eaglePin": "5",
+          "eagleDirection": "pas"
+        },
+        "6": {
+          "name": "6",
+          "number": "6",
+          "net": "GND",
+          "eagleGate": "G$1",
+          "eaglePin": "6",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "R8": {
+      "props": {
+        "Designator": "R8",
+        "DeviceName": "10KOHM",
+        "Value": "10k",
+        "Description": "10kΩ resistor",
+        "FootprintName": "0603",
+        "EAGLE library": "SparkFun-Resistors",
+        "EAGLE device": "-0603-1/10W-1%"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "3.3V",
+          "eagleGate": "G$1",
+          "eaglePin": "1",
+          "eagleDirection": "pas"
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "!RESET",
+          "eagleGate": "G$1",
+          "eaglePin": "2",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "R9": {
+      "props": {
+        "Designator": "R9",
+        "DeviceName": "1KOHM",
+        "Value": "1k",
+        "Description": "1kΩ resistor",
+        "FootprintName": "0603",
+        "EAGLE library": "SparkFun-Resistors",
+        "EAGLE device": "-0603-1/10W-1%"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "N$13",
+          "eagleGate": "G$1",
+          "eaglePin": "1",
+          "eagleDirection": "pas"
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "GND",
+          "eagleGate": "G$1",
+          "eaglePin": "2",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "D3": {
+      "props": {
+        "Designator": "D3",
+        "DeviceName": "LED-RED",
+        "Value": "RED",
+        "Description": "Red SMD LED",
+        "FootprintName": "LED-0603",
+        "EAGLE library": "SparkFun-LED",
+        "EAGLE device": "0603"
+      },
+      "pinInfoMap": {
+        "A": {
+          "name": "A",
+          "number": "A",
+          "net": "3.3V",
+          "eagleGate": "G$1",
+          "eaglePin": "A",
+          "eagleDirection": "pas"
+        },
+        "C": {
+          "name": "K",
+          "number": "C",
+          "net": "N$13",
+          "eagleGate": "G$1",
+          "eaglePin": "C",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "Q4": {
+      "props": {
+        "Designator": "Q4",
+        "DeviceName": "TRANS_NPN",
+        "Value": "600mA/40V",
+        "Description": "NPN transistor",
+        "FootprintName": "SOT23-3",
+        "EAGLE library": "SparkFun-DiscreteSemi",
+        "EAGLE device": "-MMBT2222AL"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "B",
+          "number": "1",
+          "net": "N$1",
+          "eagleGate": "G$1",
+          "eaglePin": "B",
+          "eagleDirection": "pas"
+        },
+        "3": {
+          "name": "C",
+          "number": "3",
+          "net": "N$2",
+          "eagleGate": "G$1",
+          "eaglePin": "C",
+          "eagleDirection": "pas"
+        },
+        "2": {
+          "name": "E",
+          "number": "2",
+          "net": "GND",
+          "eagleGate": "G$1",
+          "eaglePin": "E",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "J1": {
+      "props": {
+        "Designator": "J1",
+        "DeviceName": "CONN_04",
+        "Value": "",
+        "Description": "Multi connection point. Often used as Generic Header-pin footprint for 0.1 inch spaced/style header connections",
+        "FootprintName": "1X04_NO_SILK",
+        "EAGLE library": "SparkFun-Connectors",
+        "EAGLE device": "1X04_NO_SILK"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "SCL",
+          "eagleGate": "G$1",
+          "eaglePin": "1",
+          "eagleDirection": "pas"
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "SDA",
+          "eagleGate": "G$1",
+          "eaglePin": "2",
+          "eagleDirection": "pas"
+        },
+        "3": {
+          "name": "3",
+          "number": "3",
+          "net": "3.3V",
+          "eagleGate": "G$1",
+          "eaglePin": "3",
+          "eagleDirection": "pas"
+        },
+        "4": {
+          "name": "4",
+          "number": "4",
+          "net": "GND",
+          "eagleGate": "G$1",
+          "eaglePin": "4",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "JP10": {
+      "props": {
+        "Designator": "JP10",
+        "DeviceName": "JUMPER-SMT_2_NO",
+        "Value": "",
+        "Description": "Normally open jumper",
+        "FootprintName": "SMT-JUMPER_2_NO_NO-SILK",
+        "EAGLE library": "SparkFun-Jumpers",
+        "EAGLE device": "_NO-SILK"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "N$5",
+          "eagleGate": "G$1",
+          "eaglePin": "1",
+          "eagleDirection": "pas"
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "GND",
+          "eagleGate": "G$1",
+          "eaglePin": "2",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "J5": {
+      "props": {
+        "Designator": "J5",
+        "DeviceName": "CONN_03",
+        "Value": "",
+        "Description": "Multi connection point. Often used as Generic Header-pin footprint for 0.1 inch spaced/style header connections",
+        "FootprintName": "SCREWTERMINAL-5MM-3",
+        "EAGLE library": "SparkFun-Connectors",
+        "EAGLE device": "-SCREW-5MM"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "NC",
+          "eagleGate": "J$1",
+          "eaglePin": "1",
+          "eagleDirection": "pas"
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "COM",
+          "eagleGate": "J$1",
+          "eaglePin": "2",
+          "eagleDirection": "pas"
+        },
+        "3": {
+          "name": "3",
+          "number": "3",
+          "net": "NO",
+          "eagleGate": "J$1",
+          "eaglePin": "3",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "U3": {
+      "props": {
+        "Designator": "U3",
+        "DeviceName": "ATTINY85",
+        "Value": "",
+        "Description": "",
+        "FootprintName": "ATTINY85",
+        "EAGLE library": "SparkFun-IC-Microcontroller",
+        "EAGLE device": ""
+      },
+      "pinInfoMap": {
+        "4": {
+          "name": "GND",
+          "number": "4",
+          "net": "GND",
+          "eagleGate": "U1",
+          "eaglePin": "GND",
+          "eagleDirection": "pas"
+        },
+        "5": {
+          "name": "PB0",
+          "number": "5",
+          "net": "SDA",
+          "eagleGate": "U1",
+          "eaglePin": "PB0",
+          "eagleDirection": "pas"
+        },
+        "6": {
+          "name": "PB1",
+          "number": "6",
+          "net": "MISO",
+          "eagleGate": "U1",
+          "eaglePin": "PB1",
+          "eagleDirection": "pas"
+        },
+        "7": {
+          "name": "PB2",
+          "number": "7",
+          "net": "SCL",
+          "eagleGate": "U1",
+          "eaglePin": "PB2",
+          "eagleDirection": "pas"
+        },
+        "2": {
+          "name": "PB3",
+          "number": "2",
+          "net": "N$5",
+          "eagleGate": "U1",
+          "eaglePin": "PB3",
+          "eagleDirection": "pas"
+        },
+        "3": {
+          "name": "PB4",
+          "number": "3",
+          "net": "RELAY_CTR",
+          "eagleGate": "U1",
+          "eaglePin": "PB4",
+          "eagleDirection": "pas"
+        },
+        "1": {
+          "name": "PB5",
+          "number": "1",
+          "net": "!RESET",
+          "eagleGate": "U1",
+          "eaglePin": "PB5",
+          "eagleDirection": "pas"
+        },
+        "8": {
+          "name": "VCC",
+          "number": "8",
+          "net": "3.3V",
+          "eagleGate": "U1",
+          "eaglePin": "VCC",
+          "eagleDirection": "pas"
+        }
+      }
+    }
+  }
+}

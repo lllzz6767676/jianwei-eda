@@ -1,0 +1,2444 @@
+{
+  "version": "2.4.0",
+  "baseline": "d611ab3507e9fb3de6e5437042b37f6c10f2382d",
+  "scope": "六张初测图与六张追加图，七组双接口的逐脚改接。根据首轮观察改进过规则，结果属于回归，不能推算陌生工程的准确率。",
+  "boards": [
+    {
+      "id": "Temperature_Sensor_TMP102_Qwiic",
+      "confirmedThenRechecked": [
+        {
+          "refs": "J2",
+          "role": "parallel-port",
+          "fields": [
+            "noDebug",
+            "noAcceptance",
+            "portAccessible",
+            "portIndependent"
+          ],
+          "pins": [
+            [
+              "J2",
+              "1",
+              "GND"
+            ],
+            [
+              "J2",
+              "2",
+              "3.3V"
+            ],
+            [
+              "J2",
+              "3",
+              "SDA"
+            ],
+            [
+              "J2",
+              "4",
+              "SCL"
+            ]
+          ]
+        },
+        {
+          "refs": "R1",
+          "role": "bus-pullup",
+          "fields": [
+            "externalPullup",
+            "busMeasured"
+          ],
+          "pins": [
+            [
+              "R1",
+              "1",
+              "N$13"
+            ],
+            [
+              "R1",
+              "2",
+              "SDA"
+            ]
+          ]
+        },
+        {
+          "refs": "R2",
+          "role": "bus-pullup",
+          "fields": [
+            "externalPullup",
+            "busMeasured"
+          ],
+          "pins": [
+            [
+              "R2",
+              "1",
+              "N$14"
+            ],
+            [
+              "R2",
+              "2",
+              "SCL"
+            ]
+          ]
+        },
+        {
+          "refs": "R6、D1",
+          "role": "indicator",
+          "fields": [
+            "noDebug",
+            "noAcceptance"
+          ],
+          "pins": [
+            [
+              "R6",
+              "1",
+              "N$20"
+            ],
+            [
+              "R6",
+              "2",
+              "N$21"
+            ],
+            [
+              "D1",
+              "A",
+              "N$20"
+            ],
+            [
+              "D1",
+              "C",
+              "GND"
+            ]
+          ]
+        }
+      ],
+      "netlistSha256": "6fa575732c67d2d11105f84ba9cbccfc4896495e60744cfe01a093c2bf8e357b",
+      "before": {
+        "components": 15,
+        "nets": 10,
+        "needsSummary": 4,
+        "unclassified": 5,
+        "ports": [
+          "J2"
+        ],
+        "pending": [
+          "J3",
+          "J4",
+          "R5",
+          "R6"
+        ]
+      },
+      "after": {
+        "components": 15,
+        "nets": 10,
+        "needsSummary": 3,
+        "unclassified": 3,
+        "ports": [
+          "J2"
+        ],
+        "pending": [
+          "J3",
+          "J4",
+          "R5"
+        ]
+      },
+      "sample": {
+        "ref": "R1",
+        "beginner": "在 JP3 对应焊盘连通时，芯片停止把 SDA 拉到低电压后，这颗电阻给线上的电容充电，让电压升回去。少了它，电压可能升得太慢，下一位数据就会读错。只有其他电阻能接替它，而且少焊后实测电压和上升速度都合格，才考虑省掉。",
+        "engineer": "在 JP3 对应焊盘连通时，R1 将 U1 · 6/SDA 所在的 SDA 上拉至 3.3V。可按并联电阻和总线电容估算上升时间，再以目标速率和满负载实测。",
+        "evidence": [
+          "R1 · 2 ↔ U1 · 6/SDA ↔ JP2 · 3（SDA）",
+          "R1 · 1 ↔ JP3 · 3（N$13）",
+          "JP3 · 2（3.3V）"
+        ]
+      }
+    },
+    {
+      "id": "OpenLog_Artemis",
+      "confirmedThenRechecked": [],
+      "netlistSha256": "c046220482c81c91f65a415ccbe9ad25e088b6fad4dc99c41a869b81dcdb6773",
+      "before": {
+        "components": 86,
+        "nets": 61,
+        "needsSummary": 29,
+        "unclassified": 51,
+        "ports": [],
+        "pending": [
+          "BT1",
+          "J6",
+          "J7",
+          "JP2",
+          "R1",
+          "R2",
+          "R22",
+          "R23",
+          "R24",
+          "R25",
+          "R28",
+          "R29",
+          "R4",
+          "R40",
+          "R41",
+          "R44",
+          "R45",
+          "R46",
+          "R47",
+          "R48",
+          "R5",
+          "R6",
+          "R7",
+          "U1",
+          "U10",
+          "U13",
+          "U14",
+          "U2",
+          "U8"
+        ]
+      },
+      "after": {
+        "components": 86,
+        "nets": 61,
+        "needsSummary": 15,
+        "unclassified": 37,
+        "ports": [],
+        "pending": [
+          "BT1",
+          "J7",
+          "JP2",
+          "R1",
+          "R2",
+          "R22",
+          "R23",
+          "R24",
+          "R25",
+          "R29",
+          "R45",
+          "R47",
+          "R5",
+          "R6",
+          "R7"
+        ]
+      },
+      "sample": {
+        "ref": "J6",
+        "beginner": "这个卡座让板子读写存储卡。时钟线还连到其他零件，不能把整条线一起删掉。不装卡座就不能在这里插卡保存数据。",
+        "engineer": "J6.VCC (VCC) 接 SD_PWR，J6.SCLK (CLK/SCK) 接 SCK，J6.DI/CMD (CMD/SDI) 接 SDO，J6.DO/DAT0 (DAT0/SDO) 接 SDI。同一时钟线上还接有 U8.~D5 ((SCL0/SCK0)~D5)、Q1.3 (D)。SPI 或 SD 模式要查固件。不装卡座就不能在这里插卡保存数据。",
+        "evidence": [
+          "J6.VCC (VCC) → SD_PWR ↔ C46.1 (1)、Q2.3 (D)",
+          "J6.SCLK (CLK/SCK) → SCK ↔ U8.~D5 ((SCL0/SCK0)~D5)、Q1.3 (D)",
+          "J6.DI/CMD (CMD/SDI) → SDO ↔ U8.D7 ((SDO0/CLKOUT)~D7)、Q3.3 (D)",
+          "J6.DO/DAT0 (DAT0/SDO) → SDI ↔ U8.~D22 ((PDMCLK/SWO)~D22)、U8.~D6 ((SDA0/SDI0/I2SDAT)~D6)、Q10.3 (D)",
+          "J6.GND (GND) → GND ↔ U2.2 (VSS)、R4.1 (1)、C4.2 (2)"
+        ]
+      }
+    },
+    {
+      "id": "Qwiic_Button",
+      "confirmedThenRechecked": [
+        {
+          "refs": "J3",
+          "role": "parallel-port",
+          "fields": [
+            "noDebug",
+            "noAcceptance",
+            "portAccessible",
+            "portIndependent"
+          ],
+          "pins": [
+            [
+              "J3",
+              "1",
+              "GND"
+            ],
+            [
+              "J3",
+              "2",
+              "3.3V"
+            ],
+            [
+              "J3",
+              "3",
+              "SDA"
+            ],
+            [
+              "J3",
+              "4",
+              "SCL"
+            ]
+          ]
+        }
+      ],
+      "netlistSha256": "cfacb0a41578d1a970a6e64d161c2e2d3fff7ec183fa5ca989f5bae633894f49",
+      "before": {
+        "components": 20,
+        "nets": 18,
+        "needsSummary": 9,
+        "unclassified": 10,
+        "ports": [],
+        "pending": [
+          "J5",
+          "J7",
+          "R1",
+          "R11",
+          "R2",
+          "R3",
+          "R4",
+          "S1",
+          "U4"
+        ]
+      },
+      "after": {
+        "components": 20,
+        "nets": 18,
+        "needsSummary": 4,
+        "unclassified": 5,
+        "ports": [
+          "J3"
+        ],
+        "pending": [
+          "J5",
+          "J7",
+          "R11",
+          "R4"
+        ]
+      },
+      "sample": {
+        "ref": "S1",
+        "beginner": "灯和按键在同一个零件里。按下时按键信号接到地，另一根线单独控制灯。只想关灯也要保留按键本体，否则连按键也不能用了。",
+        "engineer": "S1.4 (1) 接 SWITCH，S1.A (A) 接 LED，S1.C (C) 接 GND。开关触点和灯脚共用封装。只想关灯也要保留按键本体，否则连按键也不能用了。",
+        "evidence": [
+          "S1.4 (1) → SWITCH ↔ U4.5 ((INT0)~8)",
+          "S1.A (A) → LED ↔ U4.6 ((A7)~7)",
+          "S1.C (C) → GND ↔ J2.1 (1)、J3.1 (1)、J1.4 (4)"
+        ]
+      }
+    },
+    {
+      "id": "Qwiic_Micro_OLED",
+      "confirmedThenRechecked": [],
+      "netlistSha256": "a9aeef2443380bbce66c3bdca08fdf4bea66d911711486d65b6d74d4c04e1a0d",
+      "before": {
+        "components": 18,
+        "nets": 15,
+        "needsSummary": 6,
+        "unclassified": 10,
+        "ports": [],
+        "pending": [
+          "OLED1",
+          "R1",
+          "R13",
+          "R14",
+          "R2",
+          "R3"
+        ]
+      },
+      "after": {
+        "components": 18,
+        "nets": 15,
+        "needsSummary": 5,
+        "unclassified": 7,
+        "ports": [],
+        "pending": [
+          "R1",
+          "R13",
+          "R14",
+          "R2",
+          "R3"
+        ]
+      },
+      "sample": {
+        "ref": "C2",
+        "beginner": "屏幕轮流给这颗电容充电、放电，把电荷送到需要更高电压的地方。少装可能让显示屏无法正常点亮。",
+        "engineer": "C2 跨接 OLED1.4 (C1P) 和 OLED1.5 (C1N)，接在同一组电荷泵引脚之间。少装可能让显示屏无法正常点亮。",
+        "evidence": [
+          "C2.1 (1) → C1P ↔ OLED1.4 (C1P)",
+          "C2.2 (2) → N$2 ↔ OLED1.5 (C1N)"
+        ]
+      }
+    },
+    {
+      "id": "Qwiic_Twist",
+      "confirmedThenRechecked": [
+        {
+          "refs": "J4",
+          "role": "parallel-port",
+          "fields": [
+            "noDebug",
+            "noAcceptance",
+            "portAccessible",
+            "portIndependent"
+          ],
+          "pins": [
+            [
+              "J4",
+              "1",
+              "GND"
+            ],
+            [
+              "J4",
+              "2",
+              "3.3V"
+            ],
+            [
+              "J4",
+              "3",
+              "SDA"
+            ],
+            [
+              "J4",
+              "4",
+              "SCL"
+            ]
+          ]
+        },
+        {
+          "refs": "R3、D1",
+          "role": "indicator",
+          "fields": [
+            "noDebug",
+            "noAcceptance"
+          ],
+          "pins": [
+            [
+              "R3",
+              "1",
+              "N$3"
+            ],
+            [
+              "R3",
+              "2",
+              "3.3V"
+            ],
+            [
+              "D1",
+              "A",
+              "N$3"
+            ],
+            [
+              "D1",
+              "C",
+              "GND"
+            ]
+          ]
+        }
+      ],
+      "netlistSha256": "4de6fe4a7d2d2da6cbbdf3ff66ed1b0779850ef4ef7f7eb41ed5496954d1bd06",
+      "before": {
+        "components": 29,
+        "nets": 22,
+        "needsSummary": 19,
+        "unclassified": 21,
+        "ports": [],
+        "pending": [
+          "J10",
+          "J3",
+          "J5",
+          "J7",
+          "R1",
+          "R10",
+          "R11",
+          "R12",
+          "R13",
+          "R14",
+          "R2",
+          "R4",
+          "R5",
+          "R6",
+          "R7",
+          "R8",
+          "R9",
+          "SW1",
+          "U4"
+        ]
+      },
+      "after": {
+        "components": 29,
+        "nets": 22,
+        "needsSummary": 14,
+        "unclassified": 16,
+        "ports": [
+          "J4"
+        ],
+        "pending": [
+          "J10",
+          "J3",
+          "J5",
+          "J7",
+          "R1",
+          "R10",
+          "R11",
+          "R12",
+          "R13",
+          "R14",
+          "R4",
+          "R5",
+          "R7",
+          "R9"
+        ]
+      },
+      "sample": {
+        "ref": "SW1",
+        "beginner": "转动旋钮会让两根线先后改变电压。程序看哪一根先变化，就能判断旋转方向。不装就不能用这个旋钮调节。按下旋钮的功能也会一起失去。",
+        "engineer": "SW1.A (A) 接 A，SW1.B (B) 接 B，SW1.3 (SW) 接 SWITCH。核对 A、B 脉冲相位和去抖。不装就不能用这个旋钮调节。按下旋钮的功能也会一起失去。",
+        "evidence": [
+          "SW1.A (A) → A ↔ R4.1 (1)、R5.1 (1)",
+          "SW1.B (B) → B ↔ R7.2 (2)、R9.2 (2)",
+          "SW1.3 (SW) → SWITCH ↔ U4.10 ((A3)3)、R1.2 (2)",
+          "SW1.C (C) → GND ↔ J2.1 (1)、J3.1 (GND)、J4.1 (1)"
+        ]
+      }
+    },
+    {
+      "id": "SparkFun_Qwiic_Buzzer",
+      "confirmedThenRechecked": [
+        {
+          "refs": "J3",
+          "role": "parallel-port",
+          "fields": [
+            "noDebug",
+            "noAcceptance",
+            "portAccessible",
+            "portIndependent"
+          ],
+          "pins": [
+            [
+              "J3",
+              "1",
+              "GND"
+            ],
+            [
+              "J3",
+              "2",
+              "3.3V"
+            ],
+            [
+              "J3",
+              "3",
+              "SDA"
+            ],
+            [
+              "J3",
+              "4",
+              "SCL"
+            ]
+          ]
+        },
+        {
+          "refs": "R4、POWER",
+          "role": "indicator",
+          "fields": [
+            "noDebug",
+            "noAcceptance"
+          ],
+          "pins": [
+            [
+              "R4",
+              "1",
+              "N$3"
+            ],
+            [
+              "R4",
+              "2",
+              "N$1"
+            ],
+            [
+              "POWER",
+              "A",
+              "N$3"
+            ],
+            [
+              "POWER",
+              "C",
+              "GND"
+            ]
+          ]
+        }
+      ],
+      "netlistSha256": "b7babd399c7daf86ee3b4842d9c18f5a4996652d716ac738b599040af5794b18",
+      "before": {
+        "components": 32,
+        "nets": 29,
+        "needsSummary": 17,
+        "unclassified": 19,
+        "ports": [],
+        "pending": [
+          "LS1",
+          "Q3",
+          "R1",
+          "R12",
+          "R13",
+          "R14",
+          "R15",
+          "R17",
+          "R2",
+          "R3",
+          "R4",
+          "R5",
+          "R6",
+          "R7",
+          "R8",
+          "R9",
+          "U4"
+        ]
+      },
+      "after": {
+        "components": 32,
+        "nets": 29,
+        "needsSummary": 10,
+        "unclassified": 11,
+        "ports": [
+          "J3"
+        ],
+        "pending": [
+          "R12",
+          "R13",
+          "R14",
+          "R15",
+          "R17",
+          "R5",
+          "R6",
+          "R7",
+          "R8",
+          "R9"
+        ]
+      },
+      "sample": {
+        "ref": "LS1",
+        "beginner": "电流通过这个零件时，它能把电信号变成声音。少装后听不到提示音。先确认它是否还要发出故障提醒。",
+        "engineer": "LS1.+ (1) 接 N$6，LS1.- (2) 接 N$4。同网开关管端点有 Q3.3 (C)、Q2.3 (C)。仅凭网表无法判断实际音量或响铃条件。少装后听不到提示音。先确认它是否还要发出故障提醒。",
+        "evidence": [
+          "LS1.+ (1) → N$6 ↔ Q3.3 (C)、D1.C (C)",
+          "LS1.- (2) → N$4 ↔ Q2.3 (C)、R17.2 (2)、R14.2 (2)"
+        ]
+      }
+    }
+  ],
+  "additional": [
+    {
+      "id": "Qwiic_Keypad",
+      "confirmedThenRechecked": [
+        {
+          "refs": "J4",
+          "role": "parallel-port",
+          "fields": [
+            "noDebug",
+            "noAcceptance",
+            "portAccessible",
+            "portIndependent"
+          ],
+          "pins": [
+            [
+              "J4",
+              "1",
+              "GND"
+            ],
+            [
+              "J4",
+              "2",
+              "3.3V"
+            ],
+            [
+              "J4",
+              "3",
+              "SDA"
+            ],
+            [
+              "J4",
+              "4",
+              "SCL"
+            ]
+          ]
+        },
+        {
+          "refs": "R6、D1",
+          "role": "indicator",
+          "fields": [
+            "noDebug",
+            "noAcceptance"
+          ],
+          "pins": [
+            [
+              "R6",
+              "1",
+              "N$1"
+            ],
+            [
+              "R6",
+              "2",
+              "3.3V"
+            ],
+            [
+              "D1",
+              "A",
+              "N$1"
+            ],
+            [
+              "D1",
+              "C",
+              "GND"
+            ]
+          ]
+        }
+      ],
+      "netlistSha256": "8fda163fb45b0ace1a49bf506a6182f6e4724d0b22fef39592805d6791991077",
+      "before": {
+        "components": 17,
+        "nets": 17,
+        "needsSummary": 9,
+        "unclassified": 9,
+        "ports": [],
+        "pending": [
+          "J1",
+          "J3",
+          "J5",
+          "J6",
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "U1"
+        ]
+      },
+      "after": {
+        "components": 17,
+        "nets": 17,
+        "needsSummary": 6,
+        "unclassified": 6,
+        "ports": [
+          "J4"
+        ],
+        "pending": [
+          "J1",
+          "J3",
+          "J5",
+          "J6",
+          "R1",
+          "R4"
+        ]
+      },
+      "modeReview": [
+        "R2",
+        "R3"
+      ]
+    },
+    {
+      "id": "Qwiic_Relay",
+      "confirmedThenRechecked": [
+        {
+          "refs": "R9、D3",
+          "role": "indicator",
+          "fields": [
+            "noDebug",
+            "noAcceptance"
+          ],
+          "pins": [
+            [
+              "R9",
+              "1",
+              "N$13"
+            ],
+            [
+              "R9",
+              "2",
+              "GND"
+            ],
+            [
+              "D3",
+              "A",
+              "3.3V"
+            ],
+            [
+              "D3",
+              "C",
+              "N$13"
+            ]
+          ]
+        }
+      ],
+      "netlistSha256": "f4a86d916b7ff681e90caf51fe44e2fd70a2c1de89da4f7a2e33df9c9e37292c",
+      "before": {
+        "components": 21,
+        "nets": 18,
+        "needsSummary": 9,
+        "unclassified": 10,
+        "ports": [],
+        "pending": [
+          "J4",
+          "K1",
+          "R1",
+          "R2",
+          "R4",
+          "R6",
+          "R7",
+          "R8",
+          "U3"
+        ]
+      },
+      "after": {
+        "components": 21,
+        "nets": 18,
+        "needsSummary": 9,
+        "unclassified": 10,
+        "ports": [],
+        "pending": [
+          "J4",
+          "K1",
+          "R1",
+          "R2",
+          "R4",
+          "R6",
+          "R7",
+          "R8",
+          "U3"
+        ]
+      },
+      "modeReview": []
+    },
+    {
+      "id": "SparkFun_Qwiic_6DoF_ISM330DHCX-micro",
+      "confirmedThenRechecked": [
+        {
+          "refs": "R1",
+          "role": "bus-pullup",
+          "fields": [
+            "externalPullup",
+            "busMeasured"
+          ],
+          "pins": [
+            [
+              "R1",
+              "1",
+              "SCL"
+            ],
+            [
+              "R1",
+              "2",
+              "N$5"
+            ]
+          ]
+        },
+        {
+          "refs": "R2",
+          "role": "bus-pullup",
+          "fields": [
+            "externalPullup",
+            "busMeasured"
+          ],
+          "pins": [
+            [
+              "R2",
+              "1",
+              "SDA"
+            ],
+            [
+              "R2",
+              "2",
+              "N$6"
+            ]
+          ]
+        }
+      ],
+      "netlistSha256": "8b19c637780d731aec3a865ec8e88fe69e457f305e52dbbd285b1d2e254e9f8f",
+      "before": {
+        "components": 20,
+        "nets": 13,
+        "needsSummary": 7,
+        "unclassified": 8,
+        "ports": [],
+        "pending": [
+          "J1",
+          "J3",
+          "J4",
+          "R3",
+          "R4",
+          "R5",
+          "R6"
+        ]
+      },
+      "after": {
+        "components": 20,
+        "nets": 13,
+        "needsSummary": 7,
+        "unclassified": 8,
+        "ports": [],
+        "pending": [
+          "J1",
+          "J3",
+          "J4",
+          "R3",
+          "R4",
+          "R5",
+          "R6"
+        ]
+      },
+      "modeReview": []
+    },
+    {
+      "id": "SparkFun_Qwiic_6DoF_ISM330DHCX-full",
+      "confirmedThenRechecked": [],
+      "netlistSha256": "b15c37bbdd832432cf4b073713b7055adb2fc64900ba4dec0956b95311dfc1e9",
+      "before": {
+        "components": 19,
+        "nets": 18,
+        "needsSummary": 4,
+        "unclassified": 5,
+        "ports": [],
+        "pending": [
+          "R3",
+          "R4",
+          "R5",
+          "R6"
+        ]
+      },
+      "after": {
+        "components": 19,
+        "nets": 18,
+        "needsSummary": 4,
+        "unclassified": 5,
+        "ports": [],
+        "pending": [
+          "R3",
+          "R4",
+          "R5",
+          "R6"
+        ]
+      },
+      "modeReview": [
+        "R1",
+        "R2"
+      ]
+    },
+    {
+      "id": "SparkFun_Qwiic_Pressure_Sensor_BMP384-full",
+      "confirmedThenRechecked": [
+        {
+          "refs": "R5、D1",
+          "role": "indicator",
+          "fields": [
+            "noDebug",
+            "noAcceptance"
+          ],
+          "pins": [
+            [
+              "R5",
+              "1",
+              "GND"
+            ],
+            [
+              "R5",
+              "2",
+              "N$6"
+            ],
+            [
+              "D1",
+              "A",
+              "N$5"
+            ],
+            [
+              "D1",
+              "C",
+              "N$6"
+            ]
+          ]
+        }
+      ],
+      "netlistSha256": "cd0c8557bc9ec594e89540cf1b97ab5fbfd7525854d219b3cc02447aac115576",
+      "before": {
+        "components": 14,
+        "nets": 13,
+        "needsSummary": 6,
+        "unclassified": 7,
+        "ports": [],
+        "pending": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5",
+          "U1"
+        ]
+      },
+      "after": {
+        "components": 14,
+        "nets": 13,
+        "needsSummary": 2,
+        "unclassified": 2,
+        "ports": [],
+        "pending": [
+          "R3",
+          "R4"
+        ]
+      },
+      "modeReview": [
+        "R1",
+        "R2"
+      ]
+    },
+    {
+      "id": "SparkFun_Qwiic_Pressure_Sensor_BMP384-micro",
+      "confirmedThenRechecked": [
+        {
+          "refs": "R5、D1",
+          "role": "indicator",
+          "fields": [
+            "noDebug",
+            "noAcceptance"
+          ],
+          "pins": [
+            [
+              "R5",
+              "1",
+              "GND"
+            ],
+            [
+              "R5",
+              "2",
+              "N$6"
+            ],
+            [
+              "D1",
+              "A",
+              "N$5"
+            ],
+            [
+              "D1",
+              "C",
+              "N$6"
+            ]
+          ]
+        }
+      ],
+      "netlistSha256": "42de0e7a5ce19141b825f494f584321236a561b4c3716d0845d5392dc5385062",
+      "before": {
+        "components": 18,
+        "nets": 12,
+        "needsSummary": 8,
+        "unclassified": 9,
+        "ports": [],
+        "pending": [
+          "J2",
+          "J3",
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5",
+          "U1"
+        ]
+      },
+      "after": {
+        "components": 18,
+        "nets": 12,
+        "needsSummary": 4,
+        "unclassified": 4,
+        "ports": [],
+        "pending": [
+          "J2",
+          "J3",
+          "R3",
+          "R4"
+        ]
+      },
+      "modeReview": [
+        "R1",
+        "R2"
+      ]
+    }
+  ],
+  "proof": {
+    "ref": "R1",
+    "inputs": {
+      "other": "4700",
+      "vol": "0.4",
+      "iol": "3",
+      "cb": "100",
+      "tr": "300"
+    },
+    "branch": "3.3V → JP3 → R1 → SDA",
+    "messages": [
+      "1/Rp = Σ(1/Ri)，tr = 0.8473 × Rp × Cb。",
+      "下限 = (3.3 − 0.4) V / 3 mA = 966.667 Ω。",
+      "上限 = 300 ns / (0.8473 × 100 pF) = 3540.66 Ω。",
+      "原接线 · 4700 Ω ∥ 4700 Ω = 2350 Ω，tr = 0.8473 × 2350 Ω × 100 pF = 199.116 ns，在所填上下限内，仍需测波形。",
+      "少装 R1 · 4700 Ω，tr = 0.8473 × 4700 Ω × 100 pF = 398.231 ns，上升太慢。"
+    ]
+  },
+  "mutations": [
+    {
+      "dir": "examples/validation-v240/Temperature_Sensor_TMP102_Qwiic",
+      "revisionTests": [
+        [
+          "J2",
+          "1",
+          "GND",
+          "3.3V"
+        ],
+        [
+          "J2",
+          "1",
+          "GND",
+          "SDA"
+        ],
+        [
+          "J2",
+          "1",
+          "GND",
+          "SCL"
+        ],
+        [
+          "J2",
+          "1",
+          "GND",
+          "UNRELATED_TEST_NET"
+        ],
+        [
+          "J2",
+          "2",
+          "3.3V",
+          "GND"
+        ],
+        [
+          "J2",
+          "2",
+          "3.3V",
+          "SDA"
+        ],
+        [
+          "J2",
+          "2",
+          "3.3V",
+          "SCL"
+        ],
+        [
+          "J2",
+          "2",
+          "3.3V",
+          "UNRELATED_TEST_NET"
+        ],
+        [
+          "J2",
+          "3",
+          "SDA",
+          "GND"
+        ],
+        [
+          "J2",
+          "3",
+          "SDA",
+          "3.3V"
+        ],
+        [
+          "J2",
+          "3",
+          "SDA",
+          "SCL"
+        ],
+        [
+          "J2",
+          "3",
+          "SDA",
+          "UNRELATED_TEST_NET"
+        ],
+        [
+          "J2",
+          "4",
+          "SCL",
+          "GND"
+        ],
+        [
+          "J2",
+          "4",
+          "SCL",
+          "3.3V"
+        ],
+        [
+          "J2",
+          "4",
+          "SCL",
+          "SDA"
+        ],
+        [
+          "J2",
+          "4",
+          "SCL",
+          "UNRELATED_TEST_NET"
+        ],
+        [
+          "J1",
+          "1",
+          "GND",
+          "3.3V"
+        ],
+        [
+          "J1",
+          "1",
+          "GND",
+          "SDA"
+        ],
+        [
+          "J1",
+          "1",
+          "GND",
+          "SCL"
+        ],
+        [
+          "J1",
+          "1",
+          "GND",
+          "UNRELATED_TEST_NET"
+        ],
+        [
+          "J1",
+          "2",
+          "3.3V",
+          "GND"
+        ],
+        [
+          "J1",
+          "2",
+          "3.3V",
+          "SDA"
+        ],
+        [
+          "J1",
+          "2",
+          "3.3V",
+          "SCL"
+        ],
+        [
+          "J1",
+          "2",
+          "3.3V",
+          "UNRELATED_TEST_NET"
+        ],
+        [
+          "J1",
+          "3",
+          "SDA",
+          "GND"
+        ],
+        [
+          "J1",
+          "3",
+          "SDA",
+          "3.3V"
+        ],
+        [
+          "J1",
+          "3",
+          "SDA",
+          "SCL"
+        ],
+        [
+          "J1",
+          "3",
+          "SDA",
+          "UNRELATED_TEST_NET"
+        ],
+        [
+          "J1",
+          "4",
+          "SCL",
+          "GND"
+        ],
+        [
+          "J1",
+          "4",
+          "SCL",
+          "3.3V"
+        ],
+        [
+          "J1",
+          "4",
+          "SCL",
+          "SDA"
+        ],
+        [
+          "J1",
+          "4",
+          "SCL",
+          "UNRELATED_TEST_NET"
+        ]
+      ]
+    },
+    {
+      "dir": "examples/validation-v240/Qwiic_Button",
+      "revisionTests": [
+        [
+          "J3",
+          "1",
+          "GND",
+          "3.3V"
+        ],
+        [
+          "J3",
+          "1",
+          "GND",
+          "SDA"
+        ],
+        [
+          "J3",
+          "1",
+          "GND",
+          "SCL"
+        ],
+        [
+          "J3",
+          "1",
+          "GND",
+          "UNRELATED_TEST_NET"
+        ],
+        [
+          "J3",
+          "2",
+          "3.3V",
+          "GND"
+        ],
+        [
+          "J3",
+          "2",
+          "3.3V",
+          "SDA"
+        ],
+        [
+          "J3",
+          "2",
+          "3.3V",
+          "SCL"
+        ],
+        [
+          "J3",
+          "2",
+          "3.3V",
+          "UNRELATED_TEST_NET"
+        ],
+        [
+          "J3",
+          "3",
+          "SDA",
+          "GND"
+        ],
+        [
+          "J3",
+          "3",
+          "SDA",
+          "3.3V"
+        ],
+        [
+          "J3",
+          "3",
+          "SDA",
+          "SCL"
+        ],
+        [
+          "J3",
+          "3",
+          "SDA",
+          "UNRELATED_TEST_NET"
+        ],
+        [
+          "J3",
+          "4",
+          "SCL",
+          "GND"
+        ],
+        [
+          "J3",
+          "4",
+          "SCL",
+          "3.3V"
+        ],
+        [
+          "J3",
+          "4",
+          "SCL",
+          "SDA"
+        ],
+        [
+          "J3",
+          "4",
+          "SCL",
+          "UNRELATED_TEST_NET"
+        ],
+        [
+          "J2",
+          "1",
+          "GND",
+          "3.3V"
+        ],
+        [
+          "J2",
+          "1",
+          "GND",
+          "SDA"
+        ],
+        [
+          "J2",
+          "1",
+          "GND",
+          "SCL"
+        ],
+        [
+          "J2",
+          "1",
+          "GND",
+          "UNRELATED_TEST_NET"
+        ],
+        [
+          "J2",
+          "2",
+          "3.3V",
+          "GND"
+        ],
+        [
+          "J2",
+          "2",
+          "3.3V",
+          "SDA"
+        ],
+        [
+          "J2",
+          "2",
+          "3.3V",
+          "SCL"
+        ],
+        [
+          "J2",
+          "2",
+          "3.3V",
+          "UNRELATED_TEST_NET"
+        ],
+        [
+          "J2",
+          "3",
+          "SDA",
+          "GND"
+        ],
+        [
+          "J2",
+          "3",
+          "SDA",
+          "3.3V"
+        ],
+        [
+          "J2",
+          "3",
+          "SDA",
+          "SCL"
+        ],
+        [
+          "J2",
+          "3",
+          "SDA",
+          "UNRELATED_TEST_NET"
+        ],
+        [
+          "J2",
+          "4",
+          "SCL",
+          "GND"
+        ],
+        [
+          "J2",
+          "4",
+          "SCL",
+          "3.3V"
+        ],
+        [
+          "J2",
+          "4",
+          "SCL",
+          "SDA"
+        ],
+        [
+          "J2",
+          "4",
+          "SCL",
+          "UNRELATED_TEST_NET"
+        ]
+      ]
+    },
+    {
+      "dir": "examples/validation-v240/Qwiic_Twist",
+      "revisionTests": [
+        [
+          "J4",
+          "1",
+          "GND",
+          "3.3V"
+        ],
+        [
+          "J4",
+          "1",
+          "GND",
+          "SDA"
+        ],
+        [
+          "J4",
+          "1",
+          "GND",
+          "SCL"
+        ],
+        [
+          "J4",
+          "1",
+          "GND",
+          "UNRELATED_TEST_NET"
+        ],
+        [
+          "J4",
+          "2",
+          "3.3V",
+          "GND"
+        ],
+        [
+          "J4",
+          "2",
+          "3.3V",
+          "SDA"
+        ],
+        [
+          "J4",
+          "2",
+          "3.3V",
+          "SCL"
+        ],
+        [
+          "J4",
+          "2",
+          "3.3V",
+          "UNRELATED_TEST_NET"
+        ],
+        [
+          "J4",
+          "3",
+          "SDA",
+          "GND"
+        ],
+        [
+          "J4",
+          "3",
+          "SDA",
+          "3.3V"
+        ],
+        [
+          "J4",
+          "3",
+          "SDA",
+          "SCL"
+        ],
+        [
+          "J4",
+          "3",
+          "SDA",
+          "UNRELATED_TEST_NET"
+        ],
+        [
+          "J4",
+          "4",
+          "SCL",
+          "GND"
+        ],
+        [
+          "J4",
+          "4",
+          "SCL",
+          "3.3V"
+        ],
+        [
+          "J4",
+          "4",
+          "SCL",
+          "SDA"
+        ],
+        [
+          "J4",
+          "4",
+          "SCL",
+          "UNRELATED_TEST_NET"
+        ],
+        [
+          "J2",
+          "1",
+          "GND",
+          "3.3V"
+        ],
+        [
+          "J2",
+          "1",
+          "GND",
+          "SDA"
+        ],
+        [
+          "J2",
+          "1",
+          "GND",
+          "SCL"
+        ],
+        [
+          "J2",
+          "1",
+          "GND",
+          "UNRELATED_TEST_NET"
+        ],
+        [
+          "J2",
+          "2",
+          "3.3V",
+          "GND"
+        ],
+        [
+          "J2",
+          "2",
+          "3.3V",
+          "SDA"
+        ],
+        [
+          "J2",
+          "2",
+          "3.3V",
+          "SCL"
+        ],
+        [
+          "J2",
+          "2",
+          "3.3V",
+          "UNRELATED_TEST_NET"
+        ],
+        [
+          "J2",
+          "3",
+          "SDA",
+          "GND"
+        ],
+        [
+          "J2",
+          "3",
+          "SDA",
+          "3.3V"
+        ],
+        [
+          "J2",
+          "3",
+          "SDA",
+          "SCL"
+        ],
+        [
+          "J2",
+          "3",
+          "SDA",
+          "UNRELATED_TEST_NET"
+        ],
+        [
+          "J2",
+          "4",
+          "SCL",
+          "GND"
+        ],
+        [
+          "J2",
+          "4",
+          "SCL",
+          "3.3V"
+        ],
+        [
+          "J2",
+          "4",
+          "SCL",
+          "SDA"
+        ],
+        [
+          "J2",
+          "4",
+          "SCL",
+          "UNRELATED_TEST_NET"
+        ]
+      ]
+    },
+    {
+      "dir": "examples/validation-v240/SparkFun_Qwiic_Buzzer",
+      "revisionTests": [
+        [
+          "J3",
+          "1",
+          "GND",
+          "3.3V"
+        ],
+        [
+          "J3",
+          "1",
+          "GND",
+          "SDA"
+        ],
+        [
+          "J3",
+          "1",
+          "GND",
+          "SCL"
+        ],
+        [
+          "J3",
+          "1",
+          "GND",
+          "UNRELATED_TEST_NET"
+        ],
+        [
+          "J3",
+          "2",
+          "3.3V",
+          "GND"
+        ],
+        [
+          "J3",
+          "2",
+          "3.3V",
+          "SDA"
+        ],
+        [
+          "J3",
+          "2",
+          "3.3V",
+          "SCL"
+        ],
+        [
+          "J3",
+          "2",
+          "3.3V",
+          "UNRELATED_TEST_NET"
+        ],
+        [
+          "J3",
+          "3",
+          "SDA",
+          "GND"
+        ],
+        [
+          "J3",
+          "3",
+          "SDA",
+          "3.3V"
+        ],
+        [
+          "J3",
+          "3",
+          "SDA",
+          "SCL"
+        ],
+        [
+          "J3",
+          "3",
+          "SDA",
+          "UNRELATED_TEST_NET"
+        ],
+        [
+          "J3",
+          "4",
+          "SCL",
+          "GND"
+        ],
+        [
+          "J3",
+          "4",
+          "SCL",
+          "3.3V"
+        ],
+        [
+          "J3",
+          "4",
+          "SCL",
+          "SDA"
+        ],
+        [
+          "J3",
+          "4",
+          "SCL",
+          "UNRELATED_TEST_NET"
+        ],
+        [
+          "J2",
+          "1",
+          "GND",
+          "3.3V"
+        ],
+        [
+          "J2",
+          "1",
+          "GND",
+          "SDA"
+        ],
+        [
+          "J2",
+          "1",
+          "GND",
+          "SCL"
+        ],
+        [
+          "J2",
+          "1",
+          "GND",
+          "UNRELATED_TEST_NET"
+        ],
+        [
+          "J2",
+          "2",
+          "3.3V",
+          "GND"
+        ],
+        [
+          "J2",
+          "2",
+          "3.3V",
+          "SDA"
+        ],
+        [
+          "J2",
+          "2",
+          "3.3V",
+          "SCL"
+        ],
+        [
+          "J2",
+          "2",
+          "3.3V",
+          "UNRELATED_TEST_NET"
+        ],
+        [
+          "J2",
+          "3",
+          "SDA",
+          "GND"
+        ],
+        [
+          "J2",
+          "3",
+          "SDA",
+          "3.3V"
+        ],
+        [
+          "J2",
+          "3",
+          "SDA",
+          "SCL"
+        ],
+        [
+          "J2",
+          "3",
+          "SDA",
+          "UNRELATED_TEST_NET"
+        ],
+        [
+          "J2",
+          "4",
+          "SCL",
+          "GND"
+        ],
+        [
+          "J2",
+          "4",
+          "SCL",
+          "3.3V"
+        ],
+        [
+          "J2",
+          "4",
+          "SCL",
+          "SDA"
+        ],
+        [
+          "J2",
+          "4",
+          "SCL",
+          "UNRELATED_TEST_NET"
+        ]
+      ]
+    },
+    {
+      "dir": "examples/validation-v240/holdout/Qwiic_Keypad",
+      "revisionTests": [
+        [
+          "J4",
+          "1",
+          "GND",
+          "3.3V"
+        ],
+        [
+          "J4",
+          "1",
+          "GND",
+          "SDA"
+        ],
+        [
+          "J4",
+          "1",
+          "GND",
+          "SCL"
+        ],
+        [
+          "J4",
+          "1",
+          "GND",
+          "UNRELATED_TEST_NET"
+        ],
+        [
+          "J4",
+          "2",
+          "3.3V",
+          "GND"
+        ],
+        [
+          "J4",
+          "2",
+          "3.3V",
+          "SDA"
+        ],
+        [
+          "J4",
+          "2",
+          "3.3V",
+          "SCL"
+        ],
+        [
+          "J4",
+          "2",
+          "3.3V",
+          "UNRELATED_TEST_NET"
+        ],
+        [
+          "J4",
+          "3",
+          "SDA",
+          "GND"
+        ],
+        [
+          "J4",
+          "3",
+          "SDA",
+          "3.3V"
+        ],
+        [
+          "J4",
+          "3",
+          "SDA",
+          "SCL"
+        ],
+        [
+          "J4",
+          "3",
+          "SDA",
+          "UNRELATED_TEST_NET"
+        ],
+        [
+          "J4",
+          "4",
+          "SCL",
+          "GND"
+        ],
+        [
+          "J4",
+          "4",
+          "SCL",
+          "3.3V"
+        ],
+        [
+          "J4",
+          "4",
+          "SCL",
+          "SDA"
+        ],
+        [
+          "J4",
+          "4",
+          "SCL",
+          "UNRELATED_TEST_NET"
+        ],
+        [
+          "J2",
+          "1",
+          "GND",
+          "3.3V"
+        ],
+        [
+          "J2",
+          "1",
+          "GND",
+          "SDA"
+        ],
+        [
+          "J2",
+          "1",
+          "GND",
+          "SCL"
+        ],
+        [
+          "J2",
+          "1",
+          "GND",
+          "UNRELATED_TEST_NET"
+        ],
+        [
+          "J2",
+          "2",
+          "3.3V",
+          "GND"
+        ],
+        [
+          "J2",
+          "2",
+          "3.3V",
+          "SDA"
+        ],
+        [
+          "J2",
+          "2",
+          "3.3V",
+          "SCL"
+        ],
+        [
+          "J2",
+          "2",
+          "3.3V",
+          "UNRELATED_TEST_NET"
+        ],
+        [
+          "J2",
+          "3",
+          "SDA",
+          "GND"
+        ],
+        [
+          "J2",
+          "3",
+          "SDA",
+          "3.3V"
+        ],
+        [
+          "J2",
+          "3",
+          "SDA",
+          "SCL"
+        ],
+        [
+          "J2",
+          "3",
+          "SDA",
+          "UNRELATED_TEST_NET"
+        ],
+        [
+          "J2",
+          "4",
+          "SCL",
+          "GND"
+        ],
+        [
+          "J2",
+          "4",
+          "SCL",
+          "3.3V"
+        ],
+        [
+          "J2",
+          "4",
+          "SCL",
+          "SDA"
+        ],
+        [
+          "J2",
+          "4",
+          "SCL",
+          "UNRELATED_TEST_NET"
+        ]
+      ]
+    },
+    {
+      "dir": "examples/field-boards/qwiic-tmp117",
+      "revisionTests": [
+        [
+          "J3",
+          "1",
+          "GND",
+          "3.3V"
+        ],
+        [
+          "J3",
+          "1",
+          "GND",
+          "SDA"
+        ],
+        [
+          "J3",
+          "1",
+          "GND",
+          "SCL"
+        ],
+        [
+          "J3",
+          "1",
+          "GND",
+          "UNRELATED_TEST_NET"
+        ],
+        [
+          "J3",
+          "2",
+          "3.3V",
+          "GND"
+        ],
+        [
+          "J3",
+          "2",
+          "3.3V",
+          "SDA"
+        ],
+        [
+          "J3",
+          "2",
+          "3.3V",
+          "SCL"
+        ],
+        [
+          "J3",
+          "2",
+          "3.3V",
+          "UNRELATED_TEST_NET"
+        ],
+        [
+          "J3",
+          "3",
+          "SDA",
+          "GND"
+        ],
+        [
+          "J3",
+          "3",
+          "SDA",
+          "3.3V"
+        ],
+        [
+          "J3",
+          "3",
+          "SDA",
+          "SCL"
+        ],
+        [
+          "J3",
+          "3",
+          "SDA",
+          "UNRELATED_TEST_NET"
+        ],
+        [
+          "J3",
+          "4",
+          "SCL",
+          "GND"
+        ],
+        [
+          "J3",
+          "4",
+          "SCL",
+          "3.3V"
+        ],
+        [
+          "J3",
+          "4",
+          "SCL",
+          "SDA"
+        ],
+        [
+          "J3",
+          "4",
+          "SCL",
+          "UNRELATED_TEST_NET"
+        ],
+        [
+          "J2",
+          "1",
+          "GND",
+          "3.3V"
+        ],
+        [
+          "J2",
+          "1",
+          "GND",
+          "SDA"
+        ],
+        [
+          "J2",
+          "1",
+          "GND",
+          "SCL"
+        ],
+        [
+          "J2",
+          "1",
+          "GND",
+          "UNRELATED_TEST_NET"
+        ],
+        [
+          "J2",
+          "2",
+          "3.3V",
+          "GND"
+        ],
+        [
+          "J2",
+          "2",
+          "3.3V",
+          "SDA"
+        ],
+        [
+          "J2",
+          "2",
+          "3.3V",
+          "SCL"
+        ],
+        [
+          "J2",
+          "2",
+          "3.3V",
+          "UNRELATED_TEST_NET"
+        ],
+        [
+          "J2",
+          "3",
+          "SDA",
+          "GND"
+        ],
+        [
+          "J2",
+          "3",
+          "SDA",
+          "3.3V"
+        ],
+        [
+          "J2",
+          "3",
+          "SDA",
+          "SCL"
+        ],
+        [
+          "J2",
+          "3",
+          "SDA",
+          "UNRELATED_TEST_NET"
+        ],
+        [
+          "J2",
+          "4",
+          "SCL",
+          "GND"
+        ],
+        [
+          "J2",
+          "4",
+          "SCL",
+          "3.3V"
+        ],
+        [
+          "J2",
+          "4",
+          "SCL",
+          "SDA"
+        ],
+        [
+          "J2",
+          "4",
+          "SCL",
+          "UNRELATED_TEST_NET"
+        ]
+      ]
+    },
+    {
+      "dir": "examples/field-boards/qwiic-pca9615",
+      "revisionTests": [
+        [
+          "J2",
+          "1",
+          "GND",
+          "VDD_A"
+        ],
+        [
+          "J2",
+          "1",
+          "GND",
+          "SDA"
+        ],
+        [
+          "J2",
+          "1",
+          "GND",
+          "SCL"
+        ],
+        [
+          "J2",
+          "1",
+          "GND",
+          "UNRELATED_TEST_NET"
+        ],
+        [
+          "J2",
+          "2",
+          "VDD_A",
+          "GND"
+        ],
+        [
+          "J2",
+          "2",
+          "VDD_A",
+          "SDA"
+        ],
+        [
+          "J2",
+          "2",
+          "VDD_A",
+          "SCL"
+        ],
+        [
+          "J2",
+          "2",
+          "VDD_A",
+          "UNRELATED_TEST_NET"
+        ],
+        [
+          "J2",
+          "3",
+          "SDA",
+          "GND"
+        ],
+        [
+          "J2",
+          "3",
+          "SDA",
+          "VDD_A"
+        ],
+        [
+          "J2",
+          "3",
+          "SDA",
+          "SCL"
+        ],
+        [
+          "J2",
+          "3",
+          "SDA",
+          "UNRELATED_TEST_NET"
+        ],
+        [
+          "J2",
+          "4",
+          "SCL",
+          "GND"
+        ],
+        [
+          "J2",
+          "4",
+          "SCL",
+          "VDD_A"
+        ],
+        [
+          "J2",
+          "4",
+          "SCL",
+          "SDA"
+        ],
+        [
+          "J2",
+          "4",
+          "SCL",
+          "UNRELATED_TEST_NET"
+        ],
+        [
+          "J1",
+          "1",
+          "GND",
+          "VDD_A"
+        ],
+        [
+          "J1",
+          "1",
+          "GND",
+          "SDA"
+        ],
+        [
+          "J1",
+          "1",
+          "GND",
+          "SCL"
+        ],
+        [
+          "J1",
+          "1",
+          "GND",
+          "UNRELATED_TEST_NET"
+        ],
+        [
+          "J1",
+          "2",
+          "VDD_A",
+          "GND"
+        ],
+        [
+          "J1",
+          "2",
+          "VDD_A",
+          "SDA"
+        ],
+        [
+          "J1",
+          "2",
+          "VDD_A",
+          "SCL"
+        ],
+        [
+          "J1",
+          "2",
+          "VDD_A",
+          "UNRELATED_TEST_NET"
+        ],
+        [
+          "J1",
+          "3",
+          "SDA",
+          "GND"
+        ],
+        [
+          "J1",
+          "3",
+          "SDA",
+          "VDD_A"
+        ],
+        [
+          "J1",
+          "3",
+          "SDA",
+          "SCL"
+        ],
+        [
+          "J1",
+          "3",
+          "SDA",
+          "UNRELATED_TEST_NET"
+        ],
+        [
+          "J1",
+          "4",
+          "SCL",
+          "GND"
+        ],
+        [
+          "J1",
+          "4",
+          "SCL",
+          "VDD_A"
+        ],
+        [
+          "J1",
+          "4",
+          "SCL",
+          "SDA"
+        ],
+        [
+          "J1",
+          "4",
+          "SCL",
+          "UNRELATED_TEST_NET"
+        ]
+      ]
+    }
+  ]
+}

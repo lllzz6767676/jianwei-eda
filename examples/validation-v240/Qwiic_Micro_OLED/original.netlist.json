@@ -1,0 +1,801 @@
+{
+  "version": "2.0.0",
+  "source": {
+    "name": "Qwiic_Micro_OLED",
+    "author": "SparkFun Electronics",
+    "commit": "c3ee0d437bd69ed8c1e5bce32e425c81365d2e21",
+    "schematic": "https://github.com/sparkfun/Qwiic_Micro_OLED/blob/c3ee0d437bd69ed8c1e5bce32e425c81365d2e21/Hardware/Qwiic_OLED_Breakout.sch",
+    "sha256": "c88909cd17a131c820f016075bf8ef047f0723c099f6d52c1805d9abb9f99edb",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "transformation": "EAGLE schematic electrical connections converted to JLCEDA JSON shape"
+  },
+  "components": {
+    "OLED1": {
+      "props": {
+        "Designator": "OLED1",
+        "DeviceName": "OLED0.66",
+        "Value": "",
+        "Description": "Micro OLED",
+        "FootprintName": "OLED-0.66-64X48",
+        "EAGLE library": "SparkFun-Displays",
+        "EAGLE device": ""
+      },
+      "pinInfoMap": {
+        "11": {
+          "name": "!CS!",
+          "number": "11",
+          "net": "",
+          "eagleGate": "G1",
+          "eaglePin": "!CS!",
+          "eagleDirection": "pas"
+        },
+        "12": {
+          "name": "!RESET!",
+          "number": "12",
+          "net": "RESET",
+          "eagleGate": "G1",
+          "eaglePin": "!RESET!",
+          "eagleDirection": "pas"
+        },
+        "9": {
+          "name": "BS1",
+          "number": "9",
+          "net": "VDD",
+          "eagleGate": "G1",
+          "eaglePin": "BS1",
+          "eagleDirection": "pas"
+        },
+        "10": {
+          "name": "BS2",
+          "number": "10",
+          "net": "GND",
+          "eagleGate": "G1",
+          "eaglePin": "BS2",
+          "eagleDirection": "pas"
+        },
+        "5": {
+          "name": "C1N",
+          "number": "5",
+          "net": "N$2",
+          "eagleGate": "G1",
+          "eaglePin": "C1N",
+          "eagleDirection": "pas"
+        },
+        "4": {
+          "name": "C1P",
+          "number": "4",
+          "net": "C1P",
+          "eagleGate": "G1",
+          "eaglePin": "C1P",
+          "eagleDirection": "pas"
+        },
+        "3": {
+          "name": "C2N",
+          "number": "3",
+          "net": "C2N",
+          "eagleGate": "G1",
+          "eaglePin": "C2N",
+          "eagleDirection": "pas"
+        },
+        "2": {
+          "name": "C2P",
+          "number": "2",
+          "net": "N$1",
+          "eagleGate": "G1",
+          "eaglePin": "C2P",
+          "eagleDirection": "pas"
+        },
+        "13": {
+          "name": "D/!C!",
+          "number": "13",
+          "net": "D/!C!",
+          "eagleGate": "G1",
+          "eaglePin": "D/!C!",
+          "eagleDirection": "pas"
+        },
+        "16": {
+          "name": "D0/SCK",
+          "number": "16",
+          "net": "D0/SCL/SCK",
+          "eagleGate": "G1",
+          "eaglePin": "D0/SCK",
+          "eagleDirection": "pas"
+        },
+        "17": {
+          "name": "D1/MOSI",
+          "number": "17",
+          "net": "D1/SDA/PICO",
+          "eagleGate": "G1",
+          "eaglePin": "D1/MOSI",
+          "eagleDirection": "pas"
+        },
+        "18": {
+          "name": "D2",
+          "number": "18",
+          "net": "D1/SDA/PICO",
+          "eagleGate": "G1",
+          "eaglePin": "D2",
+          "eagleDirection": "pas"
+        },
+        "19": {
+          "name": "D3",
+          "number": "19",
+          "net": "",
+          "eagleGate": "G1",
+          "eaglePin": "D3",
+          "eagleDirection": "pas"
+        },
+        "20": {
+          "name": "D4",
+          "number": "20",
+          "net": "",
+          "eagleGate": "G1",
+          "eaglePin": "D4",
+          "eagleDirection": "pas"
+        },
+        "21": {
+          "name": "D5",
+          "number": "21",
+          "net": "",
+          "eagleGate": "G1",
+          "eaglePin": "D5",
+          "eagleDirection": "pas"
+        },
+        "22": {
+          "name": "D6",
+          "number": "22",
+          "net": "",
+          "eagleGate": "G1",
+          "eaglePin": "D6",
+          "eagleDirection": "pas"
+        },
+        "23": {
+          "name": "D7",
+          "number": "23",
+          "net": "",
+          "eagleGate": "G1",
+          "eaglePin": "D7",
+          "eagleDirection": "pas"
+        },
+        "15": {
+          "name": "E/!RD!",
+          "number": "15",
+          "net": "",
+          "eagleGate": "G1",
+          "eaglePin": "E/!RD!",
+          "eagleDirection": "pas"
+        },
+        "1": {
+          "name": "GND@1",
+          "number": "1",
+          "net": "GND",
+          "eagleGate": "G1",
+          "eaglePin": "GND@1",
+          "eagleDirection": "pas"
+        },
+        "28": {
+          "name": "GND@2",
+          "number": "28",
+          "net": "GND",
+          "eagleGate": "G1",
+          "eaglePin": "GND@2",
+          "eagleDirection": "pas"
+        },
+        "24": {
+          "name": "IREF",
+          "number": "24",
+          "net": "IREF",
+          "eagleGate": "G1",
+          "eaglePin": "IREF",
+          "eagleDirection": "pas"
+        },
+        "14": {
+          "name": "R/!W!",
+          "number": "14",
+          "net": "",
+          "eagleGate": "G1",
+          "eaglePin": "R/!W!",
+          "eagleDirection": "pas"
+        },
+        "6": {
+          "name": "VBAT",
+          "number": "6",
+          "net": "VDD",
+          "eagleGate": "G1",
+          "eaglePin": "VBAT",
+          "eagleDirection": "pas"
+        },
+        "26": {
+          "name": "VCC",
+          "number": "26",
+          "net": "VCC",
+          "eagleGate": "G1",
+          "eaglePin": "VCC",
+          "eagleDirection": "pas"
+        },
+        "25": {
+          "name": "VCOMH",
+          "number": "25",
+          "net": "VCOMH",
+          "eagleGate": "G1",
+          "eaglePin": "VCOMH",
+          "eagleDirection": "pas"
+        },
+        "8": {
+          "name": "VDD",
+          "number": "8",
+          "net": "VDD",
+          "eagleGate": "G1",
+          "eaglePin": "VDD",
+          "eagleDirection": "pas"
+        },
+        "27": {
+          "name": "VLSS",
+          "number": "27",
+          "net": "GND",
+          "eagleGate": "G1",
+          "eaglePin": "VLSS",
+          "eagleDirection": "pas"
+        },
+        "7": {
+          "name": "VSS",
+          "number": "7",
+          "net": "GND",
+          "eagleGate": "G1",
+          "eaglePin": "VSS",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "C1": {
+      "props": {
+        "Designator": "C1",
+        "DeviceName": "2.2UF",
+        "Value": "2.2uF",
+        "Description": "2.2µF ceramic capacitors",
+        "FootprintName": "0805",
+        "EAGLE library": "SparkFun-Capacitors",
+        "EAGLE device": "-0805-25V-(+80/-20%)"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "VCC",
+          "eagleGate": "G$1",
+          "eaglePin": "1",
+          "eagleDirection": "pas"
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "GND",
+          "eagleGate": "G$1",
+          "eaglePin": "2",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "C2": {
+      "props": {
+        "Designator": "C2",
+        "DeviceName": "1.0UF",
+        "Value": "1.0uF",
+        "Description": "1µF ceramic capacitors",
+        "FootprintName": "0805",
+        "EAGLE library": "SparkFun-Capacitors",
+        "EAGLE device": "-0805-25V-10%"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "C1P",
+          "eagleGate": "G$1",
+          "eaglePin": "1",
+          "eagleDirection": "pas"
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "N$2",
+          "eagleGate": "G$1",
+          "eaglePin": "2",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "C3": {
+      "props": {
+        "Designator": "C3",
+        "DeviceName": "1.0UF",
+        "Value": "1.0uF",
+        "Description": "1µF ceramic capacitors",
+        "FootprintName": "0805",
+        "EAGLE library": "SparkFun-Capacitors",
+        "EAGLE device": "-0805-25V-10%"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "N$1",
+          "eagleGate": "G$1",
+          "eaglePin": "1",
+          "eagleDirection": "pas"
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "C2N",
+          "eagleGate": "G$1",
+          "eaglePin": "2",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "C4": {
+      "props": {
+        "Designator": "C4",
+        "DeviceName": "1.0UF",
+        "Value": "1.0uF",
+        "Description": "1µF ceramic capacitors",
+        "FootprintName": "0603",
+        "EAGLE library": "SparkFun-Capacitors",
+        "EAGLE device": "-0603-16V-10%"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "VDD",
+          "eagleGate": "G$1",
+          "eaglePin": "1",
+          "eagleDirection": "pas"
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "GND",
+          "eagleGate": "G$1",
+          "eaglePin": "2",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "C5": {
+      "props": {
+        "Designator": "C5",
+        "DeviceName": "4.7UF",
+        "Value": "4.7uF",
+        "Description": "4.7µF ceramic capacitors",
+        "FootprintName": "1206",
+        "EAGLE library": "SparkFun-Capacitors",
+        "EAGLE device": "-1206-16V-(+80/-20%)"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "VCOMH",
+          "eagleGate": "G$1",
+          "eaglePin": "1",
+          "eagleDirection": "pas"
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "GND",
+          "eagleGate": "G$1",
+          "eaglePin": "2",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "R1": {
+      "props": {
+        "Designator": "R1",
+        "DeviceName": "390KOHM",
+        "Value": "390k",
+        "Description": "390kΩ resistor",
+        "FootprintName": "0603",
+        "EAGLE library": "SparkFun-Resistors",
+        "EAGLE device": "-0603-1/10W-1%"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "GND",
+          "eagleGate": "G$1",
+          "eaglePin": "1",
+          "eagleDirection": "pas"
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "IREF",
+          "eagleGate": "G$1",
+          "eaglePin": "2",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "C6": {
+      "props": {
+        "Designator": "C6",
+        "DeviceName": "1.0UF",
+        "Value": "1.0uF",
+        "Description": "1µF ceramic capacitors",
+        "FootprintName": "0603",
+        "EAGLE library": "SparkFun-Capacitors",
+        "EAGLE device": "-0603-16V-10%"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "VDD",
+          "eagleGate": "G$1",
+          "eaglePin": "1",
+          "eagleDirection": "pas"
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "GND",
+          "eagleGate": "G$1",
+          "eaglePin": "2",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "J1": {
+      "props": {
+        "Designator": "J1",
+        "DeviceName": "QWIIC_CONNECTOR",
+        "Value": "QWIIC_RIGHT_ANGLE",
+        "Description": "SparkFun I 2 C Standard Qwiic Connector",
+        "FootprintName": "JST04_1MM_RA",
+        "EAGLE library": "SparkFun-Connectors",
+        "EAGLE device": "JS-1MM"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "GND",
+          "eagleGate": "G$1",
+          "eaglePin": "1",
+          "eagleDirection": "pwr"
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "VDD",
+          "eagleGate": "G$1",
+          "eaglePin": "2",
+          "eagleDirection": "pwr"
+        },
+        "3": {
+          "name": "3",
+          "number": "3",
+          "net": "D1/SDA/PICO",
+          "eagleGate": "G$1",
+          "eaglePin": "3",
+          "eagleDirection": "pas"
+        },
+        "4": {
+          "name": "4",
+          "number": "4",
+          "net": "D0/SCL/SCK",
+          "eagleGate": "G$1",
+          "eaglePin": "4",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "J2": {
+      "props": {
+        "Designator": "J2",
+        "DeviceName": "QWIIC_CONNECTOR",
+        "Value": "QWIIC_RIGHT_ANGLE",
+        "Description": "SparkFun I 2 C Standard Qwiic Connector",
+        "FootprintName": "JST04_1MM_RA",
+        "EAGLE library": "SparkFun-Connectors",
+        "EAGLE device": "JS-1MM"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "GND",
+          "eagleGate": "G$1",
+          "eaglePin": "1",
+          "eagleDirection": "pwr"
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "VDD",
+          "eagleGate": "G$1",
+          "eaglePin": "2",
+          "eagleDirection": "pwr"
+        },
+        "3": {
+          "name": "3",
+          "number": "3",
+          "net": "D1/SDA/PICO",
+          "eagleGate": "G$1",
+          "eaglePin": "3",
+          "eagleDirection": "pas"
+        },
+        "4": {
+          "name": "4",
+          "number": "4",
+          "net": "D0/SCL/SCK",
+          "eagleGate": "G$1",
+          "eaglePin": "4",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "R3": {
+      "props": {
+        "Designator": "R3",
+        "DeviceName": "10KOHM",
+        "Value": "10k",
+        "Description": "10kΩ resistor",
+        "FootprintName": "0603",
+        "EAGLE library": "SparkFun-Resistors",
+        "EAGLE device": "-0603-1/10W-1%"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "D/!C!",
+          "eagleGate": "G$1",
+          "eaglePin": "1",
+          "eagleDirection": "pas"
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "VDD",
+          "eagleGate": "G$1",
+          "eaglePin": "2",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "C7": {
+      "props": {
+        "Designator": "C7",
+        "DeviceName": "1.0UF",
+        "Value": "1.0uF",
+        "Description": "1µF ceramic capacitors",
+        "FootprintName": "0603",
+        "EAGLE library": "SparkFun-Capacitors",
+        "EAGLE device": "-0603-16V-10%"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "RESET",
+          "eagleGate": "G$1",
+          "eaglePin": "1",
+          "eagleDirection": "pas"
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "GND",
+          "eagleGate": "G$1",
+          "eaglePin": "2",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "R2": {
+      "props": {
+        "Designator": "R2",
+        "DeviceName": "10KOHM",
+        "Value": "10k",
+        "Description": "10kΩ resistor",
+        "FootprintName": "0603",
+        "EAGLE library": "SparkFun-Resistors",
+        "EAGLE device": "-0603-1/10W-1%"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "VDD",
+          "eagleGate": "G$1",
+          "eaglePin": "1",
+          "eagleDirection": "pas"
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "RESET",
+          "eagleGate": "G$1",
+          "eaglePin": "2",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "R13": {
+      "props": {
+        "Designator": "R13",
+        "DeviceName": "2.2KOHM",
+        "Value": "2.2k",
+        "Description": "2.2kΩ resistor",
+        "FootprintName": "0603",
+        "EAGLE library": "SparkFun-Resistors",
+        "EAGLE device": "-0603-1/10W-1%"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "D1/SDA/PICO",
+          "eagleGate": "G$1",
+          "eaglePin": "1",
+          "eagleDirection": "pas"
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "N$4",
+          "eagleGate": "G$1",
+          "eaglePin": "2",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "R14": {
+      "props": {
+        "Designator": "R14",
+        "DeviceName": "2.2KOHM",
+        "Value": "2.2k",
+        "Description": "2.2kΩ resistor",
+        "FootprintName": "0603",
+        "EAGLE library": "SparkFun-Resistors",
+        "EAGLE device": "-0603-1/10W-1%"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "D0/SCL/SCK",
+          "eagleGate": "G$1",
+          "eaglePin": "1",
+          "eagleDirection": "pas"
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "N$5",
+          "eagleGate": "G$1",
+          "eaglePin": "2",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "I2C": {
+      "props": {
+        "Designator": "I2C",
+        "DeviceName": "JUMPER-SMT_3_2-NC_PASTE",
+        "Value": "JUMPER-SMT_3_2-NC_PASTE_SILK",
+        "Description": "Normally closed solder jumper (2 of 2 connections)",
+        "FootprintName": "SMT-JUMPER_3_2-NC_PASTE_SILK",
+        "EAGLE library": "SparkFun-Jumpers",
+        "EAGLE device": "_SILK"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "N$5",
+          "eagleGate": "G$1",
+          "eaglePin": "1",
+          "eagleDirection": "pas"
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "VDD",
+          "eagleGate": "G$1",
+          "eaglePin": "2",
+          "eagleDirection": "pas"
+        },
+        "3": {
+          "name": "3",
+          "number": "3",
+          "net": "N$4",
+          "eagleGate": "G$1",
+          "eaglePin": "3",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "ADR": {
+      "props": {
+        "Designator": "ADR",
+        "DeviceName": "JUMPER-SMT_2_NO",
+        "Value": "JUMPER-SMT_2_NO_SILK",
+        "Description": "Normally open jumper",
+        "FootprintName": "SMT-JUMPER_2_NO_SILK",
+        "EAGLE library": "SparkFun-Jumpers",
+        "EAGLE device": "_SILK"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "GND",
+          "eagleGate": "G$1",
+          "eaglePin": "1",
+          "eagleDirection": "pas"
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "D/!C!",
+          "eagleGate": "G$1",
+          "eaglePin": "2",
+          "eagleDirection": "pas"
+        }
+      }
+    },
+    "J4": {
+      "props": {
+        "Designator": "J4",
+        "DeviceName": "CONN_04",
+        "Value": "",
+        "Description": "Multi connection point. Often used as Generic Header-pin footprint for 0.1 inch spaced/style header connections",
+        "FootprintName": "1X04_NO_SILK",
+        "EAGLE library": "SparkFun-Connectors",
+        "EAGLE device": "1X04_NO_SILK_NO_POP"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "GND",
+          "eagleGate": "J1",
+          "eaglePin": "1",
+          "eagleDirection": "pas"
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "VDD",
+          "eagleGate": "J1",
+          "eaglePin": "2",
+          "eagleDirection": "pas"
+        },
+        "3": {
+          "name": "3",
+          "number": "3",
+          "net": "D1/SDA/PICO",
+          "eagleGate": "J1",
+          "eaglePin": "3",
+          "eagleDirection": "pas"
+        },
+        "4": {
+          "name": "4",
+          "number": "4",
+          "net": "D0/SCL/SCK",
+          "eagleGate": "J1",
+          "eaglePin": "4",
+          "eagleDirection": "pas"
+        }
+      }
+    }
+  }
+}
