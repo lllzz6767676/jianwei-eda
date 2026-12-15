@@ -72,10 +72,17 @@ def part_definition(part, libraries):
     return deviceset, device, symbol_pins(library, deviceset)
 
 
-def electrical_nets(schematic):
-    sheet = unique(schematic.findall('./sheets/sheet'), 'EAGLE schematic sheet')
+def electrical_nets(schematic, *, flat_pages=False):
+    sheets = schematic.findall('./sheets/sheet')
+    if not flat_pages or not sheets:
+        unique(sheets, 'EAGLE schematic sheet')
+    # Flat EAGLE sheets share named nets. Module instances have their own
+    # namespaces; never flatten them as if they were ordinary sheets.
+    if flat_pages and (schematic.find('.//moduleinst') is not None or
+                       schematic.find('.//portref') is not None):
+        raise ValueError('Hierarchical EAGLE module needs a separate resolver')
     names = {}
-    for net in sheet.findall('./nets/net'):
+    for net in schematic.findall('./sheets/sheet/nets/net'):
         for pinref in net.findall('./segment/pinref'):
             key = tuple(pinref.attrib[name] for name in ('part', 'gate', 'pin'))
             previous = names.setdefault(key, net.attrib['name'])
@@ -132,16 +139,18 @@ def part_record(part, deviceset, device, pins, electrical, connected):
     return {'props': props, 'pinInfoMap': pads}
 
 
-def board_netlist(raw, source, license_id, license_url):
+def board_netlist(raw, source, license_id, license_url, *, flat_pages=False):
     schematic = ET.fromstring(raw).find('./drawing/schematic')
     if schematic is None:
         raise ValueError('EAGLE drawing has no schematic')
     libraries = schematic.findall('./libraries/library')
-    electrical = electrical_nets(schematic)
+    electrical = electrical_nets(schematic, flat_pages=flat_pages)
     components = {}
     seen = set()
     for part in schematic.findall('./parts/part'):
         name = part.attrib['name']
+        if name in seen:
+            raise ValueError(f"Duplicated part {name}")
         seen.add(name)
         definitions = part_definition(part, libraries)
         connected = {(gate, pin) for ref, gate, pin in electrical if ref == name}

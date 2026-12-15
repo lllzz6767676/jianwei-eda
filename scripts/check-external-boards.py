@@ -17,13 +17,18 @@ parser.add_argument("--download", action="store_true")
 parser.add_argument("--save", action="store_true")
 parser.add_argument("--locked", action="store_true")
 parser.add_argument("--compare", action="store_true")
+parser.add_argument("--complex", action="store_true")
 args = parser.parse_args()
-if args.compare and not args.locked:
-    parser.error("--compare requires --locked")
+if args.complex and args.locked:
+    parser.error("Select one board group")
+if args.compare and not (args.locked or args.complex):
+    parser.error("--compare requires --locked or --complex")
 cases = []
 manifest = ROOT / "examples/validation-v240" / ("locked.json" if args.locked else "external.json")
+if args.complex:
+    manifest = ROOT / "examples/validation-v250/complex.json"
 spec = json.loads(manifest.read_text(encoding="utf8"))
-for item in (spec["cases"] if args.locked else spec):
+for item in (spec["cases"] if args.locked or args.complex else spec):
     org = item.get("org", "adafruit")
     if org not in ("adafruit", "sparkfun"):
         raise ValueError("Unexpected source")
@@ -31,6 +36,8 @@ for item in (spec["cases"] if args.locked else spec):
     if not re.fullmatch(r"[a-zA-Z0-9_-]+", repo) or not re.fullmatch(r"[a-f0-9]{40}", commit):
         raise ValueError("Unexpected repository or commit")
     cache = ROOT / "build/host/qa-v240" / ("locked" if args.locked else "transfer") / (repo + ".zip")
+    if args.complex:
+        cache = ROOT / "build/host/qa-v250/complex" / (repo + ".zip")
     if cache.is_file():
         with zipfile.ZipFile(cache) as z:
             if z.comment.decode() != commit:
@@ -47,9 +54,10 @@ for item in (spec["cases"] if args.locked else spec):
     source = dict(item, title=repo, author="Adafruit Industries" if org == "adafruit" else "SparkFun Electronics",
                   repository=f"https://github.com/{org}/{repo}")
     source["schematicUrl"] = source["repository"] + "/blob/" + commit + "/" + urllib.parse.quote(file)
-    data = convert(raw, source, "see upstream", source["repository"])
+    data = convert(raw, source, "see upstream", source["repository"], flat_pages=args.complex)
     cases.append({"netlist": data, "protect": item["protect"], "name": file})
-command = ["node", "scripts/verify-locked.cjs" if args.locked else "scripts/verify-external.cjs"] + (["--save"] if args.save else [])
+runner = "verify-locked" if args.locked else "verify-complex" if args.complex else "verify-external"
+command = ["node", "scripts/" + runner + ".cjs"] + (["--save"] if args.save else [])
 if args.compare:
     command.append("--compare")
 raise SystemExit(subprocess.run(command, cwd=ROOT, input=json.dumps(cases).encode()).returncode)
