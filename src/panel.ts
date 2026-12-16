@@ -1,9 +1,12 @@
+import { lessonWidget, openGuide } from './guide-widget';
 import { CircuitIndex } from './circuit';
+import { pathWidget } from './path-widget';
 import type { Component, Net } from './circuit';
 import { PriceBook } from './pricing';
 import { componentCard, MODE_KEY, netCard, netTitle, product, readMode, readings, READER_FRAME_ID, REQUEST_TOPIC, VIEW_TOPIC } from './reader';
 import type { Request, View } from './reader';
 import { questionWidget } from './question-widget';
+import { installNativeSetup } from './native-setup';
 import { makeAnalysisContext } from './analysis';
 import { calculationWidget } from './calculation-widget';
 import { assemblyWidget, designWarning } from './assembly-widget';
@@ -17,7 +20,7 @@ import { BoardPlan } from './board-plan';
 import { openBoard } from './board-widget';
 
 const selection = document.querySelector<HTMLElement>('#selection')!;
-const reviewPanel = questionWidget(document.querySelector<HTMLElement>('#ask')!);
+const reviewPanel = questionWidget(document.querySelector<HTMLElement>('#ask')!,undefined,installNativeSetup);
 const modeButtons = [...document.querySelectorAll<HTMLButtonElement>('button[data-mode]')];
 const notice = document.querySelector<HTMLElement>('#notice')!;
 const form = document.querySelector<HTMLFormElement>('#quote-form')!;
@@ -52,7 +55,16 @@ document.querySelector<HTMLButtonElement>('#board-open')!.onclick=()=>{
   notice.hidden=false;notice.textContent='正在核对当前原理图的功能和料号…';
   send({action:'plan-scan'});
 };
+function requestGuide(key?:string){
+  send({action:'guide',key});
+}
+document.querySelector<HTMLButtonElement>('#guide-open')!.onclick=()=>requestGuide();
 function render(view: View): void {
+  if(view.guideData){
+    const {components,nets,key}=view.guideData;
+    openGuide(new CircuitIndex(components,nets),view.mode,key);
+    return;
+  }
   const input=view.planning;
   if(input)openBoard({...input,catalog:[...catalogSnapshot.rows,...input.catalog]},{
     lookup:catalog.lookup,
@@ -114,6 +126,12 @@ function render(view: View): void {
     section.dataset.mode = reading.mode;
     section.append(element('h2', reading.title), element('p', card[reading.mode]));
     article.append(section);
+  }
+  if(card.lesson)article.append(lessonWidget(card.lesson,requestGuide));
+  if (card.kind==='component' && view.impact) {
+    const detail=pathWidget(view.impact);
+    detail.open=oldDetails.has(detail.id);
+    article.append(detail);
   }
   const sources = reviewPanel.mount(article, JSON.stringify([view.mode, view.analysis?.selected, card.title]),card);
   const marketKey=JSON.stringify([card.identity, card.handbook,card.title]);
@@ -260,6 +278,7 @@ async function preview(): Promise<void> {
     }
   }
   send = request => {
+    if(request.action==='guide'){openGuide(index,view.mode,request.key);return;}
     if (request.action === 'plan-scan') {
       const plan=new BoardPlan(index);
       for(const f of plan.features)f.intent=readIntent(previewIntents.get(f.plan.signature));

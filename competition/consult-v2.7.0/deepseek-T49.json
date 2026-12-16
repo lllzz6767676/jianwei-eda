@@ -1,0 +1,55 @@
+{
+  "protocol": "f8c3ad2697fa28b5c40caed7bf0cebe53776157c41cd30a81eba33b8a242804f",
+  "signature": "d55a9baec82b362247589c3db375fe8b5ad3fb6e17068ce1e7a74508b7b5515d",
+  "model": "deepseek-ai/DeepSeek-V4-Pro",
+  "options": {
+    "model": "deepseek-ai/DeepSeek-V4-Pro",
+    "stream": true,
+    "max_tokens": 8192,
+    "enable_thinking": true,
+    "response_format": {
+      "type": "json_object"
+    },
+    "thinking_budget": 32768,
+    "reasoning_effort": "max",
+    "stream_options": {
+      "include_usage": true
+    }
+  },
+  "reportedModel": "deepseek-ai/DeepSeek-V4-Pro",
+  "finish": "stop",
+  "answerSha256": "f06ff8b4d73f1e740d3a87e9f27217588f10da041ddfb68581aa4f0b3128272c",
+  "durationMs": 53161,
+  "thinking": true,
+  "usage": {
+    "prompt_tokens": 1250,
+    "completion_tokens": 2429,
+    "total_tokens": 3679,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2233
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1250
+  },
+  "items": [
+    {
+      "id": "T49",
+      "capability": "主控微控制器",
+      "beginner": "该“主控微控制器”负责运行程序并通过 IO、RXD/TXD、SPI/I2C 等控制板上外设。缺装时 EN、3V3、GND 及信号脚无有效驱动，无法启动或通信，整板功能失效。",
+      "engineer": "作为“主控微控制器”，RXD/TXD 用于串口数据，IO34、IO35、IO32 等可提供 ADC/GPIO 采集与输出，SPI 脚可扩展外设。需核实固件配置、3V3 供电与 EN 复位时序、IO0 启动电平及外设电平和引脚复用，否则可能启动异常或信号冲突。",
+      "pins": [
+        {
+          "pin": "34",
+          "net": "N1"
+        },
+        {
+          "pin": "35",
+          "net": "N2"
+        }
+      ]
+    }
+  ]
+}

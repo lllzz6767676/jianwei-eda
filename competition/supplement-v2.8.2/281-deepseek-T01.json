@@ -1,0 +1,199 @@
+{
+  "model": "deepseek-ai/DeepSeek-V4-Pro",
+  "reportedModel": "deepseek-ai/DeepSeek-V4-Pro",
+  "protocol": "f19bd6625a534b98e16581705c14c4f1d4c220f2e0f814da4b3c02d29b52592b",
+  "signature": "0d9bab957e7cc4a1d06e0b8ba647799fca217d53eebb5df4408e584249d4a2c4",
+  "options": {
+    "model": "deepseek-ai/DeepSeek-V4-Pro",
+    "stream": true,
+    "max_tokens": 8192,
+    "enable_thinking": true,
+    "response_format": {
+      "type": "json_object"
+    },
+    "thinking_budget": 32768,
+    "reasoning_effort": "max",
+    "stream_options": {
+      "include_usage": true
+    }
+  },
+  "thinking": true,
+  "finish": "stop",
+  "answerSha256": "361380529dbc9b6e750b317b73a3377ddc744d48f91c1a36ea24ff3835cd49a9",
+  "items": [
+    {
+      "id": "T01",
+      "capability": "主控微控制器",
+      "beginner": "作为主控微控制器，ESP32-S2 采集按键、触摸和光线输入并驱动 TFT 显示、灯效和扬声器；缺装时这些外设失去控制，USB 调试下载也无法工作。",
+      "engineer": "该主控微控制器经 TFT_LITE、MOSI、SCK 控制显示，SCL/SDA 接外部 I2C，D+/D− 为 USB 数据；需核实 3.3V、EN 复位、BOOT 下拉及 IO 复用配置，并需外接天线匹配才能评估 Wi-Fi。",
+      "pins": [
+        {
+          "pin": "24",
+          "net": "N24"
+        },
+        {
+          "pin": "29",
+          "net": "N27"
+        }
+      ]
+    },
+    {
+      "id": "T02",
+      "capability": "无线射频通信",
+      "beginner": "作为无线射频通信模块，RFM69H 通过 SPI 与主控交换数据，经 ANT 收发无线信号；缺装会失去射频链路，遥控或遥测通信中断。",
+      "engineer": "该无线射频通信模块由 NSS、SCK、MOSI、MISO 构成 SPI，DIO0-DIO5 用于中断和模式，ANT 为射频端口；需核实天线阻抗匹配、工作频率、SPI 时序及 3.3V 供电后射频链路才可靠。",
+      "pins": [
+        {
+          "pin": "9",
+          "net": "N4"
+        },
+        {
+          "pin": "5",
+          "net": "N5"
+        }
+      ]
+    },
+    {
+      "id": "T03",
+      "capability": "USB 转串口桥接",
+      "beginner": "作为 USB 转串口桥接，CP2102N 将 USB D+/D− 转换为 TTL UART；缺装后主机不能通过 USB 枚举、下载程序或输出调试串口。",
+      "engineer": "该 USB 转串口桥接通过 D+/D− 连接主机，RXD/TXD 交叉接主控 UART，RTS/DTR 接双 MOS 管控制网络；需核实 VIO、VBUS 检测分压及 RTS/DTR 对应的复位/BOOT 连接后调试链路才可靠。",
+      "pins": [
+        {
+          "pin": "3",
+          "net": "N1"
+        },
+        {
+          "pin": "4",
+          "net": "N2"
+        }
+      ]
+    },
+    {
+      "id": "T04",
+      "capability": "光照检测",
+      "beginner": "该光照检测传感器 TSL2561 经 I2C 输出环境光强数据；缺装后无法获得照度，自动背光或亮度调节功能失效。",
+      "engineer": "该光照检测传感器以 SCL/SDA 走 I2C，ADDR 由跳线选择器件地址；需核实 I2C 上拉、VDD 3.3V 去耦及积分/增益配置，否则照度换算不准。",
+      "pins": [
+        {
+          "pin": "CLK",
+          "net": "N1"
+        },
+        {
+          "pin": "DATA",
+          "net": "N2"
+        }
+      ]
+    },
+    {
+      "id": "T05",
+      "capability": "扩展板接口",
+      "beginner": "该扩展板接口对外提供 Arduino R3 兼容的 SPI、I2C、UART、模拟与电源引脚，便于接入扩展板；缺装后外接扩展板无法获得总线和供电。",
+      "engineer": "该扩展板接口引出 MISO/MOSI/SCK 供 SPI，D10-D13 和 D3/D4 关联 SPI_CS、中断与 SD 片选，A4/A5 接 I2C；需核实 5V/3V3 电平、SJ1-SJ4 跳线及扩展板电流后功能才成立。",
+      "pins": [
+        {
+          "pin": "MISO",
+          "net": "N1"
+        },
+        {
+          "pin": "MOSI",
+          "net": "N2"
+        }
+      ]
+    },
+    {
+      "id": "T06",
+      "capability": "实时时钟",
+      "beginner": "DS3231 作为实时时钟经 I2C 提供日历时间，并由 VBAT 掉电保持；缺装后系统失去精确时钟和定时中断/唤醒能力。",
+      "engineer": "该实时时钟以 SDA/SCL 接 I2C，VBAT 接电池保持走时，32KHZ 与 SQW/INT 可输出时钟和中断；需核实 I2C 上拉、电池电压、温度补偿配置和 VCC 供电后计时与报警才可靠。",
+      "pins": [
+        {
+          "pin": "15",
+          "net": "N1"
+        },
+        {
+          "pin": "16",
+          "net": "N2"
+        }
+      ]
+    },
+    {
+      "id": "T07",
+      "capability": "加速度与运动检测",
+      "beginner": "LSM9DS0 作为加速度与运动检测传感器集成加速度计、陀螺仪和磁力计，可经 I2C/SPI 输出姿态和航向数据；缺装后无法感测运动和方位。",
+      "engineer": "该加速度与运动检测器件通过 SCL/SPC、SDA 接入 I2C/SPI，CS_G/CS_XM 与 SDO_G/SDO_XM 确定总线模式和地址；需核实 I2C 上拉、模式配置、C1/SET 电容和中断连接后数据才有效。",
+      "pins": [
+        {
+          "pin": "21",
+          "net": "N6"
+        },
+        {
+          "pin": "24",
+          "net": "N9"
+        }
+      ]
+    },
+    {
+      "id": "T08",
+      "capability": "磁场检测",
+      "beginner": "LIS2MDL 作为磁场检测传感器经 I2C/SPI 输出三轴磁场强度，用于方位或磁开关检测；缺装后电子罗盘和磁性触发功能失效。",
+      "engineer": "该磁场检测传感器以 SCL/SDA 走 I2C，CS 选择 I2C/SPI，INT/DRDY/SDO 用于中断和地址设定；需核实 I2C 上拉、VDD 去耦、INT 配置及工作模式后磁数据才准确。",
+      "pins": [
+        {
+          "pin": "1",
+          "net": "N1"
+        },
+        {
+          "pin": "4",
+          "net": "N3"
+        }
+      ]
+    },
+    {
+      "id": "T09",
+      "capability": "主控微控制器",
+      "beginner": "作为主控微控制器，ESP32-S2 连接 SPI 屏、WS2812、I2C 和 USB 等外设，实现显示和交互；缺装时整板失去主控，所有外设无法工作。",
+      "engineer": "该主控微控制器以 MOSI、SCK、TFT_DC、TFT_RST 驱动 SPI 显示屏，D+/D− 用于 USB，SCL/SDA 接 I2C，IO33/IO34 控制 NEOPIXEL 供电；需核实 3.3V、EN、BOOT、IO 复用和 USB 配置后各外设才能工作。",
+      "pins": [
+        {
+          "pin": "31",
+          "net": "N24"
+        },
+        {
+          "pin": "32",
+          "net": "N25"
+        }
+      ]
+    },
+    {
+      "id": "T10",
+      "capability": "热电偶测温",
+      "beginner": "MCP9601 作为热电偶测温转换器采集热电势并经 I2C 输出温度值；缺装后热电偶信号无法数字化，温度监测失效。",
+      "engineer": "该热电偶测温转换器以 VIN+/VIN− 采集热电势，SCL/SDA 输出温度，ALRT1-4 提供报警，ADDR 设置地址；需核实热电偶类型、冷端补偿、滤波和 VSENSE/VDD 供电后温度值才准确。",
+      "pins": [
+        {
+          "pin": "P$2",
+          "net": "N10"
+        },
+        {
+          "pin": "P$4",
+          "net": "N11"
+        }
+      ]
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 5615,
+    "completion_tokens": 15443,
+    "total_tokens": 21058,
+    "completion_tokens_details": {
+      "reasoning_tokens": 13843
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 5376
+    },
+    "prompt_cache_hit_tokens": 5376,
+    "prompt_cache_miss_tokens": 239
+  },
+  "durationMs": 254959
+}

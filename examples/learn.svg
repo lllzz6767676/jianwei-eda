@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="690" viewBox="0 0 980 690" font-family="Microsoft YaHei,sans-serif" font-size="17" fill="#203946">
+  <rect width="980" height="690" fill="#fff"/>
+  <g fill="#f4f9f8" stroke="#d1e2df" stroke-width="1.5">
+    <rect x="10" y="12" width="466" height="308" rx="14"/>
+    <rect x="490" y="12" width="480" height="308" rx="14"/>
+    <rect x="10" y="336" width="466" height="302" rx="14"/>
+    <rect x="490" y="336" width="480" height="302" rx="14"/>
+  </g>
+  <g font-size="21" font-weight="700" fill="#08685f">
+    <text x="30" y="48">01　电源怎样知道输出够不够？</text>
+    <text x="513" y="48">02　两根线怎样传递温度？</text>
+    <text x="30" y="372">03　复位和指示灯怎样工作？</text>
+    <text x="513" y="372">04　读数为什么会慢一点？</text>
+  </g>
+  <g fill="none" stroke="#30798a" stroke-width="2.6" stroke-linejoin="round">
+    <path data-net="12V" d="M87 122H166"/>
+    <path data-net="+5V" d="M284 122H330V142 M330 122V94H411"/>
+    <path data-net="FB" d="M284 184H330V210 M330 184V176"/>
+    <path data-net="GND" d="M87 182H113V270H330V244 M222 216V270 M222 270V284 M206 284H238 M211 290H233 M217 296H227"/>
+    <path data-net="+5V" d="M577 134V96H899V134 M689 96V119 M769 96V119"/>
+    <path data-net="SDA" d="M637 183H841 M689 155V183"/>
+    <path data-net="SCL" d="M637 225H841 M769 155V225"/>
+    <path data-net="GND" d="M577 257V284H899V257 M734 284V294 M720 294H748 M724 300H744 M730 306H738"/>
+    <path data-net="+5V" d="M146 427V408H207"/>
+    <path data-net="RESET" d="M146 463V514 M146 488H237"/>
+    <path data-net="RUN" d="M237 450H284"/>
+    <path data-net="LED_A" d="M328 450H401V494"/>
+    <path data-net="GND" d="M146 554V588H401V528 M273 588V600 M258 600H288 M263 606H283 M268 612H278"/>
+    <path data-net="SENSE" d="M598 465H667"/>
+    <path data-net="AIN" d="M711 465H862 M774 465V520"/>
+    <path data-net="GND" d="M598 526H632V585H774V532 M691 585V598 M676 598H706 M681 604H701 M686 610H696"/>
+  </g>
+  <g fill="#30798a">
+    <circle cx="330" cy="122" r="4"/><circle cx="330" cy="184" r="4"/><circle cx="222" cy="270" r="4"/>
+    <circle cx="689" cy="96" r="4"/><circle cx="769" cy="96" r="4"/><circle cx="689" cy="183" r="4"/><circle cx="769" cy="225" r="4"/>
+    <circle cx="146" cy="488" r="4"/><circle cx="774" cy="465" r="4"/>
+    <text x="102" y="109">12V</text><text x="344" y="85">+5V</text><text x="255" y="294">GND</text>
+    <text x="592" y="86">+5V</text><text x="758" y="303">GND</text>
+    <text x="162" y="402">+5V</text><text x="302" y="610">GND</text>
+    <text x="607" y="451">SENSE</text><text x="738" y="451">AIN</text><text x="718" y="610">GND</text>
+    <text x="167" y="516">RESET</text><text x="246" y="448" font-size="13">RUN</text>
+  </g>
+  <g stroke="#203946" stroke-width="2.5" fill="#fff">
+    <g data-component="R2"><rect x="322" y="142" width="16" height="34" rx="2"/><text x="349" y="166" fill="#203946" stroke="none">R2　100k</text></g>
+    <g data-component="R3"><rect x="322" y="210" width="16" height="34" rx="2"/><text x="349" y="234" fill="#203946" stroke="none">R3　18.7k</text></g>
+    <g data-component="U1"><rect x="166" y="95" width="118" height="121" rx="6"/>
+      <g fill="#203946" stroke="none"><text x="178" y="86" font-weight="700">U1　降压</text><text x="176" y="128">IN</text><text x="236" y="128">OUT</text><text x="251" y="190">FB</text><text x="183" y="203">AGND</text></g>
+    </g>
+    <g data-component="J1"><rect x="35" y="95" width="52" height="118" rx="6"/>
+      <g fill="#203946" stroke="none"><text x="46" y="86">J1</text><text x="54" y="128">+</text><text x="54" y="188">−</text></g>
+    </g>
+    <g data-component="U2"><rect x="516" y="134" width="121" height="123" rx="6"/>
+      <g fill="#203946" stroke="none"><text x="531" y="162" font-weight="700">U2　主控</text><text x="588" y="191">SDA</text><text x="588" y="231">SCL</text></g>
+    </g>
+    <g data-component="U3"><rect x="841" y="134" width="113" height="123" rx="6"/>
+      <g fill="#203946" stroke="none"><text x="853" y="162" font-weight="700">U3　测温</text><text x="854" y="191">SDA</text><text x="854" y="231">SCL</text></g>
+    </g>
+    <g data-component="R4"><rect x="681" y="119" width="16" height="36" rx="2"/><text x="649" y="129" fill="#203946" stroke="none">R4</text><text x="643" y="154" fill="#203946" stroke="none">4.7k</text></g>
+    <g data-component="R5"><rect x="761" y="119" width="16" height="36" rx="2"/><text x="788" y="129" fill="#203946" stroke="none">R5</text><text x="788" y="154" fill="#203946" stroke="none">4.7k</text></g>
+    <g data-component="R6"><rect x="138" y="427" width="16" height="36" rx="2"/><text x="40" y="452" fill="#203946" stroke="none">R6　10k</text></g>
+    <g data-component="SW1"><circle cx="146" cy="514" r="4"/><circle cx="146" cy="554" r="4"/><path d="M146 550L125 516 M109 534H133"/><text x="49" y="541" fill="#203946" stroke="none">SW1</text></g>
+    <g data-component="R1"><rect x="284" y="442" width="44" height="16" rx="2"/><text x="281" y="422" fill="#203946" stroke="none">R1　1k</text></g>
+    <g data-component="D1"><path d="M387 494H415L401 523Z M386 523H416 M401 523V528 M417 486L430 475H422 M430 475V483 M426 497L439 486H431 M439 486V494" fill="none"/><text x="346" y="515" fill="#203946" stroke="none">D1</text></g>
+    <g data-component="J2"><rect x="522" y="436" width="76" height="120" rx="6"/><g fill="#203946" stroke="none"><text x="541" y="425">J2</text><text x="544" y="471">SIG</text><text x="540" y="532">GND</text></g></g>
+    <g data-component="R7"><rect x="667" y="457" width="44" height="16" rx="2"/><text x="650" y="426" fill="#203946" stroke="none">R7　10k</text></g>
+    <g data-component="C1"><path d="M755 520H793 M755 532H793"/><text x="808" y="533" fill="#203946" stroke="none">C1　10nF</text></g>
+  </g>
+  <g data-component="U2" font-weight="600" fill="#08685f">
+    <text x="204" y="550">U2.RESET</text><text x="188" y="432" font-size="15">U2.GPIO1</text>
+    <path d="M237 488V530 M237 450V436" stroke="#08685f" stroke-width="2"/>
+    <text x="864" y="471">U2.ADC0</text>
+  </g>
+  <text x="23" y="671" font-size="16" fill="#516971">教学简图　·　同名网络相连　·　U2 的引脚分区画出　·　仅显示讲解所需支路，省略其余外围与保护电路</text>
+</svg>

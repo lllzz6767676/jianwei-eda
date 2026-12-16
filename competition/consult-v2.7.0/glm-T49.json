@@ -1,0 +1,55 @@
+{
+  "protocol": "f8c3ad2697fa28b5c40caed7bf0cebe53776157c41cd30a81eba33b8a242804f",
+  "signature": "d55a9baec82b362247589c3db375fe8b5ad3fb6e17068ce1e7a74508b7b5515d",
+  "model": "zai-org/GLM-5.3",
+  "options": {
+    "model": "zai-org/GLM-5.3",
+    "stream": true,
+    "max_tokens": 8192,
+    "enable_thinking": true,
+    "response_format": {
+      "type": "json_object"
+    },
+    "thinking_budget": 32768,
+    "reasoning_effort": "max",
+    "stream_options": {
+      "include_usage": true
+    }
+  },
+  "reportedModel": "zai-org/GLM-5.3",
+  "finish": "stop",
+  "answerSha256": "a0be562de332e8c9c0ff67a4c49e65e0fb87d6ee02a11a3adb6474c12e30a40f",
+  "durationMs": 15254,
+  "thinking": true,
+  "usage": {
+    "prompt_tokens": 1145,
+    "completion_tokens": 1135,
+    "total_tokens": 2280,
+    "completion_tokens_details": {
+      "reasoning_tokens": 957
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1145
+  },
+  "items": [
+    {
+      "id": "T49",
+      "capability": "主控微控制器",
+      "beginner": "U2是ESP32主控微控制器模块，负责运行程序、控制J2/J4上的各接口引脚，并与U4进行串口通信。缺装后整板失去处理核心，所有接口无信号输出，设备完全无法工作。",
+      "engineer": "U2为主控微控制器，34脚RXD/35脚TXD连接U4构成UART通信，3脚EN由J4.1引出控制使能，众多IO及模拟脚引至J2/J4扩展口。需核实3V3与GND实际供电、EN上拉及启动模式电平，连线存在不代表模块已正常工作。",
+      "pins": [
+        {
+          "pin": "34",
+          "net": "N1"
+        },
+        {
+          "pin": "35",
+          "net": "N2"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,201 @@
+{
+  "seal": "73e61cfd1c69a5db231cec9679ba2a22bdb7f76176599fd2af61e2479559ddf1",
+  "model": "Qwen/Qwen3.8-27B",
+  "reportedModel": "Qwen/Qwen3.8-27B",
+  "signature": "f4db9d6f3b96e3829187c841750d36508e8f38b68800e1599f1db33e0cdfbeea",
+  "answerSha256": "d554104adc48b69dbf531f8c33c35f6dc5c32a333752957bcd532bf96864f453",
+  "options": {
+    "model": "Qwen/Qwen3.8-27B",
+    "stream": true,
+    "max_tokens": 8192,
+    "enable_thinking": true,
+    "response_format": {
+      "type": "json_object"
+    },
+    "thinking_budget": 32768,
+    "stream_options": {
+      "include_usage": true
+    }
+  },
+  "finish": "stop",
+  "thinking": true,
+  "usage": {
+    "prompt_tokens": 4905,
+    "completion_tokens": 18837,
+    "total_tokens": 23742,
+    "completion_tokens_details": {
+      "reasoning_tokens": 17131
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 4905
+  },
+  "durationMs": 875778,
+  "transportErrors": [
+    "interrupted initial stream"
+  ],
+  "items": [
+    {
+      "id": "T01",
+      "capability": "音频编解码",
+      "beginner": "VS1053B 是音频编解码组件，可处理麦克风输入和喇叭输出，缺装后音频播放与录音功能会失效。",
+      "engineer": "依据模拟音频、串行控制和数据网络，判断其承担音频编解码；主机请求脚说明需要主控轮询，需核实采样率、接口模式与模拟通道使能。",
+      "pins": [
+        {
+          "pin": "25",
+          "net": "N25"
+        },
+        {
+          "pin": "12",
+          "net": "N12"
+        }
+      ]
+    },
+    {
+      "id": "T02",
+      "capability": "主控微控制器",
+      "beginner": "ATSAMD21E 是主控微控制器，负责运行程序并管理 USB 与外设，缺装后系统启动和控制功能无法正常完成。",
+      "engineer": "依据 USB 数据、复位、调试和串行外设网络，判断其作主控微控制器；网表不能证明已烧录固件或 USB 枚举稳定，需核实晶振缺失与电源纹波。",
+      "pins": [
+        {
+          "pin": "23",
+          "net": "N6"
+        },
+        {
+          "pin": "24",
+          "net": "N7"
+        }
+      ]
+    },
+    {
+      "id": "T03",
+      "capability": "加速度与运动检测",
+      "beginner": "LSM6DS3 是加速度与运动检测芯片，可感知振动和姿态变化，缺装后运动感知相关功能不可用。",
+      "engineer": "依据 I2C 数据、时钟和中断网络，判断其用于加速度与运动检测；它通常输出加速度和角速度数据，需核实量程、采样率及中断配置。",
+      "pins": [
+        {
+          "pin": "14",
+          "net": "N6"
+        },
+        {
+          "pin": "4",
+          "net": "N2"
+        }
+      ]
+    },
+    {
+      "id": "T04",
+      "capability": "主控微控制器",
+      "beginner": "CH32V203 是主控微控制器，用于执行控制逻辑并驱动串口、USB 和 GPIO，缺装后整机控制失效。",
+      "engineer": "依据 USB、串口、SPI、调试和模拟输入网络，判断其为主控微控制器；网表不能证明程序状态，需核实启动引脚、电源与时钟配置。",
+      "pins": [
+        {
+          "pin": "13",
+          "net": "N13"
+        },
+        {
+          "pin": "14",
+          "net": "N14"
+        }
+      ]
+    },
+    {
+      "id": "T05",
+      "capability": "屏幕显示",
+      "beginner": "该模块是屏幕显示器件，用于输出图形或文字，缺装后用户无法看到界面信息和状态提示。",
+      "engineer": "依据 I2C 数据、时钟、复位和数据命令选择网络，判断其为屏幕显示；需核实对比度电阻、公共端电压以及刷新时序。",
+      "pins": [
+        {
+          "pin": "14",
+          "net": "N5"
+        },
+        {
+          "pin": "13",
+          "net": "N4"
+        }
+      ]
+    },
+    {
+      "id": "T06",
+      "capability": "接近与手势检测",
+      "beginner": "SI1145 是接近与手势检测传感器，可感知物体靠近并配合光照感知，缺装后相关检测功能缺失。",
+      "engineer": "仅见 I2C 数据与时钟网络，判断其作接近与手势检测配置通信；需核实 LED 驱动、距离量程、增益积分时间与 UV 通道是否启用。",
+      "pins": [
+        {
+          "pin": "1",
+          "net": "N1"
+        },
+        {
+          "pin": "2",
+          "net": "N2"
+        }
+      ]
+    },
+    {
+      "id": "T07",
+      "capability": "USB 转串口桥接",
+      "beginner": "CH343P 是 USB 转串口桥接芯片，把 USB 信号转为串口信号，缺装后主机与设备间串口通信中断。",
+      "engineer": "依据 USB 差分线、串口收发和控制信号网络，判断其为 USB 转串口桥接；需核实自动 RTS/DTR 复位、VBUS 保护和波特率配置。",
+      "pins": [
+        {
+          "pin": "7",
+          "net": "N3"
+        },
+        {
+          "pin": "8",
+          "net": "N4"
+        }
+      ]
+    },
+    {
+      "id": "T08",
+      "capability": "LED 亮度驱动",
+      "beginner": "IS31FL3731 是 LED 亮度驱动芯片，用于点亮矩阵式灯点并控制明暗，缺装后 LED 显示点阵无法正常工作。",
+      "engineer": "依据 I2C 地址、控制和矩阵行输出网络，判断其作 LED 亮度驱动；需核实地址电阻、外部电流采样电阻与电源去耦。",
+      "pins": [
+        {
+          "pin": "19",
+          "net": "N2"
+        },
+        {
+          "pin": "20",
+          "net": "N3"
+        }
+      ]
+    },
+    {
+      "id": "T09",
+      "capability": "接口转接与引脚引出",
+      "beginner": "该接口是接口转接与引脚引出器件，用于引出数字、模拟和电源引脚，缺装后调试与外设连接不便。",
+      "engineer": "依据数字、模拟、电源和复位网络，判断其为接口转接与引脚引出；它主要做引脚转接，需核实信号方向、电平兼容与对端电源轨。",
+      "pins": [
+        {
+          "pin": "D0",
+          "net": "N11"
+        },
+        {
+          "pin": "D1",
+          "net": "N12"
+        }
+      ]
+    },
+    {
+      "id": "T10",
+      "capability": "主控微控制器",
+      "beginner": "RP2040 是主控微控制器，运行固件并管理 USB、GPIO 和模拟输入，缺装后设备无法启动和控制。",
+      "engineer": "依据 USB 差分、运行调试、晶振和 GPIO 网络，判断其为主控微控制器；网表不完整，需核实 QSPI、电源轨与固件是否已烧录。",
+      "pins": [
+        {
+          "pin": "46",
+          "net": "N39"
+        },
+        {
+          "pin": "47",
+          "net": "N40"
+        }
+      ]
+    }
+  ]
+}

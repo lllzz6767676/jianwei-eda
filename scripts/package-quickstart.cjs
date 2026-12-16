@@ -9,8 +9,8 @@ async function main() {
   const installer = await fs.readFile(path.join(root, 'windows/setup.ps1'), 'utf8');
   const version = installer.match(/^\$kitId = '(\d+\.\d+\.\d+)'/m)?.[1];
   if (!version) throw Error('启动器缺少工具包版本');
-  const files = ['package.json','package-lock.json','extension.json','LICENSE',
-    'model/providers.cjs','model/deepseek.cjs','model/available.cjs','model/bridge.cjs','model/handbooks.cjs','model/cases.json','model/cloud-models.json',
+  const files = ['package.json','package-lock.json','extension.json','LICENSE','THIRD-PARTY-NOTICES.txt',
+    'model/providers.cjs','model/deepseek.cjs','model/deepseek-http.cjs','model/analysis-run.cjs','model/available.cjs','model/bridge.cjs','model/handbooks.cjs','model/cases.json','model/cloud-models.json',
     'scripts/model.cjs','scripts/quickstart.cjs','scripts/quickstart-viewer.cjs','scripts/quickstart-pages.cjs','scripts/quickstart.html',
     'build/dist/v'+manifest.version+'/jianwei-assembly-demo.html','build/dist/schematic-reader_v'+manifest.version+'.eext'];
   // Follow only the three entry points actually used by the installed kit.

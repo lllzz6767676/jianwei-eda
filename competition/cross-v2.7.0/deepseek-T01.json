@@ -1,0 +1,200 @@
+{
+  "seal": "73e61cfd1c69a5db231cec9679ba2a22bdb7f76176599fd2af61e2479559ddf1",
+  "model": "deepseek-ai/DeepSeek-V4-Pro",
+  "reportedModel": "deepseek-ai/DeepSeek-V4-Pro",
+  "signature": "f4db9d6f3b96e3829187c841750d36508e8f38b68800e1599f1db33e0cdfbeea",
+  "answerSha256": "ee57d5c6d5d7880376c03b57d9b5bfb88b3486c31b87f7d30e477a7205f367cc",
+  "options": {
+    "model": "deepseek-ai/DeepSeek-V4-Pro",
+    "stream": true,
+    "max_tokens": 8192,
+    "enable_thinking": true,
+    "response_format": {
+      "type": "json_object"
+    },
+    "thinking_budget": 32768,
+    "reasoning_effort": "max",
+    "stream_options": {
+      "include_usage": true
+    }
+  },
+  "finish": "stop",
+  "thinking": true,
+  "usage": {
+    "prompt_tokens": 4875,
+    "completion_tokens": 12028,
+    "total_tokens": 16903,
+    "completion_tokens_details": {
+      "reasoning_tokens": 10370
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 4875
+  },
+  "durationMs": 229238,
+  "transportErrors": [],
+  "items": [
+    {
+      "id": "T01",
+      "capability": "音频编解码",
+      "beginner": "该器件用于音频编解码，可播放和录制 MP3、AAC、FLAC、OGG、MIDI 等常见格式。缺装后系统失去音乐播放、录音或提示音功能，相关媒体功能无法使用。",
+      "engineer": "音频编解码功能依托 SPI 控制脚 XCS/SI/SO/SCLK、数据请求 DREQ、I2S 或模拟输出 LEFT/RIGHT，以及 MIC_P/MIC_N 录音输入。需核实 MCU 是否加载驱动、XDCS/BSYNC 时序、1.8V/3.3V 供电和晶振，否则不能输出音频。",
+      "pins": [
+        {
+          "pin": "23",
+          "net": "N21"
+        },
+        {
+          "pin": "29",
+          "net": "N22"
+        }
+      ]
+    },
+    {
+      "id": "T02",
+      "capability": "主控微控制器",
+      "beginner": "该芯片作为主控微控制器，负责运行程序并控制 I2C、SPI、USB、ADC 和 GPIO 外设。缺装后整板没有处理核心，通信与人机交互无法运行。",
+      "engineer": "主控微控制器的信号包括 SWCLK/SWDIO 调试口、USB D-/D+、PA01/PA02 等 GPIO/模拟脚，以及通过其他引脚复用的 I2C/SPI。需确认时钟、复位、VDDCORE/VDDA 去耦和已烧录固件，否则外设不会工作。",
+      "pins": [
+        {
+          "pin": "31",
+          "net": "N9"
+        },
+        {
+          "pin": "32",
+          "net": "N10"
+        }
+      ]
+    },
+    {
+      "id": "T03",
+      "capability": "加速度与运动检测",
+      "beginner": "该器件用于加速度与运动检测，输出三轴加速度和三轴角速度，可用于姿态、振动或动作识别。缺装后系统失去运动感知和姿态反馈能力。",
+      "engineer": "加速度与运动检测可通过 SCL/SDA 使用 I2C，或通过 CS/SDO/SDX/SCX 使用 SPI 读取加速度和角速度数据，并由 INT1/INT2 产生中断。需核实接口模式、VDDIO 电平、量程、采样率和中断阈值配置，否则仅有初始电平。",
+      "pins": [
+        {
+          "pin": "13",
+          "net": "N5"
+        },
+        {
+          "pin": "14",
+          "net": "N6"
+        }
+      ]
+    },
+    {
+      "id": "T04",
+      "capability": "主控微控制器",
+      "beginner": "该芯片是主控微控制器，运行固件并管理 USB、UART、SPI、I2C 和 ADC 等外设。缺装后整机没有中央控制，无法启动、通信或采集数据。",
+      "engineer": "主控微控制器的信号包括 SWCLK/SWDIO 调试口、USB D-/D+、UART TX/RX、SPI 的 SCK/MISO/MOSI、I2C 的 SCL/SDA 以及多路 ADC。需核实复位、BOOT0、外部时钟、VDDA 滤波和固件程序，否则外设无法按预期工作。",
+      "pins": [
+        {
+          "pin": "21",
+          "net": "N15"
+        },
+        {
+          "pin": "22",
+          "net": "N16"
+        }
+      ]
+    },
+    {
+      "id": "T05",
+      "capability": "屏幕显示",
+      "beginner": "该模块用于屏幕显示，以串行数据和时钟驱动 OLED 面板，可显示图形与文字。缺装后设备不能提供本地显示界面，影响信息查看与交互。",
+      "engineer": "屏幕显示需由 D0/D1 串行时钟/数据、D/C# 和 RES# 控制扫描，并由 VDD、VCC、VCOMH/IREF 提供面板偏压与亮度基准。需核实控制器型号、初始化参数、12V 是否稳定及连接座方向，否则屏不亮或显示异常。",
+      "pins": [
+        {
+          "pin": "13",
+          "net": "N4"
+        },
+        {
+          "pin": "14",
+          "net": "N5"
+        }
+      ]
+    },
+    {
+      "id": "T06",
+      "capability": "接近与手势检测",
+      "beginner": "该传感器用于接近与手势检测，通过红外光感应物体或手部靠近，并附带输出环境光和紫外线数据。缺装后设备无法判断靠近状态与光照变化。",
+      "engineer": "接近与手势检测依赖 SDA/SCL 读取芯片内部接近、环境光和紫外线通道，板内 LED 由寄存器控制反射红外源。需核实 LED 驱动电流、测量周期、阈值、遮光结构及模块安放，避免红外串扰导致靠近误判。",
+      "pins": [
+        {
+          "pin": "1",
+          "net": "N1"
+        },
+        {
+          "pin": "2",
+          "net": "N2"
+        }
+      ]
+    },
+    {
+      "id": "T07",
+      "capability": "USB 转串口桥接",
+      "beginner": "该芯片用于 USB 转串口桥接，将 USB 主机的数据转换为 UART 的 TXD/RXD 信号。缺装后无法通过 USB 进行串口调试、下载或通信。",
+      "engineer": "USB 转串口桥接由 D+/D- 连接主机，TXD/RXD 连接目标 UART，DTR/RTS 可用于复位或流控。需确认 VIO 电平、波特率、数据格式和驱动握手，且目标串口电平兼容，才能实现稳定双向传输。",
+      "pins": [
+        {
+          "pin": "4",
+          "net": "N1"
+        },
+        {
+          "pin": "5",
+          "net": "N2"
+        }
+      ]
+    },
+    {
+      "id": "T08",
+      "capability": "LED 亮度驱动",
+      "beginner": "该芯片用于 LED 亮度驱动，通过 I2C 控制多路 PWM 恒流输出，使 LED 矩阵实现独立亮度调节。缺装后 LED 矩阵不能点亮或调光。",
+      "engineer": "LED 亮度驱动通过 SDA/SCL 写控制寄存器，再以 CA1–CA9 与 CB1–CB9 矩阵扫描输出 PWM；R_EXT 决定通道电流，ADDR 决定 I2C 地址。需核实 LED 极性、供电、扫描频率和总线时序，否则易出现亮度偏差或闪烁。",
+      "pins": [
+        {
+          "pin": "19",
+          "net": "N2"
+        },
+        {
+          "pin": "20",
+          "net": "N3"
+        }
+      ]
+    },
+    {
+      "id": "T09",
+      "capability": "扩展板接口",
+      "beginner": "该接插件用于扩展板接口，把 Arduino R3 的电源、I2C、模拟、数字和复位信号引出到标准针座。缺装后无法直接安装盾板或扩展模块。",
+      "engineer": "扩展板接口提供 SCL/SDA、A0-A5、D0-D13、IOREF、5V/3V/GND/VIN 等引脚，通过针座与盾板连接。需核实堆叠板电平、电源需求、引脚占用和复位方向，避免与主控资源冲突或电流过载。",
+      "pins": [
+        {
+          "pin": "SCL",
+          "net": "N1"
+        },
+        {
+          "pin": "SDA",
+          "net": "N2"
+        }
+      ]
+    },
+    {
+      "id": "T10",
+      "capability": "主控微控制器",
+      "beginner": "该芯片作为主控微控制器运行固件，管理 GPIO、UART、I2C、SPI、ADC 和 USB 等接口。缺装后整机失去中央控制，无法完成通信和逻辑控制。",
+      "engineer": "主控微控制器通过 SWCLK/SWDIO 调试固件，GPIO0/1 为 UART、GPIO2/3 为 I2C、GPIO8/14/15 为 SPI、GPIO26-29 为 ADC，USB D-/D+ 用于通信或引导。需确认晶振、RUN 复位、DVDD 供电及程序，否则各接口只保持复位状态。",
+      "pins": [
+        {
+          "pin": "24",
+          "net": "N17"
+        },
+        {
+          "pin": "25",
+          "net": "N18"
+        }
+      ]
+    }
+  ]
+}

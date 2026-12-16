@@ -1,0 +1,88 @@
+{
+  "protocol": "f19bd6625a534b98e16581705c14c4f1d4c220f2e0f814da4b3c02d29b52592b",
+  "complete": false,
+  "files": [
+    {
+      "file": "competition/supplement-v2.8.2/281-deepseek-T01.json",
+      "sha256": "002527ee9a3eb6f8df8ded42863565746f122df12b45a34caf71c08cf24dc8c7",
+      "signature": "0d9bab957e7cc4a1d06e0b8ba647799fca217d53eebb5df4408e584249d4a2c4"
+    },
+    {
+      "file": "competition/supplement-v2.8.2/281-glm-T01.json",
+      "sha256": "b5ab0274b947eb2f96abf09c9713caa7e26b9c67931a578d7bbf8b888292806e",
+      "signature": "0d9bab957e7cc4a1d06e0b8ba647799fca217d53eebb5df4408e584249d4a2c4"
+    },
+    {
+      "file": "competition/supplement-v2.8.2/281-deepseek-T11.json",
+      "sha256": "06371df3de3283ba0b43f352fd9b8c99452fa705da77e64238e6469a7c6f6391",
+      "signature": "6c8743fbcd8b3ebc2d9a2d863c22b50f55676c60091c575f1f1a3a52af175b36"
+    },
+    {
+      "file": "competition/supplement-v2.8.2/281-glm-T11.json",
+      "sha256": "82a09905489e19b6111a5b99f6635c4b01977180597cd6e4399140f3dc355bac",
+      "signature": "6c8743fbcd8b3ebc2d9a2d863c22b50f55676c60091c575f1f1a3a52af175b36"
+    },
+    {
+      "file": "competition/supplement-v2.8.2/281-deepseek-T21.json",
+      "sha256": "57d90d6ba67697a6e67565d2b6c9c85dd5e65662c3efaecf04bc759d8dbd9db0",
+      "signature": "dc3e142f74cfc8469e71a029424a94e91e9f5dafb48a88665daccacecb533591"
+    },
+    {
+      "file": "competition/supplement-v2.8.2/281-glm-T21.json",
+      "sha256": null,
+      "signature": "dc3e142f74cfc8469e71a029424a94e91e9f5dafb48a88665daccacecb533591"
+    },
+    {
+      "file": "competition/supplement-v2.8.2/281-deepseek-T31.json",
+      "sha256": null,
+      "signature": "e3c76cabd250fa7bfd5a6ce3510b676f91429838c56e9a173785a05ea8663bc5"
+    },
+    {
+      "file": "competition/supplement-v2.8.2/281-glm-T31.json",
+      "sha256": null,
+      "signature": "e3c76cabd250fa7bfd5a6ce3510b676f91429838c56e9a173785a05ea8663bc5"
+    },
+    {
+      "file": "competition/supplement-v2.8.2/281-deepseek-T41.json",
+      "sha256": null,
+      "signature": "e75a64a9f026e6c6e2f0bcb0d6a9892c888423e2696d009c2818a7d271251582"
+    },
+    {
+      "file": "competition/supplement-v2.8.2/281-glm-T41.json",
+      "sha256": null,
+      "signature": "e75a64a9f026e6c6e2f0bcb0d6a9892c888423e2696d009c2818a7d271251582"
+    }
+  ],
+  "interruptions": [
+    {
+      "file": "competition/supplement-v2.8.2/281-deepseek-T41.json",
+      "issue": "interrupted",
+      "signature": "e75a64a9f026e6c6e2f0bcb0d6a9892c888423e2696d009c2818a7d271251582",
+      "durationMs": 48155
+    },
+    {
+      "file": "competition/supplement-v2.8.2/281-glm-T21.json",
+      "issue": "interrupted",
+      "signature": "dc3e142f74cfc8469e71a029424a94e91e9f5dafb48a88665daccacecb533591",
+      "durationMs": 147173
+    },
+    {
+      "file": "competition/supplement-v2.8.2/281-glm-T31.json",
+      "issue": "interrupted",
+      "signature": "e3c76cabd250fa7bfd5a6ce3510b676f91429838c56e9a173785a05ea8663bc5",
+      "durationMs": 69179
+    },
+    {
+      "file": "competition/supplement-v2.8.2/281-deepseek-T31.json",
+      "issue": "interrupted",
+      "signature": "e3c76cabd250fa7bfd5a6ce3510b676f91429838c56e9a173785a05ea8663bc5",
+      "durationMs": 111172
+    },
+    {
+      "file": "competition/supplement-v2.8.2/281-glm-T21.json",
+      "issue": "HTTP 402",
+      "signature": "dc3e142f74cfc8469e71a029424a94e91e9f5dafb48a88665daccacecb533591",
+      "durationMs": 203
+    }
+  ]
+}

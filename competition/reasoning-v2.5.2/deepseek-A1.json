@@ -1,0 +1,270 @@
+{
+  "model": "deepseek-ai/DeepSeek-V4-Pro",
+  "options": {
+    "model": "deepseek-ai/DeepSeek-V4-Pro",
+    "stream": true,
+    "max_tokens": 8192,
+    "enable_thinking": true,
+    "response_format": {
+      "type": "json_object"
+    },
+    "thinking_budget": 32768,
+    "reasoning_effort": "max",
+    "stream_options": {
+      "include_usage": true
+    }
+  },
+  "promptSha256": "a33fc4d82c6402513d981d9c71cf6e6c655e8354b4a6248f96a5ef64f7761710",
+  "answerSha256": "9f2bd08ba69f21355f84fc70999cce07aaf9e4514aac61853cb5d538c2b15ebc",
+  "reportedModel": "deepseek-ai/DeepSeek-V4-Pro",
+  "finish": "stop",
+  "thinkingSeen": true,
+  "usage": {
+    "prompt_tokens": 12381,
+    "completion_tokens": 15536,
+    "total_tokens": 27917,
+    "completion_tokens_details": {
+      "reasoning_tokens": 13470
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 12288
+    },
+    "prompt_cache_hit_tokens": 12288,
+    "prompt_cache_miss_tokens": 93
+  },
+  "durationMs": 316431,
+  "items": [
+    {
+      "id": "A1",
+      "beginner": "U1 是 BME280 环境传感器芯片，用于检测温度、湿度和气压，并通过 I2C/SPI 上报给主控。缺装后无法获得环境参数，相关通信脚也会悬空。",
+      "engineer": "U1 是 BME280 温湿度/气压传感器。关键接线：U1.4(SCK) 接 SCK_3V，U1.3(SDI) 接 SDI_3V，U1.8(VDD)、U1.6(VDDIO) 接 3.3V，U1.1(GND)、U1.7(GND) 接 GND。缺装后主控无法读取环境参数，I2C/SPI 无器件响应。",
+      "pins": [
+        {
+          "pin": "4(SCK)",
+          "net": "N4"
+        },
+        {
+          "pin": "3(SDI)",
+          "net": "N5"
+        }
+      ]
+    },
+    {
+      "id": "A2",
+      "beginner": "MIC5225-3.3 是固定 3.3V 低压差线性稳压器，把 5V 降压后给 3.3V 电路供电。缺装会使 3.3V 负载全部失电，传感器和电平转换电路不工作。",
+      "engineer": "U2 是 MIC5225-3.3 固定 3.3V LDO。关键接线：U2.1(IN) 接 5.0V，U2.3(EN) 接 5.0V 使能，U2.5(OUT) 接 3.3V，U2.2(GND) 接 GND。缺装后 3.3V 无输出，U1、Q3、Q4 及上拉电阻等 3.3V 负载均失电，BME280 和电平转换无法工作。",
+      "pins": [
+        {
+          "pin": "1(IN)",
+          "net": "N2"
+        },
+        {
+          "pin": "5(OUT)",
+          "net": "N1"
+        }
+      ]
+    },
+    {
+      "id": "A3",
+      "beginner": "ATMEGA32U4-MU 是带 USB 接口的 AVR 微控制器，负责整个电路的控制、通信和 I/O 处理。缺装后系统没有主控，USB、SPI 和外围功能都无法运行。",
+      "engineer": "IC1 是 ATmega32U4 主控 MCU。关键接线：IC1.14(VCC) 接 +3V3，IC1.9(PB1(SCK)) 接 SCK；同时 IC1.15(GND) 接 GND，IC1.10(PB2(PDI/MOSI)) 接 MOSI 等。缺装后 USB、SPI、I/O 和外设控制均失效，系统无法运行。",
+      "pins": [
+        {
+          "pin": "14(VCC)",
+          "net": "N1"
+        },
+        {
+          "pin": "9(PB1(SCK))",
+          "net": "N30"
+        }
+      ]
+    },
+    {
+      "id": "A4",
+      "beginner": "X2 是 MicroSD 卡座，通过 SPI 与主控连接，用于插入 SD 卡进行数据存储。缺装后无法检测或读写 SD 卡，相关 SPI 通信链路不可用。",
+      "engineer": "X2 是 MicroSD 卡座。关键接线：X2.4(SD_VDD) 接 +3V3，X2.2(CS) 接 SD_CS；SPI 侧 X2.7(DATA_OUT) 接 MISO、X2.5(SCLK) 接 SCK、X2.3(DATA_IN) 接 MOSI。缺装后无法检测或读写 SD 卡，卡检测和 SPI 从机链路失效。",
+      "pins": [
+        {
+          "pin": "4(SD_VDD)",
+          "net": "N1"
+        },
+        {
+          "pin": "2(CS)",
+          "net": "N7"
+        }
+      ]
+    },
+    {
+      "id": "A5",
+      "beginner": "MCP73831 是单节锂电池线性充电器，负责把 USB 5V 转为受控的充电电流为电池充电。缺装后电池不能通过 USB 充电，充电状态指示也会失效。",
+      "engineer": "U3 是 MCP73831T-2ACI/OT 锂电池充电器。关键接线：U3.4(VDD) 接 VBUS，U3.3(VBAT) 接 VBAT，U3.2(VSS) 接 GND，U3.5(PROG) 接 N$4 设置充电电流，U3.1(STAT) 接 N$3。缺装后 USB 5V 不能对电池充电，充电状态指示失灵，电池可能只放不充。",
+      "pins": [
+        {
+          "pin": "4(VDD)",
+          "net": "N5"
+        },
+        {
+          "pin": "3(VBAT)",
+          "net": "N4"
+        }
+      ]
+    },
+    {
+      "id": "A6",
+      "beginner": "X4 是 MicroSD 卡座，通过 SPI 连接 ATSAMD21 主控，用于插入 SD 卡进行存储。缺装后无法读写 SD 卡，卡检测和 SPI 从机功能不可用。",
+      "engineer": "X4 是 MicroSD 卡座。关键接线：X4.4(SD_VDD) 接 +3V3，X4.2(CS) 接 SD_CS；X4.7(DATA_OUT) 接 MISO、X4.5(SCLK) 接 SCK、X4.3(DATA_IN) 接 MOSI。缺装后 SD 卡无法读写，卡检测/SPI 从机缺失，系统若依赖 SD 会报错。",
+      "pins": [
+        {
+          "pin": "4(SD_VDD)",
+          "net": "N1"
+        },
+        {
+          "pin": "2(CS)",
+          "net": "N7"
+        }
+      ]
+    },
+    {
+      "id": "A7",
+      "beginner": "RFM69HCW 是 ISM 频段射频收发器，通过 SPI 连接主控并经天线进行无线数据收发。缺装后无线通信功能完全丧失，SPI 侧也会无响应。",
+      "engineer": "U4 是 RFM69HCW ISM 射频收发器。关键接线：U4.1P(ANT) 接 ANT，U4.12P(SCK) 接 SCK；同时 U4.5P(VDD) 接 +3V3，U4.13P(NSS) 接 D8_CS，U4.6P(DIO0) 接 D3_IRQ。缺装后无线收发失效，SPI 无响应，射频链路断开。",
+      "pins": [
+        {
+          "pin": "1P(ANT)",
+          "net": "N2"
+        },
+        {
+          "pin": "12P(SCK)",
+          "net": "N13"
+        }
+      ]
+    },
+    {
+      "id": "A8",
+      "beginner": "AP2112K-3.3 是固定 3.3V LDO 稳压器，将 VBUS 5V 降压为 3.3V 主电源。缺装后主控、射频等 3.3V 负载全部断电，系统无法运行。",
+      "engineer": "U2 是 AP2112K-3.3 固定 3.3V LDO。关键接线：U2.1(IN) 接 VBUS，U2.3(EN) 接 EN，U2.5(OUT) 接 +3V3，U2.2(GND) 接 GND。缺装后 +3V3 无输出，主控 U$4、射频 U4 等 3.3V 负载全部失电，系统不启动。",
+      "pins": [
+        {
+          "pin": "1(IN)",
+          "net": "N4"
+        },
+        {
+          "pin": "5(OUT)",
+          "net": "N1"
+        }
+      ]
+    },
+    {
+      "id": "A9",
+      "beginner": "U1 是 2MB SPI/QSPI NOR Flash，用于外部程序或数据存储，通过 QSPI 总线和主控交换数据。缺装后主控可能无法启动或读取固件，存储功能失效。",
+      "engineer": "U1 是 2MB SPI/QSPI NOR Flash。关键接线：U1.6(SCK) 接 QSPI_SCK，U1.5(MOSI) 接 QSPI_DATA[0]；U1.8(VCC) 接 +3V3，U1.4(VSS) 接 GND，U1.1(SSEL) 接 QSPI_CS。缺装后 QSPI 存储不可访问；若主控依赖外部 Flash 启动或读取数据，则会启动/功能异常。",
+      "pins": [
+        {
+          "pin": "6(SCK)",
+          "net": "N8"
+        },
+        {
+          "pin": "5(MOSI)",
+          "net": "N4"
+        }
+      ]
+    },
+    {
+      "id": "A10",
+      "beginner": "WS2812B 是集驱动的可寻址 RGB LED，用单线数据控制颜色和亮度，常用于状态指示或灯效。缺装后只是指示灯不亮，通常不影响主电路。",
+      "engineer": "LED1 是 WS2812B 可寻址 RGB LED。关键接线：LED1.2(VDD) 接 +3V3，LED1.1(DI) 接 D8_NEOPIX，LED1.4(GND) 接 GND。缺装后仅状态 RGB 灯不亮，控制信号无 LED 响应，通常不影响其他电路。",
+      "pins": [
+        {
+          "pin": "2(VDD)",
+          "net": "N1"
+        },
+        {
+          "pin": "1(DI)",
+          "net": "N2"
+        }
+      ]
+    }
+  ],
+  "grades": [
+    {
+      "id": "A1",
+      "ref": "U1",
+      "role": "环境",
+      "keyword": true,
+      "evidence": false,
+      "match": false
+    },
+    {
+      "id": "A2",
+      "ref": "U2",
+      "role": "稳压",
+      "keyword": false,
+      "evidence": false,
+      "match": false
+    },
+    {
+      "id": "A3",
+      "ref": "IC1",
+      "role": "主控",
+      "keyword": true,
+      "evidence": false,
+      "match": false
+    },
+    {
+      "id": "A4",
+      "ref": "X2",
+      "role": "存储卡",
+      "keyword": true,
+      "evidence": false,
+      "match": false
+    },
+    {
+      "id": "A5",
+      "ref": "U3",
+      "role": "充电",
+      "keyword": true,
+      "evidence": false,
+      "match": false
+    },
+    {
+      "id": "A6",
+      "ref": "X4",
+      "role": "存储卡",
+      "keyword": true,
+      "evidence": false,
+      "match": false
+    },
+    {
+      "id": "A7",
+      "ref": "U4",
+      "role": "无线",
+      "keyword": true,
+      "evidence": false,
+      "match": false
+    },
+    {
+      "id": "A8",
+      "ref": "U2",
+      "role": "稳压",
+      "keyword": false,
+      "evidence": false,
+      "match": false
+    },
+    {
+      "id": "A9",
+      "ref": "U1",
+      "role": "闪存",
+      "keyword": false,
+      "evidence": false,
+      "match": false
+    },
+    {
+      "id": "A10",
+      "ref": "LED1",
+      "role": "彩灯",
+      "keyword": true,
+      "evidence": false,
+      "match": false
+    }
+  ]
+}

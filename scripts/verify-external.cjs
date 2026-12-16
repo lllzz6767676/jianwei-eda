@@ -64,7 +64,7 @@ async function verify(){
   }
   const output='competition/external-v'+version+'.json';
   if(process.argv.includes('--save')){
-    assert.equal(version,'2.5.0');
+    assert.equal(version,'2.10.0');
     fs.writeFileSync(output,JSON.stringify(report,null,2)+'\n');
   }else assert.deepEqual(JSON.parse(read(output)),report);
 }

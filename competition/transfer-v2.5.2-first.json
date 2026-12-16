@@ -1,0 +1,293 @@
+{
+  "sourceDigest": "15a0102e7c50a33766d143f700e6b60fef545fdca3543300331332c5376f90d0",
+  "protocol": "adb3e549fd3a98e2befa6f52c008a37ed5306bb6dfe7be5c60264e24493d420f",
+  "total": {
+    "boards": 11,
+    "parts": 207,
+    "pending": 37,
+    "matches": 8
+  },
+  "results": [
+    {
+      "repo": "Adafruit-BME680-PCB",
+      "source": "https://github.com/adafruit/Adafruit-BME680-PCB/blob/2d1e857d88c157422347d2568fdfcd76155c1997/Adafruit%20BME680.sch",
+      "sha256": "dc47d2f80d3ebd5e56f33e4531e5725eb1a06266f31f58a9ed1b0bbbe86f1313",
+      "ref": "IC1",
+      "role": "environment",
+      "match": true,
+      "parts": 16,
+      "pending": 0,
+      "candidates": [
+        "R1、D1"
+      ],
+      "feature": "气压和湿度检测",
+      "beginner": "这颗传感器测量周围的气压和湿度，板上的程序可以通过数据线读取测量结果。不装将失去这一路环境测量。",
+      "engineer": "IC1 是气压和湿度传感器，供电接 3.3V。IC1.3 (SDI) 接 SDI_3V，IC1.4 (SCK) 接 SCK_3V。片选脚接 CS_3V。通信方式和引脚复用需核对接口配置。不装将失去这一路环境测量。 接线为 GND ↔ IC1.1 (GND) ↔ IC1.7 (GND)，CS_3V ↔ IC1.2 (CSB)，SDI_3V ↔ IC1.3 (SDI)，SCK_3V ↔ IC1.4 (SCK)。",
+      "evidence": [
+        "GND ↔ IC1.1 (GND) ↔ IC1.7 (GND)",
+        "CS_3V ↔ IC1.2 (CSB)",
+        "SDI_3V ↔ IC1.3 (SDI) ↔ Q2.4 (S)",
+        "SCK_3V ↔ IC1.4 (SCK) ↔ Q2.1 (S)",
+        "SDO/ADR ↔ IC1.5 (SDO)",
+        "3.3V ↔ IC1.6 (VDDIO) ↔ IC1.8 (VDD)"
+      ],
+      "signature": "7020212316341db57c3c0331a93a779f01bd8c06ce090946bfe6748f3ac79f86"
+    },
+    {
+      "repo": "Adafruit-BMP280-Breakout-PCB",
+      "source": "https://github.com/adafruit/Adafruit-BMP280-Breakout-PCB/blob/1ba329baf692f9e681e0deb891c98ce6579a5c26/Adafruit%20BMP280%20STEMMA%20QT.sch",
+      "sha256": "b4f4a4beaea8bb8c213b3b7cb3859e43d0cb7a149cb11014a18f0f1bfc1de8e3",
+      "ref": "U1",
+      "role": "environment",
+      "match": true,
+      "parts": 16,
+      "pending": 0,
+      "candidates": [
+        "R1、D1"
+      ],
+      "feature": "气压检测",
+      "beginner": "这颗传感器测量周围的气压，板上的程序可以通过数据线读取测量结果。不装将失去这一路环境测量。",
+      "engineer": "U1 是气压传感器，供电接 3.3V。U1.3 (SDI) 接 SDI_3V，U1.4 (SCK) 接 SCK_3V。片选脚接 CS_3V。通信方式和引脚复用需核对接口配置。不装将失去这一路环境测量。 接线为 GND ↔ U1.1 (GND) ↔ U1.7 (GND)，CS_3V ↔ U1.2 (CSB)，SDI_3V ↔ U1.3 (SDI)，SCK_3V ↔ U1.4 (SCK)。",
+      "evidence": [
+        "GND ↔ U1.1 (GND) ↔ U1.7 (GND)",
+        "CS_3V ↔ U1.2 (CSB)",
+        "SDI_3V ↔ U1.3 (SDI) ↔ Q2.4 (S)",
+        "SCK_3V ↔ U1.4 (SCK) ↔ Q2.1 (S)",
+        "SDO/ADR ↔ U1.5 (SDO)",
+        "3.3V ↔ U1.6 (VDDIO) ↔ U1.8 (VDD)"
+      ],
+      "signature": "92b03067fc6afe425bc5efa3f52a6c46bd8ca190c7a20bef97caf2ee396e5838"
+    },
+    {
+      "repo": "Adafruit-Feather-RP2040-RFM-PCB",
+      "source": "https://github.com/adafruit/Adafruit-Feather-RP2040-RFM-PCB/blob/e7c663f0e25d1f043d91e50bf284a5c97b28cdc5/Adafruit%20Feather%20RP2040%20RFM.sch",
+      "sha256": "83823f562394b7ad5bb83c735aa68ba41bc2d69a3015624df49af4a2aa11a225",
+      "ref": "U1",
+      "role": "flash",
+      "match": true,
+      "parts": 57,
+      "pending": 4,
+      "candidates": [],
+      "feature": "外部闪存",
+      "beginner": "它用来保存程序或数据，断电后内容还能留下。主控用一根线选中它，再用其他线读写。不装可能导致不能启动，也可能只是缺了图片或数据。先核对程序从哪里读取内容。",
+      "engineer": "IC1 通过 QSPI_CS、QSPI_DATA[0]、QSPI_DATA[1]、QSPI_SCK 连接串行闪存。是否承载启动程序、文件系统或资源取决于固件。不装可能导致不能启动，也可能只是缺了图片或数据。先核对程序从哪里读取内容。 接线为 QSPI_CS ↔ U1.1 (SSEL)，QSPI_DATA[1] ↔ U1.2 (MISO)，QSPI_DATA[2] ↔ U1.3 (WP#/IO2)，GND ↔ U1.4 (VSS) ↔ U1.PAD (VSS)。",
+      "evidence": [
+        "QSPI_CS ↔ U1.1 (SSEL) ↔ IC1.56 (!QSPI_CS)",
+        "QSPI_DATA[1] ↔ U1.2 (MISO) ↔ IC1.55 (QSPI_SD1)",
+        "QSPI_DATA[2] ↔ U1.3 (WP#/IO2)",
+        "GND ↔ U1.4 (VSS) ↔ U1.PAD (VSS)",
+        "QSPI_DATA[0] ↔ U1.5 (MOSI) ↔ IC1.53 (QSPI_SD0)",
+        "QSPI_SCK ↔ U1.6 (SCK) ↔ IC1.52 (QSPI_SCLK)",
+        "QSPI_DATA[3] ↔ U1.7 (HOLD#/IO3)",
+        "+3V3 ↔ U1.8 (VCC)"
+      ],
+      "signature": "a861c416ad5763780cf7bd9a84393092751013503090a0de66c1455a1e25a3d2"
+    },
+    {
+      "repo": "Adafruit-MCP4728-PCB",
+      "source": "https://github.com/adafruit/Adafruit-MCP4728-PCB/blob/ab66f6aaf2e95f0027f17c2dde804d79508300f2/Adafruit%20MCP4728.sch",
+      "sha256": "197a749936362088f6dd363b52ba8f121b22b7c875b2c292c3ffa97e8926bcab",
+      "ref": "IC1",
+      "role": "dac",
+      "match": true,
+      "parts": 9,
+      "pending": 0,
+      "candidates": [
+        "D1"
+      ],
+      "feature": "数模转换与模拟电压输出",
+      "beginner": "这颗数模转换器把程序写入的数字变成模拟电压，送给后面的电路。不装会失去这一路模拟输出。",
+      "engineer": "I²C 数模转换器。IC1.3 (SDA) 接 SDA，IC1.2 (SCL) 接 SCL。IC1.6 (VOUTA) 输出到 VOUTA，IC1.7 (VOUTB) 输出到 VOUTB，IC1.8 (VOUTC) 输出到 VOUTC，IC1.9 (VOUTD) 输出到 VOUTD。仅凭接线无法确定输出值。不装会失去这一路模拟输出。 接线为 VCC ↔ IC1.1 (VDD)，SCL ↔ IC1.2 (SCL)，SDA ↔ IC1.3 (SDA)，!LDAC ↔ IC1.4 (!LDAC)。",
+      "evidence": [
+        "VCC ↔ IC1.1 (VDD)",
+        "SCL ↔ IC1.2 (SCL) ↔ CONN3.4 (SCL)",
+        "SDA ↔ IC1.3 (SDA) ↔ CONN3.3 (SDA)",
+        "!LDAC ↔ IC1.4 (!LDAC)",
+        "RDY ↔ IC1.5 (RDY)",
+        "VOUTA ↔ IC1.6 (VOUTA) ↔ JP2.2",
+        "VOUTB ↔ IC1.7 (VOUTB) ↔ JP2.3",
+        "VOUTC ↔ IC1.8 (VOUTC) ↔ JP2.4",
+        "VOUTD ↔ IC1.9 (VOUTD) ↔ JP2.5",
+        "GND ↔ IC1.10 (VSS)"
+      ],
+      "signature": "5e078a900f334f4b76737b3b98e2c6848fceacade0ee13f6e88036292cf23996"
+    },
+    {
+      "repo": "Adafruit-RFM-LoRa-Radio-Breakout-PCB",
+      "source": "https://github.com/adafruit/Adafruit-RFM-LoRa-Radio-Breakout-PCB/blob/3ad6bed6e1b407afa7119ae548b5c2f1b107c6b1/Adafruit%20RFM%2BLoRa%20Breakout.sch",
+      "sha256": "592011501f4b5f4f383d98c4215fda1fe5e63f814c71037611e34209229eb89a",
+      "ref": "U1",
+      "role": "radio",
+      "match": true,
+      "parts": 13,
+      "pending": 3,
+      "candidates": [],
+      "feature": "无线收发模块",
+      "beginner": "这块无线模块让主板收发数据。主板通过几根控制线和它通信，天线端负责连接射频电路。不装会失去这一路无线通信。",
+      "engineer": "无线收发模块的 SPI 片选、时钟和两条数据线分别接 CS_3V、SCK_3V、MISO_3V、MOSI_3V。U1.1P (ANT) 接 N$1。网表不能确定工作频段和实际协议。不装会失去这一路无线通信。 接线为 MISO_3V ↔ U1.10P (MISO)，MOSI_3V ↔ U1.11P (MOSI)，SCK_3V ↔ U1.12P (SCK)，CS_3V ↔ U1.13P (NSS)。",
+      "evidence": [
+        "MISO_3V ↔ U1.10P (MISO) ↔ JP3.6",
+        "MOSI_3V ↔ U1.11P (MOSI) ↔ U2.2 (1Y)",
+        "SCK_3V ↔ U1.12P (SCK) ↔ U2.4 (2Y)",
+        "CS_3V ↔ U1.13P (NSS) ↔ U2.10 (4Y)",
+        "RST_3V ↔ U1.14P (RESET)",
+        "DIO5 ↔ U1.15P (DIO5)",
+        "GND ↔ U1.16P (GND@3) ↔ U1.2P (GND@1) ↔ U1.9P (GND@2)",
+        "N$1 ↔ U1.1P (ANT) ↔ JP2.1 ↔ X1.P (ANT)",
+        "DIO3 ↔ U1.3P (DIO3)",
+        "DIO4 ↔ U1.4P (DIO4)",
+        "3.3V ↔ U1.5P (VDD)",
+        "DIO0 ↔ U1.6P (DIO0)",
+        "DIO1 ↔ U1.7P (DIO1)",
+        "DIO2 ↔ U1.8P (DIO2)"
+      ],
+      "signature": "e702d8055d4f78c917ef5e25d1ec8ecc6bf653cc4a4e17f54254fd845483bafb"
+    },
+    {
+      "repo": "Adafruit-SHT31-Sensor-Breakout-PCB",
+      "source": "https://github.com/adafruit/Adafruit-SHT31-Sensor-Breakout-PCB/blob/00cb07abd32b2a1bcfb4534cd69d71cc91630a36/Adafruit%20SHT31-D%20STEMMA%20QT%20Breakout.sch",
+      "sha256": "caa810f64b7c554c3ee1ce536e952ef68a185bb9442d04bc0c06c626f773f4ae",
+      "ref": "U2",
+      "role": "environment",
+      "match": true,
+      "parts": 10,
+      "pending": 0,
+      "candidates": [
+        "R1、D1"
+      ],
+      "feature": "湿度检测",
+      "beginner": "这颗传感器测量周围的湿度，板上的程序可以通过数据线读取测量结果。不装将失去这一路环境测量。",
+      "engineer": "U2 是湿度传感器，供电接 VCC。U2.1 (SDA) 接 SDA，U2.4 (SCL) 接 SCL。通信方式和引脚复用需核对接口配置。不装将失去这一路环境测量。 接线为 SDA ↔ U2.1 (SDA)，ADDR ↔ U2.2 (ADDR)，ALERT ↔ U2.3 (ALERT)，SCL ↔ U2.4 (SCL)。",
+      "evidence": [
+        "SDA ↔ U2.1 (SDA) ↔ CONN3.3 (SDA)",
+        "ADDR ↔ U2.2 (ADDR)",
+        "ALERT ↔ U2.3 (ALERT)",
+        "SCL ↔ U2.4 (SCL) ↔ CONN3.4 (SCL)",
+        "VCC ↔ U2.5 (VDD)",
+        "!RESET ↔ U2.6 (NRESET)",
+        "GND ↔ U2.7 (R(VSS)) ↔ U2.8 (VSS) ↔ U2.THERMAL (VSS)"
+      ],
+      "signature": "58d89e7bebab860929755f5fc453ca65c67e1ccdb84c16eeb9bd0054fe087037"
+    },
+    {
+      "repo": "Adafruit-TPA2016-PCB",
+      "source": "https://github.com/adafruit/Adafruit-TPA2016-PCB/blob/cad449b53378a89066d524a24f085207d74faf06/Adafruit%20TPA2016D2.sch",
+      "sha256": "4074e4440da19e4926db94fda7a135198fbad2d5ed6dc3b987f2bae6b04c39b5",
+      "ref": "IC1",
+      "role": "audio",
+      "match": false,
+      "parts": 18,
+      "pending": 6,
+      "candidates": [],
+      "feature": "IC1 的装配用途",
+      "beginner": "IC1 的 P$1 脚与C6 的 2 脚 直接相连。留空后，IC1 不再接入 N$1。还需确认这个脚在 TPA2016D2 上负责输入、输出还是供电，才能判断C6 的哪项功能会受影响。",
+      "engineer": "IC1 的 P$1 脚与C6 的 2 脚 直接相连。留空后，IC1 不再接入 N$1。还需确认这个脚在 TPA2016D2 上负责输入、输出还是供电，才能判断C6 的哪项功能会受影响。",
+      "evidence": [
+        "IC1 · P$1/INL+ ↔ C6 · 2（N$1）",
+        "IC1 · P$10/OUTR+ ↔ J2 · 1（OUT_R_P）",
+        "IC1 · P$11/PVDDR@1 ↔ C1 · 1 ↔ C4 · 1（VDD）",
+        "IC1 · P$12/PVDDR@2 ↔ C1 · 1 ↔ C4 · 1（VDD）",
+        "IC1 · P$4/PVDDL@1 ↔ C1 · 1 ↔ C4 · 1（VDD）",
+        "IC1 · P$5/PVDDL@2 ↔ C1 · 1 ↔ C4 · 1（VDD）",
+        "IC1 · P$13/AVDD ↔ C2 · 1 ↔ FB1 · 2/P$2（AVDD）",
+        "IC1 · P$14/INR- ↔ C8 · 2（N$3）"
+      ],
+      "signature": "e23249d81c82f6a19d918236f4d7a544976bd0cb87a6596722bf417023ad97d9"
+    },
+    {
+      "repo": "Adafruit-USB-LiIon-LiPoly-Charger-PCB",
+      "source": "https://github.com/adafruit/Adafruit-USB-LiIon-LiPoly-Charger-PCB/blob/e8bcaf9566ca85bc555d8c7c849adb473948dc5f/Adafruit%20USB%20LiIon-LiPoly%20Charger.sch",
+      "sha256": "e1a7d638f65b1b4650dff42abb3714a9b71bd0af723f6cdf3eead47ddf89eca1",
+      "ref": "U1",
+      "role": "charge",
+      "match": true,
+      "parts": 20,
+      "pending": 6,
+      "candidates": [],
+      "feature": "电池充电管理",
+      "beginner": "它管理电池充电，旁边的电阻参与设定充电电流。不装将失去这条充电路径。",
+      "engineer": "充电输入接 5.0V，电池端接 BATT。U1.P$6 (PROG) 经 R4 到地。不装将失去这条充电路径。 接线为 5.0V ↔ U1.P$1 (VDD1) ↔ U1.P$2 (VDD2)，BATT ↔ U1.P$10 (VBAT2) ↔ U1.P$9 (VBAT1)，N$3 ↔ U1.P$3 (STAT1)，N$4 ↔ U1.P$4 (STAT2)。",
+      "evidence": [
+        "5.0V ↔ U1.P$1 (VDD1) ↔ U1.P$2 (VDD2)",
+        "BATT ↔ U1.P$10 (VBAT2) ↔ U1.P$9 (VBAT1) ↔ C1.1 (P$1)",
+        "N$3 ↔ U1.P$3 (STAT1)",
+        "N$4 ↔ U1.P$4 (STAT2)",
+        "GND ↔ U1.P$5 (GND) ↔ R4.1",
+        "N$16 ↔ U1.P$6 (PROG) ↔ R4.2",
+        "N$6 ↔ U1.P$7 (PG)",
+        "N$5 ↔ U1.P$8 (THERM)"
+      ],
+      "signature": "20eeb1e3fcc248da187dcee23564fe275dd0a7c271ce9c25ae5b9eceaec89ae4"
+    },
+    {
+      "repo": "MCP4725_Breakout",
+      "source": "https://github.com/sparkfun/MCP4725_Breakout/blob/669e8aeca5987b5b91f3b7a623907a0f53e6e9fd/Hardware/MCP4725_Breakout.sch",
+      "sha256": "fa0b20cef5f761888d02013e362be58c10c7dab054688d6a5b17507aa15d2369",
+      "ref": "U1",
+      "role": "dac",
+      "match": true,
+      "parts": 9,
+      "pending": 5,
+      "candidates": [],
+      "feature": "数模转换与模拟电压输出",
+      "beginner": "这颗数模转换器把程序写入的数字变成模拟电压，送给后面的电路。不装会失去这一路模拟输出。",
+      "engineer": "I²C 数模转换器。U1.4 (SDA) 接 SDA，U1.5 (SCL) 接 SCL。U1.1 (VOUT) 输出到 VOUT。仅凭接线无法确定输出值。不装会失去这一路模拟输出。 接线为 VOUT ↔ U1.1 (VOUT)，GND ↔ U1.2 (VSS)，VCC ↔ U1.3 (VDD)，SDA ↔ U1.4 (SDA)。",
+      "evidence": [
+        "VOUT ↔ U1.1 (VOUT) ↔ JP6.2",
+        "GND ↔ U1.2 (VSS)",
+        "VCC ↔ U1.3 (VDD)",
+        "SDA ↔ U1.4 (SDA) ↔ JP5.2",
+        "SCL ↔ U1.5 (SCL) ↔ JP5.1",
+        "N$3 ↔ U1.6 (AO)"
+      ],
+      "signature": "888289b8840c332ea74763c057cea1b57bdbedbd4b3db8885d000b75b880c7f0"
+    },
+    {
+      "repo": "SparkFun_BME280_Breakout_Board",
+      "source": "https://github.com/sparkfun/SparkFun_BME280_Breakout_Board/blob/91f0c754a30c304afdd3717e64423aaae459d84a/Hardware/SparkFun_BME280_Breakout.sch",
+      "sha256": "7af5da495178987d748538128477fc1e250d6957fccd4c63435be700c9d7dfab",
+      "ref": "U1",
+      "role": "environment",
+      "match": false,
+      "parts": 12,
+      "pending": 6,
+      "candidates": [],
+      "feature": "带片选的串行外设",
+      "beginner": "主控可以用一根线选中它，再按时钟节奏收发数据。少装会失去这颗芯片提供的数据。其他设备可能共用时钟线。",
+      "engineer": "U1.P$2 (!CS) 接 !CS，U1.P$4 (SCK/SCL) 接 SCK/SCL，U1.P$3 (SDI/SDA) 接 SDI/SDA，U1.P$5 (SDO/ADR) 接 SDO/ADR。这组引脚具有 SPI 功能，协议和采样时序仍要核对程序。少装会失去这颗芯片提供的数据。其他设备可能共用时钟线。",
+      "evidence": [
+        "U1.P$8 (VDD) → 3.3V ↔ C1.1 (1)、C2.1 (1)、JP1.2 (2)",
+        "U1.P$1 (GND1) → GND ↔ C1.2 (2)、C2.2 (2)、JP1.1 (1)",
+        "U1.P$2 (!CS) → !CS ↔ JP2.1 (1)、R3.1 (1)",
+        "U1.P$4 (SCK/SCL) → SCK/SCL ↔ JP1.4 (4)、JP2.4 (4)、R2.1 (1)",
+        "U1.P$3 (SDI/SDA) → SDI/SDA ↔ JP1.3 (3)、JP2.2 (2)、R1.1 (1)",
+        "U1.P$5 (SDO/ADR) → SDO/ADR ↔ JP2.3 (3)、SJ3.2 (2)"
+      ],
+      "signature": "631cbe75d4a6d5db3e46ec8fc3aa9258829e98e137168e1bc6f1fd98e24d81fe"
+    },
+    {
+      "repo": "SparkFun_Qwiic_Power_Switch",
+      "source": "https://github.com/sparkfun/SparkFun_Qwiic_Power_Switch/blob/53923a22dddca15f32a1b240cad53cb96e67f99f/Hardware/Qwiic%20Power%20Switch.sch",
+      "sha256": "f3bb53382f8f1b9711e506011380e8b2cc8a1f929004a711036940283dd0e3e8",
+      "ref": "U2",
+      "role": "io",
+      "match": false,
+      "parts": 27,
+      "pending": 7,
+      "candidates": [
+        "R1、D1",
+        "R3",
+        "R4"
+      ],
+      "feature": "U2 的 I²C 通信",
+      "beginner": "芯片通过 SDA 传数据，靠 SCL 确定读写节拍。去掉它就失去了这颗芯片的功能，其他设备是否受影响还要看各自的接线。",
+      "engineer": "SDA　U2.7 (SDA) ↔ J1.3 ↔ J2.3。SCL　U2.6 (SCL) ↔ J1.4 ↔ J2.4。GND　U2.4 (GND) ↔ C1.2 ↔ C2.2。不装将失去该芯片参与的总线功能。检查芯片用途、地址设定、上拉和其他总线设备。",
+      "evidence": [
+        "SDA　U2.7 (SDA) ↔ J1.3 ↔ J2.3",
+        "SCL　U2.6 (SCL) ↔ J1.4 ↔ J2.4",
+        "GND　U2.4 (GND) ↔ C1.2 ↔ C2.2"
+      ],
+      "signature": "9b70ad8fb787c2f31e5a88c1c675bee884bb36adb694f85721e44042130ec1b0"
+    }
+  ]
+}

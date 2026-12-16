@@ -1,0 +1,569 @@
+{
+  "batch": "holdout",
+  "sourceDigest": "7c598c93ca2076f6350aa826f487936905bf8d922fef8de6332bf15fed2c8369",
+  "protocol": "edf17442cbff54951e03df8661851660a5302e585f12ee13a5c459ae3b62d653",
+  "total": {
+    "boards": 4,
+    "parts": 152,
+    "nets": 141,
+    "pending": 30,
+    "targets": 8,
+    "matches": 3,
+    "rewired": 8,
+    "titlesChanged": 0,
+    "cardsChanged": 0,
+    "judgmentsChanged": 0,
+    "netsChanged": 0,
+    "boardChanged": 0,
+    "contextChanged": 0,
+    "candidatesChanged": 0
+  },
+  "results": [
+    {
+      "name": "Adafruit-Feather-M4-Express-PCB",
+      "source": "https://github.com/adafruit/Adafruit-Feather-M4-Express-PCB/blob/d98407a6071813bc35c39c6e88ca09c0c9ef6f18/Adafruit%20Feather%20M4%20Express.sch",
+      "sha256": "e2a07108f2f4553755e68b12b92535663549eb680452f70034b84e04419e8c41",
+      "parts": 42,
+      "nets": 49,
+      "pending": [
+        "JP3"
+      ],
+      "eligible": [],
+      "selected": 0,
+      "targets": [
+        {
+          "ref": "U1",
+          "pin": "1",
+          "net": "QSPI_CS",
+          "expect": "闪存",
+          "basic": true,
+          "technical": true,
+          "match": true,
+          "feature": "外部闪存",
+          "beginner": "它用来保存程序或数据，断电后内容还能留下。主控用一根线选中它，再用其他线读写。不装可能导致不能启动，也可能只是缺了图片或数据。先核对程序从哪里读取内容。",
+          "engineer": "U$14 通过 QSPI_CS、QSPI_DATA[1]、QSPI_DATA[0]、QSPI_SCK 连接串行闪存。是否承载启动程序、文件系统或资源取决于固件。不装可能导致不能启动，也可能只是缺了图片或数据。先核对程序从哪里读取内容。 接线为 QSPI_CS ↔ U1.1 (SSEL)，QSPI_DATA[1] ↔ U1.2 (MISO)，QSPI_DATA[2] ↔ U1.3 (WP#/IO2)，GND ↔ U1.4 (VSS)。",
+          "evidence": [
+            "QSPI_CS ↔ U1.1 (SSEL) ↔ U$14.24 (PB11/I11/SERCOM4.3/I2SFS1)",
+            "QSPI_DATA[1] ↔ U1.2 (MISO) ↔ U$14.18 (PA09/I2C/I9/AIN9/SERCOM0.1+2.0/I2SFS0)",
+            "QSPI_DATA[2] ↔ U1.3 (WP#/IO2)",
+            "GND ↔ U1.4 (VSS)",
+            "QSPI_DATA[0] ↔ U1.5 (MOSI) ↔ U$14.17 (PA08/I2C/AIN8/SERCOM0.0+2.1/I2SMCK)",
+            "QSPI_SCK ↔ U1.6 (SCK) ↔ U$14.23 (PB10/I10/SERCOM4.2/I2SDI)",
+            "QSPI_DATA[3] ↔ U1.7 (HOLD#/IO3)",
+            "+3V3 ↔ U1.8 (VCC)"
+          ],
+          "signatureChanged": true,
+          "isolated": {
+            "feature": "U1 的装配用途",
+            "engineer": "U1 的 2 脚与U$14 的 18 脚（PA09/I2C/I9/AIN9/SERCOM0.1+2.0/I2SFS0） 直接相连。留空后，U1 不再接入 QSPI_DATA[1]。还需确认这个脚在 SPIFLASH_8PIN 上负责输入、输出还是供电，才能判断U$14 的哪项功能会受影响。"
+          }
+        },
+        {
+          "ref": "LED1",
+          "pin": "1",
+          "net": "D8_NEOPIX",
+          "expect": "彩灯",
+          "basic": true,
+          "technical": true,
+          "match": true,
+          "feature": "可编程彩灯与输出端",
+          "beginner": "这颗彩灯接收来自控制芯片 U$14 的颜色指令。图上还看不出有下一颗灯靠它接收指令。去掉会少一个发光点。还要检查输出有没有用于外接灯和程序里的灯数设置。",
+          "engineer": "U$14.64 (PB03/I3/AIN15/SERCOM5.1) 送入 LED1.1 (DI)，没有看到输出直连下一颗灯的输入脚。灯珠的电源和传递数据的线路分开。去掉会少一个发光点。还要检查输出有没有用于外接灯和程序里的灯数设置。 接线为 D8_NEOPIX ↔ LED1.1 (DI)，+3V3 ↔ LED1.2 (VDD)，GND ↔ LED1.4 (GND)。",
+          "evidence": [
+            "D8_NEOPIX ↔ LED1.1 (DI) ↔ U$14.64 (PB03/I3/AIN15/SERCOM5.1)",
+            "+3V3 ↔ LED1.2 (VDD)",
+            "GND ↔ LED1.4 (GND)"
+          ],
+          "signatureChanged": true,
+          "isolated": {
+            "feature": "LED1 的装配用途",
+            "engineer": "LED1 的 2 脚与C10 的 1 脚 直接相连。留空后，LED1 不再接入 +3V3。还需确认这个脚在 WS2812B 上负责输入、输出还是供电，才能判断C10 的哪项功能会受影响。"
+          }
+        }
+      ],
+      "comparisons": {
+        "components": {
+          "titles": 0,
+          "cards": 0,
+          "judgments": 0,
+          "nets": 0,
+          "boardChanged": false,
+          "contextChanged": false,
+          "candidatesChanged": false
+        },
+        "pins": {
+          "titles": 0,
+          "cards": 0,
+          "judgments": 0,
+          "nets": 0,
+          "boardChanged": false,
+          "contextChanged": false,
+          "candidatesChanged": false
+        },
+        "nets": {
+          "titles": 0,
+          "cards": 0,
+          "judgments": 0,
+          "nets": 0,
+          "boardChanged": false,
+          "contextChanged": false,
+          "candidatesChanged": false
+        },
+        "endpoints": {
+          "titles": 0,
+          "cards": 0,
+          "judgments": 0,
+          "nets": 0,
+          "boardChanged": false,
+          "contextChanged": false,
+          "candidatesChanged": false
+        },
+        "shuffle-17": {
+          "titles": 0,
+          "cards": 0,
+          "judgments": 0,
+          "nets": 0,
+          "boardChanged": false,
+          "contextChanged": false,
+          "candidatesChanged": false
+        },
+        "shuffle-8675309": {
+          "titles": 0,
+          "cards": 0,
+          "judgments": 0,
+          "nets": 0,
+          "boardChanged": false,
+          "contextChanged": false,
+          "candidatesChanged": false
+        }
+      },
+      "changes": {},
+      "diffs": {
+        "titles": [],
+        "cards": [],
+        "judgments": [],
+        "nets": []
+      },
+      "originalDigest": "840c2858d38b8aae0283c6b77f2a7926157c4cd93d56cd56ebdeab76e040cc88"
+    },
+    {
+      "name": "Adafruit-MCP4725-PCB",
+      "source": "https://github.com/adafruit/Adafruit-MCP4725-PCB/blob/0c89d205fcd7d0a1269a4f57c5cdfa0ce09e54dd/Adafruit%20MCP4725%20QT.sch",
+      "sha256": "7ce200684aee94edec0c215b6b99b6472f3bc915fde84049f8faa8bc896574fd",
+      "parts": 10,
+      "nets": 7,
+      "pending": [
+        "X1"
+      ],
+      "eligible": [
+        "D1"
+      ],
+      "selected": 0,
+      "targets": [
+        {
+          "ref": "U1",
+          "pin": "1",
+          "net": "VOUT",
+          "expect": "数模",
+          "basic": false,
+          "technical": false,
+          "match": false,
+          "feature": "U1 的 I²C 通信",
+          "beginner": "芯片通过 SDA 传数据，靠 SCL 确定读写节拍。去掉它就失去了这颗芯片的功能，其他设备是否受影响还要看各自的接线。",
+          "engineer": "SDA　U1.4 (SDA) ↔ CONN3.3 (SDA) ↔ CONN4.3 (SDA)。SCL　U1.5 (SCL) ↔ CONN3.4 (SCL) ↔ CONN4.4 (SCL)。GND　U1.2 (GND) ↔ C3.2 ↔ C4.2。不装将失去该芯片参与的总线功能。检查芯片用途、地址设定、上拉和其他总线设备。",
+          "evidence": [
+            "SDA　U1.4 (SDA) ↔ CONN3.3 (SDA) ↔ CONN4.3 (SDA)",
+            "SCL　U1.5 (SCL) ↔ CONN3.4 (SCL) ↔ CONN4.4 (SCL)",
+            "GND　U1.2 (GND) ↔ C3.2 ↔ C4.2"
+          ],
+          "signatureChanged": true,
+          "isolated": {
+            "feature": "U1 的 I²C 通信",
+            "engineer": "SDA　U1.4 (SDA) ↔ CONN3.3 (SDA) ↔ CONN4.3 (SDA)。SCL　U1.5 (SCL) ↔ CONN3.4 (SCL) ↔ CONN4.4 (SCL)。GND　U1.2 (GND) ↔ C3.2 ↔ C4.2。不装将失去该芯片参与的总线功能。检查芯片用途、地址设定、上拉和其他总线设备。"
+          }
+        },
+        {
+          "ref": "CONN3",
+          "pin": "3",
+          "net": "SDA",
+          "expect": "总线",
+          "basic": false,
+          "technical": false,
+          "match": false,
+          "feature": "两线通信与供电接口",
+          "beginner": "这个接口用一根线传数据，另一根线给出读写节奏，还接着 VCC 和地。图上还有接口接在这四根线上，但插头尺寸和使用位置仍要确认。不装就少了从这里接电或传数据的入口。先确认供电和下一个设备是否经过这里。",
+          "engineer": "CONN3 引出 SDA、SCL、VCC 和地。与 CONN4 共享四个网络，未据此假定线序、线束或供电可替代。不装就少了从这里接电或传数据的入口。先确认供电和下一个设备是否经过这里。 接线为 GND ↔ CONN3.1 (GND) ↔ CONN3.MT1 (MT) ↔ CONN3.MT2 (MT)，VCC ↔ CONN3.2 (V+)，SDA ↔ CONN3.3 (SDA)，SCL ↔ CONN3.4 (SCL)。",
+          "evidence": [
+            "GND ↔ CONN3.1 (GND) ↔ CONN3.MT1 (MT) ↔ CONN3.MT2 (MT)",
+            "VCC ↔ CONN3.2 (V+)",
+            "SDA ↔ CONN3.3 (SDA) ↔ CONN4.3 (SDA)",
+            "SCL ↔ CONN3.4 (SCL) ↔ CONN4.4 (SCL) ↔ JP1.3"
+          ],
+          "signatureChanged": true,
+          "isolated": {
+            "feature": "接口信号只有一个端点",
+            "engineer": "CONN3.3 (SDA) 在 JW_ISOLATED_PIN 上只有这一个端点。这个插座可能仍有电，却无法和主板正常传数据。先核对漏接、跨页连接和导出范围，不能据此判断可以不装。 接线为 GND ↔ CONN3.1 (GND) ↔ CONN3.MT1 (MT) ↔ CONN3.MT2 (MT)，VCC ↔ CONN3.2 (V+)，JW_ISOLATED_PIN ↔ CONN3.3 (SDA)，SCL ↔ CONN3.4 (SCL)。"
+          }
+        }
+      ],
+      "comparisons": {
+        "components": {
+          "titles": 0,
+          "cards": 0,
+          "judgments": 0,
+          "nets": 0,
+          "boardChanged": false,
+          "contextChanged": false,
+          "candidatesChanged": false
+        },
+        "pins": {
+          "titles": 0,
+          "cards": 0,
+          "judgments": 0,
+          "nets": 0,
+          "boardChanged": false,
+          "contextChanged": false,
+          "candidatesChanged": false
+        },
+        "nets": {
+          "titles": 0,
+          "cards": 0,
+          "judgments": 0,
+          "nets": 0,
+          "boardChanged": false,
+          "contextChanged": false,
+          "candidatesChanged": false
+        },
+        "endpoints": {
+          "titles": 0,
+          "cards": 0,
+          "judgments": 0,
+          "nets": 0,
+          "boardChanged": false,
+          "contextChanged": false,
+          "candidatesChanged": false
+        },
+        "shuffle-17": {
+          "titles": 0,
+          "cards": 0,
+          "judgments": 0,
+          "nets": 0,
+          "boardChanged": false,
+          "contextChanged": false,
+          "candidatesChanged": false
+        },
+        "shuffle-8675309": {
+          "titles": 0,
+          "cards": 0,
+          "judgments": 0,
+          "nets": 0,
+          "boardChanged": false,
+          "contextChanged": false,
+          "candidatesChanged": false
+        }
+      },
+      "changes": {},
+      "diffs": {
+        "titles": [],
+        "cards": [],
+        "judgments": [],
+        "nets": []
+      },
+      "originalDigest": "88fdc14718c6eaede867f88ba8367da2ac58197c6c384239367545bd29358ffa"
+    },
+    {
+      "name": "Adafruit-PowerBoost-1000C",
+      "source": "https://github.com/adafruit/Adafruit-PowerBoost-1000C/blob/683ff0cdcdb0c5389e83a829b78e04a77dc5cc65/Adafruit%20PowerBoost%201000C%20Rev%20B.sch",
+      "sha256": "c21bb1d248f9f321a47ada8d0c23c575091b5b7ec7b450e8b8bd3c4fd78c0a04",
+      "parts": 37,
+      "nets": 23,
+      "pending": [
+        "B1",
+        "CN1",
+        "R1",
+        "R10",
+        "R11",
+        "R12",
+        "R14",
+        "R16",
+        "R17",
+        "R2",
+        "R20",
+        "R3",
+        "R4",
+        "R6",
+        "R7",
+        "R8",
+        "R9",
+        "T1",
+        "THERM",
+        "U1",
+        "U2",
+        "X1"
+      ],
+      "eligible": [
+        "R5、LED2"
+      ],
+      "selected": 0,
+      "targets": [
+        {
+          "ref": "U1",
+          "pin": "14",
+          "net": "N$5",
+          "expect": "升压",
+          "basic": false,
+          "technical": false,
+          "match": false,
+          "feature": "U1 的装配用途",
+          "beginner": "U1 的 3 脚与L1 的 P$2 脚（2） 直接相连。留空后，U1 不再接入 N$1。还需确认这个脚在 VREG_TPS6103X 上负责输入、输出还是供电，才能判断L1 的哪项功能会受影响。",
+          "engineer": "U1 的 3 脚与L1 的 P$2 脚（2） 直接相连。留空后，U1 不再接入 N$1。还需确认这个脚在 VREG_TPS6103X 上负责输入、输出还是供电，才能判断L1 的哪项功能会受影响。",
+          "evidence": [
+            "U1 · 1/VOUT ↔ C2 · 1 ↔ C6 · 1（5.0V）",
+            "U1 · 15/VOUT ↔ C2 · 1 ↔ C6 · 1（5.0V）",
+            "U1 · 16/VOUT ↔ C2 · 1 ↔ C6 · 1（5.0V）",
+            "U1 · 3/SW ↔ L1 · P$2/2（N$1）",
+            "U1 · 4/SW ↔ L1 · P$2/2（N$1）",
+            "U1 · 5/PGND ↔ B1 · 1/- ↔ C1 · 2（GND）",
+            "U1 · 6/PGND ↔ B1 · 1/- ↔ C1 · 2（GND）",
+            "U1 · 7/PGND ↔ B1 · 1/- ↔ C1 · 2（GND）"
+          ],
+          "signatureChanged": true,
+          "isolated": {
+            "feature": "U1 的装配用途",
+            "engineer": "U1 的 3 脚与L1 的 P$2 脚（2） 直接相连。留空后，U1 不再接入 N$1。还需确认这个脚在 VREG_TPS6103X 上负责输入、输出还是供电，才能判断L1 的哪项功能会受影响。"
+          }
+        },
+        {
+          "ref": "U2",
+          "pin": "P$13",
+          "net": "N$16",
+          "expect": "充电",
+          "basic": false,
+          "technical": false,
+          "match": false,
+          "feature": "U2 的装配用途",
+          "beginner": "U2 的 P$12 脚与R17 的 2 脚 直接相连。留空后，U2 不再接入 N$13。还需确认这个脚在 MCP73871 上负责输入、输出还是供电，才能判断R17 的哪项功能会受影响。",
+          "engineer": "U2 的 P$12 脚与R17 的 2 脚 直接相连。留空后，U2 不再接入 N$13。还需确认这个脚在 MCP73871 上负责输入、输出还是供电，才能判断R17 的哪项功能会受影响。",
+          "evidence": [
+            "U2 · P$1/VOUT1 ↔ C1 · 1 ↔ C4 · 1（VBAT）",
+            "U2 · P$20/VOUT2 ↔ C1 · 1 ↔ C4 · 1（VBAT）",
+            "U2 · P$10/VSS1 ↔ B1 · 1/- ↔ C1 · 2（GND）",
+            "U2 · P$11/VSS2 ↔ B1 · 1/- ↔ C1 · 2（GND）",
+            "U2 · P$21/THERMAL ↔ B1 · 1/- ↔ C1 · 2（GND）",
+            "U2 · P$12/PROG3 ↔ R17 · 2（N$13）",
+            "U2 · P$13/PROG1 ↔ R16 · 2（N$16）",
+            "U2 · P$14/VBAT1 ↔ B1 · 2/+ ↔ C7 · 1（VLIPO）"
+          ],
+          "signatureChanged": true,
+          "isolated": {
+            "feature": "U2 的装配用途",
+            "engineer": "U2 的 P$12 脚与R17 的 2 脚 直接相连。留空后，U2 不再接入 N$13。还需确认这个脚在 MCP73871 上负责输入、输出还是供电，才能判断R17 的哪项功能会受影响。"
+          }
+        }
+      ],
+      "comparisons": {
+        "components": {
+          "titles": 0,
+          "cards": 0,
+          "judgments": 0,
+          "nets": 0,
+          "boardChanged": false,
+          "contextChanged": false,
+          "candidatesChanged": false
+        },
+        "pins": {
+          "titles": 0,
+          "cards": 0,
+          "judgments": 0,
+          "nets": 0,
+          "boardChanged": false,
+          "contextChanged": false,
+          "candidatesChanged": false
+        },
+        "nets": {
+          "titles": 0,
+          "cards": 0,
+          "judgments": 0,
+          "nets": 0,
+          "boardChanged": false,
+          "contextChanged": false,
+          "candidatesChanged": false
+        },
+        "endpoints": {
+          "titles": 0,
+          "cards": 0,
+          "judgments": 0,
+          "nets": 0,
+          "boardChanged": false,
+          "contextChanged": false,
+          "candidatesChanged": false
+        },
+        "shuffle-17": {
+          "titles": 0,
+          "cards": 0,
+          "judgments": 0,
+          "nets": 0,
+          "boardChanged": false,
+          "contextChanged": false,
+          "candidatesChanged": false
+        },
+        "shuffle-8675309": {
+          "titles": 0,
+          "cards": 0,
+          "judgments": 0,
+          "nets": 0,
+          "boardChanged": false,
+          "contextChanged": false,
+          "candidatesChanged": false
+        }
+      },
+      "changes": {},
+      "diffs": {
+        "titles": [],
+        "cards": [],
+        "judgments": [],
+        "nets": []
+      },
+      "originalDigest": "20cd8f4a20eda298fafdae45b5d40145c6d5f0016d32fa79697523a57737409b"
+    },
+    {
+      "name": "SparkFun_Thing_Plus-RP2040",
+      "source": "https://github.com/sparkfun/SparkFun_Thing_Plus-RP2040/blob/38fd2d27eaa2e6e9c16e8496f7d1777f83df842a/Hardware/RP2040_Thing_Plus.sch",
+      "sha256": "1427aa2d386fe21ca1cb30b8437467c0be48adc4a79271e3c6d42c5dee96371e",
+      "parts": 63,
+      "nets": 62,
+      "pending": [
+        "R16",
+        "R5",
+        "R7",
+        "R9",
+        "U4",
+        "U6"
+      ],
+      "eligible": [
+        "R10",
+        "R17",
+        "R3、D4",
+        "R8、D3"
+      ],
+      "selected": 0,
+      "targets": [
+        {
+          "ref": "U4",
+          "pin": "1",
+          "net": "QSPI-CS",
+          "expect": "闪存",
+          "basic": false,
+          "technical": false,
+          "match": false,
+          "feature": "U4 的装配用途",
+          "beginner": "U4 的 2 脚与U5 的 55 脚（QSPI_SD1） 直接相连。留空后，U4 不再接入 QSPI-1。还需确认这个脚在 W25QXX 上负责输入、输出还是供电，才能判断U5 的哪项功能会受影响。",
+          "engineer": "U4 的 2 脚与U5 的 55 脚（QSPI_SD1） 直接相连。留空后，U4 不再接入 QSPI-1。还需确认这个脚在 W25QXX 上负责输入、输出还是供电，才能判断U5 的哪项功能会受影响。",
+          "evidence": [
+            "U4 · 1/!CS! ↔ R5 · 1 ↔ R9 · 1（QSPI-CS）",
+            "U4 · 2/D1/DO ↔ U5 · 55/QSPI_SD1（QSPI-1）",
+            "U4 · 3/D2/!WP! ↔ U5 · 54/QSPI_SD2（QSPI-2）",
+            "U4 · 4/GND ↔ C1 · 2 ↔ C10 · 2（GND）",
+            "U4 · 5/D0/DI ↔ U5 · 53/QSPI_SD0（QSPI-0）",
+            "U4 · 6/CLK ↔ U5 · 52/QSPI_SCLK（QSPI-CLK）",
+            "U4 · 7/D3/!HOLD! ↔ U5 · 51/QSPI_SD3（QSPI-3）",
+            "U4 · 8/VDD ↔ C17 · 1 ↔ C18 · 1（3.3V）"
+          ],
+          "signatureChanged": true,
+          "isolated": {
+            "feature": "U4 的装配用途",
+            "engineer": "U4 的 2 脚与U5 的 55 脚（QSPI_SD1） 直接相连。留空后，U4 不再接入 QSPI-1。还需确认这个脚在 W25QXX 上负责输入、输出还是供电，才能判断U5 的哪项功能会受影响。"
+          }
+        },
+        {
+          "ref": "U2",
+          "pin": "2",
+          "net": "V_BATT",
+          "expect": "电量",
+          "basic": true,
+          "technical": true,
+          "match": true,
+          "feature": "电池电量估算",
+          "beginner": "它测量电池的电压变化，估算还剩多少电。主控可以读取电量，决定何时提醒充电。拿掉后，程序可能读不到剩余电量。充电电路是否正常要另外确认。",
+          "engineer": "U2.2 (CELL) 和 VDD 共接 V_BATT，MAX17048 通过两线接口上报电量。I2C1_SDA 与 I2C1_SCL/GPIO23 也接到 J3。没有用它来设定充电电流。拿掉后，程序可能读不到剩余电量。充电电路是否正常要另外确认。 接线为 GND ↔ U2.1 (CTG) ↔ U2.4 (GND) ↔ U2.6 (QSTRT) ↔ U2.9 (GND)，V_BATT ↔ U2.2 (CELL) ↔ U2.3 (VDD)，BATT_ALERT ↔ U2.5 (!ALRT)，I2C1_SCL/GPIO23 ↔ U2.7 (SCL)。",
+          "evidence": [
+            "GND ↔ U2.1 (CTG) ↔ U2.4 (GND) ↔ U2.6 (QSTRT) ↔ U2.9 (GND)",
+            "V_BATT ↔ U2.2 (CELL) ↔ U2.3 (VDD)",
+            "BATT_ALERT ↔ U2.5 (!ALRT)",
+            "I2C1_SCL/GPIO23 ↔ U2.7 (SCL) ↔ J3.4",
+            "I2C1_SDA ↔ U2.8 (SDA) ↔ J3.3"
+          ],
+          "signatureChanged": true,
+          "isolated": {
+            "feature": "电池电压采样只有一个端点",
+            "engineer": "U2.2 (CELL) 在 JW_ISOLATED_PIN 上只有这一个端点。即使能和主控通信，也不能据此确认可以测到电池电量。先核对漏接、跨页连接和导出范围，不能据此判断可以不装。 接线为 GND ↔ U2.1 (CTG) ↔ U2.4 (GND) ↔ U2.6 (QSTRT) ↔ U2.9 (GND)，JW_ISOLATED_PIN ↔ U2.2 (CELL)，V_BATT ↔ U2.3 (VDD)，BATT_ALERT ↔ U2.5 (!ALRT)。"
+          }
+        }
+      ],
+      "comparisons": {
+        "components": {
+          "titles": 0,
+          "cards": 0,
+          "judgments": 0,
+          "nets": 0,
+          "boardChanged": false,
+          "contextChanged": false,
+          "candidatesChanged": false
+        },
+        "pins": {
+          "titles": 0,
+          "cards": 0,
+          "judgments": 0,
+          "nets": 0,
+          "boardChanged": false,
+          "contextChanged": false,
+          "candidatesChanged": false
+        },
+        "nets": {
+          "titles": 0,
+          "cards": 0,
+          "judgments": 0,
+          "nets": 0,
+          "boardChanged": false,
+          "contextChanged": false,
+          "candidatesChanged": false
+        },
+        "endpoints": {
+          "titles": 0,
+          "cards": 0,
+          "judgments": 0,
+          "nets": 0,
+          "boardChanged": false,
+          "contextChanged": false,
+          "candidatesChanged": false
+        },
+        "shuffle-17": {
+          "titles": 0,
+          "cards": 0,
+          "judgments": 0,
+          "nets": 0,
+          "boardChanged": false,
+          "contextChanged": false,
+          "candidatesChanged": false
+        },
+        "shuffle-8675309": {
+          "titles": 0,
+          "cards": 0,
+          "judgments": 0,
+          "nets": 0,
+          "boardChanged": false,
+          "contextChanged": false,
+          "candidatesChanged": false
+        }
+      },
+      "changes": {},
+      "diffs": {
+        "titles": [],
+        "cards": [],
+        "judgments": [],
+        "nets": []
+      },
+      "originalDigest": "2ef3db6495a6acab4e7c8d6175fbcf1c3d8cdfefadf5bd10cab19b4769aa8e76"
+    }
+  ]
+}

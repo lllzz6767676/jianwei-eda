@@ -1,0 +1,199 @@
+{
+  "model": "deepseek-ai/DeepSeek-V4-Pro",
+  "reportedModel": "deepseek-ai/DeepSeek-V4-Pro",
+  "protocol": "f19bd6625a534b98e16581705c14c4f1d4c220f2e0f814da4b3c02d29b52592b",
+  "signature": "dc3e142f74cfc8469e71a029424a94e91e9f5dafb48a88665daccacecb533591",
+  "options": {
+    "model": "deepseek-ai/DeepSeek-V4-Pro",
+    "stream": true,
+    "max_tokens": 8192,
+    "enable_thinking": true,
+    "response_format": {
+      "type": "json_object"
+    },
+    "thinking_budget": 32768,
+    "reasoning_effort": "max",
+    "stream_options": {
+      "include_usage": true
+    }
+  },
+  "thinking": true,
+  "finish": "stop",
+  "answerSha256": "a7b9d1e24b6fb163b3e1f520c2183c9c5b9e9b0c385c058a1c09599f85de4c38",
+  "items": [
+    {
+      "id": "T21",
+      "capability": "总线缓冲",
+      "beginner": "该 I2C 总线缓冲器用于增强 SDA/SCL 驱动能力并加快上升沿，支持长线或重负载总线。缺装时总线可能驱动不足，I2C 通信出现时序错误或设备无应答。",
+      "engineer": "SDA/SCL 从 CONN3 经器件缓冲后进入总线，EN 控制使能。需核实 VCC 电平、两侧上拉电阻和容性负载；总线缓冲仅改善驱动与上升时间，不能解决地址冲突或电平不匹配。",
+      "pins": [
+        {
+          "pin": "4",
+          "net": "N2"
+        },
+        {
+          "pin": "6",
+          "net": "N3"
+        }
+      ]
+    },
+    {
+      "id": "T22",
+      "capability": "加速度与运动检测",
+      "beginner": "该加速度与运动检测模块集成加速度、角速度和磁场传感器，通过 I2C 输出融合姿态数据。缺装后系统失去运动、方向和倾斜感知能力。",
+      "engineer": "I2C 的 SCL/SDA 经 Q3 接入模块，INT 提供中断，PS0/PS1 配置接口协议。需核实 3.3V 供电、I2C 地址脚和上拉、复位脚电平以及传感器配置参数；加速度与运动检测数据需校准。",
+      "pins": [
+        {
+          "pin": "19",
+          "net": "N7"
+        },
+        {
+          "pin": "20",
+          "net": "N8"
+        }
+      ]
+    },
+    {
+      "id": "T23",
+      "capability": "电流与功率测量",
+      "beginner": "该电流与功率测量器件用于高侧电流检测，将分流电阻压降转换为电流输出。缺装后无法测量负载电流或计算功率，可能失去过流保护依据。",
+      "engineer": "VIN+/VIN- 接外部分流电阻两端，OUT 输出与差分电压成比例的电流。需核实分流电阻阻值、VCC 共模范围、输出负载电阻及滤波；电流与功率测量精度受电阻温漂和增益电阻影响。",
+      "pins": [
+        {
+          "pin": "3",
+          "net": "N3"
+        },
+        {
+          "pin": "1",
+          "net": "N1"
+        }
+      ]
+    },
+    {
+      "id": "T24",
+      "capability": "主控微控制器",
+      "beginner": "作为主控微控制器运行固件，处理 USB 通信并控制板上外设。缺装后 USB 不识别，复位、GPIO 和串口功能全部失效。",
+      "engineer": "USB D-/D+ 差分信号经 R4/R5 到连接器，SPI 引脚用于编程和扩展，晶体提供时钟。需核实 UVCC/VBUS、UCAP、复位脚、晶振频率及固件是否已烧录；主控微控制器还要求 IO 电平与外设匹配。",
+      "pins": [
+        {
+          "pin": "3",
+          "net": "N1"
+        },
+        {
+          "pin": "4",
+          "net": "N2"
+        }
+      ]
+    },
+    {
+      "id": "T25",
+      "capability": "模数转换",
+      "beginner": "该模数转换芯片通过 I2C 采集四路模拟输入并输出数字结果，还提供一路模拟输出。缺装后模拟量采集和输出的相关功能不可用。",
+      "engineer": "AIN0-3 为模拟输入，SDA/SCL 经 I2C 输出转换结果，AOUT 提供模拟输出。需核实 A0-A2 决定的地址、VREF 基准电压、OSC/EXT 时钟或内部模式及输入电压范围；模数转换精度受基准和时钟影响。",
+      "pins": [
+        {
+          "pin": "1",
+          "net": "N1"
+        },
+        {
+          "pin": "10",
+          "net": "N6"
+        }
+      ]
+    },
+    {
+      "id": "T26",
+      "capability": "主控微控制器",
+      "beginner": "作为主控微控制器负责运行程序、读取模拟输入并驱动数字接口。缺装后整板控制和 UART 通信都会停止。",
+      "engineer": "PD0/PD1 的 RXD/TXD 用于 UART，模拟输入 PC0-5 用于 ADC，SPI 引脚用于编程。需核实复位脚、XTAL 晶体、VCC/GND 和熔丝位；主控微控制器工作还依赖外部复位和程序存储。",
+      "pins": [
+        {
+          "pin": "2",
+          "net": "N2"
+        },
+        {
+          "pin": "3",
+          "net": "N3"
+        }
+      ]
+    },
+    {
+      "id": "T27",
+      "capability": "气压检测",
+      "beginner": "该气压检测传感器通过 I2C 提供气压数据，可用于高度和气象测量。缺装后无法测量气压，相关补偿和记录功能失效。",
+      "engineer": "SCL/SDA 经 MOSFET Q1/Q2 接入 3.3V 总线，XCLR 控制复位，EOC 指示转换完成。需核实 I2C 上拉、MOSFET 电平方向、AVDD 电压和 XCLR 状态；气压检测还需保证传感器通孔与外界压力连通。",
+      "pins": [
+        {
+          "pin": "P$6",
+          "net": "N1"
+        },
+        {
+          "pin": "P$7",
+          "net": "N2"
+        }
+      ]
+    },
+    {
+      "id": "T28",
+      "capability": "RS-232 收发器",
+      "beginner": "该 RS-232 收发器实现逻辑电平与 RS-232 双极性电平互相转换。缺装后串口线缆侧不能通信，外部设备无法收发数据。",
+      "engineer": "T1IN/R1OUT 为逻辑侧信号，线侧的 T1OUT/R1IN 输出 RS-232 电平。需核实 C1-C4 电荷泵电容容值和耐压、VCC 电压及连接器方向；RS-232 收发器若电容错误或电压不匹配会出现电平异常。",
+      "pins": [
+        {
+          "pin": "11",
+          "net": "N11"
+        },
+        {
+          "pin": "12",
+          "net": "N12"
+        }
+      ]
+    },
+    {
+      "id": "T29",
+      "capability": "接口转接与引脚引出",
+      "beginner": "该接口转接与引脚引出器件把 Arduino 的电源、地、数字和模拟脚引到排针或焊盘。缺装后扩展模块无法可靠连接和插接。",
+      "engineer": "RX/TX 等网络经电阻或开关接到其他电路，仅负责接口转接与引脚引出。需核实母座/排针方向、焊点完整性、电源电压及外部模块电平；该器件不提供主动功能或电平转换。",
+      "pins": [
+        {
+          "pin": "RX",
+          "net": "N1"
+        },
+        {
+          "pin": "TX",
+          "net": "N2"
+        }
+      ]
+    },
+    {
+      "id": "T30",
+      "capability": "蜂窝移动通信",
+      "beginner": "该蜂窝移动通信模块支持 GSM/GPRS 并提供 GPS 定位功能，通过串口控制。缺装后无法拨号、短信、移动数据或定位。",
+      "engineer": "UART_TXD/RXD 为控制数据通道，SIM 接口和 GSM/GPS 天线提供网络与定位，PWRKEY/STATUS 控制开关机。需核实 VBAT 大电流供电、天线阻抗、SIM 卡和复位时序；蜂窝移动通信发射时电压跌落会影响注册。",
+      "pins": [
+        {
+          "pin": "P$14",
+          "net": "N1"
+        },
+        {
+          "pin": "P$15",
+          "net": "N2"
+        }
+      ]
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 5477,
+    "completion_tokens": 10813,
+    "total_tokens": 16290,
+    "completion_tokens_details": {
+      "reasoning_tokens": 9310
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 5477
+  },
+  "durationMs": 182172
+}

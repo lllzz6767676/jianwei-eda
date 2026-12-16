@@ -1,0 +1,420 @@
+{
+  "upstream": "examples/uno-rev3/A000066-cad-files.zip",
+  "upstreamSha256": "532b306cb153846eafc0ca9fe991d7a4dfa0c52dcefafa2efeaebf4b845ec820",
+  "eagleSha256": "f44b5a90b74757e91477fb3adb776ffc556d9ea5dd8cc6ef3c79c1bbba0aee23",
+  "version": "4.1.128",
+  "mode": "HALF_OFFLINE",
+  "page": "Arduino-UNO-Rev3-original_1",
+  "componentCount": 116,
+  "primitives": [
+    {
+      "ref": "ON",
+      "primitive": "ie152",
+      "unique": "a9a35ec4e018c815",
+      "type": "Component"
+    },
+    {
+      "ref": "RN4",
+      "primitive": "ie505",
+      "unique": "044704198b87ad6a",
+      "type": "Component"
+    },
+    {
+      "ref": "RN4",
+      "primitive": "ie512",
+      "unique": "044704198b87ad6a",
+      "type": "Component"
+    },
+    {
+      "ref": "RN4",
+      "primitive": "ie519",
+      "unique": "044704198b87ad6a",
+      "type": "Component"
+    },
+    {
+      "ref": "RN4",
+      "primitive": "ie526",
+      "unique": "044704198b87ad6a",
+      "type": "Component"
+    }
+  ],
+  "onAndRN4": [
+    {
+      "componentId": "a9a35ec4e018c815",
+      "props": {
+        "Designator": "ON",
+        "Device": "1f53dbd9aa8f60e9",
+        "Footprint": "",
+        "Name": "GREEN",
+        "Symbol": "0d2a22574492f047",
+        "Origin Footprint": "CHIP-LED0805",
+        "Description": "",
+        "DeviceName": "led_LED_CHIP-LED0805"
+      },
+      "attributeNames": [
+        "Add into BOM",
+        "Convert to PCB",
+        "Designator",
+        "Device",
+        "Footprint",
+        "PCB Layer",
+        "Name",
+        "Symbol",
+        "Origin Footprint",
+        "Unique ID",
+        "Description",
+        "Group ID",
+        "Channel ID",
+        "Reuse Block",
+        "DeviceName",
+        "FootprintName"
+      ],
+      "pins": {
+        "C": {
+          "name": "C",
+          "number": "C",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": "",
+          "props": {
+            "Pin Number": "C"
+          }
+        },
+        "A": {
+          "name": "A",
+          "number": "A",
+          "net": "N$3",
+          "pinClass": "",
+          "pinDifferentialPairClass": "",
+          "props": {
+            "Pin Number": "A"
+          }
+        }
+      }
+    },
+    {
+      "componentId": "044704198b87ad6a",
+      "props": {
+        "Designator": "RN4",
+        "Device": "3104244133e66ad8",
+        "Footprint": "",
+        "Name": "1K",
+        "Symbol": "b76228f2f0fc47d6",
+        "Relevance": "[]",
+        "Origin Footprint": "CAY16",
+        "Description": "",
+        "Multi-Part Group": "",
+        "DeviceName": "resistor-dil_4R-N_CAY16"
+      },
+      "attributeNames": [
+        "Add into BOM",
+        "Convert to PCB",
+        "Designator",
+        "Device",
+        "Footprint",
+        "PCB Layer",
+        "Name",
+        "Symbol",
+        "Relevance",
+        "Origin Footprint",
+        "Unique ID",
+        "Description",
+        "Multi-Part Group",
+        "Group ID",
+        "Channel ID",
+        "Reuse Block",
+        "DeviceName",
+        "FootprintName"
+      ],
+      "pins": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "IO1",
+          "pinClass": "",
+          "pinDifferentialPairClass": "",
+          "props": {
+            "Pin Number": "1"
+          }
+        },
+        "2": {
+          "name": "1",
+          "number": "2",
+          "net": "IO0",
+          "pinClass": "",
+          "pinDifferentialPairClass": "",
+          "props": {
+            "Pin Number": "2"
+          }
+        },
+        "3": {
+          "name": "1",
+          "number": "3",
+          "net": "+5V",
+          "pinClass": "",
+          "pinDifferentialPairClass": "",
+          "props": {
+            "Pin Number": "3"
+          }
+        },
+        "4": {
+          "name": "1",
+          "number": "4",
+          "net": "+5V",
+          "pinClass": "",
+          "pinDifferentialPairClass": "",
+          "props": {
+            "Pin Number": "4"
+          }
+        },
+        "5": {
+          "name": "2",
+          "number": "5",
+          "net": "N$3",
+          "pinClass": "",
+          "pinDifferentialPairClass": "",
+          "props": {
+            "Pin Number": "5"
+          }
+        },
+        "6": {
+          "name": "2",
+          "number": "6",
+          "net": "N$3",
+          "pinClass": "",
+          "pinDifferentialPairClass": "",
+          "props": {
+            "Pin Number": "6"
+          }
+        },
+        "7": {
+          "name": "2",
+          "number": "7",
+          "net": "M8RXD",
+          "pinClass": "",
+          "pinDifferentialPairClass": "",
+          "props": {
+            "Pin Number": "7"
+          }
+        },
+        "8": {
+          "name": "2",
+          "number": "8",
+          "net": "M8TXD",
+          "pinClass": "",
+          "pinDifferentialPairClass": "",
+          "props": {
+            "Pin Number": "8"
+          }
+        }
+      }
+    }
+  ],
+  "onPeers": [
+    {
+      "componentId": "0e963ebb073fd89e",
+      "ref": "TP_ONL",
+      "pins": {
+        "X": {
+          "name": "TESTP",
+          "number": "X",
+          "net": "N$3",
+          "pinClass": "",
+          "pinDifferentialPairClass": "",
+          "props": {
+            "Pin Number": "X"
+          }
+        }
+      }
+    }
+  ],
+  "nativeNetlist": "build\\host\\v2100-recheck\\desktop-uno\\arduino-eagle-AzdETr\\jlc-native-uno.json",
+  "nativeNetlistSha256": "76738629c646a43808b23ee9a0ba06e3ff6bbdde1f54379fe9a0f544f189c3a1",
+  "package": {
+    "version": "2.10.0",
+    "sha256": "306b50b11e434ae513b4b52c7143e4f1a2ae478d5d6c46ec719f40ac0bfad98b",
+    "entrySha256": "902f8b9081905fc6533d1b9864efe3800d66ed41c3121d37b90c08bc6605be94"
+  },
+  "revision": {
+    "scope": "宿主原始网表与仅改 ON.C 的内存副本，未写回 EDA。",
+    "matched": 116,
+    "before": 3,
+    "after": 2,
+    "change": {
+      "kind": "pin",
+      "ref": "ON",
+      "field": "ON.C",
+      "before": "GND",
+      "after": "IO0",
+      "peers": [
+        "IOL.1",
+        "RN4.2 / 1",
+        "TP_0.X / TESTP",
+        "ZU4.2 / (RXD)PD0"
+      ]
+    },
+    "outcomes": [
+      [
+        [
+          "ON"
+        ],
+        "blocked"
+      ],
+      [
+        [
+          "RX"
+        ],
+        "stable"
+      ],
+      [
+        [
+          "TX"
+        ],
+        "stable"
+      ]
+    ],
+    "unchangedDifferences": 0
+  },
+  "executionScope": "真实原生图页与网表，正式包处理器读取原生器件对象。测试代码派发选择及面板消息，未安装扩展。",
+  "product": {
+    "phase": "uno",
+    "handlers": [
+      "activate",
+      "closeReader",
+      "exportProjectHtml",
+      "openReader"
+    ],
+    "selected": [
+      {
+        "impact": {
+          "refs": [
+            "RN4"
+          ],
+          "paths": 0,
+          "states": [],
+          "limited": false
+        },
+        "ref": "RN4",
+        "title": "RN4 1K",
+        "topology": "unknown",
+        "componentCount": 116,
+        "netCount": 62,
+        "endpoints": [
+          "RN4 · 1 → IO1",
+          "RN4 · 2/1 → IO0",
+          "RN4 · 3/1 → +5V",
+          "RN4 · 4/1 → +5V",
+          "RN4 · 5/2 → N$3",
+          "RN4 · 6/2 → N$3",
+          "RN4 · 7/2 → M8RXD",
+          "RN4 · 8/2 → M8TXD"
+        ],
+        "selectedPins": null,
+        "engineer": "RN4 含 4 节独立电阻，图中有 4 节的两端分别接到不同网络。A、B 通道连接串口信号。需要这些串口通路时应保留整个 RN4。",
+        "beginner": "图上分开画的 4 个电阻装在同一颗 RN4 里。A、B 通道连接串口信号。需要这些串口通路时应保留整个 RN4。",
+        "evidence": [
+          "RN4 A　RN4.1 → IO1 / ZU4.3 ((TXD)PD1) ↔ RN4.8 → M8TXD / U3.8 ((RXD1/AIN1/INT2)PD2)",
+          "RN4 B　RN4.2 → IO0 / ZU4.2 ((RXD)PD0) ↔ RN4.7 → M8RXD / U3.9 ((TXD1/INT3)PD3)",
+          "RN4 C　RN4.3 → +5V ↔ RN4.6 → N$3",
+          "RN4 D　RN4.4 → +5V ↔ RN4.5 → N$3"
+        ],
+        "packageSummary": "RN4 含 4 节独立电阻，图中有 4 节的两端分别接到不同网络。A、B 通道连接串口信号。需要这些串口通路时应保留整个 RN4。",
+        "citedNets": [
+          {
+            "id": "N2",
+            "line": "IO0 = RN4.2(1), IOL.1, TP_0.X(TESTP), ZU4.2((RXD)PD0)"
+          },
+          {
+            "id": "N3",
+            "line": "IO1 = RN4.1, IOL.2, TP_1.X(TESTP), ZU4.3((TXD)PD1)"
+          },
+          {
+            "id": "N4",
+            "line": "M8RXD = RN4.7(2), TP_RX.X(TESTP), U3.9((TXD1/INT3)PD3)"
+          },
+          {
+            "id": "N5",
+            "line": "M8TXD = RN4.8(2), TP_TX.X(TESTP), U3.8((RXD1/AIN1/INT2)PD2)"
+          },
+          {
+            "id": "N6",
+            "line": "N$3 = RN4.5(2), RN4.6(2), ON.A, TP_ONL.X(TESTP)"
+          }
+        ]
+      },
+      {
+        "impact": {
+          "refs": [
+            "ON"
+          ],
+          "paths": 0,
+          "states": [],
+          "limited": false
+        },
+        "ref": "ON",
+        "title": "ON led_LED_CHIP-LED0805",
+        "topology": "unknown",
+        "componentCount": 116,
+        "netCount": 62,
+        "endpoints": [
+          "ON · A → N$3",
+          "ON · C → GND"
+        ],
+        "selectedPins": null,
+        "engineer": "RN4 的 C、D 通道并联。按每节 1000 Ω 算，等效 500 Ω。+5V 经这些电阻连到 ON.A，另一脚接 GND。电源电压足够时，这盏灯会一直亮。A、B 通道连接串口信号。需要这些串口通路时应保留整个 RN4。",
+        "beginner": "电源电压足够时，这盏灯会一直亮。只留空 ON，这盏灯就不会亮，RN4 的其他通道仍然接通。若使用、调试和验收都用不到这个提示，可以只省这盏灯。",
+        "evidence": [
+          "RN4 A　RN4.1 → IO1 / ZU4.3 ((TXD)PD1) ↔ RN4.8 → M8TXD / U3.8 ((RXD1/AIN1/INT2)PD2)",
+          "RN4 B　RN4.2 → IO0 / ZU4.2 ((RXD)PD0) ↔ RN4.7 → M8RXD / U3.9 ((TXD1/INT3)PD3)",
+          "RN4 C　RN4.3 → +5V ↔ RN4.6 → N$3",
+          "RN4 D　RN4.4 → +5V ↔ RN4.5 → N$3",
+          "ON.A → N$3；ON.C → GND"
+        ],
+        "packageSummary": "RN4 的 C、D 通道并联。按每节 1000 Ω 算，等效 500 Ω。+5V 经这些电阻连到 ON.A，另一脚接 GND。电源电压足够时，这盏灯会一直亮。A、B 通道连接串口信号。需要这些串口通路时应保留整个 RN4。",
+        "citedNets": [
+          {
+            "id": "N2",
+            "line": "N$3 = ON.A, RN4.5(2), RN4.6(2), TP_ONL.X(TESTP)"
+          },
+          {
+            "id": "N4",
+            "line": "IO0 = IOL.1, RN4.2(1), TP_0.X(TESTP), ZU4.2((RXD)PD0)"
+          },
+          {
+            "id": "N5",
+            "line": "IO1 = IOL.2, RN4.1, TP_1.X(TESTP), ZU4.3((TXD)PD1)"
+          },
+          {
+            "id": "N6",
+            "line": "M8RXD = RN4.7(2), TP_RX.X(TESTP), U3.9((TXD1/INT3)PD3)"
+          },
+          {
+            "id": "N7",
+            "line": "M8TXD = RN4.8(2), TP_TX.X(TESTP), U3.8((RXD1/AIN1/INT2)PD2)"
+          }
+        ]
+      }
+    ],
+    "guide": {
+      "components": 116,
+      "nets": 62
+    },
+    "nativeDocumentReady": true,
+    "extensionNetworkRequests": 0,
+    "frames": [
+      {
+        "url": "/iframe/index.html",
+        "width": 390,
+        "height": 620,
+        "id": "reader-panel"
+      },
+      {
+        "url": "/iframe/index.html",
+        "width": 390,
+        "height": 620,
+        "id": "reader-panel"
+      }
+    ],
+    "messages": []
+  }
+}

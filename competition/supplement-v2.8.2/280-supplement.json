@@ -1,0 +1,760 @@
+{
+  "name": "280",
+  "protocol": "f80671a947401fed09335c4c8631e413039ba5d2c0c5b483d47b24feff4707bc",
+  "files": [
+    {
+      "file": "competition/cross-v2.8.0/deepseek-T01.json",
+      "sha256": "5c260e11c469a4c5a50052f21bb7c48504e97d817190c820e3e69f73358bf6b8"
+    },
+    {
+      "file": "competition/cross-v2.8.0/glm-T01.json",
+      "sha256": "357cf4769486daec14507ce03c31eb244a56ab60160c7e5658b17e55814fade3"
+    },
+    {
+      "file": "competition/cross-v2.8.0/deepseek-T11.json",
+      "sha256": "b5b3c39aec79e2b24861296e7bf888e063bee1f6ea59ee9d0d1e571d9153bfd4"
+    },
+    {
+      "file": "competition/cross-v2.8.0/glm-T11.json",
+      "sha256": "a8ee12841b3bed8088ed8655b27ce6934d924f1ae1da239f3de89526ccd4fb60"
+    },
+    {
+      "file": "competition/cross-v2.8.0/deepseek-T21.json",
+      "sha256": "59b2c543bc772fd883dda798c9171078b1d8391548e3684a998edced77d9cd72"
+    },
+    {
+      "file": "competition/cross-v2.8.0/glm-T21.json",
+      "sha256": "f56646144bda9b3204bcf5934f79365b7b343466d44594879e474cb9f5ea6227"
+    },
+    {
+      "file": "competition/cross-v2.8.0/deepseek-T31.json",
+      "sha256": "6a62926f65efb3bf0a470b5c0d5aa72b31f427b969b0cbb614b57fa49f3d0aa2"
+    },
+    {
+      "file": "competition/supplement-v2.8.2/280-glm-T31.json",
+      "sha256": "be4d78d504b5288ad460bed7edd378c47042e4b6ab1effff9ad548463ff98693"
+    },
+    {
+      "file": "competition/supplement-v2.8.2/280-deepseek-T41.json",
+      "sha256": "189cdb819c42b8d19caa032e4fc5687cf28eafdcf54f0f09c718274b7d22e96d"
+    },
+    {
+      "file": "competition/supplement-v2.8.2/280-glm-T41.json",
+      "sha256": "098c6dd15f73f3632bc98dce3e7675fced40c8f667f1debf63e759051c6e27a4"
+    }
+  ],
+  "total": 50,
+  "assisted": 46,
+  "rows": [
+    {
+      "id": "T01",
+      "previous": true,
+      "assisted": true,
+      "source": "本机",
+      "decision": {
+        "status": "disagree",
+        "members": [],
+        "message": "模型对用途的判断不同（总线缓冲、电平转换）。保留本机讲解。"
+      }
+    },
+    {
+      "id": "T02",
+      "previous": true,
+      "assisted": true,
+      "source": "本机",
+      "decision": {
+        "status": "agree",
+        "title": "主控微控制器",
+        "members": [
+          "deepseek-ai/DeepSeek-V4-Pro",
+          "zai-org/GLM-5.3"
+        ],
+        "message": "2 款模型均判断为主控微控制器，各自至少两条引脚接线核对通过。与本机类别一致。实际工作状态仍需确认。"
+      }
+    },
+    {
+      "id": "T03",
+      "previous": true,
+      "assisted": true,
+      "source": "本机",
+      "decision": {
+        "status": "agree",
+        "title": "主控微控制器",
+        "members": [
+          "deepseek-ai/DeepSeek-V4-Pro",
+          "zai-org/GLM-5.3"
+        ],
+        "message": "2 款模型均判断为主控微控制器，各自至少两条引脚接线核对通过。与本机类别一致。实际工作状态仍需确认。"
+      }
+    },
+    {
+      "id": "T04",
+      "previous": true,
+      "assisted": true,
+      "source": "本机",
+      "decision": {
+        "status": "insufficient",
+        "members": [],
+        "message": "缺少两份能核对用途和两条引脚接线的独立回答。保留本机讲解。"
+      }
+    },
+    {
+      "id": "T05",
+      "previous": true,
+      "assisted": true,
+      "source": "本机",
+      "decision": {
+        "status": "insufficient",
+        "members": [],
+        "message": "缺少两份能核对用途和两条引脚接线的独立回答。保留本机讲解。"
+      }
+    },
+    {
+      "id": "T06",
+      "previous": true,
+      "assisted": true,
+      "source": "本机",
+      "decision": {
+        "status": "agree",
+        "title": "输入输出扩展",
+        "members": [
+          "deepseek-ai/DeepSeek-V4-Pro",
+          "zai-org/GLM-5.3"
+        ],
+        "message": "2 款模型均判断为输入输出扩展，各自至少两条引脚接线核对通过。与本机类别一致。实际工作状态仍需确认。"
+      }
+    },
+    {
+      "id": "T07",
+      "previous": true,
+      "assisted": true,
+      "source": "本机",
+      "decision": {
+        "status": "agree",
+        "title": "加速度与运动检测",
+        "members": [
+          "deepseek-ai/DeepSeek-V4-Pro",
+          "zai-org/GLM-5.3"
+        ],
+        "message": "2 款模型均判断为加速度与运动检测，各自至少两条引脚接线核对通过。与本机类别一致。实际工作状态仍需确认。"
+      }
+    },
+    {
+      "id": "T08",
+      "previous": true,
+      "assisted": true,
+      "source": "本机",
+      "decision": {
+        "status": "disagree",
+        "members": [],
+        "message": "模型对用途的判断不同（稳压与电源转换、降压稳压电源）。保留本机讲解。"
+      }
+    },
+    {
+      "id": "T09",
+      "previous": true,
+      "assisted": true,
+      "source": "本机",
+      "decision": {
+        "status": "agree",
+        "title": "加速度与运动检测",
+        "members": [
+          "deepseek-ai/DeepSeek-V4-Pro",
+          "zai-org/GLM-5.3"
+        ],
+        "message": "2 款模型均判断为加速度与运动检测，各自至少两条引脚接线核对通过。与本机类别一致。实际工作状态仍需确认。"
+      }
+    },
+    {
+      "id": "T10",
+      "previous": true,
+      "assisted": true,
+      "source": "本机",
+      "decision": {
+        "status": "disagree",
+        "members": [],
+        "message": "模型对用途的判断不同（压力检测、气压检测）。保留本机讲解。"
+      }
+    },
+    {
+      "id": "T11",
+      "previous": true,
+      "assisted": true,
+      "source": "本机",
+      "decision": {
+        "status": "insufficient",
+        "members": [],
+        "message": "缺少两份能核对用途和两条引脚接线的独立回答。保留本机讲解。"
+      }
+    },
+    {
+      "id": "T12",
+      "previous": true,
+      "assisted": true,
+      "source": "本机",
+      "decision": {
+        "status": "agree",
+        "title": "模数转换",
+        "members": [
+          "deepseek-ai/DeepSeek-V4-Pro",
+          "zai-org/GLM-5.3"
+        ],
+        "message": "2 款模型均判断为模数转换，各自至少两条引脚接线核对通过。与本机类别一致。实际工作状态仍需确认。"
+      }
+    },
+    {
+      "id": "T13",
+      "previous": true,
+      "assisted": true,
+      "source": "本机",
+      "decision": {
+        "status": "agree",
+        "title": "热电偶测温",
+        "members": [
+          "deepseek-ai/DeepSeek-V4-Pro",
+          "zai-org/GLM-5.3"
+        ],
+        "message": "2 款模型均判断为热电偶测温，各自至少两条引脚接线核对通过。与本机类别一致。实际工作状态仍需确认。"
+      }
+    },
+    {
+      "id": "T14",
+      "previous": true,
+      "assisted": true,
+      "source": "本机",
+      "decision": {
+        "status": "agree",
+        "title": "光照检测",
+        "members": [
+          "deepseek-ai/DeepSeek-V4-Pro",
+          "zai-org/GLM-5.3"
+        ],
+        "message": "2 款模型均判断为光照检测，各自至少两条引脚接线核对通过。与本机类别一致。实际工作状态仍需确认。"
+      }
+    },
+    {
+      "id": "T15",
+      "previous": true,
+      "assisted": true,
+      "source": "本机",
+      "decision": {
+        "status": "agree",
+        "title": "接近与手势检测",
+        "members": [
+          "deepseek-ai/DeepSeek-V4-Pro",
+          "zai-org/GLM-5.3"
+        ],
+        "message": "2 款模型均判断为接近与手势检测，各自至少两条引脚接线核对通过。与本机类别一致。实际工作状态仍需确认。"
+      }
+    },
+    {
+      "id": "T16",
+      "previous": true,
+      "assisted": true,
+      "source": "本机",
+      "decision": {
+        "status": "agree",
+        "title": "USB 转串口桥接",
+        "members": [
+          "deepseek-ai/DeepSeek-V4-Pro",
+          "zai-org/GLM-5.3"
+        ],
+        "message": "2 款模型均判断为USB 转串口桥接，各自至少两条引脚接线核对通过。与本机类别一致。实际工作状态仍需确认。"
+      }
+    },
+    {
+      "id": "T17",
+      "previous": true,
+      "assisted": true,
+      "source": "本机",
+      "decision": {
+        "status": "agree",
+        "title": "屏幕显示",
+        "members": [
+          "deepseek-ai/DeepSeek-V4-Pro",
+          "zai-org/GLM-5.3"
+        ],
+        "message": "2 款模型均判断为屏幕显示，各自至少两条引脚接线核对通过。与本机类别一致。实际工作状态仍需确认。"
+      }
+    },
+    {
+      "id": "T18",
+      "previous": true,
+      "assisted": true,
+      "source": "本机",
+      "decision": {
+        "status": "agree",
+        "title": "LED 亮度驱动",
+        "members": [
+          "deepseek-ai/DeepSeek-V4-Pro",
+          "zai-org/GLM-5.3"
+        ],
+        "message": "2 款模型均判断为LED 亮度驱动，各自至少两条引脚接线核对通过。与本机类别一致。实际工作状态仍需确认。"
+      }
+    },
+    {
+      "id": "T19",
+      "previous": false,
+      "assisted": true,
+      "source": "deepseek-ai/DeepSeek-V4-Pro",
+      "decision": {
+        "status": "agree",
+        "title": "数字电位器",
+        "members": [
+          "deepseek-ai/DeepSeek-V4-Pro",
+          "zai-org/GLM-5.3"
+        ],
+        "message": "2 款模型均判断为数字电位器，各自至少两条引脚接线核对通过。本机仅核实接线。实际工作状态仍需确认。"
+      }
+    },
+    {
+      "id": "T20",
+      "previous": false,
+      "assisted": false,
+      "source": "本机",
+      "decision": {
+        "status": "agree",
+        "title": "总线缓冲",
+        "members": [
+          "deepseek-ai/DeepSeek-V4-Pro",
+          "zai-org/GLM-5.3"
+        ],
+        "message": "2 款模型均判断为总线缓冲，各自至少两条引脚接线核对通过。本机仅核实接线。实际工作状态仍需确认。"
+      }
+    },
+    {
+      "id": "T21",
+      "previous": false,
+      "assisted": false,
+      "source": "本机",
+      "decision": {
+        "status": "agree",
+        "title": "低功耗蓝牙通信",
+        "members": [
+          "deepseek-ai/DeepSeek-V4-Pro",
+          "zai-org/GLM-5.3"
+        ],
+        "message": "2 款模型均判断为低功耗蓝牙通信，各自至少两条引脚接线核对通过。与本机类别一致。实际工作状态仍需确认。"
+      }
+    },
+    {
+      "id": "T22",
+      "previous": true,
+      "assisted": true,
+      "source": "本机",
+      "decision": {
+        "status": "agree",
+        "title": "USB 转串口桥接",
+        "members": [
+          "deepseek-ai/DeepSeek-V4-Pro",
+          "zai-org/GLM-5.3"
+        ],
+        "message": "2 款模型均判断为USB 转串口桥接，各自至少两条引脚接线核对通过。与本机类别一致。实际工作状态仍需确认。"
+      }
+    },
+    {
+      "id": "T23",
+      "previous": true,
+      "assisted": true,
+      "source": "本机",
+      "decision": {
+        "status": "agree",
+        "title": "主控微控制器",
+        "members": [
+          "deepseek-ai/DeepSeek-V4-Pro",
+          "zai-org/GLM-5.3"
+        ],
+        "message": "2 款模型均判断为主控微控制器，各自至少两条引脚接线核对通过。与本机类别一致。实际工作状态仍需确认。"
+      }
+    },
+    {
+      "id": "T24",
+      "previous": true,
+      "assisted": true,
+      "source": "本机",
+      "decision": {
+        "status": "disagree",
+        "members": [],
+        "message": "模型对用途的判断不同（总线缓冲、电平转换）。保留本机讲解。"
+      }
+    },
+    {
+      "id": "T25",
+      "previous": true,
+      "assisted": true,
+      "source": "本机",
+      "decision": {
+        "status": "agree",
+        "title": "加速度与运动检测",
+        "members": [
+          "deepseek-ai/DeepSeek-V4-Pro",
+          "zai-org/GLM-5.3"
+        ],
+        "message": "2 款模型均判断为加速度与运动检测，各自至少两条引脚接线核对通过。与本机类别一致。实际工作状态仍需确认。"
+      }
+    },
+    {
+      "id": "T26",
+      "previous": true,
+      "assisted": true,
+      "source": "本机",
+      "decision": {
+        "status": "agree",
+        "title": "加速度与运动检测",
+        "members": [
+          "deepseek-ai/DeepSeek-V4-Pro",
+          "zai-org/GLM-5.3"
+        ],
+        "message": "2 款模型均判断为加速度与运动检测，各自至少两条引脚接线核对通过。与本机类别一致。实际工作状态仍需确认。"
+      }
+    },
+    {
+      "id": "T27",
+      "previous": true,
+      "assisted": true,
+      "source": "本机",
+      "decision": {
+        "status": "agree",
+        "title": "电池充电管理",
+        "members": [
+          "deepseek-ai/DeepSeek-V4-Pro",
+          "zai-org/GLM-5.3"
+        ],
+        "message": "2 款模型均判断为电池充电管理，各自至少两条引脚接线核对通过。与本机类别一致。实际工作状态仍需确认。"
+      }
+    },
+    {
+      "id": "T28",
+      "previous": true,
+      "assisted": true,
+      "source": "本机",
+      "decision": {
+        "status": "agree",
+        "title": "主控微控制器",
+        "members": [
+          "deepseek-ai/DeepSeek-V4-Pro",
+          "zai-org/GLM-5.3"
+        ],
+        "message": "2 款模型均判断为主控微控制器，各自至少两条引脚接线核对通过。与本机类别一致。实际工作状态仍需确认。"
+      }
+    },
+    {
+      "id": "T29",
+      "previous": true,
+      "assisted": true,
+      "source": "本机",
+      "decision": {
+        "status": "agree",
+        "title": "主控微控制器",
+        "members": [
+          "deepseek-ai/DeepSeek-V4-Pro",
+          "zai-org/GLM-5.3"
+        ],
+        "message": "2 款模型均判断为主控微控制器，各自至少两条引脚接线核对通过。与本机类别一致。实际工作状态仍需确认。"
+      }
+    },
+    {
+      "id": "T30",
+      "previous": true,
+      "assisted": true,
+      "source": "本机",
+      "decision": {
+        "status": "agree",
+        "title": "主控微控制器",
+        "members": [
+          "deepseek-ai/DeepSeek-V4-Pro",
+          "zai-org/GLM-5.3"
+        ],
+        "message": "2 款模型均判断为主控微控制器，各自至少两条引脚接线核对通过。与本机类别一致。实际工作状态仍需确认。"
+      }
+    },
+    {
+      "id": "T31",
+      "previous": false,
+      "assisted": false,
+      "source": "本机",
+      "decision": {
+        "status": "conflict",
+        "title": "无线射频通信",
+        "members": [
+          "deepseek-ai/DeepSeek-V4-Pro",
+          "zai-org/GLM-5.3"
+        ],
+        "message": "本机识别为低功耗蓝牙通信，模型倾向于无线射频通信。请对照实装型号和手册，保留本机讲解。"
+      }
+    },
+    {
+      "id": "T32",
+      "previous": true,
+      "assisted": true,
+      "source": "本机",
+      "decision": {
+        "status": "agree",
+        "title": "屏幕显示",
+        "members": [
+          "deepseek-ai/DeepSeek-V4-Pro",
+          "zai-org/GLM-5.3"
+        ],
+        "message": "2 款模型均判断为屏幕显示，各自至少两条引脚接线核对通过。与本机类别一致。实际工作状态仍需确认。"
+      }
+    },
+    {
+      "id": "T33",
+      "previous": true,
+      "assisted": true,
+      "source": "本机",
+      "decision": {
+        "status": "agree",
+        "title": "卫星定位",
+        "members": [
+          "deepseek-ai/DeepSeek-V4-Pro",
+          "zai-org/GLM-5.3"
+        ],
+        "message": "2 款模型均判断为卫星定位，各自至少两条引脚接线核对通过。与本机类别一致。实际工作状态仍需确认。"
+      }
+    },
+    {
+      "id": "T34",
+      "previous": true,
+      "assisted": true,
+      "source": "本机",
+      "decision": {
+        "status": "agree",
+        "title": "主控微控制器",
+        "members": [
+          "deepseek-ai/DeepSeek-V4-Pro",
+          "zai-org/GLM-5.3"
+        ],
+        "message": "2 款模型均判断为主控微控制器，各自至少两条引脚接线核对通过。与本机类别一致。实际工作状态仍需确认。"
+      }
+    },
+    {
+      "id": "T35",
+      "previous": true,
+      "assisted": true,
+      "source": "本机",
+      "decision": {
+        "status": "agree",
+        "title": "音频功放",
+        "members": [
+          "deepseek-ai/DeepSeek-V4-Pro",
+          "zai-org/GLM-5.3"
+        ],
+        "message": "2 款模型均判断为音频功放，各自至少两条引脚接线核对通过。与本机类别一致。实际工作状态仍需确认。"
+      }
+    },
+    {
+      "id": "T36",
+      "previous": true,
+      "assisted": true,
+      "source": "本机",
+      "decision": {
+        "status": "agree",
+        "title": "电平转换",
+        "members": [
+          "deepseek-ai/DeepSeek-V4-Pro",
+          "zai-org/GLM-5.3"
+        ],
+        "message": "2 款模型均判断为电平转换，各自至少两条引脚接线核对通过。与本机类别一致。实际工作状态仍需确认。"
+      }
+    },
+    {
+      "id": "T37",
+      "previous": false,
+      "assisted": false,
+      "source": "本机",
+      "decision": {
+        "status": "disagree",
+        "members": [],
+        "message": "模型对用途的判断不同（稳压与电源转换、降压稳压电源）。保留本机讲解。"
+      }
+    },
+    {
+      "id": "T38",
+      "previous": true,
+      "assisted": true,
+      "source": "本机",
+      "decision": {
+        "status": "agree",
+        "title": "热电偶测温",
+        "members": [
+          "deepseek-ai/DeepSeek-V4-Pro",
+          "zai-org/GLM-5.3"
+        ],
+        "message": "2 款模型均判断为热电偶测温，各自至少两条引脚接线核对通过。与本机类别一致。实际工作状态仍需确认。"
+      }
+    },
+    {
+      "id": "T39",
+      "previous": true,
+      "assisted": true,
+      "source": "本机",
+      "decision": {
+        "status": "agree",
+        "title": "电容触摸检测",
+        "members": [
+          "deepseek-ai/DeepSeek-V4-Pro",
+          "zai-org/GLM-5.3"
+        ],
+        "message": "2 款模型均判断为电容触摸检测，各自至少两条引脚接线核对通过。与本机类别一致。实际工作状态仍需确认。"
+      }
+    },
+    {
+      "id": "T40",
+      "previous": true,
+      "assisted": true,
+      "source": "本机",
+      "decision": {
+        "status": "agree",
+        "title": "电平转换",
+        "members": [
+          "deepseek-ai/DeepSeek-V4-Pro",
+          "zai-org/GLM-5.3"
+        ],
+        "message": "2 款模型均判断为电平转换，各自至少两条引脚接线核对通过。与本机类别一致。实际工作状态仍需确认。"
+      }
+    },
+    {
+      "id": "T41",
+      "previous": true,
+      "assisted": true,
+      "source": "本机",
+      "decision": {
+        "status": "disagree",
+        "members": [],
+        "message": "模型对用途的判断不同（光照检测、接近与手势检测）。保留本机讲解。"
+      }
+    },
+    {
+      "id": "T42",
+      "previous": true,
+      "assisted": true,
+      "source": "本机",
+      "decision": {
+        "status": "agree",
+        "title": "USB 转串口桥接",
+        "members": [
+          "deepseek-ai/DeepSeek-V4-Pro",
+          "zai-org/GLM-5.3"
+        ],
+        "message": "2 款模型均判断为USB 转串口桥接，各自至少两条引脚接线核对通过。与本机类别一致。实际工作状态仍需确认。"
+      }
+    },
+    {
+      "id": "T43",
+      "previous": true,
+      "assisted": true,
+      "source": "本机",
+      "decision": {
+        "status": "agree",
+        "title": "温度测量",
+        "members": [
+          "deepseek-ai/DeepSeek-V4-Pro",
+          "zai-org/GLM-5.3"
+        ],
+        "message": "2 款模型均判断为温度测量，各自至少两条引脚接线核对通过。与本机类别一致。实际工作状态仍需确认。"
+      }
+    },
+    {
+      "id": "T44",
+      "previous": true,
+      "assisted": true,
+      "source": "本机",
+      "decision": {
+        "status": "insufficient",
+        "members": [],
+        "message": "缺少两份能核对用途和两条引脚接线的独立回答。保留本机讲解。"
+      }
+    },
+    {
+      "id": "T45",
+      "previous": true,
+      "assisted": true,
+      "source": "本机",
+      "decision": {
+        "status": "conflict",
+        "title": "显示驱动",
+        "members": [
+          "deepseek-ai/DeepSeek-V4-Pro",
+          "zai-org/GLM-5.3"
+        ],
+        "message": "本机识别为LED 亮度驱动，模型倾向于显示驱动。请对照实装型号和手册，保留本机讲解。"
+      }
+    },
+    {
+      "id": "T46",
+      "previous": true,
+      "assisted": true,
+      "source": "本机",
+      "decision": {
+        "status": "agree",
+        "title": "输入输出扩展",
+        "members": [
+          "deepseek-ai/DeepSeek-V4-Pro",
+          "zai-org/GLM-5.3"
+        ],
+        "message": "2 款模型均判断为输入输出扩展，各自至少两条引脚接线核对通过。与本机类别一致。实际工作状态仍需确认。"
+      }
+    },
+    {
+      "id": "T47",
+      "previous": true,
+      "assisted": true,
+      "source": "本机",
+      "decision": {
+        "status": "agree",
+        "title": "时钟发生器",
+        "members": [
+          "deepseek-ai/DeepSeek-V4-Pro",
+          "zai-org/GLM-5.3"
+        ],
+        "message": "2 款模型均判断为时钟发生器，各自至少两条引脚接线核对通过。与本机类别一致。实际工作状态仍需确认。"
+      }
+    },
+    {
+      "id": "T48",
+      "previous": true,
+      "assisted": true,
+      "source": "本机",
+      "decision": {
+        "status": "agree",
+        "title": "主控微控制器",
+        "members": [
+          "deepseek-ai/DeepSeek-V4-Pro",
+          "zai-org/GLM-5.3"
+        ],
+        "message": "2 款模型均判断为主控微控制器，各自至少两条引脚接线核对通过。与本机类别一致。实际工作状态仍需确认。"
+      }
+    },
+    {
+      "id": "T49",
+      "previous": true,
+      "assisted": true,
+      "source": "本机",
+      "decision": {
+        "status": "agree",
+        "title": "光照检测",
+        "members": [
+          "deepseek-ai/DeepSeek-V4-Pro",
+          "zai-org/GLM-5.3"
+        ],
+        "message": "2 款模型均判断为光照检测，各自至少两条引脚接线核对通过。与本机类别一致。实际工作状态仍需确认。"
+      }
+    },
+    {
+      "id": "T50",
+      "previous": true,
+      "assisted": true,
+      "source": "本机",
+      "decision": {
+        "status": "agree",
+        "title": "CAN 总线通信",
+        "members": [
+          "deepseek-ai/DeepSeek-V4-Pro",
+          "zai-org/GLM-5.3"
+        ],
+        "message": "2 款模型均判断为CAN 总线通信，各自至少两条引脚接线核对通过。与本机类别一致。实际工作状态仍需确认。"
+      }
+    }
+  ]
+}

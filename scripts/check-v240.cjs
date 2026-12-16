@@ -134,7 +134,7 @@ async function main(){
   const page=api.projectHtml(await template(),{id:'wiring-lab',title:'见微 · 六张公开板复核',notice,schematics,
     start:{schematic:cases[0][0],page:'netlist',object:'component:R1',mode:'both'}});
   if(process.argv.includes('--save')){
-    assert.equal(version,'2.5.0');
+    assert.equal(version,'2.10.0');
     fs.mkdirSync(path.dirname(variant),{recursive:true});
     fs.writeFileSync(output,JSON.stringify(report,null,2)+'\n');fs.writeFileSync(variant,page);
   }else{

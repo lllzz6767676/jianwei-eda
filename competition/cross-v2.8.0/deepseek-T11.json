@@ -1,0 +1,199 @@
+{
+  "protocol": "f80671a947401fed09335c4c8631e413039ba5d2c0c5b483d47b24feff4707bc",
+  "signature": "f9df025be8720b514c961507b98255b717ca7dad9f611856608ca3fdc3212375",
+  "model": "deepseek-ai/DeepSeek-V4-Pro",
+  "options": {
+    "model": "deepseek-ai/DeepSeek-V4-Pro",
+    "stream": true,
+    "max_tokens": 8192,
+    "enable_thinking": true,
+    "response_format": {
+      "type": "json_object"
+    },
+    "thinking_budget": 32768,
+    "reasoning_effort": "max",
+    "stream_options": {
+      "include_usage": true
+    }
+  },
+  "reportedModel": "deepseek-ai/DeepSeek-V4-Pro",
+  "finish": "stop",
+  "answerSha256": "b324250f6c57f940f8d834d0f6556bae17e52174da79704320600209e523f4a1",
+  "durationMs": 204172,
+  "thinking": true,
+  "usage": {
+    "prompt_tokens": 4320,
+    "completion_tokens": 11980,
+    "total_tokens": 16300,
+    "completion_tokens_details": {
+      "reasoning_tokens": 10476
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 4320
+  },
+  "items": [
+    {
+      "id": "T11",
+      "capability": "电平转换",
+      "beginner": "74LCX245在该板卡中用于电平转换，把5V侧信号转为3.3V侧并起到缓冲隔离作用。缺装会使配置、SPI、复位等跨电平信号全部中断。",
+      "engineer": "用于5V/3.3V电平转换，A侧配置、SPI、复位等信号经缓冲到B侧3V网络；T/R接固定电平，需结合真值表核实方向，并核实未列出的VCC与/OE及5V输入容限，避免方向错误或输出竞争。",
+      "pins": [
+        {
+          "pin": "2",
+          "net": "N2"
+        },
+        {
+          "pin": "18",
+          "net": "N17"
+        }
+      ]
+    },
+    {
+      "id": "T12",
+      "capability": "模数转换",
+      "beginner": "HX711用于桥式称重/压力传感器的模数转换，将微弱差分信号放大并转为24位数字量。缺装时无法读取重量或压力数据，系统采集功能失效。",
+      "engineer": "用作传感器差分输入的模数转换，信号包括INA+/INA-、INB+/INB-及PD_SCK/DOUT数字接口；需核实RATE、AVDD/VBG滤波和PNP管稳压电路，缺装或参数不对会影响精度与数据读取。",
+      "pins": [
+        {
+          "pin": "11",
+          "net": "N10"
+        },
+        {
+          "pin": "12",
+          "net": "N11"
+        }
+      ]
+    },
+    {
+      "id": "T13",
+      "capability": "热电偶测温",
+      "beginner": "MAX31856用于热电偶测温，完成冷端补偿、故障检测和数字化输出。缺装将无法采集热电偶温度，温度监控和保护功能失效。",
+      "engineer": "支持热电偶测温的信号包括T+/T-、BIAS、SCK/SDO/SDI、/CS、/DRDY、/FAULT；需核实热电偶类型、参考端滤波与SPI模式，并确认AVDD/AGND及各保护二极管是否按测量环境配置。",
+      "pins": [
+        {
+          "pin": "4",
+          "net": "N6"
+        },
+        {
+          "pin": "3",
+          "net": "N5"
+        }
+      ]
+    },
+    {
+      "id": "T14",
+      "capability": "光照检测",
+      "beginner": "TSL2561用于光照检测，通过I2C输出环境光强度并支持中断。缺装后无法感知环境亮度，相关自动背光或照明控制失效。",
+      "engineer": "支持光照检测的I2C信号为SCL/SDA，INT可设阈值告警，ADDR选择地址；需核实VDD供电、I2C地址和INT上拉，缺装或地址冲突会使照度读取和中断异常。",
+      "pins": [
+        {
+          "pin": "4",
+          "net": "N1"
+        },
+        {
+          "pin": "6",
+          "net": "N3"
+        }
+      ]
+    },
+    {
+      "id": "T15",
+      "capability": "接近与手势检测",
+      "beginner": "VCNL4200用于接近与手势检测，通过红外发射和接收判断物体接近，并可通过I2C上报数据。缺装后接近感应和ALS功能不可用。",
+      "engineer": "支持接近与手势检测的I2C信号为SDA/SCL，INT输出中断，LED+/LED-/LEDK经外接MOSFET驱动红外管；需核实I2C地址、VDD、红外LED限流和LEDK连接，缺装或配置错误会导致误触发或无响应。",
+      "pins": [
+        {
+          "pin": "9",
+          "net": "N2"
+        },
+        {
+          "pin": "10",
+          "net": "N3"
+        }
+      ]
+    },
+    {
+      "id": "T16",
+      "capability": "USB 转串口桥接",
+      "beginner": "CP2104作为USB 转串口桥接，将USB D+/D-转成UART RXD/TXD及RTS/DTR控制信号。缺装后USB虚拟串口无法通信，相关下载调试功能失效。",
+      "engineer": "支持USB 转串口桥接的信号包括D+/D-、RXD/TXD、RTS/DTR及VIO/REGIN；需核实REGIN是否接到VBUS、VIO电平、晶体/时钟和端接电阻，RTS/DTR经三极管控制复位/BOOT时序。",
+      "pins": [
+        {
+          "pin": "20",
+          "net": "N3"
+        },
+        {
+          "pin": "21",
+          "net": "N4"
+        }
+      ]
+    },
+    {
+      "id": "T17",
+      "capability": "屏幕显示",
+      "beginner": "UG-2864HSWEG01具备屏幕显示功能，通过并行/SPI/I2C接口驱动OLED点阵。缺装后无本地显示输出，人机界面和状态提示失效。",
+      "engineer": "屏幕显示通过/CS、/RES、DC/SA0、D0/D1等接口，BS1选择总线模式；需核实VCC/VBAT供电、内部电荷泵电容C1P/C1N/C2P/C2N、VCOMH和偏置电阻，配置错误会导致无显示或显示异常。",
+      "pins": [
+        {
+          "pin": "18",
+          "net": "N11"
+        },
+        {
+          "pin": "19",
+          "net": "N12"
+        }
+      ]
+    },
+    {
+      "id": "T18",
+      "capability": "LED 亮度驱动",
+      "beginner": "IS31FL3731用于LED 亮度驱动，通过I2C和PWM方式控制矩阵LED点灯亮度。缺装后LED矩阵无驱动，背光、灯效或显示功能失效。",
+      "engineer": "支持LED 亮度驱动的信号包括SDA/SCL、INTB、ADDR、CA1-CA9/CB1-CB9和R_EXT；需核实R_EXT设定电流、VCC、SHUTDOWN状态及AUDIOIN/C_FILT相关滤波，缺装或配置不对会导致LED不亮或亮度异常。",
+      "pins": [
+        {
+          "pin": "19",
+          "net": "N2"
+        },
+        {
+          "pin": "20",
+          "net": "N3"
+        }
+      ]
+    },
+    {
+      "id": "T19",
+      "capability": "数字电位器",
+      "beginner": "DS1841是数字电位器，通过I2C改变RH与RW之间的电阻值。缺装后无法编程调节电阻，相关增益或偏置调整失效。",
+      "engineer": "数字电位器通过SDA/SCL编程，A0/A1设定地址，RH/RW为电阻端；需核实VCC、I2C地址、抽头电流和温度补偿条件，避免超出端电压范围导致调节失效或损坏。",
+      "pins": [
+        {
+          "pin": "7",
+          "net": "N5"
+        },
+        {
+          "pin": "8",
+          "net": "N6"
+        }
+      ]
+    },
+    {
+      "id": "T20",
+      "capability": "总线缓冲",
+      "beginner": "74AHC1G125作为总线缓冲，用OE控制A到Y的单向缓冲输出，用于MISO信号隔离或选通。缺装后该数据通路断开，主机无法读取对应从机数据。",
+      "engineer": "作为总线缓冲，/OE由ESP_CS控制，A为ESP_MISO、Y为MISO；需核实VCC为3.3V、/OE默认电平及输出使能时序，防止总线竞争或MISO浮空时读数据错误。",
+      "pins": [
+        {
+          "pin": "2",
+          "net": "N2"
+        },
+        {
+          "pin": "4",
+          "net": "N3"
+        }
+      ]
+    }
+  ]
+}

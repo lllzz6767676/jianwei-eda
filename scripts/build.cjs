@@ -16,11 +16,11 @@ async function build() {
     esbuild.build({ ...common, entryPoints: ['src/panel.ts'], outfile: 'dist/panel.js' }),
   ]);
 
-  // Native acceptance invokes the exact shipped entry and the JSON-escaped
+  // Native acceptance invokes the exact shipped entry and the compressed
   // viewer together. Reserve space for the session and page identifiers.
   const [entry, viewer, harness] = await Promise.all(['dist/index.js', 'dist/project-template.html',
     'scripts/check-native-release-entry.js'].map(file=>readFile(path.join(root,file),'utf8')));
-  const size = Buffer.byteLength(entry)+Buffer.byteLength(JSON.stringify(viewer))+Buffer.byteLength(harness);
+  const size = Buffer.byteLength(entry)+Buffer.byteLength(require('./native-viewer.cjs').viewerExpression(viewer))+Buffer.byteLength(harness);
   if (size + 16384 > 1048576) throw new Error('EDA CLI 组合验收脚本超过体积预算，需缩小扩展入口或查看器。');
   console.log('EDA CLI 验收代码估算 '+size+' 字节，已另预留 16 KiB。');
   const entries = new Map([
@@ -49,6 +49,11 @@ async function build() {
     '--catalog', 'examples/catalog-snapshot.json',
     '--out', path.join(outputDir, 'v' + manifest.version, 'jianwei-assembly-demo.html'),
   ], { cwd: root, windowsHide: true, stdio: 'inherit' });
+  require('node:child_process').execFileSync(process.execPath, [
+    'scripts/export-project.cjs', '--netlist', 'examples/learn.netlist.json', '--svg', 'examples/learn.svg',
+    '--title', '跟着接线读懂一块板 · 教学简图',
+    '--out', path.join(outputDir, 'v' + manifest.version, 'jianwei-learn.html')
+  ], {cwd:root,windowsHide:true,stdio:'inherit'});
   const output = path.join(outputDir, `${manifest.name}_v${manifest.version}.eext`);
   await require('./build-board-demo.cjs').build();
   const binary = await zip.generateAsync({ type: 'nodebuffer', compression: 'DEFLATE', streamFiles: true });

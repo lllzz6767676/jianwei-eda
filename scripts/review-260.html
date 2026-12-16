@@ -1,0 +1,142 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline';connect-src 'none';base-uri 'none';form-action 'none'">
+<title>见微 · 百张原理图复核</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f9;color:#192c40;font:14px/1.65 "Microsoft YaHei UI","PingFang SC",system-ui,sans-serif}
+main{width:min(1220px,94%);margin:26px auto 38px}
+header,.line,nav,.filter,.head,.tabs{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.line,.head{justify-content:space-between}h1,h2,h3,p{margin:0}h1{font-size:23px;letter-spacing:.5px}h2{font-size:19px}h3{font-size:14px;margin-bottom:4px}
+header{margin-bottom:20px}.logo{background:#096e68;color:white;padding:4px 10px;border-radius:7px;font-weight:700;font-size:16px;letter-spacing:1px}
+small,.sub{color:#53667a;font-size:13px}button,input,select{font:inherit;color:inherit;border-radius:7px;border:1px solid #ccd6e1;background:white;min-width:0;padding:6px 12px}
+button,select,summary{cursor:pointer}button:hover{border-color:#137a73}button[aria-pressed=true]{background:#106b67;border-color:#106b67;color:white}
+button:disabled{opacity:.5;cursor:default}:focus-visible{outline:3px solid #e8ae46;outline-offset:2px}
+nav{background:white;border:1px solid #d9e2ed;border-radius:9px;padding:4px;gap:2px}nav button{border:0}
+.stats{display:grid;grid-template-columns:1.55fr 1fr 1fr;gap:14px;margin-bottom:14px}
+.stat,article,aside{background:white;border:1px solid #dbe2eb;border-radius:12px;min-width:0}
+.stat{padding:17px 21px}.stat strong{display:block;font-size:28px;font-variant-numeric:tabular-nums;line-height:1.6}
+.stat:first-child{background:#112d40;color:#fff;border-color:#112d40}.stat:first-child small{color:#c2d7e3}
+.stats .lead{color:#7ae4cc}
+.track{height:6px;background:#345164;border-radius:9px;overflow:hidden;margin:7px 0 8px}.track span{display:block;height:100%;background:#58d9ba}
+.intro{padding:4px 2px 14px}.workspace{display:grid;grid-template-columns:minmax(310px,32%) minmax(0,1fr);gap:14px;align-items:start}
+aside{padding:14px}.filter{margin:9px 0 12px}.filter input{flex:1;width:130px}.filter select{width:110px;padding-inline:5px}
+#list{max-height:570px;overflow:auto;scrollbar-width:thin;display:grid;gap:5px}
+#list button{border-color:transparent;text-align:left;padding:9px 10px;display:block;min-width:0;width:100%}
+#list button:hover{background:#f2f6fa}#list button[aria-current=true]{border-color:#8bcabf;background:#ecf9f6}
+#list small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px;font:12px/1.65 Consolas,monospace}
+.tag{font-size:12px;font-weight:600;padding:2px 7px;border-radius:5px;color:#965313;background:#fff2df;white-space:nowrap}
+.ok{background:#e3f6f0;color:#09695c}.tabs{margin:15px 0 11px;gap:6px}.tabs button{font-size:13px;padding:5px 10px}
+article{padding:21px 24px;overflow-wrap:anywhere}.head{align-items:start}a{color:#116aa0;text-underline-offset:3px}.facts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.facts span{font-size:13px;padding:5px 10px}.reading{border-top:1px solid #e2e9ef;padding:13px 0}.reading p{font-size:15px}
+details{background:#f5f8fb;border:1px solid #dee7ef;padding:10px 14px;border-radius:7px}summary{font-weight:600}
+#evidence{max-height:245px;overflow:auto;font:13px/1.7 Consolas,monospace;list-style:none;padding:0;margin:7px 0 0}
+li{border-top:1px solid #e3eaf0;padding:6px 0}.foot{margin:14px 0;font-size:13px;color:#53667a}
+#hash{font:12px/1.6 Consolas,monospace;color:#62768a;margin-top:10px}
+[hidden]{display:none!important}
+@media(max-width:810px){main{margin-top:15px}.stats{grid-template-columns:1fr 1fr;gap:8px}.stat:first-child{grid-column:1/-1}.stat{padding:11px 13px}.stat strong{font-size:23px}h1{font-size:19px}
+.workspace{grid-template-columns:minmax(0,1fr)}#list{max-height:158px}article{padding:14px}nav{width:100%}nav button{flex:1;padding-inline:2px;font-size:13px}.filter{margin:4px 0 7px}aside{padding:10px}.tabs button{padding:5px 7px}}
+</style></head><body>
+<main>
+<header><div class="line"><span class="logo">见微</span><h1>百张原理图复核</h1><small>v2.6.0</small></div>
+<nav aria-label="测试分组"><button id="hold">独立盲测 · 50 张</button><button id="dev">开发复测 · 50 张</button></nav></header>
+<div class="stats">
+<section class="stat"><div class="line"><span id="caption"></span><small id="delta"></small></div><strong id="score" class="lead"></strong><div class="track"><span id="bar"></span></div><small id="compare"></small></section>
+<section class="stat">换序后结论一致<strong id="stable"></strong><small>每张图 6 次，检查点读、网络和候选等结果</small></section>
+<section class="stat">全图待确认元件<strong id="pending"></strong><small id="pendingNote"></small></section>
+</div>
+<p class="intro sub" id="intro"></p>
+<div class="workspace">
+<aside><div class="line"><b>逐图查看</b><small id="count" aria-live="polite"></small></div>
+<div class="filter"><input id="search" type="search" placeholder="板名、用途或位号" aria-label="搜索原理图"><select id="filter" aria-label="按结果筛选"><option value="all">全部结果</option><option value="route">有替代路径</option><option value="miss">未通过</option><option value="gain">新增通过</option><option value="pass">已通过</option></select></div>
+<div id="list"></div></aside>
+<article id="card">
+<div class="head"><h2 id="heading"></h2><div><button id="prev" aria-label="上一张">←</button> <button id="next" aria-label="下一张">→</button></div></div>
+<a id="source" target="_blank" rel="noopener noreferrer"></a>
+<div class="tabs" aria-label="选择版本"><button id="old">v2.5.2</button><button id="init">初版</button><button id="now">v2.6.0</button></div>
+<div class="facts" id="checks"></div>
+<p id="why" class="sub"></p>
+<section class="reading"><h3>入门说明</h3><p id="plain"></p></section>
+<section class="reading"><h3>工程师说明</h3><p id="tech"></p></section>
+<section id="impact" class="reading"></section>
+<details open><summary id="pins"></summary><ul id="evidence"></ul></details>
+<div id="hash"></div>
+</article><article id="empty" hidden>没有符合条件的原理图。可以清空搜索词或换个筛选条件。</article>
+</div>
+<details class="foot"><summary>如何判分，哪些结论还需工程师确认？</summary>
+<p>每图自动取连接网络数最多的一个 U 或 IC 位号，部分目标实际是接口或转接焊盘。两种讲解都要命中预先标注的用途词，接线依据中至少有两条不同网络能对上目标的位号、脚号和实网名，且没有“仍需模型补充”的标记。</p>
+<p>规则要求证据采用“位号.脚号”的写法。旧卡片的“位号 · 脚号”可能会漏计，型号里带有关键词也可能造成误命中。各题只核对一个指定目标，不能把通过比例当成整板电气正确率。两组题目不同，请在同一组内比较版本。</p>
+<p>原图来自 Adafruit 和 SparkFun 的公开 EAGLE 工程。点击项目名会联网打开对应提交的原理图，其他操作均可离线完成。</p></details>
+</main>
+<script type="application/json" id="data">/*REPORTS*/</script>
+<script>
+const $=s=>document.getElementById(s), data=JSON.parse($('data').textContent);
+let group=0,version=2,visible=[],at=0;
+const el=(tag,text,cls='')=>{const n=document.createElement(tag);n.textContent=text;n.className=cls;return n};
+const press=(key,on)=>$(key).setAttribute('aria-pressed',String(on));
+const badge=(text,ok)=>el('span',text,ok?'tag ok':'tag');
+function draw(){
+ const row=visible[at];
+ $('empty').hidden=!!row;$('card').hidden=!row;
+ if(!row)return;
+ for(const [i,n] of [...$('list').children].entries())n.setAttribute('aria-current',String(i===at));
+ const r=row.versions[version];
+ $('prev').disabled=at===0;$('next').disabled=at===visible.length-1;
+ ['old','init','now'].forEach((k,i)=>press(k,version===i));
+ $('heading').textContent=String(row.id).padStart(2,'0')+'　'+row.ref+' · '+row.role;
+ $('source').textContent=row.repo+' ↗';$('source').href=row.source;
+ $('checks').replaceChildren(badge(r.pass?'联合通过':'未通过',r.pass),badge(r.role?'用途词命中':'用途词未命中',r.role),badge('引脚依据 '+r.grounded+' 网',r.grounded>=2));
+ $('why').textContent='本图 '+row.parts+' 个元件，'+r.pending+' 个待确认。'+(r.pass?'':'下方保留该版原始讲解，方便逐项核对。');
+ $('plain').textContent=r.beginner;$('tech').textContent=r.engineer;$('pins').textContent='接线依据 · '+r.evidence.length+' 条';
+ $('evidence').replaceChildren(...r.evidence.map(s=>el('li',s)));$('evidence').scrollTop=0;
+ const paths=row.paths,section=$('impact');
+ section.hidden=version!==2;
+ section.replaceChildren(el('h3','整板逐件留空预演'),el('div',paths.total.tested+' 个位置中，'+paths.total.withPaths+' 个能追到通路。'+
+   (paths.total.limited?paths.total.limited+' 个位置只做了部分检查。':'')+'实际工作状态需另行验证。','sub'));
+ if(paths.examples.length){
+   const ex=paths.examples[0],box=el('div','');
+   box.style.cssText='margin-top:8px;background:#e8f6f3;border-left:3px solid #108577;padding:9px 12px;border-radius:4px';
+   box.append(el('b','示例 · 假设留空 '+ex.ref),el('div','原接线　'+ex.before),el('div','另一条　'+ex.after),
+    el('small','网表中仍有可连接的路径，外接电源是否存在、电压是否合适需要核对。'));
+   section.append(box);
+ }
+ $('hash').textContent='SHA-256  '+row.hash;
+}
+function pick(n,move){at=n;draw();if(move)$('list').children[n].scrollIntoView({block:'nearest'})}
+function filter(){
+ const term=$('search').value.toLowerCase().trim(),kind=$('filter').value;
+ visible=data[group].rows.filter(r=>{
+  const pass=r.versions[2].pass;
+  if(kind==='route'&&!r.paths.examples.length)return false;
+  if(kind==='pass'&&!pass||kind==='miss'&&pass||kind==='gain'&&(!pass||r.versions[0].pass))return false;
+  return [r.repo,r.role,r.ref,r.id,...r.versions.map(x=>x.engineer)].join(' ').toLowerCase().includes(term);
+ });
+ $('count').textContent=visible.length+' / 50 张';
+ $('list').replaceChildren(...visible.map((r,i)=>{
+  const b=el('button',''),line=el('div','','line'),pass=r.versions[2].pass;
+  line.append(el('b',String(r.id).padStart(2,'0')+'　'+r.role),badge(pass?'通过':'未通过',pass));
+  b.append(line,el('small',r.ref+' · '+r.repo));b.onclick=()=>pick(i,false);return b;
+ }));
+ $('list').scrollTop=0;at=0;draw();
+}
+function switchGroup(n){
+ group=n;version=2;
+ const s=data[group].summary,delta=s.matches-s.previous;
+ press('hold',!group);press('dev',!!group);
+ $('caption').textContent=group?'针对性优化后复测':'独立样本首次通过';
+ $('score').textContent=s.matches+' / '+s.boards+'　'+Math.round(100*s.matches/s.boards)+'%';
+ $('bar').style.width=(100*s.matches/s.boards)+'%';
+ $('delta').textContent='较 v2.5.2 新增 '+delta+' 题';
+ $('compare').textContent='同组 v2.5.2 通过 '+s.previous+' 题 · '+(group?'首次封存 9 题':'优化前版本通过 '+s.intermediate+' 题');
+ $('stable').textContent=s.consistent+' / '+s.permutations;
+ $('pending').textContent=s.pendingAfter+' / '+s.parts;
+ $('pendingNote').textContent='v2.5.2 有 '+s.pendingBefore+' 个待确认，当前占 '+(100*s.pendingAfter/s.parts).toFixed(1)+'%';
+ $('intro').textContent=group?'这组题用于补充规则。首次成绩按原样保存，优化后的分数只看作复测。':'这组在规则封存后首次评测。每张图只评一个目标器件，联合检查用途词与引脚证据。';
+ $('init').textContent=group?'首次封存':'优化前';$('now').textContent=group?'优化后复测':'首次盲测';
+ $('search').value='';$('filter').value='all';filter();
+}
+$('hold').onclick=()=>switchGroup(0);$('dev').onclick=()=>switchGroup(1);
+$('search').oninput=$('filter').onchange=filter;
+$('prev').onclick=()=>pick(at-1,true);$('next').onclick=()=>pick(at+1,true);
+['old','init','now'].forEach((k,i)=>$(k).onclick=()=>{version=i;draw()});
+switchGroup(0);
+</script></body></html>

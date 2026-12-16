@@ -1,0 +1,70 @@
+{
+  "version": "2.10.0",
+  "artifact": "build/dist/marketplace/schematic-reader_v2.10.0.eext",
+  "sha256": "24e84e1277590dc122199dceca889ec190346996a1c42982cc743010c40ae364",
+  "fixture": "tests/fixtures/host-netlist.json",
+  "netlistHash": "c6ec380f40e6bca98ad3c984f1a36093bcb3991e2f1e94d68fbab60b0e605497",
+  "provider": "https://api.siliconflow.cn/v1",
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+  "question": "请说明 C7 在这块板上的作用，分别写明 C7.1 和 C7.2 的实际网名。第一次装板能不能省掉它？不装后主控还会有供电吗？哪些影响必须实测才能确定？",
+  "startedAt": "2026-12-16T07:28:01.668Z",
+  "nets": [
+    {
+      "id": "N1",
+      "line": "3V3 = C7.2, J1.3, J2.1, U1.24(VDD_1), U1.36(VDD_2), U1.48(VDD_3), U1.9(VDDA), C10.2, C6.2, C8.2, C9.2, H3.1, H4.1, H5.4, R13.2, R15.2"
+    },
+    {
+      "id": "N2",
+      "line": "GND = C7.1, J1.1, J1.2, J2.2, U1.23(VSS_1), U1.35(VSS_2), U1.47(VSS_3), U1.8(VSSA), C1.1, C10.1, C11.2, C12.1, C13.1, C14.1, C2.1, C3.2, C4.2, C5.1, C6.1, C8.1, C9.1, H3.3, H4.3, H5.1 …（另有 12 个端点）"
+    }
+  ],
+  "transport": "Packaged Edge panel → EDA CLI sys_ClientUrl.request → SiliconFlow",
+  "requests": [
+    {
+      "method": "GET",
+      "route": "/models?type=text&sub_type=chat",
+      "hasBody": false,
+      "elapsedMs": 1431,
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "route": "/chat/completions",
+      "hasBody": true,
+      "sha256": "887966b3074f1229dd634044fac7f17a06ebd282a9a0b1c03d2edd9666f03bd9",
+      "maxTokens": 4096,
+      "thinking": false,
+      "elapsedMs": 3649,
+      "status": 200
+    }
+  ],
+  "eda": "4.1.128",
+  "offeredChatModels": 58,
+  "reportedModel": "deepseek-ai/DeepSeek-V4.1-Flash",
+  "finishReason": "stop",
+  "answerRaw": "{\n  \"answer\": \"C7 是跨接在 3V3 与 GND 之间的 100nF 去耦电容：C7.2 接 N1（3V3），C7.1 接 N2（GND）。它不串联在供电通路里，而是与主控的 VDD/VDDA 供电网络并联，用来在负载电流突变时就近释放已存电荷、减小电源纹波。第一次装板可以省掉它，因为 U1 的 VDD_1/VDD_2/VDD_3/VDDA 仍经 N1 连到 3V3，VSS 仍经 N2 连到 GND，主控不会因缺 C7 而断电。但省掉后 N1 上这一路高频去耦变弱，具体是否引起复位、通信误码或 ADC 波动必须实测才能确定；网表不能证明 PCB 距离和固件运行情况。\",\n  \"citations\": [\"N1\", \"N2\"]\n}",
+  "tokens": {
+    "prompt_tokens": 1992,
+    "completion_tokens": 223,
+    "total_tokens": 2215,
+    "cached": 0
+  },
+  "generatedAt": "2026-12-16T07:28:10.982Z",
+  "panel": {
+    "state": "done",
+    "response": "deepseek-ai/DeepSeek-V4.1-Flash\n\nC7 是跨接在 3V3 与 GND 之间的 100nF 去耦电容：C7.2 接 N1（3V3），C7.1 接 N2（GND）。它不串联在供电通路里，而是与主控的 VDD/VDDA 供电网络并联，用来在负载电流突变时就近释放已存电荷、减小电源纹波。第一次装板可以省掉它，因为 U1 的 VDD_1/VDD_2/VDD_3/VDDA 仍经 N1 连到 3V3，VSS 仍经 N2 连到 GND，主控不会因缺 C7 而断电。但省掉后 N1 上这一路高频去耦变弱，具体是否引起复位、通信误码或 ADC 波动必须实测才能确定；网表不能证明 PCB 距离和固件运行情况。\n\n核对引用的接线（2）\nN1　3V3 = C7.2, J1.3, J2.1, U1.24(VDD_1), U1.36(VDD_2), U1.48(VDD_3), U1.9(VDDA), C10.2, C6.2, C8.2, C9.2, H3.1, H4.1, H5.4, R13.2, R15.2\nN2　GND = C7.1, J1.1, J1.2, J2.2, U1.23(VSS_1), U1.35(VSS_2), U1.47(VSS_3), U1.8(VSSA), C1.1, C10.1, C11.2, C12.1, C13.1, C14.1, C2.1, C3.2, C4.2, C5.1, C6.1, C8.1, C9.1, H3.3, H4.3, H5.1 …（另有 12 个端点）",
+    "extra": 0
+  },
+  "parsed": {
+    "answer": "C7 是跨接在 3V3 与 GND 之间的 100nF 去耦电容：C7.2 接 N1（3V3），C7.1 接 N2（GND）。它不串联在供电通路里，而是与主控的 VDD/VDDA 供电网络并联，用来在负载电流突变时就近释放已存电荷、减小电源纹波。第一次装板可以省掉它，因为 U1 的 VDD_1/VDD_2/VDD_3/VDDA 仍经 N1 连到 3V3，VSS 仍经 N2 连到 GND，主控不会因缺 C7 而断电。但省掉后 N1 上这一路高频去耦变弱，具体是否引起复位、通信误码或 ADC 波动必须实测才能确定；网表不能证明 PCB 距离和固件运行情况。",
+    "citations": [
+      "N1",
+      "N2"
+    ],
+    "groundStatus": "linked",
+    "warnings": []
+  },
+  "panelMatches": true,
+  "uiErrors": 0,
+  "sessionsPreserved": true
+}

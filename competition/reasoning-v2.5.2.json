@@ -1,0 +1,990 @@
+{
+  "tasks": [
+    {
+      "id": "A1",
+      "ref": "U1",
+      "role": "环境",
+      "source": "76af03eeb6b1b9805baa656ed900d6f3a7d160bdcb2f5bcc7aab9898859148fa"
+    },
+    {
+      "id": "A2",
+      "ref": "U2",
+      "role": "稳压",
+      "source": "76af03eeb6b1b9805baa656ed900d6f3a7d160bdcb2f5bcc7aab9898859148fa"
+    },
+    {
+      "id": "A3",
+      "ref": "IC1",
+      "role": "主控",
+      "source": "673ca5582f77746f75eb2954783d07100a959334ec545b28e21d7d341a25a644"
+    },
+    {
+      "id": "A4",
+      "ref": "X2",
+      "role": "存储卡",
+      "source": "673ca5582f77746f75eb2954783d07100a959334ec545b28e21d7d341a25a644"
+    },
+    {
+      "id": "A5",
+      "ref": "U3",
+      "role": "充电",
+      "source": "636dca48a4a5e4ad2ab30b6e26353d9c258b054cf2b92aaa5baa6466eee9b3c6"
+    },
+    {
+      "id": "A6",
+      "ref": "X4",
+      "role": "存储卡",
+      "source": "636dca48a4a5e4ad2ab30b6e26353d9c258b054cf2b92aaa5baa6466eee9b3c6"
+    },
+    {
+      "id": "A7",
+      "ref": "U4",
+      "role": "无线",
+      "source": "272cc212b678202c6a3936fc94a33f8d8a9bb44c304c8d92e20c122b9b48e09f"
+    },
+    {
+      "id": "A8",
+      "ref": "U2",
+      "role": "稳压",
+      "source": "272cc212b678202c6a3936fc94a33f8d8a9bb44c304c8d92e20c122b9b48e09f"
+    },
+    {
+      "id": "A9",
+      "ref": "U1",
+      "role": "闪存",
+      "source": "e2a07108f2f4553755e68b12b92535663549eb680452f70034b84e04419e8c41"
+    },
+    {
+      "id": "A10",
+      "ref": "LED1",
+      "role": "彩灯",
+      "source": "e2a07108f2f4553755e68b12b92535663549eb680452f70034b84e04419e8c41"
+    },
+    {
+      "id": "A11",
+      "ref": "U1",
+      "role": "数模",
+      "source": "7ce200684aee94edec0c215b6b99b6472f3bc915fde84049f8faa8bc896574fd"
+    },
+    {
+      "id": "A12",
+      "ref": "CONN3",
+      "role": "总线",
+      "source": "7ce200684aee94edec0c215b6b99b6472f3bc915fde84049f8faa8bc896574fd"
+    },
+    {
+      "id": "A13",
+      "ref": "U3",
+      "role": "串口",
+      "source": "76a054aa8fd03c079976590528368323e2a5d7f8b0d112c3d2663054424eb3fc"
+    },
+    {
+      "id": "A14",
+      "ref": "U4",
+      "role": "稳压",
+      "source": "76a054aa8fd03c079976590528368323e2a5d7f8b0d112c3d2663054424eb3fc"
+    },
+    {
+      "id": "A15",
+      "ref": "U1",
+      "role": "升压",
+      "source": "c21bb1d248f9f321a47ada8d0c23c575091b5b7ec7b450e8b8bd3c4fd78c0a04"
+    },
+    {
+      "id": "A16",
+      "ref": "U2",
+      "role": "充电",
+      "source": "c21bb1d248f9f321a47ada8d0c23c575091b5b7ec7b450e8b8bd3c4fd78c0a04"
+    },
+    {
+      "id": "A17",
+      "ref": "U6",
+      "role": "功放",
+      "source": "0ffd0821e0cfc32f6d5d5cf8c5583091f9469fc24c260cb47e5f1d328985beb4"
+    },
+    {
+      "id": "A18",
+      "ref": "I2C",
+      "role": "焊桥",
+      "source": "0ffd0821e0cfc32f6d5d5cf8c5583091f9469fc24c260cb47e5f1d328985beb4"
+    },
+    {
+      "id": "A19",
+      "ref": "U4",
+      "role": "闪存",
+      "source": "1427aa2d386fe21ca1cb30b8437467c0be48adc4a79271e3c6d42c5dee96371e"
+    },
+    {
+      "id": "A20",
+      "ref": "U2",
+      "role": "电量",
+      "source": "1427aa2d386fe21ca1cb30b8437467c0be48adc4a79271e3c6d42c5dee96371e"
+    },
+    {
+      "id": "B1",
+      "ref": "IC1",
+      "role": "environment",
+      "source": "dc47d2f80d3ebd5e56f33e4531e5725eb1a06266f31f58a9ed1b0bbbe86f1313"
+    },
+    {
+      "id": "B2",
+      "ref": "U1",
+      "role": "environment",
+      "source": "b4f4a4beaea8bb8c213b3b7cb3859e43d0cb7a149cb11014a18f0f1bfc1de8e3"
+    },
+    {
+      "id": "B3",
+      "ref": "U1",
+      "role": "flash",
+      "source": "83823f562394b7ad5bb83c735aa68ba41bc2d69a3015624df49af4a2aa11a225"
+    },
+    {
+      "id": "B4",
+      "ref": "IC1",
+      "role": "dac",
+      "source": "197a749936362088f6dd363b52ba8f121b22b7c875b2c292c3ffa97e8926bcab"
+    },
+    {
+      "id": "B5",
+      "ref": "U1",
+      "role": "radio",
+      "source": "592011501f4b5f4f383d98c4215fda1fe5e63f814c71037611e34209229eb89a"
+    },
+    {
+      "id": "B6",
+      "ref": "U2",
+      "role": "environment",
+      "source": "caa810f64b7c554c3ee1ce536e952ef68a185bb9442d04bc0c06c626f773f4ae"
+    },
+    {
+      "id": "B7",
+      "ref": "IC1",
+      "role": "audio",
+      "source": "4074e4440da19e4926db94fda7a135198fbad2d5ed6dc3b987f2bae6b04c39b5"
+    },
+    {
+      "id": "B8",
+      "ref": "U1",
+      "role": "charge",
+      "source": "e1a7d638f65b1b4650dff42abb3714a9b71bd0af723f6cdf3eead47ddf89eca1"
+    },
+    {
+      "id": "B9",
+      "ref": "U1",
+      "role": "dac",
+      "source": "fa0b20cef5f761888d02013e362be58c10c7dab054688d6a5b17507aa15d2369"
+    },
+    {
+      "id": "B10",
+      "ref": "U1",
+      "role": "environment",
+      "source": "7af5da495178987d748538128477fc1e250d6957fccd4c63435be700c9d7dfab"
+    },
+    {
+      "id": "B11",
+      "ref": "U2",
+      "role": "io",
+      "source": "f3bb53382f8f1b9711e506011380e8b2cc8a1f929004a711036940283dd0e3e8"
+    }
+  ],
+  "summaries": [
+    {
+      "vendor": "deepseek",
+      "model": "deepseek-ai/DeepSeek-V4-Pro",
+      "calls": [
+        {
+          "file": "deepseek-A1.json",
+          "sha256": "ad24eae9b720154f8ae7cb5e7c7f483671a54d3e65d77a9d5b3b5eb2895927ce",
+          "finish": "stop",
+          "thinkingSeen": true,
+          "reportedReasoning": 13470,
+          "prompt": 12381,
+          "completion": 15536,
+          "durationMs": 316431,
+          "validIds": 10
+        },
+        {
+          "file": "deepseek-A11.json",
+          "sha256": "dbeab74388519d86a4ee7de26849664bc729c215e1d839c58b6b133dbce7a681",
+          "finish": "stop",
+          "thinkingSeen": true,
+          "reportedReasoning": 9664,
+          "prompt": 11874,
+          "completion": 11814,
+          "durationMs": 235229,
+          "validIds": 10
+        },
+        {
+          "file": "deepseek-B1.json",
+          "sha256": "5713b35a4ac54c0584c6fa31bbf985abc199830523b4f0960738f20c8c4c5bff",
+          "finish": "stop",
+          "thinkingSeen": true,
+          "reportedReasoning": 10635,
+          "prompt": 10683,
+          "completion": 12545,
+          "durationMs": 265687,
+          "validIds": 11
+        }
+      ],
+      "raw": {
+        "total": 31,
+        "keyword": 23,
+        "evidence": 10,
+        "match": 8
+      },
+      "compatible": {
+        "total": 31,
+        "keyword": 23,
+        "evidence": 29,
+        "match": 21
+      },
+      "order": {
+        "total": 20,
+        "keyword": 14,
+        "evidence": 19,
+        "match": 13
+      },
+      "transfer": {
+        "total": 11,
+        "keyword": 9,
+        "evidence": 10,
+        "match": 8
+      },
+      "tokens": {
+        "input": 34938,
+        "output": 39895,
+        "reasoning": 33769
+      },
+      "acceptedNamedPins": [
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "A6",
+        "A7",
+        "A8",
+        "A9",
+        "A10",
+        "A11",
+        "A12",
+        "A13",
+        "A14",
+        "A15",
+        "A16",
+        "A17",
+        "A19",
+        "A20"
+      ],
+      "missingKeywords": [
+        "A2",
+        "A8",
+        "A9",
+        "A12",
+        "A14",
+        "A19",
+        "B3",
+        "B11"
+      ],
+      "invalidEvidence": [
+        "A18",
+        "B7"
+      ]
+    },
+    {
+      "vendor": "glm",
+      "model": "zai-org/GLM-5.3",
+      "calls": [
+        {
+          "file": "glm-A1.json",
+          "sha256": "38456dac252b1f7b90c742db41234e3206633520507da645e75182f49deeaaf2",
+          "finish": "stop",
+          "thinkingSeen": true,
+          "reportedReasoning": 13607,
+          "prompt": 11895,
+          "completion": 15364,
+          "durationMs": 148686,
+          "validIds": 10
+        },
+        {
+          "file": "glm-A11.json",
+          "sha256": "4ef32444b0a21ebe2d0d232ea2645e5072297dfc2671fbecc39e531caffcea4a",
+          "finish": "stop",
+          "thinkingSeen": true,
+          "reportedReasoning": 12742,
+          "prompt": 11496,
+          "completion": 14731,
+          "durationMs": 134407,
+          "validIds": 10
+        },
+        {
+          "file": "glm-B1.json",
+          "sha256": "9172caab47428e96e6f46a80d7c73a11a8a495c30d2163cb26747304d0128cdc",
+          "finish": "stop",
+          "thinkingSeen": true,
+          "reportedReasoning": 10928,
+          "prompt": 10297,
+          "completion": 12926,
+          "durationMs": 124266,
+          "validIds": 11
+        }
+      ],
+      "raw": {
+        "total": 31,
+        "keyword": 21,
+        "evidence": 19,
+        "match": 13
+      },
+      "compatible": {
+        "total": 31,
+        "keyword": 21,
+        "evidence": 30,
+        "match": 20
+      },
+      "order": {
+        "total": 20,
+        "keyword": 14,
+        "evidence": 19,
+        "match": 13
+      },
+      "transfer": {
+        "total": 11,
+        "keyword": 7,
+        "evidence": 11,
+        "match": 7
+      },
+      "tokens": {
+        "input": 33688,
+        "output": 43021,
+        "reasoning": 37277
+      },
+      "acceptedNamedPins": [
+        "B1",
+        "B2",
+        "B3",
+        "B4",
+        "B5",
+        "B6",
+        "B7",
+        "B8",
+        "B9",
+        "B10",
+        "B11"
+      ],
+      "missingKeywords": [
+        "A1",
+        "A2",
+        "A12",
+        "A14",
+        "A17",
+        "A18",
+        "B1",
+        "B4",
+        "B10",
+        "B11"
+      ],
+      "invalidEvidence": [
+        "A16"
+      ]
+    },
+    {
+      "vendor": "kimi",
+      "model": "moonshotai/Kimi-K2.7-Code",
+      "calls": [
+        {
+          "file": "kimi-A1.json",
+          "sha256": "cfe94338328e44010c312304f30671afe334ff97076f2a0106bcd8d235642bed",
+          "finish": "stop",
+          "thinkingSeen": true,
+          "reportedReasoning": 4905,
+          "prompt": 11934,
+          "completion": 6503,
+          "durationMs": 288919,
+          "validIds": 10
+        },
+        {
+          "file": "kimi-A11.json",
+          "sha256": "acc69ca654faf136cac339bb37b7c3ebc854e356cd933f58af26e4a3a696f217",
+          "finish": "stop",
+          "thinkingSeen": true,
+          "reportedReasoning": 6728,
+          "prompt": 11457,
+          "completion": 8154,
+          "durationMs": 419784,
+          "validIds": 10
+        },
+        {
+          "file": "kimi-B1.json",
+          "sha256": "6bec1dba00f57ffe5f78e7605cb595d01569e65b90fd0e379cbb659bf41b695e",
+          "finish": "stop",
+          "thinkingSeen": true,
+          "reportedReasoning": 3843,
+          "prompt": 10243,
+          "completion": 5275,
+          "durationMs": 233494,
+          "validIds": 11
+        }
+      ],
+      "raw": {
+        "total": 31,
+        "keyword": 21,
+        "evidence": 1,
+        "match": 0
+      },
+      "compatible": {
+        "total": 31,
+        "keyword": 21,
+        "evidence": 31,
+        "match": 21
+      },
+      "order": {
+        "total": 20,
+        "keyword": 12,
+        "evidence": 20,
+        "match": 12
+      },
+      "transfer": {
+        "total": 11,
+        "keyword": 9,
+        "evidence": 11,
+        "match": 9
+      },
+      "tokens": {
+        "input": 33634,
+        "output": 19932,
+        "reasoning": 15476
+      },
+      "acceptedNamedPins": [
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "A6",
+        "A7",
+        "A8",
+        "A9",
+        "A10",
+        "A11",
+        "A12",
+        "A13",
+        "A14",
+        "A15",
+        "A16",
+        "A17",
+        "A19",
+        "A20",
+        "B1",
+        "B2",
+        "B3",
+        "B4",
+        "B5",
+        "B6",
+        "B7",
+        "B8",
+        "B9",
+        "B10",
+        "B11"
+      ],
+      "missingKeywords": [
+        "A1",
+        "A9",
+        "A10",
+        "A12",
+        "A14",
+        "A15",
+        "A18",
+        "A19",
+        "B3",
+        "B11"
+      ],
+      "invalidEvidence": []
+    },
+    {
+      "vendor": "qwen",
+      "model": "Qwen/Qwen3.8-27B",
+      "calls": [
+        {
+          "file": "qwen-A1.json",
+          "sha256": "eac92c44d811e7b415d77547bb7b6edd549acca84ec206455f8224637ff526de",
+          "finish": "stop",
+          "thinkingSeen": true,
+          "reportedReasoning": 12022,
+          "prompt": 12546,
+          "completion": 13873,
+          "durationMs": 489931,
+          "validIds": 10
+        },
+        {
+          "file": "qwen-A11.json",
+          "sha256": "13890d42838b2439226b5c792d72674af6f58a23c7d8af1f851d105e9cdee326",
+          "finish": "stop",
+          "thinkingSeen": true,
+          "reportedReasoning": 24198,
+          "prompt": 12136,
+          "completion": 26057,
+          "durationMs": 1160126,
+          "validIds": 10
+        },
+        {
+          "file": "qwen-B1.json",
+          "sha256": "d5c3a730f16d8371556d6b6026eb26cc0d1aad53f0ca398f783859952651837e",
+          "finish": "stop",
+          "thinkingSeen": true,
+          "reportedReasoning": 11867,
+          "prompt": 10752,
+          "completion": 13945,
+          "durationMs": 528135,
+          "validIds": 11
+        }
+      ],
+      "raw": {
+        "total": 31,
+        "keyword": 27,
+        "evidence": 29,
+        "match": 25
+      },
+      "compatible": {
+        "total": 31,
+        "keyword": 27,
+        "evidence": 29,
+        "match": 25
+      },
+      "order": {
+        "total": 20,
+        "keyword": 17,
+        "evidence": 18,
+        "match": 15
+      },
+      "transfer": {
+        "total": 11,
+        "keyword": 10,
+        "evidence": 11,
+        "match": 10
+      },
+      "tokens": {
+        "input": 35434,
+        "output": 53875,
+        "reasoning": 48087
+      },
+      "acceptedNamedPins": [],
+      "missingKeywords": [
+        "A9",
+        "A12",
+        "A19",
+        "B3"
+      ],
+      "invalidEvidence": [
+        "A17",
+        "A18"
+      ]
+    },
+    {
+      "vendor": "longcat",
+      "model": "meituan-longcat/LongCat-2.0",
+      "calls": [
+        {
+          "file": "longcat-A1.json",
+          "sha256": "c698d0a0aee0abb381ab66960e88ae40aa8177ba02a5e3f3b33ff6b01f058d10",
+          "finish": "stop",
+          "thinkingSeen": true,
+          "reportedReasoning": 4493,
+          "prompt": 12882,
+          "completion": 6284,
+          "durationMs": 86709,
+          "validIds": 10
+        },
+        {
+          "file": "longcat-A11.json",
+          "sha256": "84faa43352ac64f6a888973dad30cb323e060266f06a303a6136dd7326789cc3",
+          "finish": "stop",
+          "thinkingSeen": true,
+          "reportedReasoning": 4635,
+          "prompt": 12340,
+          "completion": 5939,
+          "durationMs": 100326,
+          "validIds": 10
+        },
+        {
+          "file": "longcat-B1.json",
+          "sha256": "75d6dadff4bd41cad9f35344eac378ccc41233290894bea9663b65cc3630116f",
+          "finish": "stop",
+          "thinkingSeen": true,
+          "reportedReasoning": 4906,
+          "prompt": 11003,
+          "completion": 6687,
+          "durationMs": 90612,
+          "validIds": 11
+        }
+      ],
+      "raw": {
+        "total": 31,
+        "keyword": 23,
+        "evidence": 10,
+        "match": 6
+      },
+      "compatible": {
+        "total": 31,
+        "keyword": 23,
+        "evidence": 31,
+        "match": 23
+      },
+      "order": {
+        "total": 20,
+        "keyword": 13,
+        "evidence": 20,
+        "match": 13
+      },
+      "transfer": {
+        "total": 11,
+        "keyword": 10,
+        "evidence": 11,
+        "match": 10
+      },
+      "tokens": {
+        "input": 36225,
+        "output": 18910,
+        "reasoning": 14034
+      },
+      "acceptedNamedPins": [
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "A6",
+        "A7",
+        "A8",
+        "A9",
+        "A10",
+        "B1",
+        "B2",
+        "B3",
+        "B4",
+        "B5",
+        "B6",
+        "B7",
+        "B8",
+        "B9",
+        "B10",
+        "B11"
+      ],
+      "missingKeywords": [
+        "A1",
+        "A8",
+        "A9",
+        "A12",
+        "A14",
+        "A17",
+        "A19",
+        "B11"
+      ],
+      "invalidEvidence": []
+    },
+    {
+      "vendor": "xing",
+      "model": "XingChenAGI/Xing4.1-Preview",
+      "calls": [
+        {
+          "file": "xing-A1.json",
+          "sha256": "afdff57808bf81c96cf8d366cada559fb1dc7f5300d64181d5c805b149929a40",
+          "finish": "stop",
+          "thinkingSeen": true,
+          "reportedReasoning": 3068,
+          "prompt": 12193,
+          "completion": 4253,
+          "durationMs": 112433,
+          "validIds": 10
+        },
+        {
+          "file": "xing-A11.json",
+          "sha256": "dcaca28e16c2271c5505d6d106866acf7747bfb0eb87d225c7c0a5923723d46c",
+          "finish": "stop",
+          "thinkingSeen": true,
+          "reportedReasoning": 8623,
+          "prompt": 11653,
+          "completion": 10203,
+          "durationMs": 284409,
+          "validIds": 10
+        },
+        {
+          "file": "xing-B1.json",
+          "sha256": "a82c171aa7ffbc9ae3d1a5207e4e3c59d61efc2ecd3beb8d34607ed288bad482",
+          "finish": "stop",
+          "thinkingSeen": true,
+          "reportedReasoning": 3846,
+          "prompt": 10515,
+          "completion": 5170,
+          "durationMs": 147151,
+          "validIds": 11
+        }
+      ],
+      "raw": {
+        "total": 31,
+        "keyword": 16,
+        "evidence": 21,
+        "match": 9
+      },
+      "compatible": {
+        "total": 31,
+        "keyword": 16,
+        "evidence": 31,
+        "match": 16
+      },
+      "order": {
+        "total": 20,
+        "keyword": 11,
+        "evidence": 20,
+        "match": 11
+      },
+      "transfer": {
+        "total": 11,
+        "keyword": 5,
+        "evidence": 11,
+        "match": 5
+      },
+      "tokens": {
+        "input": 34361,
+        "output": 19626,
+        "reasoning": 15537
+      },
+      "acceptedNamedPins": [
+        "A11",
+        "A12",
+        "A13",
+        "A14",
+        "A15",
+        "A16",
+        "A17",
+        "A18",
+        "A19",
+        "A20"
+      ],
+      "missingKeywords": [
+        "A1",
+        "A2",
+        "A3",
+        "A6",
+        "A9",
+        "A10",
+        "A12",
+        "A18",
+        "A19",
+        "B1",
+        "B2",
+        "B3",
+        "B9",
+        "B10",
+        "B11"
+      ],
+      "invalidEvidence": []
+    },
+    {
+      "vendor": "seed",
+      "model": "ByteDance-Seed/Seed-OSS-36B-Instruct",
+      "calls": [
+        {
+          "file": "seed-A1.json",
+          "sha256": "4db7f9c9f521d1af79cf9072b77627ebc90047f5f1f09ba17135151aee8db684",
+          "finish": "stop",
+          "thinkingSeen": true,
+          "reportedReasoning": 3157,
+          "prompt": 12904,
+          "completion": 4322,
+          "durationMs": 104651,
+          "validIds": 10
+        },
+        {
+          "file": "seed-A11.json",
+          "sha256": "e539fdce89473ab1c19f76cb05501e144555708ba37b60967f00410df3101517",
+          "finish": "stop",
+          "thinkingSeen": true,
+          "reportedReasoning": 6223,
+          "prompt": 12381,
+          "completion": 8305,
+          "durationMs": 196527,
+          "validIds": 10
+        },
+        {
+          "file": "seed-B1.json",
+          "sha256": "2074c65f05d375a40b5282cc8e748c611a73d540bfe779990677bdcc63d7d8ca",
+          "finish": "stop",
+          "thinkingSeen": false,
+          "reportedReasoning": 2,
+          "prompt": 11048,
+          "completion": 1443,
+          "durationMs": 35712,
+          "validIds": 11
+        }
+      ],
+      "raw": {
+        "total": 31,
+        "keyword": 22,
+        "evidence": 21,
+        "match": 16
+      },
+      "compatible": {
+        "total": 31,
+        "keyword": 22,
+        "evidence": 31,
+        "match": 22
+      },
+      "order": {
+        "total": 20,
+        "keyword": 15,
+        "evidence": 20,
+        "match": 15
+      },
+      "transfer": {
+        "total": 11,
+        "keyword": 7,
+        "evidence": 11,
+        "match": 7
+      },
+      "tokens": {
+        "input": 36333,
+        "output": 14070,
+        "reasoning": 9382
+      },
+      "acceptedNamedPins": [
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "A6",
+        "A7",
+        "A8",
+        "A9",
+        "A10"
+      ],
+      "missingKeywords": [
+        "A1",
+        "A2",
+        "A3",
+        "A8",
+        "A12",
+        "B1",
+        "B3",
+        "B4",
+        "B11"
+      ],
+      "invalidEvidence": []
+    },
+    {
+      "vendor": "ling",
+      "model": "inclusionAI/Ling-flash-2.0",
+      "calls": [
+        {
+          "file": "ling-A1.json",
+          "sha256": "c1763123c4a4b57c4d519c071b767b3cc8965b421618f1e51337c02f38c32d94",
+          "finish": "stop",
+          "thinkingSeen": false,
+          "reportedReasoning": null,
+          "prompt": 12745,
+          "completion": 239,
+          "durationMs": 15030,
+          "validIds": 1
+        },
+        {
+          "file": "ling-A11.json",
+          "sha256": "13c15f6060d28bff02058c0e55efa38919386a0507c1712a8f2c1aa34f6e2ac2",
+          "finish": "stop",
+          "thinkingSeen": false,
+          "reportedReasoning": null,
+          "prompt": 12194,
+          "completion": 2221,
+          "durationMs": 81045,
+          "validIds": 10
+        },
+        {
+          "file": "ling-B1.json",
+          "sha256": "6ce6d02c008f57cb98bd23ecba996e7637e5e7ec9969db43f79400154c7953a3",
+          "finish": "stop",
+          "thinkingSeen": false,
+          "reportedReasoning": null,
+          "prompt": 10917,
+          "completion": 2679,
+          "durationMs": 95622,
+          "validIds": 11
+        }
+      ],
+      "raw": {
+        "total": 31,
+        "keyword": 20,
+        "evidence": 0,
+        "match": 0
+      },
+      "compatible": {
+        "total": 31,
+        "keyword": 20,
+        "evidence": 0,
+        "match": 0
+      },
+      "order": {
+        "total": 20,
+        "keyword": 10,
+        "evidence": 0,
+        "match": 0
+      },
+      "transfer": {
+        "total": 11,
+        "keyword": 10,
+        "evidence": 0,
+        "match": 0
+      },
+      "tokens": {
+        "input": 35856,
+        "output": 5139,
+        "reasoning": null
+      },
+      "acceptedNamedPins": [],
+      "missingKeywords": [
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "A6",
+        "A7",
+        "A8",
+        "A9",
+        "A10",
+        "B11"
+      ],
+      "invalidEvidence": [
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "A6",
+        "A7",
+        "A8",
+        "A9",
+        "A10",
+        "A11",
+        "A12",
+        "A13",
+        "A14",
+        "A15",
+        "A16",
+        "A17",
+        "A18",
+        "A19",
+        "A20",
+        "B1",
+        "B2",
+        "B3",
+        "B4",
+        "B5",
+        "B6",
+        "B7",
+        "B8",
+        "B9",
+        "B10",
+        "B11"
+      ]
+    }
+  ]
+}

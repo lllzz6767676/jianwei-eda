@@ -1,4 +1,7 @@
+import { lessonWidget, openGuide } from './guide-widget';
 import { CircuitIndex } from './circuit';
+import { pathImpact } from './path-impact';
+import { pathWidget } from './path-widget';
 import { encodeProjectData, type ProjectData, type ProjectReference, type RecordedQuestion, type SchematicData } from './project-data';
 import { componentCard, netCard, netTitle, readMode, readings, type Card, type Mode } from './reader';
 import { makeAnalysisContext } from './analysis';
@@ -184,6 +187,21 @@ function nodeForChoice(plan: AssemblyPlan, saved: SavedAssembly, status: string)
   });
   return go;
 }
+function locateObject(key:string){
+  const s=pages[Number(pagesMenu.value)].schematic;
+  const part=key.startsWith('component:')?index.components.get(key.substring(10)):undefined;
+  const sheet=part?.sheetId;
+  const page=sheet&&s.pages.find(p=>p.id===sheet);
+  if(page&&page!==pages[Number(pagesMenu.value)].page){
+    pagesMenu.value=String(pages.findIndex(row=>row.schematic===s&&row.page===page));
+    opening={schematic:s.id,page:page.id,object:key,mode};
+    openPage();
+  }else if([...picker.options].some(o=>o.value===key)){
+    picker.value=key;select();
+  }
+  selection.scrollIntoView({block:'nearest'});
+}
+get('guide-open').addEventListener('click',()=>openGuide(index,mode,undefined,locateObject));
 function renderCard(card: Card, references: ProjectReference[]) {
   selection.replaceChildren(element('h2', card.title, 'part-title'));
   if (card.detail) selection.append(element('div', card.detail, 'detail'));
@@ -193,6 +211,13 @@ function renderCard(card: Card, references: ProjectReference[]) {
     const section = element('section', undefined, 'reading');
     section.dataset.mode = reading.mode;
     section.append(element('h3', reading.title), element('p', card[reading.mode])); selection.append(section);
+  }
+  if(card.lesson)selection.append(lessonWidget(card.lesson,locateObject));
+  if (card.kind==='component') {
+    const key=picker.value;
+    const current=art;
+    const report=pathImpact(index,new Set([key.slice('component:'.length)]));
+    selection.append(pathWidget(report,current ? path=>highlightArt(current,key,card.assembly,path) : undefined));
   }
   const sources = reviewPanel.mount(selection, JSON.stringify([pagesMenu.value, picker.value, mode]),card);
   const market = catalog.render(card);

@@ -10,7 +10,7 @@ function records(){
   const checks=[],added=[];
   let components=0,protectedCount=0;
   for(const group of ['complex','unseen']){
-    const frozen=read(group+'-frozen'),updated=read(group);
+    const frozen=require('../competition/'+group+'-frozen-v2.5.0.json'),updated=read(group);
     assert.equal(updated.version,version);
     assert.equal(updated.sourceCommit,frozen.sourceCommit);
     for(const [n,b] of updated.results.entries()){

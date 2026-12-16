@@ -1,3 +1,13 @@
+Device index in src/chip-index.ts
+Derived from the KiCad schematic symbol libraries 9.0.8 by the KiCad library contributors.
+https://gitlab.com/kicad/libraries/kicad-symbols
+https://www.kicad.org/libraries/license/
+CC BY-SA 4.0 with the KiCad libraries exception
+https://creativecommons.org/licenses/by-sa/4.0/
+The derived table is distributed under CC BY-SA 4.0. Changes include selecting
+device identifiers, categorizing their functions in Chinese, and compacting
+selected manufacturer datasheet addresses. The table contains no symbol artwork.
+
 JSZip 3.10.1 (MIT)
 https://github.com/Stuk/jszip
 

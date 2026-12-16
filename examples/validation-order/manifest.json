@@ -1,0 +1,170 @@
+{
+  "baseline": "ee8ffaab6bd305d79ea33b23be1f8033d2c2c109",
+  "cases": [
+    {
+      "repo": "Adafruit-BME280-Breakout-PCB",
+      "org": "adafruit",
+      "schematic": "Adafruit BME280.sch",
+      "commit": "93e2b97928ba906ba19b265e9f2d0024d29472f0",
+      "sha256": "76af03eeb6b1b9805baa656ed900d6f3a7d160bdcb2f5bcc7aab9898859148fa",
+      "batch": "first",
+      "targets": [
+        ["U1", "4", "环境"],
+        ["U2", "5", "稳压"]
+      ]
+    },
+    {
+      "repo": "Adafruit-Feather-32u4-Adalogger-PCB",
+      "org": "adafruit",
+      "schematic": "Adafruit Feather 32u4 Adalogger.sch",
+      "commit": "c7e87d6e0feb5d3e048c3715038c0e4ce71cdfa0",
+      "sha256": "673ca5582f77746f75eb2954783d07100a959334ec545b28e21d7d341a25a644",
+      "batch": "first",
+      "targets": [
+        ["IC1", "4", "主控"],
+        ["X2", "2", "存储卡"]
+      ]
+    },
+    {
+      "repo": "Adafruit-Feather-M0-Adalogger-PCB",
+      "org": "adafruit",
+      "schematic": "Adafruit Feather M0 Adalogger.sch",
+      "commit": "0147a7204c11ae57fc42c5424d5c700bcca875b2",
+      "sha256": "636dca48a4a5e4ad2ab30b6e26353d9c258b054cf2b92aaa5baa6466eee9b3c6",
+      "batch": "first",
+      "targets": [
+        ["U3", "5", "充电"],
+        ["X4", "2", "存储卡"]
+      ]
+    },
+    {
+      "repo": "Adafruit-Feather-M0-RFM-LoRa-PCB",
+      "org": "adafruit",
+      "schematic": "Adafruit Feather M0 RFMxx.sch",
+      "commit": "1b3616c9daf1cd0643bb7f6a98f4e3c71fe16c83",
+      "sha256": "272cc212b678202c6a3936fc94a33f8d8a9bb44c304c8d92e20c122b9b48e09f",
+      "batch": "first",
+      "targets": [
+        ["U4", "1P", "无线"],
+        ["U2", "5", "稳压"]
+      ]
+    },
+    {
+      "repo": "Adafruit-Feather-M4-Express-PCB",
+      "org": "adafruit",
+      "schematic": "Adafruit Feather M4 Express.sch",
+      "commit": "d98407a6071813bc35c39c6e88ca09c0c9ef6f18",
+      "sha256": "e2a07108f2f4553755e68b12b92535663549eb680452f70034b84e04419e8c41",
+      "batch": "holdout",
+      "targets": [
+        ["U1", "1", "闪存"],
+        ["LED1", "1", "彩灯"]
+      ]
+    },
+    {
+      "repo": "Adafruit-MCP4725-PCB",
+      "org": "adafruit",
+      "schematic": "Adafruit MCP4725 QT.sch",
+      "commit": "0c89d205fcd7d0a1269a4f57c5cdfa0ce09e54dd",
+      "sha256": "7ce200684aee94edec0c215b6b99b6472f3bc915fde84049f8faa8bc896574fd",
+      "batch": "holdout",
+      "targets": [
+        ["U1", "1", "数模"],
+        ["CONN3", "3", "总线"]
+      ]
+    },
+    {
+      "repo": "Adafruit-METRO-328-PCB",
+      "org": "adafruit",
+      "schematic": "Metro Mini 328 V2 - STEMMA QT.sch",
+      "commit": "1d635d70533c446c925ec77240370cfee4fba7ad",
+      "sha256": "76a054aa8fd03c079976590528368323e2a5d7f8b0d112c3d2663054424eb3fc",
+      "batch": "first",
+      "targets": [
+        ["U3", "20", "串口"],
+        ["U4", "5", "稳压"]
+      ]
+    },
+    {
+      "repo": "Adafruit-PowerBoost-1000C",
+      "org": "adafruit",
+      "schematic": "Adafruit PowerBoost 1000C Rev B.sch",
+      "commit": "683ff0cdcdb0c5389e83a829b78e04a77dc5cc65",
+      "sha256": "c21bb1d248f9f321a47ada8d0c23c575091b5b7ec7b450e8b8bd3c4fd78c0a04",
+      "batch": "holdout",
+      "targets": [
+        ["U1", "14", "升压"],
+        ["U2", "P$13", "充电"]
+      ]
+    },
+    {
+      "repo": "SparkFun_Qwiic_Speaker_Amp",
+      "org": "sparkfun",
+      "schematic": "Hardware/SparkFun_Qwiic_Speaker_Amp.sch",
+      "commit": "0666c55c884f3d58f34ac0dac3905eb5b8ca0fcf",
+      "sha256": "0ffd0821e0cfc32f6d5d5cf8c5583091f9469fc24c260cb47e5f1d328985beb4",
+      "batch": "first",
+      "targets": [
+        ["U6", "6", "功放"],
+        ["I2C", "2", "焊桥"]
+      ]
+    },
+    {
+      "repo": "SparkFun_Thing_Plus-RP2040",
+      "org": "sparkfun",
+      "schematic": "Hardware/RP2040_Thing_Plus.sch",
+      "commit": "38fd2d27eaa2e6e9c16e8496f7d1777f83df842a",
+      "sha256": "1427aa2d386fe21ca1cb30b8437467c0be48adc4a79271e3c6d42c5dee96371e",
+      "batch": "holdout",
+      "targets": [
+        ["U4", "1", "闪存"],
+        ["U2", "2", "电量"]
+      ]
+    },
+    {
+      "org": "adafruit",
+      "repo": "Adafruit-ESP32-S3-TFT-Feather-PCB",
+      "schematic": "Adafruit ESP32-S3 TFT Feather.sch",
+      "commit": "e2cfb6b5e5edb46688429b701eead7a78738b0f8",
+      "sha256": "f182d94dc49cbd0a51121fa04bb24cf62d447a47a841042b420bcac17b3fab62",
+      "batch": "known",
+      "targets": []
+    },
+    {
+      "org": "adafruit",
+      "repo": "Adafruit-Feather-ESP32-S3-PCB",
+      "schematic": "Adafruit ESP32-S3 8MB No PSRAM.sch",
+      "commit": "2c95ed51a500d929fd6d8f519b895f0c4daeb982",
+      "sha256": "b71cdf533f043c30c1b8ab87d476214c6a857b4f92245debe98694e88a69d398",
+      "batch": "known",
+      "targets": []
+    },
+    {
+      "org": "adafruit",
+      "repo": "Adafruit-Feather-RP2040-PCB",
+      "schematic": "Adafruit Feather RP2040.sch",
+      "commit": "ea88166891ee0a1697a3899a5d55ab3722a2f125",
+      "sha256": "f0f409d60c232511f8440582bfaae19f9d25ad8712b831f56e33fa0dc3b9f75a",
+      "batch": "known",
+      "targets": []
+    },
+    {
+      "org": "adafruit",
+      "repo": "Adafruit-ItsyBitsy-nRF52840-Express-PCB",
+      "schematic": "Adafruit ItsyBitsy nRF52840 Express.sch",
+      "commit": "3a3a478c8059b5ab06fbf25c2583ac7d3a8ca3eb",
+      "sha256": "d4c1cc7183cc39faa829912a7fc88cffbe7b649b20a6a5703877f34c4fd0dcf1",
+      "batch": "known",
+      "targets": []
+    },
+    {
+      "org": "adafruit",
+      "repo": "Adafruit-Metro-M4-Express-PCB",
+      "schematic": "Adafruit Metro M4 Express.sch",
+      "commit": "4aafb2ac645c0d93eed7e4fd6cb71c8eef1a3ac6",
+      "sha256": "24c5eb86948f7257f3ea1f92a2e8429037612df73c60cd5a1311ac0fdc866c83",
+      "batch": "known",
+      "targets": []
+    }
+  ]
+}

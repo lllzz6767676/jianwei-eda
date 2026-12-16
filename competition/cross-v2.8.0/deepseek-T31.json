@@ -1,0 +1,199 @@
+{
+  "protocol": "f80671a947401fed09335c4c8631e413039ba5d2c0c5b483d47b24feff4707bc",
+  "signature": "19228ce44e3c38a001d6f425bbeee4d0c4b82f68292a563817ed59ce570c17f7",
+  "model": "deepseek-ai/DeepSeek-V4-Pro",
+  "options": {
+    "model": "deepseek-ai/DeepSeek-V4-Pro",
+    "stream": true,
+    "max_tokens": 8192,
+    "enable_thinking": true,
+    "response_format": {
+      "type": "json_object"
+    },
+    "thinking_budget": 32768,
+    "reasoning_effort": "max",
+    "stream_options": {
+      "include_usage": true
+    }
+  },
+  "reportedModel": "deepseek-ai/DeepSeek-V4-Pro",
+  "finish": "stop",
+  "answerSha256": "f994210f19ac1f59796019ed41ac6cdfe9e77411aa062f907ffefa768dc6b9d2",
+  "durationMs": 202801,
+  "thinking": true,
+  "usage": {
+    "prompt_tokens": 4906,
+    "completion_tokens": 14210,
+    "total_tokens": 19116,
+    "completion_tokens_details": {
+      "reasoning_tokens": 12365
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 4906
+  },
+  "items": [
+    {
+      "id": "T31",
+      "capability": "无线射频通信",
+      "beginner": "该模块通过串口和 SPI 引脚实现 WiFi/蓝牙无线射频通信。缺装时 UART 收发与复位、SPI 等信号断开，主控无法建立无线连接，也不能读写模块状态。",
+      "engineer": "该无线射频通信模块由 UART_TXD/GPIO1、UART_RXD/GPIO3 提供主机数据链路，SPIV_CS/GPIO5、SPIV_CLK/GPIO18、JTMS/GPIO14 可接 SPI 存储或编程接口，RESET_N 控制复位。需核实固件是否匹配、射频供电与天线是否满足，避免影响发射性能。",
+      "pins": [
+        {
+          "pin": "22",
+          "net": "N7"
+        },
+        {
+          "pin": "23",
+          "net": "N8"
+        }
+      ]
+    },
+    {
+      "id": "T32",
+      "capability": "屏幕显示",
+      "beginner": "该屏幕显示模块通过 SDI/SCLK/CS/DC/RESET 等引脚接收图像数据和控制信号，LEDA/LEDK 通过外部 MOS 管点亮背光。缺装后显示接口中断，无法显示图像，且触屏四线信号也失去载体。",
+      "engineer": "该屏幕显示模块支持并行/SPI 接口：SDI(34)、#WR/DC(36)、RS/SCK(37)、#CS(38) 等提供数据、命令和时钟；XR/YD/XL/YU 连接外部触摸控制器。需核实 IM0/IM1 接口模式和背光 LED 限流、使能条件，否则无法正确驱动面板。",
+      "pins": [
+        {
+          "pin": "34",
+          "net": "N2"
+        },
+        {
+          "pin": "36",
+          "net": "N11"
+        }
+      ]
+    },
+    {
+      "id": "T33",
+      "capability": "卫星定位",
+      "beginner": "该模块通过 TX/RX 串口输出定位数据，EX_ANT 可切换外部天线，VBACKUP 保持备份电源。缺装后无法提供卫星定位、3D-FIX 状态和 NMEA 输出，系统失去定位与授时能力。",
+      "engineer": "该卫星定位模块的 TX/RX 为 UART 数据输出与配置输入，EX_ANT 用于外部天线检测/切换，3D-FIX 输出定位状态，VBACKUP 在掉电后维持星历。需核实有源天线供电、备用电压及射频链路，否则无法快速定位或收不到卫星。",
+      "pins": [
+        {
+          "pin": "P$10",
+          "net": "N1"
+        },
+        {
+          "pin": "P$9",
+          "net": "N2"
+        }
+      ]
+    },
+    {
+      "id": "T34",
+      "capability": "主控微控制器",
+      "beginner": "该主控微控制器提供 USB、SPI、I2C、UART 和 ADC 等外设，负责系统逻辑。缺装时 D-/D+ USB 接口、SPI 编程口及各扩展 I/O 均断开，板载程序无法运行或通信。",
+      "engineer": "该主控微控制器通过 D-(3)、D+(4) 接入 USB 控制器，PB1(SCK)/PB2(MOSI)/PB3(MISO) 构成 SPI 编程，PD0/PD1 为 I2C，PD2/PD3 为 UART。需核实时钟、UCAP 稳压、UVCC 供电和固件启动条件，否则 USB 枚举或程序下载可能失败。",
+      "pins": [
+        {
+          "pin": "3",
+          "net": "N1"
+        },
+        {
+          "pin": "4",
+          "net": "N2"
+        }
+      ]
+    },
+    {
+      "id": "T35",
+      "capability": "音频功放",
+      "beginner": "该音频功放将 IN_P/IN_N 差分输入放大后从 VO_P/VO_N 输出驱动扬声器；/SD 接高电平使能。缺装后前级音频无法放大，扬声器无声，且输入耦合网络中断。",
+      "engineer": "该音频功放的 IN_P(3)、IN_N(4) 接受差分音频，VO_P(5)、VO_N(8) 输出 BTL 驱动扬声器，/SD(1) 接高表示常使能。需核实输入偏置、输出负载阻抗和电源去耦，避免过流或开关噪声导致失真。",
+      "pins": [
+        {
+          "pin": "3",
+          "net": "N1"
+        },
+        {
+          "pin": "4",
+          "net": "N2"
+        }
+      ]
+    },
+    {
+      "id": "T36",
+      "capability": "电平转换",
+      "beginner": "该电平转换缓冲器把 ESP32 侧复位、SPI、片选等信号转换为 3.3V 侧或外设侧，例如 1A-1Y 等通道。缺装后 MOSI、SCK、CS、复位等信号无法送达目标器件。",
+      "engineer": "该电平转换器件在 A 侧输入、Y 侧缓冲输出，通道包括复位、片选、MOSI、SCK、SD 片选、串口接收等，需确认两侧逻辑电平匹配且 VCC 为 3.3V。若缺装，SPI 和复位链会中断，外设无法响应。",
+      "pins": [
+        {
+          "pin": "6",
+          "net": "N5"
+        },
+        {
+          "pin": "7",
+          "net": "N6"
+        }
+      ]
+    },
+    {
+      "id": "T37",
+      "capability": "稳压与电源转换",
+      "beginner": "该稳压与电源转换模块把 VIN 转换为 VOUT，ON/OFF 受外部 MOS 管控制，TRIM、SEQ、PGOOD 提供调节、时序和状态。缺装后 VOUT 无输出，ON/OFF 和 PGOOD 信号失去作用。",
+      "engineer": "该稳压与电源转换器件以 VIN(2)、VOUT(4) 为主功率端口，ON/OFF(1) 由外部 MOS 管控制使能，TRIM(6) 调节输出电压，PGOOD(10) 指示电源良好，SEQ(9) 参与时序。需核实输入输出电容、反馈网络和使能电平，否则可能无输出或误报状态。",
+      "pins": [
+        {
+          "pin": "1",
+          "net": "N1"
+        },
+        {
+          "pin": "4",
+          "net": "N2"
+        }
+      ]
+    },
+    {
+      "id": "T38",
+      "capability": "热电偶测温",
+      "beginner": "该热电偶测温转换器通过 T+/T- 采集热电偶信号，经 DQ 单总线输出温度数字量，AD0-AD3 设置地址。缺装后无法采集热电偶温度，单总线测温节点失效。",
+      "engineer": "该热电偶测温器件由 T+(3)、T-(2) 接收热电偶差分电压，DQ(5) 为 1-Wire 数据，AD0-AD3 用于地址选择。需核实热电偶类型、冷端补偿和 3.3V 供电噪声，否则测量精度和总线数据可能异常。",
+      "pins": [
+        {
+          "pin": "3",
+          "net": "N2"
+        },
+        {
+          "pin": "2",
+          "net": "N1"
+        }
+      ]
+    },
+    {
+      "id": "T39",
+      "capability": "电容触摸检测",
+      "beginner": "该电容触摸检测控制器通过 SCL/SDA 与主机通信，并读取 ELE0-ELE11 上的电容变化。缺装后 12 路触摸/接近检测消失，I2C 中断和地址配置引脚也不会被采样。",
+      "engineer": "该电容触摸检测器件以 SCL(2)、SDA(3) 上 I2C 输出触摸状态，~IRQ(1) 用于中断，ADDR(4) 选择 I2C 地址，ELE0-ELE11 接感应电极并由 REXT 设置基准。需核实 I2C 地址、REXT 阻值和电极布线，否则灵敏度与通信会受影响。",
+      "pins": [
+        {
+          "pin": "2",
+          "net": "N1"
+        },
+        {
+          "pin": "3",
+          "net": "N2"
+        }
+      ]
+    },
+    {
+      "id": "T40",
+      "capability": "电平转换",
+      "beginner": "该电平转换缓冲器将 TFT 片选、时钟、数据/命令、MOSI、复位以及 SD 卡片选等信号转换到 3V 电平。缺装后显示屏和 SD 卡的 SPI 控制与数据通路中断。",
+      "engineer": "该电平转换器件用于 TFT 和 SD 卡接口，A 侧片选、时钟、数据/命令、MOSI、复位经 Y 侧输出到显示模块和 SD 卡，VCC 为 3V3。需核实各通道方向、A/Y 两侧上电时序和 3V3 电压，否则屏幕初始化或存储卡访问会失败。",
+      "pins": [
+        {
+          "pin": "2",
+          "net": "N1"
+        },
+        {
+          "pin": "3",
+          "net": "N2"
+        }
+      ]
+    }
+  ]
+}

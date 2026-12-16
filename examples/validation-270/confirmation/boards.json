@@ -1,0 +1,402 @@
+[
+  {
+    "org": "adafruit",
+    "repo": "Adafruit-ADS7830-PCB",
+    "commit": "b796c6e98ecc7bddd24d97c2ce9e553dbf0edf7c",
+    "schematic": "Adafruit ADS7830 Breakout PCB.sch",
+    "sha256": "d06332b5aa6e26908dedeeb5e807cdbb3efbda6c19f60d2f398c82f385654479",
+    "ref": "IC1"
+  },
+  {
+    "org": "adafruit",
+    "repo": "Adafruit-PyRuler-PCB",
+    "commit": "6d30eb9de72a43302919d690a2e7d5d0ac07bcf0",
+    "schematic": "Adafruit_PyRuler.sch",
+    "sha256": "28b9c33fe5f431d7e15c6db007135cc8f1a1c6b70114c2fd03a33c6ad5f5ce4e",
+    "ref": "IC3"
+  },
+  {
+    "org": "adafruit",
+    "repo": "Adafruit-TCA8418-PCB",
+    "commit": "e64ed84dd0fe144759e9d8ceb556d54c9df4e8c0",
+    "schematic": "Adafruit TCA8418.sch",
+    "sha256": "f597df58487a0f98d8e17dd11d9b7742868e70143e0fa2cafe63c270d8a23cd0",
+    "ref": "IC1"
+  },
+  {
+    "org": "sparkfun",
+    "repo": "INA169_Breakout",
+    "commit": "42a78dbe618fe314bf3a39a4d541c42765d4087b",
+    "schematic": "Hardware/INA169_Breakout.sch",
+    "sha256": "89567492575b0121a40e7755f9093988862aade6ce1a441ae075719ac6e14606",
+    "ref": "U1"
+  },
+  {
+    "org": "adafruit",
+    "repo": "Adafruit-HDC1008-Breakout-PCB",
+    "commit": "997a197ad04c62881c347f31e6c0324c6d831bb9",
+    "schematic": "Adafruit HDC1008.sch",
+    "sha256": "9470a1feeba99ea5f3199222e69c6ba1d41f05981d9f483b21bdc2bbca0eddcc",
+    "ref": "U1"
+  },
+  {
+    "org": "adafruit",
+    "repo": "Adafruit-Feather-RP2040-USB-Host-PCB",
+    "commit": "872f24e8be5948ba2ae3d12925d18a2a8b4b8adc",
+    "schematic": "Adafruit Feather RP2040 USB Host.sch",
+    "sha256": "304cb3c9a8d2f3df997a6740da7f47de814a222027b4f86a4c21d216670d2650",
+    "ref": "IC1"
+  },
+  {
+    "org": "adafruit",
+    "repo": "Adafruit-Teensy-3.x-Feather-Adapter-PCB",
+    "commit": "e5267e93a24939f5f07c1e0ae2910dcc9821bb35",
+    "schematic": "Adafruit Feather Teensy3 Adapter Original.sch",
+    "sha256": "9dfbcbe2f06d3adc5d4e81b0eb129a1912d145f558d8200dc28da439e657ed6e",
+    "ref": "U$1"
+  },
+  {
+    "org": "adafruit",
+    "repo": "Adafruit-TS3USB30-PCB",
+    "commit": "7973099481a65c3ff5689a037ec01d45db234d2c",
+    "schematic": "Adafruit TS3USB30 USB 1 to 2 Switch.sch",
+    "sha256": "28d9cf4e936e40d1f6bd0c3a58a48464b4b245d8ef6620b09f381d2325a89fe0",
+    "ref": "U1"
+  },
+  {
+    "org": "adafruit",
+    "repo": "Adafruit-ItsyBitsy-32u4-PCB",
+    "commit": "b48fb1454afa84d1d83d4641d6c31fb49d360222",
+    "schematic": "Itsy Bitsy 32u4 3V.sch",
+    "sha256": "dcdef4643478211d5c60e94739b9d3b808b90b1737347ceb3f31234a53c499e1",
+    "ref": "IC1"
+  },
+  {
+    "org": "sparkfun",
+    "repo": "Audio-Sound_Breakout-WTV020SD",
+    "commit": "0a167ac8c499cfeb0fd5de0bce803c971a1cc8a9",
+    "schematic": "hardware/Audio-Sound_Breakout-v10.sch",
+    "sha256": "561b1d1a6e27a461a764b1d743831d380353fd5a98812b7ad1c832f58b2e73d6",
+    "ref": "IC1"
+  },
+  {
+    "org": "sparkfun",
+    "repo": "MPL3115A2_Breakout",
+    "commit": "d80362a56081f9dc7d808d2cca5a535589d9becb",
+    "schematic": "hardware/MPL3115A2_breakout.sch",
+    "sha256": "00838031371ed5a7c48fde5e0ddb6dde9e90efb435707e0ee0d793bb977fe199",
+    "ref": "U1"
+  },
+  {
+    "org": "adafruit",
+    "repo": "Adafruit-LPS2X-PCB",
+    "commit": "5d8dc248b63ff39d1ca1ddbf29ea7fc30e9d4278",
+    "schematic": "Adafruit-LPS22-Rev-A.sch",
+    "sha256": "18d9df93f1ec01a10648271ed5c8e232e80b56be33f50528004ec9756985d5f1",
+    "ref": "U$2"
+  },
+  {
+    "org": "adafruit",
+    "repo": "Adafruit-MCP2221-PCB",
+    "commit": "53e780f92007ff5cd0de8680872af6d316c64847",
+    "schematic": "Adafruit MCP2221.sch",
+    "sha256": "4c892f50bce5b288c4a0daa9be6879f12b730438d0a9ff33385d6e8c32954a45",
+    "ref": "IC1"
+  },
+  {
+    "org": "sparkfun",
+    "repo": "I2C_Expander_Breakout-PCF8575",
+    "commit": "f3af77911bc016317e4b9f82f7f76edc45b399c5",
+    "schematic": "Hardware/SparkFun_I2C_Expander-PCF8575.sch",
+    "sha256": "3e83ceb4010689372875acb284f769cfc95335148e8e70cec7396a88024b0848",
+    "ref": "U1"
+  },
+  {
+    "org": "adafruit",
+    "repo": "Adafruit-Feather-RP2040-DVI-PCB",
+    "commit": "24f7c1cde8c7284bbd626f78e2b853be24d32ee6",
+    "schematic": "Adafruit Feather RP2040 DVI.sch",
+    "sha256": "972a3d4d42fe79f792eb76ae114e9551ebbb3e09caf1892c11503d8591f16aff",
+    "ref": "IC1"
+  },
+  {
+    "org": "adafruit",
+    "repo": "Adafruit-STEMMA-Audio-Amp-PCB",
+    "commit": "12d0f77a674db2b356c9e6b385f3917d4eb3420a",
+    "schematic": "Adafruit STEMMA Audio Amp.sch",
+    "sha256": "2aa9670d485c014258dc4ec5d057799a481161905ba09914b05a2650bbf3c0d8",
+    "ref": "U2"
+  },
+  {
+    "org": "adafruit",
+    "repo": "Adafruit-Proto-Shield-PCB",
+    "commit": "d27fa77264402a773efc66d303ae7d9dc6df6621",
+    "schematic": "Adafruit Proto Shield.sch",
+    "sha256": "9e8e5a994b53682fcd680b6e161de771e940a2f9e3d0ba6a68953713c8c4ccdc",
+    "ref": "IC1"
+  },
+  {
+    "org": "sparkfun",
+    "repo": "BMP180_Breakout",
+    "commit": "f00c5e673de1c8331d2e88312d9f837cf7fbb25b",
+    "schematic": "hardware/SparkFun_BMP180_Breakout.sch",
+    "sha256": "e66884fcf3eee8ba3bf9e4b3fc414660e4faf087b15ce5011b02919b80061871",
+    "ref": "U1"
+  },
+  {
+    "org": "adafruit",
+    "repo": "Adafruit-LPS3X-PCB",
+    "commit": "dacce39b9af0ccbcc31625c45ef3a9c001ab0a4d",
+    "schematic": "Adafruit LPS35HW.sch",
+    "sha256": "5c04d77fce5389d63befb07c240de506c6a62e6f90b95120292a545d8cb93106",
+    "ref": "U$3"
+  },
+  {
+    "org": "adafruit",
+    "repo": "Adafruit-BrainCraft-HAT-PCB",
+    "commit": "1bc88c224a28d02f727879ffe7213ad599972443",
+    "schematic": "Adafruit BrainCraft HAT.sch",
+    "sha256": "18857414063d7383422550f420a93704ad97f311d42728ddbbf1b844f220527d",
+    "ref": "IC3"
+  },
+  {
+    "org": "adafruit",
+    "repo": "Adafruit-LSM303AGR-PCB",
+    "commit": "3a099ee3de341bfaf089d7f314380e825b3ae35e",
+    "schematic": "Adafruit_LSM303AGR.sch",
+    "sha256": "ee5b49e3cde73fd1596dabeff17c934013b1c6f97a01f6675d17b238b02db7b8",
+    "ref": "U$2"
+  },
+  {
+    "org": "adafruit",
+    "repo": "Adafruit-MLX90393-PCB",
+    "commit": "1c5deadca25875af5eb643b80ae0b7ece4afbb02",
+    "schematic": "Adafruit MLX90393 QT.sch",
+    "sha256": "b13913532a11f1d179b445326939b55d41af5e29c1449046f3c320b70ca9c477",
+    "ref": "U1"
+  },
+  {
+    "org": "adafruit",
+    "repo": "Adafruit-LIS331-PCB",
+    "commit": "4b94be760d8804bd08d6f3959697bac0875c8fea",
+    "schematic": "Adafruit_LIS331.sch",
+    "sha256": "29dba39920ba4346e4288374c6bbf726087444c0ec964e295bf1addee356cf0b",
+    "ref": "U1"
+  },
+  {
+    "org": "adafruit",
+    "repo": "Adafruit-SPI-Flash-Breakout-PCB",
+    "commit": "9a46c77e68ab9a797bfdce54b0629004823e868a",
+    "schematic": "SPI Flash Rev E.sch",
+    "sha256": "bf473bbb6989fd4bed693e106d9edcd21665725506dba4e213971a42175fc55b",
+    "ref": "U3"
+  },
+  {
+    "org": "adafruit",
+    "repo": "Adafruit-DPS310-PCB",
+    "commit": "f51c8400e03b04cdcf023d6c83b1b382c91a4a45",
+    "schematic": "Adafruit DPS310.sch",
+    "sha256": "b23d3b7185468a24238c07337eed3f13812bff5fd95498aef36ec472d17d7e0f",
+    "ref": "U1"
+  },
+  {
+    "org": "adafruit",
+    "repo": "Adafruit-PCT2075-PCB",
+    "commit": "9f80ea91d459f9cde468b5c6894c44e99444f0c3",
+    "schematic": "Adafruit_PCT2075.sch",
+    "sha256": "6b6d10439b36009d0e0d160dbdb5d9af33a5fb9177b910b4578ae48c81b045b2",
+    "ref": "U$2"
+  },
+  {
+    "org": "adafruit",
+    "repo": "Adafruit-BMP183-Breakout-PCB",
+    "commit": "3ee9a89b60a06bb53a1577492608dfba6f343784",
+    "schematic": "Adafruit BMP183 Breakout.sch",
+    "sha256": "7696da4928cac6ebc13a043fb0f9a754a93638ad0f9bfb16815f736ddac39971",
+    "ref": "U3"
+  },
+  {
+    "org": "adafruit",
+    "repo": "Adafruit-CH552-QT-Py-PCB",
+    "commit": "475a3a83213fda98c1a530a84eb6e167cd187b4b",
+    "schematic": "Adafruit CH552 QT Py.sch",
+    "sha256": "910d47796954688cabf624b135d7e6be1db720a7ebb3d8ddf6a21c6027fa9fb8",
+    "ref": "IC1"
+  },
+  {
+    "org": "adafruit",
+    "repo": "Adafruit-1.27inch-Color-OLED-Breakout-PCB",
+    "commit": "e3f77c8c186fbdbadf4f33629ca83cec93f3f731",
+    "schematic": "Adafruit 1.27 128x96 RGB OLED.sch",
+    "sha256": "8b37dc0dea9eebb28b8edf192e1a5eed34ba164d45d825c3c9d16a49a5ef866c",
+    "ref": "U4"
+  },
+  {
+    "org": "adafruit",
+    "repo": "Adafruit-Grand-Central-PCB",
+    "commit": "9e59fe3cd1ea37aa6caaf5780fa80956e6ccd74b",
+    "schematic": "Adafruit Grand Central M4 Express rev B.sch",
+    "sha256": "f7bd56b9925061a307c87d61cc0d8692397a725befe0adcf7ec06a2abdc82aff",
+    "ref": "U$1"
+  },
+  {
+    "org": "sparkfun",
+    "repo": "74HC4051_8-Channel_Mux_Breakout",
+    "commit": "937d5446a825fcf739dcea2c65fb4e66cd9fd62f",
+    "schematic": "Hardware/SparkFun-74HC4051-8-Channel-Mux-Breakout.sch",
+    "sha256": "dc1f37ca10969213b09810372b4da0511d878445b85e9193f7b6c0b2359e92c8",
+    "ref": "U1"
+  },
+  {
+    "org": "adafruit",
+    "repo": "Adafruit-NeoPXL8-PCBs",
+    "commit": "1aa9e3e82c5872db786e047b8eb1b8fadaa7e802",
+    "schematic": "Adafruit NeoPXL8 Friend.sch",
+    "sha256": "e3e7bfe22738e6f5836714686973f867be248a4995da49df16cd1d020c9aaf9a",
+    "ref": "U1"
+  },
+  {
+    "org": "sparkfun",
+    "repo": "LSM9DS1_Breakout",
+    "commit": "3ee0de320d57b116cb784dbdd477e11ae75f9b32",
+    "schematic": "Hardware/SparkFun-LSM9DS1-Breakout.sch",
+    "sha256": "03f530eac863fa67cf9fba00ecd7e087912589bbce3053be616f2679de3fce14",
+    "ref": "U1"
+  },
+  {
+    "org": "adafruit",
+    "repo": "Adafruit-Flora-LSM303-PCB",
+    "commit": "c0f6d981bd21317941c3759b98100a59fe0c3634",
+    "schematic": "Adafruit Flora LSM303.sch",
+    "sha256": "0bf83e2fd6f7d586f22e8d36b45fb52caae96c5ef3937c021fd8432dc507140a",
+    "ref": "U1"
+  },
+  {
+    "org": "adafruit",
+    "repo": "Adafruit-NeoKey-Trinkey-PCB",
+    "commit": "c6a77bea3980cbdd7b0163c4f5c0aa1f4dfe51e6",
+    "schematic": "Adafruit NeoKey Trinkey.sch",
+    "sha256": "6308657457aa2e9c6b1751fb35ae1fc0b11e46c8295833f484a8950dd5f888a0",
+    "ref": "IC3"
+  },
+  {
+    "org": "adafruit",
+    "repo": "Adafruit-MPM3610-PCB",
+    "commit": "8cdc9051c29e348b88fd83b331d0875e7154879b",
+    "schematic": "Adafruit MPM3610.sch",
+    "sha256": "14d0b984078e5b147b9eb169ae897b09b908b7197954cee8a62a7f2f01284b8e",
+    "ref": "IC1"
+  },
+  {
+    "org": "adafruit",
+    "repo": "Adafruit-Trinkey-QT2040-PCB",
+    "commit": "496bdd10c670077e7107143e42b4fef8e3da07bb",
+    "schematic": "Adafruit QT2040 Trinkey.sch",
+    "sha256": "5316af4e1ec5ce66aa516560018d8f54408f4dfa6dc152ceeb32543099fb92dc",
+    "ref": "IC2"
+  },
+  {
+    "org": "sparkfun",
+    "repo": "FT232RL_USB_Breakout",
+    "commit": "31ebd59bd9d2daa3e5100742761d2a73a9b3299e",
+    "schematic": "Hardware/FT232R-Breakout.sch",
+    "sha256": "8a3908fef579f2806856257c457ff5818326bd97d5c36eed88a648389244542d",
+    "ref": "U1"
+  },
+  {
+    "org": "adafruit",
+    "repo": "Adafruit-TXB0104-Level-Shifter-Breakout-PCB",
+    "commit": "0dcd9500672a5b6ab652f9cbf9e01bccdd6a31b6",
+    "schematic": "Adafruit TXB0104.sch",
+    "sha256": "4c1c81074f41cdb5f1605571ed7885553fb833dff07caa16f2a6f705e4baad83",
+    "ref": "U2"
+  },
+  {
+    "org": "adafruit",
+    "repo": "Adafruit-PiTFT-Plus-2.8-PCB",
+    "commit": "6de22137d8b5a057a5723dfffa9831c17d4e9a30",
+    "schematic": "Adafruit PiTFT+ 2.8in.sch",
+    "sha256": "b1ee9ff86d426c3c2795201330be5f40aee3c87c6dc7b5bb8764d8aafe51988b",
+    "ref": "U$2"
+  },
+  {
+    "org": "adafruit",
+    "repo": "Adafruit-Ultimate-GPS-FeatherWing-PCB",
+    "commit": "1b15a4f782c555903c0cfd7174d0616d2e128887",
+    "schematic": "Adafruit Ultimate GPS FeatherWing.sch",
+    "sha256": "e963167e65d1e0a404e20a6e7bfd678c3e19ad0f3bd6d557e4e7eb7f52a7ffac",
+    "ref": "U1"
+  },
+  {
+    "org": "adafruit",
+    "repo": "Adafruit-I2S-Microphone-Breakout-PCB",
+    "commit": "bb0dfa60919c5679f676e0af41958bece6294b05",
+    "schematic": "Adafruit I2S Mic SPK0415HM4H.sch",
+    "sha256": "2700c80404f7f931c490d5337c9583190b61e3e1160947bf3b597468218d5a51",
+    "ref": "IC1"
+  },
+  {
+    "org": "adafruit",
+    "repo": "Adafruit-Ethernet-FeatherWing-PCB",
+    "commit": "1f950d49ed57129f6c33656a3ac37ad7d21d757b",
+    "schematic": "Adafruit Ethernet FeatherWing.sch",
+    "sha256": "5dd8bc4dc2e48848aa5080158afebfcb460a07f521f20ad9455d2887f3a889f9",
+    "ref": "U$1"
+  },
+  {
+    "org": "adafruit",
+    "repo": "Adafruit-Sharp-Memory-Display-PCBs",
+    "commit": "58b3ededa86c2b7cfefea12a5e15883150ea17de",
+    "schematic": "Adafruit 2.7in Sharp Memory Display.sch",
+    "sha256": "f2332e44d22bab03224d2eed6ab38ba47dee5fdfa7c00549ed6a647fe76211f9",
+    "ref": "U1"
+  },
+  {
+    "org": "adafruit",
+    "repo": "Adafruit-SAMD09-Breakout-PCB",
+    "commit": "96a45c25123ad9d083f19f33c68cff4817065014",
+    "schematic": "ATSAMD09D14 Breakout rev B.sch",
+    "sha256": "26fbbb5da45f75d205fb5582ffaf1fe562e526000424dc8eee94004ba1c0937b",
+    "ref": "IC1"
+  },
+  {
+    "org": "adafruit",
+    "repo": "Adafruit-APDS9960-Breakout-PCB",
+    "commit": "23880074d26df8524399f323e016680ad82dc69f",
+    "schematic": "APDS-9960 Rev B.sch",
+    "sha256": "5b60400a8bbb874f31983f93498d7df232a5f56fa1e25c1a5272e2f8bf918cf6",
+    "ref": "U1"
+  },
+  {
+    "org": "adafruit",
+    "repo": "Adafruit-QT-3V-to-5V-Level-Booster-PCB",
+    "commit": "13637316890d99395fe7f6b359de027a0f422c7b",
+    "schematic": "Adafruit STEMMA QT Booster Breakout.sch",
+    "sha256": "334ab4f930739d24221437dd2587c1d33efdb9f9bb3da3e5d56e56e92ea9a90d",
+    "ref": "IC1"
+  },
+  {
+    "org": "adafruit",
+    "repo": "Adafruit-Cupcade-Adapter-PCB",
+    "commit": "172cdf5ec647646cf39b5583c68935fa432e9d53",
+    "schematic": "Adafruit Cupcade.sch",
+    "sha256": "729ea328334a2c239362f82aa8f38bb55ac18077446aff0350abfa0e10fe406e",
+    "ref": "IC1"
+  },
+  {
+    "org": "sparkfun",
+    "repo": "ESP32_Thing_Plus",
+    "commit": "ed6d941070fa7756af6d2e24bdcfed8e27b2734a",
+    "schematic": "Hardware/ESP32_Thing_Plus.sch",
+    "sha256": "1743c9e387842123e8201d8bf20bda6b6692659ad50b7ac1585e7b31e31d25b8",
+    "ref": "U2"
+  },
+  {
+    "org": "adafruit",
+    "repo": "Adafruit-Chainable-DS18B20-Extender-Breakout-PCB",
+    "commit": "bf200b6586b9d5aa7c498a762af0e22f15290840",
+    "schematic": "Adafruit Chainable DS18B20 Extender Breakout.sch",
+    "sha256": "538ced535d45ce467fc47729bb8f3647c709902a8e8fc8646550940a5a660303",
+    "ref": "U1"
+  }
+]

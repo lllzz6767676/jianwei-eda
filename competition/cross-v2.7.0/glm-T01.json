@@ -1,0 +1,200 @@
+{
+  "seal": "73e61cfd1c69a5db231cec9679ba2a22bdb7f76176599fd2af61e2479559ddf1",
+  "model": "zai-org/GLM-5.3",
+  "reportedModel": "zai-org/GLM-5.3",
+  "signature": "f4db9d6f3b96e3829187c841750d36508e8f38b68800e1599f1db33e0cdfbeea",
+  "answerSha256": "93bb5a1a4f06d3c31239ac018a03f06c5edbd92aa9ce18714599ac07c0f761b2",
+  "options": {
+    "model": "zai-org/GLM-5.3",
+    "stream": true,
+    "max_tokens": 8192,
+    "enable_thinking": true,
+    "response_format": {
+      "type": "json_object"
+    },
+    "thinking_budget": 32768,
+    "reasoning_effort": "max",
+    "stream_options": {
+      "include_usage": true
+    }
+  },
+  "finish": "stop",
+  "thinking": true,
+  "usage": {
+    "prompt_tokens": 4532,
+    "completion_tokens": 34290,
+    "total_tokens": 38822,
+    "completion_tokens_details": {
+      "reasoning_tokens": 32764
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 4532
+  },
+  "durationMs": 394266,
+  "transportErrors": [],
+  "items": [
+    {
+      "id": "T01",
+      "capability": "音频编解码",
+      "beginner": "这颗音频编解码芯片可解压 MP3、FLAC 等音乐并输出左右声道模拟声音，还带话筒录音输入。若损坏，板子无法播放或录制音频。",
+      "engineer": "SI/SO 挂在主机 SPI 上接收音频码流，LEFT/RIGHT 经电阻输出模拟音频，MIC±为录音输入，加 XCS/XDCS 片选，构成音频编解码通路。需核实 1.8V、3.3V 与 AVDD 供电、晶振起振及主机是否真的送数。",
+      "pins": [
+        {
+          "pin": "22",
+          "net": "N22"
+        },
+        {
+          "pin": "39",
+          "net": "N25"
+        }
+      ]
+    },
+    {
+      "id": "T02",
+      "capability": "主控微控制器",
+      "beginner": "这是板上的主控微控制器，负责运行程序、处理模拟量并经 USB 通信。缺少它，整板失去运算核心，任何功能都无法执行。",
+      "engineer": "USB D+/D- 直连连接器，SWD 接测试点用于调试烧录，复位脚接按键，A0 为模拟输入，另有 DATA/CLK 驱动外设，共同支撑其主控微控制器职能；需核实 3.3V 供电与固件内容，各引脚实际用途以程序为准。",
+      "pins": [
+        {
+          "pin": "24",
+          "net": "N7"
+        },
+        {
+          "pin": "23",
+          "net": "N6"
+        }
+      ]
+    },
+    {
+      "id": "T03",
+      "capability": "加速度与运动检测",
+      "beginner": "这是一颗六轴惯性芯片，实现加速度与运动检测，还可测旋转角速度。损坏后，设备无法感知倾斜、晃动与转动状态。",
+      "engineer": "SCL/SDA 经匹配元件接入主控 I2C 总线，INT 脚可输出运动中断，VDDIO 3.3V，实现加速度与运动检测；芯片同时含陀螺角速度通道，量程与中断是否启用需查固件，地址脚电平也需确认。",
+      "pins": [
+        {
+          "pin": "13",
+          "net": "N5"
+        },
+        {
+          "pin": "14",
+          "net": "N6"
+        }
+      ]
+    },
+    {
+      "id": "T04",
+      "capability": "主控微控制器",
+      "beginner": "这颗 RISC-V 主控微控制器是电路板的大脑，运行程序并驱动 USB、I2C 等接口。若缺失，板上外设无人指挥，整板瘫痪。",
+      "engineer": "USB 差分对引至连接器，SWD 调试脚接测试点，BOOT0 选择启动模式，多路 ADC、SPI、I2C 引脚均已引出，符合主控微控制器定位；需核实 3.3V 供电与固件内容，标称复用以实际程序为准。",
+      "pins": [
+        {
+          "pin": "19",
+          "net": "N13"
+        },
+        {
+          "pin": "20",
+          "net": "N14"
+        }
+      ]
+    },
+    {
+      "id": "T05",
+      "capability": "屏幕显示",
+      "beginner": "这块 OLED 屏用于屏幕显示，可呈现文字和图形界面。若缺失，设备没有画面输出，人机交互信息无从展示。",
+      "engineer": "D0/D1 数据脚接 I2C 总线，RES# 复位由主控驱动，IREF/VCOMH 配阻容设定驱动参数，VDD 3.3V 与 VCC 12V 分别供逻辑和面板，共同实现屏幕显示。需核实 12V 高压是否到位、总线模式与主控是否贴装，接线不等于已点亮。",
+      "pins": [
+        {
+          "pin": "13",
+          "net": "N4"
+        },
+        {
+          "pin": "14",
+          "net": "N5"
+        }
+      ]
+    },
+    {
+      "id": "T06",
+      "capability": "光照检测",
+      "beginner": "这颗光照检测芯片测量环境光和红外并估算紫外线指数。损坏后，设备无法感知明暗，相关的自动调节随之失效。",
+      "engineer": "仅 SDA/SCL 经上拉接入 I2C，VDD 3.3V，属光照检测用途；紫外线指数为芯片由可见/红外折算的估算值，接近检测需外接红外 LED，本片段未见 LED 接线，是否启用需核实固件与贴装。",
+      "pins": [
+        {
+          "pin": "1",
+          "net": "N1"
+        },
+        {
+          "pin": "2",
+          "net": "N2"
+        }
+      ]
+    },
+    {
+      "id": "T07",
+      "capability": "USB 转串口桥接",
+      "beginner": "这颗 USB 转串口桥接芯片把电脑 USB 口变成虚拟串口，用于下载程序和串口收发。没有它，电脑与单片机无法互通数据。",
+      "engineer": "D+/D- 接 USB 连接器，TXD/RXD 引至串口测试点，DTR/RTS 经三极管生成自动复位时序，VBUS 检测 5V 在位，完成 USB 转串口桥接。需核实 VIO 电平、驱动安装与对端器件，是否用于烧录要看上位软件。",
+      "pins": [
+        {
+          "pin": "4",
+          "net": "N1"
+        },
+        {
+          "pin": "7",
+          "net": "N3"
+        }
+      ]
+    },
+    {
+      "id": "T08",
+      "capability": "LED 亮度驱动",
+      "beginner": "这颗 LED 亮度驱动芯片用矩阵扫描点亮并调光点阵灯。若损坏，点阵屏无法发光，显示功能随之失效。",
+      "engineer": "SDA/SCL 接上位机 I2C 控制，CA/CB 引脚组成行列扫描矩阵接 LED，R_EXT 设定段电流，VCC 5V，完成 LED 亮度驱动。需核实 ADDR 电平、LED 是否贴装及 I2C 时序，能否显示动画取决于上位程序。",
+      "pins": [
+        {
+          "pin": "19",
+          "net": "N2"
+        },
+        {
+          "pin": "21",
+          "net": "N16"
+        }
+      ]
+    },
+    {
+      "id": "T09",
+      "capability": "扩展板接口",
+      "beginner": "这组排座是 Arduino 扩展板接口，把主控的数字、模拟和电源引脚引到本板。缺失时，本板无法插到主控上取电和通信。",
+      "engineer": "列出 D0–D13、A0–A5、5V/3V/GND/VIN、RESET、IOREF 等标准扩展板接口信号并转接至板上排针与 ICSP 位。属连接器符号而非芯片，需核实排针实装与对面是否真有主控，线路导通不代表程序在运行。",
+      "pins": [
+        {
+          "pin": "SCL",
+          "net": "N1"
+        },
+        {
+          "pin": "D13",
+          "net": "N16"
+        }
+      ]
+    },
+    {
+      "id": "T10",
+      "capability": "主控微控制器",
+      "beginner": "这颗 RP2040 是电路板的主控微控制器，运行程序并驱动各接口。若损坏，整板失去运算核心，任何功能都执行不了。",
+      "engineer": "USB 差分对经串联电阻接连接器，SWD 引至测试点，XIN/XOUT 配外围作时钟，GPIO 扇出到排针并含模拟输入，符合主控微控制器特征；此为部分网表，需核实 1.2V/3.3V 电源、晶振与固件烧录情况。",
+      "pins": [
+        {
+          "pin": "46",
+          "net": "N39"
+        },
+        {
+          "pin": "47",
+          "net": "N40"
+        }
+      ]
+    }
+  ]
+}

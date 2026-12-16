@@ -1,0 +1,199 @@
+{
+  "model": "deepseek-ai/DeepSeek-V4-Pro",
+  "reportedModel": "deepseek-ai/DeepSeek-V4-Pro",
+  "protocol": "28582a3dc12cd5b6ee74e406491ca3b3486735c8c66c5e5768cb96ed64c8d505",
+  "signature": "82d8bb2e3a12652f53a537572f2fbaa76332837488ece216aacfe6007ad27bf7",
+  "options": {
+    "model": "deepseek-ai/DeepSeek-V4-Pro",
+    "stream": true,
+    "max_tokens": 8192,
+    "enable_thinking": true,
+    "response_format": {
+      "type": "json_object"
+    },
+    "thinking_budget": 32768,
+    "reasoning_effort": "max",
+    "stream_options": {
+      "include_usage": true
+    }
+  },
+  "thinking": true,
+  "finish": "stop",
+  "answerSha256": "699db54d98bc4db051750ac701f5c46708fcd0c6373f08141799c332d008af55",
+  "items": [
+    {
+      "id": "T31",
+      "capability": "主控微控制器",
+      "beginner": "作为主控微控制器负责运行控制程序，PB5复位、PB0/1/2的MOSI/TX/SCK和PB3输出等引脚用于与外设交互。缺装时这些控制与通信功能失效，复位、固件运行和信号输出都无法工作。",
+      "engineer": "作为主控微控制器，可由PB5复位、PB0/1/2的MOSI/TX/SCK及PB3/PB4等引脚实现程序下载、串行通信或控制输出。但需核实固件配置、时钟源、复位电路和供电；网络名仅代表连接关系，不能证明实际电平或功能已正确配置。",
+      "pins": [
+        {
+          "pin": "1",
+          "net": "N1"
+        },
+        {
+          "pin": "5",
+          "net": "N4"
+        }
+      ]
+    },
+    {
+      "id": "T32",
+      "capability": "三态逻辑缓冲器",
+      "beginner": "作为三态逻辑缓冲器，在CONN1侧GPIO21等A端与JP15侧M1_R1等B端之间进行双向缓冲，并由T/R脚选择传输方向。缺装会使这两组信号之间断路，控制或显示信号无法到达对端。",
+      "engineer": "该三态逻辑缓冲器的A1-A8接GPIO21/20/26/16/13/12/6/5，B1-B8接M1_R1/M1_B1/M1_R2/M1_G1/M1_G2/M1_B/M1_D/LAT，T/R固定接+5V。需核实VCC/OE未列出的引脚连接、供电电压和方向逻辑是否符合74LCX245/74AHCT245要求，以及两侧电平兼容性。",
+      "pins": [
+        {
+          "pin": "2",
+          "net": "N2"
+        },
+        {
+          "pin": "11",
+          "net": "N10"
+        }
+      ]
+    },
+    {
+      "id": "T33",
+      "capability": "数字视频接口",
+      "beginner": "作为数字视频接口接收芯片，把RXC±、RX0±、RX1±、RX2±输入的TMDS差分信号解码为QE0-QE23并行RGB像素以及ODCK、DE、VSYNC等时序信号。缺装时后端面板无法获得数字图像数据和同步，屏显中断。",
+      "engineer": "该数字视频接口器件由RXC±、RX0±、RX1±、RX2±接收TMDS时钟与三路数据，输出QE0-QE23、ODCK、DE、VSYNC；SCDT指示有效流。需核实输入差分端接与信号完整性、DVDD/OVDD供电、ST配置、像素率不超过165 MHz及后端接收时序匹配。",
+      "pins": [
+        {
+          "pin": "93",
+          "net": "N7"
+        },
+        {
+          "pin": "10",
+          "net": "N13"
+        }
+      ]
+    },
+    {
+      "id": "T34",
+      "capability": "实时时钟",
+      "beginner": "作为实时时钟，通过SDA、SCL提供日历时间，XI/XO外接晶振产生时基，VBAT电池可在主电消失时继续走时。缺装后系统无法获取或保持正确时间，记录和定时任务会受影响。",
+      "engineer": "该实时时钟由SDA/SCL与主机通信，XI/XO外接32.768 kHz晶振，VBAT接电池。需核实I2C上拉与地址、晶振负载电容是否匹配、VBAT电压范围以及VDD去耦；仅接线存在不能证明振荡和走时正常。",
+      "pins": [
+        {
+          "pin": "5",
+          "net": "N1"
+        },
+        {
+          "pin": "6",
+          "net": "N2"
+        }
+      ]
+    },
+    {
+      "id": "T35",
+      "capability": "非易失存储器",
+      "beginner": "作为非易失存储器，通过SCL和SDA挂载在I2C总线上，用于保存掉电不丢失的配置或标识数据。缺装后系统可能读取不到这些数据，导致初始化或用户配置异常。",
+      "engineer": "该非易失存储器通过SCL/SDA挂接主机，VCC为5.0V。需核实I2C总线地址、上拉电平、写入周期等待时间以及主机是否按EEPROM页写参数操作；仅连线正常不能证明数据可正确写入和保持。",
+      "pins": [
+        {
+          "pin": "1",
+          "net": "N1"
+        },
+        {
+          "pin": "3",
+          "net": "N2"
+        }
+      ]
+    },
+    {
+      "id": "T36",
+      "capability": "温度测量",
+      "beginner": "作为温度测量器件，通过SCL、SDA输出数字温度读数，ALERT可在过温/阈值事件时提醒主机，ADD0选择I2C地址。缺装后系统失去温度监测和过温告警能力。",
+      "engineer": "该温度测量器件由SCL/SDA经I2C输出温度，ALERT输出阈值告警，ADD0设置地址。需核实总线上拉、ADD0的地址配置、转换速率与分辨率设置以及ALERT比较器模式；仅接线存在不代表温度读数已校准或有效。",
+      "pins": [
+        {
+          "pin": "1",
+          "net": "N1"
+        },
+        {
+          "pin": "6",
+          "net": "N2"
+        }
+      ]
+    },
+    {
+      "id": "T37",
+      "capability": "加速度与运动检测",
+      "beginner": "作为加速度与运动检测芯片，通过SDA/SDIO_3V和SCL_3V输出三轴加速度数据，INT1/INT2可产生运动中断，ADDR/SDO用于接口或地址选择。缺装后失去振动、倾角或运动事件检测。",
+      "engineer": "该加速度与运动检测器件通过SDA/SDIO_3V、SCL_3V通信，CS_3V使能，INT1/INT2提供中断，ADDR/SDO选择I2C地址或SPI模式。需核实接口模式、供电和经Q2的电平转换配置、量程及中断极性，并确认总线地址与主控一致。",
+      "pins": [
+        {
+          "pin": "13",
+          "net": "N4"
+        },
+        {
+          "pin": "14",
+          "net": "N5"
+        }
+      ]
+    },
+    {
+      "id": "T38",
+      "capability": "电池充电管理",
+      "beginner": "作为电池充电管理芯片，IN接V_USB输入并为BAT充电，OUT为系统供电，TS、CE、EN1/EN2、SYSOFF等引脚控制充电与电源路径。缺装后电池无法受控充电，系统也可能失去供电路径。",
+      "engineer": "该电池充电管理器件由IN、BAT、OUT形成电源路径，TS做电池温度保护，ISET/ILIM/TMR设置充电电流、输入限流和定时，EN1/EN2/CE/SYSOFF控制使能及关断，PGOOD/CHG指示状态。需核实电阻配置、电池类型和温敏阈值是否匹配。",
+      "pins": [
+        {
+          "pin": "1",
+          "net": "N3"
+        },
+        {
+          "pin": "9",
+          "net": "N9"
+        }
+      ]
+    },
+    {
+      "id": "T39",
+      "capability": "电平转换",
+      "beginner": "作为电平转换缓冲器，把JP10/JP11等引脚的SCK、MOSI、WINC_CS等输入转换为3.3V侧SCK_3V、MOSI_3V、CS_3V等信号，供WINC1500和SD卡使用。缺装会导致这些3.3V外设接口无法互通。",
+      "engineer": "该电平转换器固定从A端到Y端，将SCK、MOSI、WINC_CS、WINC_EN、SDCS、WINC_RST分别转换为SCK_3V、MOSI_3V、CS_3V、EN_3V、SDCS_3V、RST_3V。需核实VCC为3.3V、输入高电平低于允许上限、各Y端负载，以及所有跳线/通道是否对目标模块正确闭合。",
+      "pins": [
+        {
+          "pin": "3",
+          "net": "N2"
+        },
+        {
+          "pin": "2",
+          "net": "N1"
+        }
+      ]
+    },
+    {
+      "id": "T40",
+      "capability": "非易失存储器",
+      "beginner": "作为非易失存储器，通过SDA、SCL挂接I2C总线，A0-A2用于地址选择，WP控制写保护。缺装后高速掉电保存的数据区不可用，可能影响配置或记录完整性。",
+      "engineer": "该非易失存储器由SDA/SCL通信，A0-A2配置总线地址，WP为写保护；需核实I2C上拉、器件地址与主控一致、WP电平在写操作时允许写入，以及VCC范围。仅接线存在不能推断写保护和数据保持已生效。",
+      "pins": [
+        {
+          "pin": "5",
+          "net": "N1"
+        },
+        {
+          "pin": "6",
+          "net": "N2"
+        }
+      ]
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4688,
+    "completion_tokens": 11801,
+    "total_tokens": 16489,
+    "completion_tokens_details": {
+      "reasoning_tokens": 9962
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 4688
+  },
+  "durationMs": 176387
+}

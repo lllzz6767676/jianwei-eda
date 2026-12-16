@@ -1,0 +1,199 @@
+{
+  "protocol": "f80671a947401fed09335c4c8631e413039ba5d2c0c5b483d47b24feff4707bc",
+  "signature": "5af14a306d8d49e9f49e852cdd6043a576a4a0f3b6815ae8764d578e7754b8c5",
+  "model": "deepseek-ai/DeepSeek-V4-Pro",
+  "options": {
+    "model": "deepseek-ai/DeepSeek-V4-Pro",
+    "stream": true,
+    "max_tokens": 8192,
+    "enable_thinking": true,
+    "response_format": {
+      "type": "json_object"
+    },
+    "thinking_budget": 32768,
+    "reasoning_effort": "max",
+    "stream_options": {
+      "include_usage": true
+    }
+  },
+  "reportedModel": "deepseek-ai/DeepSeek-V4-Pro",
+  "finish": "stop",
+  "answerSha256": "0160379c93a65799c4ddf8eb375e501ca04a515d310a13484501d861a991456c",
+  "durationMs": 247008,
+  "thinking": true,
+  "usage": {
+    "prompt_tokens": 4763,
+    "completion_tokens": 14198,
+    "total_tokens": 18961,
+    "completion_tokens_details": {
+      "reasoning_tokens": 12181
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 4763
+  },
+  "items": [
+    {
+      "id": "T21",
+      "capability": "低功耗蓝牙通信",
+      "beginner": "作为低功耗蓝牙通信模块，通过 TXD、RXD 与主控交换串口数据，SPI 和 PIO 脚提供配置、状态与配对控制。缺装时蓝牙无线链路无法建立，TXD/RXD 等信号脚悬空，配对、状态指示和无线数据收发功能均不可用。",
+      "engineer": "作为低功耗蓝牙通信，支持 UART 数据脚 TXD/RXD（脚1/2）、SPI 的 CS/MOSI/MISO/CLK（脚16-19）以及状态 PIO（脚23/24/26/32）和 AIO 配对/状态脚。需核实固件、3.3 V 供电、跳线和主控接口时序；不能仅凭 TXD/RXD 网络名认为链路已正常工作。",
+      "pins": [
+        {
+          "pin": "1",
+          "net": "N1"
+        },
+        {
+          "pin": "2",
+          "net": "N2"
+        }
+      ]
+    },
+    {
+      "id": "T22",
+      "capability": "USB 转串口桥接",
+      "beginner": "作为 USB 转串口桥接芯片，将 USB D+、D- 上的主机通信转换为 TXD、RXD 串口，并经 DTR、RTS 提供流控或复位时序。缺装时 USB 无法枚举，TXD/RXD、DTR/RTS 等信号脚无驱动，串口调试或下载失败。",
+      "engineer": "作为 USB 转串口桥接，D+/D-（脚7/8）连接 USB，TXD/RXD（脚4/5）连接目标 UART，DTR/RTS（脚12/13）可用于外部自动复位，VIO（脚1）匹配目标 IO 电平。需核实供电、电平方向和驱动；不能因 VBUS 存在就认定串口数据正常。",
+      "pins": [
+        {
+          "pin": "4",
+          "net": "N1"
+        },
+        {
+          "pin": "5",
+          "net": "N2"
+        }
+      ]
+    },
+    {
+      "id": "T23",
+      "capability": "主控微控制器",
+      "beginner": "作为主控微控制器，通过 PA02 等脚读取 TRRS 插头开关，经 PA01 驱动 WS2812B，并用 I2C、USB 与外部通信。缺装时所有外设控制和数据采集逻辑均无法执行，板载接口与指示灯可能无响应。",
+      "engineer": "作为主控微控制器，PA02-PA07（脚3-8）用于 TRRS 的 TIP/RING/SLEEVE 及开关检测，PA01（脚2）输出 WS2812B 数据，PA08/PA09（脚11/12）提供 I2C，PA24/PA25（脚23/24）提供 USB D-/D+。需核实固件、复位、模拟/核心供电和 TRRS 分压是否满足 GPIO 输入阈值。",
+      "pins": [
+        {
+          "pin": "2",
+          "net": "N1"
+        },
+        {
+          "pin": "3",
+          "net": "N2"
+        }
+      ]
+    },
+    {
+      "id": "T24",
+      "capability": "总线缓冲",
+      "beginner": "作为总线缓冲，在 A1-A8 与 B1-B8 之间传递 8 位逻辑信号，用于 GPIO 与外部矩阵/控制接口之间的驱动或隔离。缺装时数据通路中断，GPIO21 等 A 侧与 M1_R1 等 B 侧信号不能到达对端。",
+      "engineer": "作为总线缓冲，A 侧（脚2-9）接 GPIO，B 侧（脚11-18）接外部控制信号；T/R（脚1）经二极管上拉到 +5 V，固定数据传输方向。需核实方向设置、电源电压和负载电平；不能把方向脚接高电平直接当作数据双向自动切换。",
+      "pins": [
+        {
+          "pin": "2",
+          "net": "N2"
+        },
+        {
+          "pin": "11",
+          "net": "N10"
+        }
+      ]
+    },
+    {
+      "id": "T25",
+      "capability": "加速度与运动检测",
+      "beginner": "作为加速度与运动检测器件，集成三轴加速度、角速度和磁场测量，通过 SDA、SCL 输出数据并用 INT 脚给出中断。缺装后运动与方位信息缺失，SDA/SCL、INT_G 和 DRDY_G 等信号脚无有效输出。",
+      "engineer": "作为加速度与运动检测器件，SDA/SCL（脚24/21）用于 I2C 访问，SDO_G/SDO_XM（脚22/23）配置地址，CS_G/CS_XM 可切换 SPI，INT_G/INT1_XM/INT2_XM/DRDY_G 输出中断和就绪。需核实接口模式、SETP/SETC 去耦及 VDD 供电，不能仅凭名称认定已输出有效数据。",
+      "pins": [
+        {
+          "pin": "21",
+          "net": "N6"
+        },
+        {
+          "pin": "24",
+          "net": "N9"
+        }
+      ]
+    },
+    {
+      "id": "T26",
+      "capability": "加速度与运动检测",
+      "beginner": "作为加速度与运动检测器件，提供三轴加速度与角速度数据，SDA/SCL 为 I2C 接口，INT1/INT2 输出中断。缺装时运动检测数据丢失，SCL、SDA 和 INT 脚悬空，相关姿态或计步功能无法使用。",
+      "engineer": "作为加速度与运动检测，SDA/SCL（脚14/13）用于 I2C，CS（脚12）可用于 SPI，SDO/SA0（脚1）配置地址，INT1/INT2（脚4/9）输出事件，SDX/SCX（脚2/3）涉及传感器扩展；需核实 VDD/VDDIO 供电、接口模式和 OCS 配置。",
+      "pins": [
+        {
+          "pin": "14",
+          "net": "N6"
+        },
+        {
+          "pin": "13",
+          "net": "N5"
+        }
+      ]
+    },
+    {
+      "id": "T27",
+      "capability": "电池充电管理",
+      "beginner": "作为电池充电管理器件，通过 VDD 输入、VBAT 输出为锂电池充电，PROG 设置充电电流，STAT 指示状态。缺装时电池充电回路失去控制，STAT、VBAT 和 PROG 相关功能无法工作。",
+      "engineer": "作为电池充电管理，VBAT（脚3）连接电池，VDD（脚4）接输入，PROG（脚5）外接电阻设定充电电流，STAT（脚1）报告状态。需核实输入电压范围、PROG 阻值对应电流和电池终止电压；仅出现 VBUS 网络名不能证明具备充电条件。",
+      "pins": [
+        {
+          "pin": "1",
+          "net": "N1"
+        },
+        {
+          "pin": "3",
+          "net": "N2"
+        }
+      ]
+    },
+    {
+      "id": "T28",
+      "capability": "主控微控制器",
+      "beginner": "作为主控微控制器，读取 AIN 模拟输入和 A0-A3 跳线信号，经 I2C 或单线输出控制 WS2812B。缺装时模拟采集、按键/跳线判断和 LED 驱动逻辑均无法运行。",
+      "engineer": "作为主控微控制器，PA01（脚24）采集滑动电位器，PC2（脚19）输出 WS2812B 数据，PB1/PB0（脚15/16）提供 I2C，PA0（脚23）为 UPDI 编程脚；A0-A3 经跳线与输入功能复用。需核实固件、VDD 电源和跳线配置，不能只凭 SDA/SCL 连线判断通信正常。",
+      "pins": [
+        {
+          "pin": "19",
+          "net": "N8"
+        },
+        {
+          "pin": "24",
+          "net": "N10"
+        }
+      ]
+    },
+    {
+      "id": "T29",
+      "capability": "主控微控制器",
+      "beginner": "作为主控微控制器，读取旋转编码器与按键信号，经 PA01 驱动 WS2812B，并通过 USB 与外部通信。缺装时编码器、触摸/按键、LED 和 USB 功能均无控制。",
+      "engineer": "作为主控微控制器，PA00/PA04（脚1/5）接收旋转编码器正交信号，PA27（脚25）接按键，PA06（脚7）接触摸点，PA01（脚2）驱动 WS2812B，PA24/PA25（脚23/24）作 USB D-/D+。需核实固件、复位、3.3 V 模拟/核心电压和编码器定时去抖配置。",
+      "pins": [
+        {
+          "pin": "1",
+          "net": "N1"
+        },
+        {
+          "pin": "5",
+          "net": "N3"
+        }
+      ]
+    },
+    {
+      "id": "T30",
+      "capability": "主控微控制器",
+      "beginner": "作为主控微控制器，通过 INT0 和数据串口接收 RFID 读卡器状态与标签数据，并经 I2C/SPI 连接外部接口。缺装后 RFID 标签读取结果无法处理，TAG_IN_RANGE 和 DATA_UART 等脚悬空。",
+      "engineer": "作为主控微控制器，脚5 INT0 接收 ID-12/20 的 TAG_IN_RANGE，脚11 DATA_UART 接收标签串口数据，脚7/9 作 I2C，脚8 MISO 用于 SPI 编程。需核实固件、3.3 V 供电、复位和读卡器数据格式/波特率；连线不代表读取已成功。",
+      "pins": [
+        {
+          "pin": "5",
+          "net": "N2"
+        },
+        {
+          "pin": "11",
+          "net": "N7"
+        }
+      ]
+    }
+  ]
+}

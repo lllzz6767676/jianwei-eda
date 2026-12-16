@@ -1,0 +1,867 @@
+{
+  "protocol": "f8c3ad2697fa28b5c40caed7bf0cebe53776157c41cd30a81eba33b8a242804f",
+  "files": [
+    {
+      "file": "competition/consult-v2.7.0/deepseek-T03.json",
+      "sha256": "e58d5a05dd9353b1eaf999ed9c0a13ff9b3d80ad6a3899c11411799092babfe0"
+    },
+    {
+      "file": "competition/consult-v2.7.0/glm-T03.json",
+      "sha256": "23d35f34aa34a03ed8d8a06fa7be18ae83bf3943a82fbe941fc4bf05009970b8"
+    },
+    {
+      "file": "competition/consult-v2.7.0/deepseek-T49.json",
+      "sha256": "a57bab870a9096b6619818fe3104eb557b91fe253c083fa9eafdc1a7c4372415"
+    },
+    {
+      "file": "competition/consult-v2.7.0/glm-T49.json",
+      "sha256": "690349743f41c86641b5a6d9c239fcce5021598666c93a6739957409fb5dca08"
+    }
+  ],
+  "summary": {
+    "total": 50,
+    "local": 40,
+    "consulted": 11,
+    "agree": 8,
+    "verified": 7,
+    "replaced": 6,
+    "assisted": 45,
+    "rescued": 5,
+    "lost": 0
+  },
+  "result": [
+    {
+      "id": "T01",
+      "model": "ADC_ADS7830",
+      "role": "模数转换",
+      "original": true,
+      "consult": false,
+      "verified": false,
+      "replaced": false,
+      "assisted": true
+    },
+    {
+      "id": "T02",
+      "model": "ATSAMD21E",
+      "role": "主控",
+      "original": true,
+      "consult": false,
+      "verified": false,
+      "replaced": false,
+      "assisted": true
+    },
+    {
+      "id": "T03",
+      "model": "TCA8418",
+      "role": "键盘扫描",
+      "original": false,
+      "consult": true,
+      "decision": {
+        "status": "insufficient",
+        "members": [],
+        "message": "缺少两份能核对用途和两条引脚接线的独立回答。保留本机讲解。"
+      },
+      "individual": [
+        {
+          "model": "deepseek-ai/DeepSeek-V4-Pro",
+          "capability": "输入输出扩展",
+          "pass": true,
+          "role": true,
+          "grounded": 2,
+          "evidence": [
+            "IC1.22 接 SDA_3V，同网端点 Q2.4。",
+            "IC1.23 接 SCL_3V，同网端点 Q2.1。"
+          ]
+        },
+        {
+          "model": "zai-org/GLM-5.3",
+          "error": "类别不明确或两段说明不一致",
+          "pass": false
+        }
+      ],
+      "verified": false,
+      "replaced": false,
+      "assisted": false
+    },
+    {
+      "id": "T04",
+      "model": "INA169",
+      "role": "电流检测",
+      "original": true,
+      "consult": false,
+      "verified": false,
+      "replaced": false,
+      "assisted": true
+    },
+    {
+      "id": "T05",
+      "model": "HDC1008",
+      "role": "温湿度",
+      "original": true,
+      "consult": false,
+      "verified": false,
+      "replaced": false,
+      "assisted": true
+    },
+    {
+      "id": "T06",
+      "model": "RP2040",
+      "role": "主控",
+      "original": true,
+      "consult": false,
+      "verified": false,
+      "replaced": false,
+      "assisted": true
+    },
+    {
+      "id": "T07",
+      "model": "TEENSY_3.1_ALL_PINS",
+      "role": "引脚转接",
+      "original": false,
+      "consult": true,
+      "decision": {
+        "status": "agree",
+        "title": "主控微控制器",
+        "members": [
+          "deepseek-ai/DeepSeek-V4-Pro",
+          "zai-org/GLM-5.3"
+        ],
+        "message": "2 款模型均判断为主控微控制器，各自至少两条引脚接线核对通过。本机仅核实接线。实际工作状态仍需确认。"
+      },
+      "individual": [
+        {
+          "model": "deepseek-ai/DeepSeek-V4-Pro",
+          "capability": "主控微控制器",
+          "pass": false,
+          "role": false,
+          "grounded": 2,
+          "evidence": [
+            "U$1.0 接 RX，同网端点 JP1.3。",
+            "U$1.11 接 MOSI，同网端点 JP1.5。"
+          ]
+        },
+        {
+          "model": "zai-org/GLM-5.3",
+          "capability": "主控微控制器",
+          "pass": false,
+          "role": false,
+          "grounded": 2,
+          "evidence": [
+            "U$1.0 接 RX，同网端点 JP1.3。",
+            "U$1.1 接 TX，同网端点 JP1.2。"
+          ]
+        }
+      ],
+      "verified": false,
+      "replaced": true,
+      "assisted": false
+    },
+    {
+      "id": "T08",
+      "model": "TS3USB30RSWR",
+      "role": "总线选通",
+      "original": true,
+      "consult": false,
+      "verified": false,
+      "replaced": false,
+      "assisted": true
+    },
+    {
+      "id": "T09",
+      "model": "ATMEGA32U4",
+      "role": "主控",
+      "original": true,
+      "consult": false,
+      "verified": false,
+      "replaced": false,
+      "assisted": true
+    },
+    {
+      "id": "T10",
+      "model": "WTV020SD",
+      "role": "音频播放",
+      "original": true,
+      "consult": false,
+      "verified": false,
+      "replaced": false,
+      "assisted": true
+    },
+    {
+      "id": "T11",
+      "model": "MPL3115A2",
+      "role": "气压",
+      "original": true,
+      "consult": false,
+      "verified": false,
+      "replaced": false,
+      "assisted": true
+    },
+    {
+      "id": "T12",
+      "model": "LPS2X",
+      "role": "气压",
+      "original": true,
+      "consult": false,
+      "verified": false,
+      "replaced": false,
+      "assisted": true
+    },
+    {
+      "id": "T13",
+      "model": "MCP2221",
+      "role": "USB桥接",
+      "original": true,
+      "consult": false,
+      "verified": false,
+      "replaced": false,
+      "assisted": true
+    },
+    {
+      "id": "T14",
+      "model": "PCF8575C",
+      "role": "端口扩展",
+      "original": true,
+      "consult": true,
+      "decision": {
+        "status": "agree",
+        "title": "输入输出扩展",
+        "members": [
+          "deepseek-ai/DeepSeek-V4-Pro",
+          "zai-org/GLM-5.3"
+        ],
+        "message": "2 款模型均判断为输入输出扩展，各自至少两条引脚接线核对通过。本机仅核实接线。实际工作状态仍需确认。"
+      },
+      "individual": [
+        {
+          "model": "deepseek-ai/DeepSeek-V4-Pro",
+          "capability": "输入输出扩展",
+          "pass": true,
+          "role": true,
+          "grounded": 2,
+          "evidence": [
+            "U1.22 接 SCL，同网端点 JP1.3。",
+            "U1.23 接 SDA，同网端点 JP1.4。"
+          ]
+        },
+        {
+          "model": "zai-org/GLM-5.3",
+          "capability": "输入输出扩展",
+          "pass": true,
+          "role": true,
+          "grounded": 2,
+          "evidence": [
+            "U1.22 接 SCL，同网端点 JP1.3。",
+            "U1.23 接 SDA，同网端点 JP1.4。"
+          ]
+        }
+      ],
+      "verified": true,
+      "replaced": false,
+      "assisted": true
+    },
+    {
+      "id": "T15",
+      "model": "RP2040",
+      "role": "主控",
+      "original": true,
+      "consult": false,
+      "verified": false,
+      "replaced": false,
+      "assisted": true
+    },
+    {
+      "id": "T16",
+      "model": "AUDIOAMP_PAM8302A",
+      "role": "音频功放",
+      "original": true,
+      "consult": false,
+      "verified": false,
+      "replaced": false,
+      "assisted": true
+    },
+    {
+      "id": "T17",
+      "model": "SMD-14",
+      "role": "引脚转接",
+      "original": false,
+      "consult": true,
+      "decision": {
+        "status": "insufficient",
+        "members": [],
+        "message": "缺少两份能核对用途和两条引脚接线的独立回答。保留本机讲解。"
+      },
+      "individual": [
+        {
+          "model": "deepseek-ai/DeepSeek-V4-Pro",
+          "error": "类别不明确或两段说明不一致",
+          "pass": false
+        },
+        {
+          "model": "zai-org/GLM-5.3",
+          "error": "类别不明确或两段说明不一致",
+          "pass": false
+        }
+      ],
+      "verified": false,
+      "replaced": false,
+      "assisted": false
+    },
+    {
+      "id": "T18",
+      "model": "BMP180",
+      "role": "气压",
+      "original": true,
+      "consult": false,
+      "verified": false,
+      "replaced": false,
+      "assisted": true
+    },
+    {
+      "id": "T19",
+      "model": "LPS35HW",
+      "role": "气压",
+      "original": true,
+      "consult": false,
+      "verified": false,
+      "replaced": false,
+      "assisted": true
+    },
+    {
+      "id": "T20",
+      "model": "WM8960",
+      "role": "音频编解码",
+      "original": true,
+      "consult": false,
+      "verified": false,
+      "replaced": false,
+      "assisted": true
+    },
+    {
+      "id": "T21",
+      "model": "LSM303AGR",
+      "role": "运动检测",
+      "original": false,
+      "consult": true,
+      "decision": {
+        "status": "agree",
+        "title": "加速度与运动检测",
+        "members": [
+          "deepseek-ai/DeepSeek-V4-Pro",
+          "zai-org/GLM-5.3"
+        ],
+        "message": "2 款模型均判断为加速度与运动检测，各自至少两条引脚接线核对通过。本机仅核实接线。实际工作状态仍需确认。"
+      },
+      "individual": [
+        {
+          "model": "deepseek-ai/DeepSeek-V4-Pro",
+          "capability": "加速度与运动检测",
+          "pass": true,
+          "role": true,
+          "grounded": 2,
+          "evidence": [
+            "U$2.1 接 SCL_3V，同网端点 Q2.1。",
+            "U$2.4 接 SDA_3V，同网端点 Q2.4。"
+          ]
+        },
+        {
+          "model": "zai-org/GLM-5.3",
+          "capability": "加速度与运动检测",
+          "pass": true,
+          "role": true,
+          "grounded": 2,
+          "evidence": [
+            "U$2.1 接 SCL_3V，同网端点 Q2.1。",
+            "U$2.4 接 SDA_3V，同网端点 Q2.4。"
+          ]
+        }
+      ],
+      "verified": true,
+      "replaced": true,
+      "assisted": true
+    },
+    {
+      "id": "T22",
+      "model": "MLX90393",
+      "role": "运动检测",
+      "original": true,
+      "consult": false,
+      "verified": false,
+      "replaced": false,
+      "assisted": true
+    },
+    {
+      "id": "T23",
+      "model": "ACCEL_LIS3DHTR",
+      "role": "运动检测",
+      "original": true,
+      "consult": false,
+      "verified": false,
+      "replaced": false,
+      "assisted": true
+    },
+    {
+      "id": "T24",
+      "model": "74HC4050D",
+      "role": "电平转换",
+      "original": true,
+      "consult": false,
+      "verified": false,
+      "replaced": false,
+      "assisted": true
+    },
+    {
+      "id": "T25",
+      "model": "BMP280",
+      "role": "气压",
+      "original": true,
+      "consult": false,
+      "verified": false,
+      "replaced": false,
+      "assisted": true
+    },
+    {
+      "id": "T26",
+      "model": "PCT2075D",
+      "role": "温度测量",
+      "original": true,
+      "consult": false,
+      "verified": false,
+      "replaced": false,
+      "assisted": true
+    },
+    {
+      "id": "T27",
+      "model": "BMP183",
+      "role": "气压",
+      "original": true,
+      "consult": false,
+      "verified": false,
+      "replaced": false,
+      "assisted": true
+    },
+    {
+      "id": "T28",
+      "model": "CH552P",
+      "role": "主控",
+      "original": false,
+      "consult": true,
+      "decision": {
+        "status": "agree",
+        "title": "主控微控制器",
+        "members": [
+          "deepseek-ai/DeepSeek-V4-Pro",
+          "zai-org/GLM-5.3"
+        ],
+        "message": "2 款模型均判断为主控微控制器，各自至少两条引脚接线核对通过。本机仅核实接线。实际工作状态仍需确认。"
+      },
+      "individual": [
+        {
+          "model": "deepseek-ai/DeepSeek-V4-Pro",
+          "capability": "主控微控制器",
+          "pass": true,
+          "role": true,
+          "grounded": 2,
+          "evidence": [
+            "IC1.14 接 D+，同网端点 R2.2。",
+            "IC1.15 接 D-，同网端点 X6.A7。"
+          ]
+        },
+        {
+          "model": "zai-org/GLM-5.3",
+          "capability": "主控微控制器",
+          "pass": true,
+          "role": true,
+          "grounded": 2,
+          "evidence": [
+            "IC1.14 接 D+，同网端点 R2.2。",
+            "IC1.15 接 D-，同网端点 X6.A7。"
+          ]
+        }
+      ],
+      "verified": true,
+      "replaced": true,
+      "assisted": true
+    },
+    {
+      "id": "T29",
+      "model": "74HC4050D",
+      "role": "电平转换",
+      "original": true,
+      "consult": false,
+      "verified": false,
+      "replaced": false,
+      "assisted": true
+    },
+    {
+      "id": "T30",
+      "model": "SAMD51PXXA",
+      "role": "主控",
+      "original": true,
+      "consult": false,
+      "verified": false,
+      "replaced": false,
+      "assisted": true
+    },
+    {
+      "id": "T31",
+      "model": "74*4051",
+      "role": "总线选通",
+      "original": true,
+      "consult": false,
+      "verified": false,
+      "replaced": false,
+      "assisted": true
+    },
+    {
+      "id": "T32",
+      "model": "74LCX245",
+      "role": "总线缓冲",
+      "original": true,
+      "consult": false,
+      "verified": false,
+      "replaced": false,
+      "assisted": true
+    },
+    {
+      "id": "T33",
+      "model": "LSM9DS1",
+      "role": "运动检测",
+      "original": true,
+      "consult": false,
+      "verified": false,
+      "replaced": false,
+      "assisted": true
+    },
+    {
+      "id": "T34",
+      "model": "LSM303DLHC",
+      "role": "运动检测",
+      "original": true,
+      "consult": false,
+      "verified": false,
+      "replaced": false,
+      "assisted": true
+    },
+    {
+      "id": "T35",
+      "model": "ATSAMD21E",
+      "role": "主控",
+      "original": true,
+      "consult": false,
+      "verified": false,
+      "replaced": false,
+      "assisted": true
+    },
+    {
+      "id": "T36",
+      "model": "MPM3610",
+      "role": "稳压",
+      "original": false,
+      "consult": true,
+      "decision": {
+        "status": "agree",
+        "title": "稳压与电源转换",
+        "members": [
+          "deepseek-ai/DeepSeek-V4-Pro",
+          "zai-org/GLM-5.3"
+        ],
+        "message": "2 款模型均判断为稳压与电源转换，各自至少两条引脚接线核对通过。本机仅核实接线。实际工作状态仍需确认。"
+      },
+      "individual": [
+        {
+          "model": "deepseek-ai/DeepSeek-V4-Pro",
+          "capability": "稳压与电源转换",
+          "pass": true,
+          "role": true,
+          "grounded": 2,
+          "evidence": [
+            "IC1.1 接 FB，同网端点 R2.2。",
+            "IC1.17 接 EN，同网端点 JP1.1。"
+          ]
+        },
+        {
+          "model": "zai-org/GLM-5.3",
+          "capability": "稳压与电源转换",
+          "pass": true,
+          "role": true,
+          "grounded": 2,
+          "evidence": [
+            "IC1.1 接 FB，同网端点 R2.2。",
+            "IC1.7 接 3.3V，同网端点 C1.1。"
+          ]
+        }
+      ],
+      "verified": true,
+      "replaced": true,
+      "assisted": true
+    },
+    {
+      "id": "T37",
+      "model": "RP2040",
+      "role": "主控",
+      "original": true,
+      "consult": false,
+      "verified": false,
+      "replaced": false,
+      "assisted": true
+    },
+    {
+      "id": "T38",
+      "model": "FT232RL",
+      "role": "USB转串口",
+      "original": true,
+      "consult": false,
+      "verified": false,
+      "replaced": false,
+      "assisted": true
+    },
+    {
+      "id": "T39",
+      "model": "TXB0104PWR",
+      "role": "电平转换",
+      "original": true,
+      "consult": false,
+      "verified": false,
+      "replaced": false,
+      "assisted": true
+    },
+    {
+      "id": "T40",
+      "model": "DISP_LCD_240X320_50PIN",
+      "role": "显示",
+      "original": true,
+      "consult": false,
+      "verified": false,
+      "replaced": false,
+      "assisted": true
+    },
+    {
+      "id": "T41",
+      "model": "GPS_FGPMMOPA6H",
+      "role": "卫星定位",
+      "original": true,
+      "consult": false,
+      "verified": false,
+      "replaced": false,
+      "assisted": true
+    },
+    {
+      "id": "T42",
+      "model": "MIC_I2S",
+      "role": "数字麦克风",
+      "original": false,
+      "consult": true,
+      "decision": {
+        "status": "agree",
+        "title": "麦克风与拾音",
+        "members": [
+          "deepseek-ai/DeepSeek-V4-Pro",
+          "zai-org/GLM-5.3"
+        ],
+        "message": "2 款模型均判断为麦克风与拾音，各自至少两条引脚接线核对通过。本机仅核实接线。实际工作状态仍需确认。"
+      },
+      "individual": [
+        {
+          "model": "deepseek-ai/DeepSeek-V4-Pro",
+          "capability": "麦克风与拾音",
+          "pass": true,
+          "role": true,
+          "grounded": 2,
+          "evidence": [
+            "IC1.1 接 WS，同网端点 JP2.5。",
+            "IC1.6 接 N$1，同网端点 R1.1。"
+          ]
+        },
+        {
+          "model": "zai-org/GLM-5.3",
+          "capability": "麦克风与拾音",
+          "pass": true,
+          "role": true,
+          "grounded": 2,
+          "evidence": [
+            "IC1.4 接 BCLK，同网端点 JP2.3。",
+            "IC1.6 接 N$1，同网端点 R1.1。"
+          ]
+        }
+      ],
+      "verified": true,
+      "replaced": true,
+      "assisted": true
+    },
+    {
+      "id": "T43",
+      "model": "WIZNET_W5500",
+      "role": "以太网",
+      "original": true,
+      "consult": false,
+      "verified": false,
+      "replaced": false,
+      "assisted": true
+    },
+    {
+      "id": "T44",
+      "model": "74HC4050D",
+      "role": "电平转换",
+      "original": true,
+      "consult": false,
+      "verified": false,
+      "replaced": false,
+      "assisted": true
+    },
+    {
+      "id": "T45",
+      "model": "ATSAMD09D14A",
+      "role": "主控",
+      "original": true,
+      "consult": false,
+      "verified": false,
+      "replaced": false,
+      "assisted": true
+    },
+    {
+      "id": "T46",
+      "model": "APDS-9960",
+      "role": "接近或手势感知",
+      "original": false,
+      "consult": true,
+      "decision": {
+        "status": "agree",
+        "title": "接近与手势检测",
+        "members": [
+          "deepseek-ai/DeepSeek-V4-Pro",
+          "zai-org/GLM-5.3"
+        ],
+        "message": "2 款模型均判断为接近与手势检测，各自至少两条引脚接线核对通过。本机仅核实接线。实际工作状态仍需确认。"
+      },
+      "individual": [
+        {
+          "model": "deepseek-ai/DeepSeek-V4-Pro",
+          "capability": "接近与手势检测",
+          "pass": true,
+          "role": true,
+          "grounded": 2,
+          "evidence": [
+            "U1.1 接 SDA_3V，同网端点 Q2.2。",
+            "U1.7 接 SCL_3V，同网端点 Q1.2。"
+          ]
+        },
+        {
+          "model": "zai-org/GLM-5.3",
+          "capability": "接近与手势检测",
+          "pass": true,
+          "role": true,
+          "grounded": 2,
+          "evidence": [
+            "U1.1 接 SDA_3V，同网端点 Q2.2。",
+            "U1.2 接 INT，同网端点 JP1.6。"
+          ]
+        }
+      ],
+      "verified": true,
+      "replaced": false,
+      "assisted": false
+    },
+    {
+      "id": "T47",
+      "model": "AP3602",
+      "role": "升压",
+      "original": false,
+      "consult": true,
+      "decision": {
+        "status": "disagree",
+        "members": [],
+        "message": "模型对用途的判断不同（LED 亮度驱动、升压电源转换）。保留本机讲解。"
+      },
+      "individual": [
+        {
+          "model": "deepseek-ai/DeepSeek-V4-Pro",
+          "capability": "升压电源转换",
+          "pass": true,
+          "role": true,
+          "grounded": 2,
+          "evidence": [
+            "IC1.3 接 VCC，同网端点 C5.1。",
+            "IC1.1 接 5.0V，同网端点 C1.1。"
+          ]
+        },
+        {
+          "model": "zai-org/GLM-5.3",
+          "capability": "LED 亮度驱动",
+          "pass": false,
+          "role": false,
+          "grounded": 2,
+          "evidence": [
+            "IC1.1 接 5.0V，同网端点 C1.1。",
+            "IC1.6 接 N$3，同网端点 C6.2。"
+          ]
+        }
+      ],
+      "verified": false,
+      "replaced": false,
+      "assisted": false
+    },
+    {
+      "id": "T48",
+      "model": "LM339",
+      "role": "比较器",
+      "original": true,
+      "consult": false,
+      "verified": false,
+      "replaced": false,
+      "assisted": true
+    },
+    {
+      "id": "T49",
+      "model": "ESP-WROOM-32",
+      "role": "主控",
+      "original": false,
+      "consult": true,
+      "decision": {
+        "status": "agree",
+        "title": "主控微控制器",
+        "members": [
+          "deepseek-ai/DeepSeek-V4-Pro",
+          "zai-org/GLM-5.3"
+        ],
+        "message": "2 款模型均判断为主控微控制器，各自至少两条引脚接线核对通过。本机仅核实接线。实际工作状态仍需确认。"
+      },
+      "individual": [
+        {
+          "model": "deepseek-ai/DeepSeek-V4-Pro",
+          "capability": "主控微控制器",
+          "pass": true,
+          "role": true,
+          "grounded": 2,
+          "evidence": [
+            "U2.34 接 TX，同网端点 U4.21。",
+            "U2.35 接 RX，同网端点 U4.20。"
+          ]
+        },
+        {
+          "model": "zai-org/GLM-5.3",
+          "capability": "主控微控制器",
+          "pass": true,
+          "role": true,
+          "grounded": 2,
+          "evidence": [
+            "U2.34 接 TX，同网端点 U4.21。",
+            "U2.35 接 RX，同网端点 U4.20。"
+          ]
+        }
+      ],
+      "verified": true,
+      "replaced": true,
+      "assisted": true
+    },
+    {
+      "id": "T50",
+      "model": "74LVC1G04",
+      "role": "反相器",
+      "original": true,
+      "consult": false,
+      "verified": false,
+      "replaced": false,
+      "assisted": true
+    }
+  ]
+}

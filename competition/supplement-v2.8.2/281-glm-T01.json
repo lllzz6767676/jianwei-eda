@@ -1,0 +1,199 @@
+{
+  "model": "zai-org/GLM-5.3",
+  "reportedModel": "zai-org/GLM-5.3",
+  "protocol": "f19bd6625a534b98e16581705c14c4f1d4c220f2e0f814da4b3c02d29b52592b",
+  "signature": "0d9bab957e7cc4a1d06e0b8ba647799fca217d53eebb5df4408e584249d4a2c4",
+  "options": {
+    "model": "zai-org/GLM-5.3",
+    "stream": true,
+    "max_tokens": 8192,
+    "enable_thinking": true,
+    "response_format": {
+      "type": "json_object"
+    },
+    "thinking_budget": 32768,
+    "reasoning_effort": "max",
+    "stream_options": {
+      "include_usage": true
+    }
+  },
+  "thinking": true,
+  "finish": "stop",
+  "answerSha256": "768c273e6a7d5f940567c32144321ba5044206f1e8ea8e71386959ad1e57088e",
+  "items": [
+    {
+      "id": "T01",
+      "capability": "主控微控制器",
+      "beginner": "U3 是板上的 ESP32-S2 模组，作为主控微控制器运行固件，驱动屏幕、按键、触摸与 I2C 外设；缺装后整板不启动，外设全部失效。",
+      "engineer": "该模组承担主控微控制器：IO33/34 至 STEMMA 形成 SCL/SDA，IO35 等驱动 TFT 的 SPI，IO19/20 作 USB D±，IO0 配启动键，EN 为复位条件。须核实 3V3 供电、EN 复位与模组焊接；天线和固件另行确认后 WiFi 方可用。",
+      "pins": [
+        {
+          "pin": "27",
+          "net": "N25"
+        },
+        {
+          "pin": "28",
+          "net": "N26"
+        }
+      ]
+    },
+    {
+      "id": "T02",
+      "capability": "无线射频通信",
+      "beginner": "U1 是板上焊接的 RFM69H 无线射频通信模块，经 SPI 受主控指令，用外接天线在 433/868/915MHz 收发数据；缺装则无线收发链路完全失效。",
+      "engineer": "它承担无线射频通信：MISO/MOSI/SCK/NSS 及 RESET 经排针接主机，DIO0-5 引出作中断状态，ANT 脚只到三脚天线座。须核实天线实际装好、3.3V 供电和主机时序；连线不等于已通信。",
+      "pins": [
+        {
+          "pin": "9",
+          "net": "N4"
+        },
+        {
+          "pin": "5",
+          "net": "N5"
+        }
+      ]
+    },
+    {
+      "id": "T03",
+      "capability": "USB 转串口桥接",
+      "beginner": "IC4 是 USB 转串口桥接芯片，把电脑 USB 数据转成 UART 与控制器互通，并用 RTS/DTR 经双管自动复位；缺装则无法经 USB 烧录或看串口。",
+      "engineer": "IC4 实现 USB 转串口桥接：D± 接 USB 连接器，TXD/RXD 交叉到主控串口，RTS/DTR 经双 MOSFET 生成复位与下载，REGIN 取 VBUS，检测脚经电阻。须核实 VIO 电压、USB 实插与上位驱动。",
+      "pins": [
+        {
+          "pin": "3",
+          "net": "N1"
+        },
+        {
+          "pin": "21",
+          "net": "N4"
+        }
+      ]
+    },
+    {
+      "id": "T04",
+      "capability": "光照检测",
+      "beginner": "U3 是光照检测芯片，把环境亮度转成 I2C 数字读数，用于调光或联动控制；缺装则设备感知不到明暗，自动控制随之失效。",
+      "engineer": "它是光照检测传感器：CLK/DATA 经双 MOSFET 挂到 3V 总线，ADR 由两位焊盘选地址，VDD 接 3.3V。须核实主机在位、电平匹配与焊盘配置；网络名中的 3V 不是实测电压，接线不等于已出读数。",
+      "pins": [
+        {
+          "pin": "CLK",
+          "net": "N1"
+        },
+        {
+          "pin": "DATA",
+          "net": "N2"
+        }
+      ]
+    },
+    {
+      "id": "T05",
+      "capability": "扩展板接口",
+      "beginner": "U$36 只是 Arduino R3 排座焊盘（含 ICSP），作为扩展板接口把宿主电源、GPIO 与 SPI/I2C 引入本板再送往排针和 SD 卡；漏焊或未插宿主则整板无电无信号。",
+      "engineer": "该实体是扩展板接口排座：数字脚、模拟脚、SCL/SDA 与 5V/3.3V 分配至各组排针，5V 经磁珠引入，ICSP 线经焊盘跳线选择走 SD。需实测宿主是否插入、供电方向、跳线位置；网络名后缀并非实测电压，插接不等于供电。",
+      "pins": [
+        {
+          "pin": "SCL",
+          "net": "N4"
+        },
+        {
+          "pin": "D12",
+          "net": "N18"
+        }
+      ]
+    },
+    {
+      "id": "T06",
+      "capability": "实时时钟",
+      "beginner": "IC2 是实时时钟芯片，带温补晶振并可由纽扣电池后台走时，经 I2C 报时；缺装则断电后时间丢失，32K/闹钟输出不可用。",
+      "engineer": "作为实时时钟，SDA/SCL 挂树莓派 2x3 排座第 3、5 脚，VBAT 接电池座，32KHZ 与 SQW 引至两位排针。须核实电池装入、I2C 主机通信与地址；NC 脚连电池负端属封装差异，连线不保证走时。",
+      "pins": [
+        {
+          "pin": "15",
+          "net": "N1"
+        },
+        {
+          "pin": "16",
+          "net": "N2"
+        }
+      ]
+    },
+    {
+      "id": "T07",
+      "capability": "加速度与运动检测",
+      "beginner": "U1 属加速度与运动检测：九轴芯片内含加速度计、陀螺仪与磁力计，经 I2C/SPI 输出运动数据；缺装则姿态、运动及磁场感知全部失效。",
+      "engineer": "该器件做加速度与运动检测并集陀螺、磁力计：SCL/SDA 经双 MOSFET 移位入 3V 总线，两个 CS 经二极管，SDO 走排针设地址，SETC/SETP 外接电容。须核实 VDD 上电、CS 电平定 I2C/SPI 模式与主机。",
+      "pins": [
+        {
+          "pin": "21",
+          "net": "N6"
+        },
+        {
+          "pin": "24",
+          "net": "N9"
+        }
+      ]
+    },
+    {
+      "id": "T08",
+      "capability": "磁场检测",
+      "beginner": "IC1 是磁场检测用三轴磁力计，把磁场转成 I2C 数字量，可做指南针；缺装则无法测磁场，定向与导航相关功能失效。",
+      "engineer": "IC1 实现磁场检测：SCL/SDA 由双管 Q2 移位接入 3V 总线，CS 经二极管设为 I2C 模式，共用脚至排针作 INT 或地址。须核实 3.3V 供电、主机通信及地址配置，接线不等于已出读数。",
+      "pins": [
+        {
+          "pin": "1",
+          "net": "N1"
+        },
+        {
+          "pin": "4",
+          "net": "N3"
+        }
+      ]
+    },
+    {
+      "id": "T09",
+      "capability": "主控微控制器",
+      "beginner": "U1 是板上的 ESP32-S2 模组，充当主控微控制器运行固件，驱动 TFT 屏、彩灯、USB 与 I2C 接口；缺装则整板不启动，外设失控。",
+      "engineer": "该模组为主控微控制器：IO35-39 直驱 SPI 屏的 MOSI/SCK 及 DC/RST，IO41/42 至 STEMMA 作 SCL/SDA，IO19/20 为 USB D±，IO33 驱动 WS2812。须核实 3.3V 供电与固件，天线未随附，WiFi 另行确认。",
+      "pins": [
+        {
+          "pin": "31",
+          "net": "N24"
+        },
+        {
+          "pin": "37",
+          "net": "N30"
+        }
+      ]
+    },
+    {
+      "id": "T10",
+      "capability": "热电偶测温",
+      "beginner": "IC1 是热电偶测温芯片，把热电偶毫伏信号连同冷端补偿转成数字温度并经 I2C 输出；缺装则测不了远端高温，报警输出失效。",
+      "engineer": "IC1 完成热电偶测温：VIN+/VIN- 差分输入经电容滤波，VSENSE 走磁珠，SCL/SDA 接 STEMMA 插座，四个 ALRT 及 ADDR 引出排针。须核实热电偶实际接线和供电；网络名不代表测值，清单未列处仍可有接点。",
+      "pins": [
+        {
+          "pin": "P$19",
+          "net": "N1"
+        },
+        {
+          "pin": "P$2",
+          "net": "N10"
+        }
+      ]
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 5274,
+    "completion_tokens": 34456,
+    "total_tokens": 39730,
+    "completion_tokens_details": {
+      "reasoning_tokens": 32764
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 5248
+    },
+    "prompt_cache_hit_tokens": 5248,
+    "prompt_cache_miss_tokens": 26
+  },
+  "durationMs": 397243
+}

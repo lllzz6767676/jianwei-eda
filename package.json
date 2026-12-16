@@ -1,13 +1,18 @@
 {
   "name": "schematic-reader",
-  "version": "2.5.0",
+  "version": "2.10.0",
   "private": true,
   "license": "MIT",
+  "browser": {
+    "./model/deepseek.cjs": "./model/deepseek-http.cjs"
+  },
   "engines": {
     "node": ">=22.13.0"
   },
   "scripts": {
     "build": "tsc --noEmit && node scripts/build.cjs",
+    "check:direct": "node scripts/check-direct-browser.cjs",
+    "package:marketplace": "node scripts/package-marketplace.cjs",
     "check:release": "node scripts/release-safety.cjs",
     "check:v190": "node scripts/check-v190.cjs",
     "check:v200": "node scripts/check-v200.cjs",
@@ -18,6 +23,22 @@
     "check:v231": "node scripts/check-v231.cjs",
     "check:v240:browser": "node scripts/check-v240-browser.cjs",
     "check:v250": "node scripts/check-v250.cjs",
+    "check:order": "node scripts/replay-252.cjs order",
+    "check:transfer": "node scripts/replay-252.cjs transfer",
+    "check:v280": "node scripts/blind-280.cjs --check && node scripts/cross-280.cjs --check",
+    "check:v281": "node scripts/confirm-281.cjs --check && node scripts/consult-281.cjs --check",
+    "check:v282": "node scripts/holdout-282.cjs --check && node scripts/recheck-282.cjs --check && node scripts/report-282.cjs --check",
+    "check:v282:source": "node scripts/holdout-282.cjs --current",
+    "check:v290": "tsc -p tsconfig.test.json && node scripts/check-v290.cjs",
+    "check:v290:browser": "node scripts/check-guide-browser.cjs",
+    "check:v282:browser": "node scripts/check-chip-browser.cjs && node scripts/check-review-282.cjs",
+    "check:v270": "node scripts/round-270.cjs --check && node scripts/confirm-270.cjs --check && node scripts/consult-270.cjs --check && node scripts/attempts-270.cjs && node scripts/audit-270.cjs && node scripts/build-review-270.cjs --check",
+    "check:v270:browser": "node scripts/check-chip-browser.cjs && node scripts/check-review-270.cjs && node scripts/check-path-browser.cjs",
+    "check:v260": "node scripts/replay-260.cjs",
+    "check:v260:browser": "node scripts/check-path-browser.cjs && node scripts/check-review-260.cjs",
+    "check:sealed": "node scripts/check-transfer-sealed.cjs",
+    "score:reasoning": "node scripts/score-reasoning.cjs",
+    "check:reasoning": "node scripts/check-reasoning.cjs",
     "check:v240": "node scripts/check-v240.cjs",
     "test": "tsc -p tsconfig.test.json && node --test tests/*.test.cjs",
     "preview": "node scripts/preview.cjs",

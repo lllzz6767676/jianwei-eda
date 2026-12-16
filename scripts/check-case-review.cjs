@@ -3,13 +3,14 @@ const {pathToFileURL}=require('node:url');
 const {resolve}=require('node:path');
 const fs=require('node:fs/promises');
 const assert=require('node:assert/strict');
-const now=require('../competition/locked-v2.5.0.json'),prev=require('../competition/locked-v2.4.0.json');
+const {version}=require('../extension.json');
+const now=require('../competition/locked-v'+version+'.json'),prev=require('../competition/locked-v2.4.0.json');
 async function main(){
   const b=await startBrowser();
   try{
     await b.cdp('Network.enable');
     await b.cdp('Network.emulateNetworkConditions',{offline:true,latency:0,downloadThroughput:-1,uploadThroughput:-1});
-    await b.cdp('Page.navigate',{url:pathToFileURL(resolve('build/dist/v2.5.0/jianwei-cases.html')).href});
+    await b.cdp('Page.navigate',{url:pathToFileURL(resolve('build/dist/v'+version+'/jianwei-cases.html')).href});
     await until(()=>b.evaluate(()=>document.querySelectorAll('nav button').length===7),'七张样板');
     for(const width of [1280,390,320]){
       await b.cdp('Emulation.setDeviceMetricsOverride',{width,height:970,mobile:false,deviceScaleFactor:1});

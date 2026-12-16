@@ -1,0 +1,4988 @@
+{
+  "seal": "73e61cfd1c69a5db231cec9679ba2a22bdb7f76176599fd2af61e2479559ddf1",
+  "journal": [
+    {
+      "vendor": "deepseek",
+      "start": "T01",
+      "interrupted": false,
+      "retried": false,
+      "received": true,
+      "sha256": "728bd262ed7331222fce5135430035bc7f4266c30160fdc5f75d5c464ae2b552",
+      "signature": "f4db9d6f3b96e3829187c841750d36508e8f38b68800e1599f1db33e0cdfbeea"
+    },
+    {
+      "vendor": "glm",
+      "start": "T01",
+      "interrupted": false,
+      "retried": false,
+      "received": true,
+      "sha256": "e16c88513ee7ace42afcad30e490c897f5ce32b93c2f66ac9b217f94a3886bf5",
+      "signature": "f4db9d6f3b96e3829187c841750d36508e8f38b68800e1599f1db33e0cdfbeea"
+    },
+    {
+      "vendor": "qwen",
+      "start": "T01",
+      "interrupted": true,
+      "retried": true,
+      "received": true,
+      "sha256": "ee4f23d896f8436ac544ece2f55e03bf59800e2f2b9855417086849006f33e5e",
+      "signature": "f4db9d6f3b96e3829187c841750d36508e8f38b68800e1599f1db33e0cdfbeea"
+    },
+    {
+      "vendor": "deepseek",
+      "start": "T11",
+      "interrupted": false,
+      "retried": false,
+      "received": true,
+      "sha256": "b414f127e9a61e1acdf608a56fd323731df3dfab3d823ed4aaedfdbb78c2585e",
+      "signature": "8965ef0464c53e592119947ed32c368d363217dfb780485373021245a13fc745"
+    },
+    {
+      "vendor": "glm",
+      "start": "T11",
+      "interrupted": false,
+      "retried": false,
+      "received": true,
+      "sha256": "8f7db2d37b322e84c6bac993e4e5f86d54b3852b4f2ac72eeb070fd352253d7c",
+      "signature": "8965ef0464c53e592119947ed32c368d363217dfb780485373021245a13fc745"
+    },
+    {
+      "vendor": "qwen",
+      "start": "T11",
+      "interrupted": true,
+      "retried": true,
+      "received": false,
+      "sha256": null,
+      "signature": "8965ef0464c53e592119947ed32c368d363217dfb780485373021245a13fc745"
+    },
+    {
+      "vendor": "deepseek",
+      "start": "T21",
+      "interrupted": false,
+      "retried": false,
+      "received": true,
+      "sha256": "734bc710c9a76fa58cbaf06c24c0ff24b6aade4cd23a9fdfa0d3b63105c3db06",
+      "signature": "d31ec518b2ea21978341c1aca5ad9bef17f52d3294e97475f4406846186dfcef"
+    },
+    {
+      "vendor": "glm",
+      "start": "T21",
+      "interrupted": false,
+      "retried": false,
+      "received": true,
+      "sha256": "5d2cce1a2f0e24bd833ff4549c341f99e8fff96f9dc5da8eb360aaa3b61af135",
+      "signature": "d31ec518b2ea21978341c1aca5ad9bef17f52d3294e97475f4406846186dfcef"
+    },
+    {
+      "vendor": "qwen",
+      "start": "T21",
+      "interrupted": false,
+      "retried": false,
+      "received": true,
+      "sha256": "dead770eae8e53c86a1c0802b81a9bd310f9af179d8223d522db41ec9f5f9140",
+      "signature": "d31ec518b2ea21978341c1aca5ad9bef17f52d3294e97475f4406846186dfcef"
+    },
+    {
+      "vendor": "deepseek",
+      "start": "T31",
+      "interrupted": false,
+      "retried": false,
+      "received": true,
+      "sha256": "9a4d942e060506fd28805c853b3cac9b6d3cc6eacadc064205b8b3bfbde1a497",
+      "signature": "ad3c5d616ccf3fd014bf607db0a4e2bf1d18fc66ba0aae4a9e542fbbacdb329e"
+    },
+    {
+      "vendor": "glm",
+      "start": "T31",
+      "interrupted": false,
+      "retried": false,
+      "received": true,
+      "sha256": "79979b394d002561404948a513b0ade1a42509212ee5e4f651fcda6d19aed5de",
+      "signature": "ad3c5d616ccf3fd014bf607db0a4e2bf1d18fc66ba0aae4a9e542fbbacdb329e"
+    },
+    {
+      "vendor": "qwen",
+      "start": "T31",
+      "interrupted": true,
+      "retried": false,
+      "received": false,
+      "sha256": null,
+      "signature": "ad3c5d616ccf3fd014bf607db0a4e2bf1d18fc66ba0aae4a9e542fbbacdb329e"
+    },
+    {
+      "vendor": "deepseek",
+      "start": "T41",
+      "interrupted": false,
+      "retried": false,
+      "received": true,
+      "sha256": "2df69ff9f6431185ed5c83a6066ce6f3de0b9b6528de8d4ebb202af202d1f9ac",
+      "signature": "20d6fa0d986344d6a4439c4fee245b424f7366c6859fff12a2b3fcdf9a5f01a3"
+    },
+    {
+      "vendor": "glm",
+      "start": "T41",
+      "interrupted": false,
+      "retried": false,
+      "received": true,
+      "sha256": "fca3b552e5869f3ed21867bcb435a64f9e8d6c76859370fa354281d18be9da58",
+      "signature": "20d6fa0d986344d6a4439c4fee245b424f7366c6859fff12a2b3fcdf9a5f01a3"
+    },
+    {
+      "vendor": "qwen",
+      "start": "T41",
+      "interrupted": true,
+      "retried": false,
+      "received": false,
+      "sha256": null,
+      "signature": "20d6fa0d986344d6a4439c4fee245b424f7366c6859fff12a2b3fcdf9a5f01a3"
+    }
+  ],
+  "first": {
+    "summary": {
+      "total": 50,
+      "local": 34,
+      "agree": 42,
+      "insufficient": 8,
+      "disagree": 0,
+      "conflict": 0,
+      "verified": 40,
+      "assisted": 39,
+      "replaced": 7,
+      "rescued": 5,
+      "lost": 0
+    },
+    "perModel": [
+      {
+        "model": "deepseek-ai/DeepSeek-V4-Pro",
+        "received": 5,
+        "answered": 50,
+        "passed": 42,
+        "valid": 44,
+        "thinking": 5,
+        "tokens": 78929
+      },
+      {
+        "model": "zai-org/GLM-5.3",
+        "received": 5,
+        "answered": 50,
+        "passed": 42,
+        "valid": 44,
+        "thinking": 5,
+        "tokens": 162608
+      },
+      {
+        "model": "Qwen/Qwen3.8-27B",
+        "received": 1,
+        "answered": 10,
+        "passed": 6,
+        "valid": 8,
+        "thinking": 1,
+        "tokens": 24333
+      }
+    ],
+    "rows": [
+      {
+        "id": "T01",
+        "ref": "U1",
+        "role": "音频编解码",
+        "model": "VS1053B",
+        "before": true,
+        "decision": {
+          "status": "insufficient",
+          "members": [],
+          "message": "缺少两份能核对用途和两条引脚接线的独立回答。保留本机讲解。"
+        },
+        "individual": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "音频编解码",
+            "evidence": [
+              "U1.23 接 CS_3V，同网端点 U3.10。",
+              "U1.29 接 MOSI_3V，同网端点 CN1.3。"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "error": "脚号与本机网络不匹配",
+            "pass": false
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "error": "传输中断，未获完整回包",
+            "pass": false
+          }
+        ],
+        "verified": false,
+        "source": "本机",
+        "assisted": true
+      },
+      {
+        "id": "T02",
+        "ref": "IC3",
+        "role": "主控",
+        "model": "ATSAMD21E",
+        "before": true,
+        "decision": {
+          "status": "agree",
+          "title": "主控微控制器",
+          "members": [
+            "deepseek-ai/DeepSeek-V4-Pro",
+            "zai-org/GLM-5.3"
+          ],
+          "message": "2 款模型均判断为主控微控制器，各自至少两条引脚接线核对通过。与本机类别一致。实际工作状态仍需确认。"
+        },
+        "individual": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "主控微控制器",
+            "evidence": [
+              "IC3.31 接 SWCLK，同网端点 SWC.TP。",
+              "IC3.32 接 SWDIO，同网端点 SWD.TP。"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "主控微控制器",
+            "evidence": [
+              "IC3.24 接 D+，同网端点 CN1.D+。",
+              "IC3.23 接 D-，同网端点 CN1.D-。"
+            ]
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "error": "传输中断，未获完整回包",
+            "pass": false
+          }
+        ],
+        "verified": true,
+        "source": "本机",
+        "assisted": true
+      },
+      {
+        "id": "T03",
+        "ref": "U1",
+        "role": "运动检测",
+        "model": "LSM6DS3",
+        "before": true,
+        "decision": {
+          "status": "agree",
+          "title": "加速度与运动检测",
+          "members": [
+            "deepseek-ai/DeepSeek-V4-Pro",
+            "zai-org/GLM-5.3"
+          ],
+          "message": "2 款模型均判断为加速度与运动检测，各自至少两条引脚接线核对通过。与本机类别一致。实际工作状态仍需确认。"
+        },
+        "individual": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "加速度与运动检测",
+            "evidence": [
+              "U1.13 接 SCL_3V，同网端点 Q2.1。",
+              "U1.14 接 SDA_3V，同网端点 Q2.4。"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "加速度与运动检测",
+            "evidence": [
+              "U1.13 接 SCL_3V，同网端点 Q2.1。",
+              "U1.14 接 SDA_3V，同网端点 Q2.4。"
+            ]
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "error": "传输中断，未获完整回包",
+            "pass": false
+          }
+        ],
+        "verified": true,
+        "source": "本机",
+        "assisted": true
+      },
+      {
+        "id": "T04",
+        "ref": "IC2",
+        "role": "主控",
+        "model": "CH32V203G6U6",
+        "before": true,
+        "decision": {
+          "status": "agree",
+          "title": "主控微控制器",
+          "members": [
+            "deepseek-ai/DeepSeek-V4-Pro",
+            "zai-org/GLM-5.3"
+          ],
+          "message": "2 款模型均判断为主控微控制器，各自至少两条引脚接线核对通过。与本机类别一致。实际工作状态仍需确认。"
+        },
+        "individual": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "主控微控制器",
+            "evidence": [
+              "IC2.21 接 SWD，同网端点 SWDIO.TP。",
+              "IC2.22 接 SWC，同网端点 SWCLK.TP。"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "主控微控制器",
+            "evidence": [
+              "IC2.19 接 D-，同网端点 X6.A7。",
+              "IC2.20 接 D+，同网端点 X6.A6。"
+            ]
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "error": "传输中断，未获完整回包",
+            "pass": false
+          }
+        ],
+        "verified": true,
+        "source": "本机",
+        "assisted": true
+      },
+      {
+        "id": "T05",
+        "ref": "U$33",
+        "role": "显示",
+        "model": "2.23_INCH_OLED",
+        "before": true,
+        "decision": {
+          "status": "agree",
+          "title": "屏幕显示",
+          "members": [
+            "deepseek-ai/DeepSeek-V4-Pro",
+            "zai-org/GLM-5.3"
+          ],
+          "message": "2 款模型均判断为屏幕显示，各自至少两条引脚接线核对通过。与本机类别一致。实际工作状态仍需确认。"
+        },
+        "individual": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "屏幕显示",
+            "evidence": [
+              "U$33.13 接 SCL，同网端点 CONN1.4。",
+              "U$33.14 接 SDA，同网端点 CONN1.3。"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "屏幕显示",
+            "evidence": [
+              "U$33.13 接 SCL，同网端点 CONN1.4。",
+              "U$33.14 接 SDA，同网端点 CONN1.3。"
+            ]
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "error": "传输中断，未获完整回包",
+            "pass": false
+          }
+        ],
+        "verified": true,
+        "source": "本机",
+        "assisted": true
+      },
+      {
+        "id": "T06",
+        "ref": "U1",
+        "role": "紫外与环境光",
+        "model": "SI114X",
+        "before": false,
+        "decision": {
+          "status": "insufficient",
+          "members": [],
+          "message": "缺少两份能核对用途和两条引脚接线的独立回答。保留本机讲解。"
+        },
+        "individual": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "error": "存在否定或不确定判断",
+            "pass": false
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "光照检测",
+            "evidence": [
+              "U1.1 接 SDA，同网端点 R2.1。",
+              "U1.2 接 SCL，同网端点 R3.1。"
+            ]
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "error": "传输中断，未获完整回包",
+            "pass": false
+          }
+        ],
+        "verified": false,
+        "source": "本机",
+        "assisted": false
+      },
+      {
+        "id": "T07",
+        "ref": "IC1",
+        "role": "USB转串口",
+        "model": "CH343P",
+        "before": true,
+        "decision": {
+          "status": "agree",
+          "title": "USB 转串口桥接",
+          "members": [
+            "deepseek-ai/DeepSeek-V4-Pro",
+            "zai-org/GLM-5.3"
+          ],
+          "message": "2 款模型均判断为USB 转串口桥接，各自至少两条引脚接线核对通过。与本机类别一致。实际工作状态仍需确认。"
+        },
+        "individual": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "USB 转串口桥接",
+            "evidence": [
+              "IC1.4 接 RXD0，同网端点 TP1.P$1。",
+              "IC1.5 接 TXD0，同网端点 TP2.P$1。"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "USB 转串口桥接",
+            "evidence": [
+              "IC1.4 接 RXD0，同网端点 TP1.P$1。",
+              "IC1.7 接 D+，同网端点 X5.A6。"
+            ]
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "error": "传输中断，未获完整回包",
+            "pass": false
+          }
+        ],
+        "verified": true,
+        "source": "本机",
+        "assisted": true
+      },
+      {
+        "id": "T08",
+        "ref": "U1",
+        "role": "LED驱动",
+        "model": "IS31FL3731",
+        "before": true,
+        "decision": {
+          "status": "agree",
+          "title": "LED 亮度驱动",
+          "members": [
+            "deepseek-ai/DeepSeek-V4-Pro",
+            "zai-org/GLM-5.3"
+          ],
+          "message": "2 款模型均判断为LED 亮度驱动，各自至少两条引脚接线核对通过。与本机类别一致。实际工作状态仍需确认。"
+        },
+        "individual": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "LED 亮度驱动",
+            "evidence": [
+              "U1.19 接 SDA，同网端点 RPI1.3。",
+              "U1.20 接 SCL，同网端点 RPI1.5。"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "LED 亮度驱动",
+            "evidence": [
+              "U1.19 接 SDA，同网端点 RPI1.3。",
+              "U1.21 接 CA1，同网端点 C2-1.A。"
+            ]
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "error": "传输中断，未获完整回包",
+            "pass": false
+          }
+        ],
+        "verified": true,
+        "source": "本机",
+        "assisted": true
+      },
+      {
+        "id": "T09",
+        "ref": "U$5",
+        "role": "扩展板接口",
+        "model": "ARDUINO_R3_ICSP",
+        "before": true,
+        "decision": {
+          "status": "agree",
+          "title": "扩展板接口",
+          "members": [
+            "deepseek-ai/DeepSeek-V4-Pro",
+            "zai-org/GLM-5.3"
+          ],
+          "message": "2 款模型均判断为扩展板接口，各自至少两条引脚接线核对通过。与本机类别一致。实际工作状态仍需确认。"
+        },
+        "individual": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "扩展板接口",
+            "evidence": [
+              "U$5.SCL 接 N$23，同网端点 U$6.1。",
+              "U$5.SDA 接 N$24，同网端点 U$6.2。"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "扩展板接口",
+            "evidence": [
+              "U$5.SCL 接 N$23，同网端点 U$6.1。",
+              "U$5.D13 接 N$27，同网端点 U$6.5。"
+            ]
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "error": "传输中断，未获完整回包",
+            "pass": false
+          }
+        ],
+        "verified": true,
+        "source": "本机",
+        "assisted": true
+      },
+      {
+        "id": "T10",
+        "ref": "IC1",
+        "role": "主控",
+        "model": "RP2040",
+        "before": true,
+        "decision": {
+          "status": "agree",
+          "title": "主控微控制器",
+          "members": [
+            "deepseek-ai/DeepSeek-V4-Pro",
+            "zai-org/GLM-5.3"
+          ],
+          "message": "2 款模型均判断为主控微控制器，各自至少两条引脚接线核对通过。与本机类别一致。实际工作状态仍需确认。"
+        },
+        "individual": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "主控微控制器",
+            "evidence": [
+              "IC1.24 接 SWCLK，同网端点 TP2.P$1。",
+              "IC1.25 接 SWDIO，同网端点 TP1.P$1。"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "主控微控制器",
+            "evidence": [
+              "IC1.46 接 D-，同网端点 R9.2。",
+              "IC1.47 接 D+，同网端点 R10.2。"
+            ]
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "error": "传输中断，未获完整回包",
+            "pass": false
+          }
+        ],
+        "verified": true,
+        "source": "本机",
+        "assisted": true
+      },
+      {
+        "id": "T11",
+        "ref": "IC1",
+        "role": "电阻触屏",
+        "model": "AR1100",
+        "before": false,
+        "decision": {
+          "status": "insufficient",
+          "members": [],
+          "message": "缺少两份能核对用途和两条引脚接线的独立回答。保留本机讲解。"
+        },
+        "individual": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "传感器接口",
+            "evidence": [
+              "IC1.7 接 X+，同网端点 FB1.1。",
+              "IC1.15 接 Y+，同网端点 FB2.1。"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "error": "类别不明确或两段说明不一致",
+            "pass": false
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "error": "传输中断，未获完整回包",
+            "pass": false
+          }
+        ],
+        "verified": false,
+        "source": "本机",
+        "assisted": false
+      },
+      {
+        "id": "T12",
+        "ref": "U1",
+        "role": "低功耗蓝牙",
+        "model": "NRF51822_MODULE_MDBT40",
+        "before": true,
+        "decision": {
+          "status": "agree",
+          "title": "低功耗蓝牙通信",
+          "members": [
+            "deepseek-ai/DeepSeek-V4-Pro",
+            "zai-org/GLM-5.3"
+          ],
+          "message": "2 款模型均判断为低功耗蓝牙通信，各自至少两条引脚接线核对通过。与本机类别一致。实际工作状态仍需确认。"
+        },
+        "individual": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "低功耗蓝牙通信",
+            "evidence": [
+              "U1.7 接 BLE_CS_3V，同网端点 D3.A。",
+              "U1.8 接 BLE_IRQ，同网端点 IRQ_JMP.2。"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "低功耗蓝牙通信",
+            "evidence": [
+              "U1.35 接 SWDIO/RST，同网端点 JP8.2。",
+              "U1.36 接 SWCLK，同网端点 JP8.3。"
+            ]
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "error": "传输中断，未获完整回包",
+            "pass": false
+          }
+        ],
+        "verified": true,
+        "source": "本机",
+        "assisted": true
+      },
+      {
+        "id": "T13",
+        "ref": "U1",
+        "role": "陀螺仪",
+        "model": "ITG-3200",
+        "before": false,
+        "decision": {
+          "status": "agree",
+          "title": "角速度检测",
+          "members": [
+            "deepseek-ai/DeepSeek-V4-Pro",
+            "zai-org/GLM-5.3"
+          ],
+          "message": "2 款模型均判断为角速度检测，各自至少两条引脚接线核对通过。本机仅核实接线。实际工作状态仍需确认。"
+        },
+        "individual": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "角速度检测",
+            "evidence": [
+              "U1.23 接 SCL，同网端点 JP2.7。",
+              "U1.24 接 SDA，同网端点 JP2.6。"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "角速度检测",
+            "evidence": [
+              "U1.23 接 SCL，同网端点 JP2.7。",
+              "U1.24 接 SDA，同网端点 JP2.6。"
+            ]
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "error": "传输中断，未获完整回包",
+            "pass": false
+          }
+        ],
+        "verified": true,
+        "source": "本机",
+        "assisted": false
+      },
+      {
+        "id": "T14",
+        "ref": "U1",
+        "role": "稳压",
+        "model": "VREG_TPS63060/1",
+        "before": true,
+        "decision": {
+          "status": "agree",
+          "title": "稳压与电源转换",
+          "members": [
+            "deepseek-ai/DeepSeek-V4-Pro",
+            "zai-org/GLM-5.3"
+          ],
+          "message": "2 款模型均判断为稳压与电源转换，各自至少两条引脚接线核对通过。与本机类别一致。实际工作状态仍需确认。"
+        },
+        "individual": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "稳压与电源转换",
+            "evidence": [
+              "U1.3 接 ENABLE，同网端点 JP1.2。",
+              "U1.5 接 PG，同网端点 JP1.5。"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "稳压与电源转换",
+            "evidence": [
+              "U1.3 接 ENABLE，同网端点 JP1.2。",
+              "U1.8 接 N$5，同网端点 C4.1。"
+            ]
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "error": "传输中断，未获完整回包",
+            "pass": false
+          }
+        ],
+        "verified": true,
+        "source": "本机",
+        "assisted": true
+      },
+      {
+        "id": "T15",
+        "ref": "IC1",
+        "role": "主控",
+        "model": "ATMEGA32U4",
+        "before": true,
+        "decision": {
+          "status": "agree",
+          "title": "主控微控制器",
+          "members": [
+            "deepseek-ai/DeepSeek-V4-Pro",
+            "zai-org/GLM-5.3"
+          ],
+          "message": "2 款模型均判断为主控微控制器，各自至少两条引脚接线核对通过。与本机类别一致。实际工作状态仍需确认。"
+        },
+        "individual": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "主控微控制器",
+            "evidence": [
+              "IC1.3 接 D-，同网端点 R4.2。",
+              "IC1.4 接 D+，同网端点 R5.2。"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "主控微控制器",
+            "evidence": [
+              "IC1.3 接 D-，同网端点 R4.2。",
+              "IC1.4 接 D+，同网端点 R5.2。"
+            ]
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "error": "传输中断，未获完整回包",
+            "pass": false
+          }
+        ],
+        "verified": true,
+        "source": "本机",
+        "assisted": true
+      },
+      {
+        "id": "T16",
+        "ref": "U1",
+        "role": "无线收发",
+        "model": "USI_WM-N-BM-09",
+        "before": false,
+        "decision": {
+          "status": "agree",
+          "title": "无线射频通信",
+          "members": [
+            "deepseek-ai/DeepSeek-V4-Pro",
+            "zai-org/GLM-5.3"
+          ],
+          "message": "2 款模型均判断为无线射频通信，各自至少两条引脚接线核对通过。与本机类别一致。实际工作状态仍需确认。"
+        },
+        "individual": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "无线射频通信",
+            "evidence": [
+              "U1.15 接 ANT，同网端点 X2.FEED。",
+              "U1.39 接 A9/TXD，同网端点 JP1.2。"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "无线射频通信",
+            "evidence": [
+              "U1.15 接 ANT，同网端点 X2.FEED。",
+              "U1.39 接 A9/TXD，同网端点 JP1.2。"
+            ]
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "error": "传输中断，未获完整回包",
+            "pass": false
+          }
+        ],
+        "verified": true,
+        "source": "本机",
+        "assisted": false
+      },
+      {
+        "id": "T17",
+        "ref": "U1",
+        "role": "蜂窝通信",
+        "model": "GSM_SIM800L",
+        "before": true,
+        "decision": {
+          "status": "agree",
+          "title": "蜂窝移动通信",
+          "members": [
+            "deepseek-ai/DeepSeek-V4-Pro",
+            "zai-org/GLM-5.3"
+          ],
+          "message": "2 款模型均判断为蜂窝移动通信，各自至少两条引脚接线核对通过。与本机类别一致。实际工作状态仍需确认。"
+        },
+        "individual": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "蜂窝移动通信",
+            "evidence": [
+              "U1.40 接 GSM_ANT，同网端点 X1.P。",
+              "U1.32 接 UART_TXD，同网端点 IC1.9。"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "蜂窝移动通信",
+            "evidence": [
+              "U1.40 接 GSM_ANT，同网端点 X1.P。",
+              "U1.32 接 UART_TXD，同网端点 IC1.9。"
+            ]
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "error": "传输中断，未获完整回包",
+            "pass": false
+          }
+        ],
+        "verified": true,
+        "source": "本机",
+        "assisted": true
+      },
+      {
+        "id": "T18",
+        "ref": "IC2",
+        "role": "稳压",
+        "model": "TPS6282X",
+        "before": true,
+        "decision": {
+          "status": "agree",
+          "title": "稳压与电源转换",
+          "members": [
+            "deepseek-ai/DeepSeek-V4-Pro",
+            "zai-org/GLM-5.3"
+          ],
+          "message": "2 款模型均判断为稳压与电源转换，各自至少两条引脚接线核对通过。与本机类别一致。实际工作状态仍需确认。"
+        },
+        "individual": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "稳压与电源转换",
+            "evidence": [
+              "IC2.P$1 接 EN，同网端点 JP1.1。",
+              "IC2.P$2 接 N$2，同网端点 D1.A。"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "稳压与电源转换",
+            "evidence": [
+              "IC2.P$1 接 EN，同网端点 JP1.1。",
+              "IC2.P$3 接 FB，同网端点 C4.2。"
+            ]
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "error": "传输中断，未获完整回包",
+            "pass": false
+          }
+        ],
+        "verified": true,
+        "source": "本机",
+        "assisted": true
+      },
+      {
+        "id": "T19",
+        "ref": "U1",
+        "role": "红外测温",
+        "model": "MLX90540_MLX90640",
+        "before": true,
+        "decision": {
+          "status": "agree",
+          "title": "红外温度测量",
+          "members": [
+            "deepseek-ai/DeepSeek-V4-Pro",
+            "zai-org/GLM-5.3"
+          ],
+          "message": "2 款模型均判断为红外温度测量，各自至少两条引脚接线核对通过。与本机类别一致。实际工作状态仍需确认。"
+        },
+        "individual": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "红外温度测量",
+            "evidence": [
+              "U1.SCL 接 SCL，同网端点 J2.4。",
+              "U1.SDA 接 SDA，同网端点 J2.3。"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "红外温度测量",
+            "evidence": [
+              "U1.SCL 接 SCL，同网端点 J2.4。",
+              "U1.SDA 接 SDA，同网端点 J2.3。"
+            ]
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "error": "传输中断，未获完整回包",
+            "pass": false
+          }
+        ],
+        "verified": true,
+        "source": "本机",
+        "assisted": true
+      },
+      {
+        "id": "T20",
+        "ref": "U$1",
+        "role": "麦克风放大",
+        "model": "MAX9814",
+        "before": true,
+        "decision": {
+          "status": "agree",
+          "title": "麦克风与拾音",
+          "members": [
+            "deepseek-ai/DeepSeek-V4-Pro",
+            "zai-org/GLM-5.3"
+          ],
+          "message": "2 款模型均判断为麦克风与拾音，各自至少两条引脚接线核对通过。与本机类别一致。实际工作状态仍需确认。"
+        },
+        "individual": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "麦克风与拾音",
+            "evidence": [
+              "U$1.P$6 接 OUTPUT，同网端点 J2.4。",
+              "U$1.P$8 接 N$5，同网端点 C9.1。"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "麦克风与拾音",
+            "evidence": [
+              "U$1.P$8 接 N$5，同网端点 C9.1。",
+              "U$1.P$6 接 OUTPUT，同网端点 J2.4。"
+            ]
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "error": "传输中断，未获完整回包",
+            "pass": false
+          }
+        ],
+        "verified": true,
+        "source": "本机",
+        "assisted": true
+      },
+      {
+        "id": "T21",
+        "ref": "U3",
+        "role": "电池充电",
+        "model": "MCP73831/2",
+        "before": true,
+        "decision": {
+          "status": "agree",
+          "title": "电池充电管理",
+          "members": [
+            "deepseek-ai/DeepSeek-V4-Pro",
+            "zai-org/GLM-5.3",
+            "Qwen/Qwen3.8-27B"
+          ],
+          "message": "3 款模型均判断为电池充电管理，各自至少两条引脚接线核对通过。与本机类别一致。实际工作状态仍需确认。"
+        },
+        "individual": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "电池充电管理",
+            "evidence": [
+              "U3.1 接 N$3，同网端点 R2.2。",
+              "U3.5 接 N$4，同网端点 R1.2。"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "电池充电管理",
+            "evidence": [
+              "U3.1 接 N$3，同网端点 R2.2。",
+              "U3.3 接 VBAT，同网端点 C20.1。"
+            ]
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "电池充电管理",
+            "evidence": [
+              "U3.1 接 N$3，同网端点 R2.2。",
+              "U3.5 接 N$4，同网端点 R1.2。"
+            ]
+          }
+        ],
+        "verified": true,
+        "source": "本机",
+        "assisted": true
+      },
+      {
+        "id": "T22",
+        "ref": "U1",
+        "role": "音频功放",
+        "model": "AUDIOAMP_TPA2012D2",
+        "before": true,
+        "decision": {
+          "status": "agree",
+          "title": "音频功放",
+          "members": [
+            "deepseek-ai/DeepSeek-V4-Pro",
+            "zai-org/GLM-5.3",
+            "Qwen/Qwen3.8-27B"
+          ],
+          "message": "3 款模型均判断为音频功放，各自至少两条引脚接线核对通过。与本机类别一致。实际工作状态仍需确认。"
+        },
+        "individual": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "音频功放",
+            "evidence": [
+              "U1.2 接 OUT_L_P，同网端点 J1.2。",
+              "U1.20 接 N$1，同网端点 C6.2。"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "音频功放",
+            "evidence": [
+              "U1.2 接 OUT_L_P，同网端点 J1.2。",
+              "U1.16 接 N$4，同网端点 C7.2。"
+            ]
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "音频功放",
+            "evidence": [
+              "U1.2 接 OUT_L_P，同网端点 J1.2。",
+              "U1.20 接 N$1，同网端点 C6.2。"
+            ]
+          }
+        ],
+        "verified": true,
+        "source": "本机",
+        "assisted": true
+      },
+      {
+        "id": "T23",
+        "ref": "IC1",
+        "role": "主控",
+        "model": "RP2040",
+        "before": true,
+        "decision": {
+          "status": "agree",
+          "title": "主控微控制器",
+          "members": [
+            "deepseek-ai/DeepSeek-V4-Pro",
+            "zai-org/GLM-5.3",
+            "Qwen/Qwen3.8-27B"
+          ],
+          "message": "3 款模型均判断为主控微控制器，各自至少两条引脚接线核对通过。与本机类别一致。实际工作状态仍需确认。"
+        },
+        "individual": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "主控微控制器",
+            "evidence": [
+              "IC1.2 接 TX，同网端点 JP1.2。",
+              "IC1.3 接 RX，同网端点 JP1.3。"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "主控微控制器",
+            "evidence": [
+              "IC1.4 接 SDA，同网端点 CONN1.3。",
+              "IC1.47 接 D+，同网端点 R10.2。"
+            ]
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "主控微控制器",
+            "evidence": [
+              "IC1.2 接 TX，同网端点 JP1.2。",
+              "IC1.3 接 RX，同网端点 JP1.3。"
+            ]
+          }
+        ],
+        "verified": true,
+        "source": "本机",
+        "assisted": true
+      },
+      {
+        "id": "T24",
+        "ref": "U1",
+        "role": "能量采集",
+        "model": "LTC3588",
+        "before": false,
+        "decision": {
+          "status": "agree",
+          "title": "稳压与电源转换",
+          "members": [
+            "deepseek-ai/DeepSeek-V4-Pro",
+            "zai-org/GLM-5.3"
+          ],
+          "message": "2 款模型均判断为稳压与电源转换，各自至少两条引脚接线核对通过。本机仅核实接线。实际工作状态仍需确认。"
+        },
+        "individual": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "pass": false,
+            "keyword": false,
+            "grounded": 2,
+            "capability": "稳压与电源转换",
+            "evidence": [
+              "U1.9 接 D0，同网端点 JP2.4。",
+              "U1.8 接 D1，同网端点 JP2.3。"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "pass": false,
+            "keyword": false,
+            "grounded": 2,
+            "capability": "稳压与电源转换",
+            "evidence": [
+              "U1.1 接 PZ1，同网端点 JP4.3。",
+              "U1.6 接 VCC，同网端点 C7.A。"
+            ]
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "pass": false,
+            "keyword": false,
+            "grounded": 2,
+            "capability": "电源管理",
+            "evidence": [
+              "U1.1 接 PZ1，同网端点 JP4.3。",
+              "U1.10 接 EN，同网端点 JP2.2。"
+            ]
+          }
+        ],
+        "verified": false,
+        "source": "deepseek-ai/DeepSeek-V4-Pro",
+        "assisted": false
+      },
+      {
+        "id": "T25",
+        "ref": "IC2",
+        "role": "主控",
+        "model": "RP2040",
+        "before": true,
+        "decision": {
+          "status": "agree",
+          "title": "主控微控制器",
+          "members": [
+            "deepseek-ai/DeepSeek-V4-Pro",
+            "zai-org/GLM-5.3"
+          ],
+          "message": "2 款模型均判断为主控微控制器，各自至少两条引脚接线核对通过。与本机类别一致。实际工作状态仍需确认。"
+        },
+        "individual": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "主控微控制器",
+            "evidence": [
+              "IC2.2 接 D0，同网端点 JP2.2。",
+              "IC2.3 接 D1，同网端点 JP2.3。"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "主控微控制器",
+            "evidence": [
+              "IC2.15 接 SDA，同网端点 CONN1.3。",
+              "IC2.47 接 N$1，同网端点 R3.1。"
+            ]
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "error": "脚号与本机网络不匹配",
+            "pass": false
+          }
+        ],
+        "verified": true,
+        "source": "本机",
+        "assisted": true
+      },
+      {
+        "id": "T26",
+        "ref": "U1",
+        "role": "电气隔离",
+        "model": "ILD213T",
+        "before": false,
+        "decision": {
+          "status": "agree",
+          "title": "电气隔离",
+          "members": [
+            "deepseek-ai/DeepSeek-V4-Pro",
+            "zai-org/GLM-5.3",
+            "Qwen/Qwen3.8-27B"
+          ],
+          "message": "3 款模型均判断为电气隔离，各自至少两条引脚接线核对通过。本机仅核实接线。实际工作状态仍需确认。"
+        },
+        "individual": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "电气隔离",
+            "evidence": [
+              "U1.1 接 N$1，同网端点 R1.2。",
+              "U1.8 接 OUT1N，同网端点 Q2.1。"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "电气隔离",
+            "evidence": [
+              "U1.3 接 N$2，同网端点 R2.2。",
+              "U1.6 接 OUT2N，同网端点 Q1.1。"
+            ]
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "电气隔离",
+            "evidence": [
+              "U1.1 接 N$1，同网端点 R1.2。",
+              "U1.8 接 OUT1N，同网端点 Q2.1。"
+            ]
+          }
+        ],
+        "verified": true,
+        "source": "deepseek-ai/DeepSeek-V4-Pro",
+        "assisted": true
+      },
+      {
+        "id": "T27",
+        "ref": "U5",
+        "role": "音频功放",
+        "model": "AUDIOAMP_PAM8302A",
+        "before": true,
+        "decision": {
+          "status": "agree",
+          "title": "音频功放",
+          "members": [
+            "deepseek-ai/DeepSeek-V4-Pro",
+            "zai-org/GLM-5.3"
+          ],
+          "message": "2 款模型均判断为音频功放，各自至少两条引脚接线核对通过。与本机类别一致。实际工作状态仍需确认。"
+        },
+        "individual": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "音频功放",
+            "evidence": [
+              "U5.3 接 N$20，同网端点 R13.2。",
+              "U5.5 接 SPKR+，同网端点 U$13.1。"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "音频功放",
+            "evidence": [
+              "U5.3 接 N$20，同网端点 R13.2。",
+              "U5.5 接 SPKR+，同网端点 U$13.1。"
+            ]
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "error": "类别不明确或两段说明不一致",
+            "pass": false
+          }
+        ],
+        "verified": true,
+        "source": "本机",
+        "assisted": true
+      },
+      {
+        "id": "T28",
+        "ref": "U$1",
+        "role": "树莓派接口",
+        "model": "RASPBERRYPI_B",
+        "before": false,
+        "decision": {
+          "status": "agree",
+          "title": "主控微控制器",
+          "members": [
+            "deepseek-ai/DeepSeek-V4-Pro",
+            "zai-org/GLM-5.3",
+            "Qwen/Qwen3.8-27B"
+          ],
+          "message": "3 款模型均判断为主控微控制器，各自至少两条引脚接线核对通过。本机仅核实接线。实际工作状态仍需确认。"
+        },
+        "individual": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "pass": false,
+            "keyword": false,
+            "grounded": 2,
+            "capability": "主控微控制器",
+            "evidence": [
+              "U$1.3 接 SDA，同网端点 J1.2。",
+              "U$1.5 接 SCL，同网端点 J1.1。"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "pass": false,
+            "keyword": false,
+            "grounded": 2,
+            "capability": "主控微控制器",
+            "evidence": [
+              "U$1.3 接 SDA，同网端点 J1.2。",
+              "U$1.8 接 TXD，同网端点 J2.2。"
+            ]
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "pass": false,
+            "keyword": false,
+            "grounded": 2,
+            "capability": "主控微控制器",
+            "evidence": [
+              "U$1.3 接 SDA，同网端点 J1.2。",
+              "U$1.8 接 TXD，同网端点 J2.2。"
+            ]
+          }
+        ],
+        "verified": false,
+        "source": "deepseek-ai/DeepSeek-V4-Pro",
+        "assisted": false
+      },
+      {
+        "id": "T29",
+        "ref": "U1",
+        "role": "运动检测",
+        "model": "ACCEL_MMA845X",
+        "before": true,
+        "decision": {
+          "status": "agree",
+          "title": "加速度与运动检测",
+          "members": [
+            "deepseek-ai/DeepSeek-V4-Pro",
+            "zai-org/GLM-5.3",
+            "Qwen/Qwen3.8-27B"
+          ],
+          "message": "3 款模型均判断为加速度与运动检测，各自至少两条引脚接线核对通过。与本机类别一致。实际工作状态仍需确认。"
+        },
+        "individual": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "加速度与运动检测",
+            "evidence": [
+              "U1.4 接 SCL_3.3V，同网端点 Q1.2。",
+              "U1.6 接 SDA_3.3V，同网端点 Q2.2。"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "加速度与运动检测",
+            "evidence": [
+              "U1.4 接 SCL_3.3V，同网端点 Q1.2。",
+              "U1.6 接 SDA_3.3V，同网端点 Q2.2。"
+            ]
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "加速度与运动检测",
+            "evidence": [
+              "U1.4 接 SCL_3.3V，同网端点 Q1.2。",
+              "U1.6 接 SDA_3.3V，同网端点 Q2.2。"
+            ]
+          }
+        ],
+        "verified": true,
+        "source": "本机",
+        "assisted": true
+      },
+      {
+        "id": "T30",
+        "ref": "IC1",
+        "role": "电平转换",
+        "model": "4050",
+        "before": false,
+        "decision": {
+          "status": "agree",
+          "title": "电平转换",
+          "members": [
+            "deepseek-ai/DeepSeek-V4-Pro",
+            "zai-org/GLM-5.3",
+            "Qwen/Qwen3.8-27B"
+          ],
+          "message": "3 款模型均判断为电平转换，各自至少两条引脚接线核对通过。本机仅核实接线。实际工作状态仍需确认。"
+        },
+        "individual": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "电平转换",
+            "evidence": [
+              "IC1.2 接 SCK，同网端点 Q2.5。",
+              "IC1.3 接 SCK_5V，同网端点 U$2.3。"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "电平转换",
+            "evidence": [
+              "IC1.3 接 SCK_5V，同网端点 U$2.3。",
+              "IC1.2 接 SCK，同网端点 Q2.5。"
+            ]
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "电平转换",
+            "evidence": [
+              "IC1.3 接 SCK_5V，同网端点 U$2.3。",
+              "IC1.2 接 SCK，同网端点 Q2.5。"
+            ]
+          }
+        ],
+        "verified": true,
+        "source": "deepseek-ai/DeepSeek-V4-Pro",
+        "assisted": true
+      },
+      {
+        "id": "T31",
+        "ref": "U$63",
+        "role": "主控",
+        "model": "ATSAMD51J",
+        "before": true,
+        "decision": {
+          "status": "agree",
+          "title": "主控微控制器",
+          "members": [
+            "deepseek-ai/DeepSeek-V4-Pro",
+            "zai-org/GLM-5.3"
+          ],
+          "message": "2 款模型均判断为主控微控制器，各自至少两条引脚接线核对通过。与本机类别一致。实际工作状态仍需确认。"
+        },
+        "individual": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "主控微控制器",
+            "evidence": [
+              "U$63.1 接 TFT_MOSI，同网端点 TFT1.19。",
+              "U$63.2 接 TFT_SCK，同网端点 TFT1.18。"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "主控微控制器",
+            "evidence": [
+              "U$63.45 接 D-，同网端点 X2.D-。",
+              "U$63.46 接 D+，同网端点 X2.D+。"
+            ]
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "error": "传输中断，未获完整回包",
+            "pass": false
+          }
+        ],
+        "verified": true,
+        "source": "本机",
+        "assisted": true
+      },
+      {
+        "id": "T32",
+        "ref": "IC1",
+        "role": "电阻触屏",
+        "model": "AR1100",
+        "before": false,
+        "decision": {
+          "status": "insufficient",
+          "members": [],
+          "message": "缺少两份能核对用途和两条引脚接线的独立回答。保留本机讲解。"
+        },
+        "individual": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "error": "类别不明确或两段说明不一致",
+            "pass": false
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "error": "类别不明确或两段说明不一致",
+            "pass": false
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "error": "传输中断，未获完整回包",
+            "pass": false
+          }
+        ],
+        "verified": false,
+        "source": "本机",
+        "assisted": false
+      },
+      {
+        "id": "T33",
+        "ref": "IC2",
+        "role": "主控",
+        "model": "ATMEGA32U2",
+        "before": true,
+        "decision": {
+          "status": "insufficient",
+          "members": [],
+          "message": "缺少两份能核对用途和两条引脚接线的独立回答。保留本机讲解。"
+        },
+        "individual": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "error": "存在否定或不确定判断",
+            "pass": false
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "主控微控制器",
+            "evidence": [
+              "IC2.29 接 N$4，同网端点 R2.2。",
+              "IC2.30 接 N$3，同网端点 R1.2。"
+            ]
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "error": "传输中断，未获完整回包",
+            "pass": false
+          }
+        ],
+        "verified": false,
+        "source": "本机",
+        "assisted": true
+      },
+      {
+        "id": "T34",
+        "ref": "U1",
+        "role": "电阻触屏",
+        "model": "STMPE610",
+        "before": false,
+        "decision": {
+          "status": "insufficient",
+          "members": [],
+          "message": "缺少两份能核对用途和两条引脚接线的独立回答。保留本机讲解。"
+        },
+        "individual": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "error": "类别不明确或两段说明不一致",
+            "pass": false
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "error": "类别不明确或两段说明不一致",
+            "pass": false
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "error": "传输中断，未获完整回包",
+            "pass": false
+          }
+        ],
+        "verified": false,
+        "source": "本机",
+        "assisted": false
+      },
+      {
+        "id": "T35",
+        "ref": "IC2",
+        "role": "反相器",
+        "model": "74LVC3G14",
+        "before": false,
+        "decision": {
+          "status": "agree",
+          "title": "逻辑门",
+          "members": [
+            "deepseek-ai/DeepSeek-V4-Pro",
+            "zai-org/GLM-5.3"
+          ],
+          "message": "2 款模型均判断为逻辑门，各自至少两条引脚接线核对通过。本机仅核实接线。实际工作状态仍需确认。"
+        },
+        "individual": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "逻辑门",
+            "evidence": [
+              "IC2.1 接 N$7，同网端点 IC1.1。",
+              "IC2.7 接 N$6，同网端点 Q3.1。"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "逻辑门",
+            "evidence": [
+              "IC2.1 接 N$7，同网端点 IC1.1。",
+              "IC2.7 接 N$6，同网端点 Q3.1。"
+            ]
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "error": "传输中断，未获完整回包",
+            "pass": false
+          }
+        ],
+        "verified": true,
+        "source": "deepseek-ai/DeepSeek-V4-Pro",
+        "assisted": true
+      },
+      {
+        "id": "T36",
+        "ref": "U2",
+        "role": "测距",
+        "model": "TMF880X",
+        "before": true,
+        "decision": {
+          "status": "agree",
+          "title": "距离测量",
+          "members": [
+            "deepseek-ai/DeepSeek-V4-Pro",
+            "zai-org/GLM-5.3"
+          ],
+          "message": "2 款模型均判断为距离测量，各自至少两条引脚接线核对通过。与本机类别一致。实际工作状态仍需确认。"
+        },
+        "individual": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "距离测量",
+            "evidence": [
+              "U2.5 接 SCL_3V，同网端点 Q3.1。",
+              "U2.6 接 SDA_3V，同网端点 Q3.4。"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "距离测量",
+            "evidence": [
+              "U2.5 接 SCL_3V，同网端点 Q3.1。",
+              "U2.6 接 SDA_3V，同网端点 Q3.4。"
+            ]
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "error": "传输中断，未获完整回包",
+            "pass": false
+          }
+        ],
+        "verified": true,
+        "source": "本机",
+        "assisted": true
+      },
+      {
+        "id": "T37",
+        "ref": "IC2",
+        "role": "主控",
+        "model": "MEGA8-MI",
+        "before": true,
+        "decision": {
+          "status": "agree",
+          "title": "主控微控制器",
+          "members": [
+            "deepseek-ai/DeepSeek-V4-Pro",
+            "zai-org/GLM-5.3"
+          ],
+          "message": "2 款模型均判断为主控微控制器，各自至少两条引脚接线核对通过。本机仅核实接线。实际工作状态仍需确认。"
+        },
+        "individual": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "主控微控制器",
+            "evidence": [
+              "IC2.30 接 D0/RX，同网端点 JP1.3。",
+              "IC2.31 接 D1/TX，同网端点 IC1.20。"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "主控微控制器",
+            "evidence": [
+              "IC2.27 接 A4/SDA，同网端点 JP3.12。",
+              "IC2.28 接 A5/SCL，同网端点 JP3.11。"
+            ]
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "error": "传输中断，未获完整回包",
+            "pass": false
+          }
+        ],
+        "verified": true,
+        "source": "本机",
+        "assisted": true
+      },
+      {
+        "id": "T38",
+        "ref": "IC1",
+        "role": "电阻触屏",
+        "model": "TSC2007",
+        "before": false,
+        "decision": {
+          "status": "insufficient",
+          "members": [],
+          "message": "缺少两份能核对用途和两条引脚接线的独立回答。保留本机讲解。"
+        },
+        "individual": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "error": "类别不明确或两段说明不一致",
+            "pass": false
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "error": "类别不明确或两段说明不一致",
+            "pass": false
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "error": "传输中断，未获完整回包",
+            "pass": false
+          }
+        ],
+        "verified": false,
+        "source": "本机",
+        "assisted": false
+      },
+      {
+        "id": "T39",
+        "ref": "U1",
+        "role": "电平转换",
+        "model": "74HC4050D",
+        "before": true,
+        "decision": {
+          "status": "agree",
+          "title": "电平转换",
+          "members": [
+            "deepseek-ai/DeepSeek-V4-Pro",
+            "zai-org/GLM-5.3"
+          ],
+          "message": "2 款模型均判断为电平转换，各自至少两条引脚接线核对通过。与本机类别一致。实际工作状态仍需确认。"
+        },
+        "individual": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "电平转换",
+            "evidence": [
+              "U1.2 接 TFTCS_3V，同网端点 TFT1.6。",
+              "U1.3 接 TFTCS，同网端点 JP1.7。"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "电平转换",
+            "evidence": [
+              "U1.3 接 TFTCS，同网端点 JP1.7。",
+              "U1.2 接 TFTCS_3V，同网端点 TFT1.6。"
+            ]
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "error": "传输中断，未获完整回包",
+            "pass": false
+          }
+        ],
+        "verified": true,
+        "source": "本机",
+        "assisted": true
+      },
+      {
+        "id": "T40",
+        "ref": "IC2",
+        "role": "陀螺仪",
+        "model": "GYRO_L3GD20H",
+        "before": true,
+        "decision": {
+          "status": "agree",
+          "title": "角速度检测",
+          "members": [
+            "deepseek-ai/DeepSeek-V4-Pro",
+            "zai-org/GLM-5.3"
+          ],
+          "message": "2 款模型均判断为角速度检测，各自至少两条引脚接线核对通过。与本机类别一致。实际工作状态仍需确认。"
+        },
+        "individual": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "角速度检测",
+            "evidence": [
+              "IC2.2 接 SCL/SPC_3.3V，同网端点 Q1.2。",
+              "IC2.3 接 SDA/SDI/SDO_3.3V，同网端点 Q2.2。"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "角速度检测",
+            "evidence": [
+              "IC2.2 接 SCL/SPC_3.3V，同网端点 Q1.2。",
+              "IC2.3 接 SDA/SDI/SDO_3.3V，同网端点 Q2.2。"
+            ]
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "error": "传输中断，未获完整回包",
+            "pass": false
+          }
+        ],
+        "verified": true,
+        "source": "本机",
+        "assisted": true
+      },
+      {
+        "id": "T41",
+        "ref": "IC1",
+        "role": "端口扩展",
+        "model": "MCP23017",
+        "before": true,
+        "decision": {
+          "status": "agree",
+          "title": "输入输出扩展",
+          "members": [
+            "deepseek-ai/DeepSeek-V4-Pro",
+            "zai-org/GLM-5.3"
+          ],
+          "message": "2 款模型均判断为输入输出扩展，各自至少两条引脚接线核对通过。与本机类别一致。实际工作状态仍需确认。"
+        },
+        "individual": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "输入输出扩展",
+            "evidence": [
+              "IC1.8 接 SCL，同网端点 CONN3.4。",
+              "IC1.9 接 SDA，同网端点 CONN3.3。"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "输入输出扩展",
+            "evidence": [
+              "IC1.8 接 SCL，同网端点 CONN3.4。",
+              "IC1.9 接 SDA，同网端点 CONN3.3。"
+            ]
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "error": "传输中断，未获完整回包",
+            "pass": false
+          }
+        ],
+        "verified": true,
+        "source": "本机",
+        "assisted": true
+      },
+      {
+        "id": "T42",
+        "ref": "U2",
+        "role": "电阻触屏",
+        "model": "STMPE610",
+        "before": false,
+        "decision": {
+          "status": "insufficient",
+          "members": [],
+          "message": "缺少两份能核对用途和两条引脚接线的独立回答。保留本机讲解。"
+        },
+        "individual": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "error": "类别不明确或两段说明不一致",
+            "pass": false
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "error": "类别不明确或两段说明不一致",
+            "pass": false
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "error": "传输中断，未获完整回包",
+            "pass": false
+          }
+        ],
+        "verified": false,
+        "source": "本机",
+        "assisted": false
+      },
+      {
+        "id": "T43",
+        "ref": "IC1",
+        "role": "单总线桥接",
+        "model": "DS248X",
+        "before": false,
+        "decision": {
+          "status": "agree",
+          "title": "传感器接口",
+          "members": [
+            "deepseek-ai/DeepSeek-V4-Pro",
+            "zai-org/GLM-5.3"
+          ],
+          "message": "2 款模型均判断为传感器接口，各自至少两条引脚接线核对通过。本机仅核实接线。实际工作状态仍需确认。"
+        },
+        "individual": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "传感器接口",
+            "evidence": [
+              "IC1.5 接 1WIRE，同网端点 JP1.5。",
+              "IC1.2 接 SDA，同网端点 CONN3.3。"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "传感器接口",
+            "evidence": [
+              "IC1.2 接 SDA，同网端点 CONN3.3。",
+              "IC1.5 接 1WIRE，同网端点 JP1.5。"
+            ]
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "error": "传输中断，未获完整回包",
+            "pass": false
+          }
+        ],
+        "verified": true,
+        "source": "本机",
+        "assisted": false
+      },
+      {
+        "id": "T44",
+        "ref": "U1",
+        "role": "电气隔离",
+        "model": "ADUM4160",
+        "before": false,
+        "decision": {
+          "status": "agree",
+          "title": "电气隔离",
+          "members": [
+            "deepseek-ai/DeepSeek-V4-Pro",
+            "zai-org/GLM-5.3"
+          ],
+          "message": "2 款模型均判断为电气隔离，各自至少两条引脚接线核对通过。本机仅核实接线。实际工作状态仍需确认。"
+        },
+        "individual": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "电气隔离",
+            "evidence": [
+              "U1.7 接 N$2，同网端点 R2.2。",
+              "U1.10 接 N$5，同网端点 R4.1。"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "电气隔离",
+            "evidence": [
+              "U1.7 接 N$2，同网端点 R2.2。",
+              "U1.10 接 N$5，同网端点 R4.1。"
+            ]
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "error": "传输中断，未获完整回包",
+            "pass": false
+          }
+        ],
+        "verified": true,
+        "source": "deepseek-ai/DeepSeek-V4-Pro",
+        "assisted": true
+      },
+      {
+        "id": "T45",
+        "ref": "IC1",
+        "role": "移位寄存器",
+        "model": "74*595",
+        "before": true,
+        "decision": {
+          "status": "agree",
+          "title": "移位寄存器",
+          "members": [
+            "deepseek-ai/DeepSeek-V4-Pro",
+            "zai-org/GLM-5.3"
+          ],
+          "message": "2 款模型均判断为移位寄存器，各自至少两条引脚接线核对通过。与本机类别一致。实际工作状态仍需确认。"
+        },
+        "individual": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "移位寄存器",
+            "evidence": [
+              "IC1.14 接 DAT，同网端点 JP1.1。",
+              "IC1.9 接 QH*，同网端点 IC2.14。"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "移位寄存器",
+            "evidence": [
+              "IC1.14 接 DAT，同网端点 JP1.1。",
+              "IC1.11 接 CLK，同网端点 IC2.11。"
+            ]
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "error": "传输中断，未获完整回包",
+            "pass": false
+          }
+        ],
+        "verified": true,
+        "source": "本机",
+        "assisted": true
+      },
+      {
+        "id": "T46",
+        "ref": "IC1",
+        "role": "RS232收发",
+        "model": "MAX3243*",
+        "before": false,
+        "decision": {
+          "status": "agree",
+          "title": "电平转换",
+          "members": [
+            "deepseek-ai/DeepSeek-V4-Pro",
+            "zai-org/GLM-5.3"
+          ],
+          "message": "2 款模型均判断为电平转换，各自至少两条引脚接线核对通过。本机仅核实接线。实际工作状态仍需确认。"
+        },
+        "individual": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "电平转换",
+            "evidence": [
+              "IC1.13 接 TXD，同网端点 JP2.5。",
+              "IC1.10 接 RS_TXD，同网端点 X2.3。"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "电平转换",
+            "evidence": [
+              "IC1.7 接 RS_RXD，同网端点 X2.2。",
+              "IC1.16 接 RXD，同网端点 JP2.4。"
+            ]
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "error": "传输中断，未获完整回包",
+            "pass": false
+          }
+        ],
+        "verified": true,
+        "source": "deepseek-ai/DeepSeek-V4-Pro",
+        "assisted": true
+      },
+      {
+        "id": "T47",
+        "ref": "U3",
+        "role": "主控",
+        "model": "ESP32-S3-WROOM",
+        "before": true,
+        "decision": {
+          "status": "agree",
+          "title": "主控微控制器",
+          "members": [
+            "deepseek-ai/DeepSeek-V4-Pro",
+            "zai-org/GLM-5.3"
+          ],
+          "message": "2 款模型均判断为主控微控制器，各自至少两条引脚接线核对通过。与本机类别一致。实际工作状态仍需确认。"
+        },
+        "individual": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "主控微控制器",
+            "evidence": [
+              "U3.4 接 NEOPIX，同网端点 LED1.1。",
+              "U3.5 接 LIGHT，同网端点 R2.1。"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "主控微控制器",
+            "evidence": [
+              "U3.9 接 SDA，同网端点 CONN1.3。",
+              "U3.10 接 SCL，同网端点 CONN1.4。"
+            ]
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "error": "传输中断，未获完整回包",
+            "pass": false
+          }
+        ],
+        "verified": true,
+        "source": "本机",
+        "assisted": true
+      },
+      {
+        "id": "T48",
+        "ref": "U2",
+        "role": "实时时钟",
+        "model": "RV-1805",
+        "before": true,
+        "decision": {
+          "status": "agree",
+          "title": "实时时钟",
+          "members": [
+            "deepseek-ai/DeepSeek-V4-Pro",
+            "zai-org/GLM-5.3"
+          ],
+          "message": "2 款模型均判断为实时时钟，各自至少两条引脚接线核对通过。与本机类别一致。实际工作状态仍需确认。"
+        },
+        "individual": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "实时时钟",
+            "evidence": [
+              "U2.4 接 SCL，同网端点 J1.4。",
+              "U2.5 接 SDA，同网端点 J1.3。"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "实时时钟",
+            "evidence": [
+              "U2.4 接 SCL，同网端点 J1.4。",
+              "U2.5 接 SDA，同网端点 J1.3。"
+            ]
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "error": "传输中断，未获完整回包",
+            "pass": false
+          }
+        ],
+        "verified": true,
+        "source": "本机",
+        "assisted": true
+      },
+      {
+        "id": "T49",
+        "ref": "IC1",
+        "role": "红外测温",
+        "model": "MLX90640",
+        "before": true,
+        "decision": {
+          "status": "agree",
+          "title": "红外温度测量",
+          "members": [
+            "deepseek-ai/DeepSeek-V4-Pro",
+            "zai-org/GLM-5.3"
+          ],
+          "message": "2 款模型均判断为红外温度测量，各自至少两条引脚接线核对通过。与本机类别一致。实际工作状态仍需确认。"
+        },
+        "individual": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "红外温度测量",
+            "evidence": [
+              "IC1.SCL 接 SCL_3V，同网端点 Q2.1。",
+              "IC1.SDA 接 SDA_3V，同网端点 Q2.4。"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "红外温度测量",
+            "evidence": [
+              "IC1.SCL 接 SCL_3V，同网端点 Q2.1。",
+              "IC1.SDA 接 SDA_3V，同网端点 Q2.4。"
+            ]
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "error": "传输中断，未获完整回包",
+            "pass": false
+          }
+        ],
+        "verified": true,
+        "source": "本机",
+        "assisted": true
+      },
+      {
+        "id": "T50",
+        "ref": "IC1",
+        "role": "端口扩展",
+        "model": "MCP23017",
+        "before": true,
+        "decision": {
+          "status": "agree",
+          "title": "输入输出扩展",
+          "members": [
+            "deepseek-ai/DeepSeek-V4-Pro",
+            "zai-org/GLM-5.3"
+          ],
+          "message": "2 款模型均判断为输入输出扩展，各自至少两条引脚接线核对通过。与本机类别一致。实际工作状态仍需确认。"
+        },
+        "individual": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "输入输出扩展",
+            "evidence": [
+              "IC1.8 接 SCL，同网端点 CONN1.2。",
+              "IC1.9 接 SDA，同网端点 CONN1.1。"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "输入输出扩展",
+            "evidence": [
+              "IC1.8 接 SCL，同网端点 CONN1.2。",
+              "IC1.9 接 SDA，同网端点 CONN1.1。"
+            ]
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "error": "传输中断，未获完整回包",
+            "pass": false
+          }
+        ],
+        "verified": true,
+        "source": "本机",
+        "assisted": true
+      }
+    ]
+  },
+  "recovered": {
+    "summary": {
+      "total": 50,
+      "local": 34,
+      "agree": 42,
+      "insufficient": 7,
+      "disagree": 1,
+      "conflict": 0,
+      "verified": 40,
+      "assisted": 39,
+      "replaced": 7,
+      "rescued": 5,
+      "lost": 0
+    },
+    "perModel": [
+      {
+        "model": "deepseek-ai/DeepSeek-V4-Pro",
+        "received": 5,
+        "answered": 50,
+        "passed": 42,
+        "valid": 44,
+        "thinking": 5,
+        "tokens": 78929
+      },
+      {
+        "model": "zai-org/GLM-5.3",
+        "received": 5,
+        "answered": 50,
+        "passed": 42,
+        "valid": 44,
+        "thinking": 5,
+        "tokens": 162608
+      },
+      {
+        "model": "Qwen/Qwen3.8-27B",
+        "received": 2,
+        "answered": 20,
+        "passed": 12,
+        "valid": 16,
+        "thinking": 2,
+        "tokens": 48075
+      }
+    ],
+    "rows": [
+      {
+        "id": "T01",
+        "ref": "U1",
+        "role": "音频编解码",
+        "model": "VS1053B",
+        "before": true,
+        "decision": {
+          "status": "insufficient",
+          "members": [],
+          "message": "缺少两份能核对用途和两条引脚接线的独立回答。保留本机讲解。"
+        },
+        "individual": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "音频编解码",
+            "evidence": [
+              "U1.23 接 CS_3V，同网端点 U3.10。",
+              "U1.29 接 MOSI_3V，同网端点 CN1.3。"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "error": "脚号与本机网络不匹配",
+            "pass": false
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "error": "脚号与本机网络不匹配",
+            "pass": false
+          }
+        ],
+        "verified": false,
+        "source": "本机",
+        "assisted": true
+      },
+      {
+        "id": "T02",
+        "ref": "IC3",
+        "role": "主控",
+        "model": "ATSAMD21E",
+        "before": true,
+        "decision": {
+          "status": "agree",
+          "title": "主控微控制器",
+          "members": [
+            "deepseek-ai/DeepSeek-V4-Pro",
+            "zai-org/GLM-5.3",
+            "Qwen/Qwen3.8-27B"
+          ],
+          "message": "3 款模型均判断为主控微控制器，各自至少两条引脚接线核对通过。与本机类别一致。实际工作状态仍需确认。"
+        },
+        "individual": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "主控微控制器",
+            "evidence": [
+              "IC3.31 接 SWCLK，同网端点 SWC.TP。",
+              "IC3.32 接 SWDIO，同网端点 SWD.TP。"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "主控微控制器",
+            "evidence": [
+              "IC3.24 接 D+，同网端点 CN1.D+。",
+              "IC3.23 接 D-，同网端点 CN1.D-。"
+            ]
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "主控微控制器",
+            "evidence": [
+              "IC3.23 接 D-，同网端点 CN1.D-。",
+              "IC3.24 接 D+，同网端点 CN1.D+。"
+            ]
+          }
+        ],
+        "verified": true,
+        "source": "本机",
+        "assisted": true
+      },
+      {
+        "id": "T03",
+        "ref": "U1",
+        "role": "运动检测",
+        "model": "LSM6DS3",
+        "before": true,
+        "decision": {
+          "status": "agree",
+          "title": "加速度与运动检测",
+          "members": [
+            "deepseek-ai/DeepSeek-V4-Pro",
+            "zai-org/GLM-5.3",
+            "Qwen/Qwen3.8-27B"
+          ],
+          "message": "3 款模型均判断为加速度与运动检测，各自至少两条引脚接线核对通过。与本机类别一致。实际工作状态仍需确认。"
+        },
+        "individual": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "加速度与运动检测",
+            "evidence": [
+              "U1.13 接 SCL_3V，同网端点 Q2.1。",
+              "U1.14 接 SDA_3V，同网端点 Q2.4。"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "加速度与运动检测",
+            "evidence": [
+              "U1.13 接 SCL_3V，同网端点 Q2.1。",
+              "U1.14 接 SDA_3V，同网端点 Q2.4。"
+            ]
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "加速度与运动检测",
+            "evidence": [
+              "U1.14 接 SDA_3V，同网端点 Q2.4。",
+              "U1.4 接 INT1，同网端点 JP1.8。"
+            ]
+          }
+        ],
+        "verified": true,
+        "source": "本机",
+        "assisted": true
+      },
+      {
+        "id": "T04",
+        "ref": "IC2",
+        "role": "主控",
+        "model": "CH32V203G6U6",
+        "before": true,
+        "decision": {
+          "status": "agree",
+          "title": "主控微控制器",
+          "members": [
+            "deepseek-ai/DeepSeek-V4-Pro",
+            "zai-org/GLM-5.3"
+          ],
+          "message": "2 款模型均判断为主控微控制器，各自至少两条引脚接线核对通过。与本机类别一致。实际工作状态仍需确认。"
+        },
+        "individual": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "主控微控制器",
+            "evidence": [
+              "IC2.21 接 SWD，同网端点 SWDIO.TP。",
+              "IC2.22 接 SWC，同网端点 SWCLK.TP。"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "主控微控制器",
+            "evidence": [
+              "IC2.19 接 D-，同网端点 X6.A7。",
+              "IC2.20 接 D+，同网端点 X6.A6。"
+            ]
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "error": "脚号与本机网络不匹配",
+            "pass": false
+          }
+        ],
+        "verified": true,
+        "source": "本机",
+        "assisted": true
+      },
+      {
+        "id": "T05",
+        "ref": "U$33",
+        "role": "显示",
+        "model": "2.23_INCH_OLED",
+        "before": true,
+        "decision": {
+          "status": "agree",
+          "title": "屏幕显示",
+          "members": [
+            "deepseek-ai/DeepSeek-V4-Pro",
+            "zai-org/GLM-5.3",
+            "Qwen/Qwen3.8-27B"
+          ],
+          "message": "3 款模型均判断为屏幕显示，各自至少两条引脚接线核对通过。与本机类别一致。实际工作状态仍需确认。"
+        },
+        "individual": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "屏幕显示",
+            "evidence": [
+              "U$33.13 接 SCL，同网端点 CONN1.4。",
+              "U$33.14 接 SDA，同网端点 CONN1.3。"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "屏幕显示",
+            "evidence": [
+              "U$33.13 接 SCL，同网端点 CONN1.4。",
+              "U$33.14 接 SDA，同网端点 CONN1.3。"
+            ]
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "屏幕显示",
+            "evidence": [
+              "U$33.14 接 SDA，同网端点 CONN1.3。",
+              "U$33.13 接 SCL，同网端点 CONN1.4。"
+            ]
+          }
+        ],
+        "verified": true,
+        "source": "本机",
+        "assisted": true
+      },
+      {
+        "id": "T06",
+        "ref": "U1",
+        "role": "紫外与环境光",
+        "model": "SI114X",
+        "before": false,
+        "decision": {
+          "status": "disagree",
+          "members": [],
+          "message": "模型对用途的判断不同（光照检测、接近与手势检测）。保留本机讲解。"
+        },
+        "individual": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "error": "存在否定或不确定判断",
+            "pass": false
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "光照检测",
+            "evidence": [
+              "U1.1 接 SDA，同网端点 R2.1。",
+              "U1.2 接 SCL，同网端点 R3.1。"
+            ]
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "pass": false,
+            "keyword": false,
+            "grounded": 2,
+            "capability": "接近与手势检测",
+            "evidence": [
+              "U1.1 接 SDA，同网端点 R2.1。",
+              "U1.2 接 SCL，同网端点 R3.1。"
+            ]
+          }
+        ],
+        "verified": false,
+        "source": "本机",
+        "assisted": false
+      },
+      {
+        "id": "T07",
+        "ref": "IC1",
+        "role": "USB转串口",
+        "model": "CH343P",
+        "before": true,
+        "decision": {
+          "status": "agree",
+          "title": "USB 转串口桥接",
+          "members": [
+            "deepseek-ai/DeepSeek-V4-Pro",
+            "zai-org/GLM-5.3",
+            "Qwen/Qwen3.8-27B"
+          ],
+          "message": "3 款模型均判断为USB 转串口桥接，各自至少两条引脚接线核对通过。与本机类别一致。实际工作状态仍需确认。"
+        },
+        "individual": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "USB 转串口桥接",
+            "evidence": [
+              "IC1.4 接 RXD0，同网端点 TP1.P$1。",
+              "IC1.5 接 TXD0，同网端点 TP2.P$1。"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "USB 转串口桥接",
+            "evidence": [
+              "IC1.4 接 RXD0，同网端点 TP1.P$1。",
+              "IC1.7 接 D+，同网端点 X5.A6。"
+            ]
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "USB 转串口桥接",
+            "evidence": [
+              "IC1.7 接 D+，同网端点 X5.A6。",
+              "IC1.8 接 D-，同网端点 X5.A7。"
+            ]
+          }
+        ],
+        "verified": true,
+        "source": "本机",
+        "assisted": true
+      },
+      {
+        "id": "T08",
+        "ref": "U1",
+        "role": "LED驱动",
+        "model": "IS31FL3731",
+        "before": true,
+        "decision": {
+          "status": "agree",
+          "title": "LED 亮度驱动",
+          "members": [
+            "deepseek-ai/DeepSeek-V4-Pro",
+            "zai-org/GLM-5.3",
+            "Qwen/Qwen3.8-27B"
+          ],
+          "message": "3 款模型均判断为LED 亮度驱动，各自至少两条引脚接线核对通过。与本机类别一致。实际工作状态仍需确认。"
+        },
+        "individual": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "LED 亮度驱动",
+            "evidence": [
+              "U1.19 接 SDA，同网端点 RPI1.3。",
+              "U1.20 接 SCL，同网端点 RPI1.5。"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "LED 亮度驱动",
+            "evidence": [
+              "U1.19 接 SDA，同网端点 RPI1.3。",
+              "U1.21 接 CA1，同网端点 C2-1.A。"
+            ]
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "LED 亮度驱动",
+            "evidence": [
+              "U1.19 接 SDA，同网端点 RPI1.3。",
+              "U1.20 接 SCL，同网端点 RPI1.5。"
+            ]
+          }
+        ],
+        "verified": true,
+        "source": "本机",
+        "assisted": true
+      },
+      {
+        "id": "T09",
+        "ref": "U$5",
+        "role": "扩展板接口",
+        "model": "ARDUINO_R3_ICSP",
+        "before": true,
+        "decision": {
+          "status": "agree",
+          "title": "扩展板接口",
+          "members": [
+            "deepseek-ai/DeepSeek-V4-Pro",
+            "zai-org/GLM-5.3"
+          ],
+          "message": "2 款模型均判断为扩展板接口，各自至少两条引脚接线核对通过。与本机类别一致。实际工作状态仍需确认。"
+        },
+        "individual": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "扩展板接口",
+            "evidence": [
+              "U$5.SCL 接 N$23，同网端点 U$6.1。",
+              "U$5.SDA 接 N$24，同网端点 U$6.2。"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "扩展板接口",
+            "evidence": [
+              "U$5.SCL 接 N$23，同网端点 U$6.1。",
+              "U$5.D13 接 N$27，同网端点 U$6.5。"
+            ]
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "pass": false,
+            "keyword": false,
+            "grounded": 2,
+            "capability": "接口转接与引脚引出",
+            "evidence": [
+              "U$5.D0 接 D0，同网端点 JP3.8。",
+              "U$5.D1 接 D1，同网端点 JP3.7。"
+            ]
+          }
+        ],
+        "verified": true,
+        "source": "本机",
+        "assisted": true
+      },
+      {
+        "id": "T10",
+        "ref": "IC1",
+        "role": "主控",
+        "model": "RP2040",
+        "before": true,
+        "decision": {
+          "status": "agree",
+          "title": "主控微控制器",
+          "members": [
+            "deepseek-ai/DeepSeek-V4-Pro",
+            "zai-org/GLM-5.3",
+            "Qwen/Qwen3.8-27B"
+          ],
+          "message": "3 款模型均判断为主控微控制器，各自至少两条引脚接线核对通过。与本机类别一致。实际工作状态仍需确认。"
+        },
+        "individual": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "主控微控制器",
+            "evidence": [
+              "IC1.24 接 SWCLK，同网端点 TP2.P$1。",
+              "IC1.25 接 SWDIO，同网端点 TP1.P$1。"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "主控微控制器",
+            "evidence": [
+              "IC1.46 接 D-，同网端点 R9.2。",
+              "IC1.47 接 D+，同网端点 R10.2。"
+            ]
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "主控微控制器",
+            "evidence": [
+              "IC1.46 接 D-，同网端点 R9.2。",
+              "IC1.47 接 D+，同网端点 R10.2。"
+            ]
+          }
+        ],
+        "verified": true,
+        "source": "本机",
+        "assisted": true
+      },
+      {
+        "id": "T11",
+        "ref": "IC1",
+        "role": "电阻触屏",
+        "model": "AR1100",
+        "before": false,
+        "decision": {
+          "status": "insufficient",
+          "members": [],
+          "message": "缺少两份能核对用途和两条引脚接线的独立回答。保留本机讲解。"
+        },
+        "individual": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "传感器接口",
+            "evidence": [
+              "IC1.7 接 X+，同网端点 FB1.1。",
+              "IC1.15 接 Y+，同网端点 FB2.1。"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "error": "类别不明确或两段说明不一致",
+            "pass": false
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "error": "传输中断，未获完整回包",
+            "pass": false
+          }
+        ],
+        "verified": false,
+        "source": "本机",
+        "assisted": false
+      },
+      {
+        "id": "T12",
+        "ref": "U1",
+        "role": "低功耗蓝牙",
+        "model": "NRF51822_MODULE_MDBT40",
+        "before": true,
+        "decision": {
+          "status": "agree",
+          "title": "低功耗蓝牙通信",
+          "members": [
+            "deepseek-ai/DeepSeek-V4-Pro",
+            "zai-org/GLM-5.3"
+          ],
+          "message": "2 款模型均判断为低功耗蓝牙通信，各自至少两条引脚接线核对通过。与本机类别一致。实际工作状态仍需确认。"
+        },
+        "individual": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "低功耗蓝牙通信",
+            "evidence": [
+              "U1.7 接 BLE_CS_3V，同网端点 D3.A。",
+              "U1.8 接 BLE_IRQ，同网端点 IRQ_JMP.2。"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "低功耗蓝牙通信",
+            "evidence": [
+              "U1.35 接 SWDIO/RST，同网端点 JP8.2。",
+              "U1.36 接 SWCLK，同网端点 JP8.3。"
+            ]
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "error": "传输中断，未获完整回包",
+            "pass": false
+          }
+        ],
+        "verified": true,
+        "source": "本机",
+        "assisted": true
+      },
+      {
+        "id": "T13",
+        "ref": "U1",
+        "role": "陀螺仪",
+        "model": "ITG-3200",
+        "before": false,
+        "decision": {
+          "status": "agree",
+          "title": "角速度检测",
+          "members": [
+            "deepseek-ai/DeepSeek-V4-Pro",
+            "zai-org/GLM-5.3"
+          ],
+          "message": "2 款模型均判断为角速度检测，各自至少两条引脚接线核对通过。本机仅核实接线。实际工作状态仍需确认。"
+        },
+        "individual": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "角速度检测",
+            "evidence": [
+              "U1.23 接 SCL，同网端点 JP2.7。",
+              "U1.24 接 SDA，同网端点 JP2.6。"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "角速度检测",
+            "evidence": [
+              "U1.23 接 SCL，同网端点 JP2.7。",
+              "U1.24 接 SDA，同网端点 JP2.6。"
+            ]
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "error": "传输中断，未获完整回包",
+            "pass": false
+          }
+        ],
+        "verified": true,
+        "source": "本机",
+        "assisted": false
+      },
+      {
+        "id": "T14",
+        "ref": "U1",
+        "role": "稳压",
+        "model": "VREG_TPS63060/1",
+        "before": true,
+        "decision": {
+          "status": "agree",
+          "title": "稳压与电源转换",
+          "members": [
+            "deepseek-ai/DeepSeek-V4-Pro",
+            "zai-org/GLM-5.3"
+          ],
+          "message": "2 款模型均判断为稳压与电源转换，各自至少两条引脚接线核对通过。与本机类别一致。实际工作状态仍需确认。"
+        },
+        "individual": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "稳压与电源转换",
+            "evidence": [
+              "U1.3 接 ENABLE，同网端点 JP1.2。",
+              "U1.5 接 PG，同网端点 JP1.5。"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "稳压与电源转换",
+            "evidence": [
+              "U1.3 接 ENABLE，同网端点 JP1.2。",
+              "U1.8 接 N$5，同网端点 C4.1。"
+            ]
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "error": "传输中断，未获完整回包",
+            "pass": false
+          }
+        ],
+        "verified": true,
+        "source": "本机",
+        "assisted": true
+      },
+      {
+        "id": "T15",
+        "ref": "IC1",
+        "role": "主控",
+        "model": "ATMEGA32U4",
+        "before": true,
+        "decision": {
+          "status": "agree",
+          "title": "主控微控制器",
+          "members": [
+            "deepseek-ai/DeepSeek-V4-Pro",
+            "zai-org/GLM-5.3"
+          ],
+          "message": "2 款模型均判断为主控微控制器，各自至少两条引脚接线核对通过。与本机类别一致。实际工作状态仍需确认。"
+        },
+        "individual": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "主控微控制器",
+            "evidence": [
+              "IC1.3 接 D-，同网端点 R4.2。",
+              "IC1.4 接 D+，同网端点 R5.2。"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "主控微控制器",
+            "evidence": [
+              "IC1.3 接 D-，同网端点 R4.2。",
+              "IC1.4 接 D+，同网端点 R5.2。"
+            ]
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "error": "传输中断，未获完整回包",
+            "pass": false
+          }
+        ],
+        "verified": true,
+        "source": "本机",
+        "assisted": true
+      },
+      {
+        "id": "T16",
+        "ref": "U1",
+        "role": "无线收发",
+        "model": "USI_WM-N-BM-09",
+        "before": false,
+        "decision": {
+          "status": "agree",
+          "title": "无线射频通信",
+          "members": [
+            "deepseek-ai/DeepSeek-V4-Pro",
+            "zai-org/GLM-5.3"
+          ],
+          "message": "2 款模型均判断为无线射频通信，各自至少两条引脚接线核对通过。与本机类别一致。实际工作状态仍需确认。"
+        },
+        "individual": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "无线射频通信",
+            "evidence": [
+              "U1.15 接 ANT，同网端点 X2.FEED。",
+              "U1.39 接 A9/TXD，同网端点 JP1.2。"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "无线射频通信",
+            "evidence": [
+              "U1.15 接 ANT，同网端点 X2.FEED。",
+              "U1.39 接 A9/TXD，同网端点 JP1.2。"
+            ]
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "error": "传输中断，未获完整回包",
+            "pass": false
+          }
+        ],
+        "verified": true,
+        "source": "本机",
+        "assisted": false
+      },
+      {
+        "id": "T17",
+        "ref": "U1",
+        "role": "蜂窝通信",
+        "model": "GSM_SIM800L",
+        "before": true,
+        "decision": {
+          "status": "agree",
+          "title": "蜂窝移动通信",
+          "members": [
+            "deepseek-ai/DeepSeek-V4-Pro",
+            "zai-org/GLM-5.3"
+          ],
+          "message": "2 款模型均判断为蜂窝移动通信，各自至少两条引脚接线核对通过。与本机类别一致。实际工作状态仍需确认。"
+        },
+        "individual": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "蜂窝移动通信",
+            "evidence": [
+              "U1.40 接 GSM_ANT，同网端点 X1.P。",
+              "U1.32 接 UART_TXD，同网端点 IC1.9。"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "蜂窝移动通信",
+            "evidence": [
+              "U1.40 接 GSM_ANT，同网端点 X1.P。",
+              "U1.32 接 UART_TXD，同网端点 IC1.9。"
+            ]
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "error": "传输中断，未获完整回包",
+            "pass": false
+          }
+        ],
+        "verified": true,
+        "source": "本机",
+        "assisted": true
+      },
+      {
+        "id": "T18",
+        "ref": "IC2",
+        "role": "稳压",
+        "model": "TPS6282X",
+        "before": true,
+        "decision": {
+          "status": "agree",
+          "title": "稳压与电源转换",
+          "members": [
+            "deepseek-ai/DeepSeek-V4-Pro",
+            "zai-org/GLM-5.3"
+          ],
+          "message": "2 款模型均判断为稳压与电源转换，各自至少两条引脚接线核对通过。与本机类别一致。实际工作状态仍需确认。"
+        },
+        "individual": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "稳压与电源转换",
+            "evidence": [
+              "IC2.P$1 接 EN，同网端点 JP1.1。",
+              "IC2.P$2 接 N$2，同网端点 D1.A。"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "稳压与电源转换",
+            "evidence": [
+              "IC2.P$1 接 EN，同网端点 JP1.1。",
+              "IC2.P$3 接 FB，同网端点 C4.2。"
+            ]
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "error": "传输中断，未获完整回包",
+            "pass": false
+          }
+        ],
+        "verified": true,
+        "source": "本机",
+        "assisted": true
+      },
+      {
+        "id": "T19",
+        "ref": "U1",
+        "role": "红外测温",
+        "model": "MLX90540_MLX90640",
+        "before": true,
+        "decision": {
+          "status": "agree",
+          "title": "红外温度测量",
+          "members": [
+            "deepseek-ai/DeepSeek-V4-Pro",
+            "zai-org/GLM-5.3"
+          ],
+          "message": "2 款模型均判断为红外温度测量，各自至少两条引脚接线核对通过。与本机类别一致。实际工作状态仍需确认。"
+        },
+        "individual": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "红外温度测量",
+            "evidence": [
+              "U1.SCL 接 SCL，同网端点 J2.4。",
+              "U1.SDA 接 SDA，同网端点 J2.3。"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "红外温度测量",
+            "evidence": [
+              "U1.SCL 接 SCL，同网端点 J2.4。",
+              "U1.SDA 接 SDA，同网端点 J2.3。"
+            ]
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "error": "传输中断，未获完整回包",
+            "pass": false
+          }
+        ],
+        "verified": true,
+        "source": "本机",
+        "assisted": true
+      },
+      {
+        "id": "T20",
+        "ref": "U$1",
+        "role": "麦克风放大",
+        "model": "MAX9814",
+        "before": true,
+        "decision": {
+          "status": "agree",
+          "title": "麦克风与拾音",
+          "members": [
+            "deepseek-ai/DeepSeek-V4-Pro",
+            "zai-org/GLM-5.3"
+          ],
+          "message": "2 款模型均判断为麦克风与拾音，各自至少两条引脚接线核对通过。与本机类别一致。实际工作状态仍需确认。"
+        },
+        "individual": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "麦克风与拾音",
+            "evidence": [
+              "U$1.P$6 接 OUTPUT，同网端点 J2.4。",
+              "U$1.P$8 接 N$5，同网端点 C9.1。"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "麦克风与拾音",
+            "evidence": [
+              "U$1.P$8 接 N$5，同网端点 C9.1。",
+              "U$1.P$6 接 OUTPUT，同网端点 J2.4。"
+            ]
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "error": "传输中断，未获完整回包",
+            "pass": false
+          }
+        ],
+        "verified": true,
+        "source": "本机",
+        "assisted": true
+      },
+      {
+        "id": "T21",
+        "ref": "U3",
+        "role": "电池充电",
+        "model": "MCP73831/2",
+        "before": true,
+        "decision": {
+          "status": "agree",
+          "title": "电池充电管理",
+          "members": [
+            "deepseek-ai/DeepSeek-V4-Pro",
+            "zai-org/GLM-5.3",
+            "Qwen/Qwen3.8-27B"
+          ],
+          "message": "3 款模型均判断为电池充电管理，各自至少两条引脚接线核对通过。与本机类别一致。实际工作状态仍需确认。"
+        },
+        "individual": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "电池充电管理",
+            "evidence": [
+              "U3.1 接 N$3，同网端点 R2.2。",
+              "U3.5 接 N$4，同网端点 R1.2。"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "电池充电管理",
+            "evidence": [
+              "U3.1 接 N$3，同网端点 R2.2。",
+              "U3.3 接 VBAT，同网端点 C20.1。"
+            ]
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "电池充电管理",
+            "evidence": [
+              "U3.1 接 N$3，同网端点 R2.2。",
+              "U3.5 接 N$4，同网端点 R1.2。"
+            ]
+          }
+        ],
+        "verified": true,
+        "source": "本机",
+        "assisted": true
+      },
+      {
+        "id": "T22",
+        "ref": "U1",
+        "role": "音频功放",
+        "model": "AUDIOAMP_TPA2012D2",
+        "before": true,
+        "decision": {
+          "status": "agree",
+          "title": "音频功放",
+          "members": [
+            "deepseek-ai/DeepSeek-V4-Pro",
+            "zai-org/GLM-5.3",
+            "Qwen/Qwen3.8-27B"
+          ],
+          "message": "3 款模型均判断为音频功放，各自至少两条引脚接线核对通过。与本机类别一致。实际工作状态仍需确认。"
+        },
+        "individual": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "音频功放",
+            "evidence": [
+              "U1.2 接 OUT_L_P，同网端点 J1.2。",
+              "U1.20 接 N$1，同网端点 C6.2。"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "音频功放",
+            "evidence": [
+              "U1.2 接 OUT_L_P，同网端点 J1.2。",
+              "U1.16 接 N$4，同网端点 C7.2。"
+            ]
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "音频功放",
+            "evidence": [
+              "U1.2 接 OUT_L_P，同网端点 J1.2。",
+              "U1.20 接 N$1，同网端点 C6.2。"
+            ]
+          }
+        ],
+        "verified": true,
+        "source": "本机",
+        "assisted": true
+      },
+      {
+        "id": "T23",
+        "ref": "IC1",
+        "role": "主控",
+        "model": "RP2040",
+        "before": true,
+        "decision": {
+          "status": "agree",
+          "title": "主控微控制器",
+          "members": [
+            "deepseek-ai/DeepSeek-V4-Pro",
+            "zai-org/GLM-5.3",
+            "Qwen/Qwen3.8-27B"
+          ],
+          "message": "3 款模型均判断为主控微控制器，各自至少两条引脚接线核对通过。与本机类别一致。实际工作状态仍需确认。"
+        },
+        "individual": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "主控微控制器",
+            "evidence": [
+              "IC1.2 接 TX，同网端点 JP1.2。",
+              "IC1.3 接 RX，同网端点 JP1.3。"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "主控微控制器",
+            "evidence": [
+              "IC1.4 接 SDA，同网端点 CONN1.3。",
+              "IC1.47 接 D+，同网端点 R10.2。"
+            ]
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "主控微控制器",
+            "evidence": [
+              "IC1.2 接 TX，同网端点 JP1.2。",
+              "IC1.3 接 RX，同网端点 JP1.3。"
+            ]
+          }
+        ],
+        "verified": true,
+        "source": "本机",
+        "assisted": true
+      },
+      {
+        "id": "T24",
+        "ref": "U1",
+        "role": "能量采集",
+        "model": "LTC3588",
+        "before": false,
+        "decision": {
+          "status": "agree",
+          "title": "稳压与电源转换",
+          "members": [
+            "deepseek-ai/DeepSeek-V4-Pro",
+            "zai-org/GLM-5.3"
+          ],
+          "message": "2 款模型均判断为稳压与电源转换，各自至少两条引脚接线核对通过。本机仅核实接线。实际工作状态仍需确认。"
+        },
+        "individual": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "pass": false,
+            "keyword": false,
+            "grounded": 2,
+            "capability": "稳压与电源转换",
+            "evidence": [
+              "U1.9 接 D0，同网端点 JP2.4。",
+              "U1.8 接 D1，同网端点 JP2.3。"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "pass": false,
+            "keyword": false,
+            "grounded": 2,
+            "capability": "稳压与电源转换",
+            "evidence": [
+              "U1.1 接 PZ1，同网端点 JP4.3。",
+              "U1.6 接 VCC，同网端点 C7.A。"
+            ]
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "pass": false,
+            "keyword": false,
+            "grounded": 2,
+            "capability": "电源管理",
+            "evidence": [
+              "U1.1 接 PZ1，同网端点 JP4.3。",
+              "U1.10 接 EN，同网端点 JP2.2。"
+            ]
+          }
+        ],
+        "verified": false,
+        "source": "deepseek-ai/DeepSeek-V4-Pro",
+        "assisted": false
+      },
+      {
+        "id": "T25",
+        "ref": "IC2",
+        "role": "主控",
+        "model": "RP2040",
+        "before": true,
+        "decision": {
+          "status": "agree",
+          "title": "主控微控制器",
+          "members": [
+            "deepseek-ai/DeepSeek-V4-Pro",
+            "zai-org/GLM-5.3"
+          ],
+          "message": "2 款模型均判断为主控微控制器，各自至少两条引脚接线核对通过。与本机类别一致。实际工作状态仍需确认。"
+        },
+        "individual": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "主控微控制器",
+            "evidence": [
+              "IC2.2 接 D0，同网端点 JP2.2。",
+              "IC2.3 接 D1，同网端点 JP2.3。"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "主控微控制器",
+            "evidence": [
+              "IC2.15 接 SDA，同网端点 CONN1.3。",
+              "IC2.47 接 N$1，同网端点 R3.1。"
+            ]
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "error": "脚号与本机网络不匹配",
+            "pass": false
+          }
+        ],
+        "verified": true,
+        "source": "本机",
+        "assisted": true
+      },
+      {
+        "id": "T26",
+        "ref": "U1",
+        "role": "电气隔离",
+        "model": "ILD213T",
+        "before": false,
+        "decision": {
+          "status": "agree",
+          "title": "电气隔离",
+          "members": [
+            "deepseek-ai/DeepSeek-V4-Pro",
+            "zai-org/GLM-5.3",
+            "Qwen/Qwen3.8-27B"
+          ],
+          "message": "3 款模型均判断为电气隔离，各自至少两条引脚接线核对通过。本机仅核实接线。实际工作状态仍需确认。"
+        },
+        "individual": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "电气隔离",
+            "evidence": [
+              "U1.1 接 N$1，同网端点 R1.2。",
+              "U1.8 接 OUT1N，同网端点 Q2.1。"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "电气隔离",
+            "evidence": [
+              "U1.3 接 N$2，同网端点 R2.2。",
+              "U1.6 接 OUT2N，同网端点 Q1.1。"
+            ]
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "电气隔离",
+            "evidence": [
+              "U1.1 接 N$1，同网端点 R1.2。",
+              "U1.8 接 OUT1N，同网端点 Q2.1。"
+            ]
+          }
+        ],
+        "verified": true,
+        "source": "deepseek-ai/DeepSeek-V4-Pro",
+        "assisted": true
+      },
+      {
+        "id": "T27",
+        "ref": "U5",
+        "role": "音频功放",
+        "model": "AUDIOAMP_PAM8302A",
+        "before": true,
+        "decision": {
+          "status": "agree",
+          "title": "音频功放",
+          "members": [
+            "deepseek-ai/DeepSeek-V4-Pro",
+            "zai-org/GLM-5.3"
+          ],
+          "message": "2 款模型均判断为音频功放，各自至少两条引脚接线核对通过。与本机类别一致。实际工作状态仍需确认。"
+        },
+        "individual": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "音频功放",
+            "evidence": [
+              "U5.3 接 N$20，同网端点 R13.2。",
+              "U5.5 接 SPKR+，同网端点 U$13.1。"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "音频功放",
+            "evidence": [
+              "U5.3 接 N$20，同网端点 R13.2。",
+              "U5.5 接 SPKR+，同网端点 U$13.1。"
+            ]
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "error": "类别不明确或两段说明不一致",
+            "pass": false
+          }
+        ],
+        "verified": true,
+        "source": "本机",
+        "assisted": true
+      },
+      {
+        "id": "T28",
+        "ref": "U$1",
+        "role": "树莓派接口",
+        "model": "RASPBERRYPI_B",
+        "before": false,
+        "decision": {
+          "status": "agree",
+          "title": "主控微控制器",
+          "members": [
+            "deepseek-ai/DeepSeek-V4-Pro",
+            "zai-org/GLM-5.3",
+            "Qwen/Qwen3.8-27B"
+          ],
+          "message": "3 款模型均判断为主控微控制器，各自至少两条引脚接线核对通过。本机仅核实接线。实际工作状态仍需确认。"
+        },
+        "individual": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "pass": false,
+            "keyword": false,
+            "grounded": 2,
+            "capability": "主控微控制器",
+            "evidence": [
+              "U$1.3 接 SDA，同网端点 J1.2。",
+              "U$1.5 接 SCL，同网端点 J1.1。"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "pass": false,
+            "keyword": false,
+            "grounded": 2,
+            "capability": "主控微控制器",
+            "evidence": [
+              "U$1.3 接 SDA，同网端点 J1.2。",
+              "U$1.8 接 TXD，同网端点 J2.2。"
+            ]
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "pass": false,
+            "keyword": false,
+            "grounded": 2,
+            "capability": "主控微控制器",
+            "evidence": [
+              "U$1.3 接 SDA，同网端点 J1.2。",
+              "U$1.8 接 TXD，同网端点 J2.2。"
+            ]
+          }
+        ],
+        "verified": false,
+        "source": "deepseek-ai/DeepSeek-V4-Pro",
+        "assisted": false
+      },
+      {
+        "id": "T29",
+        "ref": "U1",
+        "role": "运动检测",
+        "model": "ACCEL_MMA845X",
+        "before": true,
+        "decision": {
+          "status": "agree",
+          "title": "加速度与运动检测",
+          "members": [
+            "deepseek-ai/DeepSeek-V4-Pro",
+            "zai-org/GLM-5.3",
+            "Qwen/Qwen3.8-27B"
+          ],
+          "message": "3 款模型均判断为加速度与运动检测，各自至少两条引脚接线核对通过。与本机类别一致。实际工作状态仍需确认。"
+        },
+        "individual": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "加速度与运动检测",
+            "evidence": [
+              "U1.4 接 SCL_3.3V，同网端点 Q1.2。",
+              "U1.6 接 SDA_3.3V，同网端点 Q2.2。"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "加速度与运动检测",
+            "evidence": [
+              "U1.4 接 SCL_3.3V，同网端点 Q1.2。",
+              "U1.6 接 SDA_3.3V，同网端点 Q2.2。"
+            ]
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "加速度与运动检测",
+            "evidence": [
+              "U1.4 接 SCL_3.3V，同网端点 Q1.2。",
+              "U1.6 接 SDA_3.3V，同网端点 Q2.2。"
+            ]
+          }
+        ],
+        "verified": true,
+        "source": "本机",
+        "assisted": true
+      },
+      {
+        "id": "T30",
+        "ref": "IC1",
+        "role": "电平转换",
+        "model": "4050",
+        "before": false,
+        "decision": {
+          "status": "agree",
+          "title": "电平转换",
+          "members": [
+            "deepseek-ai/DeepSeek-V4-Pro",
+            "zai-org/GLM-5.3",
+            "Qwen/Qwen3.8-27B"
+          ],
+          "message": "3 款模型均判断为电平转换，各自至少两条引脚接线核对通过。本机仅核实接线。实际工作状态仍需确认。"
+        },
+        "individual": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "电平转换",
+            "evidence": [
+              "IC1.2 接 SCK，同网端点 Q2.5。",
+              "IC1.3 接 SCK_5V，同网端点 U$2.3。"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "电平转换",
+            "evidence": [
+              "IC1.3 接 SCK_5V，同网端点 U$2.3。",
+              "IC1.2 接 SCK，同网端点 Q2.5。"
+            ]
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "电平转换",
+            "evidence": [
+              "IC1.3 接 SCK_5V，同网端点 U$2.3。",
+              "IC1.2 接 SCK，同网端点 Q2.5。"
+            ]
+          }
+        ],
+        "verified": true,
+        "source": "deepseek-ai/DeepSeek-V4-Pro",
+        "assisted": true
+      },
+      {
+        "id": "T31",
+        "ref": "U$63",
+        "role": "主控",
+        "model": "ATSAMD51J",
+        "before": true,
+        "decision": {
+          "status": "agree",
+          "title": "主控微控制器",
+          "members": [
+            "deepseek-ai/DeepSeek-V4-Pro",
+            "zai-org/GLM-5.3"
+          ],
+          "message": "2 款模型均判断为主控微控制器，各自至少两条引脚接线核对通过。与本机类别一致。实际工作状态仍需确认。"
+        },
+        "individual": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "主控微控制器",
+            "evidence": [
+              "U$63.1 接 TFT_MOSI，同网端点 TFT1.19。",
+              "U$63.2 接 TFT_SCK，同网端点 TFT1.18。"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "主控微控制器",
+            "evidence": [
+              "U$63.45 接 D-，同网端点 X2.D-。",
+              "U$63.46 接 D+，同网端点 X2.D+。"
+            ]
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "error": "传输中断，未获完整回包",
+            "pass": false
+          }
+        ],
+        "verified": true,
+        "source": "本机",
+        "assisted": true
+      },
+      {
+        "id": "T32",
+        "ref": "IC1",
+        "role": "电阻触屏",
+        "model": "AR1100",
+        "before": false,
+        "decision": {
+          "status": "insufficient",
+          "members": [],
+          "message": "缺少两份能核对用途和两条引脚接线的独立回答。保留本机讲解。"
+        },
+        "individual": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "error": "类别不明确或两段说明不一致",
+            "pass": false
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "error": "类别不明确或两段说明不一致",
+            "pass": false
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "error": "传输中断，未获完整回包",
+            "pass": false
+          }
+        ],
+        "verified": false,
+        "source": "本机",
+        "assisted": false
+      },
+      {
+        "id": "T33",
+        "ref": "IC2",
+        "role": "主控",
+        "model": "ATMEGA32U2",
+        "before": true,
+        "decision": {
+          "status": "insufficient",
+          "members": [],
+          "message": "缺少两份能核对用途和两条引脚接线的独立回答。保留本机讲解。"
+        },
+        "individual": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "error": "存在否定或不确定判断",
+            "pass": false
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "主控微控制器",
+            "evidence": [
+              "IC2.29 接 N$4，同网端点 R2.2。",
+              "IC2.30 接 N$3，同网端点 R1.2。"
+            ]
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "error": "传输中断，未获完整回包",
+            "pass": false
+          }
+        ],
+        "verified": false,
+        "source": "本机",
+        "assisted": true
+      },
+      {
+        "id": "T34",
+        "ref": "U1",
+        "role": "电阻触屏",
+        "model": "STMPE610",
+        "before": false,
+        "decision": {
+          "status": "insufficient",
+          "members": [],
+          "message": "缺少两份能核对用途和两条引脚接线的独立回答。保留本机讲解。"
+        },
+        "individual": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "error": "类别不明确或两段说明不一致",
+            "pass": false
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "error": "类别不明确或两段说明不一致",
+            "pass": false
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "error": "传输中断，未获完整回包",
+            "pass": false
+          }
+        ],
+        "verified": false,
+        "source": "本机",
+        "assisted": false
+      },
+      {
+        "id": "T35",
+        "ref": "IC2",
+        "role": "反相器",
+        "model": "74LVC3G14",
+        "before": false,
+        "decision": {
+          "status": "agree",
+          "title": "逻辑门",
+          "members": [
+            "deepseek-ai/DeepSeek-V4-Pro",
+            "zai-org/GLM-5.3"
+          ],
+          "message": "2 款模型均判断为逻辑门，各自至少两条引脚接线核对通过。本机仅核实接线。实际工作状态仍需确认。"
+        },
+        "individual": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "逻辑门",
+            "evidence": [
+              "IC2.1 接 N$7，同网端点 IC1.1。",
+              "IC2.7 接 N$6，同网端点 Q3.1。"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "逻辑门",
+            "evidence": [
+              "IC2.1 接 N$7，同网端点 IC1.1。",
+              "IC2.7 接 N$6，同网端点 Q3.1。"
+            ]
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "error": "传输中断，未获完整回包",
+            "pass": false
+          }
+        ],
+        "verified": true,
+        "source": "deepseek-ai/DeepSeek-V4-Pro",
+        "assisted": true
+      },
+      {
+        "id": "T36",
+        "ref": "U2",
+        "role": "测距",
+        "model": "TMF880X",
+        "before": true,
+        "decision": {
+          "status": "agree",
+          "title": "距离测量",
+          "members": [
+            "deepseek-ai/DeepSeek-V4-Pro",
+            "zai-org/GLM-5.3"
+          ],
+          "message": "2 款模型均判断为距离测量，各自至少两条引脚接线核对通过。与本机类别一致。实际工作状态仍需确认。"
+        },
+        "individual": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "距离测量",
+            "evidence": [
+              "U2.5 接 SCL_3V，同网端点 Q3.1。",
+              "U2.6 接 SDA_3V，同网端点 Q3.4。"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "距离测量",
+            "evidence": [
+              "U2.5 接 SCL_3V，同网端点 Q3.1。",
+              "U2.6 接 SDA_3V，同网端点 Q3.4。"
+            ]
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "error": "传输中断，未获完整回包",
+            "pass": false
+          }
+        ],
+        "verified": true,
+        "source": "本机",
+        "assisted": true
+      },
+      {
+        "id": "T37",
+        "ref": "IC2",
+        "role": "主控",
+        "model": "MEGA8-MI",
+        "before": true,
+        "decision": {
+          "status": "agree",
+          "title": "主控微控制器",
+          "members": [
+            "deepseek-ai/DeepSeek-V4-Pro",
+            "zai-org/GLM-5.3"
+          ],
+          "message": "2 款模型均判断为主控微控制器，各自至少两条引脚接线核对通过。本机仅核实接线。实际工作状态仍需确认。"
+        },
+        "individual": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "主控微控制器",
+            "evidence": [
+              "IC2.30 接 D0/RX，同网端点 JP1.3。",
+              "IC2.31 接 D1/TX，同网端点 IC1.20。"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "主控微控制器",
+            "evidence": [
+              "IC2.27 接 A4/SDA，同网端点 JP3.12。",
+              "IC2.28 接 A5/SCL，同网端点 JP3.11。"
+            ]
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "error": "传输中断，未获完整回包",
+            "pass": false
+          }
+        ],
+        "verified": true,
+        "source": "本机",
+        "assisted": true
+      },
+      {
+        "id": "T38",
+        "ref": "IC1",
+        "role": "电阻触屏",
+        "model": "TSC2007",
+        "before": false,
+        "decision": {
+          "status": "insufficient",
+          "members": [],
+          "message": "缺少两份能核对用途和两条引脚接线的独立回答。保留本机讲解。"
+        },
+        "individual": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "error": "类别不明确或两段说明不一致",
+            "pass": false
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "error": "类别不明确或两段说明不一致",
+            "pass": false
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "error": "传输中断，未获完整回包",
+            "pass": false
+          }
+        ],
+        "verified": false,
+        "source": "本机",
+        "assisted": false
+      },
+      {
+        "id": "T39",
+        "ref": "U1",
+        "role": "电平转换",
+        "model": "74HC4050D",
+        "before": true,
+        "decision": {
+          "status": "agree",
+          "title": "电平转换",
+          "members": [
+            "deepseek-ai/DeepSeek-V4-Pro",
+            "zai-org/GLM-5.3"
+          ],
+          "message": "2 款模型均判断为电平转换，各自至少两条引脚接线核对通过。与本机类别一致。实际工作状态仍需确认。"
+        },
+        "individual": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "电平转换",
+            "evidence": [
+              "U1.2 接 TFTCS_3V，同网端点 TFT1.6。",
+              "U1.3 接 TFTCS，同网端点 JP1.7。"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "电平转换",
+            "evidence": [
+              "U1.3 接 TFTCS，同网端点 JP1.7。",
+              "U1.2 接 TFTCS_3V，同网端点 TFT1.6。"
+            ]
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "error": "传输中断，未获完整回包",
+            "pass": false
+          }
+        ],
+        "verified": true,
+        "source": "本机",
+        "assisted": true
+      },
+      {
+        "id": "T40",
+        "ref": "IC2",
+        "role": "陀螺仪",
+        "model": "GYRO_L3GD20H",
+        "before": true,
+        "decision": {
+          "status": "agree",
+          "title": "角速度检测",
+          "members": [
+            "deepseek-ai/DeepSeek-V4-Pro",
+            "zai-org/GLM-5.3"
+          ],
+          "message": "2 款模型均判断为角速度检测，各自至少两条引脚接线核对通过。与本机类别一致。实际工作状态仍需确认。"
+        },
+        "individual": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "角速度检测",
+            "evidence": [
+              "IC2.2 接 SCL/SPC_3.3V，同网端点 Q1.2。",
+              "IC2.3 接 SDA/SDI/SDO_3.3V，同网端点 Q2.2。"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "角速度检测",
+            "evidence": [
+              "IC2.2 接 SCL/SPC_3.3V，同网端点 Q1.2。",
+              "IC2.3 接 SDA/SDI/SDO_3.3V，同网端点 Q2.2。"
+            ]
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "error": "传输中断，未获完整回包",
+            "pass": false
+          }
+        ],
+        "verified": true,
+        "source": "本机",
+        "assisted": true
+      },
+      {
+        "id": "T41",
+        "ref": "IC1",
+        "role": "端口扩展",
+        "model": "MCP23017",
+        "before": true,
+        "decision": {
+          "status": "agree",
+          "title": "输入输出扩展",
+          "members": [
+            "deepseek-ai/DeepSeek-V4-Pro",
+            "zai-org/GLM-5.3"
+          ],
+          "message": "2 款模型均判断为输入输出扩展，各自至少两条引脚接线核对通过。与本机类别一致。实际工作状态仍需确认。"
+        },
+        "individual": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "输入输出扩展",
+            "evidence": [
+              "IC1.8 接 SCL，同网端点 CONN3.4。",
+              "IC1.9 接 SDA，同网端点 CONN3.3。"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "输入输出扩展",
+            "evidence": [
+              "IC1.8 接 SCL，同网端点 CONN3.4。",
+              "IC1.9 接 SDA，同网端点 CONN3.3。"
+            ]
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "error": "传输中断，未获完整回包",
+            "pass": false
+          }
+        ],
+        "verified": true,
+        "source": "本机",
+        "assisted": true
+      },
+      {
+        "id": "T42",
+        "ref": "U2",
+        "role": "电阻触屏",
+        "model": "STMPE610",
+        "before": false,
+        "decision": {
+          "status": "insufficient",
+          "members": [],
+          "message": "缺少两份能核对用途和两条引脚接线的独立回答。保留本机讲解。"
+        },
+        "individual": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "error": "类别不明确或两段说明不一致",
+            "pass": false
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "error": "类别不明确或两段说明不一致",
+            "pass": false
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "error": "传输中断，未获完整回包",
+            "pass": false
+          }
+        ],
+        "verified": false,
+        "source": "本机",
+        "assisted": false
+      },
+      {
+        "id": "T43",
+        "ref": "IC1",
+        "role": "单总线桥接",
+        "model": "DS248X",
+        "before": false,
+        "decision": {
+          "status": "agree",
+          "title": "传感器接口",
+          "members": [
+            "deepseek-ai/DeepSeek-V4-Pro",
+            "zai-org/GLM-5.3"
+          ],
+          "message": "2 款模型均判断为传感器接口，各自至少两条引脚接线核对通过。本机仅核实接线。实际工作状态仍需确认。"
+        },
+        "individual": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "传感器接口",
+            "evidence": [
+              "IC1.5 接 1WIRE，同网端点 JP1.5。",
+              "IC1.2 接 SDA，同网端点 CONN3.3。"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "传感器接口",
+            "evidence": [
+              "IC1.2 接 SDA，同网端点 CONN3.3。",
+              "IC1.5 接 1WIRE，同网端点 JP1.5。"
+            ]
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "error": "传输中断，未获完整回包",
+            "pass": false
+          }
+        ],
+        "verified": true,
+        "source": "本机",
+        "assisted": false
+      },
+      {
+        "id": "T44",
+        "ref": "U1",
+        "role": "电气隔离",
+        "model": "ADUM4160",
+        "before": false,
+        "decision": {
+          "status": "agree",
+          "title": "电气隔离",
+          "members": [
+            "deepseek-ai/DeepSeek-V4-Pro",
+            "zai-org/GLM-5.3"
+          ],
+          "message": "2 款模型均判断为电气隔离，各自至少两条引脚接线核对通过。本机仅核实接线。实际工作状态仍需确认。"
+        },
+        "individual": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "电气隔离",
+            "evidence": [
+              "U1.7 接 N$2，同网端点 R2.2。",
+              "U1.10 接 N$5，同网端点 R4.1。"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "电气隔离",
+            "evidence": [
+              "U1.7 接 N$2，同网端点 R2.2。",
+              "U1.10 接 N$5，同网端点 R4.1。"
+            ]
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "error": "传输中断，未获完整回包",
+            "pass": false
+          }
+        ],
+        "verified": true,
+        "source": "deepseek-ai/DeepSeek-V4-Pro",
+        "assisted": true
+      },
+      {
+        "id": "T45",
+        "ref": "IC1",
+        "role": "移位寄存器",
+        "model": "74*595",
+        "before": true,
+        "decision": {
+          "status": "agree",
+          "title": "移位寄存器",
+          "members": [
+            "deepseek-ai/DeepSeek-V4-Pro",
+            "zai-org/GLM-5.3"
+          ],
+          "message": "2 款模型均判断为移位寄存器，各自至少两条引脚接线核对通过。与本机类别一致。实际工作状态仍需确认。"
+        },
+        "individual": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "移位寄存器",
+            "evidence": [
+              "IC1.14 接 DAT，同网端点 JP1.1。",
+              "IC1.9 接 QH*，同网端点 IC2.14。"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "移位寄存器",
+            "evidence": [
+              "IC1.14 接 DAT，同网端点 JP1.1。",
+              "IC1.11 接 CLK，同网端点 IC2.11。"
+            ]
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "error": "传输中断，未获完整回包",
+            "pass": false
+          }
+        ],
+        "verified": true,
+        "source": "本机",
+        "assisted": true
+      },
+      {
+        "id": "T46",
+        "ref": "IC1",
+        "role": "RS232收发",
+        "model": "MAX3243*",
+        "before": false,
+        "decision": {
+          "status": "agree",
+          "title": "电平转换",
+          "members": [
+            "deepseek-ai/DeepSeek-V4-Pro",
+            "zai-org/GLM-5.3"
+          ],
+          "message": "2 款模型均判断为电平转换，各自至少两条引脚接线核对通过。本机仅核实接线。实际工作状态仍需确认。"
+        },
+        "individual": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "电平转换",
+            "evidence": [
+              "IC1.13 接 TXD，同网端点 JP2.5。",
+              "IC1.10 接 RS_TXD，同网端点 X2.3。"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "电平转换",
+            "evidence": [
+              "IC1.7 接 RS_RXD，同网端点 X2.2。",
+              "IC1.16 接 RXD，同网端点 JP2.4。"
+            ]
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "error": "传输中断，未获完整回包",
+            "pass": false
+          }
+        ],
+        "verified": true,
+        "source": "deepseek-ai/DeepSeek-V4-Pro",
+        "assisted": true
+      },
+      {
+        "id": "T47",
+        "ref": "U3",
+        "role": "主控",
+        "model": "ESP32-S3-WROOM",
+        "before": true,
+        "decision": {
+          "status": "agree",
+          "title": "主控微控制器",
+          "members": [
+            "deepseek-ai/DeepSeek-V4-Pro",
+            "zai-org/GLM-5.3"
+          ],
+          "message": "2 款模型均判断为主控微控制器，各自至少两条引脚接线核对通过。与本机类别一致。实际工作状态仍需确认。"
+        },
+        "individual": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "主控微控制器",
+            "evidence": [
+              "U3.4 接 NEOPIX，同网端点 LED1.1。",
+              "U3.5 接 LIGHT，同网端点 R2.1。"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "主控微控制器",
+            "evidence": [
+              "U3.9 接 SDA，同网端点 CONN1.3。",
+              "U3.10 接 SCL，同网端点 CONN1.4。"
+            ]
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "error": "传输中断，未获完整回包",
+            "pass": false
+          }
+        ],
+        "verified": true,
+        "source": "本机",
+        "assisted": true
+      },
+      {
+        "id": "T48",
+        "ref": "U2",
+        "role": "实时时钟",
+        "model": "RV-1805",
+        "before": true,
+        "decision": {
+          "status": "agree",
+          "title": "实时时钟",
+          "members": [
+            "deepseek-ai/DeepSeek-V4-Pro",
+            "zai-org/GLM-5.3"
+          ],
+          "message": "2 款模型均判断为实时时钟，各自至少两条引脚接线核对通过。与本机类别一致。实际工作状态仍需确认。"
+        },
+        "individual": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "实时时钟",
+            "evidence": [
+              "U2.4 接 SCL，同网端点 J1.4。",
+              "U2.5 接 SDA，同网端点 J1.3。"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "实时时钟",
+            "evidence": [
+              "U2.4 接 SCL，同网端点 J1.4。",
+              "U2.5 接 SDA，同网端点 J1.3。"
+            ]
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "error": "传输中断，未获完整回包",
+            "pass": false
+          }
+        ],
+        "verified": true,
+        "source": "本机",
+        "assisted": true
+      },
+      {
+        "id": "T49",
+        "ref": "IC1",
+        "role": "红外测温",
+        "model": "MLX90640",
+        "before": true,
+        "decision": {
+          "status": "agree",
+          "title": "红外温度测量",
+          "members": [
+            "deepseek-ai/DeepSeek-V4-Pro",
+            "zai-org/GLM-5.3"
+          ],
+          "message": "2 款模型均判断为红外温度测量，各自至少两条引脚接线核对通过。与本机类别一致。实际工作状态仍需确认。"
+        },
+        "individual": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "红外温度测量",
+            "evidence": [
+              "IC1.SCL 接 SCL_3V，同网端点 Q2.1。",
+              "IC1.SDA 接 SDA_3V，同网端点 Q2.4。"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "红外温度测量",
+            "evidence": [
+              "IC1.SCL 接 SCL_3V，同网端点 Q2.1。",
+              "IC1.SDA 接 SDA_3V，同网端点 Q2.4。"
+            ]
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "error": "传输中断，未获完整回包",
+            "pass": false
+          }
+        ],
+        "verified": true,
+        "source": "本机",
+        "assisted": true
+      },
+      {
+        "id": "T50",
+        "ref": "IC1",
+        "role": "端口扩展",
+        "model": "MCP23017",
+        "before": true,
+        "decision": {
+          "status": "agree",
+          "title": "输入输出扩展",
+          "members": [
+            "deepseek-ai/DeepSeek-V4-Pro",
+            "zai-org/GLM-5.3"
+          ],
+          "message": "2 款模型均判断为输入输出扩展，各自至少两条引脚接线核对通过。与本机类别一致。实际工作状态仍需确认。"
+        },
+        "individual": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "输入输出扩展",
+            "evidence": [
+              "IC1.8 接 SCL，同网端点 CONN1.2。",
+              "IC1.9 接 SDA，同网端点 CONN1.1。"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "pass": true,
+            "keyword": true,
+            "grounded": 2,
+            "capability": "输入输出扩展",
+            "evidence": [
+              "IC1.8 接 SCL，同网端点 CONN1.2。",
+              "IC1.9 接 SDA，同网端点 CONN1.1。"
+            ]
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "error": "传输中断，未获完整回包",
+            "pass": false
+          }
+        ],
+        "verified": true,
+        "source": "本机",
+        "assisted": true
+      }
+    ]
+  }
+}

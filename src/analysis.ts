@@ -4,7 +4,7 @@ import type { BranchEvidence } from './answer-evidence';
 import { citeShunt, shuntAnchor, shuntConnections, shuntIssues, validShunt, type ShuntEvidence } from './passive-evidence';
 import { arrayCircuit, arrayContextNets, arrayObservations, type ArrayCircuit } from './resistor-arrays';
 import { groundName, supplyName } from './explanations';
-import { groundedCardSummary } from './card-summary';
+import { canonicalPins, groundedCardSummary, netReference } from './card-summary';
 import { translatorTextIssues } from './translator-reference';
 import { signalCheckPrompt, wiringConflicts } from './wiring-review';
 
@@ -163,7 +163,10 @@ export function makeAnalysisContext(index: CircuitIndex, scope: AnalysisScope, s
     if (!/^(?:R|C|D|LED|L|FB|F|SW)\d/i.test(part.ref)) continue;
     const ends = index.netsFor(part.id);
     if (ends.length !== 2 || ends.some(n => !shown.has(n))) continue;
-    const terminals = ends.flatMap(n => n.endpoints.filter(p => p.componentId === part.id).map(p =>
+    // Follow an adjacent two-terminal part away from the selected network.
+    // When both ends belong to the selection, use the physical pin order.
+    const path = !primary.includes(ends[0]) && primary.includes(ends[1]) ? [ends[1],ends[0]] : ends;
+    const terminals = path.flatMap(n => n.endpoints.filter(p => p.componentId === part.id).map(p =>
       [tidy(n.name || n.id), ref(part) + '.' + tidy(p.pin) + (p.pinName && p.pinName !== p.pin ? '(' + tidy(p.pinName) + ')' : '')]));
     if (terminals.length !== 2) continue;
     const [[a, pinA], [b, pinB]] = terminals;
@@ -304,13 +307,16 @@ export function readAnalysis(text: string, context: AnalysisContext, wantCardSum
   if (/<\/?(?:think|thinking)\b/i.test(visible)) throw new Error('模型没有返回完整的最终回答。');
   let data;
   try { data = record(JSON.parse(visible)); } catch { throw new Error('模型未按约定返回分析和引用。'); }
+  if (wantCardSummary && Array.isArray(data.citations) && data.citations.length<=100) {
+    data.citations=data.citations.map(v=>netReference(v,context)??v);
+  }
   if (typeof data.answer !== 'string' || data.answer.trim().length < 12 || data.answer.length > 8000 ||
       !Array.isArray(data.citations) || data.citations.length > 100 || !data.citations.every(id => typeof id === 'string' && /^N\d{1,4}$/.test(id)) ||
       /<\/?(?:think|thinking)\b/i.test(data.answer)) throw new Error('模型返回的结论或引用格式有误。');
   const citations = [...new Set<string>(data.citations)];
   const valid = citations.length > 0 && citations.every(id => context.nets.some(net => net.id === id));
   const cardSummary = wantCardSummary && valid && !wiringConflicts(context,data.answer).length &&
-    groundedCardSummary(data.cardSummary,context,citations);
+    groundedCardSummary(canonicalPins(data.cardSummary,context),context,citations);
   return { answer: data.answer.trim(), citations, groundStatus: valid ? 'linked' : 'unverified',
     ...(cardSummary ? {cardSummary} : {}),
     ...(data.deviceCheck === undefined ? {} : {deviceCheck:data.deviceCheck}),

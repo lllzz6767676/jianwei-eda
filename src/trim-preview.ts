@@ -1,6 +1,7 @@
 import {CircuitIndex,type Component,type Endpoint,type Net} from './circuit';
 import {groundName,supplyName,kind} from './explanations';
 import {BoardPlan,eligible,type Feature} from './board-plan';
+import {pathImpact} from './path-impact';
 
 const norm=(s:string)=>s.trim().normalize('NFKC').toUpperCase();
 const byRef=(a:string,b:string)=>a.localeCompare(b,'en',{numeric:true});
@@ -116,7 +117,16 @@ export function previewTrim(index:CircuitIndex,plan:BoardPlan,omit:string,keep='
       preserved?'现有方案已选择保留。':unresolved?'有需求未匹配，先补充位号。':f.blocked||p.omissionReview||p.verify||p.advice||p.loss;
     return {refs:f.refs,anchor:p.parts[0].ref,feature:p.feature,loss:p.loss,check,status,overlap,edges,shared};
   });
-  return {omit,keep,missing,ambiguous,required:[...required.found].map(f=>f.refs),items,
+  const impact=pathImpact(index,targets,protectedIds);
+  for (const item of items) {
+    const feature=plan.features.find(f=>f.refs===item.refs);
+    if (item.status==='possible' && feature && impact.changes.some(c=>c.protected && c.state!=='removed' &&
+        c.before.parts.some(id=>feature.members.includes(id)))) {
+      item.status='review';
+      item.check='涉及明确保留的器件，请先检查通路和工作条件。';
+    }
+  }
+  return {omit,keep,missing,ambiguous,impact,required:[...required.found].map(f=>f.refs),items,
     totalParts:targets.size,changedNets:touched.size,remainingSingle:[...touched.values()].filter(e=>!e.remote&&!e.rail&&e.count===1),
     warning:'仅在当前网表中假设这些元件都留空。剩余端点数不能证明功能正常，跨页接线、外接设备和固件仍需核对。预演不会改动装配方案。'};
 }

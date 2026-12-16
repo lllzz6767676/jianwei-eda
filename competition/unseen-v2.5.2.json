@@ -1,0 +1,1253 @@
+{
+  "sourceCommit": "cc8eee29fd5715da473ea1790f3bf5d53d87fb40",
+  "version": "2.5.2",
+  "results": [
+    {
+      "name": "Adafruit CLUE nRF52840 Express.sch",
+      "source": "https://github.com/adafruit/Adafruit-CLUE-PCB/blob/ce323d9f40e63fbe0ae231c9287abce5d2070663/Adafruit%20CLUE%20nRF52840%20Express.sch",
+      "sha256": "99a6b75cd03a1df2519a7a4c73651da035d1ad1a11790cbd9e06e2edfb138322",
+      "sheets": 1,
+      "components": 55,
+      "nets": 59,
+      "pending": [],
+      "protect": [
+        "U2",
+        "X1",
+        "MDBT1",
+        "IC2",
+        "IC4",
+        "DISPLAY2",
+        "U1",
+        "U3",
+        "U4",
+        "CONN1"
+      ],
+      "candidates": [],
+      "forbidden": [],
+      "checks": [
+        {
+          "ref": "IC2",
+          "pad": "1",
+          "from": "QSPI_CS",
+          "role": "闪存",
+          "detected": "外部闪存",
+          "basic": true,
+          "technical": true,
+          "matched": true,
+          "changed": true,
+          "beginner": "它用来保存程序或数据，断电后内容还能留下。主控用一根线选中它，再用其他线读写。不装可能导致不能启动，也可能只是缺了图片或数据。先核对程序从哪里读取内容。",
+          "engineer": "MDBT1 通过 QSPI_CS、QSPI_DATA0、QSPI_DATA1、QSPI_SCK 连接串行闪存。是否承载启动程序、文件系统或资源取决于固件。不装可能导致不能启动，也可能只是缺了图片或数据。先核对程序从哪里读取内容。 接线为 QSPI_CS ↔ IC2.1 (SSEL)，QSPI_DATA1 ↔ IC2.2 (MISO)，QSPI_DATA2 ↔ IC2.3 (WP#/IO2)，GND ↔ IC2.4 (VSS)。",
+          "evidence": [
+            "QSPI_CS ↔ IC2.1 (SSEL) ↔ MDBT1.44 (P0.20)",
+            "QSPI_DATA1 ↔ IC2.2 (MISO) ↔ MDBT1.46 (P0.22)",
+            "QSPI_DATA2 ↔ IC2.3 (WP#/IO2)",
+            "GND ↔ IC2.4 (VSS)",
+            "QSPI_DATA0 ↔ IC2.5 (MOSI) ↔ MDBT1.41 (P0.17)",
+            "QSPI_SCK ↔ IC2.6 (SCK) ↔ MDBT1.42 (P0.19)",
+            "QSPI_DATA3 ↔ IC2.7 (HOLD#/IO3)",
+            "3.3V ↔ IC2.8 (VCC)"
+          ],
+          "after": {
+            "detected": "IC2 的装配用途",
+            "beginner": "IC2 的 2 脚与MDBT1 的 46 脚（P0.22） 直接相连。留空后，IC2 不再接入 QSPI_DATA1。还需确认这个脚在 SPIFLASH_8PIN 上负责输入、输出还是供电，才能判断MDBT1 的哪项功能会受影响。",
+            "engineer": "IC2 的 2 脚与MDBT1 的 46 脚（P0.22） 直接相连。留空后，IC2 不再接入 QSPI_DATA1。还需确认这个脚在 SPIFLASH_8PIN 上负责输入、输出还是供电，才能判断MDBT1 的哪项功能会受影响。",
+            "evidence": [
+              "IC2 · 1/SSEL（JW_ISOLATED_PIN）",
+              "IC2 · 2/MISO ↔ MDBT1 · 46/P0.22（QSPI_DATA1）",
+              "IC2 · 3/WP#/IO2 ↔ MDBT1 · 45/P0.23（QSPI_DATA2）",
+              "IC2 · 4/VSS ↔ BTNA · A/P ↔ BTNA · A'/P1（GND）",
+              "IC2 · 5/MOSI ↔ MDBT1 · 41/P0.17（QSPI_DATA0）",
+              "IC2 · 6/SCK ↔ MDBT1 · 42/P0.19（QSPI_SCK）",
+              "IC2 · 7/HOLD#/IO3 ↔ MDBT1 · 43/P0.21（QSPI_DATA3）",
+              "IC2 · 8/VCC ↔ C10 · 2 ↔ C11 · 2（3.3V）"
+            ]
+          }
+        },
+        {
+          "ref": "IC4",
+          "pad": "4",
+          "from": "PDM_DAT",
+          "role": "麦克风",
+          "detected": "数字麦克风",
+          "basic": true,
+          "technical": true,
+          "matched": true,
+          "changed": true,
+          "beginner": "它把声音变成一串电信号。芯片给出节拍，再按这个节拍读回声音数据。不装会失去声音输入，和扬声器能否发声是两回事。",
+          "engineer": "PDM 麦克风时钟接 PDM_CLK，数据接 PDM_DAT。接口线名不能代替对采样模式的确认。不装会失去声音输入，和扬声器能否发声是两回事。 接线为 3.3V ↔ IC4.1 (VDD)，GND ↔ IC4.2 (L/R) ↔ IC4.5 (GND) ↔ IC4.6 (GND) ↔ IC4.7 (GND) ↔ IC4.8 (GND)，PDM_CLK ↔ IC4.3 (CLK)，PDM_DAT ↔ IC4.4 (DATA)。",
+          "evidence": [
+            "3.3V ↔ IC4.1 (VDD)",
+            "GND ↔ IC4.2 (L/R) ↔ IC4.5 (GND) ↔ IC4.6 (GND) ↔ IC4.7 (GND) ↔ IC4.8 (GND)",
+            "PDM_CLK ↔ IC4.3 (CLK) ↔ MDBT1.18 (P0.01/XL2)",
+            "PDM_DAT ↔ IC4.4 (DATA) ↔ MDBT1.17 (P0.00/XL1)"
+          ],
+          "after": {
+            "detected": "IC4 的装配用途",
+            "beginner": "IC4 的 3 脚与MDBT1 的 18 脚（P0.01/XL2） 直接相连。留空后，IC4 不再接入 PDM_CLK。还需确认这个脚在 MIC_PDM 上负责输入、输出还是供电，才能判断MDBT1 的哪项功能会受影响。",
+            "engineer": "IC4 的 3 脚与MDBT1 的 18 脚（P0.01/XL2） 直接相连。留空后，IC4 不再接入 PDM_CLK。还需确认这个脚在 MIC_PDM 上负责输入、输出还是供电，才能判断MDBT1 的哪项功能会受影响。",
+            "evidence": [
+              "IC4 · 1/VDD ↔ C10 · 2 ↔ C11 · 2（3.3V）",
+              "IC4 · 2/L/R ↔ BTNA · A/P ↔ BTNA · A'/P1（GND）",
+              "IC4 · 5/GND ↔ BTNA · A/P ↔ BTNA · A'/P1（GND）",
+              "IC4 · 6/GND ↔ BTNA · A/P ↔ BTNA · A'/P1（GND）",
+              "IC4 · 7/GND ↔ BTNA · A/P ↔ BTNA · A'/P1（GND）",
+              "IC4 · 8/GND ↔ BTNA · A/P ↔ BTNA · A'/P1（GND）",
+              "IC4 · 3/CLK ↔ MDBT1 · 18/P0.01/XL2（PDM_CLK）",
+              "IC4 · 4/DATA（JW_ISOLATED_PIN）"
+            ]
+          }
+        },
+        {
+          "ref": "CONN1",
+          "pad": "3",
+          "from": "D20/SDA",
+          "role": "总线",
+          "detected": "两线通信与供电接口",
+          "basic": true,
+          "technical": true,
+          "matched": true,
+          "changed": true,
+          "beginner": "这个接口用两根线通信，一根传数据，另一根提供时钟，还接着 3.3V 和地。不装就少了从这里接电或传数据的入口。先确认供电和下一个设备是否经过这里。",
+          "engineer": "CONN1 引出 I²C 总线的 D20/SDA、D19/SCL，还接到 3.3V 和地。检查供电方向和上拉来源。不装就少了从这里接电或传数据的入口。先确认供电和下一个设备是否经过这里。 接线为 GND ↔ CONN1.1 (GND) ↔ CONN1.MT1 (MT) ↔ CONN1.MT2 (MT)，3.3V ↔ CONN1.2 (V+)，D20/SDA ↔ CONN1.3 (SDA)，D19/SCL ↔ CONN1.4 (SCL)。",
+          "evidence": [
+            "GND ↔ CONN1.1 (GND) ↔ CONN1.MT1 (MT) ↔ CONN1.MT2 (MT)",
+            "3.3V ↔ CONN1.2 (V+)",
+            "D20/SDA ↔ CONN1.3 (SDA)",
+            "D19/SCL ↔ CONN1.4 (SCL) ↔ IC1.2 (SCL) ↔ IC3.1 (SCL)"
+          ],
+          "after": {
+            "detected": "接口信号只有一个端点",
+            "beginner": "这只脚虽然有线名，图里却找不到接在另一头的零件。这个插座可能仍有电，却无法和主板正常传数据。先核对漏接、跨页连接和导出范围，不能据此判断可以不装。",
+            "engineer": "CONN1.3 (SDA) 在 JW_ISOLATED_PIN 上只有这一个端点。这个插座可能仍有电，却无法和主板正常传数据。先核对漏接、跨页连接和导出范围，不能据此判断可以不装。 接线为 GND ↔ CONN1.1 (GND) ↔ CONN1.MT1 (MT) ↔ CONN1.MT2 (MT)，3.3V ↔ CONN1.2 (V+)，JW_ISOLATED_PIN ↔ CONN1.3 (SDA)，D19/SCL ↔ CONN1.4 (SCL)。",
+            "evidence": [
+              "GND ↔ CONN1.1 (GND) ↔ CONN1.MT1 (MT) ↔ CONN1.MT2 (MT)",
+              "3.3V ↔ CONN1.2 (V+)",
+              "JW_ISOLATED_PIN ↔ CONN1.3 (SDA)",
+              "D19/SCL ↔ CONN1.4 (SCL)"
+            ]
+          }
+        },
+        {
+          "ref": "U2",
+          "pad": "5",
+          "from": "3.3V",
+          "role": "稳压",
+          "detected": "常使能稳压输出",
+          "basic": true,
+          "technical": true,
+          "matched": true,
+          "changed": true,
+          "beginner": "这个稳压器把输入电压调到板上另一组零件需要的电压。开关控制脚接在输入电源上，通电时通常就开始工作。不装会少掉这路供电。直接用导线代替可能把输入电压送到低压器件上。",
+          "engineer": "稳压器 U2 从 VHI 向 3.3V 供电，EN 与输入同网。网名只代表标称电压，实际输出还取决于压差和负载。不装会少掉这路供电。直接用导线代替可能把输入电压送到低压器件上。 接线为 VHI ↔ U2.1 (IN) ↔ U2.3 (EN)，GND ↔ U2.2 (GND)，3.3V ↔ U2.5 (OUT)。",
+          "evidence": [
+            "VHI ↔ U2.1 (IN) ↔ U2.3 (EN)",
+            "GND ↔ U2.2 (GND)",
+            "3.3V ↔ U2.5 (OUT) ↔ C10.2 ↔ C11.2"
+          ],
+          "after": {
+            "detected": "稳压输出只有一个端点",
+            "beginner": "这只脚虽然有线名，图里却找不到接在另一头的零件。还看不到这一路给哪个器件供电。先核对漏接、跨页连接和导出范围，不能据此判断可以不装。",
+            "engineer": "U2.5 (OUT) 在 JW_ISOLATED_PIN 上只有这一个端点。还看不到这一路给哪个器件供电。先核对漏接、跨页连接和导出范围，不能据此判断可以不装。 接线为 VHI ↔ U2.1 (IN) ↔ U2.3 (EN)，GND ↔ U2.2 (GND)，JW_ISOLATED_PIN ↔ U2.5 (OUT)。",
+            "evidence": [
+              "VHI ↔ U2.1 (IN) ↔ U2.3 (EN)",
+              "GND ↔ U2.2 (GND)",
+              "JW_ISOLATED_PIN ↔ U2.5 (OUT)"
+            ]
+          }
+        }
+      ],
+      "recovered": [
+        {
+          "ref": "BTNA",
+          "feature": "主控按键输入",
+          "beginner": "按下时，按键把信号线接到地，电压降到接近零伏。松开以后，要靠其他电路或芯片内部把电压拉回去。不装会失去这个手动输入。先确认菜单、配对或测试是否要用。",
+          "engineer": "MDBT1.50 (P1.02) 接 D5/BUTTON_A，按下时拉低。确认内部上拉和按键消抖设置。不装会失去这个手动输入。先确认菜单、配对或测试是否要用。 接线为 GND ↔ BTNA.A (P) ↔ BTNA.A' (P1)，D5/BUTTON_A ↔ BTNA.B (S) ↔ BTNA.B' (S1)。",
+          "evidence": [
+            "GND ↔ BTNA.A (P) ↔ BTNA.A' (P1)",
+            "D5/BUTTON_A ↔ BTNA.B (S) ↔ BTNA.B' (S1) ↔ MDBT1.50 (P1.02)"
+          ],
+          "verify": "检查固件中的按键映射。"
+        },
+        {
+          "ref": "BTNB",
+          "feature": "主控按键输入",
+          "beginner": "按下时，按键把信号线接到地，电压降到接近零伏。松开以后，要靠其他电路或芯片内部把电压拉回去。不装会失去这个手动输入。先确认菜单、配对或测试是否要用。",
+          "engineer": "MDBT1.3 (P1.10) 接 D11/BUTTON_B，按下时拉低。确认内部上拉和按键消抖设置。不装会失去这个手动输入。先确认菜单、配对或测试是否要用。 接线为 GND ↔ BTNB.A (P) ↔ BTNB.A' (P1)，D11/BUTTON_B ↔ BTNB.B (S) ↔ BTNB.B' (S1)。",
+          "evidence": [
+            "GND ↔ BTNB.A (P) ↔ BTNB.A' (P1)",
+            "D11/BUTTON_B ↔ BTNB.B (S) ↔ BTNB.B' (S1) ↔ MDBT1.3 (P1.10)"
+          ],
+          "verify": "检查固件中的按键映射。"
+        },
+        {
+          "ref": "DISPLAY2",
+          "feature": "彩色液晶屏",
+          "beginner": "这块屏接收主控发来的画面数据。背光负责照亮屏幕，复位线让它重新开始工作。不装会失去画面。背光和主控的共用线路要分开核对。",
+          "engineer": "ST7789 屏的 SDI 接 TFT_MOSI，片选与复位分别接 TFT_CS 和 TFT_RESET。部分引脚会随接口模式改变含义，按屏幕排线定义核对时钟和命令线。不装会失去画面。背光和主控的共用线路要分开核对。 接线为 3.3V ↔ DISPLAY2.1 (LEDA) ↔ DISPLAY2.4 (VDD) ↔ DISPLAY2.5 (VDDIO) ↔ DISPLAY2.6 (IM1/2)，LEDK ↔ DISPLAY2.2 (LEDK)，GND ↔ DISPLAY2.3 (GND) ↔ DISPLAY2.11 (RD) ↔ DISPLAY2.13 (D0) ↔ DISPLAY2.14 (D1) ↔ DISPLAY2.15 (D2) ↔ DISPLAY2.16 (D3) ↔ DISPLAY2.17 (D4) ↔ DISPLAY2.18 (D5) ↔ DISPLAY2.19 (D6) ↔ DISPLAY2.20 (D7) ↔ DISPLAY2.23 (GND) ↔ DISPLAY2.24 (GND)，TFT_RESET ↔ DISPLAY2.7 (!RESET)。",
+          "evidence": [
+            "3.3V ↔ DISPLAY2.1 (LEDA) ↔ DISPLAY2.4 (VDD) ↔ DISPLAY2.5 (VDDIO) ↔ DISPLAY2.6 (IM1/2)",
+            "LEDK ↔ DISPLAY2.2 (LEDK)",
+            "GND ↔ DISPLAY2.3 (GND) ↔ DISPLAY2.11 (RD) ↔ DISPLAY2.13 (D0) ↔ DISPLAY2.14 (D1) ↔ DISPLAY2.15 (D2) ↔ DISPLAY2.16 (D3) ↔ DISPLAY2.17 (D4) ↔ DISPLAY2.18 (D5) ↔ DISPLAY2.19 (D6) ↔ DISPLAY2.20 (D7) ↔ DISPLAY2.23 (GND) ↔ DISPLAY2.24 (GND)",
+            "TFT_RESET ↔ DISPLAY2.7 (!RESET)",
+            "TFT_CS ↔ DISPLAY2.8 (!CS) ↔ MDBT1.29 (P0.12)",
+            "TFT_SCK ↔ DISPLAY2.9 (D/!C)",
+            "TFT_DC ↔ DISPLAY2.10 (WR)",
+            "TFT_MOSI ↔ DISPLAY2.12 (SDI) ↔ MDBT1.39 (P0.15)"
+          ],
+          "verify": "核对接口模式、排线定义和背光电流。"
+        },
+        {
+          "ref": "IC2",
+          "feature": "外部闪存",
+          "beginner": "它用来保存程序或数据，断电后内容还能留下。主控用一根线选中它，再用其他线读写。不装可能导致不能启动，也可能只是缺了图片或数据。先核对程序从哪里读取内容。",
+          "engineer": "MDBT1 通过 QSPI_CS、QSPI_DATA0、QSPI_DATA1、QSPI_SCK 连接串行闪存。是否承载启动程序、文件系统或资源取决于固件。不装可能导致不能启动，也可能只是缺了图片或数据。先核对程序从哪里读取内容。 接线为 QSPI_CS ↔ IC2.1 (SSEL)，QSPI_DATA1 ↔ IC2.2 (MISO)，QSPI_DATA2 ↔ IC2.3 (WP#/IO2)，GND ↔ IC2.4 (VSS)。",
+          "evidence": [
+            "QSPI_CS ↔ IC2.1 (SSEL) ↔ MDBT1.44 (P0.20)",
+            "QSPI_DATA1 ↔ IC2.2 (MISO) ↔ MDBT1.46 (P0.22)",
+            "QSPI_DATA2 ↔ IC2.3 (WP#/IO2)",
+            "GND ↔ IC2.4 (VSS)",
+            "QSPI_DATA0 ↔ IC2.5 (MOSI) ↔ MDBT1.41 (P0.17)",
+            "QSPI_SCK ↔ IC2.6 (SCK) ↔ MDBT1.42 (P0.19)",
+            "QSPI_DATA3 ↔ IC2.7 (HOLD#/IO3)",
+            "3.3V ↔ IC2.8 (VCC)"
+          ],
+          "verify": "确认启动配置、容量和写入流程。"
+        },
+        {
+          "ref": "IC4",
+          "feature": "数字麦克风",
+          "beginner": "它把声音变成一串电信号。芯片给出节拍，再按这个节拍读回声音数据。不装会失去声音输入，和扬声器能否发声是两回事。",
+          "engineer": "PDM 麦克风时钟接 PDM_CLK，数据接 PDM_DAT。接口线名不能代替对采样模式的确认。不装会失去声音输入，和扬声器能否发声是两回事。 接线为 3.3V ↔ IC4.1 (VDD)，GND ↔ IC4.2 (L/R) ↔ IC4.5 (GND) ↔ IC4.6 (GND) ↔ IC4.7 (GND) ↔ IC4.8 (GND)，PDM_CLK ↔ IC4.3 (CLK)，PDM_DAT ↔ IC4.4 (DATA)。",
+          "evidence": [
+            "3.3V ↔ IC4.1 (VDD)",
+            "GND ↔ IC4.2 (L/R) ↔ IC4.5 (GND) ↔ IC4.6 (GND) ↔ IC4.7 (GND) ↔ IC4.8 (GND)",
+            "PDM_CLK ↔ IC4.3 (CLK) ↔ MDBT1.18 (P0.01/XL2)",
+            "PDM_DAT ↔ IC4.4 (DATA) ↔ MDBT1.17 (P0.00/XL1)"
+          ],
+          "verify": "核实程序是否录音或检测音量。"
+        },
+        {
+          "ref": "LED1",
+          "feature": "可编程彩灯与输出端",
+          "beginner": "这颗彩灯接收来自控制芯片 MDBT1 的颜色指令。图上还看不出有下一颗灯靠它接收指令。去掉会少一个发光点。还要检查输出有没有用于外接灯和程序里的灯数设置。",
+          "engineer": "MDBT1.38 (P0.16) 送入 LED1.1 (DI)，没有看到输出直连下一颗灯的输入脚。灯珠的电源和传递数据的线路分开。去掉会少一个发光点。还要检查输出有没有用于外接灯和程序里的灯数设置。 接线为 NEOPIX ↔ LED1.1 (DI)，3.3V ↔ LED1.2 (VDD)，GND ↔ LED1.4 (GND)。",
+          "evidence": [
+            "NEOPIX ↔ LED1.1 (DI) ↔ MDBT1.38 (P0.16)",
+            "3.3V ↔ LED1.2 (VDD)",
+            "GND ↔ LED1.4 (GND)"
+          ],
+          "verify": "核对供电、数据方向、实际装配和灯的编号。"
+        },
+        {
+          "ref": "MB1",
+          "feature": "板边扩展触点",
+          "beginner": "板子边上的一排金属触点，把电源和多根信号线引出来，可以插入扩展座。部分触点还和板上的传感器共用线路。取消触点会影响插接和调试，不能直接按少买一个插座计算。",
+          "engineer": "边缘接口引出 D20/SDA、D19/SCL、3.3V 和地等网络。触点名称和主控的实体脚号要分开核对。取消触点会影响插接和调试，不能直接按少买一个插座计算。 接线为 3.3V ↔ MB1.+3V3 (+3.3V) ↔ MB1.+3V3@1 (+3.3V) ↔ MB1.+3V3@2 (+3.3V)，GND ↔ MB1.GND ↔ MB1.GND@1 (GND) ↔ MB1.GND@2 (GND)，D0/AIN2 ↔ MB1.P0 (PAD1/AIN2/P0.01)，D1/AIN3 ↔ MB1.P1 (PAD2/AIN3/P0.02)。",
+          "evidence": [
+            "3.3V ↔ MB1.+3V3 (+3.3V) ↔ MB1.+3V3@1 (+3.3V) ↔ MB1.+3V3@2 (+3.3V)",
+            "GND ↔ MB1.GND ↔ MB1.GND@1 (GND) ↔ MB1.GND@2 (GND)",
+            "D0/AIN2 ↔ MB1.P0 (PAD1/AIN2/P0.01)",
+            "D1/AIN3 ↔ MB1.P1 (PAD2/AIN3/P0.02)",
+            "D10/AIN7 ↔ MB1.P10 (#10/LEDCOL3/AIN7/P0.06)",
+            "D11/BUTTON_B ↔ MB1.P11 (#11/BUTTON_B/AIN0/P0.26)",
+            "D12/AIN0 ↔ MB1.P12 (#12/P0.20)",
+            "D13/SCK ↔ MB1.P13 (#13/SCK/P0.23)",
+            "D14/MISO ↔ MB1.P14 (#14/MISO/P0.22)",
+            "D15/MOSI ↔ MB1.P15 (#15/MOSI/P0.21)",
+            "D16/AIN1 ↔ MB1.P16 (#16/P0.16)",
+            "D19/SCL ↔ MB1.P19 (#19/SCL/P0.00) ↔ MDBT1.49 (P0.25)",
+            "D2/AIN4 ↔ MB1.P2 (PAD3/AIN4/P0.03)",
+            "D20/SDA ↔ MB1.P20 (#20/SDA/P0.30) ↔ MDBT1.48 (P0.24)",
+            "D3/AIN5 ↔ MB1.P3 (#3/LEDCOL1/AIN5/P0.04)",
+            "D4/AIN6 ↔ MB1.P4 (#4/LEDCOL2/AIN6/P0.05)",
+            "D5/BUTTON_A ↔ MB1.P5 (#5/BUTTON_A/P0.17)",
+            "D6 ↔ MB1.P6 (#6/LEDCOL9/P0.12)",
+            "D7 ↔ MB1.P7 (#7/LEDCOL8/P0.11)",
+            "D8 ↔ MB1.P8 (#8/P0.18)",
+            "D9 ↔ MB1.P9 (#9/LEDCOL7/P0.10)"
+          ],
+          "verify": "核对边缘接口定义、共用信号和使用方式。"
+        },
+        {
+          "ref": "MDBT1",
+          "feature": "无线主控模组",
+          "beginner": "这个小模块负责运行程序、读写其他芯片，还能无线通信。即使产品不用无线功能，也要靠它执行程序。不装会同时失去程序控制和无线能力。",
+          "engineer": "MDBT50 主控模块的电源接 3.3V，复位接 RESET，调试口为 SWCLK 和 SWDIO。实际无线协议取决于固件。不装会同时失去程序控制和无线能力。 接线为 GND ↔ MDBT1.1 (GND@1) ↔ MDBT1.2 (GND@2) ↔ MDBT1.15 (GND@15) ↔ MDBT1.33 (GND@33) ↔ MDBT1.55 (GND@55)，D11/BUTTON_B ↔ MDBT1.3 (P1.10)，D2/AIN4 ↔ MDBT1.9 (P0.03/AIN1)，D16/AIN1 ↔ MDBT1.10 (P0.29/AIN5)。",
+          "evidence": [
+            "GND ↔ MDBT1.1 (GND@1) ↔ MDBT1.2 (GND@2) ↔ MDBT1.15 (GND@15) ↔ MDBT1.33 (GND@33) ↔ MDBT1.55 (GND@55)",
+            "D11/BUTTON_B ↔ MDBT1.3 (P1.10)",
+            "D2/AIN4 ↔ MDBT1.9 (P0.03/AIN1)",
+            "D16/AIN1 ↔ MDBT1.10 (P0.29/AIN5)",
+            "D4/AIN6 ↔ MDBT1.11 (P0.02/AIN0)",
+            "D12/AIN0 ↔ MDBT1.12 (P0.31/AIN7)",
+            "D3/AIN5 ↔ MDBT1.13 (P0.28/AIN4)",
+            "D10/AIN7 ↔ MDBT1.14 (P0.30/AIN6)",
+            "D9 ↔ MDBT1.16 (P0.27)",
+            "PDM_DAT ↔ MDBT1.17 (P0.00/XL1)",
+            "PDM_CLK ↔ MDBT1.18 (P0.01/XL2)",
+            "D15/MOSI ↔ MDBT1.19 (P0.26)",
+            "D0/AIN2 ↔ MDBT1.20 (P0.04/AIN2)",
+            "D1/AIN3 ↔ MDBT1.21 (P0.05/AIN3)",
+            "D14/MISO ↔ MDBT1.22 (P0.06)",
+            "D7 ↔ MDBT1.23 (P0.07)",
+            "D13/SCK ↔ MDBT1.24 (P0.08)",
+            "D6 ↔ MDBT1.26 (P1.09)",
+            "3.3V ↔ MDBT1.28 (VDD) ↔ MDBT1.30 (VDDH)",
+            "TFT_CS ↔ MDBT1.29 (P0.12)",
+            "DCCH ↔ MDBT1.31 (DCCH)",
+            "VBUS ↔ MDBT1.32 (VBUS)",
+            "USBD- ↔ MDBT1.34 (D-)",
+            "USBD+ ↔ MDBT1.35 (D+)",
+            "TFT_SCK ↔ MDBT1.36 (P0.14)",
+            "TFT_DC ↔ MDBT1.37 (P0.13)",
+            "NEOPIX ↔ MDBT1.38 (P0.16)",
+            "TFT_MOSI ↔ MDBT1.39 (P0.15)",
+            "RESET ↔ MDBT1.40 (P0.18/RESET) ↔ SW1.B (S) ↔ SW1.B' (S1)",
+            "QSPI_DATA0 ↔ MDBT1.41 (P0.17)",
+            "QSPI_SCK ↔ MDBT1.42 (P0.19)",
+            "QSPI_DATA3 ↔ MDBT1.43 (P0.21)",
+            "QSPI_CS ↔ MDBT1.44 (P0.20)",
+            "QSPI_DATA2 ↔ MDBT1.45 (P0.23)",
+            "QSPI_DATA1 ↔ MDBT1.46 (P0.22)",
+            "SPKR ↔ MDBT1.47 (P1.00)",
+            "D20/SDA ↔ MDBT1.48 (P0.24)",
+            "D19/SCL ↔ MDBT1.49 (P0.25)",
+            "D5/BUTTON_A ↔ MDBT1.50 (P1.02)",
+            "SWDIO ↔ MDBT1.51 (SWDIO) ↔ TP1.P$1",
+            "APDS_IRQ ↔ MDBT1.52 (P0.09/NFC1)",
+            "SWCLK ↔ MDBT1.53 (SWDCLK)",
+            "WHITE_LED ↔ MDBT1.54 (P0.10/NFC2)",
+            "LSM_IRQ ↔ MDBT1.57 (P1.06)",
+            "D8 ↔ MDBT1.58 (P1.07)",
+            "BACKLIGHT ↔ MDBT1.59 (P1.05)",
+            "TFT_RESET ↔ MDBT1.60 (P1.03)",
+            "LED1 ↔ MDBT1.61 (P1.01)"
+          ],
+          "verify": "核实完整模组型号、程序下载和外设分配。"
+        },
+        {
+          "ref": "R10",
+          "feature": "USB 数据线串联电阻",
+          "beginner": "电脑和芯片传数据时，信号要经过这颗电阻。电阻能减轻电压快速变化时产生的反复波动。少装会断开这根数据线，短接又会改变信号质量。",
+          "engineer": "MDBT1.34 (D-) 经 R10 到 X1.D-。这是 USB 数据对中的一根，需同时核实另一根的阻值和驱动端要求。少装会断开这根数据线，短接又会改变信号质量。 接线为 D- ↔ R10.1，USBD- ↔ R10.2。",
+          "evidence": [
+            "D- ↔ R10.1 ↔ X1.D-",
+            "USBD- ↔ R10.2 ↔ MDBT1.34 (D-)"
+          ],
+          "verify": "核实收发器推荐阻值和两根信号的波形。"
+        },
+        {
+          "ref": "R11",
+          "feature": "USB 数据线串联电阻",
+          "beginner": "电脑和芯片传数据时，信号要经过这颗电阻。电阻能减轻电压快速变化时产生的反复波动。少装会断开这根数据线，短接又会改变信号质量。",
+          "engineer": "MDBT1.35 (D+) 经 R11 到 X1.D+。这是 USB 数据对中的一根，需同时核实另一根的阻值和驱动端要求。少装会断开这根数据线，短接又会改变信号质量。 接线为 D+ ↔ R11.1，USBD+ ↔ R11.2。",
+          "evidence": [
+            "D+ ↔ R11.1 ↔ X1.D+",
+            "USBD+ ↔ R11.2 ↔ MDBT1.35 (D+)"
+          ],
+          "verify": "核实收发器推荐阻值和两根信号的波形。"
+        },
+        {
+          "ref": "R2",
+          "feature": "控制器状态指示灯限流",
+          "beginner": "这颗电阻限制流过 D2 的电流。由芯片控制灯的亮灭。具体表示哪种状态，要看程序。留空会断开这一路指示。短接会失去限流，可能损坏灯或驱动脚。",
+          "engineer": "正向电流路径为 LED1 → R2 → D2 → GND。信号端接 MDBT1.61 (P1.01)。由芯片控制灯的亮灭。具体表示哪种状态，要看程序。留空会断开这一路指示。短接会失去限流，可能损坏灯或驱动脚。 接线为 LED1 ↔ R2.1，N$5 ↔ R2.2。",
+          "evidence": [
+            "LED1 ↔ R2.1 ↔ MDBT1.61 (P1.01)",
+            "N$5 ↔ R2.2 ↔ D2.A",
+            "GND ↔ D2.C (K)"
+          ],
+          "verify": "核对指示需求、驱动能力和灯的正向压降。"
+        },
+        {
+          "ref": "R4",
+          "feature": "屏幕背光控制上拉",
+          "beginner": "芯片还没发出控制信号时，电阻先把开关管控制脚拉高，背光可能提前亮起。少装会改变刚开机时的背光状态。",
+          "engineer": "Q3.1 (G) 经 R4 上拉到 3.3V。源极接地，漏极接 N$1，开关状态还受主控和栅极阈值影响。少装会改变刚开机时的背光状态。 接线为 BACKLIGHT ↔ R4.1，3.3V ↔ R4.2。",
+          "evidence": [
+            "BACKLIGHT ↔ R4.1 ↔ Q3.1 (G)",
+            "3.3V ↔ R4.2",
+            "GND ↔ Q3.2 (S)",
+            "N$1 ↔ Q3.3 (D)"
+          ],
+          "verify": "核对使能电压和上电顺序。"
+        },
+        {
+          "ref": "R6",
+          "feature": "两只并联灯共用限流电阻",
+          "beginner": "两盏灯共用一颗电阻。它限制的是总电流，两盏灯分到的电流不一定一样。拿掉电阻会让两盏灯都失去这条通路，不能只算一盏。",
+          "engineer": "MDBT1.54 (P0.10/NFC2) 经 R6 接 D3、D4 的并联正端。不能假定均流。拿掉电阻会让两盏灯都失去这条通路，不能只算一盏。 接线为 N$3 ↔ R6.1，WHITE_LED ↔ R6.2。",
+          "evidence": [
+            "N$3 ↔ R6.1 ↔ D3.A ↔ D4.A",
+            "WHITE_LED ↔ R6.2 ↔ MDBT1.54 (P0.10/NFC2)",
+            "GND ↔ D3.K ↔ D4.K"
+          ],
+          "verify": "复核驱动能力和两颗灯各自的电流。"
+        },
+        {
+          "ref": "R7",
+          "feature": "外接输入下拉",
+          "beginner": "外面没有接设备时，这颗电阻让信号线慢慢回到接近零伏，减少电压乱跳。不装后空着的输入脚可能读到不稳定的数值。",
+          "engineer": "MB1.P0 (PAD1/AIN2/P0.01) 与 MDBT1.20 (P0.04/AIN2) 同网。R7 下拉到地，阻值也会影响高阻信号源的测量。不装后空着的输入脚可能读到不稳定的数值。 接线为 GND ↔ R7.1，D0/AIN2 ↔ R7.2。",
+          "evidence": [
+            "GND ↔ R7.1",
+            "D0/AIN2 ↔ R7.2 ↔ MB1.P0 (PAD1/AIN2/P0.01) ↔ MDBT1.20 (P0.04/AIN2)"
+          ],
+          "verify": "确认输入模式、漏电和接入设备的输出能力。"
+        },
+        {
+          "ref": "R8",
+          "feature": "外接输入下拉",
+          "beginner": "外面没有接设备时，这颗电阻让信号线慢慢回到接近零伏，减少电压乱跳。不装后空着的输入脚可能读到不稳定的数值。",
+          "engineer": "MB1.P1 (PAD2/AIN3/P0.02) 与 MDBT1.21 (P0.05/AIN3) 同网。R8 下拉到地，阻值也会影响高阻信号源的测量。不装后空着的输入脚可能读到不稳定的数值。 接线为 GND ↔ R8.1，D1/AIN3 ↔ R8.2。",
+          "evidence": [
+            "GND ↔ R8.1",
+            "D1/AIN3 ↔ R8.2 ↔ MB1.P1 (PAD2/AIN3/P0.02) ↔ MDBT1.21 (P0.05/AIN3)"
+          ],
+          "verify": "确认输入模式、漏电和接入设备的输出能力。"
+        },
+        {
+          "ref": "R9",
+          "feature": "外接输入下拉",
+          "beginner": "外面没有接设备时，这颗电阻让信号线慢慢回到接近零伏，减少电压乱跳。不装后空着的输入脚可能读到不稳定的数值。",
+          "engineer": "MB1.P2 (PAD3/AIN4/P0.03) 与 MDBT1.9 (P0.03/AIN1) 同网。R9 下拉到地，阻值也会影响高阻信号源的测量。不装后空着的输入脚可能读到不稳定的数值。 接线为 GND ↔ R9.1，D2/AIN4 ↔ R9.2。",
+          "evidence": [
+            "GND ↔ R9.1",
+            "D2/AIN4 ↔ R9.2 ↔ MB1.P2 (PAD3/AIN4/P0.03) ↔ MDBT1.9 (P0.03/AIN1)"
+          ],
+          "verify": "确认输入模式、漏电和接入设备的输出能力。"
+        },
+        {
+          "ref": "U4",
+          "feature": "气压检测",
+          "beginner": "这颗传感器测量周围的气压，板上的程序可以通过数据线读取测量结果。不装将失去这一路环境测量。",
+          "engineer": "U4 是气压传感器，供电接 3.3V。U4.3 (SDI) 接 D20/SDA，U4.4 (SCK) 接 D19/SCL。片选脚接 3.3V。通信方式和引脚复用需核对接口配置。不装将失去这一路环境测量。 接线为 GND ↔ U4.1 (GND) ↔ U4.7 (GND)，3.3V ↔ U4.2 (CSB) ↔ U4.5 (SDO) ↔ U4.6 (VDDIO) ↔ U4.8 (VDD)，D20/SDA ↔ U4.3 (SDI)，D19/SCL ↔ U4.4 (SCK)。",
+          "evidence": [
+            "GND ↔ U4.1 (GND) ↔ U4.7 (GND)",
+            "3.3V ↔ U4.2 (CSB) ↔ U4.5 (SDO) ↔ U4.6 (VDDIO) ↔ U4.8 (VDD)",
+            "D20/SDA ↔ U4.3 (SDI) ↔ CONN1.3 (SDA)",
+            "D19/SCL ↔ U4.4 (SCK) ↔ CONN1.4 (SCL)"
+          ],
+          "verify": "检查接口模式、上拉电压和传感器开孔。"
+        }
+      ],
+      "confirmedThenRechecked": []
+    },
+    {
+      "name": "Adafruit Feather nRF52840 Sense Rev C.sch",
+      "source": "https://github.com/adafruit/Adafruit-Feather-nRF52840-Sense-PCB/blob/afeb0acb67e98c807cfdfbf7b5fe5e6e49490796/Adafruit%20Feather%20nRF52840%20Sense%20Rev%20C.sch",
+      "sha256": "31000e6f43f780affe149887180adfc2c6c9e330987063730370dd9b950871b3",
+      "sheets": 1,
+      "components": 45,
+      "nets": 58,
+      "pending": [],
+      "protect": [
+        "U3",
+        "U2",
+        "X1",
+        "MDBT1",
+        "IC2",
+        "IC4",
+        "R4",
+        "U1",
+        "U4",
+        "U5"
+      ],
+      "candidates": [],
+      "forbidden": [],
+      "checks": [
+        {
+          "ref": "U3",
+          "pad": "5",
+          "from": "N$12",
+          "role": "充电",
+          "detected": "充电管理",
+          "basic": true,
+          "technical": true,
+          "matched": true,
+          "changed": true,
+          "beginner": "它控制从输入电源到电池的充电过程。只想去掉充电指示灯时，充电芯片和设定电流的电阻仍要保留。",
+          "engineer": "U3.4 (VDD) 接 VBUS，U3.3 (VBAT) 接 VBAT，U3.5 (PROG) 接 N$12，U3.1 (STAT) 接 N$11。PROG 支路用于设置充电电流，STAT 反映状态。只想去掉充电指示灯时，充电芯片和设定电流的电阻仍要保留。",
+          "evidence": [
+            "U3.4 (VDD) → VBUS ↔ C6.2 (2)、D1.A (A)、D3.A (A)",
+            "U3.3 (VBAT) → VBAT ↔ C9.2 (2)、MS1.28 (VBAT)、Q3.3 (D)",
+            "U3.5 (PROG) → N$12 ↔ R4.1 (1)",
+            "U3.1 (STAT) → N$11 ↔ R3.2 (2)",
+            "U3.2 (VSS) → GND ↔ C1.1 (1)、C10.1 (1)、C12.1 (1)"
+          ],
+          "after": {
+            "detected": "U3 的装配用途",
+            "beginner": "U3 的 1 脚与R3 的 2 脚 直接相连。留空后，U3 不再接入 N$11。还需确认这个脚在 MCP73831/2 上负责输入、输出还是供电，才能判断R3 的哪项功能会受影响。",
+            "engineer": "U3 的 1 脚与R3 的 2 脚 直接相连。留空后，U3 不再接入 N$11。还需确认这个脚在 MCP73831/2 上负责输入、输出还是供电，才能判断R3 的哪项功能会受影响。",
+            "evidence": [
+              "U3 · 1/STAT ↔ R3 · 2（N$11）",
+              "U3 · 2/VSS ↔ C1 · 1 ↔ C10 · 1（GND）",
+              "U3 · 3/VBAT ↔ C9 · 2 ↔ MS1 · 28/VBAT（VBAT）",
+              "U3 · 4/VDD ↔ C6 · 2 ↔ D1 · A（VBUS）",
+              "U3 · 5/PROG（JW_ISOLATED_PIN）"
+            ]
+          }
+        },
+        {
+          "ref": "IC2",
+          "pad": "6",
+          "from": "QSPI_SCK",
+          "role": "闪存",
+          "detected": "外部闪存",
+          "basic": true,
+          "technical": true,
+          "matched": true,
+          "changed": true,
+          "beginner": "它用来保存程序或数据，断电后内容还能留下。主控用一根线选中它，再用其他线读写。不装可能导致不能启动，也可能只是缺了图片或数据。先核对程序从哪里读取内容。",
+          "engineer": "MDBT1 通过 QSPI_CS、QSPI_DATA0、QSPI_DATA1、QSPI_SCK 连接串行闪存。是否承载启动程序、文件系统或资源取决于固件。不装可能导致不能启动，也可能只是缺了图片或数据。先核对程序从哪里读取内容。 接线为 QSPI_CS ↔ IC2.1 (SSEL)，QSPI_DATA1 ↔ IC2.2 (MISO)，QSPI_DATA2 ↔ IC2.3 (WP#/IO2)，GND ↔ IC2.4 (VSS)。",
+          "evidence": [
+            "QSPI_CS ↔ IC2.1 (SSEL) ↔ MDBT1.44 (P0.20)",
+            "QSPI_DATA1 ↔ IC2.2 (MISO) ↔ MDBT1.46 (P0.22)",
+            "QSPI_DATA2 ↔ IC2.3 (WP#/IO2)",
+            "GND ↔ IC2.4 (VSS)",
+            "QSPI_DATA0 ↔ IC2.5 (MOSI) ↔ MDBT1.41 (P0.17)",
+            "QSPI_SCK ↔ IC2.6 (SCK) ↔ MDBT1.42 (P0.19)",
+            "QSPI_DATA3 ↔ IC2.7 (HOLD#/IO3)",
+            "3.3V ↔ IC2.8 (VCC)"
+          ],
+          "after": {
+            "detected": "IC2 的装配用途",
+            "beginner": "IC2 的 1 脚与MDBT1 的 44 脚（P0.20） 直接相连。留空后，IC2 不再接入 QSPI_CS。还需确认这个脚在 SPIFLASH_8PIN 上负责输入、输出还是供电，才能判断MDBT1 的哪项功能会受影响。",
+            "engineer": "IC2 的 1 脚与MDBT1 的 44 脚（P0.20） 直接相连。留空后，IC2 不再接入 QSPI_CS。还需确认这个脚在 SPIFLASH_8PIN 上负责输入、输出还是供电，才能判断MDBT1 的哪项功能会受影响。",
+            "evidence": [
+              "IC2 · 1/SSEL ↔ MDBT1 · 44/P0.20（QSPI_CS）",
+              "IC2 · 2/MISO ↔ MDBT1 · 46/P0.22（QSPI_DATA1）",
+              "IC2 · 3/WP#/IO2 ↔ MDBT1 · 45/P0.23（QSPI_DATA2）",
+              "IC2 · 4/VSS ↔ C1 · 1 ↔ C10 · 1（GND）",
+              "IC2 · 5/MOSI ↔ MDBT1 · 41/P0.17（QSPI_DATA0）",
+              "IC2 · 6/SCK（JW_ISOLATED_PIN）",
+              "IC2 · 7/HOLD#/IO3 ↔ MDBT1 · 43/P0.21（QSPI_DATA3）",
+              "IC2 · 8/VCC ↔ C1 · 2 ↔ C13 · 2（3.3V）"
+            ]
+          }
+        },
+        {
+          "ref": "IC4",
+          "pad": "3",
+          "from": "PDM_CLK",
+          "role": "麦克风",
+          "detected": "数字麦克风",
+          "basic": true,
+          "technical": true,
+          "matched": true,
+          "changed": true,
+          "beginner": "它把声音变成一串电信号。芯片给出节拍，再按这个节拍读回声音数据。不装会失去声音输入，和扬声器能否发声是两回事。",
+          "engineer": "PDM 麦克风时钟接 PDM_CLK，数据接 PDM_DAT。接口线名不能代替对采样模式的确认。不装会失去声音输入，和扬声器能否发声是两回事。 接线为 3.3V ↔ IC4.1 (VDD)，GND ↔ IC4.2 (L/R) ↔ IC4.5 (GND) ↔ IC4.6 (GND) ↔ IC4.7 (GND) ↔ IC4.8 (GND)，PDM_CLK ↔ IC4.3 (CLK)，PDM_DAT ↔ IC4.4 (DATA)。",
+          "evidence": [
+            "3.3V ↔ IC4.1 (VDD)",
+            "GND ↔ IC4.2 (L/R) ↔ IC4.5 (GND) ↔ IC4.6 (GND) ↔ IC4.7 (GND) ↔ IC4.8 (GND)",
+            "PDM_CLK ↔ IC4.3 (CLK) ↔ MDBT1.18 (P0.01/XL2)",
+            "PDM_DAT ↔ IC4.4 (DATA) ↔ MDBT1.17 (P0.00/XL1)"
+          ],
+          "after": {
+            "detected": "IC4 的装配用途",
+            "beginner": "IC4 的 4 脚与MDBT1 的 17 脚（P0.00/XL1） 直接相连。留空后，IC4 不再接入 PDM_DAT。还需确认这个脚在 MIC_PDM 上负责输入、输出还是供电，才能判断MDBT1 的哪项功能会受影响。",
+            "engineer": "IC4 的 4 脚与MDBT1 的 17 脚（P0.00/XL1） 直接相连。留空后，IC4 不再接入 PDM_DAT。还需确认这个脚在 MIC_PDM 上负责输入、输出还是供电，才能判断MDBT1 的哪项功能会受影响。",
+            "evidence": [
+              "IC4 · 1/VDD ↔ C1 · 2 ↔ C13 · 2（3.3V）",
+              "IC4 · 2/L/R ↔ C1 · 1 ↔ C10 · 1（GND）",
+              "IC4 · 5/GND ↔ C1 · 1 ↔ C10 · 1（GND）",
+              "IC4 · 6/GND ↔ C1 · 1 ↔ C10 · 1（GND）",
+              "IC4 · 7/GND ↔ C1 · 1 ↔ C10 · 1（GND）",
+              "IC4 · 8/GND ↔ C1 · 1 ↔ C10 · 1（GND）",
+              "IC4 · 3/CLK（JW_ISOLATED_PIN）",
+              "IC4 · 4/DATA ↔ MDBT1 · 17/P0.00/XL1（PDM_DAT）"
+            ]
+          }
+        },
+        {
+          "ref": "R4",
+          "pad": "2",
+          "from": "GND",
+          "role": "充电电流",
+          "detected": "充电电流设置",
+          "basic": true,
+          "technical": true,
+          "matched": true,
+          "changed": true,
+          "beginner": "充电芯片会根据这颗电阻的大小决定充电电流。少装会改变充电设定。即便不需要充电指示灯，也应保留这颗电阻。",
+          "engineer": "R4.1 (1) 接 N$12，R4.2 (2) 接 GND。U3.5 (PROG) 经 R4 接地并设定充电电流。按 Microchip DS20001984H 的恒流设定关系，I_REG ≈ 1000 / R_PROG(kΩ) = 1000 / 4.7 ≈ 213 mA。实际电流还受输入、温度和充电阶段限制。少装会改变充电设定。即便不需要充电指示灯，也应保留这颗电阻。",
+          "evidence": [
+            "R4.1 (1) → N$12 ↔ U3.5 (PROG)",
+            "R4.2 (2) → GND ↔ C1.1 (1)、C10.1 (1)、C12.1 (1)"
+          ],
+          "after": {
+            "detected": "R4 的装配用途",
+            "beginner": "R4 把 U3 的 5 脚（PROG）连到JW_ISOLATED_PIN 这条线。少焊 R4，经过这颗电阻的路就断了。先核对 N$12 和 JW_ISOLATED_PIN 之间是否还需要经过这颗电阻的电流。",
+            "engineer": "R4（4.7K） 串接 N$12 与 JW_ISOLATED_PIN。留空会断开这条路。以两个引脚的实际压差 ΔV 和非零阻值 R 复核电流，I = ΔV / R。",
+            "evidence": [
+              "R4 · 1 ↔ U3 · 5/PROG（N$12）",
+              "R4 · 2（JW_ISOLATED_PIN）"
+            ]
+          }
+        }
+      ],
+      "recovered": [
+        {
+          "ref": "D+",
+          "feature": "USB 数据测试点",
+          "beginner": "这是给探针接触的位置，可以在这里查看信号。去掉会少一个测试位置，不一定能省下采购费用。",
+          "engineer": "D+ 直连 X1.D+。保留测试点和保留信号线是两件事。去掉会少一个测试位置，不一定能省下采购费用。 接线为 D+ ↔ D+.TP。",
+          "evidence": [
+            "D+ ↔ D+.TP ↔ X1.D+"
+          ],
+          "verify": "核实测试夹具、调试步骤和阻抗要求。"
+        },
+        {
+          "ref": "D-",
+          "feature": "USB 数据测试点",
+          "beginner": "这是给探针接触的位置，可以在这里查看信号。去掉会少一个测试位置，不一定能省下采购费用。",
+          "engineer": "D- 直连 X1.D-。保留测试点和保留信号线是两件事。去掉会少一个测试位置，不一定能省下采购费用。 接线为 D- ↔ D-.TP。",
+          "evidence": [
+            "D- ↔ D-.TP ↔ X1.D-"
+          ],
+          "verify": "核实测试夹具、调试步骤和阻抗要求。"
+        },
+        {
+          "ref": "IC2",
+          "feature": "外部闪存",
+          "beginner": "它用来保存程序或数据，断电后内容还能留下。主控用一根线选中它，再用其他线读写。不装可能导致不能启动，也可能只是缺了图片或数据。先核对程序从哪里读取内容。",
+          "engineer": "MDBT1 通过 QSPI_CS、QSPI_DATA0、QSPI_DATA1、QSPI_SCK 连接串行闪存。是否承载启动程序、文件系统或资源取决于固件。不装可能导致不能启动，也可能只是缺了图片或数据。先核对程序从哪里读取内容。 接线为 QSPI_CS ↔ IC2.1 (SSEL)，QSPI_DATA1 ↔ IC2.2 (MISO)，QSPI_DATA2 ↔ IC2.3 (WP#/IO2)，GND ↔ IC2.4 (VSS)。",
+          "evidence": [
+            "QSPI_CS ↔ IC2.1 (SSEL) ↔ MDBT1.44 (P0.20)",
+            "QSPI_DATA1 ↔ IC2.2 (MISO) ↔ MDBT1.46 (P0.22)",
+            "QSPI_DATA2 ↔ IC2.3 (WP#/IO2)",
+            "GND ↔ IC2.4 (VSS)",
+            "QSPI_DATA0 ↔ IC2.5 (MOSI) ↔ MDBT1.41 (P0.17)",
+            "QSPI_SCK ↔ IC2.6 (SCK) ↔ MDBT1.42 (P0.19)",
+            "QSPI_DATA3 ↔ IC2.7 (HOLD#/IO3)",
+            "3.3V ↔ IC2.8 (VCC)"
+          ],
+          "verify": "确认启动配置、容量和写入流程。"
+        },
+        {
+          "ref": "IC4",
+          "feature": "数字麦克风",
+          "beginner": "它把声音变成一串电信号。芯片给出节拍，再按这个节拍读回声音数据。不装会失去声音输入，和扬声器能否发声是两回事。",
+          "engineer": "PDM 麦克风时钟接 PDM_CLK，数据接 PDM_DAT。接口线名不能代替对采样模式的确认。不装会失去声音输入，和扬声器能否发声是两回事。 接线为 3.3V ↔ IC4.1 (VDD)，GND ↔ IC4.2 (L/R) ↔ IC4.5 (GND) ↔ IC4.6 (GND) ↔ IC4.7 (GND) ↔ IC4.8 (GND)，PDM_CLK ↔ IC4.3 (CLK)，PDM_DAT ↔ IC4.4 (DATA)。",
+          "evidence": [
+            "3.3V ↔ IC4.1 (VDD)",
+            "GND ↔ IC4.2 (L/R) ↔ IC4.5 (GND) ↔ IC4.6 (GND) ↔ IC4.7 (GND) ↔ IC4.8 (GND)",
+            "PDM_CLK ↔ IC4.3 (CLK) ↔ MDBT1.18 (P0.01/XL2)",
+            "PDM_DAT ↔ IC4.4 (DATA) ↔ MDBT1.17 (P0.00/XL1)"
+          ],
+          "verify": "核实程序是否录音或检测音量。"
+        },
+        {
+          "ref": "LED1",
+          "feature": "可编程彩灯与输出端",
+          "beginner": "这颗彩灯接收来自控制芯片 MDBT1 的颜色指令。图上还看不出有下一颗灯靠它接收指令。去掉会少一个发光点。还要检查输出有没有用于外接灯和程序里的灯数设置。",
+          "engineer": "MDBT1.38 (P0.16) 送入 LED1.1 (DI)，没有看到输出直连下一颗灯的输入脚。灯珠的电源和传递数据的线路分开。去掉会少一个发光点。还要检查输出有没有用于外接灯和程序里的灯数设置。 接线为 NEOPIX ↔ LED1.1 (DI)，3.3V ↔ LED1.2 (VDD)，GND ↔ LED1.4 (GND)。",
+          "evidence": [
+            "NEOPIX ↔ LED1.1 (DI) ↔ MDBT1.38 (P0.16)",
+            "3.3V ↔ LED1.2 (VDD)",
+            "GND ↔ LED1.4 (GND)"
+          ],
+          "verify": "核对供电、数据方向、实际装配和灯的编号。"
+        },
+        {
+          "ref": "MDBT1",
+          "feature": "无线主控模组",
+          "beginner": "这个小模块负责运行程序、读写其他芯片，还能无线通信。即使产品不用无线功能，也要靠它执行程序。不装会同时失去程序控制和无线能力。",
+          "engineer": "MDBT50 主控模块的电源接 3.3V，复位接 RESET，调试口为 SWCLK 和 SWDIO。实际无线协议取决于固件。不装会同时失去程序控制和无线能力。 接线为 GND ↔ MDBT1.1 (GND@1) ↔ MDBT1.2 (GND@2) ↔ MDBT1.15 (GND@15) ↔ MDBT1.33 (GND@33) ↔ MDBT1.55 (GND@55)，LED2 ↔ MDBT1.3 (P1.10)，D3 ↔ MDBT1.4 (P1.11)，A5 ↔ MDBT1.9 (P0.03/AIN1)。",
+          "evidence": [
+            "GND ↔ MDBT1.1 (GND@1) ↔ MDBT1.2 (GND@2) ↔ MDBT1.15 (GND@15) ↔ MDBT1.33 (GND@33) ↔ MDBT1.55 (GND@55)",
+            "LED2 ↔ MDBT1.3 (P1.10)",
+            "D3 ↔ MDBT1.4 (P1.11)",
+            "A5 ↔ MDBT1.9 (P0.03/AIN1)",
+            "VDIV ↔ MDBT1.10 (P0.29/AIN5)",
+            "A4 ↔ MDBT1.11 (P0.02/AIN0)",
+            "AREF ↔ MDBT1.12 (P0.31/AIN7)",
+            "A3 ↔ MDBT1.13 (P0.28/AIN4)",
+            "A2 ↔ MDBT1.14 (P0.30/AIN6)",
+            "D10 ↔ MDBT1.16 (P0.27)",
+            "PDM_DAT ↔ MDBT1.17 (P0.00/XL1)",
+            "PDM_CLK ↔ MDBT1.18 (P0.01/XL2)",
+            "D9 ↔ MDBT1.19 (P0.26)",
+            "A0 ↔ MDBT1.20 (P0.04/AIN2)",
+            "A1 ↔ MDBT1.21 (P0.05/AIN3)",
+            "D11 ↔ MDBT1.22 (P0.06)",
+            "D6 ↔ MDBT1.23 (P0.07)",
+            "D12 ↔ MDBT1.24 (P0.08)",
+            "D5 ↔ MDBT1.25 (P1.08)",
+            "D13 ↔ MDBT1.26 (P1.09)",
+            "SCL ↔ MDBT1.27 (P0.11)",
+            "3.3V ↔ MDBT1.28 (VDD) ↔ MDBT1.30 (VDDH)",
+            "SDA ↔ MDBT1.29 (P0.12)",
+            "DCCH ↔ MDBT1.31 (DCCH)",
+            "VBUS ↔ MDBT1.32 (VBUS)",
+            "USBD- ↔ MDBT1.34 (D-)",
+            "USBD+ ↔ MDBT1.35 (D+)",
+            "SCK ↔ MDBT1.36 (P0.14)",
+            "MOSI ↔ MDBT1.37 (P0.13)",
+            "NEOPIX ↔ MDBT1.38 (P0.16)",
+            "MISO ↔ MDBT1.39 (P0.15)",
+            "RESET ↔ MDBT1.40 (P0.18/RESET) ↔ MS1.1 (!RESET) ↔ SW1.B (S)",
+            "QSPI_DATA0 ↔ MDBT1.41 (P0.17)",
+            "QSPI_SCK ↔ MDBT1.42 (P0.19)",
+            "QSPI_DATA3 ↔ MDBT1.43 (P0.21)",
+            "QSPI_CS ↔ MDBT1.44 (P0.20)",
+            "QSPI_DATA2 ↔ MDBT1.45 (P0.23)",
+            "QSPI_DATA1 ↔ MDBT1.46 (P0.22)",
+            "APDS_IRQ ↔ MDBT1.47 (P1.00)",
+            "RXD ↔ MDBT1.48 (P0.24)",
+            "TXD ↔ MDBT1.49 (P0.25)",
+            "SWITCH ↔ MDBT1.50 (P1.02)",
+            "SWDIO ↔ MDBT1.51 (SWDIO) ↔ SWD.TP",
+            "NFC2 ↔ MDBT1.52 (P0.09/NFC1)",
+            "SWCLK ↔ MDBT1.53 (SWDCLK)",
+            "D2 ↔ MDBT1.54 (P0.10/NFC2)"
+          ],
+          "verify": "核实完整模组型号、程序下载和外设分配。"
+        },
+        {
+          "ref": "MS1",
+          "feature": "主板扩展接口",
+          "beginner": "这里把主板电源和多根信号线引到外面，方便再接一个模块。这些脚也可能同时连着板上原有的零件。少焊可能影响供电和外接设备。先查线束和固定方式。",
+          "engineer": "引出串口 TXD、RXD 和总线 SDA、SCL。先核实接口符号是否对应实际排针或主板本体。少焊可能影响供电和外接设备。先查线束和固定方式。 接线为 RESET ↔ MS1.1 (!RESET)，3.3V ↔ MS1.2 (3V)，AREF ↔ MS1.3 (AREF)，GND ↔ MS1.4 (GND)。",
+          "evidence": [
+            "RESET ↔ MS1.1 (!RESET)",
+            "3.3V ↔ MS1.2 (3V)",
+            "AREF ↔ MS1.3 (AREF)",
+            "GND ↔ MS1.4 (GND)",
+            "A0 ↔ MS1.5 (GPIOA0)",
+            "A1 ↔ MS1.6 (GPIOA1)",
+            "A2 ↔ MS1.7 (GPIOA2)",
+            "A3 ↔ MS1.8 (GPIOA3)",
+            "A4 ↔ MS1.9 (GPIOA4)",
+            "A5 ↔ MS1.10 (GPIOA5)",
+            "SCK ↔ MS1.11 (GPIOSCK)",
+            "MOSI ↔ MS1.12 (GPIOMOSI)",
+            "MISO ↔ MS1.13 (GPIOMISO)",
+            "RXD ↔ MS1.14 (GPIORX)",
+            "TXD ↔ MS1.15 (GPIOTX) ↔ MDBT1.49 (P0.25)",
+            "D2 ↔ MS1.16 (NC)",
+            "SDA ↔ MS1.17 (GPIOSDA) ↔ IC1.14 (SDA) ↔ IC3.11 (SDA) ↔ MDBT1.29 (P0.12) ↔ U1.1 (SDA) ↔ U4.1 (SDA) ↔ U5.3 (SDI)",
+            "SCL ↔ MS1.18 (GPIOSCL)",
+            "D5 ↔ MS1.19 (GPIO5)",
+            "D6 ↔ MS1.20 (GPIO6)",
+            "D9 ↔ MS1.21 (GPIO9)",
+            "D10 ↔ MS1.22 (GPIO10)",
+            "D11 ↔ MS1.23 (GPIO11)",
+            "D12 ↔ MS1.24 (GPIO12)",
+            "D13 ↔ MS1.25 (GPIO13)",
+            "VBUS ↔ MS1.26 (USB)",
+            "EN ↔ MS1.27 (EN)",
+            "VBAT ↔ MS1.28 (VBAT)"
+          ],
+          "verify": "确认引脚方向、内部共用信号和装配形式。"
+        },
+        {
+          "ref": "R1",
+          "feature": "控制器状态指示灯限流",
+          "beginner": "这颗电阻限制流过 D2 的电流。由芯片控制灯的亮灭。具体表示哪种状态，要看程序。留空会断开这一路指示。短接会失去限流，可能损坏灯或驱动脚。",
+          "engineer": "正向电流路径为 D13 → R1 → D2 → GND。信号端接 MDBT1.26 (P1.09)。由芯片控制灯的亮灭。具体表示哪种状态，要看程序。留空会断开这一路指示。短接会失去限流，可能损坏灯或驱动脚。 接线为 D13 ↔ R1.1，N$5 ↔ R1.2。",
+          "evidence": [
+            "D13 ↔ R1.1 ↔ MDBT1.26 (P1.09)",
+            "N$5 ↔ R1.2 ↔ D2.A",
+            "GND ↔ D2.C (K)"
+          ],
+          "verify": "核对指示需求、驱动能力和灯的正向压降。"
+        },
+        {
+          "ref": "R10",
+          "feature": "USB 数据线串联电阻",
+          "beginner": "电脑和芯片传数据时，信号要经过这颗电阻。电阻能减轻电压快速变化时产生的反复波动。少装会断开这根数据线，短接又会改变信号质量。",
+          "engineer": "MDBT1.34 (D-) 经 R10 到 X1.D-。这是 USB 数据对中的一根，需同时核实另一根的阻值和驱动端要求。少装会断开这根数据线，短接又会改变信号质量。 接线为 D- ↔ R10.1，USBD- ↔ R10.2。",
+          "evidence": [
+            "D- ↔ R10.1 ↔ X1.D-",
+            "USBD- ↔ R10.2 ↔ MDBT1.34 (D-)"
+          ],
+          "verify": "核实收发器推荐阻值和两根信号的波形。"
+        },
+        {
+          "ref": "R11",
+          "feature": "USB 数据线串联电阻",
+          "beginner": "电脑和芯片传数据时，信号要经过这颗电阻。电阻能减轻电压快速变化时产生的反复波动。少装会断开这根数据线，短接又会改变信号质量。",
+          "engineer": "MDBT1.35 (D+) 经 R11 到 X1.D+。这是 USB 数据对中的一根，需同时核实另一根的阻值和驱动端要求。少装会断开这根数据线，短接又会改变信号质量。 接线为 D+ ↔ R11.1，USBD+ ↔ R11.2。",
+          "evidence": [
+            "D+ ↔ R11.1 ↔ X1.D+",
+            "USBD+ ↔ R11.2 ↔ MDBT1.35 (D+)"
+          ],
+          "verify": "核实收发器推荐阻值和两根信号的波形。"
+        },
+        {
+          "ref": "SW2",
+          "feature": "主控按键输入",
+          "beginner": "按下时，按键把信号线接到地，电压降到接近零伏。松开以后，要靠其他电路或芯片内部把电压拉回去。不装会失去这个手动输入。先确认菜单、配对或测试是否要用。",
+          "engineer": "MDBT1.50 (P1.02) 接 SWITCH，按下时拉低。确认内部上拉和按键消抖设置。不装会失去这个手动输入。先确认菜单、配对或测试是否要用。 接线为 GND ↔ SW2.A (P) ↔ SW2.A' (P1)，SWITCH ↔ SW2.B (S) ↔ SW2.B' (S1)。",
+          "evidence": [
+            "GND ↔ SW2.A (P) ↔ SW2.A' (P1)",
+            "SWITCH ↔ SW2.B (S) ↔ SW2.B' (S1) ↔ MDBT1.50 (P1.02)"
+          ],
+          "verify": "检查固件中的按键映射。"
+        },
+        {
+          "ref": "SWC",
+          "feature": "下载调试测试点",
+          "beginner": "这是给探针接触的位置，可以在这里查看信号。去掉会少一个测试位置，不一定能省下采购费用。",
+          "engineer": "SWCLK 直连 MDBT1.53 (SWDCLK)。保留测试点和保留信号线是两件事。去掉会少一个测试位置，不一定能省下采购费用。 接线为 SWCLK ↔ SWC.TP。",
+          "evidence": [
+            "SWCLK ↔ SWC.TP ↔ MDBT1.53 (SWDCLK)"
+          ],
+          "verify": "核实测试夹具、调试步骤和阻抗要求。"
+        },
+        {
+          "ref": "SWD",
+          "feature": "下载调试测试点",
+          "beginner": "这是给探针接触的位置，可以在这里查看信号。去掉会少一个测试位置，不一定能省下采购费用。",
+          "engineer": "SWDIO 直连 MDBT1.51 (SWDIO)。保留测试点和保留信号线是两件事。去掉会少一个测试位置，不一定能省下采购费用。 接线为 SWDIO ↔ SWD.TP。",
+          "evidence": [
+            "SWDIO ↔ SWD.TP ↔ MDBT1.51 (SWDIO)"
+          ],
+          "verify": "核实测试夹具、调试步骤和阻抗要求。"
+        },
+        {
+          "ref": "TP1",
+          "feature": "近场通信引脚测试点",
+          "beginner": "这是给探针接触的位置，可以在这里查看信号。图上线的编号和芯片脚上写的编号不一样，测量前要查清对应关系。去掉会少一个测试位置，不一定能省下采购费用。",
+          "engineer": "NFC2 直连 MDBT1.52 (P0.09/NFC1)。网名与脚名的 NFC 编号不一致，不据此确认天线接法。去掉会少一个测试位置，不一定能省下采购费用。 接线为 NFC2 ↔ TP1.TP。",
+          "evidence": [
+            "NFC2 ↔ TP1.TP ↔ MDBT1.52 (P0.09/NFC1)"
+          ],
+          "verify": "核实测试夹具、调试步骤和阻抗要求。"
+        },
+        {
+          "ref": "U2",
+          "feature": "带独立使能的稳压供电",
+          "beginner": "它把电源电压调到后面零件需要的范围。还有一个单独的控制脚，可以让它开始或停止供电。不装会失去这路稳压电源，直接跨接可能把较高的电压送到低压器件上。",
+          "engineer": "输入 VHI，输出 3.3V，使能脚接 EN。需要确认使能电平，不能仅凭电源线名认定已开启。不装会失去这路稳压电源，直接跨接可能把较高的电压送到低压器件上。 接线为 VHI ↔ U2.1 (IN)，GND ↔ U2.2 (GND)，EN ↔ U2.3 (EN)，3.3V ↔ U2.5 (OUT)。",
+          "evidence": [
+            "VHI ↔ U2.1 (IN)",
+            "GND ↔ U2.2 (GND)",
+            "EN ↔ U2.3 (EN) ↔ MS1.27 (EN) ↔ R12.2 (1)",
+            "3.3V ↔ U2.5 (OUT) ↔ C1.2"
+          ],
+          "verify": "复核输入输出范围、使能、负载电流和温升。"
+        },
+        {
+          "ref": "U5",
+          "feature": "气压检测",
+          "beginner": "这颗传感器测量周围的气压，板上的程序可以通过数据线读取测量结果。不装将失去这一路环境测量。",
+          "engineer": "U5 是气压传感器，供电接 3.3V。U5.3 (SDI) 接 SDA，U5.4 (SCK) 接 SCL。片选脚接 3.3V。通信方式和引脚复用需核对接口配置。不装将失去这一路环境测量。 接线为 GND ↔ U5.1 (GND) ↔ U5.7 (GND)，3.3V ↔ U5.2 (CSB) ↔ U5.5 (SDO) ↔ U5.6 (VDDIO) ↔ U5.8 (VDD)，SDA ↔ U5.3 (SDI)，SCL ↔ U5.4 (SCK)。",
+          "evidence": [
+            "GND ↔ U5.1 (GND) ↔ U5.7 (GND)",
+            "3.3V ↔ U5.2 (CSB) ↔ U5.5 (SDO) ↔ U5.6 (VDDIO) ↔ U5.8 (VDD)",
+            "SDA ↔ U5.3 (SDI) ↔ IC1.14 (SDA)",
+            "SCL ↔ U5.4 (SCK) ↔ IC1.13 (SCL)"
+          ],
+          "verify": "检查接口模式、上拉电压和传感器开孔。"
+        },
+        {
+          "ref": "X3",
+          "feature": "电池充放电插座",
+          "beginner": "这只插座接电池。接入外部电源后，板上的充电芯片也通过这条线给电池充电。不装就不能从这里接电池。即使只靠外部电源，也要验证断电后的功能。",
+          "engineer": "VBAT 直达 U3.3 (VBAT)，负极接地。插头能插入也要核对正负极顺序。不装就不能从这里接电池。即使只靠外部电源，也要验证断电后的功能。 接线为 GND ↔ X3.1 ↔ X3.NC1 (P$1) ↔ X3.NC2 (P$1)，VBAT ↔ X3.2。",
+          "evidence": [
+            "GND ↔ X3.1 ↔ X3.NC1 (P$1) ↔ X3.NC2 (P$1)",
+            "VBAT ↔ X3.2 ↔ U3.3 (VBAT)"
+          ],
+          "verify": "复核电池规格、接头极性和充电要求。"
+        }
+      ],
+      "confirmedThenRechecked": []
+    },
+    {
+      "name": "Adafruit Metro RP2040.sch",
+      "source": "https://github.com/adafruit/Adafruit-Metro-RP2040-PCB/blob/9fe571ea428c5c2bc1b7593dadf61e8ef804f480/Adafruit%20Metro%20RP2040.sch",
+      "sha256": "9cd726273bfcf0257d6d3414780a56ccb5ce3817636960779d1d62c826665955",
+      "sheets": 1,
+      "components": 73,
+      "nets": 64,
+      "pending": [],
+      "protect": [
+        "X3",
+        "U2",
+        "U1",
+        "F2",
+        "IC2",
+        "U6",
+        "X1",
+        "CONN1",
+        "Y1",
+        "SWD"
+      ],
+      "candidates": [
+        [
+          "R2",
+          "ON"
+        ],
+        [
+          "R11",
+          "L"
+        ]
+      ],
+      "forbidden": [],
+      "checks": [
+        {
+          "ref": "CONN1",
+          "pad": "3",
+          "from": "SDA",
+          "role": "总线",
+          "detected": "两线通信与供电接口",
+          "basic": true,
+          "technical": true,
+          "matched": true,
+          "changed": true,
+          "beginner": "这个接口用两根线通信，一根传数据，另一根提供时钟，还接着 3.3V 和地。不装就少了从这里接电或传数据的入口。先确认供电和下一个设备是否经过这里。",
+          "engineer": "CONN1 引出 I²C 总线的 SDA、SCL，还接到 3.3V 和地。检查供电方向和上拉来源。不装就少了从这里接电或传数据的入口。先确认供电和下一个设备是否经过这里。 接线为 GND ↔ CONN1.1 (GND) ↔ CONN1.MT1 (MT) ↔ CONN1.MT2 (MT)，3.3V ↔ CONN1.2 (V+)，SDA ↔ CONN1.3 (SDA)，SCL ↔ CONN1.4 (SCL)。",
+          "evidence": [
+            "GND ↔ CONN1.1 (GND) ↔ CONN1.MT1 (MT) ↔ CONN1.MT2 (MT)",
+            "3.3V ↔ CONN1.2 (V+)",
+            "SDA ↔ CONN1.3 (SDA)",
+            "SCL ↔ CONN1.4 (SCL) ↔ IC2.28 (GPIO17) ↔ IOH.1"
+          ],
+          "after": {
+            "detected": "接口信号只有一个端点",
+            "beginner": "这只脚虽然有线名，图里却找不到接在另一头的零件。这个插座可能仍有电，却无法和主板正常传数据。先核对漏接、跨页连接和导出范围，不能据此判断可以不装。",
+            "engineer": "CONN1.3 (SDA) 在 JW_ISOLATED_PIN 上只有这一个端点。这个插座可能仍有电，却无法和主板正常传数据。先核对漏接、跨页连接和导出范围，不能据此判断可以不装。 接线为 GND ↔ CONN1.1 (GND) ↔ CONN1.MT1 (MT) ↔ CONN1.MT2 (MT)，3.3V ↔ CONN1.2 (V+)，JW_ISOLATED_PIN ↔ CONN1.3 (SDA)，SCL ↔ CONN1.4 (SCL)。",
+            "evidence": [
+              "GND ↔ CONN1.1 (GND) ↔ CONN1.MT1 (MT) ↔ CONN1.MT2 (MT)",
+              "3.3V ↔ CONN1.2 (V+)",
+              "JW_ISOLATED_PIN ↔ CONN1.3 (SDA)",
+              "SCL ↔ CONN1.4 (SCL)"
+            ]
+          }
+        },
+        {
+          "ref": "LED2",
+          "pad": "1",
+          "from": "NEOPIX",
+          "role": "彩灯",
+          "detected": "可编程彩灯与输出端",
+          "basic": true,
+          "technical": true,
+          "matched": true,
+          "changed": true,
+          "beginner": "这颗彩灯接收来自控制芯片 IC2 的颜色指令。图上还看不出有下一颗灯靠它接收指令。去掉会少一个发光点。还要检查输出有没有用于外接灯和程序里的灯数设置。",
+          "engineer": "IC2.17 (GPIO14) 送入 LED2.1 (DI)，没有看到输出直连下一颗灯的输入脚。灯珠的电源和传递数据的线路分开。去掉会少一个发光点。还要检查输出有没有用于外接灯和程序里的灯数设置。 接线为 NEOPIX ↔ LED2.1 (DI)，3.3V ↔ LED2.2 (VDD)，GND ↔ LED2.4 (GND)。",
+          "evidence": [
+            "NEOPIX ↔ LED2.1 (DI) ↔ IC2.17 (GPIO14)",
+            "3.3V ↔ LED2.2 (VDD)",
+            "GND ↔ LED2.4 (GND)"
+          ],
+          "after": {
+            "detected": "LED2 的装配用途",
+            "beginner": "LED2 的 2 脚与C10 的 1 脚 直接相连。留空后，LED2 不再接入 3.3V。还需确认这个脚在 WS2812B 上负责输入、输出还是供电，才能判断C10 的哪项功能会受影响。",
+            "engineer": "LED2 的 2 脚与C10 的 1 脚 直接相连。留空后，LED2 不再接入 3.3V。还需确认这个脚在 WS2812B 上负责输入、输出还是供电，才能判断C10 的哪项功能会受影响。",
+            "evidence": [
+              "LED2 · 1/DI（JW_ISOLATED_PIN）",
+              "LED2 · 2/VDD ↔ C10 · 1 ↔ C11 · 1（3.3V）",
+              "LED2 · 4/GND ↔ C10 · 2 ↔ C11 · 2（GND）"
+            ]
+          }
+        },
+        {
+          "ref": "U6",
+          "pad": "6",
+          "from": "QSPI_SCK",
+          "role": "闪存",
+          "detected": "外部闪存",
+          "basic": true,
+          "technical": true,
+          "matched": true,
+          "changed": true,
+          "beginner": "它用来保存程序或数据，断电后内容还能留下。主控用一根线选中它，再用其他线读写。不装可能导致不能启动，也可能只是缺了图片或数据。先核对程序从哪里读取内容。",
+          "engineer": "IC2 通过 QSPI_CS、QSPI_DATA[0]、QSPI_DATA[1]、QSPI_SCK 连接串行闪存。是否承载启动程序、文件系统或资源取决于固件。不装可能导致不能启动，也可能只是缺了图片或数据。先核对程序从哪里读取内容。 接线为 QSPI_CS ↔ U6.1 (SSEL)，QSPI_DATA[1] ↔ U6.2 (MISO)，QSPI_DATA[2] ↔ U6.3 (WP#/IO2)，GND ↔ U6.4 (VSS)。",
+          "evidence": [
+            "QSPI_CS ↔ U6.1 (SSEL) ↔ IC2.56 (!QSPI_CS)",
+            "QSPI_DATA[1] ↔ U6.2 (MISO) ↔ IC2.55 (QSPI_SD1)",
+            "QSPI_DATA[2] ↔ U6.3 (WP#/IO2)",
+            "GND ↔ U6.4 (VSS)",
+            "QSPI_DATA[0] ↔ U6.5 (MOSI) ↔ IC2.53 (QSPI_SD0)",
+            "QSPI_SCK ↔ U6.6 (SCK) ↔ IC2.52 (QSPI_SCLK)",
+            "QSPI_DATA[3] ↔ U6.7 (HOLD#/IO3)",
+            "3.3V ↔ U6.8 (VCC)"
+          ],
+          "after": {
+            "detected": "U6 的装配用途",
+            "beginner": "U6 的 2 脚与IC2 的 55 脚（QSPI_SD1） 直接相连。留空后，U6 不再接入 QSPI_DATA[1]。还需确认这个脚在 SPIFLASH_8PIN 上负责输入、输出还是供电，才能判断IC2 的哪项功能会受影响。",
+            "engineer": "U6 的 2 脚与IC2 的 55 脚（QSPI_SD1） 直接相连。留空后，U6 不再接入 QSPI_DATA[1]。还需确认这个脚在 SPIFLASH_8PIN 上负责输入、输出还是供电，才能判断IC2 的哪项功能会受影响。",
+            "evidence": [
+              "U6 · 1/SSEL ↔ IC2 · 56/!QSPI_CS ↔ R17 · 1（QSPI_CS）",
+              "U6 · 2/MISO ↔ IC2 · 55/QSPI_SD1（QSPI_DATA[1]）",
+              "U6 · 3/WP#/IO2 ↔ IC2 · 54/QSPI_SD2（QSPI_DATA[2]）",
+              "U6 · 4/VSS ↔ C10 · 2 ↔ C11 · 2（GND）",
+              "U6 · 5/MOSI ↔ IC2 · 53/QSPI_SD0（QSPI_DATA[0]）",
+              "U6 · 6/SCK（JW_ISOLATED_PIN）",
+              "U6 · 7/HOLD#/IO3 ↔ IC2 · 51/QSPI_SD3（QSPI_DATA[3]）",
+              "U6 · 8/VCC ↔ C10 · 1 ↔ C11 · 1（3.3V）"
+            ]
+          }
+        },
+        {
+          "ref": "X1",
+          "pad": "2",
+          "from": "SDCS/SDIO_DAT3",
+          "role": "存储卡",
+          "detected": "存储卡接口",
+          "basic": true,
+          "technical": true,
+          "matched": true,
+          "changed": true,
+          "beginner": "这个卡座让板子读写存储卡。时钟线还连到其他零件，不能把整条线一起删掉。不装卡座就不能在这里插卡保存数据。",
+          "engineer": "X1.4 (SD_VDD) 接 3.3V，X1.5 (SCLK) 接 SCK/SDIO_CLK，X1.3 (DATA_IN) 接 MOSI/SDIO_CMD，X1.7 (DATA_OUT) 接 MISO/SDIO_DAT0，X1.2 (CS) 接 SDCS/SDIO_DAT3。时钟线还接有 IC2.29 (GPIO18)、ICSP.3 (3)。SPI 或 SD 模式要查固件。不装卡座就不能在这里插卡保存数据。",
+          "evidence": [
+            "X1.4 (SD_VDD) → 3.3V ↔ C10.1 (1)、C11.1 (1)、C13.1 (1)",
+            "X1.5 (SCLK) → SCK/SDIO_CLK ↔ IC2.29 (GPIO18)、ICSP.3 (3)",
+            "X1.3 (DATA_IN) → MOSI/SDIO_CMD ↔ IC2.30 (GPIO19)、ICSP.4 (4)",
+            "X1.7 (DATA_OUT) → MISO/SDIO_DAT0 ↔ IC2.31 (GPIO20)、ICSP.1 (1)",
+            "X1.6 (SD_VSS) → GND ↔ C10.2 (2)、C11.2 (2)、C12.2 (2)",
+            "X1.2 (CS) → SDCS/SDIO_DAT3 ↔ IC2.35 (GPIO23)、R3.1 (1)"
+          ],
+          "after": {
+            "detected": "存储卡片选路径待核对",
+            "beginner": "这是存储卡的插座。时钟线和数据线还在，但没找到同一个主控能直接选中这张卡的接线。先别按通信正常来删减这一路。",
+            "engineer": "X1.2 (CS) 接 JW_ISOLATED_PIN，X1.5 (SCLK) 接 SCK/SDIO_CLK，X1.3 (DATA_IN) 接 MOSI/SDIO_CMD，X1.7 (DATA_OUT) 接 MISO/SDIO_DAT0。无法确认 SPI 片选回到同一主控。检查是否改用 SD 模式或经过其他器件。先别按通信正常来删减这一路。",
+            "evidence": [
+              "X1.4 (SD_VDD) → 3.3V ↔ C10.1 (1)、C11.1 (1)、C13.1 (1)",
+              "X1.2 (CS) → JW_ISOLATED_PIN",
+              "X1.5 (SCLK) → SCK/SDIO_CLK ↔ IC2.29 (GPIO18)、ICSP.3 (3)",
+              "X1.3 (DATA_IN) → MOSI/SDIO_CMD ↔ IC2.30 (GPIO19)、ICSP.4 (4)",
+              "X1.7 (DATA_OUT) → MISO/SDIO_DAT0 ↔ IC2.31 (GPIO20)、ICSP.1 (1)",
+              "X1.6 (SD_VSS) → GND ↔ C10.2 (2)、C11.2 (2)、C12.2 (2)"
+            ]
+          }
+        }
+      ],
+      "recovered": [
+        {
+          "ref": "D+1",
+          "feature": "USB 数据测试点",
+          "beginner": "这是给探针接触的位置，可以在这里查看信号。去掉会少一个测试位置，不一定能省下采购费用。",
+          "engineer": "USB_D+ 直连 X3.A6 (D+)。保留测试点和保留信号线是两件事。去掉会少一个测试位置，不一定能省下采购费用。 接线为 USB_D+ ↔ D+1.TP。",
+          "evidence": [
+            "USB_D+ ↔ D+1.TP ↔ X3.A6 (D+)"
+          ],
+          "verify": "核实测试夹具、调试步骤和阻抗要求。"
+        },
+        {
+          "ref": "D-1",
+          "feature": "USB 数据测试点",
+          "beginner": "这是给探针接触的位置，可以在这里查看信号。去掉会少一个测试位置，不一定能省下采购费用。",
+          "engineer": "USB_D- 直连 X3.A7 (D-)。保留测试点和保留信号线是两件事。去掉会少一个测试位置，不一定能省下采购费用。 接线为 USB_D- ↔ D-1.TP。",
+          "evidence": [
+            "USB_D- ↔ D-1.TP ↔ X3.A7 (D-)"
+          ],
+          "verify": "核实测试夹具、调试步骤和阻抗要求。"
+        },
+        {
+          "ref": "DEBUG",
+          "feature": "程序下载和调试接口",
+          "beginner": "这里用两根信号线和一根地线连接调试器，方便给芯片写入程序、查看程序运行情况。少装会失去这个调试入口。先确认生产写程序和维修是否另有办法。",
+          "engineer": "SWCLK 和 SWDIO 接 IC2。这组接点没有单独引出目标板电源。少装会失去这个调试入口。先确认生产写程序和维修是否另有办法。 接线为 SWCLK ↔ DEBUG.1，GND ↔ DEBUG.2 ↔ DEBUG.MT1 (MT) ↔ DEBUG.MT2 (MT)，SWDIO ↔ DEBUG.3。",
+          "evidence": [
+            "SWCLK ↔ DEBUG.1 ↔ IC2.24 (SWCLK)",
+            "GND ↔ DEBUG.2 ↔ DEBUG.MT1 (MT) ↔ DEBUG.MT2 (MT)",
+            "SWDIO ↔ DEBUG.3 ↔ IC2.25 (SWDIO)"
+          ],
+          "verify": "检查调试器电压参考和连接方向。"
+        },
+        {
+          "ref": "R1",
+          "feature": "电源切换栅极分压",
+          "beginner": "两颗电阻分配输入电压，中间的电压控制电源开关。它会影响哪一路电源接通。少焊会改变开关条件，可能引起供电切换异常。",
+          "engineer": "TR1.1 (G) 在 R1、R16 中点。忽略栅极漏电，V栅 ≈ VIN × 100K / (100K + 100K) ≈ 输入的 50%。还需相对源极 +5V 判断。少焊会改变开关条件，可能引起供电切换异常。 接线为 N$11 ↔ R1.1，VIN ↔ R1.2。",
+          "evidence": [
+            "N$11 ↔ R1.1 ↔ TR1.1 (G) ↔ R16.2",
+            "VIN ↔ R1.2",
+            "GND ↔ R16.1",
+            "+5V ↔ TR1.2 (S)",
+            "VBUS ↔ TR1.3 (D)"
+          ],
+          "verify": "核实所有供电组合和反向电流。"
+        },
+        {
+          "ref": "R16",
+          "feature": "电源切换栅极分压",
+          "beginner": "两颗电阻分配输入电压，中间的电压控制电源开关。它会影响哪一路电源接通。少焊会改变开关条件，可能引起供电切换异常。",
+          "engineer": "TR1.1 (G) 在 R1、R16 中点。忽略栅极漏电，V栅 ≈ VIN × 100K / (100K + 100K) ≈ 输入的 50%。还需相对源极 +5V 判断。少焊会改变开关条件，可能引起供电切换异常。 接线为 GND ↔ R16.1，N$11 ↔ R16.2。",
+          "evidence": [
+            "GND ↔ R16.1",
+            "N$11 ↔ R16.2 ↔ TR1.1 (G) ↔ R1.1",
+            "VIN ↔ R1.2",
+            "+5V ↔ TR1.2 (S)",
+            "VBUS ↔ TR1.3 (D)"
+          ],
+          "verify": "核实所有供电组合和反向电流。"
+        },
+        {
+          "ref": "R17",
+          "feature": "启动闪存片选上拉",
+          "beginner": "这颗电阻让存程序的芯片在没人控制时保持未选中状态。拿掉会削弱片选线在启动时的稳定性。",
+          "engineer": "IC2.56 (!QSPI_CS) 和 U6.1 (SSEL) 共网。通过 R17 上拉到 3.3V。拿掉会削弱片选线在启动时的稳定性。 接线为 QSPI_CS ↔ R17.1，3.3V ↔ R17.2。",
+          "evidence": [
+            "QSPI_CS ↔ R17.1 ↔ U6.1 (SSEL) ↔ IC2.56 (!QSPI_CS)",
+            "3.3V ↔ R17.2"
+          ],
+          "verify": "核对启动采样时刻及其他程序下载办法。"
+        },
+        {
+          "ref": "R21",
+          "feature": "主控运行脚上拉",
+          "beginner": "这颗电阻把芯片的运行脚拉高，让芯片在复位按钮松开后能继续运行。不装会改变复位脚的偏置和抗干扰能力。",
+          "engineer": "IC2.26 (/RUN) 为低电平复位输入。R21 接到 3.3V，提供外部上拉。不装会改变复位脚的偏置和抗干扰能力。 接线为 3.3V ↔ R21.1，!RESET ↔ R21.2。",
+          "evidence": [
+            "3.3V ↔ R21.1",
+            "!RESET ↔ R21.2 ↔ IC2.26 (/RUN)"
+          ],
+          "verify": "检查上电、手动复位和调试器控制。"
+        },
+        {
+          "ref": "R23",
+          "feature": "晶体振荡回路串联电阻",
+          "beginner": "芯片和晶体一起产生稳定的节拍。这颗电阻串在其中，限制送给晶体的能量。留空会断开这个节拍回路，短接又可能让晶体承受过大的驱动。",
+          "engineer": "IC2.21 (XOUT) 经 R23 和 Y1 返回 IC2.20 (XIN)。阻值影响驱动功率和起振余量。留空会断开这个节拍回路，短接又可能让晶体承受过大的驱动。 接线为 N$10 ↔ R23.1，N$12 ↔ R23.2。",
+          "evidence": [
+            "N$10 ↔ R23.1 ↔ Y1.1",
+            "N$12 ↔ R23.2 ↔ IC2.21 (XOUT)",
+            "N$9 ↔ Y1.3 (2) ↔ IC2.20 (XIN)"
+          ],
+          "verify": "核对晶体驱动限制、启动时间和负载电容。"
+        },
+        {
+          "ref": "R26",
+          "feature": "启动选择串联电阻",
+          "beginner": "启动时按下这个按钮，可以把存储芯片的选择线拉低，让主控进入下载模式。少装会断开这条手动选择路径，不能把共用的闪存线一起删掉。",
+          "engineer": "IC2.56 (!QSPI_CS) 和 U6.1 (SSEL) 共网。按键经 R26 拉低，启动后该线仍用于访问闪存。少装会断开这条手动选择路径，不能把共用的闪存线一起删掉。 接线为 QSPI_CS ↔ R26.1，USBBOOT ↔ R26.2。",
+          "evidence": [
+            "QSPI_CS ↔ R26.1 ↔ U6.1 (SSEL) ↔ IC2.56 (!QSPI_CS)",
+            "USBBOOT ↔ R26.2 ↔ SW3.1 (P)"
+          ],
+          "verify": "核对启动采样时刻及其他程序下载办法。"
+        },
+        {
+          "ref": "R7",
+          "feature": "手动电源开关上拉",
+          "beginner": "拨动开关断开时，电阻把控制脚拉回电源电压，使开关管关掉。少装会使关断状态不可靠。",
+          "engineer": "T2.1 (G) 通过 R7 接源极。拨动开关闭合到地时才拉低栅极。少装会使关断状态不可靠。 接线为 PWR_SWITCH ↔ R7.1，N$15 ↔ R7.2。",
+          "evidence": [
+            "PWR_SWITCH ↔ R7.1 ↔ T2.1 (G)",
+            "N$15 ↔ R7.2 ↔ T2.2 (S)"
+          ],
+          "verify": "复核开关触点、栅源电压和上电过程。"
+        },
+        {
+          "ref": "SW2",
+          "feature": "主控复位按键",
+          "beginner": "按下按钮，芯片的运行脚被接到地。松手后电压升回去，芯片重新启动。不装就少一个手动重启入口。",
+          "engineer": "IC2.26 (/RUN) 为低电平复位输入。按下将 !RESET 拉低。不装就少一个手动重启入口。 接线为 GND ↔ SW2.1 (P) ↔ SW2.MT1 (MT) ↔ SW2.MT2 (MT)，!RESET ↔ SW2.2 (S)。",
+          "evidence": [
+            "GND ↔ SW2.1 (P) ↔ SW2.MT1 (MT) ↔ SW2.MT2 (MT)",
+            "!RESET ↔ SW2.2 (S) ↔ IC2.26 (/RUN)"
+          ],
+          "verify": "检查上电、手动复位和调试器控制。"
+        },
+        {
+          "ref": "SW3",
+          "feature": "启动模式按键",
+          "beginner": "启动时按下这个按钮，可以把存储芯片的选择线拉低，让主控进入下载模式。少装会断开这条手动选择路径，不能把共用的闪存线一起删掉。",
+          "engineer": "IC2.56 (!QSPI_CS) 和 U6.1 (SSEL) 共网。按键经 R26 拉低，启动后该线仍用于访问闪存。少装会断开这条手动选择路径，不能把共用的闪存线一起删掉。 接线为 USBBOOT ↔ SW3.1 (P)，GND ↔ SW3.2 (S) ↔ SW3.MT1 (MT) ↔ SW3.MT2 (MT)。",
+          "evidence": [
+            "USBBOOT ↔ SW3.1 (P) ↔ R26.2",
+            "GND ↔ SW3.2 (S) ↔ SW3.MT1 (MT) ↔ SW3.MT2 (MT)",
+            "QSPI_CS ↔ U6.1 (SSEL) ↔ IC2.56 (!QSPI_CS) ↔ R26.1"
+          ],
+          "verify": "核对启动采样时刻及其他程序下载办法。"
+        },
+        {
+          "ref": "SW4",
+          "feature": "双路交叉切换",
+          "beginner": "拨到另一边时，两根信号线的去向会互换。这样可以改变收发线的对应关系。留空会同时切断两条路，不能只拿掉开关而保留原来的连通。",
+          "engineer": "RXD、TXD 分别在 D1 与 D0 之间交叉选择，实际收发方向还要核对程序。留空会同时切断两条路，不能只拿掉开关而保留原来的连通。 接线为 D1 ↔ SW4.O1 ↔ SW4.S2，D0 ↔ SW4.O2 ↔ SW4.S1，RXD ↔ SW4.P1，TXD ↔ SW4.P2。",
+          "evidence": [
+            "D1 ↔ SW4.O1 ↔ SW4.S2",
+            "D0 ↔ SW4.O2 ↔ SW4.S1",
+            "RXD ↔ SW4.P1",
+            "TXD ↔ SW4.P2"
+          ],
+          "verify": "检查开关两个位置和串口收发方向。"
+        },
+        {
+          "ref": "X5",
+          "feature": "外接直流电源插座",
+          "beginner": "外接电源从这里进来，电流先经过一颗二极管，再送到后面的电路。不装会失去这一路直流输入，其他电源能否代替还要看电压和电流。",
+          "engineer": "X5.PWR 接 D1.A。插座的机械切换端和电源极性要按实物定义确认。不装会失去这一路直流输入，其他电源能否代替还要看电压和电流。 接线为 GND ↔ X5.GND ↔ X5.GNDBREAK，PWRIN ↔ X5.PWR。",
+          "evidence": [
+            "GND ↔ X5.GND ↔ X5.GNDBREAK",
+            "PWRIN ↔ X5.PWR ↔ D1.A",
+            "N$15 ↔ D1.C"
+          ],
+          "verify": "核实适配器和其他供电路径。"
+        }
+      ],
+      "confirmedThenRechecked": [
+        {
+          "refs": "R2、ON",
+          "role": "indicator",
+          "fields": [
+            "noDebug",
+            "noAcceptance"
+          ],
+          "pins": [
+            [
+              "R2",
+              "1",
+              "3.3V"
+            ],
+            [
+              "R2",
+              "2",
+              "N$2"
+            ],
+            [
+              "ON",
+              "A",
+              "N$2"
+            ],
+            [
+              "ON",
+              "C",
+              "GND"
+            ]
+          ]
+        },
+        {
+          "refs": "R11、L",
+          "role": "indicator",
+          "fields": [
+            "noDebug",
+            "noAcceptance"
+          ],
+          "pins": [
+            [
+              "R11",
+              "1",
+              "D13"
+            ],
+            [
+              "R11",
+              "2",
+              "N$1"
+            ],
+            [
+              "L",
+              "A",
+              "N$1"
+            ],
+            [
+              "L",
+              "C",
+              "GND"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

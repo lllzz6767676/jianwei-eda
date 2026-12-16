@@ -1,0 +1,23 @@
+{
+  "protocol": "f19bd6625a534b98e16581705c14c4f1d4c220f2e0f814da4b3c02d29b52592b",
+  "signature": "0d9bab957e7cc4a1d06e0b8ba647799fca217d53eebb5df4408e584249d4a2c4",
+  "model": "deepseek-ai/DeepSeek-V4-Pro",
+  "options": {
+    "model": "deepseek-ai/DeepSeek-V4-Pro",
+    "stream": true,
+    "max_tokens": 8192,
+    "enable_thinking": true,
+    "response_format": {
+      "type": "json_object"
+    },
+    "thinking_budget": 32768,
+    "reasoning_effort": "max",
+    "stream_options": {
+      "include_usage": true
+    }
+  },
+  "durationMs": 114220,
+  "finish": "error",
+  "error": "interrupted",
+  "items": []
+}

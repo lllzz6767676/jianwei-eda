@@ -91,6 +91,13 @@ export function catalogWidgets(initial: CatalogItem[] = [], onRecord?: (record: 
       block.append(line, links, state, button);
       if (native && navigator.onLine) void update(false);
     } else if (identity) block.append(el('small', '图纸缺少可匹配的立创编号或制造商型号，无法核对单价。'));
+    if (card.chip) {
+      const {title,job,basis,doc,verify}=card.chip;
+      const p=el('p',basis+' · '+title+'。'+job+'。'+verify+' ');
+      p.className='manual-note';
+      if (doc) p.append(source(doc.brand+' '+doc.name+' 原厂资料',doc.url));
+      manuals.append(p);
+    }
     for (const n of card.handbook?.notes ?? []) {
       const p = el('p', n.ref + ' · ' + n.text + ' ');
       p.className = n.conflict ? 'manual-conflict' : 'manual-note';

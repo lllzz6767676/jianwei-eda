@@ -1,7 +1,7 @@
 const real = eda;
 const fixture = __NATIVE_FIXTURE__;
-const rawViewer = __NATIVE_VIEWER__;
-const phase = __NATIVE_PHASE__;
+const rawViewer = fixtureViewer();
+const phase = fixtureStep();
 const state = { views: [], frames: [], dialogs: [], confirmations: [], networkCalls: 0 };
 let nextConfirmation;
 let receive;
@@ -108,7 +108,22 @@ async function select(ref) {
   const view = await until(() => state.views.slice(offset).find(v => v.analysis?.selected?.target === ref), '点读未返回 ' + ref);
   insist(listeners.has('reader-selection'), '点读未请求注册鼠标事件');
   const info = view.analysis.selected;
+  if (view.impact) {
+    insist(view.impact.refs.length === 1 && view.impact.refs[0] === ref, '通路预演串用了上一次选择');
+    const target = view.assemblyReview?.options?.find(p=>p.ref===ref)?.id;
+    if (target) insist(view.impact.changes.every(c=>c.before.parts.includes(target)&&!c.after?.parts.includes(target)), '预演前后器件归属错误');
+  }
+  if (!selected.length && (phase==='inspect'||phase==='uno')) {
+    const start=state.views.length;
+    receive({action:'guide'});
+    const data=await until(()=>state.views.slice(start).find(v=>v.guideData)?.guideData,'正式包未返回只读导读');
+    insist(data.components.some(p=>p.ref===ref)&&data.nets.length===view.analysis.board.netCount,'导读快照与选中图纸不一致');
+    insist(!state.confirmations.length,'导读意外唤起改图确认');
+    state.guide={components:data.components.length,nets:data.nets.length};
+  }
   selected.push({
+    ...(view.impact ? { impact: {refs:view.impact.refs, paths:view.impact.changes.length,
+      states:view.impact.changes.map(c=>c.state),limited:view.impact.limited} } : {}),
     ref, title: view.card.title, topology: info.branchEvidence?.topology ?? null, componentCount: view.analysis.board.componentCount,
     netCount: view.analysis.board.netCount, endpoints: view.card.endpoints, selectedPins: info.branchEvidence?.path?.pins ?? null,
     ...(phase === 'uno' ? { engineer: view.card.engineer, beginner: view.card.beginner, evidence: view.card.evidence,
@@ -122,7 +137,7 @@ const pinNet = async (ref, pin) => {
   return Object.values(body.components).find(row => row.props?.Designator === ref)?.pinInfoMap?.[pin]?.net;
 };
 try {
-  const summary = () => ({ phase, handlers, selected, nativeDocumentReady: true,
+  const summary = () => ({ phase, handlers, selected, guide:state.guide, nativeDocumentReady: true,
     extensionNetworkRequests: state.networkCalls, frames: state.frames, messages: state.dialogs });
   if (phase === 'uno') {
     const pack = await select('RN4');
@@ -274,3 +289,9 @@ try {
   await step('释放测试点读入口', () => extension.closeReader());
   insist(listenerIds.every(id => !listeners.has(id)), '点读退出后残留测试监听');
 }
+
+// Keep the variable-length test payload after the unmodified extension JS.
+// Otherwise changing only the phase can move all UTF-8 source boundaries in
+// long CLI invocations, which the desktop host may then fail to parse.
+function fixtureStep() { return __NATIVE_PHASE__; }
+function fixtureViewer() { return __NATIVE_VIEWER__; }

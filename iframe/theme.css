@@ -15,3 +15,81 @@
   --warn-bg: #fff4dc;
   accent-color: var(--accent);
 }
+.jw-paths { margin: 10px 0; border: 1px solid var(--line); background: var(--paper); border-radius: 8px; padding: 10px 12px; overflow-wrap: anywhere; font-size: 13px; line-height: 1.55; }
+.jw-paths > summary { cursor: pointer; font-weight: 650; color: var(--ink); }
+.jw-path-row { margin: 10px 0; border-top: 1px solid var(--line); padding-top: 10px; }
+.jw-path-trace { margin: 6px 0; padding: 8px 10px; border-radius: 6px; background: var(--soft); display: grid; gap: 4px; grid-template-columns: minmax(0,1fr); }
+.jw-path-trace span { font: 12px/1.65 ui-monospace,Consolas,monospace; }
+.jw-path-trace button { justify-self: start; background: var(--paper); border: 1px solid var(--edge); border-radius: 5px; color: var(--ink); padding: 3px 8px; cursor: pointer; }
+.jw-path-trace button[aria-pressed=true] { background: var(--accent); color: var(--paper); }
+.jw-paths .jw-path-note, .jw-paths .jw-path-risk { font-size: 12px; margin: 6px 0 0; color: var(--muted); }
+.jw-paths .jw-path-risk { color: var(--warn); background: var(--warn-bg); padding: 6px 8px; border-radius: 5px; }
+
+/* Schematic walkthrough, shared by the editor and the offline export. */
+#guide-open, .jw-guide .jw-locate { background:#09645d; color:white; border:1px solid #09645d; border-radius:7px; padding:8px 13px; font:inherit; font-weight:650; cursor:pointer }
+.jw-guide, .jw-lesson { --guide:#08685f; --tint:#eaf6f2; color:#1b3343; line-height:1.65; font-size:14px; overflow-wrap:anywhere; text-align:left }
+.jw-guide *, .jw-lesson * { box-sizing:border-box; min-width:0 }
+.jw-guide { box-sizing:border-box; border:none; background:white; padding:0; border-radius:14px; width:min(980px,96vw); max-width:96vw; height:min(800px,94vh); max-height:94vh; margin:auto; overflow:hidden; box-shadow:0 16px 80px #0b283039 }
+.jw-guide[open] { display:flex; flex-direction:column }
+.jw-guide::backdrop { background:#0d263981 }
+.jw-guide :is(button,select,input), .jw-lesson button { max-width:100%; color:#234050; background:#fff; font:inherit; font-size:13px; white-space:normal; overflow-wrap:anywhere; cursor:pointer; border:1px solid #cbdadd; border-radius:6px; padding:6px 10px; line-height:1.48; height:auto }
+.jw-guide button:disabled { opacity:.4; cursor:default }
+.jw-guide button:enabled:hover, .jw-lesson button:hover { border-color:#0b8377; color:#07514b; background:#ecf8f5 }
+.jw-guide button[aria-pressed=true] { color:#075d54; background:var(--tint); border-color:#7dbaaf; font-weight:650 }
+.jw-guide :focus-visible, .jw-lesson :focus-visible { outline:2px solid #157bd0; outline-offset:1px }
+.jw-guide p, .jw-lesson p { margin:5px 0 10px; font-size:14px; line-height:1.72; color:#314753 }
+.jw-guide h3 { color:#075d54; font-size:14px; margin:16px 0 4px; text-align:left }
+.jw-guide small, .jw-lesson small { display:block; font-size:12px; color:#536c7b; line-height:1.6 }
+.jw-gbar,.jw-object,.jw-nav,.jw-tabs { display:flex; align-items:center; gap:8px }
+.jw-gbar { padding:14px 20px; border-bottom:1px solid #dce5e8 }
+.jw-gbar div { flex:1 }
+.jw-gbar b { font-size:20px }
+.jw-tabs { padding:12px 20px 4px }
+.jw-tabs button { flex:1; padding:9px 4px }
+.jw-prompt { padding:6px 20px; font-size:16px; font-weight:650 }
+.jw-nav { padding:3px 20px 12px }
+.jw-nav select { flex:1 }
+.jw-body { flex:1; min-height:0; display:grid; grid-template-columns:minmax(210px,30%) minmax(0,1fr); border-block:1px solid #dce5e8 }
+.jw-side { display:flex; flex-direction:column; min-height:0; background:#f6f9fa; padding:14px; border-right:1px solid #dce5e8; gap:10px }
+.jw-filter { width:100% }
+.jw-list { overflow:auto; min-height:0; position:relative }
+.jw-list button { display:block; text-align:left; width:100%; padding:9px; border-color:transparent; background:transparent; margin-bottom:4px }
+.jw-focus { overflow:auto; padding:18px 22px 26px; min-height:0 }
+.jw-route,.jw-lesson { background:#f4faf8; border:1px solid #cee6e0; padding:12px 14px; border-radius:10px }
+.jw-lesson { margin:12px 0; font-size:14px }
+.jw-object { flex-wrap:wrap; margin:18px 0 6px }
+.jw-object b { font-size:17px; flex:1 }
+.jw-trail { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:9px 0 }
+.jw-trail button { padding:4px 9px; font:13px/1.5 Consolas,monospace; color:#075d54; border-color:#abcfc8 }
+.jw-trail button[data-target^="net:"] { border-style:dashed; color:#245882; background:#f0f7fd; border-color:#a9c5df }
+.jw-lesson p, .jw-math p,.jw-evidence p { font-size:13px; margin:6px 0 0 }
+.jw-math { background:white; border:1px solid #cee6e0; border-radius:8px; padding:10px; font-size:13px }
+.jw-math label { display:flex; gap:8px; align-items:center; margin:5px 0; flex-wrap:wrap; font-variant-numeric:tabular-nums }
+.jw-math label span { flex:1 1 96px; font-size:13px }
+.jw-math input[type=range] { flex:2 1 115px; width:110px; min-width:0; accent-color:#09746a; padding:0; height:22px; cursor:pointer }
+.jw-math output { display:block; color:#075d54; font-size:17px; font-weight:700; margin:4px 0 }
+.jw-math button { font-size:12px; margin-top:8px }
+.jw-evidence { padding:9px 0; border-top:1px solid #dde8e7 }
+.jw-evidence summary { cursor:pointer; font-weight:650 }
+.jw-guide .jw-warn { background:#fff5da; color:#804916; padding:6px 10px; border-radius:6px }
+.jw-foot { padding:8px 20px }
+@media(max-width:700px) {
+  .jw-body { display:flex; flex-direction:column }
+  .jw-side { display:none }
+  .jw-focus { padding:12px; flex:1 }
+  .jw-gbar,.jw-nav,.jw-prompt,.jw-tabs { padding:6px 10px; gap:4px }
+  .jw-gbar b { font-size:16px }
+  .jw-guide button,.jw-guide select { font-size:12px; padding:5px 6px }
+  .jw-tabs { display:grid; grid-template-columns:1fr 1fr }
+  .jw-prompt { font-size:14px }
+  .jw-foot { padding:6px 10px }
+}
+@media(max-height:550px) {
+  .jw-guide { overflow:auto }
+  .jw-body { min-height:330px }
+}
+.jw-tree { border:1px solid #d7e3ec; border-radius:10px; padding:9px 13px; margin-bottom:12px; background:#f7fafc }
+.jw-tree summary { cursor:pointer; font-weight:650; color:#254968 }
+.jw-tree .jw-level { padding-left:calc(var(--level) * 17px); display:flex; flex-wrap:wrap; align-items:center; color:#486782; gap:6px; font-size:13px; margin:7px 0 }
+.jw-tree .jw-trail { margin:0 }
+@media(max-width:700px){ .jw-tree .jw-level { padding-left:calc(var(--level) * 7px) } }

@@ -1,0 +1,134 @@
+{
+  "model": "inclusionAI/Ling-flash-2.0",
+  "options": {
+    "model": "inclusionAI/Ling-flash-2.0",
+    "stream": false,
+    "max_tokens": 8192,
+    "enable_thinking": true,
+    "response_format": {
+      "type": "json_object"
+    },
+    "thinking_budget": 32768
+  },
+  "promptSha256": "a33fc4d82c6402513d981d9c71cf6e6c655e8354b4a6248f96a5ef64f7761710",
+  "answerSha256": "77990d98a5bed81ccaa42143c0de63e9c9ec981cc246dabe460ce8ec147fc81e",
+  "reportedModel": "inclusionAI/Ling-flash-2.0",
+  "finish": "stop",
+  "thinkingSeen": false,
+  "usage": {
+    "prompt_tokens": 12745,
+    "completion_tokens": 239,
+    "total_tokens": 12984,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 12745
+  },
+  "durationMs": 15030,
+  "items": [
+    {
+      "id": "A1",
+      "beginner": "U1为主控芯片，环境传感器BME280用于测量温度、湿度和气压；Q3和Q4为N沟道MOS管驱动LED；R1和R2为上电复位电路提供偏置。缺少U1将导致环境数据无法采集；缺装Q3/Q4则LED不亮；R1/R2缺失可能影响上电复位稳定性。",
+      "engineer": "目标器件U1（ATMega32U4或类似）是主控芯片，采集BME280环境数据并通过SPI通信。缺U1将中断数据采集与通信功能。关键引脚：U1.3(SDI/N$5)、U1.2(GND)、U1.1(RESET)、U1.4(SDO/ADR)、U1.5(SCK) 的重要性在于保障I2C/SPI通信完整性和复位逻辑。缺装将导致传感器无法通信或设备无法启动。",
+      "pins": []
+    },
+    {
+      "id": "",
+      "beginner": "",
+      "engineer": "",
+      "pins": [
+        {
+          "pin": "U1.2",
+          "net": "N3"
+        },
+        {
+          "pin": "U1.1",
+          "net": "N29"
+        }
+      ]
+    }
+  ],
+  "grades": [
+    {
+      "id": "A1",
+      "ref": "U1",
+      "role": "环境",
+      "keyword": false,
+      "evidence": false,
+      "match": false
+    },
+    {
+      "id": "A2",
+      "ref": "U2",
+      "role": "稳压",
+      "keyword": false,
+      "evidence": false,
+      "match": false
+    },
+    {
+      "id": "A3",
+      "ref": "IC1",
+      "role": "主控",
+      "keyword": false,
+      "evidence": false,
+      "match": false
+    },
+    {
+      "id": "A4",
+      "ref": "X2",
+      "role": "存储卡",
+      "keyword": false,
+      "evidence": false,
+      "match": false
+    },
+    {
+      "id": "A5",
+      "ref": "U3",
+      "role": "充电",
+      "keyword": false,
+      "evidence": false,
+      "match": false
+    },
+    {
+      "id": "A6",
+      "ref": "X4",
+      "role": "存储卡",
+      "keyword": false,
+      "evidence": false,
+      "match": false
+    },
+    {
+      "id": "A7",
+      "ref": "U4",
+      "role": "无线",
+      "keyword": false,
+      "evidence": false,
+      "match": false
+    },
+    {
+      "id": "A8",
+      "ref": "U2",
+      "role": "稳压",
+      "keyword": false,
+      "evidence": false,
+      "match": false
+    },
+    {
+      "id": "A9",
+      "ref": "U1",
+      "role": "闪存",
+      "keyword": false,
+      "evidence": false,
+      "match": false
+    },
+    {
+      "id": "A10",
+      "ref": "LED1",
+      "role": "彩灯",
+      "keyword": false,
+      "evidence": false,
+      "match": false
+    }
+  ]
+}

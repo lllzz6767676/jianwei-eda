@@ -1,0 +1,369 @@
+{
+  "version": "2.6.0",
+  "scope": "可选功能需要使用者另行确认，初始不省装。六份网表来自五种板，其中一份为单脚改接副本。无网络请求。",
+  "catalogSha256": "680d9c85567c8d0cfc2cb8060d7d22e3a0b05168778e905c869ae6c330d7bb1b",
+  "choicesSha256": "1908966361910e9ad3798fa06aeea751d9be2ebd9dc987b77142791882d9f65f",
+  "suite": [
+    {
+      "file": "tests/fixtures/host-netlist.json",
+      "sha256": "c6ec380f40e6bca98ad3c984f1a36093bcb3991e2f1e94d68fbab60b0e605497",
+      "positions": 36,
+      "excluded": 0,
+      "eligible": [
+        "R13、LED2",
+        "R14、LED1"
+      ]
+    },
+    {
+      "file": "examples/uno-rev3/original.netlist.json",
+      "sha256": "0220cfd00e7795f8299875ee93f547f57614ea7d2c9814f54985461e54bbffa0",
+      "positions": 51,
+      "excluded": 61,
+      "eligible": [
+        "ON",
+        "RX",
+        "TX"
+      ]
+    },
+    {
+      "file": "examples/uno-rev3/rewired.netlist.json",
+      "sha256": "8b1f6e34be85d83bee24d8c032a8b0931a4a0bfda73c6f11d866d3c64ed3aae2",
+      "positions": 51,
+      "excluded": 61,
+      "eligible": [
+        "RX",
+        "TX"
+      ]
+    },
+    {
+      "file": "examples/field-boards/pro-micro-v20/original.netlist.json",
+      "sha256": "3c6e50b8e2e10f7a65fd0da7113aa7218b6a162c9a4971adebd079ce2345242f",
+      "positions": 33,
+      "excluded": 1,
+      "eligible": [
+        "R4、D1",
+        "R6、D3",
+        "R11、LED1"
+      ]
+    },
+    {
+      "file": "examples/field-boards/qwiic-tmp117/original.netlist.json",
+      "sha256": "68364f81adb013be62543c605f7b3840a19ce9bb7d628352db1e11f7d09f5333",
+      "positions": 12,
+      "excluded": 5,
+      "eligible": [
+        "J3",
+        "R1、D1",
+        "R4",
+        "R5"
+      ]
+    },
+    {
+      "file": "examples/field-boards/qwiic-pca9615/original.netlist.json",
+      "sha256": "6f10e4542fe6a98b5529e25cc66ca01d1046de2046af62b144fad4488768c836",
+      "positions": 19,
+      "excluded": 4,
+      "eligible": [
+        "J2",
+        "R7",
+        "R8"
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "boards": 1,
+      "positions": 36,
+      "removed": 2,
+      "lines": 18,
+      "quoted": 18,
+      "unresolvedChanges": 0,
+      "beforeCents": 6251,
+      "afterCents": 6251,
+      "differenceCents": 0,
+      "basis": "同料合并，两侧均有报价的物料小计。采购预估不含贴片、运费及损耗，差额为负表示多付。",
+      "changes": [
+        {
+          "code": "C11702",
+          "model": "0402WGF1001TCE",
+          "refs": [
+            "R13",
+            "R14"
+          ],
+          "omitted": [
+            "R13"
+          ],
+          "before": 2,
+          "after": 1,
+          "source": "https://item.szlcsc.com/12256.html",
+          "date": "2026-12-12T10:21:48.292Z",
+          "minimum": 100,
+          "increment": 100,
+          "oldOrder": {
+            "count": 100,
+            "unit": 0.0058,
+            "cents": 58
+          },
+          "newOrder": {
+            "count": 100,
+            "unit": 0.0058,
+            "cents": 58
+          },
+          "saving": 0
+        },
+        {
+          "code": "C84263",
+          "model": "NCD0603R1",
+          "refs": [
+            "LED1",
+            "LED2"
+          ],
+          "omitted": [
+            "LED2"
+          ],
+          "before": 2,
+          "after": 1,
+          "source": "https://item.szlcsc.com/85432.html",
+          "date": "2026-12-12T10:21:52.353Z",
+          "minimum": 50,
+          "increment": 50,
+          "oldOrder": {
+            "count": 50,
+            "unit": 0.0628,
+            "cents": 314
+          },
+          "newOrder": {
+            "count": 50,
+            "unit": 0.0628,
+            "cents": 314
+          },
+          "saving": 0
+        }
+      ],
+      "unpriced": []
+    },
+    {
+      "boards": 10,
+      "positions": 36,
+      "removed": 2,
+      "lines": 18,
+      "quoted": 18,
+      "unresolvedChanges": 0,
+      "beforeCents": 15841,
+      "afterCents": 15841,
+      "differenceCents": 0,
+      "basis": "同料合并，两侧均有报价的物料小计。采购预估不含贴片、运费及损耗，差额为负表示多付。",
+      "changes": [
+        {
+          "code": "C11702",
+          "model": "0402WGF1001TCE",
+          "refs": [
+            "R13",
+            "R14"
+          ],
+          "omitted": [
+            "R13"
+          ],
+          "before": 20,
+          "after": 10,
+          "source": "https://item.szlcsc.com/12256.html",
+          "date": "2026-12-12T10:21:48.292Z",
+          "minimum": 100,
+          "increment": 100,
+          "oldOrder": {
+            "count": 100,
+            "unit": 0.0058,
+            "cents": 58
+          },
+          "newOrder": {
+            "count": 100,
+            "unit": 0.0058,
+            "cents": 58
+          },
+          "saving": 0
+        },
+        {
+          "code": "C84263",
+          "model": "NCD0603R1",
+          "refs": [
+            "LED1",
+            "LED2"
+          ],
+          "omitted": [
+            "LED2"
+          ],
+          "before": 20,
+          "after": 10,
+          "source": "https://item.szlcsc.com/85432.html",
+          "date": "2026-12-12T10:21:52.353Z",
+          "minimum": 50,
+          "increment": 50,
+          "oldOrder": {
+            "count": 50,
+            "unit": 0.0628,
+            "cents": 314
+          },
+          "newOrder": {
+            "count": 50,
+            "unit": 0.0628,
+            "cents": 314
+          },
+          "saving": 0
+        }
+      ],
+      "unpriced": []
+    },
+    {
+      "boards": 100,
+      "positions": 36,
+      "removed": 2,
+      "lines": 18,
+      "quoted": 17,
+      "unresolvedChanges": 0,
+      "beforeCents": 55206,
+      "afterCents": 54520,
+      "differenceCents": 686,
+      "basis": "同料合并，两侧均有报价的物料小计。采购预估不含贴片、运费及损耗，差额为负表示多付。",
+      "changes": [
+        {
+          "code": "C11702",
+          "model": "0402WGF1001TCE",
+          "refs": [
+            "R13",
+            "R14"
+          ],
+          "omitted": [
+            "R13"
+          ],
+          "before": 200,
+          "after": 100,
+          "source": "https://item.szlcsc.com/12256.html",
+          "date": "2026-12-12T10:21:48.292Z",
+          "minimum": 100,
+          "increment": 100,
+          "oldOrder": {
+            "count": 200,
+            "unit": 0.0058,
+            "cents": 116
+          },
+          "newOrder": {
+            "count": 100,
+            "unit": 0.0058,
+            "cents": 58
+          },
+          "saving": 58
+        },
+        {
+          "code": "C84263",
+          "model": "NCD0603R1",
+          "refs": [
+            "LED1",
+            "LED2"
+          ],
+          "omitted": [
+            "LED2"
+          ],
+          "before": 200,
+          "after": 100,
+          "source": "https://item.szlcsc.com/85432.html",
+          "date": "2026-12-12T10:21:52.353Z",
+          "minimum": 50,
+          "increment": 50,
+          "oldOrder": {
+            "count": 200,
+            "unit": 0.0628,
+            "cents": 1256
+          },
+          "newOrder": {
+            "count": 100,
+            "unit": 0.0628,
+            "cents": 628
+          },
+          "saving": 628
+        }
+      ],
+      "unpriced": [
+        [
+          "C8734",
+          "库存不足 100 件"
+        ]
+      ]
+    },
+    {
+      "boards": 1000,
+      "positions": 36,
+      "removed": 2,
+      "lines": 18,
+      "quoted": 17,
+      "unresolvedChanges": 0,
+      "beforeCents": 385440,
+      "afterCents": 381100,
+      "differenceCents": 4340,
+      "basis": "同料合并，两侧均有报价的物料小计。采购预估不含贴片、运费及损耗，差额为负表示多付。",
+      "changes": [
+        {
+          "code": "C11702",
+          "model": "0402WGF1001TCE",
+          "refs": [
+            "R13",
+            "R14"
+          ],
+          "omitted": [
+            "R13"
+          ],
+          "before": 2000,
+          "after": 1000,
+          "source": "https://item.szlcsc.com/12256.html",
+          "date": "2026-12-12T10:21:48.292Z",
+          "minimum": 100,
+          "increment": 100,
+          "oldOrder": {
+            "count": 2000,
+            "unit": 0.0044,
+            "cents": 880
+          },
+          "newOrder": {
+            "count": 1000,
+            "unit": 0.0044,
+            "cents": 440
+          },
+          "saving": 440
+        },
+        {
+          "code": "C84263",
+          "model": "NCD0603R1",
+          "refs": [
+            "LED1",
+            "LED2"
+          ],
+          "omitted": [
+            "LED2"
+          ],
+          "before": 2000,
+          "after": 1000,
+          "source": "https://item.szlcsc.com/85432.html",
+          "date": "2026-12-12T10:21:52.353Z",
+          "minimum": 50,
+          "increment": 50,
+          "oldOrder": {
+            "count": 2000,
+            "unit": 0.0446,
+            "cents": 8920
+          },
+          "newOrder": {
+            "count": 1000,
+            "unit": 0.0502,
+            "cents": 5020
+          },
+          "saving": 3900
+        }
+      ],
+      "unpriced": [
+        [
+          "C8734",
+          "库存不足 1000 件"
+        ]
+      ]
+    }
+  ]
+}

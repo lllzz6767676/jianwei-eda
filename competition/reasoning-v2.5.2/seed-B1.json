@@ -1,0 +1,292 @@
+{
+  "model": "ByteDance-Seed/Seed-OSS-36B-Instruct",
+  "options": {
+    "model": "ByteDance-Seed/Seed-OSS-36B-Instruct",
+    "stream": true,
+    "max_tokens": 8192,
+    "enable_thinking": true,
+    "response_format": {
+      "type": "json_object"
+    },
+    "thinking_budget": 32768,
+    "stream_options": {
+      "include_usage": true
+    }
+  },
+  "promptSha256": "d083a10326d35933bcd25fe93000dd9574c143fd0af2ee1a04b27054fa1ce744",
+  "answerSha256": "0dbb99b78b39fdac609f01426adb7c3c32b96c5475a1848a8d1c4a5b4232f0f7",
+  "reportedModel": "ByteDance-Seed/Seed-OSS-36B-Instruct",
+  "finish": "stop",
+  "thinkingSeen": false,
+  "usage": {
+    "prompt_tokens": 11048,
+    "completion_tokens": 1443,
+    "total_tokens": 12491,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 192
+    },
+    "prompt_cache_hit_tokens": 192,
+    "prompt_cache_miss_tokens": 10856
+  },
+  "durationMs": 35712,
+  "items": [
+    {
+      "id": "B1",
+      "beginner": "IC1是BME680环境传感器，用于检测温湿度、气压和气体。",
+      "engineer": "IC1（BME680）通过I2C通信，关键接线：IC1.6(VDDIO)、IC1.8(VDD)接N1(3.3V)供电，IC1.1(GND)、IC1.7(GND)接N3(GND)接地；缺装会导致无法获取环境感知数据。",
+      "pins": [
+        {
+          "pin": "6",
+          "net": "N1"
+        },
+        {
+          "pin": "1",
+          "net": "N3"
+        }
+      ]
+    },
+    {
+      "id": "B2",
+      "beginner": "U1是BMP280气压传感器，用于测量气压和温度。",
+      "engineer": "U1（BMP280）通过I2C接口工作，关键接线：U1.6(VDDIO)、U1.8(VDD)接N1(3.3V)提供电源，U1.1(GND)、U1.7(GND)接N3(GND)作为地；缺装后气压和温度数据无法采集。",
+      "pins": [
+        {
+          "pin": "6",
+          "net": "N1"
+        },
+        {
+          "pin": "1",
+          "net": "N3"
+        }
+      ]
+    },
+    {
+      "id": "B3",
+      "beginner": "U1是8MB QSPI SPI Flash，用于存储程序或数据。",
+      "engineer": "U1（8MB QSPI SPIFLASH）通过QSPI总线与主控通信，关键接线：U1.8(VCC)接N1(+3V3)供电，U1.4(VSS)、U1.PAD(VSS)接N2(GND)接地；缺装会导致系统无法读取存储的程序或数据。",
+      "pins": [
+        {
+          "pin": "8",
+          "net": "N1"
+        },
+        {
+          "pin": "4",
+          "net": "N2"
+        }
+      ]
+    },
+    {
+      "id": "B4",
+      "beginner": "IC1是MCP4728数字电位器，用于输出精准电压。",
+      "engineer": "IC1（MCP4728）通过I2C控制，关键接线：IC1.1(VDD)接N6(VCC)供电，IC1.10(VSS)接N2(GND)接地；缺装则无法输出四路可控电压信号。",
+      "pins": [
+        {
+          "pin": "1",
+          "net": "N6"
+        },
+        {
+          "pin": "10",
+          "net": "N2"
+        }
+      ]
+    },
+    {
+      "id": "B5",
+      "beginner": "U1是RFM69HCW射频收发器，用于无线数据传输。",
+      "engineer": "U1（RFM69HCW）通过SPI通信，关键接线：U1.5P(VDD)接N1(3.3V)供电，U1.16P(GND@3)等接N9(GND)接地；缺装会使无线通信功能失效，无法收发数据。",
+      "pins": [
+        {
+          "pin": "5P",
+          "net": "N1"
+        },
+        {
+          "pin": "16P",
+          "net": "N9"
+        }
+      ]
+    },
+    {
+      "id": "B6",
+      "beginner": "U2是SHT3X温湿度传感器，用于测量温度湿度。",
+      "engineer": "U2（SHT3X）通过I2C接口工作，关键接线：U2.5(VDD)接N7(VCC)供电，U2.7(R(VSS))、U2.8(VSS)接N4(GND)接地；缺装后无法获取温湿度测量数据。",
+      "pins": [
+        {
+          "pin": "5",
+          "net": "N7"
+        },
+        {
+          "pin": "7",
+          "net": "N4"
+        }
+      ]
+    },
+    {
+      "id": "B7",
+      "beginner": "IC1是TPA2016D2音频功放，用于驱动扬声器发声。",
+      "engineer": "IC1（TPA2016D2）为双通道功放，关键接线：IC1.P$11(PVDDR@1)等接N15(VDD)供电，IC1.P$8(PGND)等接N3(GND)接地；缺装会导致音频输出功能丧失，无法驱动扬声器。",
+      "pins": [
+        {
+          "pin": "P$11",
+          "net": "N15"
+        },
+        {
+          "pin": "P$8",
+          "net": "N3"
+        }
+      ]
+    },
+    {
+      "id": "B8",
+      "beginner": "U1是MCP73833电池充电器，用于锂电池充电管理。",
+      "engineer": "U1（MCP73833）管理锂电池充电，关键接线：U1.P$1(VDD1)、U1.P$2(VDD2)接N1(5.0V)输入，U1.P$5(GND)接N3(GND)接地；缺装会导致锂电池无法正常充电。",
+      "pins": [
+        {
+          "pin": "P$1",
+          "net": "N1"
+        },
+        {
+          "pin": "P$5",
+          "net": "N3"
+        }
+      ]
+    },
+    {
+      "id": "B9",
+      "beginner": "U1是MCP4725 12位I2C DAC，用于数模转换输出电压。",
+      "engineer": "U1（MCP4725）通过I2C控制输出模拟电压，关键接线：U1.3(VDD)接N5(VCC)供电，U1.2(VSS)接N1(GND)接地；缺装则无法实现数模转换，得不到模拟电压输出。",
+      "pins": [
+        {
+          "pin": "3",
+          "net": "N5"
+        },
+        {
+          "pin": "2",
+          "net": "N1"
+        }
+      ]
+    },
+    {
+      "id": "B10",
+      "beginner": "U1是BME280环境传感器，测温湿度和气压。",
+      "engineer": "U1（BME280）通过I2C通信，关键接线：U1.P$6(VDDIO)、U1.P$8(VDD)接N2(3.3V)供电，U1.P$1(GND1)、U1.P$7(GND2)接N3(GND)接地；缺装无法获取温湿度、气压数据。",
+      "pins": [
+        {
+          "pin": "P$6",
+          "net": "N2"
+        },
+        {
+          "pin": "P$1",
+          "net": "N3"
+        }
+      ]
+    },
+    {
+      "id": "B11",
+      "beginner": "U2是PCA9536 I2C扩展器，用于扩展IO接口。",
+      "engineer": "U2（PCA9536）通过I2C总线扩展4个GPIO，关键接线：U2.8(VCC)接N1(3.3V)供电，U2.4(GND)接N2(GND)接地；缺装会减少可用IO资源，无法控制扩展的GPIO设备。",
+      "pins": [
+        {
+          "pin": "8",
+          "net": "N1"
+        },
+        {
+          "pin": "4",
+          "net": "N2"
+        }
+      ]
+    }
+  ],
+  "grades": [
+    {
+      "id": "B1",
+      "ref": "IC1",
+      "role": "environment",
+      "keyword": false,
+      "evidence": true,
+      "match": false
+    },
+    {
+      "id": "B2",
+      "ref": "U1",
+      "role": "environment",
+      "keyword": true,
+      "evidence": true,
+      "match": true
+    },
+    {
+      "id": "B3",
+      "ref": "U1",
+      "role": "flash",
+      "keyword": false,
+      "evidence": true,
+      "match": false
+    },
+    {
+      "id": "B4",
+      "ref": "IC1",
+      "role": "dac",
+      "keyword": false,
+      "evidence": true,
+      "match": false
+    },
+    {
+      "id": "B5",
+      "ref": "U1",
+      "role": "radio",
+      "keyword": true,
+      "evidence": true,
+      "match": true
+    },
+    {
+      "id": "B6",
+      "ref": "U2",
+      "role": "environment",
+      "keyword": true,
+      "evidence": true,
+      "match": true
+    },
+    {
+      "id": "B7",
+      "ref": "IC1",
+      "role": "audio",
+      "keyword": true,
+      "evidence": true,
+      "match": true
+    },
+    {
+      "id": "B8",
+      "ref": "U1",
+      "role": "charge",
+      "keyword": true,
+      "evidence": true,
+      "match": true
+    },
+    {
+      "id": "B9",
+      "ref": "U1",
+      "role": "dac",
+      "keyword": true,
+      "evidence": true,
+      "match": true
+    },
+    {
+      "id": "B10",
+      "ref": "U1",
+      "role": "environment",
+      "keyword": true,
+      "evidence": true,
+      "match": true
+    },
+    {
+      "id": "B11",
+      "ref": "U2",
+      "role": "io",
+      "keyword": false,
+      "evidence": true,
+      "match": false
+    }
+  ]
+}

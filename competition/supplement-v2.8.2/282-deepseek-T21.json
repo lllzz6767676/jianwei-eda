@@ -1,0 +1,199 @@
+{
+  "model": "deepseek-ai/DeepSeek-V4-Pro",
+  "reportedModel": "deepseek-ai/DeepSeek-V4-Pro",
+  "protocol": "28582a3dc12cd5b6ee74e406491ca3b3486735c8c66c5e5768cb96ed64c8d505",
+  "signature": "14a8fc6430be31418dd6854d9e5ec4548e74ee0f918d92d6752c337f453ad21f",
+  "options": {
+    "model": "deepseek-ai/DeepSeek-V4-Pro",
+    "stream": true,
+    "max_tokens": 8192,
+    "enable_thinking": true,
+    "response_format": {
+      "type": "json_object"
+    },
+    "thinking_budget": 32768,
+    "reasoning_effort": "max",
+    "stream_options": {
+      "include_usage": true
+    }
+  },
+  "thinking": true,
+  "finish": "stop",
+  "answerSha256": "ecf693e8865959941e9e89364cbe7adf958be58b0a7fa9bf801705ba7890a02d",
+  "items": [
+    {
+      "id": "T21",
+      "capability": "主控微控制器",
+      "beginner": "该主控微控制器通过 PA08/PA09 接 SPI 闪存、D-/D+ 接 USB，并复用多个 SERCOM 和模拟脚。缺装时系统无程序执行与外设控制，USB、SPI 闪存和板上 I/O 均失效。",
+      "engineer": "作为主控微控制器，支持 SPI 闪存（PA08/PA09）、USB D-/D+、I2C/SPI 复用及模拟输入。需核实供电、复位和固件是否匹配；PA08/PA09 的 SERCOM 复用、USB 模式必须由固件配置。",
+      "pins": [
+        {
+          "pin": "13",
+          "net": "N11"
+        },
+        {
+          "pin": "14",
+          "net": "N12"
+        }
+      ]
+    },
+    {
+      "id": "T22",
+      "capability": "树莓派扩展板接口",
+      "beginner": "该树莓派扩展板接口提供 SPI、I2C、UART 和 GPIO 引脚，用于连接 TFT 与触摸控制。缺装时 SPI 设备无片选和数据信号，显示或触摸通信无法建立。",
+      "engineer": "作为树莓派扩展板接口，其 SPI_MOSI/MISO/SCLK、CE0/CE1 以及 GPIO24/GPIO25 可驱动 TFT 和触摸控制器；需核实 Raspberry Pi 引脚映射、3.3V 电平和 SPI 时序是否与外部板兼容。",
+      "pins": [
+        {
+          "pin": "19",
+          "net": "N16"
+        },
+        {
+          "pin": "23",
+          "net": "N18"
+        }
+      ]
+    },
+    {
+      "id": "T23",
+      "capability": "卫星定位",
+      "beginner": "该卫星定位模块通过 UART 输出定位数据，并有 I2C、1PPS、外部天线和备份电池接口。缺装时无法获取位置与授时信息，定位相关功能失效。",
+      "engineer": "作为卫星定位模块，TX/RX 可用于 NMEA 数据通信，1PPS 提供授时基准，EXT_ANT 需接有源天线，BACKUP 需保证掉电星历保持。需核实供电滤波、复位和天线类型，模块输出电平与主控制器匹配。",
+      "pins": [
+        {
+          "pin": "19",
+          "net": "N4"
+        },
+        {
+          "pin": "20",
+          "net": "N5"
+        }
+      ]
+    },
+    {
+      "id": "T24",
+      "capability": "主控微控制器",
+      "beginner": "该主控微控制器通过 RELAY_CTRL1/2 等引脚驱动继电器，并具有 I2C/SPI 编程接口和地址跳线。缺装时继电器无控制信号，外设和通信功能也失效。",
+      "engineer": "作为主控微控制器，RELAY_CTRL1/2/3/4 输出继电器控制，SDA/SCL/SCK 用于编程或 I2C/SPI。需核实固件是否正确、输出驱动能力是否满足继电器线圈及续流保护，并确认地址跳线配置。",
+      "pins": [
+        {
+          "pin": "10",
+          "net": "N6"
+        },
+        {
+          "pin": "11",
+          "net": "N7"
+        }
+      ]
+    },
+    {
+      "id": "T25",
+      "capability": "逻辑缓冲器",
+      "beginner": "该逻辑缓冲器对 OLED 的 DC、RESET、CS 和 microSD 的 SPI 信号进行同相缓冲，避免后级负载影响前级。缺装时显示与 SD 卡控制信号断路，模块无法工作。",
+      "engineer": "作为逻辑缓冲器，74HC4050D 各通道的输入来自 JP1，输出驱动 OLED 与 microSD，供电为 3.3V；若输入侧实际为 5V，则兼有电平转换作用，需确认 JP1 电平和扇出，避免超过输入容限。",
+      "pins": [
+        {
+          "pin": "2",
+          "net": "N1"
+        },
+        {
+          "pin": "3",
+          "net": "N2"
+        }
+      ]
+    },
+    {
+      "id": "T26",
+      "capability": "三态逻辑缓冲器",
+      "beginner": "该三态逻辑缓冲器在 DIR 控制下双向导通 8 位 LCD 数据，G 接地常使能。缺装时 5V 与 LCD 数据总线断开，屏幕读写全部失效。",
+      "engineer": "作为三态逻辑缓冲器，DIR 由 LCD_RD_5V 决定方向，G 低有效使能；A/B 两侧分别接 5V 与 LCD 数据。需核实 DIR 时序、两侧电平是否兼容，并防止总线冲突和悬空输入。",
+      "pins": [
+        {
+          "pin": "1",
+          "net": "N1"
+        },
+        {
+          "pin": "2",
+          "net": "N2"
+        }
+      ]
+    },
+    {
+      "id": "T27",
+      "capability": "加速度与运动检测",
+      "beginner": "该加速度与运动检测芯片通过 I2C/SPI 输出三轴加速度，INT1/INT2 可提供中断。缺装时系统无法获取运动、倾斜和跌落等状态。",
+      "engineer": "作为加速度与运动检测传感器，SDA/SCL 或 SPI 控制与数据通道需选择；CS、SDO 和中断脚决定总线模式与事件上报。需核实总线地址、接口电平、量程和中断极性配置。",
+      "pins": [
+        {
+          "pin": "13",
+          "net": "N5"
+        },
+        {
+          "pin": "14",
+          "net": "N6"
+        }
+      ]
+    },
+    {
+      "id": "T28",
+      "capability": "加速度与运动检测",
+      "beginner": "该加速度与运动检测器件集成了三轴加速度计、陀螺仪和磁力计，通过 I2C/SPI 输出九轴姿态数据。缺装时姿态、角速度和磁场参考均无法采集。",
+      "engineer": "作为加速度与运动检测传感器，SCL/SPC 与 SDA/SDI/SDO 提供 I2C/SPI 通信，CS_A/G、CS_M 分别选择加速度计/陀螺仪和磁力计，INT/DRDY 用于中断和就绪。需核实总线地址、SDO 配置和供电去耦。",
+      "pins": [
+        {
+          "pin": "2",
+          "net": "N1"
+        },
+        {
+          "pin": "4",
+          "net": "N2"
+        }
+      ]
+    },
+    {
+      "id": "T29",
+      "capability": "蓝牙通信",
+      "beginner": "该蓝牙通信模块通过 UART 与主控制器交换数据，SPI 和 PIO 引脚可做扩展控制。缺装后无法建立无线连接，远程数据收发功能丧失。",
+      "engineer": "作为蓝牙通信模块，TXD/RXD 用于 UART 透明传输，RTS/CTS 支持流控，SPI_CS/MOSI/MISO/CLK 可提供主机接口，PIO 用于状态和按键。需核实波特率、空口参数、是否需要流控及与主控制器电平匹配。",
+      "pins": [
+        {
+          "pin": "1",
+          "net": "N1"
+        },
+        {
+          "pin": "2",
+          "net": "N2"
+        }
+      ]
+    },
+    {
+      "id": "T30",
+      "capability": "温湿度检测",
+      "beginner": "该温湿度检测芯片通过 I2C 的 SCL/SDA 输出环境温度和相对湿度。缺装时系统失去环境温湿度采集，相关补偿或报警功能失效。",
+      "engineer": "作为温湿度检测传感器，SCK/SCL 与 DATA/SDA 脚接主机 I2C，供电为 3.3V。需核实上拉电阻、I2C 地址和电压范围，测量结果需按寄存器原始值和温湿度修正计算。",
+      "pins": [
+        {
+          "pin": "SCK",
+          "net": "N1"
+        },
+        {
+          "pin": "DATA",
+          "net": "N2"
+        }
+      ]
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 5519,
+    "completion_tokens": 14999,
+    "total_tokens": 20518,
+    "completion_tokens_details": {
+      "reasoning_tokens": 13404
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 5519
+  },
+  "durationMs": 256688
+}

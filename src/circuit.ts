@@ -7,6 +7,7 @@ export interface Component {
   description?: string;
   catalogName?: string;
   bareTestPad?: true;
+  boardFootprint?: true;
   excluded?: 'dnp' | 'no-bom';
   sheetId?: string;
   productUrl?: string;
@@ -33,20 +34,61 @@ export interface NetLabel {
   scope?: string;
 }
 
+// All readers, including reopened HTML and revision imports, must see the same
+// traversal order. Do not mutate host-owned arrays or depend on the OS locale.
+function compare(a = '', b = '') {
+  return a < b ? -1 : a > b ? 1 : 0;
+}
+
+function pinOrder(a: string, b: string) {
+  const x = /^\d+$/.test(a), y = /^\d+$/.test(b);
+  if (x !== y) return x ? -1 : 1;
+  return (x && Number(a) - Number(b)) || compare(a,b);
+}
+
+function ordered<T>(items: T[], by: (a:T,b:T)=>number) {
+  for (let i = 1; i < items.length; i++) {
+    if (by(items[i - 1],items[i]) > 0) return [...items].sort(by);
+  }
+  return items;
+}
+
 export class CircuitIndex {
   readonly components: Map<string, Component>;
   readonly nets: Map<string, Net>;
   private readonly componentNets = new Map<string, Net[]>();
 
   constructor(components: Component[], nets: Net[]) {
-    this.components = new Map(components.map(component => [component.id, component]));
-    this.nets = new Map(nets.map(net => [net.id, net]));
+    const parts = ordered(components, (a,b) => compare(a.ref,b.ref) || compare(a.sheetId,b.sheetId) || compare(a.id,b.id));
+    this.components = new Map();
+    for (const part of parts) {
+      if (this.components.has(part.id)) throw new Error('器件标识重复，无法区分引脚归属。请检查位号和唯一标识。');
+      const sections = part.resistorSections && ordered(part.resistorSections, (a,b) => compare(a.name,b.name)
+        || compare(a.pins[0],b.pins[0]) || compare(a.pins[1],b.pins[1]));
+      this.components.set(part.id, sections === part.resistorSections ? part : {...part, resistorSections:sections});
+    }
+    const byPin = (a: Endpoint, b: Endpoint) =>
+      compare(this.components.get(a.componentId)?.ref, this.components.get(b.componentId)?.ref)
+      || compare(a.componentId,b.componentId) || pinOrder(a.pin,b.pin) || compare(a.pinName,b.pinName);
+    this.nets = new Map();
+    for (const raw of ordered(nets, (a,b) => compare(a.name,b.name) || compare(a.scope,b.scope) || compare(a.id,b.id))) {
+      if (this.nets.has(raw.id)) throw new Error('网络标识重复，无法区分接线。');
+      const endpoints = ordered(raw.endpoints,byPin);
+      const net = endpoints === raw.endpoints ? raw : {...raw,endpoints};
+      this.nets.set(net.id,net);
+    }
+    // Walk a part from its lowest physical pin. Renaming a network must not
+    // flip the two ends of a trace. Multiple pads on one net count once.
+    const links = new Map<string, {pin:string; net:Net}[]>();
     for (const net of this.nets.values()) {
-      for (const componentId of new Set(net.endpoints.map(pin => pin.componentId))) {
-        const connected = this.componentNets.get(componentId) ?? [];
-        connected.push(net);
-        this.componentNets.set(componentId, connected);
+      for (const {componentId,pin} of net.endpoints) {
+        const connected = links.get(componentId) ?? [];
+        if (connected.at(-1)?.net !== net) connected.push({pin,net});
+        links.set(componentId,connected);
       }
+    }
+    for (const [id,entries] of links) {
+      this.componentNets.set(id, entries.sort((a,b)=>pinOrder(a.pin,b.pin)).map(e=>e.net));
     }
   }
 
@@ -99,6 +141,8 @@ export function componentMetadata(props: Row): Omit<Component, 'id' | 'ref' | 's
   return {
     model: firstText(props['Manufacturer Part'], props['Manufacturer Part Number'], props.model, props.DeviceName, props.Name, props.Value) ?? '',
     value: firstText(props.Value),
+    ...(/(?:^|[_ -])(?:STACKABLE|SHIELD(?:[_ -]HEADERS?)?|VIAS[_ -]ONLY|BOARD[_ -]SOCKET)(?:[_ -]|$)/i.test(
+      firstText(props.FootprintName,props['Origin Footprint'])??'')?{boardFootprint:true as const}:{}),
     ...(dnp ? {excluded:'dnp' as const} : noBom ? {excluded:'no-bom' as const} : {}),
     partNumber: supplierCode && /^C[1-9]\d*$/i.test(supplierCode) ? supplierCode.toUpperCase() : undefined,
     description: firstText(props.Description, props['LCSC Part Name'], props.DeviceName, props.FootprintName),
@@ -147,8 +191,10 @@ export function parseJlcNetlist(text: string): CircuitIndex {
     const props = { ...row, ...record(row.props) };
     const ref = firstText(props.Designator, props.designator, props.ref);
     if (!ref || props['Global Net Name'] || props['Off-Page Connector Name']) continue;
-    const id = firstText(row.primitiveId, row.id, Array.isArray(items) ? props['Unique ID'] : key) ?? key;
     const sheetId = firstText(row.sheetId, row.pageUuid, props['Sheet UUID']);
+    // An array offset is not a component identity. Keep references on separate sheets distinct.
+    const id = firstText(row.primitiveId, row.id, Array.isArray(items) ? props['Unique ID'] : key)
+      ?? '@ref:' + JSON.stringify([sheetId,ref]);
     const pins = row.pinInfoMap ?? row.pins;
     const sections = resistorSections(props, pins);
     components.push({ id, ref, sheetId, ...componentMetadata(props), ...(sections ? { resistorSections: sections } : {}) });
@@ -163,10 +209,17 @@ export function parseJlcNetlist(text: string): CircuitIndex {
       const declaredScope = firstText(pin.netScope, signal.scope);
       const scope = sheetId && /^(local|sheet)$/i.test(declaredScope ?? '') ? 'sheet:' + sheetId : declaredScope;
       const netId = electricalId || (scope ? `${scope}:${electricalName}` : electricalName!);
-      const net = nets.get(netId) ?? { id: netId, name: electricalName ?? '', scope, endpoints: [] };
-      if (!net.endpoints.some(endpoint => endpoint.componentId === id && endpoint.pin === pinNumber)) {
-        net.endpoints.push({ componentId: id, pin: pinNumber, pinName: firstText(pin.name, pin.pinName) });
-      }
+      const net: Net = nets.get(netId) ?? { id: netId, name: '', endpoints: [] };
+      if ((net.name && electricalName && net.name !== electricalName) || (net.scope && scope && net.scope !== scope))
+        throw new Error('同一网络标识的名称或作用域冲突，请核对网表。');
+      net.name ||= electricalName ?? '';
+      net.scope ??= scope;
+      const pinName = firstText(pin.name, pin.pinName);
+      const existing = net.endpoints.find(endpoint => endpoint.componentId === id && endpoint.pin === pinNumber);
+      if (!existing) net.endpoints.push({ componentId: id, pin: pinNumber, pinName });
+      else if (existing.pinName && pinName && existing.pinName !== pinName)
+        throw new Error('同一焊盘的引脚名称冲突，请核对网表。');
+      else existing.pinName ??= pinName;
       nets.set(netId, net);
     }
   }

@@ -1,0 +1,20 @@
+{
+  "seal": "73e61cfd1c69a5db231cec9679ba2a22bdb7f76176599fd2af61e2479559ddf1",
+  "model": "Qwen/Qwen3.8-27B",
+  "signature": "8965ef0464c53e592119947ed32c368d363217dfb780485373021245a13fc745",
+  "first": "T11",
+  "ids": [
+    "T11",
+    "T12",
+    "T13",
+    "T14",
+    "T15",
+    "T16",
+    "T17",
+    "T18",
+    "T19",
+    "T20"
+  ],
+  "status": "transport interrupted; no complete response",
+  "retryLimit": 1
+}

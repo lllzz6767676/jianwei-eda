@@ -1,0 +1,199 @@
+{
+  "model": "deepseek-ai/DeepSeek-V4-Pro",
+  "reportedModel": "deepseek-ai/DeepSeek-V4-Pro",
+  "protocol": "f19bd6625a534b98e16581705c14c4f1d4c220f2e0f814da4b3c02d29b52592b",
+  "signature": "6c8743fbcd8b3ebc2d9a2d863c22b50f55676c60091c575f1f1a3a52af175b36",
+  "options": {
+    "model": "deepseek-ai/DeepSeek-V4-Pro",
+    "stream": true,
+    "max_tokens": 8192,
+    "enable_thinking": true,
+    "response_format": {
+      "type": "json_object"
+    },
+    "thinking_budget": 32768,
+    "reasoning_effort": "max",
+    "stream_options": {
+      "include_usage": true
+    }
+  },
+  "thinking": true,
+  "finish": "stop",
+  "answerSha256": "ae41276152902284b7783037a20ffc3a29572e3fa7234eb87d926aecd866fea7",
+  "items": [
+    {
+      "id": "T11",
+      "capability": "LED 亮度驱动",
+      "beginner": "该LED 亮度驱动通过SDA/SCL接收I2C数据，用CA/CAx与CBx引脚对各LED进行PWM调光和矩阵扫描。缺装时SDA、SCL控制链路断开，CA/CB扫描输出无驱动，所接LED矩阵不会点亮或保持熄灭。",
+      "engineer": "支持用途信号：SDA/SCL为I2C数据与时钟，ADDR设置器件地址，R_EXT设定恒流基准，CA9、CA1-8、CB1-8输出矩阵扫描电流。需核实VCC电压、I2C上拉、R_EXT阻值及初始化寄存器，才能确认LED 亮度驱动输出电流与扫描时序正常。",
+      "pins": [
+        {
+          "pin": "19",
+          "net": "N1"
+        },
+        {
+          "pin": "20",
+          "net": "N2"
+        }
+      ]
+    },
+    {
+      "id": "T12",
+      "capability": "升压电源转换",
+      "beginner": "该升压电源转换把输入电压经SW脚和外部二极管、电感升压，FB脚用于输出电压反馈。缺装时SW端无开关动作，FB反馈回路开路，后续高压输出无法建立。",
+      "engineer": "支持用途信号：SW为开关节点，FB为反馈输入，SHDN为高电平使能。需核实输入电压范围、SW外接电感与续流二极管参数、FB分压电阻及输出电容，才能确认升压电源转换实际输出，不能仅凭VCC连接证明芯片已使能。",
+      "pins": [
+        {
+          "pin": "1",
+          "net": "N1"
+        },
+        {
+          "pin": "3",
+          "net": "N2"
+        }
+      ]
+    },
+    {
+      "id": "T13",
+      "capability": "主控微控制器",
+      "beginner": "该主控微控制器通过GPIO、USB和QSPI接口控制外设并启动程序。缺装时GPIO0/GPIO1、USB_D-/D+及QSPI_SCK/SD0等引脚无控制与启动响应，相关通信和程序加载失败。",
+      "engineer": "支持用途信号：GPIO0/GPIO1用于UART TX/RX，GPIO2/GPIO3用于I2C，GPIO18-20用于SPI，USB_D-/D+用于USB，QSPI_SCK/SD0/2/3用于外部闪存启动。需核实IOVDD、DVDD和时钟、/RUN释放、USB端接及固件复用配置，才能确认主控微控制器各接口有效。",
+      "pins": [
+        {
+          "pin": "2",
+          "net": "N1"
+        },
+        {
+          "pin": "3",
+          "net": "N2"
+        }
+      ]
+    },
+    {
+      "id": "T14",
+      "capability": "音频功放",
+      "beginner": "该音频功放将IN_P/IN_N差分输入放大后经VO_P/VO_N桥接输出驱动扬声器。缺装时IN_P、IN_N输入开路，VO_P、VO_N无放大输出，后端扬声器不会发声。",
+      "engineer": "支持用途信号：IN_P/IN_N为差分音频输入，/SD控制关断或使能，VO_P/VO_N为BTL输出。需核实VDD电压、输入隔直与偏置、/SD电平以及扬声器阻抗，才能避免音频功放过流或悬空输入噪声。",
+      "pins": [
+        {
+          "pin": "3",
+          "net": "N1"
+        },
+        {
+          "pin": "4",
+          "net": "N2"
+        }
+      ]
+    },
+    {
+      "id": "T15",
+      "capability": "升压电源转换",
+      "beginner": "该升压电源转换通过SW脚与外部电感和二极管产生升压，经FB脚分压反馈稳压。缺装时SW脚无开关输出，FB脚反馈网络开路，SHDN脚无法建立开关使能。",
+      "engineer": "支持用途信号：SW为升压开关节点，FB为误差反馈输入，SHDN为使能控制。需核实外部电感、续流二极管、输入输出电容及反馈分压与目标电压匹配；即使SHDN接VCC，也需确认VCC在允许范围内且无过流，否则升压电源转换不能正常工作。",
+      "pins": [
+        {
+          "pin": "1",
+          "net": "N1"
+        },
+        {
+          "pin": "4",
+          "net": "N3"
+        }
+      ]
+    },
+    {
+      "id": "T16",
+      "capability": "加速度与运动检测",
+      "beginner": "该加速度与运动检测器件通过SCL/SDA输出三轴加速度和角速度数据，INT1/INT2提供中断事件。缺装时SDA/SCL总线无响应，INT1/INT2无数据就绪或唤醒信号，主机无法读取运动状态。",
+      "engineer": "支持用途信号：SDA/SCL为I2C数据与时钟，SDO用于地址低位选择，CS选择SPI模式，INT1/INT2输出数据就绪或唤醒中断，SDX/SCX连接外部传感器。需核实VDDIO电压、接口模式、上拉电阻与中断极性，才能确认加速度与运动检测数据有效。",
+      "pins": [
+        {
+          "pin": "13",
+          "net": "N5"
+        },
+        {
+          "pin": "14",
+          "net": "N6"
+        }
+      ]
+    },
+    {
+      "id": "T17",
+      "capability": "显示驱动",
+      "beginner": "该显示驱动通过SPI接收命令，经PDAT0-15、HSYNC、VSYNC、PCLK和DE输出并行图像时序控制TFT屏，并接收四线触摸信号。缺装时并行数据和时序输出无驱动，背光PWM和触摸输入也失效。",
+      "engineer": "支持用途信号：SDI/SDA、SCL、SCS#、SDO构成SPI接口，PDAT0-15与HSYNC/VSYNC/PCLK/DE驱动TTL屏，PWM1控制背光，RST#/INT#为复位与中断，XP/YP/XN/YN为四线触摸。需核实晶振、SPI模式、复位释放和屏时序，才能确认显示驱动正常工作。",
+      "pins": [
+        {
+          "pin": "42",
+          "net": "N2"
+        },
+        {
+          "pin": "43",
+          "net": "N3"
+        }
+      ]
+    },
+    {
+      "id": "T18",
+      "capability": "气压检测",
+      "beginner": "该气压检测芯片通过SDA/SCL输出压力和温度转换结果，SHDN/RST分别控制关断与复位。缺装时SDA/SCL无应答，SHDN/RST控制悬空，主机无法获取气压测量值。",
+      "engineer": "支持用途信号：SDA/SCL为I2C数据与时钟，SHDN控制低功耗关断，RST复位，CAP为内部稳压电容。需核实VDD电压、I2C上拉与地址、SHDN/RST电平以及CAP电容，才能对气压检测结果进行温度补偿和校准。",
+      "pins": [
+        {
+          "pin": "P$7",
+          "net": "N1"
+        },
+        {
+          "pin": "P$8",
+          "net": "N2"
+        }
+      ]
+    },
+    {
+      "id": "T19",
+      "capability": "接口转接与引脚引出",
+      "beginner": "该接口转接与引脚引出排针把SCL/SDA、AREF、GND和D8-D13等引脚引出到外部模块。缺装时脚1/2的I2C和脚5-10的数字连接断开，相关传感器或板卡无法接入。",
+      "engineer": "支持用途信号：脚1/2引出SCL/SDA，脚3引出AREF，脚4引出GND，脚5-10引出D13-D8，其中SD_CS、D9、D8可作数字片选或PWM。需核实对端电平、I2C上拉和信号功能复用；排针仅接口转接与引脚引出，不改变电压或协议。",
+      "pins": [
+        {
+          "pin": "1",
+          "net": "N1"
+        },
+        {
+          "pin": "2",
+          "net": "N2"
+        }
+      ]
+    },
+    {
+      "id": "T20",
+      "capability": "Wi-Fi 与蓝牙无线通信",
+      "beginner": "该Wi-Fi 与蓝牙无线通信模块通过内置射频实现无线联网，本图中还引出D6数字I/O、VIN和GND。缺装时D6控制断开，VIN/GND供电回路不完整，模块无法运行或受控。",
+      "engineer": "支持用途信号：本图仅出现D6作为数字I/O、VIN为模块供电、GND为参考地，未出现射频匹配或天线引脚；因此只能说明该Wi-Fi 与蓝牙无线通信模块预留单片控制或供电，需核实模块固件使能射频、天线连接、VIN电压和烧录方式，不能仅凭型号认定无线链路已工作。",
+      "pins": [
+        {
+          "pin": "19",
+          "net": "N1"
+        },
+        {
+          "pin": "1",
+          "net": "N2"
+        }
+      ]
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4784,
+    "completion_tokens": 12173,
+    "total_tokens": 16957,
+    "completion_tokens_details": {
+      "reasoning_tokens": 10325
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 4608
+    },
+    "prompt_cache_hit_tokens": 4608,
+    "prompt_cache_miss_tokens": 176
+  },
+  "durationMs": 209013
+}

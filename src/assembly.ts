@@ -1,7 +1,7 @@
 import type { CircuitIndex, Component, Endpoint, Net } from './circuit';
 import { instrument } from './instrumentation';
 import { sensePath } from './current-sense';
-import { busPullup, clockOrDataTermination, connections, explainComponent, groundName, kind, ledPath, outputPin, resetInput, reviewConnections, supplyName, type Explanation } from './explanations';
+import { busPullup, clockOrDataTermination, connections, explainComponent, groundName, kind, ledPath, outputPin, regulatorPins, resetInput, reviewConnections, supplyName, type Explanation } from './explanations';
 import { parallelPort } from './parallel-port';
 import { inspectPullups } from './i2c-review';
 import { calculateFor } from './calculations';
@@ -223,7 +223,7 @@ export function assemblyPlan(index: CircuitIndex, part: Component, explanation?:
     if (type === 'capacitor' && ground && signal && supplyName.test(signal.net.name)) {
       const supplyPin = signal.net.endpoints.find(p => /^(?:V\+|VCC|VDD|VDDA|AVDD|DVDD)(?:[@_]\d+)?$/i.test(p.pinName ?? '') &&
         /^(?:U|IC)\d/i.test(index.components.get(p.componentId)?.ref ?? ''));
-      if (supplyPin) return finish('decoupling', [part], netName(signal.net) + ' 上的供电旁路',
+      if (supplyPin && !regulatorPins(index,signal.net).shared) return finish('decoupling', [part], netName(signal.net) + ' 上的供电旁路',
         [link(index, signal.net, [signal.endpoint, supplyPin]), link(index, ground.net, [ground.endpoint])],
         '留空后芯片仍与电源相连，但这里少了一颗能缓解电压波动的电容。',
         '核对芯片手册规定的容值和布局。在实际负载下测量芯片供电脚的电压，再决定能否减少去耦。', '短接焊盘会把电源直接连到地。');

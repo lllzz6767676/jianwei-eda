@@ -1,0 +1,1510 @@
+{
+  "protocol": "f19bd6625a534b98e16581705c14c4f1d4c220f2e0f814da4b3c02d29b52592b",
+  "offline": "bba2d710b4fa4341af3b4442a1f5f1d066943c8e7f130a010d49ad99735126d2",
+  "files": [
+    {
+      "file": "competition/cross-v2.8.1/deepseek-T01.json",
+      "sha256": "79cb29a4c3867e7d8c38beb978b8ec1672fbcf186cd51fbc0d5fc96a96d74515"
+    },
+    {
+      "file": "competition/cross-v2.8.1/glm-T01.json",
+      "sha256": "7b7ace07f8c6650073568426d2e133e4f6634e55b2c6bc6a3c590a93d642e3b2"
+    },
+    {
+      "file": "competition/cross-v2.8.1/deepseek-T11.json",
+      "sha256": "da60fcf513ac265946caa3194acdcc56c26da9e950ac414dfc25d71894f33d58"
+    },
+    {
+      "file": "competition/cross-v2.8.1/glm-T11.json",
+      "sha256": "ce1effb0ba24faf73acfc59c7848eff16e2513e02eba11c978092e3063b5e558"
+    },
+    {
+      "file": "competition/cross-v2.8.1/deepseek-T21.json",
+      "sha256": "80930cfa56780ab7dc4dcff2db65618177b96d210ce525dabcf9e1991b47a4e7"
+    },
+    {
+      "file": "competition/cross-v2.8.1/glm-T21.json",
+      "sha256": "4fbec4ae67553620c302af77237e72c20fe6cab66760c310e226ceafefe13230"
+    },
+    {
+      "file": "competition/cross-v2.8.1/deepseek-T31.json",
+      "sha256": "cdb01d1afbec8ccec3568245115a093e48646679a52d4aff2a5f1efa3a0d9acb"
+    },
+    {
+      "file": "competition/cross-v2.8.1/glm-T31.json",
+      "sha256": "48d4d7d69abe18bcfbacd8d8c06343eabe79460806bd8158f00c64c9cdd14542"
+    },
+    {
+      "file": "competition/cross-v2.8.1/deepseek-T41.json",
+      "sha256": "d0d2c5ddf6737a896a31e7ed8e84c265af3f48ec5c9d419e89928fa3e75adb9d"
+    },
+    {
+      "file": "competition/cross-v2.8.1/glm-T41.json",
+      "sha256": "0292e48e6d171ae955bc8bcb64cebc96854d173740a0cfa17592897029736c9b"
+    }
+  ],
+  "summary": {
+    "total": 50,
+    "offline": 40,
+    "deepseek": 0,
+    "glm": 0,
+    "agree": 0,
+    "bothPass": 0,
+    "changed": 0,
+    "rescued": 0,
+    "lost": 0,
+    "assisted": 40
+  },
+  "rows": [
+    {
+      "id": "T01",
+      "role": "主控",
+      "model": "ESP32-S2-MODULE",
+      "decision": {
+        "status": "insufficient",
+        "members": [],
+        "message": "缺少两份能核对用途和两条引脚接线的独立回答。保留本机讲解。"
+      },
+      "individual": [
+        {
+          "model": "deepseek-ai/DeepSeek-V4-Pro",
+          "error": "缺答、重复题号或输出被截断",
+          "pass": false,
+          "grounded": 0,
+          "role": false
+        },
+        {
+          "model": "zai-org/GLM-5.3",
+          "error": "缺答、重复题号或输出被截断",
+          "pass": false,
+          "grounded": 0,
+          "role": false
+        }
+      ],
+      "source": "本机",
+      "original": true,
+      "assisted": true
+    },
+    {
+      "id": "T02",
+      "role": "无线收发",
+      "model": "RFM69H",
+      "decision": {
+        "status": "insufficient",
+        "members": [],
+        "message": "缺少两份能核对用途和两条引脚接线的独立回答。保留本机讲解。"
+      },
+      "individual": [
+        {
+          "model": "deepseek-ai/DeepSeek-V4-Pro",
+          "error": "缺答、重复题号或输出被截断",
+          "pass": false,
+          "grounded": 0,
+          "role": false
+        },
+        {
+          "model": "zai-org/GLM-5.3",
+          "error": "缺答、重复题号或输出被截断",
+          "pass": false,
+          "grounded": 0,
+          "role": false
+        }
+      ],
+      "source": "本机",
+      "original": true,
+      "assisted": true
+    },
+    {
+      "id": "T03",
+      "role": "USB转串口",
+      "model": "CP2102N-24",
+      "decision": {
+        "status": "insufficient",
+        "members": [],
+        "message": "缺少两份能核对用途和两条引脚接线的独立回答。保留本机讲解。"
+      },
+      "individual": [
+        {
+          "model": "deepseek-ai/DeepSeek-V4-Pro",
+          "error": "缺答、重复题号或输出被截断",
+          "pass": false,
+          "grounded": 0,
+          "role": false
+        },
+        {
+          "model": "zai-org/GLM-5.3",
+          "error": "缺答、重复题号或输出被截断",
+          "pass": false,
+          "grounded": 0,
+          "role": false
+        }
+      ],
+      "source": "本机",
+      "original": true,
+      "assisted": true
+    },
+    {
+      "id": "T04",
+      "role": "环境光",
+      "model": "LIGHT_TSL2561",
+      "decision": {
+        "status": "insufficient",
+        "members": [],
+        "message": "缺少两份能核对用途和两条引脚接线的独立回答。保留本机讲解。"
+      },
+      "individual": [
+        {
+          "model": "deepseek-ai/DeepSeek-V4-Pro",
+          "error": "缺答、重复题号或输出被截断",
+          "pass": false,
+          "grounded": 0,
+          "role": false
+        },
+        {
+          "model": "zai-org/GLM-5.3",
+          "error": "缺答、重复题号或输出被截断",
+          "pass": false,
+          "grounded": 0,
+          "role": false
+        }
+      ],
+      "source": "本机",
+      "original": true,
+      "assisted": true
+    },
+    {
+      "id": "T05",
+      "role": "扩展板接口",
+      "model": "ARDUINO_R3_ICSP",
+      "decision": {
+        "status": "insufficient",
+        "members": [],
+        "message": "缺少两份能核对用途和两条引脚接线的独立回答。保留本机讲解。"
+      },
+      "individual": [
+        {
+          "model": "deepseek-ai/DeepSeek-V4-Pro",
+          "error": "缺答、重复题号或输出被截断",
+          "pass": false,
+          "grounded": 0,
+          "role": false
+        },
+        {
+          "model": "zai-org/GLM-5.3",
+          "error": "缺答、重复题号或输出被截断",
+          "pass": false,
+          "grounded": 0,
+          "role": false
+        }
+      ],
+      "source": "本机",
+      "original": true,
+      "assisted": true
+    },
+    {
+      "id": "T06",
+      "role": "实时时钟",
+      "model": "DS3231",
+      "decision": {
+        "status": "insufficient",
+        "members": [],
+        "message": "缺少两份能核对用途和两条引脚接线的独立回答。保留本机讲解。"
+      },
+      "individual": [
+        {
+          "model": "deepseek-ai/DeepSeek-V4-Pro",
+          "error": "缺答、重复题号或输出被截断",
+          "pass": false,
+          "grounded": 0,
+          "role": false
+        },
+        {
+          "model": "zai-org/GLM-5.3",
+          "error": "缺答、重复题号或输出被截断",
+          "pass": false,
+          "grounded": 0,
+          "role": false
+        }
+      ],
+      "source": "本机",
+      "original": true,
+      "assisted": true
+    },
+    {
+      "id": "T07",
+      "role": "运动检测",
+      "model": "LSM9DS0",
+      "decision": {
+        "status": "insufficient",
+        "members": [],
+        "message": "缺少两份能核对用途和两条引脚接线的独立回答。保留本机讲解。"
+      },
+      "individual": [
+        {
+          "model": "deepseek-ai/DeepSeek-V4-Pro",
+          "error": "缺答、重复题号或输出被截断",
+          "pass": false,
+          "grounded": 0,
+          "role": false
+        },
+        {
+          "model": "zai-org/GLM-5.3",
+          "error": "缺答、重复题号或输出被截断",
+          "pass": false,
+          "grounded": 0,
+          "role": false
+        }
+      ],
+      "source": "本机",
+      "original": true,
+      "assisted": true
+    },
+    {
+      "id": "T08",
+      "role": "磁场检测",
+      "model": "LIS2MDL",
+      "decision": {
+        "status": "insufficient",
+        "members": [],
+        "message": "缺少两份能核对用途和两条引脚接线的独立回答。保留本机讲解。"
+      },
+      "individual": [
+        {
+          "model": "deepseek-ai/DeepSeek-V4-Pro",
+          "error": "缺答、重复题号或输出被截断",
+          "pass": false,
+          "grounded": 0,
+          "role": false
+        },
+        {
+          "model": "zai-org/GLM-5.3",
+          "error": "缺答、重复题号或输出被截断",
+          "pass": false,
+          "grounded": 0,
+          "role": false
+        }
+      ],
+      "source": "本机",
+      "original": true,
+      "assisted": true
+    },
+    {
+      "id": "T09",
+      "role": "主控",
+      "model": "ESP32-S2-MODULE",
+      "decision": {
+        "status": "insufficient",
+        "members": [],
+        "message": "缺少两份能核对用途和两条引脚接线的独立回答。保留本机讲解。"
+      },
+      "individual": [
+        {
+          "model": "deepseek-ai/DeepSeek-V4-Pro",
+          "error": "缺答、重复题号或输出被截断",
+          "pass": false,
+          "grounded": 0,
+          "role": false
+        },
+        {
+          "model": "zai-org/GLM-5.3",
+          "error": "缺答、重复题号或输出被截断",
+          "pass": false,
+          "grounded": 0,
+          "role": false
+        }
+      ],
+      "source": "本机",
+      "original": true,
+      "assisted": true
+    },
+    {
+      "id": "T10",
+      "role": "热电偶",
+      "model": "MCP9601",
+      "decision": {
+        "status": "insufficient",
+        "members": [],
+        "message": "缺少两份能核对用途和两条引脚接线的独立回答。保留本机讲解。"
+      },
+      "individual": [
+        {
+          "model": "deepseek-ai/DeepSeek-V4-Pro",
+          "error": "缺答、重复题号或输出被截断",
+          "pass": false,
+          "grounded": 0,
+          "role": false
+        },
+        {
+          "model": "zai-org/GLM-5.3",
+          "error": "缺答、重复题号或输出被截断",
+          "pass": false,
+          "grounded": 0,
+          "role": false
+        }
+      ],
+      "source": "本机",
+      "original": true,
+      "assisted": true
+    },
+    {
+      "id": "T11",
+      "role": "LED驱动",
+      "model": "IS31FL3731",
+      "decision": {
+        "status": "insufficient",
+        "members": [],
+        "message": "缺少两份能核对用途和两条引脚接线的独立回答。保留本机讲解。"
+      },
+      "individual": [
+        {
+          "model": "deepseek-ai/DeepSeek-V4-Pro",
+          "error": "缺答、重复题号或输出被截断",
+          "pass": false,
+          "grounded": 0,
+          "role": false
+        },
+        {
+          "model": "zai-org/GLM-5.3",
+          "error": "缺答、重复题号或输出被截断",
+          "pass": false,
+          "grounded": 0,
+          "role": false
+        }
+      ],
+      "source": "本机",
+      "original": true,
+      "assisted": true
+    },
+    {
+      "id": "T12",
+      "role": "升压",
+      "model": "FAN5331",
+      "decision": {
+        "status": "insufficient",
+        "members": [],
+        "message": "缺少两份能核对用途和两条引脚接线的独立回答。保留本机讲解。"
+      },
+      "individual": [
+        {
+          "model": "deepseek-ai/DeepSeek-V4-Pro",
+          "error": "缺答、重复题号或输出被截断",
+          "pass": false,
+          "grounded": 0,
+          "role": false
+        },
+        {
+          "model": "zai-org/GLM-5.3",
+          "error": "缺答、重复题号或输出被截断",
+          "pass": false,
+          "grounded": 0,
+          "role": false
+        }
+      ],
+      "source": "本机",
+      "original": true,
+      "assisted": true
+    },
+    {
+      "id": "T13",
+      "role": "主控",
+      "model": "RP2040",
+      "decision": {
+        "status": "insufficient",
+        "members": [],
+        "message": "缺少两份能核对用途和两条引脚接线的独立回答。保留本机讲解。"
+      },
+      "individual": [
+        {
+          "model": "deepseek-ai/DeepSeek-V4-Pro",
+          "error": "缺答、重复题号或输出被截断",
+          "pass": false,
+          "grounded": 0,
+          "role": false
+        },
+        {
+          "model": "zai-org/GLM-5.3",
+          "error": "缺答、重复题号或输出被截断",
+          "pass": false,
+          "grounded": 0,
+          "role": false
+        }
+      ],
+      "source": "本机",
+      "original": true,
+      "assisted": true
+    },
+    {
+      "id": "T14",
+      "role": "音频功放",
+      "model": "AUDIOAMP_PAM8302A",
+      "decision": {
+        "status": "insufficient",
+        "members": [],
+        "message": "缺少两份能核对用途和两条引脚接线的独立回答。保留本机讲解。"
+      },
+      "individual": [
+        {
+          "model": "deepseek-ai/DeepSeek-V4-Pro",
+          "error": "缺答、重复题号或输出被截断",
+          "pass": false,
+          "grounded": 0,
+          "role": false
+        },
+        {
+          "model": "zai-org/GLM-5.3",
+          "error": "缺答、重复题号或输出被截断",
+          "pass": false,
+          "grounded": 0,
+          "role": false
+        }
+      ],
+      "source": "本机",
+      "original": true,
+      "assisted": true
+    },
+    {
+      "id": "T15",
+      "role": "升压",
+      "model": "FAN5331",
+      "decision": {
+        "status": "insufficient",
+        "members": [],
+        "message": "缺少两份能核对用途和两条引脚接线的独立回答。保留本机讲解。"
+      },
+      "individual": [
+        {
+          "model": "deepseek-ai/DeepSeek-V4-Pro",
+          "error": "缺答、重复题号或输出被截断",
+          "pass": false,
+          "grounded": 0,
+          "role": false
+        },
+        {
+          "model": "zai-org/GLM-5.3",
+          "error": "缺答、重复题号或输出被截断",
+          "pass": false,
+          "grounded": 0,
+          "role": false
+        }
+      ],
+      "source": "本机",
+      "original": true,
+      "assisted": true
+    },
+    {
+      "id": "T16",
+      "role": "运动检测",
+      "model": "LSM6DS3",
+      "decision": {
+        "status": "insufficient",
+        "members": [],
+        "message": "缺少两份能核对用途和两条引脚接线的独立回答。保留本机讲解。"
+      },
+      "individual": [
+        {
+          "model": "deepseek-ai/DeepSeek-V4-Pro",
+          "error": "缺答、重复题号或输出被截断",
+          "pass": false,
+          "grounded": 0,
+          "role": false
+        },
+        {
+          "model": "zai-org/GLM-5.3",
+          "error": "缺答、重复题号或输出被截断",
+          "pass": false,
+          "grounded": 0,
+          "role": false
+        }
+      ],
+      "source": "本机",
+      "original": true,
+      "assisted": true
+    },
+    {
+      "id": "T17",
+      "role": "显示",
+      "model": "RA8875",
+      "decision": {
+        "status": "insufficient",
+        "members": [],
+        "message": "缺少两份能核对用途和两条引脚接线的独立回答。保留本机讲解。"
+      },
+      "individual": [
+        {
+          "model": "deepseek-ai/DeepSeek-V4-Pro",
+          "error": "缺答、重复题号或输出被截断",
+          "pass": false,
+          "grounded": 0,
+          "role": false
+        },
+        {
+          "model": "zai-org/GLM-5.3",
+          "error": "缺答、重复题号或输出被截断",
+          "pass": false,
+          "grounded": 0,
+          "role": false
+        }
+      ],
+      "source": "本机",
+      "original": true,
+      "assisted": true
+    },
+    {
+      "id": "T18",
+      "role": "气压",
+      "model": "MPL115A2",
+      "decision": {
+        "status": "insufficient",
+        "members": [],
+        "message": "缺少两份能核对用途和两条引脚接线的独立回答。保留本机讲解。"
+      },
+      "individual": [
+        {
+          "model": "deepseek-ai/DeepSeek-V4-Pro",
+          "error": "缺答、重复题号或输出被截断",
+          "pass": false,
+          "grounded": 0,
+          "role": false
+        },
+        {
+          "model": "zai-org/GLM-5.3",
+          "error": "缺答、重复题号或输出被截断",
+          "pass": false,
+          "grounded": 0,
+          "role": false
+        }
+      ],
+      "source": "本机",
+      "original": true,
+      "assisted": true
+    },
+    {
+      "id": "T19",
+      "role": "引脚转接",
+      "model": "PINHD-1X10",
+      "decision": {
+        "status": "insufficient",
+        "members": [],
+        "message": "缺少两份能核对用途和两条引脚接线的独立回答。保留本机讲解。"
+      },
+      "individual": [
+        {
+          "model": "deepseek-ai/DeepSeek-V4-Pro",
+          "error": "缺答、重复题号或输出被截断",
+          "pass": false,
+          "grounded": 0,
+          "role": false
+        },
+        {
+          "model": "zai-org/GLM-5.3",
+          "error": "缺答、重复题号或输出被截断",
+          "pass": false,
+          "grounded": 0,
+          "role": false
+        }
+      ],
+      "source": "本机",
+      "original": true,
+      "assisted": true
+    },
+    {
+      "id": "T20",
+      "role": "引脚转接",
+      "model": "SPARK_CORE",
+      "decision": {
+        "status": "insufficient",
+        "members": [],
+        "message": "缺少两份能核对用途和两条引脚接线的独立回答。保留本机讲解。"
+      },
+      "individual": [
+        {
+          "model": "deepseek-ai/DeepSeek-V4-Pro",
+          "error": "缺答、重复题号或输出被截断",
+          "pass": false,
+          "grounded": 0,
+          "role": false
+        },
+        {
+          "model": "zai-org/GLM-5.3",
+          "error": "缺答、重复题号或输出被截断",
+          "pass": false,
+          "grounded": 0,
+          "role": false
+        }
+      ],
+      "source": "本机",
+      "original": false,
+      "assisted": false
+    },
+    {
+      "id": "T21",
+      "role": "总线上升沿加速",
+      "model": "LTC4311",
+      "decision": {
+        "status": "insufficient",
+        "members": [],
+        "message": "缺少两份能核对用途和两条引脚接线的独立回答。保留本机讲解。"
+      },
+      "individual": [
+        {
+          "model": "deepseek-ai/DeepSeek-V4-Pro",
+          "error": "缺答、重复题号或输出被截断",
+          "pass": false,
+          "grounded": 0,
+          "role": false
+        },
+        {
+          "model": "zai-org/GLM-5.3",
+          "error": "缺答、重复题号或输出被截断",
+          "pass": false,
+          "grounded": 0,
+          "role": false
+        }
+      ],
+      "source": "本机",
+      "original": false,
+      "assisted": false
+    },
+    {
+      "id": "T22",
+      "role": "运动检测",
+      "model": "BNO055",
+      "decision": {
+        "status": "insufficient",
+        "members": [],
+        "message": "缺少两份能核对用途和两条引脚接线的独立回答。保留本机讲解。"
+      },
+      "individual": [
+        {
+          "model": "deepseek-ai/DeepSeek-V4-Pro",
+          "error": "缺答、重复题号或输出被截断",
+          "pass": false,
+          "grounded": 0,
+          "role": false
+        },
+        {
+          "model": "zai-org/GLM-5.3",
+          "error": "缺答、重复题号或输出被截断",
+          "pass": false,
+          "grounded": 0,
+          "role": false
+        }
+      ],
+      "source": "本机",
+      "original": true,
+      "assisted": true
+    },
+    {
+      "id": "T23",
+      "role": "电流检测",
+      "model": "INA169",
+      "decision": {
+        "status": "insufficient",
+        "members": [],
+        "message": "缺少两份能核对用途和两条引脚接线的独立回答。保留本机讲解。"
+      },
+      "individual": [
+        {
+          "model": "deepseek-ai/DeepSeek-V4-Pro",
+          "error": "缺答、重复题号或输出被截断",
+          "pass": false,
+          "grounded": 0,
+          "role": false
+        },
+        {
+          "model": "zai-org/GLM-5.3",
+          "error": "缺答、重复题号或输出被截断",
+          "pass": false,
+          "grounded": 0,
+          "role": false
+        }
+      ],
+      "source": "本机",
+      "original": true,
+      "assisted": true
+    },
+    {
+      "id": "T24",
+      "role": "主控",
+      "model": "ATMEGA32U4",
+      "decision": {
+        "status": "insufficient",
+        "members": [],
+        "message": "缺少两份能核对用途和两条引脚接线的独立回答。保留本机讲解。"
+      },
+      "individual": [
+        {
+          "model": "deepseek-ai/DeepSeek-V4-Pro",
+          "error": "缺答、重复题号或输出被截断",
+          "pass": false,
+          "grounded": 0,
+          "role": false
+        },
+        {
+          "model": "zai-org/GLM-5.3",
+          "error": "缺答、重复题号或输出被截断",
+          "pass": false,
+          "grounded": 0,
+          "role": false
+        }
+      ],
+      "source": "本机",
+      "original": true,
+      "assisted": true
+    },
+    {
+      "id": "T25",
+      "role": "模数与数模转换",
+      "model": "PCF8591",
+      "decision": {
+        "status": "insufficient",
+        "members": [],
+        "message": "缺少两份能核对用途和两条引脚接线的独立回答。保留本机讲解。"
+      },
+      "individual": [
+        {
+          "model": "deepseek-ai/DeepSeek-V4-Pro",
+          "error": "缺答、重复题号或输出被截断",
+          "pass": false,
+          "grounded": 0,
+          "role": false
+        },
+        {
+          "model": "zai-org/GLM-5.3",
+          "error": "缺答、重复题号或输出被截断",
+          "pass": false,
+          "grounded": 0,
+          "role": false
+        }
+      ],
+      "source": "本机",
+      "original": false,
+      "assisted": false
+    },
+    {
+      "id": "T26",
+      "role": "主控",
+      "model": "ATMEGA168*P",
+      "decision": {
+        "status": "insufficient",
+        "members": [],
+        "message": "缺少两份能核对用途和两条引脚接线的独立回答。保留本机讲解。"
+      },
+      "individual": [
+        {
+          "model": "deepseek-ai/DeepSeek-V4-Pro",
+          "error": "缺答、重复题号或输出被截断",
+          "pass": false,
+          "grounded": 0,
+          "role": false
+        },
+        {
+          "model": "zai-org/GLM-5.3",
+          "error": "缺答、重复题号或输出被截断",
+          "pass": false,
+          "grounded": 0,
+          "role": false
+        }
+      ],
+      "source": "本机",
+      "original": true,
+      "assisted": true
+    },
+    {
+      "id": "T27",
+      "role": "气压",
+      "model": "BMP085",
+      "decision": {
+        "status": "insufficient",
+        "members": [],
+        "message": "缺少两份能核对用途和两条引脚接线的独立回答。保留本机讲解。"
+      },
+      "individual": [
+        {
+          "model": "deepseek-ai/DeepSeek-V4-Pro",
+          "error": "缺答、重复题号或输出被截断",
+          "pass": false,
+          "grounded": 0,
+          "role": false
+        },
+        {
+          "model": "zai-org/GLM-5.3",
+          "error": "缺答、重复题号或输出被截断",
+          "pass": false,
+          "grounded": 0,
+          "role": false
+        }
+      ],
+      "source": "本机",
+      "original": true,
+      "assisted": true
+    },
+    {
+      "id": "T28",
+      "role": "RS232收发",
+      "model": "MAX232",
+      "decision": {
+        "status": "insufficient",
+        "members": [],
+        "message": "缺少两份能核对用途和两条引脚接线的独立回答。保留本机讲解。"
+      },
+      "individual": [
+        {
+          "model": "deepseek-ai/DeepSeek-V4-Pro",
+          "error": "缺答、重复题号或输出被截断",
+          "pass": false,
+          "grounded": 0,
+          "role": false
+        },
+        {
+          "model": "zai-org/GLM-5.3",
+          "error": "缺答、重复题号或输出被截断",
+          "pass": false,
+          "grounded": 0,
+          "role": false
+        }
+      ],
+      "source": "本机",
+      "original": true,
+      "assisted": true
+    },
+    {
+      "id": "T29",
+      "role": "扩展板接口",
+      "model": "ARDUINO_VIAS_ONLY",
+      "decision": {
+        "status": "insufficient",
+        "members": [],
+        "message": "缺少两份能核对用途和两条引脚接线的独立回答。保留本机讲解。"
+      },
+      "individual": [
+        {
+          "model": "deepseek-ai/DeepSeek-V4-Pro",
+          "error": "缺答、重复题号或输出被截断",
+          "pass": false,
+          "grounded": 0,
+          "role": false
+        },
+        {
+          "model": "zai-org/GLM-5.3",
+          "error": "缺答、重复题号或输出被截断",
+          "pass": false,
+          "grounded": 0,
+          "role": false
+        }
+      ],
+      "source": "本机",
+      "original": false,
+      "assisted": false
+    },
+    {
+      "id": "T30",
+      "role": "蜂窝通信",
+      "model": "GSM_SIM808_LITERAL",
+      "decision": {
+        "status": "insufficient",
+        "members": [],
+        "message": "缺少两份能核对用途和两条引脚接线的独立回答。保留本机讲解。"
+      },
+      "individual": [
+        {
+          "model": "deepseek-ai/DeepSeek-V4-Pro",
+          "error": "缺答、重复题号或输出被截断",
+          "pass": false,
+          "grounded": 0,
+          "role": false
+        },
+        {
+          "model": "zai-org/GLM-5.3",
+          "error": "缺答、重复题号或输出被截断",
+          "pass": false,
+          "grounded": 0,
+          "role": false
+        }
+      ],
+      "source": "本机",
+      "original": true,
+      "assisted": true
+    },
+    {
+      "id": "T31",
+      "role": "主控",
+      "model": "ATTINY85",
+      "decision": {
+        "status": "insufficient",
+        "members": [],
+        "message": "缺少两份能核对用途和两条引脚接线的独立回答。保留本机讲解。"
+      },
+      "individual": [
+        {
+          "model": "deepseek-ai/DeepSeek-V4-Pro",
+          "error": "缺答、重复题号或输出被截断",
+          "pass": false,
+          "grounded": 0,
+          "role": false
+        },
+        {
+          "model": "zai-org/GLM-5.3",
+          "error": "缺答、重复题号或输出被截断",
+          "pass": false,
+          "grounded": 0,
+          "role": false
+        }
+      ],
+      "source": "本机",
+      "original": true,
+      "assisted": true
+    },
+    {
+      "id": "T32",
+      "role": "气象波段接收",
+      "model": "SI4707",
+      "decision": {
+        "status": "insufficient",
+        "members": [],
+        "message": "缺少两份能核对用途和两条引脚接线的独立回答。保留本机讲解。"
+      },
+      "individual": [
+        {
+          "model": "deepseek-ai/DeepSeek-V4-Pro",
+          "error": "缺答、重复题号或输出被截断",
+          "pass": false,
+          "grounded": 0,
+          "role": false
+        },
+        {
+          "model": "zai-org/GLM-5.3",
+          "error": "缺答、重复题号或输出被截断",
+          "pass": false,
+          "grounded": 0,
+          "role": false
+        }
+      ],
+      "source": "本机",
+      "original": false,
+      "assisted": false
+    },
+    {
+      "id": "T33",
+      "role": "LED驱动",
+      "model": "HT16K33_SOP28",
+      "decision": {
+        "status": "insufficient",
+        "members": [],
+        "message": "缺少两份能核对用途和两条引脚接线的独立回答。保留本机讲解。"
+      },
+      "individual": [
+        {
+          "model": "deepseek-ai/DeepSeek-V4-Pro",
+          "error": "缺答、重复题号或输出被截断",
+          "pass": false,
+          "grounded": 0,
+          "role": false
+        },
+        {
+          "model": "zai-org/GLM-5.3",
+          "error": "缺答、重复题号或输出被截断",
+          "pass": false,
+          "grounded": 0,
+          "role": false
+        }
+      ],
+      "source": "本机",
+      "original": true,
+      "assisted": true
+    },
+    {
+      "id": "T34",
+      "role": "主控",
+      "model": "ESP32-S3-WROOM",
+      "decision": {
+        "status": "insufficient",
+        "members": [],
+        "message": "缺少两份能核对用途和两条引脚接线的独立回答。保留本机讲解。"
+      },
+      "individual": [
+        {
+          "model": "deepseek-ai/DeepSeek-V4-Pro",
+          "error": "缺答、重复题号或输出被截断",
+          "pass": false,
+          "grounded": 0,
+          "role": false
+        },
+        {
+          "model": "zai-org/GLM-5.3",
+          "error": "缺答、重复题号或输出被截断",
+          "pass": false,
+          "grounded": 0,
+          "role": false
+        }
+      ],
+      "source": "本机",
+      "original": true,
+      "assisted": true
+    },
+    {
+      "id": "T35",
+      "role": "主控",
+      "model": "ATMEGA32U4",
+      "decision": {
+        "status": "insufficient",
+        "members": [],
+        "message": "缺少两份能核对用途和两条引脚接线的独立回答。保留本机讲解。"
+      },
+      "individual": [
+        {
+          "model": "deepseek-ai/DeepSeek-V4-Pro",
+          "error": "缺答、重复题号或输出被截断",
+          "pass": false,
+          "grounded": 0,
+          "role": false
+        },
+        {
+          "model": "zai-org/GLM-5.3",
+          "error": "缺答、重复题号或输出被截断",
+          "pass": false,
+          "grounded": 0,
+          "role": false
+        }
+      ],
+      "source": "本机",
+      "original": true,
+      "assisted": true
+    },
+    {
+      "id": "T36",
+      "role": "差分总线",
+      "model": "RS485",
+      "decision": {
+        "status": "insufficient",
+        "members": [],
+        "message": "缺少两份能核对用途和两条引脚接线的独立回答。保留本机讲解。"
+      },
+      "individual": [
+        {
+          "model": "deepseek-ai/DeepSeek-V4-Pro",
+          "error": "缺答、重复题号或输出被截断",
+          "pass": false,
+          "grounded": 0,
+          "role": false
+        },
+        {
+          "model": "zai-org/GLM-5.3",
+          "error": "缺答、重复题号或输出被截断",
+          "pass": false,
+          "grounded": 0,
+          "role": false
+        }
+      ],
+      "source": "本机",
+      "original": false,
+      "assisted": false
+    },
+    {
+      "id": "T37",
+      "role": "运动检测",
+      "model": "MSA301",
+      "decision": {
+        "status": "insufficient",
+        "members": [],
+        "message": "缺少两份能核对用途和两条引脚接线的独立回答。保留本机讲解。"
+      },
+      "individual": [
+        {
+          "model": "deepseek-ai/DeepSeek-V4-Pro",
+          "error": "缺答、重复题号或输出被截断",
+          "pass": false,
+          "grounded": 0,
+          "role": false
+        },
+        {
+          "model": "zai-org/GLM-5.3",
+          "error": "缺答、重复题号或输出被截断",
+          "pass": false,
+          "grounded": 0,
+          "role": false
+        }
+      ],
+      "source": "本机",
+      "original": true,
+      "assisted": true
+    },
+    {
+      "id": "T38",
+      "role": "视频叠加",
+      "model": "MAX7456",
+      "decision": {
+        "status": "insufficient",
+        "members": [],
+        "message": "缺少两份能核对用途和两条引脚接线的独立回答。保留本机讲解。"
+      },
+      "individual": [
+        {
+          "model": "deepseek-ai/DeepSeek-V4-Pro",
+          "error": "缺答、重复题号或输出被截断",
+          "pass": false,
+          "grounded": 0,
+          "role": false
+        },
+        {
+          "model": "zai-org/GLM-5.3",
+          "error": "缺答、重复题号或输出被截断",
+          "pass": false,
+          "grounded": 0,
+          "role": false
+        }
+      ],
+      "source": "本机",
+      "original": false,
+      "assisted": false
+    },
+    {
+      "id": "T39",
+      "role": "音频数模",
+      "model": "TLV320DAC3100",
+      "decision": {
+        "status": "insufficient",
+        "members": [],
+        "message": "缺少两份能核对用途和两条引脚接线的独立回答。保留本机讲解。"
+      },
+      "individual": [
+        {
+          "model": "deepseek-ai/DeepSeek-V4-Pro",
+          "error": "缺答、重复题号或输出被截断",
+          "pass": false,
+          "grounded": 0,
+          "role": false
+        },
+        {
+          "model": "zai-org/GLM-5.3",
+          "error": "缺答、重复题号或输出被截断",
+          "pass": false,
+          "grounded": 0,
+          "role": false
+        }
+      ],
+      "source": "本机",
+      "original": false,
+      "assisted": false
+    },
+    {
+      "id": "T40",
+      "role": "主控",
+      "model": "ATTINY8X7",
+      "decision": {
+        "status": "insufficient",
+        "members": [],
+        "message": "缺少两份能核对用途和两条引脚接线的独立回答。保留本机讲解。"
+      },
+      "individual": [
+        {
+          "model": "deepseek-ai/DeepSeek-V4-Pro",
+          "error": "缺答、重复题号或输出被截断",
+          "pass": false,
+          "grounded": 0,
+          "role": false
+        },
+        {
+          "model": "zai-org/GLM-5.3",
+          "error": "缺答、重复题号或输出被截断",
+          "pass": false,
+          "grounded": 0,
+          "role": false
+        }
+      ],
+      "source": "本机",
+      "original": true,
+      "assisted": true
+    },
+    {
+      "id": "T41",
+      "role": "主控",
+      "model": "IMX_RT1010",
+      "decision": {
+        "status": "insufficient",
+        "members": [],
+        "message": "缺少两份能核对用途和两条引脚接线的独立回答。保留本机讲解。"
+      },
+      "individual": [
+        {
+          "model": "deepseek-ai/DeepSeek-V4-Pro",
+          "error": "缺答、重复题号或输出被截断",
+          "pass": false,
+          "grounded": 0,
+          "role": false
+        },
+        {
+          "model": "zai-org/GLM-5.3",
+          "error": "缺答、重复题号或输出被截断",
+          "pass": false,
+          "grounded": 0,
+          "role": false
+        }
+      ],
+      "source": "本机",
+      "original": false,
+      "assisted": false
+    },
+    {
+      "id": "T42",
+      "role": "低功耗蓝牙",
+      "model": "NRF8001",
+      "decision": {
+        "status": "insufficient",
+        "members": [],
+        "message": "缺少两份能核对用途和两条引脚接线的独立回答。保留本机讲解。"
+      },
+      "individual": [
+        {
+          "model": "deepseek-ai/DeepSeek-V4-Pro",
+          "error": "缺答、重复题号或输出被截断",
+          "pass": false,
+          "grounded": 0,
+          "role": false
+        },
+        {
+          "model": "zai-org/GLM-5.3",
+          "error": "缺答、重复题号或输出被截断",
+          "pass": false,
+          "grounded": 0,
+          "role": false
+        }
+      ],
+      "source": "本机",
+      "original": true,
+      "assisted": true
+    },
+    {
+      "id": "T43",
+      "role": "模数转换",
+      "model": "MCP3421",
+      "decision": {
+        "status": "insufficient",
+        "members": [],
+        "message": "缺少两份能核对用途和两条引脚接线的独立回答。保留本机讲解。"
+      },
+      "individual": [
+        {
+          "model": "deepseek-ai/DeepSeek-V4-Pro",
+          "error": "缺答、重复题号或输出被截断",
+          "pass": false,
+          "grounded": 0,
+          "role": false
+        },
+        {
+          "model": "zai-org/GLM-5.3",
+          "error": "缺答、重复题号或输出被截断",
+          "pass": false,
+          "grounded": 0,
+          "role": false
+        }
+      ],
+      "source": "本机",
+      "original": true,
+      "assisted": true
+    },
+    {
+      "id": "T44",
+      "role": "接近或手势感知",
+      "model": "APDS-9960",
+      "decision": {
+        "status": "insufficient",
+        "members": [],
+        "message": "缺少两份能核对用途和两条引脚接线的独立回答。保留本机讲解。"
+      },
+      "individual": [
+        {
+          "model": "deepseek-ai/DeepSeek-V4-Pro",
+          "error": "缺答、重复题号或输出被截断",
+          "pass": false,
+          "grounded": 0,
+          "role": false
+        },
+        {
+          "model": "zai-org/GLM-5.3",
+          "error": "缺答、重复题号或输出被截断",
+          "pass": false,
+          "grounded": 0,
+          "role": false
+        }
+      ],
+      "source": "本机",
+      "original": true,
+      "assisted": true
+    },
+    {
+      "id": "T45",
+      "role": "电平转换",
+      "model": "74HC4050D",
+      "decision": {
+        "status": "insufficient",
+        "members": [],
+        "message": "缺少两份能核对用途和两条引脚接线的独立回答。保留本机讲解。"
+      },
+      "individual": [
+        {
+          "model": "deepseek-ai/DeepSeek-V4-Pro",
+          "error": "缺答、重复题号或输出被截断",
+          "pass": false,
+          "grounded": 0,
+          "role": false
+        },
+        {
+          "model": "zai-org/GLM-5.3",
+          "error": "缺答、重复题号或输出被截断",
+          "pass": false,
+          "grounded": 0,
+          "role": false
+        }
+      ],
+      "source": "本机",
+      "original": true,
+      "assisted": true
+    },
+    {
+      "id": "T46",
+      "role": "主控",
+      "model": "ATSAMD21E",
+      "decision": {
+        "status": "insufficient",
+        "members": [],
+        "message": "缺少两份能核对用途和两条引脚接线的独立回答。保留本机讲解。"
+      },
+      "individual": [
+        {
+          "model": "deepseek-ai/DeepSeek-V4-Pro",
+          "error": "缺答、重复题号或输出被截断",
+          "pass": false,
+          "grounded": 0,
+          "role": false
+        },
+        {
+          "model": "zai-org/GLM-5.3",
+          "error": "缺答、重复题号或输出被截断",
+          "pass": false,
+          "grounded": 0,
+          "role": false
+        }
+      ],
+      "source": "本机",
+      "original": true,
+      "assisted": true
+    },
+    {
+      "id": "T47",
+      "role": "无线收发",
+      "model": "NRF24L01",
+      "decision": {
+        "status": "insufficient",
+        "members": [],
+        "message": "缺少两份能核对用途和两条引脚接线的独立回答。保留本机讲解。"
+      },
+      "individual": [
+        {
+          "model": "deepseek-ai/DeepSeek-V4-Pro",
+          "error": "缺答、重复题号或输出被截断",
+          "pass": false,
+          "grounded": 0,
+          "role": false
+        },
+        {
+          "model": "zai-org/GLM-5.3",
+          "error": "缺答、重复题号或输出被截断",
+          "pass": false,
+          "grounded": 0,
+          "role": false
+        }
+      ],
+      "source": "本机",
+      "original": true,
+      "assisted": true
+    },
+    {
+      "id": "T48",
+      "role": "逻辑缓冲",
+      "model": "74LVC2G34",
+      "decision": {
+        "status": "insufficient",
+        "members": [],
+        "message": "缺少两份能核对用途和两条引脚接线的独立回答。保留本机讲解。"
+      },
+      "individual": [
+        {
+          "model": "deepseek-ai/DeepSeek-V4-Pro",
+          "error": "缺答、重复题号或输出被截断",
+          "pass": false,
+          "grounded": 0,
+          "role": false
+        },
+        {
+          "model": "zai-org/GLM-5.3",
+          "error": "缺答、重复题号或输出被截断",
+          "pass": false,
+          "grounded": 0,
+          "role": false
+        }
+      ],
+      "source": "本机",
+      "original": false,
+      "assisted": false
+    },
+    {
+      "id": "T49",
+      "role": "光谱颜色",
+      "model": "ISL29125",
+      "decision": {
+        "status": "insufficient",
+        "members": [],
+        "message": "缺少两份能核对用途和两条引脚接线的独立回答。保留本机讲解。"
+      },
+      "individual": [
+        {
+          "model": "deepseek-ai/DeepSeek-V4-Pro",
+          "error": "缺答、重复题号或输出被截断",
+          "pass": false,
+          "grounded": 0,
+          "role": false
+        },
+        {
+          "model": "zai-org/GLM-5.3",
+          "error": "缺答、重复题号或输出被截断",
+          "pass": false,
+          "grounded": 0,
+          "role": false
+        }
+      ],
+      "source": "本机",
+      "original": true,
+      "assisted": true
+    },
+    {
+      "id": "T50",
+      "role": "调频收发",
+      "model": "SPARKFUN_SI470X",
+      "decision": {
+        "status": "insufficient",
+        "members": [],
+        "message": "缺少两份能核对用途和两条引脚接线的独立回答。保留本机讲解。"
+      },
+      "individual": [
+        {
+          "model": "deepseek-ai/DeepSeek-V4-Pro",
+          "error": "缺答、重复题号或输出被截断",
+          "pass": false,
+          "grounded": 0,
+          "role": false
+        },
+        {
+          "model": "zai-org/GLM-5.3",
+          "error": "缺答、重复题号或输出被截断",
+          "pass": false,
+          "grounded": 0,
+          "role": false
+        }
+      ],
+      "source": "本机",
+      "original": true,
+      "assisted": true
+    }
+  ]
+}

@@ -13,7 +13,7 @@ async function template() {
     fs.readFile(path.join(root, 'LICENSE'), 'utf8'),
     fs.readFile(path.join(root, 'THIRD-PARTY-NOTICES.txt'), 'utf8'),
     esbuild.build({ absWorkingDir: root, entryPoints: ['src/project-view.ts'], bundle: true, platform: 'browser',
-      target: 'es2022', format: 'iife', minify: true, write: false }),
+      target: 'es2022', format: 'iife', charset:'utf8', minify: true, write: false }),
   ]);
   // esbuild indents blank lines in the license footer. Keep all notices intact
   // and avoid changing whitespace in any executable code or template string.

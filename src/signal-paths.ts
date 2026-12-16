@@ -31,7 +31,7 @@ function optical(t:Trace){
 function addressable(t:Trace){
   const {part,pins}=t;
   if(!pixels(part))return;
-  const input=byName(pins,/^(DI|DIN)$/),out=byName(pins,/^(DO|DOUT)$/),v=byName(pins,/^V(DD|CC)$/),g=byName(pins,/^GND$/);
+  const input=byName(pins,/^(DI|DIN)$/),out=byName(pins,/^(DO|DOUT)$/),v=byName(pins,/^V(DD|CC)$/),g=byName(pins,/^(GND|VSS)$/);
   if(!input||!v||!g||!ground(g)||!high(v)||!signal(input)||!t.near(input).length)return;
   const before=t.one(input,(d,a)=>pixels(d)&&/^DO(UT)?$/.test(label(a))||logic(d));
   if(!before)return;
@@ -121,8 +121,10 @@ function dataDevice(t:Trace){
   const {part,pins}=t,model=part.model+' '+part.value;
   const g=pins.find(ground),v=pins.find(p=>high(p)&&/^V(?:DD|CC)$/.test(label(p)));
   if(!v||!g)return;
-  if(/SPIFLASH|SPI[_ -]?FLASH/i.test(model)){
-    const wires=names(t,part,/^(SSEL|MOSI|MISO|SCK)$/);
+  if(/SPI[_ -]?FLASH|(?:W25Q|GD25Q|MX25L|IS25LP)(?:\d|XX)/i.test(model)){
+    const groups=[/^(SSEL|!?CS!?|CS#|NSS)$/, /^(MOSI|DI|D0\/DI|IO0|SI)$/, /^(MISO|DO|D1\/DO|IO1|SO)$/, /^(SCK|CLK|SCLK)$/]
+      .map(pattern=>names(t,part,pattern));
+    const wires=groups.every(group=>group.length===1) ? groups.flat() : [];
     if(pinSets(t,wires,4)){
       const host=t.near(wires[0],logic).find(p=>wires.every(w=>t.near(w,d=>d===t.owner(p)).length));
       if(host)return t.make('外部闪存',[...wires.flatMap(w=>t.near(w,d=>d===t.owner(host)))],

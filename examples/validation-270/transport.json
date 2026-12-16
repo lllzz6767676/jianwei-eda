@@ -1,0 +1,107 @@
+[
+  {
+    "vendor": "deepseek",
+    "start": "T01",
+    "interrupted": false,
+    "retried": false,
+    "received": true
+  },
+  {
+    "vendor": "glm",
+    "start": "T01",
+    "interrupted": false,
+    "retried": false,
+    "received": true
+  },
+  {
+    "vendor": "qwen",
+    "start": "T01",
+    "interrupted": true,
+    "retried": true,
+    "received": true
+  },
+  {
+    "vendor": "deepseek",
+    "start": "T11",
+    "interrupted": false,
+    "retried": false,
+    "received": true
+  },
+  {
+    "vendor": "glm",
+    "start": "T11",
+    "interrupted": false,
+    "retried": false,
+    "received": true
+  },
+  {
+    "vendor": "qwen",
+    "start": "T11",
+    "interrupted": true,
+    "retried": true,
+    "received": false
+  },
+  {
+    "vendor": "deepseek",
+    "start": "T21",
+    "interrupted": false,
+    "retried": false,
+    "received": true
+  },
+  {
+    "vendor": "glm",
+    "start": "T21",
+    "interrupted": false,
+    "retried": false,
+    "received": true
+  },
+  {
+    "vendor": "qwen",
+    "start": "T21",
+    "interrupted": false,
+    "retried": false,
+    "received": true
+  },
+  {
+    "vendor": "deepseek",
+    "start": "T31",
+    "interrupted": false,
+    "retried": false,
+    "received": true
+  },
+  {
+    "vendor": "glm",
+    "start": "T31",
+    "interrupted": false,
+    "retried": false,
+    "received": true
+  },
+  {
+    "vendor": "qwen",
+    "start": "T31",
+    "interrupted": true,
+    "retried": false,
+    "received": false
+  },
+  {
+    "vendor": "deepseek",
+    "start": "T41",
+    "interrupted": false,
+    "retried": false,
+    "received": true
+  },
+  {
+    "vendor": "glm",
+    "start": "T41",
+    "interrupted": false,
+    "retried": false,
+    "received": true
+  },
+  {
+    "vendor": "qwen",
+    "start": "T41",
+    "interrupted": true,
+    "retried": false,
+    "received": false
+  }
+]

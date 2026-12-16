@@ -1,0 +1,195 @@
+{
+  "baseline": "ee8ffaab6bd305d79ea33b23be1f8033d2c2c109",
+  "method": "Supplemental replay. Count unique components per board for each changed field across all six permutations. The union is compared to the original judgments column. No changes to initial scores.",
+  "groups": {
+    "first": {
+      "sum": {
+        "role": 0,
+        "parts": 0,
+        "defaultStatus": 0,
+        "confirmedStatus": 0,
+        "defaultReason": 46,
+        "confirmedReason": 31,
+        "any": 46
+      },
+      "boards": [
+        {
+          "name": "Adafruit-BME280-Breakout-PCB",
+          "role": 0,
+          "parts": 0,
+          "defaultStatus": 0,
+          "confirmedStatus": 0,
+          "defaultReason": 7,
+          "confirmedReason": 6,
+          "any": 7
+        },
+        {
+          "name": "Adafruit-Feather-32u4-Adalogger-PCB",
+          "role": 0,
+          "parts": 0,
+          "defaultStatus": 0,
+          "confirmedStatus": 0,
+          "defaultReason": 5,
+          "confirmedReason": 3,
+          "any": 5
+        },
+        {
+          "name": "Adafruit-Feather-M0-Adalogger-PCB",
+          "role": 0,
+          "parts": 0,
+          "defaultStatus": 0,
+          "confirmedStatus": 0,
+          "defaultReason": 6,
+          "confirmedReason": 4,
+          "any": 6
+        },
+        {
+          "name": "Adafruit-Feather-M0-RFM-LoRa-PCB",
+          "role": 0,
+          "parts": 0,
+          "defaultStatus": 0,
+          "confirmedStatus": 0,
+          "defaultReason": 9,
+          "confirmedReason": 6,
+          "any": 9
+        },
+        {
+          "name": "Adafruit-METRO-328-PCB",
+          "role": 0,
+          "parts": 0,
+          "defaultStatus": 0,
+          "confirmedStatus": 0,
+          "defaultReason": 12,
+          "confirmedReason": 7,
+          "any": 12
+        },
+        {
+          "name": "SparkFun_Qwiic_Speaker_Amp",
+          "role": 0,
+          "parts": 0,
+          "defaultStatus": 0,
+          "confirmedStatus": 0,
+          "defaultReason": 7,
+          "confirmedReason": 5,
+          "any": 7
+        }
+      ]
+    },
+    "holdout": {
+      "sum": {
+        "role": 0,
+        "parts": 0,
+        "defaultStatus": 0,
+        "confirmedStatus": 0,
+        "defaultReason": 50,
+        "confirmedReason": 40,
+        "any": 50
+      },
+      "boards": [
+        {
+          "name": "Adafruit-Feather-M4-Express-PCB",
+          "role": 0,
+          "parts": 0,
+          "defaultStatus": 0,
+          "confirmedStatus": 0,
+          "defaultReason": 5,
+          "confirmedReason": 3,
+          "any": 5
+        },
+        {
+          "name": "Adafruit-MCP4725-PCB",
+          "role": 0,
+          "parts": 0,
+          "defaultStatus": 0,
+          "confirmedStatus": 0,
+          "defaultReason": 2,
+          "confirmedReason": 1,
+          "any": 2
+        },
+        {
+          "name": "Adafruit-PowerBoost-1000C",
+          "role": 0,
+          "parts": 0,
+          "defaultStatus": 0,
+          "confirmedStatus": 0,
+          "defaultReason": 26,
+          "confirmedReason": 24,
+          "any": 26
+        },
+        {
+          "name": "SparkFun_Thing_Plus-RP2040",
+          "role": 0,
+          "parts": 0,
+          "defaultStatus": 0,
+          "confirmedStatus": 0,
+          "defaultReason": 17,
+          "confirmedReason": 12,
+          "any": 17
+        }
+      ]
+    },
+    "known": {
+      "sum": {
+        "role": 0,
+        "parts": 0,
+        "defaultStatus": 0,
+        "confirmedStatus": 0,
+        "defaultReason": 47,
+        "confirmedReason": 33,
+        "any": 47
+      },
+      "boards": [
+        {
+          "name": "Adafruit-ESP32-S3-TFT-Feather-PCB",
+          "role": 0,
+          "parts": 0,
+          "defaultStatus": 0,
+          "confirmedStatus": 0,
+          "defaultReason": 10,
+          "confirmedReason": 8,
+          "any": 10
+        },
+        {
+          "name": "Adafruit-Feather-ESP32-S3-PCB",
+          "role": 0,
+          "parts": 0,
+          "defaultStatus": 0,
+          "confirmedStatus": 0,
+          "defaultReason": 9,
+          "confirmedReason": 7,
+          "any": 9
+        },
+        {
+          "name": "Adafruit-Feather-RP2040-PCB",
+          "role": 0,
+          "parts": 0,
+          "defaultStatus": 0,
+          "confirmedStatus": 0,
+          "defaultReason": 9,
+          "confirmedReason": 6,
+          "any": 9
+        },
+        {
+          "name": "Adafruit-ItsyBitsy-nRF52840-Express-PCB",
+          "role": 0,
+          "parts": 0,
+          "defaultStatus": 0,
+          "confirmedStatus": 0,
+          "defaultReason": 5,
+          "confirmedReason": 4,
+          "any": 5
+        },
+        {
+          "name": "Adafruit-Metro-M4-Express-PCB",
+          "role": 0,
+          "parts": 0,
+          "defaultStatus": 0,
+          "confirmedStatus": 0,
+          "defaultReason": 14,
+          "confirmedReason": 8,
+          "any": 14
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "protocol": "f19bd6625a534b98e16581705c14c4f1d4c220f2e0f814da4b3c02d29b52592b",
+  "signature": "e3c76cabd250fa7bfd5a6ce3510b676f91429838c56e9a173785a05ea8663bc5",
+  "model": "zai-org/GLM-5.3",
+  "options": {
+    "model": "zai-org/GLM-5.3",
+    "stream": true,
+    "max_tokens": 8192,
+    "enable_thinking": true,
+    "response_format": {
+      "type": "json_object"
+    },
+    "thinking_budget": 32768,
+    "reasoning_effort": "max",
+    "stream_options": {
+      "include_usage": true
+    }
+  },
+  "durationMs": 47,
+  "finish": "error",
+  "error": "HTTP 402",
+  "items": []
+}

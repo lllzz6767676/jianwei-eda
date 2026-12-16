@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>见微 · 陌生原理图盲测复核</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#f3f6fa;--ink:#172b44;--muted:#526781;--edge:#dfe6ee;--main:#1757be;--green:#08785f;--amber:#9c5007}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.65 "Microsoft YaHei",system-ui,sans-serif;overflow-wrap:anywhere}
+main,.mast{max-width:1260px;margin:auto;padding:0 32px}
+header{background:#102941;color:#fff}
+.mast,nav,.line,.pager,.tabs,.key,.legend{display:flex;align-items:center;gap:12px}
+.mast{min-height:68px}
+.logo{font-size:22px;font-weight:700;letter-spacing:.18em}
+.mast span{font-size:15px;color:#dfebfb;border-left:1px solid #51708b;padding-left:17px}
+nav{margin-left:auto;gap:6px}
+h1,h2,h3,p{margin:0}
+h1{font-size:22px;line-height:1.4;letter-spacing:.01em}
+h2{font-size:20px}h3{font-size:15px}p{margin:.5em 0}
+.muted,small{color:var(--muted);font-size:13px}
+a{color:var(--main);text-underline-offset:3px}
+button,input,select{border:1px solid #c7d4e3;border-radius:7px;background:white;color:inherit;font:inherit;padding:6px 12px;min-width:0}
+button{cursor:pointer;transition:background-color .12s}button:hover:not(:disabled){background:#edf4ff}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #f19b1b;outline-offset:2px}
+nav button{background:transparent;border-color:transparent;color:#d6e7f8}
+nav button[aria-pressed=true],nav button:hover:not(:disabled){background:#284d70;color:white;border-color:#54779b}
+.panel{border:1px solid var(--edge);border-radius:13px;background:white;box-shadow:0 2px 3px #112a441f}
+.hero{display:grid;grid-template-columns:1.15fr 1fr;margin-top:22px;gap:32px;padding:20px 26px}
+.eyebrow{letter-spacing:.05em;font-size:12px;color:#526781;font-weight:600;margin-bottom:5px}
+.key{gap:24px;flex-wrap:wrap}
+.metric{display:flex;align-items:baseline;gap:7px}
+#score{font:bold 49px/1.3 system-ui;color:var(--main);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+#count{font-weight:600}
+#note{max-width:550px}
+.figure{align-self:center;padding-left:29px;border-left:1px solid var(--edge)}
+#grid{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:4px;margin:12px 0}
+.dot{background:#d7dee7;aspect-ratio:1;border-radius:3px;max-height:18px}
+.dot.local,.swatch.local{background:#3269c8}
+.dot.gain,.swatch.gain{background:#17a583}
+.swatch{display:inline-block;width:10px;height:10px;margin-right:6px;border-radius:2px;background:#d7dee7}
+.legend{gap:8px 21px;flex-wrap:wrap;font-size:13px}
+details.protocol{margin:11px 4px 15px;color:#455f7a;font-size:13px}
+summary{cursor:pointer;color:var(--main);font-weight:600}
+details.protocol p{max-width:950px}
+.workspace{display:grid;grid-template-columns:319px minmax(0,1fr);gap:18px;align-items:start}
+aside{padding:15px}
+.search{display:grid;gap:8px;margin-bottom:10px}
+#num{color:var(--muted);font-size:13px;margin:6px 2px}
+#list{max-height:530px;overflow-y:auto;display:grid;gap:3px}
+#list button{display:grid;grid-template-columns:30px minmax(0,1fr) auto;align-items:center;gap:6px;text-align:left;border:1px solid transparent;padding:9px 7px}
+#list button[aria-pressed=true],.tabs button[aria-pressed=true]{background:#eaf2ff;color:#0f4ca4;border-color:#b7d2fa}
+#list button strong{font-weight:600}#list button small{display:block;font-size:12px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;max-width:100%}
+#list button>span{min-width:0}
+.ord{color:#70839b;font:13px ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.tag{padding:3px 8px;border-radius:6px;background:#edf2f7;color:#405771;font-size:12px;white-space:nowrap;font-weight:600}
+.tag.ok{background:#e1f5ec;color:#05694f}.tag.error{background:#ffefd9;color:#8f4700}.tag.new{color:#164fa2;background:#d8e9ff}
+article{padding:21px 24px;min-width:0}
+.line{justify-content:space-between;flex-wrap:wrap;gap:9px}
+.pager{gap:6px}.pager button{padding:4px 10px}
+#ref{display:inline-block;font-weight:500;color:var(--muted);margin-right:10px;font-size:16px}
+#origin{margin:5px 0 13px;overflow-wrap:anywhere}
+.reason{padding:11px 14px;background:#eef7f5;border-left:3px solid #24957d;color:#14564c;border-radius:5px}
+.reason.warn{background:#fff6e8;color:#734310;border-color:#cc750e}.reason.plain{background:#f1f5fa;color:#405771;border-color:#8399b1}
+.tabs{flex-wrap:wrap;gap:6px;margin:17px 0 11px}.tabs button{font-size:13px;padding:5px 11px}
+.answer{padding:16px 17px;border-radius:9px;border:1px solid var(--edge)}
+.answer p{font-size:15px;line-height:1.8}
+.caption{font-weight:600;font-size:13px;color:var(--muted);margin-top:12px}
+ul{margin:7px 0 0;padding:0;list-style:none}li{border-radius:5px;background:#f3f6fa;margin-top:5px;padding:7px 10px}
+#issue{color:#9c5007}
+#foot{display:flex;flex-wrap:wrap;gap:7px 17px;margin-top:13px;align-items:center}
+#hash{font-family:monospace;color:var(--muted);font-size:12px}
+#empty{text-align:center;padding:45px}
+footer{font-size:12px;color:#586e84;margin:15px 0 32px}
+@media(max-width:940px){main,.mast{padding:0 18px}.workspace{grid-template-columns:262px minmax(0,1fr)}.hero{gap:18px}.figure{padding-left:18px}#grid{gap:3px}.legend{gap:6px 9px}.key{gap:9px}article{padding:16px}}
+@media(max-width:730px){
+main,.mast{padding:0 12px}.mast{flex-wrap:wrap;padding-top:8px;padding-bottom:10px;gap:5px 11px}.mast span{padding-left:10px}.logo{font-size:19px}nav{width:100%;margin:0}nav button{flex:1;padding:5px;font-size:13px}
+.hero,.workspace{grid-template-columns:minmax(0,1fr);gap:11px}.hero{padding:14px;margin-top:12px}.figure{border:0;padding:0}#grid{margin:6px 0}.legend{font-size:12px}.figure strong{font-size:13px}
+h1,h2{font-size:18px}#score{font-size:40px}aside{padding:10px}.search{grid-template-columns:minmax(0,1fr) 118px;gap:5px;margin:0}input,select{padding:5px;font-size:13px}#num{margin:4px 0}
+#list{max-height:115px}#list button{padding:4px 8px}#list button small{display:inline;margin-left:6px}#list button>span:not(.tag){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+article{padding:13px}.answer{padding:12px}.tabs{gap:4px;margin:12px 0}.tabs button{padding:4px 8px}.answer p{font-size:14px}.key{gap:5px 14px}.pager button{font-size:13px}
+}
+</style>
+<header><div class="mast"><div class="logo">见微</div><span>陌生原理图盲测复核</span>
+<nav><button id="confirm">第二组 · 独立验证</button><button id="study">第一组 · 首测与复测</button></nav></div></header>
+<main>
+<div class="hero panel">
+  <div><div class="eyebrow" id="kicker"></div><h1 id="title"></h1><div class="key">
+    <div class="metric"><span id="score"></span><span id="count"></span></div>
+    <span id="compare" class="muted"></span>
+  </div><div class="muted" id="note"></div></div>
+  <section class="figure"><strong>一格代表一张图上的一个目标器件</strong><div id="grid"></div>
+  <div class="legend"><span><i class="swatch local"></i><span id="local"></span></span><span><i class="swatch gain"></i><span id="gain"></span></span><span><i class="swatch"></i><span id="miss"></span></span></div></section>
+</div>
+<details class="protocol"><summary>怎样判分，哪些结论仍需人工核实？</summary>
+  <p>两组各有 50 张公开图。每图自动选一个接入网络数最多的 U 或 IC。入门、工程师两段讲解都要命中用途词，至少两条引脚与真实网络能逐一核对，且不再标为待补充。自动评分会漏掉同义表达，也可能误中型号里的关键词。它不能衡量整板电气正确率。</p>
+  <p>模型独立读取公开型号、元件库描述和引脚表，不看预设用途。核对每款模型自己选的脚号和网络，对应的接线由本机排版。通过后才比较用途。模型意见一致只代表类别相同，不能证实全部文字、固件、供电或实板行为。</p>
+  <p id="detail"></p><p id="vendors"></p>
+</details>
+<div class="workspace">
+  <aside class="panel">
+    <div class="search"><input id="search" type="search" placeholder="搜型号、用途或题号" aria-label="查找原理图"><select id="filter" aria-label="筛选结果">
+    <option value="all">全部结果</option><option value="gain">模型补回</option><option value="miss">仍未通过</option><option value="local">离线未通过</option><option value="consult">送模型复核</option><option value="warn">分歧与缺证</option></select></div>
+    <div id="num" aria-live="polite"></div><div id="list"></div>
+  </aside>
+  <div class="panel" id="empty" hidden>没有找到题目，请调整筛选条件。</div>
+  <article class="panel" id="card">
+    <div class="line"><h2><span id="ref"></span><span id="heading"></span></h2><div class="pager"><button id="prev">上一题</button><button id="next">下一题</button></div></div>
+    <p class="muted" id="origin"></p>
+    <div class="reason" id="gate"></div>
+    <div class="tabs" id="tabs"></div>
+    <section class="answer" aria-live="polite"><div class="line"><h3 id="author"></h3><span id="pass" class="tag"></span></div>
+    <div class="caption">入门讲解</div><p id="plain"></p>
+    <div class="caption">工程师讲解</div><p id="tech"></p>
+    <div class="caption" id="basis"></div><div id="issue"></div><ul id="evidence"></ul></section>
+    <div id="foot"><a id="source" target="_blank" rel="noopener noreferrer">查看 GitHub 原图 ↗</a><a id="manual" target="_blank" rel="noopener noreferrer"></a><span id="hash"></span></div>
+  </article>
+</div>
+<footer>见微 v2.7.0　·　离线查看无需密钥，不会发起模型请求。仅点击来源链接时才会访问外部网站。</footer>
+</main>
+<script type="application/json" id="data">REVIEW_270_DATA</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),db=JSON.parse($('data').textContent);
+function text(id,value){$(id).textContent=value}
+function el(tag,label,cl){const n=document.createElement(tag);n.textContent=label||'';n.className=cl||'';return n}
+function press(n,b){n.setAttribute('aria-pressed',String(!!b))}
+const short=model=>model.includes('DeepSeek')?'DeepSeek':model.includes('GLM')?'GLM':'千问';
+const result=r=>!r.pass?['未通过','error']:!r.local.pass?['补回','new']:['通过','ok'];
+let g,rows=[],sel,tab;
+function part(k){
+  g=db[k];const s=g.summary;
+  press($('confirm'),!k);press($('study'),k);
+  text('kicker',g.second?'第二组　/　功能封存后首次测试':'第一组　/　保留优化前的首次记录');
+  text('title',g.second?'本机点读 + 按需双模型复核':'全组在线复核 · 首次请求');
+  text('score',Math.round(s.assisted/s.total*100)+'%');text('count',s.assisted+' / '+s.total+' 通过');
+  text('compare','离线首测 '+s.local+'/50　旧版 '+g.previous+'/50');
+  text('note',g.second?'按原定条件送出 '+s.consulted+' 题，'+s.agree+' 题取得一致意见。最终有 '+s.rescued+' 题从未通过变为通过。':
+     '此组后来用于开发，针对性优化后的 '+g.retest+'/50 仅列为复测。中断批次的重试回答单独标出。');
+  text('local','本机通过 '+(s.local-s.lost));text('gain','模型补回 '+s.rescued);text('miss','未通过 '+(s.total-s.assisted));
+  text('detail',g.second?'本机缺少类别、仍待补充或仅依引脚推测时才送 DeepSeek 和 GLM。两款模型各自核对引脚并判断用途。仅在本机讲解仍待补充且双方一致时才采用主模型的简述。':'本组每题都发给三款模型。至少两款给出相同且能定位到引脚的类别，且与本机已知类别不冲突，才允许补充待定的讲解。完整本机讲解继续保留。中断的请求按缺答计。');
+  text('vendors',g.models?g.models.map(m=>short(m.model)+' 首轮收到 '+m.answered+' 题，通过 '+m.passed+'/50').join('。')+'。':'本组使用 DeepSeek-V4-Pro 和 GLM-5.3。两款模型均接受了相同的 11 题。题单由项目开发者标注，未经第三方独立评审。');
+  $('grid').replaceChildren(...g.items.map(r=>{const n=el('span','','dot '+(r.pass?r.local.pass?'local':'gain':''));n.title=r.rowId+' · '+r.model+' · '+result(r)[0];return n}));
+  $('search').value='';$('filter').value='all';sel=g.items.find(r=>r.id===(g.second?36:11));refresh();
+}
+function refresh(){
+  const filter=$('filter').value,term=$('search').value.trim().toLowerCase();
+  rows=g.items.filter(r=>({all:true,gain:r.pass&&!r.local.pass,miss:!r.pass,local:!r.local.pass,consult:r.checked,warn:r.decision&&r.decision.status!=='agree'})[filter]&&
+    [r.rowId,r.model,r.repo,r.ref,r.role].join(' ').toLowerCase().includes(term));
+  $('empty').hidden=!!rows.length;$('card').hidden=!rows.length;text('num',rows.length+' 张图　·　每图一个目标');
+  $('list').replaceChildren(...rows.map(r=>{
+    const b=el('button'),title=el('span'),badge=result(r);
+    title.append(el('strong',r.model),el('small',r.role));
+    b.append(el('span',r.rowId,'ord'),title,el('span',badge[0],'tag '+badge[1]));b.onclick=()=>choose(r);return b;
+  }));
+  if(rows.length)choose(rows.includes(sel)?sel:rows[0]);
+}
+function choose(r){
+  sel=r;const i=rows.indexOf(r);
+  [...$('list').children].forEach((b,j)=>press(b,i===j));
+  const b=$('list').children[i],parent=$('list');
+  const delta=b.getBoundingClientRect().top-parent.getBoundingClientRect().top;
+  if(delta<0||delta+b.offsetHeight>parent.clientHeight)parent.scrollTop+=delta-parent.clientHeight/2+b.offsetHeight/2;
+  $('prev').disabled=i===0;$('next').disabled=i===rows.length-1;
+  text('ref',r.rowId+' · '+r.ref);text('heading',r.model);
+  text('origin','预设用途为'+r.role+'　·　'+r.parts+' 个器件　·　'+r.repo);
+  const message=r.decision?.message||'本机已给出讲解，未触发额外的模型复核。';
+  const change=r.changed?'采用主模型简述。':'沿用本机讲解。';
+  const outcome=!r.pass?'最终未通过。':r.local.pass?'最终通过。':'模型补回这一题。';
+  let note=message+(message.includes('保留本机讲解')?'':change)+outcome;
+  if(g.second&&r.id===7)note+=' 两款模型都认出了所接开发板的主控，题目考查的是焊盘和转接用途。';
+  if(g.second&&r.id===46)note+=' 两款模型都命中用途，但原卡未标为待补充，因此没有替换。';
+  if(g.second&&r.id===47)note+=' 请核对泵电容和输出端点，不能据单一型号决定。';
+  if(r.recovery)note+=' 下方带「重试」的回答不计入首轮。';
+  text('gate',note);$('gate').className='reason '+(!r.pass?'warn':!r.checked?'plain':'');
+  $('source').href=r.url;text('hash','SHA-256　'+r.sha256.slice(0,16)+'…');
+  const doc=r.chip?.doc;$('manual').hidden=!doc;
+  if(doc){$('manual').href=doc.url;text('manual',doc.brand+' · '+doc.name+' ↗')}
+  const panes=[{label:'本机首测',item:r.local,full:'首次离线讲解'},...r.votes.map(v=>({label:short(v.model)+(v.retry?' · 重试':''),item:v,full:v.model,model:true})),
+    {label:'v2.6.0',item:r.old,full:'旧版基线'}];
+  if(r.newer)panes.push({label:'优化后复测',item:r.newer,full:'开发复测 · 已使用本组题目'});
+  function changeTab(k){
+    tab=k;[...$('tabs').children].forEach((b,j)=>press(b,k===j));
+    const {item,full,model}=panes[k],c=model?item.answer:item;
+    text('author',full);text('pass',item.pass?'本项通过':'本项未通过');$('pass').className='tag '+(item.pass?'ok':'error');
+    text('plain',c?.beginner||'无可用的完整原文');text('tech',c?.engineer||'无可用的完整原文');
+    text('basis',model?'按模型所选脚号和网络复核':'连接依据');
+    text('issue',item.error||'');
+    $('evidence').replaceChildren(...(item.evidence||[]).map(v=>el('li',v)));
+  }
+  $('tabs').replaceChildren(...panes.map(({label},k)=>{const b=el('button',label);b.onclick=()=>changeTab(k);return b}));
+  changeTab(r.changed?1:0);
+}
+$('confirm').onclick=()=>part(0);$('study').onclick=()=>part(1);
+$('search').oninput=refresh;$('filter').onchange=refresh;
+$('prev').onclick=()=>choose(rows[rows.indexOf(sel)-1]);$('next').onclick=()=>choose(rows[rows.indexOf(sel)+1]);
+if(!db[1])$('study').hidden=true;
+part(0);
+</script></html>

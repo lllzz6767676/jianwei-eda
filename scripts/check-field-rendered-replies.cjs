@@ -62,7 +62,10 @@ async function buildReplayPages(directory, reportPath) {
       pages: [{ id: 'sheet', name: '完整网表' }],
     }], start: { schematic: input.id, page: 'sheet', object: 'component:' + component.id, mode: 'both' } };
     await fs.writeFile(file, projectHtml(page, data), { flag: 'wx' });
-    return { ...target, file, context, reply, question: input.question };
+    // v1.7.1 predates partModel. Check the additional field against the
+    // source netlist while keeping the archived wiring and reply intact.
+    const expected = component.model ? { partModel: component.model, ...context } : context;
+    return { ...target, file, context: expected, reply, question: input.question };
   }));
 }
 
@@ -97,7 +100,7 @@ async function replay(browser, fixture) {
       }
       if (url.pathname === '/models') {
         return Promise.resolve(Response.json({ defaultModel: reply.model,
-          models: [{ id: reply.model, label: reply.model, local: true }] }));
+          models: [{ id: reply.model, label: reply.model, local: true, service:'离线回放' }] }));
       }
       if (url.pathname !== '/analyze') {
         window.replay.rejected.push(url.pathname);
@@ -107,13 +110,13 @@ async function replay(browser, fixture) {
       return Promise.resolve(Response.json(reply));
     };
     const form = document.querySelector('dialog form');
-    for (const element of [form.elements.pair, form.elements.question, form.elements.scope]) {
-      element.value = element.name === 'pair' ? token : element.name === 'question' ? question : 'selected';
+    for (const element of [form.elements.question, form.elements.scope]) {
+      element.value = element.name === 'question' ? question : 'selected';
       element.dispatchEvent(new Event(element.name === 'scope' ? 'change' : 'input'));
     }
     form.elements.withEvidence.checked = false;
+    form.dispatchEvent(new CustomEvent('jianwei-session', {detail:token}));
   }, reply, token, question);
-  await click(browser, 'dialog button[name="load"]');
   await until(() => browser.evaluate(model => document.querySelector('dialog select[name="primary"]').value === model &&
     !document.querySelector('dialog button[type=submit]').disabled, reply.model), id + ' paired');
   await click(browser, 'dialog button[type="submit"]');
@@ -123,7 +126,14 @@ async function replay(browser, fixture) {
   assert.equal(sent.requests.length, 1);
   assert.equal(sent.requests[0].model, reply.model);
   assert.equal(sent.requests[0].question, question);
-  assert.deepEqual(sent.requests[0].context, context, id + ' exact submitted electrical context');
+  // A two-terminal observation can now start at the selected net or the
+  // lowest physical pin. Only allow complete reversal, never a pin swap.
+  const submitted = sent.requests[0].context;
+  const traces = context.traces.map((line,i) => {
+    const reversed = line.replace(/^(.+) — (.+) \/ (.+) — (.+)$/, '$4 — $3 / $2 — $1');
+    return submitted.traces[i] === reversed ? reversed : line;
+  });
+  assert.deepEqual(submitted, {...context,traces}, id + ' exact submitted electrical context');
   await click(browser, '#ask > details > summary');
   const article = '#ask .ask-answer article';
   const collapsed = await browser.evaluate(selector => {

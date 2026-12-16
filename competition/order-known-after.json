@@ -1,0 +1,437 @@
+{
+  "batch": "known",
+  "sourceDigest": "aa69d841dcd062753be6062b9c360d7228d4e2a12755aab1bb97eeb279de180d",
+  "protocol": "edf17442cbff54951e03df8661851660a5302e585f12ee13a5c459ae3b62d653",
+  "total": {
+    "boards": 5,
+    "parts": 224,
+    "nets": 255,
+    "pending": 32,
+    "targets": 0,
+    "matches": 0,
+    "rewired": 0,
+    "titlesChanged": 0,
+    "cardsChanged": 0,
+    "judgmentsChanged": 0,
+    "netsChanged": 0,
+    "boardChanged": 0,
+    "contextChanged": 0,
+    "candidatesChanged": 0
+  },
+  "results": [
+    {
+      "name": "Adafruit-ESP32-S3-TFT-Feather-PCB",
+      "source": "https://github.com/adafruit/Adafruit-ESP32-S3-TFT-Feather-PCB/blob/e2cfb6b5e5edb46688429b701eead7a78738b0f8/Adafruit%20ESP32-S3%20TFT%20Feather.sch",
+      "sha256": "f182d94dc49cbd0a51121fa04bb24cf62d447a47a841042b420bcac17b3fab62",
+      "parts": 45,
+      "nets": 48,
+      "pending": [
+        "CONN1",
+        "IC2",
+        "JP3",
+        "LED1",
+        "R12",
+        "R17",
+        "SW1",
+        "SW2",
+        "U4"
+      ],
+      "eligible": [],
+      "selected": 0,
+      "targets": [],
+      "comparisons": {
+        "components": {
+          "titles": 0,
+          "cards": 0,
+          "judgments": 0,
+          "nets": 0,
+          "boardChanged": false,
+          "contextChanged": false,
+          "candidatesChanged": false
+        },
+        "pins": {
+          "titles": 0,
+          "cards": 0,
+          "judgments": 0,
+          "nets": 0,
+          "boardChanged": false,
+          "contextChanged": false,
+          "candidatesChanged": false
+        },
+        "nets": {
+          "titles": 0,
+          "cards": 0,
+          "judgments": 0,
+          "nets": 0,
+          "boardChanged": false,
+          "contextChanged": false,
+          "candidatesChanged": false
+        },
+        "endpoints": {
+          "titles": 0,
+          "cards": 0,
+          "judgments": 0,
+          "nets": 0,
+          "boardChanged": false,
+          "contextChanged": false,
+          "candidatesChanged": false
+        },
+        "shuffle-17": {
+          "titles": 0,
+          "cards": 0,
+          "judgments": 0,
+          "nets": 0,
+          "boardChanged": false,
+          "contextChanged": false,
+          "candidatesChanged": false
+        },
+        "shuffle-8675309": {
+          "titles": 0,
+          "cards": 0,
+          "judgments": 0,
+          "nets": 0,
+          "boardChanged": false,
+          "contextChanged": false,
+          "candidatesChanged": false
+        }
+      },
+      "changes": {},
+      "diffs": {
+        "titles": [],
+        "cards": [],
+        "judgments": [],
+        "nets": []
+      },
+      "originalDigest": "efba0b14e37214f9234ab7e37aaa2c9c0f43720a004fcefb59038f30d8c71258"
+    },
+    {
+      "name": "Adafruit-Feather-ESP32-S3-PCB",
+      "source": "https://github.com/adafruit/Adafruit-Feather-ESP32-S3-PCB/blob/2c95ed51a500d929fd6d8f519b895f0c4daeb982/Adafruit%20ESP32-S3%208MB%20No%20PSRAM.sch",
+      "sha256": "b71cdf533f043c30c1b8ab87d476214c6a857b4f92245debe98694e88a69d398",
+      "parts": 40,
+      "nets": 42,
+      "pending": [
+        "CONN1",
+        "JP3",
+        "LED1",
+        "R12",
+        "R17",
+        "SW1",
+        "SW2",
+        "U4"
+      ],
+      "eligible": [],
+      "selected": 0,
+      "targets": [],
+      "comparisons": {
+        "components": {
+          "titles": 0,
+          "cards": 0,
+          "judgments": 0,
+          "nets": 0,
+          "boardChanged": false,
+          "contextChanged": false,
+          "candidatesChanged": false
+        },
+        "pins": {
+          "titles": 0,
+          "cards": 0,
+          "judgments": 0,
+          "nets": 0,
+          "boardChanged": false,
+          "contextChanged": false,
+          "candidatesChanged": false
+        },
+        "nets": {
+          "titles": 0,
+          "cards": 0,
+          "judgments": 0,
+          "nets": 0,
+          "boardChanged": false,
+          "contextChanged": false,
+          "candidatesChanged": false
+        },
+        "endpoints": {
+          "titles": 0,
+          "cards": 0,
+          "judgments": 0,
+          "nets": 0,
+          "boardChanged": false,
+          "contextChanged": false,
+          "candidatesChanged": false
+        },
+        "shuffle-17": {
+          "titles": 0,
+          "cards": 0,
+          "judgments": 0,
+          "nets": 0,
+          "boardChanged": false,
+          "contextChanged": false,
+          "candidatesChanged": false
+        },
+        "shuffle-8675309": {
+          "titles": 0,
+          "cards": 0,
+          "judgments": 0,
+          "nets": 0,
+          "boardChanged": false,
+          "contextChanged": false,
+          "candidatesChanged": false
+        }
+      },
+      "changes": {},
+      "diffs": {
+        "titles": [],
+        "cards": [],
+        "judgments": [],
+        "nets": []
+      },
+      "originalDigest": "7c3334e37be570d699fbbafbc9adbc055ebd6f5da5897070ba3bfcfcfa16ad42"
+    },
+    {
+      "name": "Adafruit-Feather-RP2040-PCB",
+      "source": "https://github.com/adafruit/Adafruit-Feather-RP2040-PCB/blob/ea88166891ee0a1697a3899a5d55ab3722a2f125/Adafruit%20Feather%20RP2040.sch",
+      "sha256": "f0f409d60c232511f8440582bfaae19f9d25ad8712b831f56e33fa0dc3b9f75a",
+      "parts": 54,
+      "nets": 53,
+      "pending": [
+        "JP3",
+        "R11",
+        "R4",
+        "SW3"
+      ],
+      "eligible": [],
+      "selected": 0,
+      "targets": [],
+      "comparisons": {
+        "components": {
+          "titles": 0,
+          "cards": 0,
+          "judgments": 0,
+          "nets": 0,
+          "boardChanged": false,
+          "contextChanged": false,
+          "candidatesChanged": false
+        },
+        "pins": {
+          "titles": 0,
+          "cards": 0,
+          "judgments": 0,
+          "nets": 0,
+          "boardChanged": false,
+          "contextChanged": false,
+          "candidatesChanged": false
+        },
+        "nets": {
+          "titles": 0,
+          "cards": 0,
+          "judgments": 0,
+          "nets": 0,
+          "boardChanged": false,
+          "contextChanged": false,
+          "candidatesChanged": false
+        },
+        "endpoints": {
+          "titles": 0,
+          "cards": 0,
+          "judgments": 0,
+          "nets": 0,
+          "boardChanged": false,
+          "contextChanged": false,
+          "candidatesChanged": false
+        },
+        "shuffle-17": {
+          "titles": 0,
+          "cards": 0,
+          "judgments": 0,
+          "nets": 0,
+          "boardChanged": false,
+          "contextChanged": false,
+          "candidatesChanged": false
+        },
+        "shuffle-8675309": {
+          "titles": 0,
+          "cards": 0,
+          "judgments": 0,
+          "nets": 0,
+          "boardChanged": false,
+          "contextChanged": false,
+          "candidatesChanged": false
+        }
+      },
+      "changes": {},
+      "diffs": {
+        "titles": [],
+        "cards": [],
+        "judgments": [],
+        "nets": []
+      },
+      "originalDigest": "d79ad66be6621c52dd3a215d9cf6246c1c2f6af1edbfc98f9604a7d71373c933"
+    },
+    {
+      "name": "Adafruit-ItsyBitsy-nRF52840-Express-PCB",
+      "source": "https://github.com/adafruit/Adafruit-ItsyBitsy-nRF52840-Express-PCB/blob/3a3a478c8059b5ab06fbf25c2583ac7d3a8ca3eb/Adafruit%20ItsyBitsy%20nRF52840%20Express.sch",
+      "sha256": "d4c1cc7183cc39faa829912a7fc88cffbe7b649b20a6a5703877f34c4fd0dcf1",
+      "parts": 29,
+      "nets": 49,
+      "pending": [
+        "IC1",
+        "JP2",
+        "JP4",
+        "L2"
+      ],
+      "eligible": [],
+      "selected": 0,
+      "targets": [],
+      "comparisons": {
+        "components": {
+          "titles": 0,
+          "cards": 0,
+          "judgments": 0,
+          "nets": 0,
+          "boardChanged": false,
+          "contextChanged": false,
+          "candidatesChanged": false
+        },
+        "pins": {
+          "titles": 0,
+          "cards": 0,
+          "judgments": 0,
+          "nets": 0,
+          "boardChanged": false,
+          "contextChanged": false,
+          "candidatesChanged": false
+        },
+        "nets": {
+          "titles": 0,
+          "cards": 0,
+          "judgments": 0,
+          "nets": 0,
+          "boardChanged": false,
+          "contextChanged": false,
+          "candidatesChanged": false
+        },
+        "endpoints": {
+          "titles": 0,
+          "cards": 0,
+          "judgments": 0,
+          "nets": 0,
+          "boardChanged": false,
+          "contextChanged": false,
+          "candidatesChanged": false
+        },
+        "shuffle-17": {
+          "titles": 0,
+          "cards": 0,
+          "judgments": 0,
+          "nets": 0,
+          "boardChanged": false,
+          "contextChanged": false,
+          "candidatesChanged": false
+        },
+        "shuffle-8675309": {
+          "titles": 0,
+          "cards": 0,
+          "judgments": 0,
+          "nets": 0,
+          "boardChanged": false,
+          "contextChanged": false,
+          "candidatesChanged": false
+        }
+      },
+      "changes": {},
+      "diffs": {
+        "titles": [],
+        "cards": [],
+        "judgments": [],
+        "nets": []
+      },
+      "originalDigest": "1bbfcf0d7dfa2f0f7730dc105af06168b8905b9121330aa8d18cb99fc171dd55"
+    },
+    {
+      "name": "Adafruit-Metro-M4-Express-PCB",
+      "source": "https://github.com/adafruit/Adafruit-Metro-M4-Express-PCB/blob/4aafb2ac645c0d93eed7e4fd6cb71c8eef1a3ac6/Adafruit%20Metro%20M4%20Express.sch",
+      "sha256": "24c5eb86948f7257f3ea1f92a2e8429037612df73c60cd5a1311ac0fdc866c83",
+      "parts": 56,
+      "nets": 63,
+      "pending": [
+        "F2",
+        "IC3",
+        "R11",
+        "R7",
+        "SW1",
+        "T2",
+        "X3"
+      ],
+      "eligible": [
+        "ON"
+      ],
+      "selected": 0,
+      "targets": [],
+      "comparisons": {
+        "components": {
+          "titles": 0,
+          "cards": 0,
+          "judgments": 0,
+          "nets": 0,
+          "boardChanged": false,
+          "contextChanged": false,
+          "candidatesChanged": false
+        },
+        "pins": {
+          "titles": 0,
+          "cards": 0,
+          "judgments": 0,
+          "nets": 0,
+          "boardChanged": false,
+          "contextChanged": false,
+          "candidatesChanged": false
+        },
+        "nets": {
+          "titles": 0,
+          "cards": 0,
+          "judgments": 0,
+          "nets": 0,
+          "boardChanged": false,
+          "contextChanged": false,
+          "candidatesChanged": false
+        },
+        "endpoints": {
+          "titles": 0,
+          "cards": 0,
+          "judgments": 0,
+          "nets": 0,
+          "boardChanged": false,
+          "contextChanged": false,
+          "candidatesChanged": false
+        },
+        "shuffle-17": {
+          "titles": 0,
+          "cards": 0,
+          "judgments": 0,
+          "nets": 0,
+          "boardChanged": false,
+          "contextChanged": false,
+          "candidatesChanged": false
+        },
+        "shuffle-8675309": {
+          "titles": 0,
+          "cards": 0,
+          "judgments": 0,
+          "nets": 0,
+          "boardChanged": false,
+          "contextChanged": false,
+          "candidatesChanged": false
+        }
+      },
+      "changes": {},
+      "diffs": {
+        "titles": [],
+        "cards": [],
+        "judgments": [],
+        "nets": []
+      },
+      "originalDigest": "6cb39ea018d12b347e674eb0e85d35fb2e8f5ac8cacebf2c45c8ad36e9eb9739"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+{"file":"competition/supplement-v2.8.2/281-deepseek-T41.json","issue":"interrupted","signature":"e75a64a9f026e6c6e2f0bcb0d6a9892c888423e2696d009c2818a7d271251582","durationMs":48155}
+{"file":"competition/supplement-v2.8.2/281-glm-T21.json","issue":"interrupted","signature":"dc3e142f74cfc8469e71a029424a94e91e9f5dafb48a88665daccacecb533591","durationMs":147173}
+{"file":"competition/supplement-v2.8.2/281-glm-T31.json","issue":"interrupted","signature":"e3c76cabd250fa7bfd5a6ce3510b676f91429838c56e9a173785a05ea8663bc5","durationMs":69179}
+{"file":"competition/supplement-v2.8.2/281-deepseek-T31.json","issue":"interrupted","signature":"e3c76cabd250fa7bfd5a6ce3510b676f91429838c56e9a173785a05ea8663bc5","durationMs":111172}
+{"file":"competition/supplement-v2.8.2/281-glm-T21.json","issue":"HTTP 402","signature":"dc3e142f74cfc8469e71a029424a94e91e9f5dafb48a88665daccacecb533591","durationMs":203}

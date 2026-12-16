@@ -1,0 +1,199 @@
+{
+  "model": "zai-org/GLM-5.3",
+  "reportedModel": "zai-org/GLM-5.3",
+  "protocol": "28582a3dc12cd5b6ee74e406491ca3b3486735c8c66c5e5768cb96ed64c8d505",
+  "signature": "8fd10fdd13f01f9413f89f416102f0a891e9796da09573df0fc370c974b7a108",
+  "options": {
+    "model": "zai-org/GLM-5.3",
+    "stream": true,
+    "max_tokens": 8192,
+    "enable_thinking": true,
+    "response_format": {
+      "type": "json_object"
+    },
+    "thinking_budget": 32768,
+    "reasoning_effort": "max",
+    "stream_options": {
+      "include_usage": true
+    }
+  },
+  "thinking": true,
+  "finish": "stop",
+  "answerSha256": "2f236f9752cb216cd091a0ebb6497a768ecd13974c13af6d6d3f34ccaf6e5da5",
+  "items": [
+    {
+      "id": "T41",
+      "capability": "USB 转串口桥接",
+      "beginner": "这是USB 转串口桥接芯片FT232RL：把USB数据转成1脚TXD、5脚RXD串口信号供排针使用。缺装后排针无串口数据，USB也无法通信，板卡失去串口功能。",
+      "engineer": "依据15/16脚接USB_D±差分、1脚TXD、5脚RXD、2脚DTR、11脚CTS与排针相连，属于USB 转串口桥接应用。需核实20脚VCC实际供电、17脚3V3OUT稳定、VCCIO电平选择及EEPROM配置。",
+      "pins": [
+        {
+          "pin": "1",
+          "net": "N1"
+        },
+        {
+          "pin": "15",
+          "net": "N7"
+        }
+      ]
+    },
+    {
+      "id": "T42",
+      "capability": "电平转换",
+      "beginner": "这是电平转换缓冲器：控制器的RESET、SCK、MOSI等5V信号经74HC4050转为3V侧，驱动显示屏与SD卡。缺装后屏和卡得不到正确电平，显示与读卡失败。",
+      "engineer": "依据输入3/5/7/11/14脚接RESET、SCK、MOSI、TFTDC、CARDCS，输出2/4/6/10/15脚为同名_3V并接显示屏与SD卡座，1脚VCC接+3V3，构成电平转换。需确认输入电平范围与上拉时序，连线不保证屏已配置。",
+      "pins": [
+        {
+          "pin": "3",
+          "net": "N2"
+        },
+        {
+          "pin": "2",
+          "net": "N1"
+        }
+      ]
+    },
+    {
+      "id": "T43",
+      "capability": "安全认证与加密",
+      "beginner": "它是安全认证与加密芯片，挂接I2C总线（5脚SDA、6脚SCL）供主控读写，用于密钥存储与验证。缺装后无法做加密认证，安全功能失效。",
+      "engineer": "依据仅5脚SDA、6脚SCL挂到I2C排针，8脚VCC、4脚GND加去耦电容，作为安全认证与加密协处理器使用。需核实总线上拉与地址是否冲突、芯片是否已写入密钥；连线不代表已锁定配置。",
+      "pins": [
+        {
+          "pin": "5",
+          "net": "N1"
+        },
+        {
+          "pin": "6",
+          "net": "N2"
+        }
+      ]
+    },
+    {
+      "id": "T44",
+      "capability": "加速度与运动检测",
+      "beginner": "它是加速度与运动检测传感器（六轴IMU）：经I2C输出三轴加速度与角速度，INT脚发中断。缺装后姿态数据消失，运动检测无来源。",
+      "engineer": "依据23/24脚SCL/SDA经MOSFET接总线、22脚!CS供SPI、12/19脚INT出中断、7/8脚AUX外接磁力计，属加速度与运动检测IMU。需核实8脚VLOGIC上电、REGOUT电容、SPI/I2C模式与AD0地址。",
+      "pins": [
+        {
+          "pin": "23",
+          "net": "N3"
+        },
+        {
+          "pin": "24",
+          "net": "N4"
+        }
+      ]
+    },
+    {
+      "id": "T45",
+      "capability": "电容触摸检测",
+      "beginner": "它是电容触摸检测芯片：SNS/SNSK脚接感应电极，手触后OUT脚输出开关信号。缺装后触摸动作无输出，后级电路收不到按键信号。",
+      "engineer": "依据8脚SNS与1脚SNSK接采样电容及极板、5脚OUT输出电平到连接器、6脚可选同步模式，属电容触摸检测。需核实极板尺寸与电容值匹配、模式跳线状态及VCC范围；有连线不等于灵敏度已调好。",
+      "pins": [
+        {
+          "pin": "5",
+          "net": "N1"
+        },
+        {
+          "pin": "8",
+          "net": "N4"
+        }
+      ]
+    },
+    {
+      "id": "T46",
+      "capability": "升压电源转换",
+      "beginner": "它是升压电源转换芯片：3脚SW驱动电感把电池电压升高，1脚VOUT输出5V并由FB脚稳压。缺装后无5V输出，依赖该路的负载断电不工作。",
+      "engineer": "依据3脚SW接电感、1脚VOUT标5.0V并带滤波电容、14脚FB接分压取样、5脚VBAT接电池、11脚EN与9脚LBI/12脚LBO作使能和低电指示，构成升压电源转换。需核实电感量、分压比、EN电平；接线不代表电池已插入。",
+      "pins": [
+        {
+          "pin": "3",
+          "net": "N1"
+        },
+        {
+          "pin": "1",
+          "net": "N3"
+        }
+      ]
+    },
+    {
+      "id": "T47",
+      "capability": "加速度与运动检测",
+      "beginner": "它是加速度与运动检测模块，内含三轴加速度计和磁力计，经I2C(2/3脚)读取，DRDY/INT发就绪。缺装后运动与航向数据消失，相关算法失效。",
+      "engineer": "依据2/3脚SCL/SDA经MOSFET电平转换接总线、DRDY与INT1/INT2接排针、SETP/SETC接置复位电容，属加速度与运动检测组合传感器（含磁力计）。需核实VDDIO上电、I2C上拉与地址设定及环境无铁磁干扰。",
+      "pins": [
+        {
+          "pin": "2",
+          "net": "N1"
+        },
+        {
+          "pin": "3",
+          "net": "N2"
+        }
+      ]
+    },
+    {
+      "id": "T48",
+      "capability": "主控微控制器",
+      "beginner": "它是主控微控制器：ATSAMD21经33/34脚USB与电脑通信，SWD引脚烧录调试，其余GPIO与模拟脚驱动排针外设。缺装后整板无程序运行，全部外设失灵。",
+      "engineer": "依据33/34脚USB_D±接USB座、45/46脚SWCLK/SWDIO接调试口、A0-A5与GPIO接排针、PA28控制USB_HOST_EN，属主控微控制器。需核实晶振与复位电路、各电源域供电，未烧固件时引脚不输出。",
+      "pins": [
+        {
+          "pin": "33",
+          "net": "N29"
+        },
+        {
+          "pin": "34",
+          "net": "N30"
+        }
+      ]
+    },
+    {
+      "id": "T49",
+      "capability": "红外温度测量",
+      "beginner": "它是红外温度测量器件：热电堆接收目标红外辐射，换成温度经5脚SDA等I2C读出，DRDY脚提示就绪。缺装后无法非接触测温。",
+      "engineer": "依据C3/B3脚SDA/SCL挂I2C排针、C2脚#DRDY就绪输出、ADDR脚设定地址、A1/A3接地与电源，属红外温度测量。需核实被测物充满视野、发射率设定，并注意本体温度参与补偿计算。",
+      "pins": [
+        {
+          "pin": "B3",
+          "net": "N1"
+        },
+        {
+          "pin": "C3",
+          "net": "N2"
+        }
+      ]
+    },
+    {
+      "id": "T50",
+      "capability": "主控微控制器",
+      "beginner": "它是主控微控制器：运行固件并用SPI与片选脚控制WINC WiFi模块，USB脚与电脑通信。缺装后板卡没有控制核心，WiFi及外设均不工作。",
+      "engineer": "依据PB10/PB11/PA12脚为MOSI/SCK/MISO、PA06脚D8_WINC_CS接WiFi模块片选、PA24/25脚D±接USB、SWCLK/SWDIO接调试，属主控微控制器。需核实+3V3与VDDCORE供电、复位释放及与WINC固件握手。",
+      "pins": [
+        {
+          "pin": "33",
+          "net": "N27"
+        },
+        {
+          "pin": "34",
+          "net": "N28"
+        }
+      ]
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 5301,
+    "completion_tokens": 16686,
+    "total_tokens": 21987,
+    "completion_tokens_details": {
+      "reasoning_tokens": 15030
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 896
+    },
+    "prompt_cache_hit_tokens": 896,
+    "prompt_cache_miss_tokens": 4405
+  },
+  "durationMs": 150699
+}

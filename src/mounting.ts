@@ -1,5 +1,5 @@
 import type { CircuitIndex, Component, Endpoint, Net } from './circuit';
-import { connections, groundName, isZeroOhm, kind, pinRole, resetInput, supplyName, type Explanation } from './explanations';
+import { connections, groundName, isRegulator, isZeroOhm, kind, pinRole, regulatorPins, resetInput, supplyName, type Explanation } from './explanations';
 
 export type MountingRole = 'enable-bias' | 'boot-select' | 'usb-cc' | 'usb-detect' | 'usb-data' | 'regulation' |
   'supply-cap' | 'oscillator' | 'crystal-load' | 'port' | 'debug-port' | 'processor' | 'bus-device' |
@@ -18,7 +18,6 @@ const powered = (p: Connection) => supplyName.test(net(p));
 const signal = (p: Connection) => !grounded(p) && !powered(p);
 const clockPin = /(?:^|[-_/ (])(?:OSC(?:32)?_(?:IN|OUT)|XTAL[12]|XT[12]|XIN|XOUT|OSC[IO])(?:$|[ )/])/i;
 const controller = (c: Component) => kind(c) === 'mcu';
-const regulator = (c: Component) => kind(c) === 'regulator' || /^(?:NCP1117|LM1117|LD1117|AP2112|MC33269)/i.test(c.value || c.model);
 const port = (c: Component) => kind(c) === 'usb' || kind(c) === 'header' ||
   /^(?:CONN[_-]?\d+|RJ45|QWIIC[_-]|POWERSUPPLY_DC|PINHD-)/i.test(c.model);
 const solder = (c: Component) => /^(?:JUMPER-SMT|SOLDER[_ -]?JUMPER)|\bsolder jumper\b|焊锡跳线/i.test([c.model,c.description].join(' '));
@@ -79,7 +78,7 @@ export function mountingRule(index: CircuitIndex, c: Component, reading: Explana
       if (powered(far) || grounded(far)) {
         const up=powered(far), action=up?'上拉':'下拉';
         const cross='用导线代替会把 '+net(line)+' 直接接到 '+net(far)+'，须先核对其他驱动端和电压。';
-        const enable=peers(line.net,(owner,e)=>regulator(owner) && pinRole(owner,e)==='enable');
+        const enable=peers(line.net,(owner,e)=>isRegulator(owner) && pinRole(owner,e)==='enable');
         if (enable.length===1) {
           const chip=index.components.get(enable[0].componentId)!;
           const out=connections(index,chip).find(p=>pinRole(chip,p.endpoint)==='vout');
@@ -149,11 +148,12 @@ export function mountingRule(index: CircuitIndex, c: Component, reading: Explana
       return rule('crystal-load',label(xtal[0])+' 的时钟负载电容','少装会改变晶体看到的负载，可能影响起振或频率。',
         '查晶体负载电容、另一侧电容和走线寄生，复测起振时间与频率。','使用这颗外部晶体时先保留，不能当成普通电源电容省掉。','短接会把振荡端接到地。');
     }
-    const regs=peers(other.net,(o,e)=>regulator(o)&&['vin','vout'].includes(pinRole(o,e)??''));
+    const rail=regulatorPins(index,other.net);
+    const regs=[...rail.outputs,...rail.inputs];
     const powerPins=peers(other.net,(o,e)=>!port(o) && /^(?:V(?:CC|DD)[AB]?|AVCC|VDDA|DVDD|V\+|VBUS)(?:[@_]\d+)?$/.test(pin(e)));
     if(regs.length || (powerPins.length && powered(other))){
       proof(other,regs.length?regs:powerPins.slice(0,3));proof(gnd);
-      const side=regs.length?(pinRole(index.components.get(regs[0].componentId)!,regs[0])==='vin'?'输入':'输出'):'供电';
+      const side=rail.shared?'共用电源旁路':rail.inputs.length?'输入':rail.outputs.length?'输出':'供电';
       return rule('supply-cap',net(other)+' 上的'+side+'电容','留空不会切断这根电源线，但会少一处缓冲，负载变化时电压可能不稳。',
         '按手册核对有效电容和串联电阻范围，并检查摆放位置和负载变化时的波形。','保留该路供电时先装。接在同一电源网上的电容未必能互相替代。','短接会把 '+net(other)+' 接到地。');
     }
@@ -173,7 +173,7 @@ export function mountingRule(index: CircuitIndex, c: Component, reading: Explana
         '核对常开或常闭状态、复位有效电平以及烧录、调试和验收需求。','需要这个开关控制复位时应保留。','短接会让复位线持续接地。');
     }
   }
-  if (regulator(c)) {
+  if (isRegulator(c)) {
     const a=pins.find(p=>pinRole(c,p.endpoint)==='vin'), b=pins.find(p=>pinRole(c,p.endpoint)==='vout');
     if(a && b && a.net.id!==b.net.id && !grounded(a) && !grounded(b)){
       proof(a);proof(b);

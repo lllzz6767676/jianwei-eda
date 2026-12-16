@@ -1,0 +1,200 @@
+{
+  "seal": "73e61cfd1c69a5db231cec9679ba2a22bdb7f76176599fd2af61e2479559ddf1",
+  "model": "deepseek-ai/DeepSeek-V4-Pro",
+  "reportedModel": "deepseek-ai/DeepSeek-V4-Pro",
+  "signature": "8965ef0464c53e592119947ed32c368d363217dfb780485373021245a13fc745",
+  "answerSha256": "7fd1931b88000ed95a218d5a1b0451dfb51045df79cffec4b0d29bf12d8636f1",
+  "options": {
+    "model": "deepseek-ai/DeepSeek-V4-Pro",
+    "stream": true,
+    "max_tokens": 8192,
+    "enable_thinking": true,
+    "response_format": {
+      "type": "json_object"
+    },
+    "thinking_budget": 32768,
+    "reasoning_effort": "max",
+    "stream_options": {
+      "include_usage": true
+    }
+  },
+  "finish": "stop",
+  "thinking": true,
+  "usage": {
+    "prompt_tokens": 4310,
+    "completion_tokens": 8719,
+    "total_tokens": 13029,
+    "completion_tokens_details": {
+      "reasoning_tokens": 7223
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 4310
+  },
+  "durationMs": 155259,
+  "transportErrors": [],
+  "items": [
+    {
+      "id": "T11",
+      "capability": "传感器接口",
+      "beginner": "AR1100 是电阻式触摸屏的传感器接口，采集 X+、X-、Y+、Y- 四线电压并经 USB 输出触摸坐标。缺装后触摸屏将无法被系统识别和操作。",
+      "engineer": "该传感器接口通过 X±、Y± 四线信号检测触点，经 D-/D+ 输出 USB HID 坐标，WAKE 可用于唤醒。需核实触摸屏接线、VUSB/VDD 供电及 OSC 振荡是否匹配。",
+      "pins": [
+        {
+          "pin": "7",
+          "net": "N7"
+        },
+        {
+          "pin": "15",
+          "net": "N10"
+        }
+      ]
+    },
+    {
+      "id": "T12",
+      "capability": "低功耗蓝牙通信",
+      "beginner": "该模块承担低功耗蓝牙通信，通过 SPI/UART 与主控交换数据并提供无线连接。缺装后设备无法通过蓝牙收发数据或连接手机。",
+      "engineer": "SPI 信号如 SCK_3V、MOSI_3V、BLE_CS_3V 以及 BLE_IRQ 用于主机接口和事件通知，SWD 用于调试下载。低功耗蓝牙通信正常工作需核实固件协议、3.3V 供电、天线布局和模块配置。",
+      "pins": [
+        {
+          "pin": "7",
+          "net": "N7"
+        },
+        {
+          "pin": "8",
+          "net": "N8"
+        }
+      ]
+    },
+    {
+      "id": "T13",
+      "capability": "角速度检测",
+      "beginner": "ITG-3200 用于三轴角速度检测，通过 I2C 输出陀螺仪三轴旋转角速度。缺装后设备无法感知旋转运动，姿态和角运动测量失效。",
+      "engineer": "SCL/SDA 提供 I2C 数字接口读取三轴角速度检测数据，INT 可产生就绪或中断标志。需核实 I2C 地址、VDD/VLOGIC 电压、参考时钟 CLKIN 及 REGOUT 负载稳定性。",
+      "pins": [
+        {
+          "pin": "23",
+          "net": "N3"
+        },
+        {
+          "pin": "24",
+          "net": "N4"
+        }
+      ]
+    },
+    {
+      "id": "T14",
+      "capability": "稳压与电源转换",
+      "beginner": "TPS63060 是升降压型稳压与电源转换电路，可在输入宽范围下维持稳定输出电压。缺装会导致系统无法获得目标电压，可能无法启动。",
+      "engineer": "EN 控制使能，PSYNC/PG 提供同步和状态指示，FB 与 VAUX 用于反馈补偿。该稳压与电源转换需核实 VIN 范围、外部电感、分压网络与输出电容，确认实际输出电压和软启动特性。",
+      "pins": [
+        {
+          "pin": "3",
+          "net": "N3"
+        },
+        {
+          "pin": "5",
+          "net": "N5"
+        }
+      ]
+    },
+    {
+      "id": "T15",
+      "capability": "主控微控制器",
+      "beginner": "ATMEGA32U4 作为主控微控制器，运行固件并管理 USB、GPIO、ADC 和通信外设。缺装后整机控制逻辑无法运行，电路失去核心处理能力。",
+      "engineer": "D-/D+ 用于 USB 接口固件下载和通信，XTAL1/XTAL2 提供时钟，PB/PD/PC/PF 引脚可复用 UART、SPI、I2C、ADC 等功能。主控微控制器需核实固件、熔丝位、复位与供电配置。",
+      "pins": [
+        {
+          "pin": "3",
+          "net": "N1"
+        },
+        {
+          "pin": "4",
+          "net": "N2"
+        }
+      ]
+    },
+    {
+      "id": "T16",
+      "capability": "无线射频通信",
+      "beginner": "WM-N-BM-09 模块实现 2.4GHz WiFi 无线射频通信，通过 SPI/UART/USB 与主控连接。缺装后设备无法接入 WiFi 网络或进行无线数据传输。",
+      "engineer": "ANT 为射频收发端口，UART_TX/RX 可作为主机通信，SPI/GPIO 提供配置和控制。无线射频通信需核实天线匹配、VRTC、+3V3 供电、固件与射频认证参数，并检查 SPI/UART 协议匹配。",
+      "pins": [
+        {
+          "pin": "15",
+          "net": "N1"
+        },
+        {
+          "pin": "39",
+          "net": "N18"
+        }
+      ]
+    },
+    {
+      "id": "T17",
+      "capability": "蜂窝移动通信",
+      "beginner": "SIM800L 用于 GSM/GPRS 蜂窝移动通信，可实现通话、短信和网络数据。缺装后设备无法连接移动网络，远程通信和定位辅助功能失效。",
+      "engineer": "ANT 用于蜂窝射频收发，UART_TXD/RXD 与主控进行 AT 命令和业务数据交互，SIM_DATA/SIM_CLK/SIM_RST 连接 SIM 卡。蜂窝移动通信需核实 VBAT 供电能力、天线阻抗及 SIM 卡电气和协议兼容性。",
+      "pins": [
+        {
+          "pin": "40",
+          "net": "N1"
+        },
+        {
+          "pin": "32",
+          "net": "N14"
+        }
+      ]
+    },
+    {
+      "id": "T18",
+      "capability": "稳压与电源转换",
+      "beginner": "TPS6282X 是同步降压型稳压与电源转换器件，将 VIN 转换为稳定低电压供后级使用。缺装会导致该路电源无法输出，相关负载不能工作。",
+      "engineer": "EN 控制转换器使能，PGOOD 输出电源良好状态，FB 用于电压反馈，SW 为开关节点接电感。该稳压与电源转换需核实 VIN 范围、输出电压设定、电感饱和电流及输出电容配置。",
+      "pins": [
+        {
+          "pin": "P$1",
+          "net": "N3"
+        },
+        {
+          "pin": "P$2",
+          "net": "N4"
+        }
+      ]
+    },
+    {
+      "id": "T19",
+      "capability": "红外温度测量",
+      "beginner": "MLX90640 是非接触式红外温度测量阵列，通过 I2C 输出热像温度数据。缺装后设备无法获得物体温度分布，影响热成像或测温功能。",
+      "engineer": "SCL/SDA 通过 I2C 读取红外阵列温度数据，VDD 为 3.3V 供电。红外温度测量需核实像素阵列校准、帧率、I2C 地址及传感器安装视窗和热平衡条件。",
+      "pins": [
+        {
+          "pin": "SCL",
+          "net": "N1"
+        },
+        {
+          "pin": "SDA",
+          "net": "N2"
+        }
+      ]
+    },
+    {
+      "id": "T20",
+      "capability": "麦克风与拾音",
+      "beginner": "MAX9814 用于麦克风与拾音放大，带有自动增益控制，为后级提供合适的音频信号。缺装后麦克风信号无法稳定放大，录音功能会失效。",
+      "engineer": "MICIN 接收驻极体麦克风信号，MICOUT 输出放大后的音频，MICBIAS 提供偏置，GAIN/A/R 调整增益和压缩比。该麦克风与拾音链路需核实偏置电压、增益设定及 /SHDN 上电状态。",
+      "pins": [
+        {
+          "pin": "P$6",
+          "net": "N9"
+        },
+        {
+          "pin": "P$8",
+          "net": "N10"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,292 @@
+{
+  "model": "Qwen/Qwen3.8-27B",
+  "options": {
+    "model": "Qwen/Qwen3.8-27B",
+    "stream": true,
+    "max_tokens": 8192,
+    "enable_thinking": true,
+    "response_format": {
+      "type": "json_object"
+    },
+    "thinking_budget": 32768,
+    "stream_options": {
+      "include_usage": true
+    }
+  },
+  "promptSha256": "d083a10326d35933bcd25fe93000dd9574c143fd0af2ee1a04b27054fa1ce744",
+  "answerSha256": "fa3828b8f976581e2f2cbee451200e1803c2cb74bce64d99187874a7f57ed1c1",
+  "reportedModel": "Qwen/Qwen3.8-27B",
+  "finish": "stop",
+  "thinkingSeen": true,
+  "usage": {
+    "prompt_tokens": 10752,
+    "completion_tokens": 13945,
+    "total_tokens": 24697,
+    "completion_tokens_details": {
+      "reasoning_tokens": 11867
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 10752
+  },
+  "durationMs": 528135,
+  "items": [
+    {
+      "id": "B1",
+      "beginner": "IC1 是环境传感器，用来量温度、湿度、气压和气体，并把结果通过 SPI 给主控；没装它就没有环境数据，其他电路一般还能基本供电，但传感器功能失效。",
+      "engineer": "IC1是BME680环境传感器，主要采集温湿度气压气体并经SPI输出。IC1.6接3.3V，IC1.2接CS_3V；缺装则环境测量功能失效，主机读不到BME680数据。",
+      "pins": [
+        {
+          "pin": "6",
+          "net": "N1"
+        },
+        {
+          "pin": "2",
+          "net": "N2"
+        }
+      ]
+    },
+    {
+      "id": "B2",
+      "beginner": "U1 是气压传感器，主要测量气压并可换算高度，也能测温度；它通过 SPI 或 I2C 给主控数据，没装它就没有气压和高度结果。",
+      "engineer": "U1是BMP280数字气压传感器，主要测气压并推算高度，也可测温度。U1.6接3.3V，U1.3接SDI_3V；缺装则气压温度数据缺失，系统测不到高度。",
+      "pins": [
+        {
+          "pin": "6",
+          "net": "N1"
+        },
+        {
+          "pin": "3",
+          "net": "N5"
+        }
+      ]
+    },
+    {
+      "id": "B3",
+      "beginner": "U1 是 QSPI 闪存，用来存放程序、数据或文件，并用 SPI 与主控通信；没装它就没有片外存储，系统可能无法启动或保存内容。",
+      "engineer": "U1是8MB QSPI SPI Flash，用于存放固件或数据，并连接RP2040。U1.8接+3V3，U1.1接QSPI_CS；缺装则片外存储缺失，可能无法启动或保存数据。",
+      "pins": [
+        {
+          "pin": "8",
+          "net": "N1"
+        },
+        {
+          "pin": "1",
+          "net": "N3"
+        }
+      ]
+    },
+    {
+      "id": "B4",
+      "beginner": "IC1 是 I2C 数模转换器，能把主控给的数字值变成多路模拟电压；没装它，板子就无法输出这些模拟量，但电源和接口可能仍在。",
+      "engineer": "IC1是MCP4728四路I2C DAC，把数字量转成四路模拟电压。IC1.3接SDA，IC1.1接VCC；缺装则I2C无该从机应答，四路模拟输出无法产生。",
+      "pins": [
+        {
+          "pin": "3",
+          "net": "N5"
+        },
+        {
+          "pin": "1",
+          "net": "N6"
+        }
+      ]
+    },
+    {
+      "id": "B5",
+      "beginner": "U1 是 ISM 频段射频收发器，负责无线发送接收，并用 SPI 接受主控设置；没装它就没有无线链路，本地电路可能仍通电。",
+      "engineer": "U1是RFM69HCW射频收发器，经SPI由主控配置并收发无线信号。U1.5P接3.3V，U1.13P接CS_3V；缺装则无线收发失效，主机无法设置或读取该模块。",
+      "pins": [
+        {
+          "pin": "5P",
+          "net": "N1"
+        },
+        {
+          "pin": "13P",
+          "net": "N2"
+        }
+      ]
+    },
+    {
+      "id": "B6",
+      "beginner": "U2 是温湿度传感器，用 I2C 把温度和湿度发给主控，并可提供报警；没装它就没有温湿度读数，报警也不会触发，其他 I2C 器件一般还可工作。",
+      "engineer": "U2是SHT3X温湿度传感器，经I2C输出温湿度并可报警。U2.1接SDA，U2.5接VCC；缺装则I2C扫不到SHT3X，温湿度读数和报警功能失效。",
+      "pins": [
+        {
+          "pin": "1",
+          "net": "N6"
+        },
+        {
+          "pin": "5",
+          "net": "N7"
+        }
+      ]
+    },
+    {
+      "id": "B7",
+      "beginner": "IC1 是立体声音频放大器，把小信号放大给耳机，并用 I2C 设置音量；没装它，耳机没有声音，音量控制也没有作用。",
+      "engineer": "IC1是TPA2016D2立体声音频功放，放大音频并输出耳机，也可用I2C调音量。IC1.P$6接OUT_L_P，IC1.P$19接SDA；缺装则耳机无声音，I2C控制失效。",
+      "pins": [
+        {
+          "pin": "P$6",
+          "net": "N9"
+        },
+        {
+          "pin": "P$19",
+          "net": "N13"
+        }
+      ]
+    },
+    {
+      "id": "B8",
+      "beginner": "U1 是锂电池充电器，把 USB 的 5V 变成给电池充电的电压，并显示充电状态；没装它电池不能充电，相关电源和状态功能也会失效。",
+      "engineer": "U1是MCP73833锂电池充电器，用USB输入给锂电池充电并给出状态。U1.P$9接BATT，U1.P$1接5.0V；缺装则电池不能充电，状态指示和充电管理失效。",
+      "pins": [
+        {
+          "pin": "P$9",
+          "net": "N2"
+        },
+        {
+          "pin": "P$1",
+          "net": "N1"
+        }
+      ]
+    },
+    {
+      "id": "B9",
+      "beginner": "U1 是 I2C 数模转换器，把单片机给的数字值变成一路模拟电压；没装它就没有这个模拟输出，其他 I2C 芯片一般仍工作。",
+      "engineer": "U1是MCP4725单通道I2C DAC，把数字量转成一路模拟电压。U1.4接SDA，U1.1接VOUT；缺装则该模拟输出缺失，I2C上少了这个从机。",
+      "pins": [
+        {
+          "pin": "4",
+          "net": "N4"
+        },
+        {
+          "pin": "1",
+          "net": "N6"
+        }
+      ]
+    },
+    {
+      "id": "B10",
+      "beginner": "U1 是气压温湿度传感器，负责测量气压、温度和湿度，并以 I2C 或 SPI 传给主控；没装它就没有环境数据，其他模块可能仍工作。",
+      "engineer": "U1是BME280气压温湿度传感器，经I2C或SPI输出环境数据。U1.P$3接SDI/SDA，U1.P$8接3.3V；缺装则环境测量失效，主机读不到BME280数据。",
+      "pins": [
+        {
+          "pin": "P$3",
+          "net": "N5"
+        },
+        {
+          "pin": "P$8",
+          "net": "N2"
+        }
+      ]
+    },
+    {
+      "id": "B11",
+      "beginner": "U2 是 I2C 输入输出扩展器，给主控提供 4 个额外数字引脚；没装它，对应扩展 IO 无法识别，主控 I2C 扫描也会少一个器件。",
+      "engineer": "U2是PCA9536四路I2C IO扩展器，把四路数字输入输出挂到I2C。U2.7接SDA，U2.2接GPIO1；缺装则扩展IO不可用，I2C扫不到该扩展器。",
+      "pins": [
+        {
+          "pin": "7",
+          "net": "N8"
+        },
+        {
+          "pin": "2",
+          "net": "N4"
+        }
+      ]
+    }
+  ],
+  "grades": [
+    {
+      "id": "B1",
+      "ref": "IC1",
+      "role": "environment",
+      "keyword": true,
+      "evidence": true,
+      "match": true
+    },
+    {
+      "id": "B2",
+      "ref": "U1",
+      "role": "environment",
+      "keyword": true,
+      "evidence": true,
+      "match": true
+    },
+    {
+      "id": "B3",
+      "ref": "U1",
+      "role": "flash",
+      "keyword": false,
+      "evidence": true,
+      "match": false
+    },
+    {
+      "id": "B4",
+      "ref": "IC1",
+      "role": "dac",
+      "keyword": true,
+      "evidence": true,
+      "match": true
+    },
+    {
+      "id": "B5",
+      "ref": "U1",
+      "role": "radio",
+      "keyword": true,
+      "evidence": true,
+      "match": true
+    },
+    {
+      "id": "B6",
+      "ref": "U2",
+      "role": "environment",
+      "keyword": true,
+      "evidence": true,
+      "match": true
+    },
+    {
+      "id": "B7",
+      "ref": "IC1",
+      "role": "audio",
+      "keyword": true,
+      "evidence": true,
+      "match": true
+    },
+    {
+      "id": "B8",
+      "ref": "U1",
+      "role": "charge",
+      "keyword": true,
+      "evidence": true,
+      "match": true
+    },
+    {
+      "id": "B9",
+      "ref": "U1",
+      "role": "dac",
+      "keyword": true,
+      "evidence": true,
+      "match": true
+    },
+    {
+      "id": "B10",
+      "ref": "U1",
+      "role": "environment",
+      "keyword": true,
+      "evidence": true,
+      "match": true
+    },
+    {
+      "id": "B11",
+      "ref": "U2",
+      "role": "io",
+      "keyword": true,
+      "evidence": true,
+      "match": true
+    }
+  ]
+}

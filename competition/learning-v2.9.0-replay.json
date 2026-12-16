@@ -1,0 +1,2074 @@
+{
+  "description": "v2.8.2 既有样本开发复测。仅统计本地待补充标记及旧规则匹配情况，无新盲测或真人评价。",
+  "protocol": "28582a3dc12cd5b6ee74e406491ca3b3486735c8c66c5e5768cb96ed64c8d505",
+  "sections": [
+    "供电路径",
+    "功能模块",
+    "信号路径",
+    "关键支路"
+  ],
+  "summary": {
+    "boards": 50,
+    "parts": 1140,
+    "previousPending": 221,
+    "pending": 109,
+    "lessons": 236,
+    "boardsWithLessons": 47,
+    "previousTargets": 46,
+    "targets": 50,
+    "lostTargets": 0,
+    "stable": 300,
+    "permutations": 300,
+    "candidateChanges": 0,
+    "active": 0,
+    "boardsWithSection": [
+      50,
+      50,
+      46,
+      47
+    ]
+  },
+  "rows": [
+    {
+      "id": "T01",
+      "repo": "Adafruit-1.69in-280x240-Round-Rectangle-TFT-PCB",
+      "ref": "U1",
+      "parts": 18,
+      "previous": 5,
+      "pending": 1,
+      "previousTarget": true,
+      "target": true,
+      "grounded": 14,
+      "stable": 6,
+      "candidateChange": false,
+      "active": 0,
+      "routes": [
+        2,
+        5,
+        2,
+        7
+      ],
+      "lessons": [
+        [
+          "C3",
+          "供电去耦"
+        ],
+        [
+          "C5",
+          "供电去耦"
+        ],
+        [
+          "R1",
+          "上拉 · 选择通信对象的片选脚"
+        ],
+        [
+          "R2",
+          "上拉 · 选择通信对象的片选脚"
+        ],
+        [
+          "R3",
+          "上拉 · 控制开关的栅极"
+        ],
+        [
+          "R4",
+          "上拉 · 复位脚"
+        ],
+        [
+          "R5",
+          "背光支路限流"
+        ]
+      ]
+    },
+    {
+      "id": "T02",
+      "repo": "Adafruit-ISM330DHCX-LIS3MDL-FeatherWing-PCB",
+      "ref": "U$35",
+      "parts": 22,
+      "previous": 2,
+      "pending": 0,
+      "previousTarget": true,
+      "target": true,
+      "grounded": 8,
+      "stable": 6,
+      "candidateChange": false,
+      "active": 0,
+      "routes": [
+        1,
+        8,
+        5,
+        7
+      ],
+      "lessons": [
+        [
+          "R1",
+          "上拉 · 接口信号脚"
+        ],
+        [
+          "R2",
+          "上拉 · 选择通信对象的片选脚"
+        ],
+        [
+          "R3",
+          "下拉 · 串行数据输出或复用引脚"
+        ],
+        [
+          "R4",
+          "下拉 · 串行数据输出或复用引脚"
+        ],
+        [
+          "R5",
+          "上拉 · 选择通信对象的片选脚"
+        ],
+        [
+          "R7",
+          "上拉 · 接口信号脚"
+        ],
+        [
+          "SW1",
+          "按键接地输入"
+        ]
+      ]
+    },
+    {
+      "id": "T03",
+      "repo": "Adafruit-ADT7410-PCB",
+      "ref": "U1",
+      "parts": 10,
+      "previous": 1,
+      "pending": 1,
+      "previousTarget": true,
+      "target": true,
+      "grounded": 8,
+      "stable": 6,
+      "candidateChange": false,
+      "active": 0,
+      "routes": [
+        1,
+        2,
+        2,
+        6
+      ],
+      "lessons": [
+        [
+          "C1",
+          "供电去耦"
+        ],
+        [
+          "R1",
+          "上拉 · 接口信号脚"
+        ],
+        [
+          "R2",
+          "上拉 · 接口信号脚"
+        ],
+        [
+          "R4",
+          "上拉 · 通知主控的状态脚"
+        ],
+        [
+          "R5",
+          "下拉 · 可能复用为地址选择的引脚"
+        ],
+        [
+          "R6",
+          "下拉 · 可能复用为地址选择的引脚"
+        ]
+      ]
+    },
+    {
+      "id": "T04",
+      "repo": "Adafruit_MintyBoost_PCB",
+      "ref": "IC1",
+      "parts": 14,
+      "previous": 7,
+      "pending": 2,
+      "previousTarget": false,
+      "target": true,
+      "grounded": 5,
+      "stable": 6,
+      "candidateChange": false,
+      "active": 0,
+      "routes": [
+        1,
+        2,
+        0,
+        2
+      ],
+      "lessons": [
+        [
+          "IC1",
+          "电感升压供电"
+        ],
+        [
+          "R1",
+          "接口空载偏置 · 下臂"
+        ],
+        [
+          "R2",
+          "接口空载偏置 · 上臂"
+        ],
+        [
+          "R3",
+          "接口空载偏置 · 下臂"
+        ],
+        [
+          "R4",
+          "接口空载偏置 · 上臂"
+        ]
+      ]
+    },
+    {
+      "id": "T05",
+      "repo": "Adafruit-Trinket-M0-PCB",
+      "ref": "IC3",
+      "parts": 20,
+      "previous": 4,
+      "pending": 3,
+      "previousTarget": true,
+      "target": true,
+      "grounded": 7,
+      "stable": 6,
+      "candidateChange": false,
+      "active": 0,
+      "routes": [
+        1,
+        5,
+        2,
+        4
+      ],
+      "lessons": [
+        [
+          "C2",
+          "供电去耦"
+        ],
+        [
+          "Q2",
+          "按键接地输入"
+        ],
+        [
+          "R1",
+          "指示灯串联限流"
+        ],
+        [
+          "R4",
+          "指示灯串联限流"
+        ]
+      ]
+    },
+    {
+      "id": "T06",
+      "repo": "Adafruit-DS3502-PCB",
+      "ref": "U$1",
+      "parts": 13,
+      "previous": 1,
+      "pending": 0,
+      "previousTarget": false,
+      "target": true,
+      "grounded": 10,
+      "stable": 6,
+      "candidateChange": false,
+      "active": 0,
+      "routes": [
+        1,
+        5,
+        1,
+        2
+      ],
+      "lessons": [
+        [
+          "C1",
+          "供电去耦"
+        ],
+        [
+          "R1",
+          "指示灯串联限流"
+        ],
+        [
+          "U$1",
+          "数字电位器"
+        ]
+      ]
+    },
+    {
+      "id": "T07",
+      "repo": "Adafruit-DC-Power-BFF-PCB",
+      "ref": "IC1",
+      "parts": 18,
+      "previous": 3,
+      "pending": 1,
+      "previousTarget": true,
+      "target": true,
+      "grounded": 5,
+      "stable": 6,
+      "candidateChange": false,
+      "active": 0,
+      "routes": [
+        1,
+        1,
+        1,
+        3
+      ],
+      "lessons": [
+        [
+          "IC1",
+          "输出反馈调节"
+        ],
+        [
+          "R1",
+          "上拉 · 控制工作状态的引脚"
+        ],
+        [
+          "R2",
+          "反馈分压 · 上臂"
+        ],
+        [
+          "R3",
+          "反馈分压 · 下臂"
+        ],
+        [
+          "R4",
+          "指示灯串联限流"
+        ]
+      ]
+    },
+    {
+      "id": "T08",
+      "repo": "Adafruit-PiTFT-2.2-Inch-HAT-PCB",
+      "ref": "U2",
+      "parts": 22,
+      "previous": 13,
+      "pending": 3,
+      "previousTarget": true,
+      "target": true,
+      "grounded": 4,
+      "stable": 6,
+      "candidateChange": false,
+      "active": 0,
+      "routes": [
+        1,
+        5,
+        6,
+        13
+      ],
+      "lessons": [
+        [
+          "R1",
+          "上拉 · 接口信号脚"
+        ],
+        [
+          "R2",
+          "上拉 · 接口信号脚"
+        ],
+        [
+          "R3",
+          "上拉 · 写保护脚"
+        ],
+        [
+          "R4",
+          "背光支路限流"
+        ],
+        [
+          "R5",
+          "背光支路限流"
+        ],
+        [
+          "R6",
+          "上拉 · 复位脚"
+        ],
+        [
+          "R7",
+          "背光支路限流"
+        ],
+        [
+          "R8",
+          "背光支路限流"
+        ],
+        [
+          "R9",
+          "基极驱动电阻"
+        ],
+        [
+          "SW1",
+          "按键接地输入"
+        ],
+        [
+          "SW2",
+          "按键接地输入"
+        ],
+        [
+          "SW3",
+          "按键接地输入"
+        ],
+        [
+          "SW4",
+          "按键接地输入"
+        ]
+      ]
+    },
+    {
+      "id": "T09",
+      "repo": "Adafruit-I2C-Quad-Rotary-Encoder-Breakout-PCB",
+      "ref": "IC1",
+      "parts": 34,
+      "previous": 9,
+      "pending": 3,
+      "previousTarget": true,
+      "target": true,
+      "grounded": 8,
+      "stable": 6,
+      "candidateChange": false,
+      "active": 0,
+      "routes": [
+        1,
+        5,
+        1,
+        12
+      ],
+      "lessons": [
+        [
+          "C1",
+          "供电去耦"
+        ],
+        [
+          "C4",
+          "供电去耦"
+        ],
+        [
+          "C5",
+          "供电去耦"
+        ],
+        [
+          "C6",
+          "供电去耦"
+        ],
+        [
+          "C7",
+          "供电去耦"
+        ],
+        [
+          "ENC1",
+          "旋转编码器的两路信号"
+        ],
+        [
+          "ENC2",
+          "旋转编码器的两路信号"
+        ],
+        [
+          "ENC3",
+          "旋转编码器的两路信号"
+        ],
+        [
+          "ENC4",
+          "旋转编码器的两路信号"
+        ],
+        [
+          "R1",
+          "指示灯串联限流"
+        ],
+        [
+          "R2",
+          "下拉 · 接口信号脚"
+        ],
+        [
+          "R5",
+          "指示灯串联限流"
+        ]
+      ]
+    },
+    {
+      "id": "T10",
+      "repo": "Adafruit-MCP2222-Breakout-PCB",
+      "ref": "IC1",
+      "parts": 21,
+      "previous": 2,
+      "pending": 1,
+      "previousTarget": false,
+      "target": true,
+      "grounded": 20,
+      "stable": 6,
+      "candidateChange": false,
+      "active": 0,
+      "routes": [
+        2,
+        6,
+        5,
+        3
+      ],
+      "lessons": [
+        [
+          "C6",
+          "供电去耦"
+        ],
+        [
+          "IC1",
+          "USB 通信桥"
+        ],
+        [
+          "R3",
+          "指示灯串联限流"
+        ],
+        [
+          "R4",
+          "电压取样 · 上臂"
+        ],
+        [
+          "R5",
+          "电压取样 · 下臂"
+        ]
+      ]
+    },
+    {
+      "id": "T11",
+      "repo": "Adafruit-Ultimate-GPS-HAT-PCB",
+      "ref": "U2",
+      "parts": 17,
+      "previous": 5,
+      "pending": 2,
+      "previousTarget": true,
+      "target": true,
+      "grounded": 4,
+      "stable": 6,
+      "candidateChange": false,
+      "active": 0,
+      "routes": [
+        2,
+        5,
+        5,
+        5
+      ],
+      "lessons": [
+        [
+          "B1",
+          "备用供电"
+        ],
+        [
+          "R1",
+          "上拉 · 接口信号脚"
+        ],
+        [
+          "R2",
+          "上拉 · 接口信号脚"
+        ],
+        [
+          "R3",
+          "上拉 · 写保护脚"
+        ],
+        [
+          "R4",
+          "指示灯串联限流"
+        ]
+      ]
+    },
+    {
+      "id": "T12",
+      "repo": "Adafruit-GPIO-Expander-Bonnet-PCBs",
+      "ref": "IC1",
+      "parts": 30,
+      "previous": 4,
+      "pending": 2,
+      "previousTarget": true,
+      "target": true,
+      "grounded": 8,
+      "stable": 6,
+      "candidateChange": false,
+      "active": 0,
+      "routes": [
+        2,
+        9,
+        4,
+        5
+      ],
+      "lessons": [
+        [
+          "R1",
+          "下拉 · 可能复用为地址选择的引脚"
+        ],
+        [
+          "R2",
+          "下拉 · 可能复用为地址选择的引脚"
+        ],
+        [
+          "R3",
+          "下拉 · 可能复用为地址选择的引脚"
+        ],
+        [
+          "R8",
+          "上拉 · 通知主控的状态脚"
+        ],
+        [
+          "R9",
+          "上拉 · 通知主控的状态脚"
+        ]
+      ]
+    },
+    {
+      "id": "T13",
+      "repo": "Adafruit-RS232-Pal-PCB",
+      "ref": "IC2",
+      "parts": 8,
+      "previous": 0,
+      "pending": 0,
+      "previousTarget": true,
+      "target": true,
+      "grounded": 4,
+      "stable": 6,
+      "candidateChange": false,
+      "active": 0,
+      "routes": [
+        2,
+        3,
+        4,
+        0
+      ],
+      "lessons": []
+    },
+    {
+      "id": "T14",
+      "repo": "Adafruit-AP3429A-PCB",
+      "ref": "IC1",
+      "parts": 9,
+      "previous": 2,
+      "pending": 0,
+      "previousTarget": true,
+      "target": true,
+      "grounded": 5,
+      "stable": 6,
+      "candidateChange": false,
+      "active": 0,
+      "routes": [
+        2,
+        1,
+        1,
+        2
+      ],
+      "lessons": [
+        [
+          "IC1",
+          "输出反馈调节"
+        ],
+        [
+          "R1",
+          "上拉 · 控制工作状态的引脚"
+        ],
+        [
+          "R2",
+          "反馈分压 · 上臂"
+        ],
+        [
+          "R3",
+          "反馈分压 · 下臂"
+        ]
+      ]
+    },
+    {
+      "id": "T15",
+      "repo": "Adafruit-Metro-M4-Express-AirLift-PCB",
+      "ref": "U$1",
+      "parts": 63,
+      "previous": 5,
+      "pending": 5,
+      "previousTarget": true,
+      "target": true,
+      "grounded": 4,
+      "stable": 6,
+      "candidateChange": false,
+      "active": 0,
+      "routes": [
+        1,
+        14,
+        4,
+        2
+      ],
+      "lessons": [
+        [
+          "R15",
+          "下拉 · 控制工作状态的引脚"
+        ],
+        [
+          "RESET",
+          "按键接地输入"
+        ]
+      ]
+    },
+    {
+      "id": "T16",
+      "repo": "Adafruit-PMSA003I-PCB",
+      "ref": "IC1",
+      "parts": 20,
+      "previous": 1,
+      "pending": 1,
+      "previousTarget": true,
+      "target": true,
+      "grounded": 4,
+      "stable": 6,
+      "candidateChange": false,
+      "active": 0,
+      "routes": [
+        2,
+        6,
+        2,
+        2
+      ],
+      "lessons": [
+        [
+          "R1",
+          "指示灯串联限流"
+        ],
+        [
+          "R2",
+          "上拉 · 控制工作状态的引脚"
+        ]
+      ]
+    },
+    {
+      "id": "T17",
+      "repo": "Adafruit-nRF52-Bluefruit-Feather-PCB",
+      "ref": "U1",
+      "parts": 47,
+      "previous": 4,
+      "pending": 2,
+      "previousTarget": true,
+      "target": true,
+      "grounded": 4,
+      "stable": 6,
+      "candidateChange": false,
+      "active": 0,
+      "routes": [
+        3,
+        7,
+        4,
+        7
+      ],
+      "lessons": [
+        [
+          "R1",
+          "指示灯串联限流"
+        ],
+        [
+          "R2",
+          "指示灯串联限流"
+        ],
+        [
+          "R3",
+          "指示灯串联限流"
+        ],
+        [
+          "R5",
+          "上拉 · 控制工作状态的引脚"
+        ],
+        [
+          "R7",
+          "上拉 · 复位脚"
+        ],
+        [
+          "R9",
+          "串口发送串联电阻"
+        ],
+        [
+          "SW1",
+          "按键接地输入"
+        ]
+      ]
+    },
+    {
+      "id": "T18",
+      "repo": "Adafruit-PCA9546-PCB",
+      "ref": "U2",
+      "parts": 15,
+      "previous": 2,
+      "pending": 2,
+      "previousTarget": true,
+      "target": true,
+      "grounded": 8,
+      "stable": 6,
+      "candidateChange": false,
+      "active": 0,
+      "routes": [
+        1,
+        3,
+        2,
+        4
+      ],
+      "lessons": [
+        [
+          "R3",
+          "下拉 · 可能复用为地址选择的引脚"
+        ],
+        [
+          "R4",
+          "下拉 · 可能复用为地址选择的引脚"
+        ],
+        [
+          "R5",
+          "下拉 · 可能复用为地址选择的引脚"
+        ],
+        [
+          "R6",
+          "上拉 · 复位脚"
+        ]
+      ]
+    },
+    {
+      "id": "T19",
+      "repo": "Adafruit-CCS811-Breakout-PCB",
+      "ref": "U3",
+      "parts": 16,
+      "previous": 0,
+      "pending": 0,
+      "previousTarget": true,
+      "target": true,
+      "grounded": 6,
+      "stable": 6,
+      "candidateChange": false,
+      "active": 0,
+      "routes": [
+        2,
+        5,
+        5,
+        1
+      ],
+      "lessons": [
+        [
+          "C6",
+          "供电去耦"
+        ]
+      ]
+    },
+    {
+      "id": "T20",
+      "repo": "Adafruit-USB-Host-BFF-PCB",
+      "ref": "U1",
+      "parts": 32,
+      "previous": 8,
+      "pending": 2,
+      "previousTarget": true,
+      "target": true,
+      "grounded": 4,
+      "stable": 6,
+      "candidateChange": false,
+      "active": 0,
+      "routes": [
+        1,
+        5,
+        4,
+        9
+      ],
+      "lessons": [
+        [
+          "C18",
+          "供电去耦"
+        ],
+        [
+          "C3",
+          "供电去耦"
+        ],
+        [
+          "R1",
+          "USB 数据负线串联电阻"
+        ],
+        [
+          "R2",
+          "上拉 · 通知主控的状态脚"
+        ],
+        [
+          "R3",
+          "USB 数据正线串联电阻"
+        ],
+        [
+          "R4",
+          "上拉 · 控制开关的栅极"
+        ],
+        [
+          "R5",
+          "指示灯串联限流"
+        ],
+        [
+          "R6",
+          "上拉 · 复位脚"
+        ],
+        [
+          "R7",
+          "上拉 · 控制开关的栅极"
+        ]
+      ]
+    },
+    {
+      "id": "T21",
+      "repo": "Adafruit-Feather-M0-Express-PCB",
+      "ref": "U$4",
+      "parts": 32,
+      "previous": 0,
+      "pending": 0,
+      "previousTarget": true,
+      "target": true,
+      "grounded": 7,
+      "stable": 6,
+      "candidateChange": false,
+      "active": 0,
+      "routes": [
+        3,
+        8,
+        4,
+        4
+      ],
+      "lessons": [
+        [
+          "R1",
+          "上拉 · 控制工作状态的引脚"
+        ],
+        [
+          "R2",
+          "指示灯串联限流"
+        ],
+        [
+          "R7",
+          "指示灯串联限流"
+        ],
+        [
+          "SW1",
+          "按键接地输入"
+        ]
+      ]
+    },
+    {
+      "id": "T22",
+      "repo": "Adafruit-PiTFT-2.8-inch-Display-PCB",
+      "ref": "U$3",
+      "parts": 27,
+      "previous": 3,
+      "pending": 1,
+      "previousTarget": true,
+      "target": true,
+      "grounded": 4,
+      "stable": 6,
+      "candidateChange": false,
+      "active": 0,
+      "routes": [
+        2,
+        6,
+        5,
+        5
+      ],
+      "lessons": [
+        [
+          "R10",
+          "串行时钟串联电阻"
+        ],
+        [
+          "R11",
+          "串行数据串联电阻"
+        ],
+        [
+          "R5",
+          "基极驱动电阻"
+        ],
+        [
+          "R6",
+          "上拉 · 复位脚"
+        ],
+        [
+          "R8",
+          "上拉 · 通知主控的状态脚"
+        ]
+      ]
+    },
+    {
+      "id": "T23",
+      "repo": "SparkFun_GPS_Breakout_XA1110_Qwiic",
+      "ref": "U1",
+      "parts": 26,
+      "previous": 4,
+      "pending": 1,
+      "previousTarget": true,
+      "target": true,
+      "grounded": 5,
+      "stable": 6,
+      "candidateChange": false,
+      "active": 0,
+      "routes": [
+        2,
+        7,
+        4,
+        6
+      ],
+      "lessons": [
+        [
+          "B1",
+          "备用供电"
+        ],
+        [
+          "C1",
+          "供电去耦"
+        ],
+        [
+          "C2",
+          "供电去耦"
+        ],
+        [
+          "R1",
+          "下拉 · 控制工作状态的引脚"
+        ],
+        [
+          "R11",
+          "指示灯串联限流"
+        ],
+        [
+          "R2",
+          "上拉 · 复位脚"
+        ]
+      ]
+    },
+    {
+      "id": "T24",
+      "repo": "Qwiic_Quad_Solid_State_Relay",
+      "ref": "U4",
+      "parts": 39,
+      "previous": 14,
+      "pending": 10,
+      "previousTarget": true,
+      "target": true,
+      "grounded": 4,
+      "stable": 6,
+      "candidateChange": false,
+      "active": 0,
+      "routes": [
+        1,
+        5,
+        0,
+        10
+      ],
+      "lessons": [
+        [
+          "C5",
+          "供电去耦"
+        ],
+        [
+          "R1",
+          "指示灯串联限流"
+        ],
+        [
+          "R10",
+          "指示灯串联限流"
+        ],
+        [
+          "R11",
+          "指示灯串联限流"
+        ],
+        [
+          "R13",
+          "基极驱动电阻"
+        ],
+        [
+          "R3",
+          "基极驱动电阻"
+        ],
+        [
+          "R4",
+          "指示灯串联限流"
+        ],
+        [
+          "R6",
+          "基极驱动电阻"
+        ],
+        [
+          "R7",
+          "指示灯串联限流"
+        ],
+        [
+          "R9",
+          "基极驱动电阻"
+        ]
+      ]
+    },
+    {
+      "id": "T25",
+      "repo": "Adafruit-1.5inch-Color-OLED-PCB",
+      "ref": "U4",
+      "parts": 25,
+      "previous": 4,
+      "pending": 1,
+      "previousTarget": true,
+      "target": true,
+      "grounded": 14,
+      "stable": 6,
+      "candidateChange": false,
+      "active": 0,
+      "routes": [
+        2,
+        6,
+        0,
+        2
+      ],
+      "lessons": [
+        [
+          "C8",
+          "跨上臂的电容"
+        ],
+        [
+          "R6",
+          "反馈分压 · 上臂"
+        ],
+        [
+          "R7",
+          "反馈分压 · 下臂"
+        ],
+        [
+          "R8",
+          "下拉 · 选择启动或工作模式的引脚"
+        ],
+        [
+          "U3",
+          "输出反馈调节"
+        ]
+      ]
+    },
+    {
+      "id": "T26",
+      "repo": "Adafruit_2.8_Inch_TFT_Shield_PCB",
+      "ref": "IC1",
+      "parts": 21,
+      "previous": 8,
+      "pending": 3,
+      "previousTarget": true,
+      "target": true,
+      "grounded": 4,
+      "stable": 6,
+      "candidateChange": false,
+      "active": 0,
+      "routes": [
+        2,
+        7,
+        2,
+        5
+      ],
+      "lessons": [
+        [
+          "R1",
+          "背光支路限流"
+        ],
+        [
+          "R2",
+          "背光支路限流"
+        ],
+        [
+          "R3",
+          "背光支路限流"
+        ],
+        [
+          "R4",
+          "背光支路限流"
+        ],
+        [
+          "R5",
+          "基极驱动电阻"
+        ]
+      ]
+    },
+    {
+      "id": "T27",
+      "repo": "ADXL345_Breakout",
+      "ref": "U2",
+      "parts": 5,
+      "previous": 0,
+      "pending": 0,
+      "previousTarget": true,
+      "target": true,
+      "grounded": 8,
+      "stable": 6,
+      "candidateChange": false,
+      "active": 0,
+      "routes": [
+        1,
+        2,
+        3,
+        0
+      ],
+      "lessons": []
+    },
+    {
+      "id": "T28",
+      "repo": "Adafruit-LSM9DS1-Breakout-PCB",
+      "ref": "IC1",
+      "parts": 22,
+      "previous": 5,
+      "pending": 1,
+      "previousTarget": true,
+      "target": true,
+      "grounded": 4,
+      "stable": 6,
+      "candidateChange": false,
+      "active": 0,
+      "routes": [
+        1,
+        4,
+        1,
+        4
+      ],
+      "lessons": [
+        [
+          "R10",
+          "上拉 · 串行数据输出或复用引脚"
+        ],
+        [
+          "R2",
+          "上拉 · 电平转换管的总线侧引脚"
+        ],
+        [
+          "R4",
+          "上拉 · 电平转换管的总线侧引脚"
+        ],
+        [
+          "R9",
+          "上拉 · 串行数据输出或复用引脚"
+        ]
+      ]
+    },
+    {
+      "id": "T29",
+      "repo": "Adafruit-Bluefruit-EZ-Key-PCB",
+      "ref": "U1",
+      "parts": 16,
+      "previous": 4,
+      "pending": 2,
+      "previousTarget": true,
+      "target": true,
+      "grounded": 4,
+      "stable": 6,
+      "candidateChange": false,
+      "active": 0,
+      "routes": [
+        1,
+        5,
+        2,
+        4
+      ],
+      "lessons": [
+        [
+          "R1",
+          "上拉 · 复位脚"
+        ],
+        [
+          "R2",
+          "指示灯串联限流"
+        ],
+        [
+          "R3",
+          "指示灯串联限流"
+        ],
+        [
+          "R4",
+          "上拉 · 接口信号脚"
+        ]
+      ]
+    },
+    {
+      "id": "T30",
+      "repo": "Si7021_Breakout",
+      "ref": "U1",
+      "parts": 6,
+      "previous": 1,
+      "pending": 1,
+      "previousTarget": true,
+      "target": true,
+      "grounded": 4,
+      "stable": 6,
+      "candidateChange": false,
+      "active": 0,
+      "routes": [
+        1,
+        2,
+        1,
+        1
+      ],
+      "lessons": [
+        [
+          "C2",
+          "供电去耦"
+        ]
+      ]
+    },
+    {
+      "id": "T31",
+      "repo": "Adafruit-USB-Power-Gauge-PCB",
+      "ref": "IC3",
+      "parts": 18,
+      "previous": 6,
+      "pending": 3,
+      "previousTarget": true,
+      "target": true,
+      "grounded": 4,
+      "stable": 6,
+      "candidateChange": false,
+      "active": 0,
+      "routes": [
+        1,
+        5,
+        1,
+        3
+      ],
+      "lessons": [
+        [
+          "R1",
+          "多灯共用的限流电阻"
+        ],
+        [
+          "R3",
+          "多灯共用的限流电阻"
+        ],
+        [
+          "R6",
+          "多灯共用的限流电阻"
+        ]
+      ]
+    },
+    {
+      "id": "T32",
+      "repo": "Adafruit-RGB-Matrix-Bonnet-PCB",
+      "ref": "U5",
+      "parts": 16,
+      "previous": 6,
+      "pending": 5,
+      "previousTarget": true,
+      "target": true,
+      "grounded": 7,
+      "stable": 6,
+      "candidateChange": false,
+      "active": 0,
+      "routes": [
+        1,
+        6,
+        1,
+        2
+      ],
+      "lessons": [
+        [
+          "R13",
+          "下拉 · 控制工作状态的引脚"
+        ],
+        [
+          "R4",
+          "指示灯串联限流"
+        ]
+      ]
+    },
+    {
+      "id": "T33",
+      "repo": "Adafruit-TFP401-HDMI-To-40Pin-TFT-PCB",
+      "ref": "U1",
+      "parts": 83,
+      "previous": 12,
+      "pending": 8,
+      "previousTarget": true,
+      "target": true,
+      "grounded": 10,
+      "stable": 6,
+      "candidateChange": false,
+      "active": 0,
+      "routes": [
+        4,
+        9,
+        4,
+        9
+      ],
+      "lessons": [
+        [
+          "C20",
+          "供电去耦"
+        ],
+        [
+          "R1",
+          "上拉 · 接口信号脚"
+        ],
+        [
+          "R14",
+          "指示灯串联限流"
+        ],
+        [
+          "R18",
+          "上拉 · 控制工作状态的引脚"
+        ],
+        [
+          "R19",
+          "指示灯串联限流"
+        ],
+        [
+          "R20",
+          "指示灯串联限流"
+        ],
+        [
+          "R21",
+          "栅极驱动电阻"
+        ],
+        [
+          "R3",
+          "上拉 · 接口信号脚"
+        ],
+        [
+          "R4",
+          "上拉 · 接口信号脚"
+        ]
+      ]
+    },
+    {
+      "id": "T34",
+      "repo": "Adafruit-PiCowbell-Adalogger-PCB",
+      "ref": "IC1",
+      "parts": 16,
+      "previous": 5,
+      "pending": 4,
+      "previousTarget": true,
+      "target": true,
+      "grounded": 5,
+      "stable": 6,
+      "candidateChange": false,
+      "active": 0,
+      "routes": [
+        2,
+        6,
+        1,
+        3
+      ],
+      "lessons": [
+        [
+          "R1",
+          "上拉 · 接口信号脚"
+        ],
+        [
+          "R2",
+          "上拉 · 接口信号脚"
+        ],
+        [
+          "R4",
+          "上拉 · 选择通信对象的片选脚"
+        ]
+      ]
+    },
+    {
+      "id": "T35",
+      "repo": "Adafruit-DVI-Breakout-Board-PCB",
+      "ref": "U2",
+      "parts": 8,
+      "previous": 2,
+      "pending": 2,
+      "previousTarget": true,
+      "target": true,
+      "grounded": 4,
+      "stable": 6,
+      "candidateChange": false,
+      "active": 0,
+      "routes": [
+        1,
+        4,
+        1,
+        1
+      ],
+      "lessons": [
+        [
+          "C1",
+          "供电去耦"
+        ]
+      ]
+    },
+    {
+      "id": "T36",
+      "repo": "Digital_Temperature_Sensor_Breakout_-_TMP102",
+      "ref": "U1",
+      "parts": 7,
+      "previous": 1,
+      "pending": 1,
+      "previousTarget": true,
+      "target": true,
+      "grounded": 6,
+      "stable": 6,
+      "candidateChange": false,
+      "active": 0,
+      "routes": [
+        1,
+        2,
+        1,
+        4
+      ],
+      "lessons": [
+        [
+          "C1",
+          "供电去耦"
+        ],
+        [
+          "R1",
+          "上拉 · 接口信号脚"
+        ],
+        [
+          "R2",
+          "上拉 · 接口信号脚"
+        ],
+        [
+          "R3",
+          "上拉 · 通知主控的状态脚"
+        ]
+      ]
+    },
+    {
+      "id": "T37",
+      "repo": "Adafruit_ADXL375_PCB",
+      "ref": "U1",
+      "parts": 15,
+      "previous": 0,
+      "pending": 0,
+      "previousTarget": true,
+      "target": true,
+      "grounded": 7,
+      "stable": 6,
+      "candidateChange": false,
+      "active": 0,
+      "routes": [
+        2,
+        6,
+        4,
+        0
+      ],
+      "lessons": []
+    },
+    {
+      "id": "T38",
+      "repo": "Battery_Babysitter",
+      "ref": "U1",
+      "parts": 48,
+      "previous": 28,
+      "pending": 16,
+      "previousTarget": true,
+      "target": true,
+      "grounded": 4,
+      "stable": 6,
+      "candidateChange": false,
+      "active": 0,
+      "routes": [
+        1,
+        5,
+        4,
+        13
+      ],
+      "lessons": [
+        [
+          "C4",
+          "供电去耦"
+        ],
+        [
+          "R1",
+          "温度检测偏置"
+        ],
+        [
+          "R10",
+          "指示灯串联限流"
+        ],
+        [
+          "R13",
+          "上拉 · 接口信号脚"
+        ],
+        [
+          "R14",
+          "上拉 · 接口信号脚"
+        ],
+        [
+          "R15",
+          "上拉 · 通知主控的状态脚"
+        ],
+        [
+          "R3",
+          "充电计时设定"
+        ],
+        [
+          "R4",
+          "快充电流设定"
+        ],
+        [
+          "R5",
+          "快充电流设定"
+        ],
+        [
+          "R6",
+          "输入限流设定"
+        ],
+        [
+          "R7",
+          "输入限流设定"
+        ],
+        [
+          "R8",
+          "下拉 · 控制工作状态的引脚"
+        ],
+        [
+          "R9",
+          "指示灯串联限流"
+        ]
+      ]
+    },
+    {
+      "id": "T39",
+      "repo": "Adafruit-WINC1500-Shield-PCB",
+      "ref": "U2",
+      "parts": 43,
+      "previous": 8,
+      "pending": 5,
+      "previousTarget": true,
+      "target": true,
+      "grounded": 14,
+      "stable": 6,
+      "candidateChange": false,
+      "active": 0,
+      "routes": [
+        3,
+        9,
+        7,
+        3
+      ],
+      "lessons": [
+        [
+          "R2",
+          "指示灯串联限流"
+        ],
+        [
+          "R4",
+          "指示灯串联限流"
+        ],
+        [
+          "R5",
+          "指示灯串联限流"
+        ]
+      ]
+    },
+    {
+      "id": "T40",
+      "repo": "Adafruit-FRAM-Breakout-PCB",
+      "ref": "U1",
+      "parts": 5,
+      "previous": 0,
+      "pending": 0,
+      "previousTarget": true,
+      "target": true,
+      "grounded": 5,
+      "stable": 6,
+      "candidateChange": false,
+      "active": 0,
+      "routes": [
+        1,
+        2,
+        2,
+        2
+      ],
+      "lessons": [
+        [
+          "R1",
+          "上拉 · 接口信号脚"
+        ],
+        [
+          "R2",
+          "上拉 · 接口信号脚"
+        ]
+      ]
+    },
+    {
+      "id": "T41",
+      "repo": "FTDI_Basic_Breakout-3.3V",
+      "ref": "U1",
+      "parts": 11,
+      "previous": 2,
+      "pending": 0,
+      "previousTarget": true,
+      "target": true,
+      "grounded": 8,
+      "stable": 6,
+      "candidateChange": false,
+      "active": 0,
+      "routes": [
+        1,
+        3,
+        2,
+        3
+      ],
+      "lessons": [
+        [
+          "C2",
+          "供电去耦"
+        ],
+        [
+          "R1",
+          "指示灯串联限流"
+        ],
+        [
+          "R2",
+          "指示灯串联限流"
+        ]
+      ]
+    },
+    {
+      "id": "T42",
+      "repo": "Adafruit-1.3-inch-240x240-TFT-PCB",
+      "ref": "U1",
+      "parts": 14,
+      "previous": 2,
+      "pending": 1,
+      "previousTarget": true,
+      "target": true,
+      "grounded": 14,
+      "stable": 6,
+      "candidateChange": false,
+      "active": 0,
+      "routes": [
+        2,
+        6,
+        2,
+        2
+      ],
+      "lessons": [
+        [
+          "C4",
+          "供电去耦"
+        ],
+        [
+          "IC1",
+          "电源复位监控"
+        ],
+        [
+          "R5",
+          "背光支路限流"
+        ]
+      ]
+    },
+    {
+      "id": "T43",
+      "repo": "SparkFun_Cryptographic_Co-Processor_Breakout_ATECC508A_Qwiic",
+      "ref": "U1",
+      "parts": 11,
+      "previous": 0,
+      "pending": 0,
+      "previousTarget": true,
+      "target": true,
+      "grounded": 4,
+      "stable": 6,
+      "candidateChange": false,
+      "active": 0,
+      "routes": [
+        1,
+        4,
+        1,
+        2
+      ],
+      "lessons": [
+        [
+          "C1",
+          "供电去耦"
+        ],
+        [
+          "R3",
+          "指示灯串联限流"
+        ]
+      ]
+    },
+    {
+      "id": "T44",
+      "repo": "Adafruit-ICM20649-PCB",
+      "ref": "U$7",
+      "parts": 17,
+      "previous": 0,
+      "pending": 0,
+      "previousTarget": true,
+      "target": true,
+      "grounded": 6,
+      "stable": 6,
+      "candidateChange": false,
+      "active": 0,
+      "routes": [
+        2,
+        6,
+        4,
+        1
+      ],
+      "lessons": [
+        [
+          "C7",
+          "供电去耦"
+        ]
+      ]
+    },
+    {
+      "id": "T45",
+      "repo": "AT42QT1010_Capacitive_Touch_Breakout",
+      "ref": "U1",
+      "parts": 15,
+      "previous": 6,
+      "pending": 3,
+      "previousTarget": false,
+      "target": true,
+      "grounded": 6,
+      "stable": 6,
+      "candidateChange": false,
+      "active": 0,
+      "routes": [
+        1,
+        4,
+        0,
+        3
+      ],
+      "lessons": [
+        [
+          "C1",
+          "供电去耦"
+        ],
+        [
+          "R2",
+          "基极驱动电阻"
+        ],
+        [
+          "R3",
+          "指示灯串联限流"
+        ],
+        [
+          "U1",
+          "电容触摸检测"
+        ]
+      ]
+    },
+    {
+      "id": "T46",
+      "repo": "Adafruit-PowerBoost-1000-PCB",
+      "ref": "U1",
+      "parts": 26,
+      "previous": 3,
+      "pending": 2,
+      "previousTarget": true,
+      "target": true,
+      "grounded": 8,
+      "stable": 6,
+      "candidateChange": false,
+      "active": 0,
+      "routes": [
+        1,
+        3,
+        2,
+        3
+      ],
+      "lessons": [
+        [
+          "R13",
+          "上拉 · 控制工作状态的引脚"
+        ],
+        [
+          "R20",
+          "指示灯串联限流"
+        ],
+        [
+          "R5",
+          "指示灯串联限流"
+        ]
+      ]
+    },
+    {
+      "id": "T47",
+      "repo": "Adafruit-9-DOF-and-10-DOF-PCBs",
+      "ref": "U2",
+      "parts": 23,
+      "previous": 4,
+      "pending": 1,
+      "previousTarget": true,
+      "target": true,
+      "grounded": 6,
+      "stable": 6,
+      "candidateChange": false,
+      "active": 0,
+      "routes": [
+        1,
+        5,
+        5,
+        6
+      ],
+      "lessons": [
+        [
+          "R1",
+          "上拉 · 选择通信对象的片选脚"
+        ],
+        [
+          "R2",
+          "上拉 · 串行数据输出或复用引脚"
+        ],
+        [
+          "R4",
+          "上拉 · 接口信号脚"
+        ],
+        [
+          "R5",
+          "上拉 · 接口信号脚"
+        ],
+        [
+          "R6",
+          "上拉 · 电平转换管的总线侧引脚"
+        ],
+        [
+          "R7",
+          "上拉 · 电平转换管的总线侧引脚"
+        ]
+      ]
+    },
+    {
+      "id": "T48",
+      "repo": "SAMD21_Dev_Breakout",
+      "ref": "U4",
+      "parts": 51,
+      "previous": 9,
+      "pending": 6,
+      "previousTarget": true,
+      "target": true,
+      "grounded": 7,
+      "stable": 6,
+      "candidateChange": false,
+      "active": 0,
+      "routes": [
+        3,
+        8,
+        4,
+        10
+      ],
+      "lessons": [
+        [
+          "C3",
+          "供电去耦"
+        ],
+        [
+          "R10",
+          "指示灯串联限流"
+        ],
+        [
+          "R11",
+          "上拉 · 复位脚"
+        ],
+        [
+          "R12",
+          "下拉 · 控制开关的栅极"
+        ],
+        [
+          "R4",
+          "上拉 · 控制工作状态的引脚"
+        ],
+        [
+          "R5",
+          "上拉 · 控制开关的栅极"
+        ],
+        [
+          "R6",
+          "指示灯串联限流"
+        ],
+        [
+          "R7",
+          "指示灯串联限流"
+        ],
+        [
+          "R8",
+          "指示灯串联限流"
+        ],
+        [
+          "R9",
+          "指示灯串联限流"
+        ]
+      ]
+    },
+    {
+      "id": "T49",
+      "repo": "Adafruit-TMP006-and-TMP007-PCB",
+      "ref": "U1",
+      "parts": 8,
+      "previous": 1,
+      "pending": 0,
+      "previousTarget": true,
+      "target": true,
+      "grounded": 5,
+      "stable": 6,
+      "candidateChange": false,
+      "active": 0,
+      "routes": [
+        1,
+        2,
+        2,
+        5
+      ],
+      "lessons": [
+        [
+          "R1",
+          "上拉 · 接口信号脚"
+        ],
+        [
+          "R2",
+          "上拉 · 接口信号脚"
+        ],
+        [
+          "R3",
+          "上拉 · 通知主控的状态脚"
+        ],
+        [
+          "R4",
+          "下拉 · 选择启动或工作模式的引脚"
+        ],
+        [
+          "R5",
+          "下拉 · 选择启动或工作模式的引脚"
+        ]
+      ]
+    },
+    {
+      "id": "T50",
+      "repo": "Adafruit-Feather-M0-WiFi-WINC1500-PCB",
+      "ref": "U$4",
+      "parts": 37,
+      "previous": 5,
+      "pending": 1,
+      "previousTarget": true,
+      "target": true,
+      "grounded": 7,
+      "stable": 6,
+      "candidateChange": false,
+      "active": 0,
+      "routes": [
+        3,
+        8,
+        8,
+        9
+      ],
+      "lessons": [
+        [
+          "C7",
+          "供电去耦"
+        ],
+        [
+          "R1",
+          "上拉 · 控制工作状态的引脚"
+        ],
+        [
+          "R10",
+          "指示灯串联限流"
+        ],
+        [
+          "R2",
+          "指示灯串联限流"
+        ],
+        [
+          "R4",
+          "下拉 · 复位脚"
+        ],
+        [
+          "R5",
+          "指示灯串联限流"
+        ],
+        [
+          "R7",
+          "指示灯串联限流"
+        ],
+        [
+          "R9",
+          "下拉 · 控制工作状态的引脚"
+        ],
+        [
+          "SW1",
+          "按键接地输入"
+        ]
+      ]
+    }
+  ]
+}

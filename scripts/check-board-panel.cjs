@@ -52,6 +52,18 @@ async function main(){
     ]);
     assert(!await b.evaluate(()=>document.querySelector('#ask').innerHTML.includes('new-session')));
     await enterOffline(b.evaluate);
+    const guide=await b.evaluate(({components,nets})=>{
+      const count=requests.length;
+      document.querySelector('#guide-open').click();
+      view({mode:'both',guideData:{components,nets}});
+      const d=document.querySelector('dialog.jw-guide[open]');
+      d.querySelector('.jw-route button').click();
+      const info=[requests.slice(count).map(x=>x.action),d.querySelector('.jw-object b').textContent.length>0,
+        !!d.querySelector('.jw-locate'),d.scrollWidth<=d.clientWidth+1];
+      d.querySelector('.jw-close').click();
+      return info;
+    },{components,nets});
+    assert.deepEqual(guide,[['guide'],true,false,true]);
     const check=async(editable,action)=>b.evaluate(({components,nets,editable,action})=>{
       document.querySelector('#board-open').click();
       const scanned=requests.at(-1).action;

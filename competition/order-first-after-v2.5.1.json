@@ -1,0 +1,810 @@
+{
+  "batch": "first",
+  "sourceDigest": "7c598c93ca2076f6350aa826f487936905bf8d922fef8de6332bf15fed2c8369",
+  "protocol": "edf17442cbff54951e03df8661851660a5302e585f12ee13a5c459ae3b62d653",
+  "total": {
+    "boards": 6,
+    "parts": 180,
+    "nets": 215,
+    "pending": 27,
+    "targets": 12,
+    "matches": 6,
+    "rewired": 12,
+    "titlesChanged": 0,
+    "cardsChanged": 0,
+    "judgmentsChanged": 0,
+    "netsChanged": 0,
+    "boardChanged": 0,
+    "contextChanged": 0,
+    "candidatesChanged": 0
+  },
+  "results": [
+    {
+      "name": "Adafruit-BME280-Breakout-PCB",
+      "source": "https://github.com/adafruit/Adafruit-BME280-Breakout-PCB/blob/93e2b97928ba906ba19b265e9f2d0024d29472f0/Adafruit%20BME280.sch",
+      "sha256": "76af03eeb6b1b9805baa656ed900d6f3a7d160bdcb2f5bcc7aab9898859148fa",
+      "parts": 13,
+      "nets": 10,
+      "pending": [
+        "R1",
+        "R2",
+        "R4",
+        "R7",
+        "R8",
+        "U1"
+      ],
+      "eligible": [],
+      "selected": 0,
+      "targets": [
+        {
+          "ref": "U1",
+          "pin": "4",
+          "net": "SCK_3V",
+          "expect": "环境",
+          "basic": false,
+          "technical": false,
+          "match": false,
+          "feature": "U1 的装配用途",
+          "beginner": "U1 的 2 脚与D2 的 A 脚 直接相连。留空后，U1 不再接入 CS_3V。还需确认这个脚在 BME280 上负责输入、输出还是供电，才能判断D2 的哪项功能会受影响。",
+          "engineer": "U1 的 2 脚与D2 的 A 脚 直接相连。留空后，U1 不再接入 CS_3V。还需确认这个脚在 BME280 上负责输入、输出还是供电，才能判断D2 的哪项功能会受影响。",
+          "evidence": [
+            "U1 · 1/GND ↔ C1 · 2 ↔ C3 · 2（GND）",
+            "U1 · 7/GND ↔ C1 · 2 ↔ C3 · 2（GND）",
+            "U1 · 2/CSB ↔ D2 · A（CS_3V）",
+            "U1 · 3/SDI ↔ Q4 · 2/S ↔ R1 · 1（SDI_3V）",
+            "U1 · 4/SCK ↔ Q3 · 2/S ↔ R2 · 1（SCK_3V）",
+            "U1 · 5/SDO ↔ JP2 · 5 ↔ R4 · 1（SDO/ADR_3V）",
+            "U1 · 6/VDDIO ↔ C3 · 1 ↔ JP2 · 2（3.3V）",
+            "U1 · 8/VDD ↔ C3 · 1 ↔ JP2 · 2（3.3V）"
+          ],
+          "signatureChanged": true,
+          "isolated": {
+            "feature": "U1 的装配用途",
+            "engineer": "U1 的 2 脚与D2 的 A 脚 直接相连。留空后，U1 不再接入 CS_3V。还需确认这个脚在 BME280 上负责输入、输出还是供电，才能判断D2 的哪项功能会受影响。"
+          }
+        },
+        {
+          "ref": "U2",
+          "pin": "5",
+          "net": "3.3V",
+          "expect": "稳压",
+          "basic": false,
+          "technical": true,
+          "match": false,
+          "feature": "常使能稳压输出",
+          "beginner": "它把输入的电压调到板上另一组零件需要的电压。开关控制脚接在输入电源上，通电时通常就开始工作。不装会少掉这路供电。直接用导线代替可能把输入电压送到低压器件上。",
+          "engineer": "稳压器 U2 从 5.0V 向 3.3V 供电，EN 与输入同网。网名只代表标称电压，实际输出还取决于压差和负载。不装会少掉这路供电。直接用导线代替可能把输入电压送到低压器件上。 接线为 5.0V ↔ U2.1 (IN) ↔ U2.3 (EN)，GND ↔ U2.2 (GND)，3.3V ↔ U2.5 (OUT)。",
+          "evidence": [
+            "5.0V ↔ U2.1 (IN) ↔ U2.3 (EN)",
+            "GND ↔ U2.2 (GND)",
+            "3.3V ↔ U2.5 (OUT) ↔ C3.1 ↔ JP2.2"
+          ],
+          "signatureChanged": true,
+          "isolated": {
+            "feature": "稳压输出只有一个端点",
+            "engineer": "U2.5 (OUT) 在 JW_ISOLATED_PIN 上只有这一个端点。还看不到这一路给哪个器件供电。先核对漏接、跨页连接和导出范围，不能据此判断可以不装。 接线为 5.0V ↔ U2.1 (IN) ↔ U2.3 (EN)，GND ↔ U2.2 (GND)，JW_ISOLATED_PIN ↔ U2.5 (OUT)。"
+          }
+        }
+      ],
+      "comparisons": {
+        "components": {
+          "titles": 0,
+          "cards": 0,
+          "judgments": 0,
+          "nets": 0,
+          "boardChanged": false,
+          "contextChanged": false,
+          "candidatesChanged": false
+        },
+        "pins": {
+          "titles": 0,
+          "cards": 0,
+          "judgments": 0,
+          "nets": 0,
+          "boardChanged": false,
+          "contextChanged": false,
+          "candidatesChanged": false
+        },
+        "nets": {
+          "titles": 0,
+          "cards": 0,
+          "judgments": 0,
+          "nets": 0,
+          "boardChanged": false,
+          "contextChanged": false,
+          "candidatesChanged": false
+        },
+        "endpoints": {
+          "titles": 0,
+          "cards": 0,
+          "judgments": 0,
+          "nets": 0,
+          "boardChanged": false,
+          "contextChanged": false,
+          "candidatesChanged": false
+        },
+        "shuffle-17": {
+          "titles": 0,
+          "cards": 0,
+          "judgments": 0,
+          "nets": 0,
+          "boardChanged": false,
+          "contextChanged": false,
+          "candidatesChanged": false
+        },
+        "shuffle-8675309": {
+          "titles": 0,
+          "cards": 0,
+          "judgments": 0,
+          "nets": 0,
+          "boardChanged": false,
+          "contextChanged": false,
+          "candidatesChanged": false
+        }
+      },
+      "changes": {},
+      "diffs": {
+        "titles": [],
+        "cards": [],
+        "judgments": [],
+        "nets": []
+      },
+      "originalDigest": "c5131f5b35dc2845322878fd3158e1e3651e1ae5bd85bdcbf2af96ea747af1af"
+    },
+    {
+      "name": "Adafruit-Feather-32u4-Adalogger-PCB",
+      "source": "https://github.com/adafruit/Adafruit-Feather-32u4-Adalogger-PCB/blob/c7e87d6e0feb5d3e048c3715038c0e4ce71cdfa0/Adafruit%20Feather%2032u4%20Adalogger.sch",
+      "sha256": "673ca5582f77746f75eb2954783d07100a959334ec545b28e21d7d341a25a644",
+      "parts": 29,
+      "nets": 41,
+      "pending": [
+        "JP3"
+      ],
+      "eligible": [
+        "R1、L1"
+      ],
+      "selected": 0,
+      "targets": [
+        {
+          "ref": "IC1",
+          "pin": "4",
+          "net": "D+",
+          "expect": "主控",
+          "basic": false,
+          "technical": false,
+          "match": false,
+          "feature": "IC1 的程序执行和接口控制",
+          "beginner": "板上的程序就在这颗芯片里运行。少了它，即使接上电，板子也做不了程序安排的事，所以必须装。焊之前，看清芯片上哪个角是第 1 脚，对准电路板上的标记。",
+          "engineer": "此器件运行固件并控制板上的输入输出。图上可确认 +3V3（供电）、 RST（复位）。应用逻辑需查阅固件。",
+          "evidence": [
+            "IC1 · 14/VCC ↔ C7 · 1 ↔ C8 · 1（+3V3）",
+            "IC1 · 13//RESET ↔ JP1 · 16 ↔ SW1 · 1/P（RST）"
+          ],
+          "signatureChanged": true,
+          "isolated": {
+            "feature": "IC1 的程序执行和接口控制",
+            "engineer": "此器件运行固件并控制板上的输入输出。图上可确认 +3V3（供电）、 RST（复位）。应用逻辑需查阅固件。"
+          }
+        },
+        {
+          "ref": "X2",
+          "pin": "2",
+          "net": "SD_CS",
+          "expect": "存储卡",
+          "basic": true,
+          "technical": true,
+          "match": true,
+          "feature": "存储卡接口",
+          "beginner": "这个卡座让板子读写存储卡。时钟线还连到其他零件，不能把整条线一起删掉。不装卡座就不能在这里插卡保存数据。",
+          "engineer": "X2.4 (SD_VDD) 接 +3V3，X2.5 (SCLK) 接 SCK，X2.3 (DATA_IN) 接 MOSI，X2.7 (DATA_OUT) 接 MISO，X2.2 (CS) 接 SD_CS。时钟线还接有 IC1.9 (PB1(SCK))、JP1.6 (6)。SPI 或 SD 模式要查固件。不装卡座就不能在这里插卡保存数据。",
+          "evidence": [
+            "X2.4 (SD_VDD) → +3V3 ↔ C7.1 (1)、C8.1 (1)、C9.1 (1)",
+            "X2.5 (SCLK) → SCK ↔ IC1.9 (PB1(SCK))、JP1.6 (6)",
+            "X2.3 (DATA_IN) → MOSI ↔ IC1.10 (PB2(PDI/MOSI))、JP1.5 (5)",
+            "X2.7 (DATA_OUT) → MISO ↔ IC1.11 (PB3(PDO/MISO))、JP1.4 (4)",
+            "X2.6 (GND@3) → GND ↔ C14.2 (2)、C3.2 (2)、C6.2 (2)",
+            "X2.2 (CS) → SD_CS ↔ IC1.25 (PD4(ICP1/ADC8))"
+          ],
+          "signatureChanged": true,
+          "isolated": {
+            "feature": "存储卡片选路径待核对",
+            "engineer": "X2.2 (CS) 接 JW_ISOLATED_PIN，X2.5 (SCLK) 接 SCK，X2.3 (DATA_IN) 接 MOSI，X2.7 (DATA_OUT) 接 MISO。无法确认 SPI 片选回到同一主控。检查是否改用 SD 模式或经过其他器件。先别按通信正常来删减这一路。"
+          }
+        }
+      ],
+      "comparisons": {
+        "components": {
+          "titles": 0,
+          "cards": 0,
+          "judgments": 0,
+          "nets": 0,
+          "boardChanged": false,
+          "contextChanged": false,
+          "candidatesChanged": false
+        },
+        "pins": {
+          "titles": 0,
+          "cards": 0,
+          "judgments": 0,
+          "nets": 0,
+          "boardChanged": false,
+          "contextChanged": false,
+          "candidatesChanged": false
+        },
+        "nets": {
+          "titles": 0,
+          "cards": 0,
+          "judgments": 0,
+          "nets": 0,
+          "boardChanged": false,
+          "contextChanged": false,
+          "candidatesChanged": false
+        },
+        "endpoints": {
+          "titles": 0,
+          "cards": 0,
+          "judgments": 0,
+          "nets": 0,
+          "boardChanged": false,
+          "contextChanged": false,
+          "candidatesChanged": false
+        },
+        "shuffle-17": {
+          "titles": 0,
+          "cards": 0,
+          "judgments": 0,
+          "nets": 0,
+          "boardChanged": false,
+          "contextChanged": false,
+          "candidatesChanged": false
+        },
+        "shuffle-8675309": {
+          "titles": 0,
+          "cards": 0,
+          "judgments": 0,
+          "nets": 0,
+          "boardChanged": false,
+          "contextChanged": false,
+          "candidatesChanged": false
+        }
+      },
+      "changes": {},
+      "diffs": {
+        "titles": [],
+        "cards": [],
+        "judgments": [],
+        "nets": []
+      },
+      "originalDigest": "02d60581a21b7176ca560962c64dcd4fef59700962aa648351c339148f6c477b"
+    },
+    {
+      "name": "Adafruit-Feather-M0-Adalogger-PCB",
+      "source": "https://github.com/adafruit/Adafruit-Feather-M0-Adalogger-PCB/blob/0147a7204c11ae57fc42c5424d5c700bcca875b2/Adafruit%20Feather%20M0%20Adalogger.sch",
+      "sha256": "636dca48a4a5e4ad2ab30b6e26353d9c258b054cf2b92aaa5baa6466eee9b3c6",
+      "parts": 32,
+      "nets": 44,
+      "pending": [
+        "JP3",
+        "R3",
+        "R6",
+        "SW1"
+      ],
+      "eligible": [],
+      "selected": 0,
+      "targets": [
+        {
+          "ref": "U3",
+          "pin": "5",
+          "net": "N$4",
+          "expect": "充电",
+          "basic": true,
+          "technical": true,
+          "match": true,
+          "feature": "充电管理",
+          "beginner": "它控制从输入电源到电池的充电过程。只想去掉充电指示灯时，充电芯片和设定电流的电阻仍要保留。",
+          "engineer": "U3.4 (VDD) 接 VBUS，U3.3 (VBAT) 接 VBAT，U3.5 (PROG) 接 N$4，U3.1 (STAT) 接 N$3。PROG 支路用于设置充电电流，STAT 反映状态。只想去掉充电指示灯时，充电芯片和设定电流的电阻仍要保留。",
+          "evidence": [
+            "U3.4 (VDD) → VBUS ↔ C6.1 (1)、CHG.A (A)、D1.C (C)",
+            "U3.3 (VBAT) → VBAT ↔ C3.1 (1)、D1.A (A)、JP3.1 (1)",
+            "U3.5 (PROG) → N$4 ↔ R8.1 (1)",
+            "U3.1 (STAT) → N$3 ↔ R2.2 (2)",
+            "U3.2 (VSS) → GND ↔ C1.2 (2)、C14.2 (2)、C2.2 (2)"
+          ],
+          "signatureChanged": true,
+          "isolated": {
+            "feature": "U3 的装配用途",
+            "engineer": "U3 的 1 脚与R2 的 2 脚 直接相连。留空后，U3 不再接入 N$3。还需确认这个脚在 MCP73831/2 上负责输入、输出还是供电，才能判断R2 的哪项功能会受影响。"
+          }
+        },
+        {
+          "ref": "X4",
+          "pin": "2",
+          "net": "SD_CS",
+          "expect": "存储卡",
+          "basic": true,
+          "technical": true,
+          "match": true,
+          "feature": "存储卡接口",
+          "beginner": "这个卡座让板子读写存储卡。时钟线还连到其他零件，不能把整条线一起删掉。不装卡座就不能在这里插卡保存数据。",
+          "engineer": "X4.4 (SD_VDD) 接 +3V3，X4.5 (SCLK) 接 SCK，X4.3 (DATA_IN) 接 MOSI，X4.7 (DATA_OUT) 接 MISO，X4.2 (CS) 接 SD_CS。时钟线还接有 JP1.6 (6)、U$4.20 (PB11/I11/SERCOM4.3/I2SCL)。SPI 或 SD 模式要查固件。不装卡座就不能在这里插卡保存数据。",
+          "evidence": [
+            "X4.4 (SD_VDD) → +3V3 ↔ C5.1 (1)、C7.1 (1)、C8.1 (1)",
+            "X4.5 (SCLK) → SCK ↔ JP1.6 (6)、U$4.20 (PB11/I11/SERCOM4.3/I2SCL)",
+            "X4.3 (DATA_IN) → MOSI ↔ JP1.5 (5)、U$4.19 (PB10/I10/SERCOM4.2/I2SMC)",
+            "X4.7 (DATA_OUT) → MISO ↔ JP1.4 (4)、U$4.21 (PA12/I12/I2C/SERCOM2+4.0)",
+            "X4.6 (GND@3) → GND ↔ C1.2 (2)、C14.2 (2)、C2.2 (2)",
+            "X4.2 (CS) → SD_CS ↔ U$4.13 (PA08/I2C/AIN16/SERCOM0+2.0/I2SD1)"
+          ],
+          "signatureChanged": true,
+          "isolated": {
+            "feature": "存储卡片选路径待核对",
+            "engineer": "X4.2 (CS) 接 JW_ISOLATED_PIN，X4.5 (SCLK) 接 SCK，X4.3 (DATA_IN) 接 MOSI，X4.7 (DATA_OUT) 接 MISO。无法确认 SPI 片选回到同一主控。检查是否改用 SD 模式或经过其他器件。先别按通信正常来删减这一路。"
+          }
+        }
+      ],
+      "comparisons": {
+        "components": {
+          "titles": 0,
+          "cards": 0,
+          "judgments": 0,
+          "nets": 0,
+          "boardChanged": false,
+          "contextChanged": false,
+          "candidatesChanged": false
+        },
+        "pins": {
+          "titles": 0,
+          "cards": 0,
+          "judgments": 0,
+          "nets": 0,
+          "boardChanged": false,
+          "contextChanged": false,
+          "candidatesChanged": false
+        },
+        "nets": {
+          "titles": 0,
+          "cards": 0,
+          "judgments": 0,
+          "nets": 0,
+          "boardChanged": false,
+          "contextChanged": false,
+          "candidatesChanged": false
+        },
+        "endpoints": {
+          "titles": 0,
+          "cards": 0,
+          "judgments": 0,
+          "nets": 0,
+          "boardChanged": false,
+          "contextChanged": false,
+          "candidatesChanged": false
+        },
+        "shuffle-17": {
+          "titles": 0,
+          "cards": 0,
+          "judgments": 0,
+          "nets": 0,
+          "boardChanged": false,
+          "contextChanged": false,
+          "candidatesChanged": false
+        },
+        "shuffle-8675309": {
+          "titles": 0,
+          "cards": 0,
+          "judgments": 0,
+          "nets": 0,
+          "boardChanged": false,
+          "contextChanged": false,
+          "candidatesChanged": false
+        }
+      },
+      "changes": {},
+      "diffs": {
+        "titles": [],
+        "cards": [],
+        "judgments": [],
+        "nets": []
+      },
+      "originalDigest": "133a23ea9eb1bf92293e69d33b84cd6d80ce05565397700caa0ff7e3806cf881"
+    },
+    {
+      "name": "Adafruit-Feather-M0-RFM-LoRa-PCB",
+      "source": "https://github.com/adafruit/Adafruit-Feather-M0-RFM-LoRa-PCB/blob/1b3616c9daf1cd0643bb7f6a98f4e3c71fe16c83/Adafruit%20Feather%20M0%20RFMxx.sch",
+      "sha256": "272cc212b678202c6a3936fc94a33f8d8a9bb44c304c8d92e20c122b9b48e09f",
+      "parts": 34,
+      "nets": 48,
+      "pending": [
+        "JP3",
+        "R3",
+        "R6",
+        "SW1",
+        "U4"
+      ],
+      "eligible": [],
+      "selected": 0,
+      "targets": [
+        {
+          "ref": "U4",
+          "pin": "1P",
+          "net": "ANT",
+          "expect": "无线",
+          "basic": false,
+          "technical": false,
+          "match": false,
+          "feature": "U4 的装配用途",
+          "beginner": "U4 的 13P 脚与U$4 的 11 脚（PA06/EINT6/AIN6/SERCOM0.2） 直接相连。留空后，U4 不再接入 D8_CS。还需确认这个脚在 RFM69HCW 上负责输入、输出还是供电，才能判断U$4 的哪项功能会受影响。",
+          "engineer": "U4 的 13P 脚与U$4 的 11 脚（PA06/EINT6/AIN6/SERCOM0.2） 直接相连。留空后，U4 不再接入 D8_CS。还需确认这个脚在 RFM69HCW 上负责输入、输出还是供电，才能判断U$4 的哪项功能会受影响。",
+          "evidence": [
+            "U4 · 10P/MISO ↔ JP1 · 4 ↔ U$4 · 21/PA12/I12/I2C/SERCOM2+4.0（MISO）",
+            "U4 · 11P/MOSI ↔ JP1 · 5 ↔ U$4 · 19/PB10/I10/SERCOM4.2/I2SMC（MOSI）",
+            "U4 · 12P/SCK ↔ JP1 · 6 ↔ U$4 · 20/PB11/I11/SERCOM4.3/I2SCL（SCK）",
+            "U4 · 13P/NSS ↔ U$4 · 11/PA06/EINT6/AIN6/SERCOM0.2（D8_CS）",
+            "U4 · 14P/RESET ↔ U$4 · 13/PA08/I2C/AIN16/SERCOM0+2.0/I2SD1（D4_RST）",
+            "U4 · 15P/DIO5 ↔ JP5 · 1（DIO5）",
+            "U4 · 16P/GND@3 ↔ C1 · 2 ↔ C14 · 2（GND）",
+            "U4 · 2P/GND@1 ↔ C1 · 2 ↔ C14 · 2（GND）"
+          ],
+          "signatureChanged": true,
+          "isolated": {
+            "feature": "U4 的装配用途",
+            "engineer": "U4 的 13P 脚与U$4 的 11 脚（PA06/EINT6/AIN6/SERCOM0.2） 直接相连。留空后，U4 不再接入 D8_CS。还需确认这个脚在 RFM69HCW 上负责输入、输出还是供电，才能判断U$4 的哪项功能会受影响。"
+          }
+        },
+        {
+          "ref": "U2",
+          "pin": "5",
+          "net": "+3V3",
+          "expect": "稳压",
+          "basic": true,
+          "technical": true,
+          "match": true,
+          "feature": "带独立使能的稳压供电",
+          "beginner": "它把电源电压调到后面零件需要的范围。还有一个单独的控制脚，可以让它开始或停止供电。不装会失去这路稳压电源，直接跨接可能把较高的电压送到低压器件上。",
+          "engineer": "输入 VBUS，输出 +3V3，使能脚接 EN。需要确认使能电平，不能仅凭电源线名认定已开启。不装会失去这路稳压电源，直接跨接可能把较高的电压送到低压器件上。 接线为 VBUS ↔ U2.1 (IN)，GND ↔ U2.2 (GND)，EN ↔ U2.3 (EN)，+3V3 ↔ U2.5 (OUT)。",
+          "evidence": [
+            "VBUS ↔ U2.1 (IN)",
+            "GND ↔ U2.2 (GND)",
+            "EN ↔ U2.3 (EN) ↔ JP3.2 ↔ R1.2",
+            "+3V3 ↔ U2.5 (OUT) ↔ C5.1"
+          ],
+          "signatureChanged": true,
+          "isolated": {
+            "feature": "稳压输出只有一个端点",
+            "engineer": "U2.5 (OUT) 在 JW_ISOLATED_PIN 上只有这一个端点。还看不到这一路给哪个器件供电。先核对漏接、跨页连接和导出范围，不能据此判断可以不装。 接线为 VBUS ↔ U2.1 (IN)，GND ↔ U2.2 (GND)，EN ↔ U2.3 (EN)，JW_ISOLATED_PIN ↔ U2.5 (OUT)。"
+          }
+        }
+      ],
+      "comparisons": {
+        "components": {
+          "titles": 0,
+          "cards": 0,
+          "judgments": 0,
+          "nets": 0,
+          "boardChanged": false,
+          "contextChanged": false,
+          "candidatesChanged": false
+        },
+        "pins": {
+          "titles": 0,
+          "cards": 0,
+          "judgments": 0,
+          "nets": 0,
+          "boardChanged": false,
+          "contextChanged": false,
+          "candidatesChanged": false
+        },
+        "nets": {
+          "titles": 0,
+          "cards": 0,
+          "judgments": 0,
+          "nets": 0,
+          "boardChanged": false,
+          "contextChanged": false,
+          "candidatesChanged": false
+        },
+        "endpoints": {
+          "titles": 0,
+          "cards": 0,
+          "judgments": 0,
+          "nets": 0,
+          "boardChanged": false,
+          "contextChanged": false,
+          "candidatesChanged": false
+        },
+        "shuffle-17": {
+          "titles": 0,
+          "cards": 0,
+          "judgments": 0,
+          "nets": 0,
+          "boardChanged": false,
+          "contextChanged": false,
+          "candidatesChanged": false
+        },
+        "shuffle-8675309": {
+          "titles": 0,
+          "cards": 0,
+          "judgments": 0,
+          "nets": 0,
+          "boardChanged": false,
+          "contextChanged": false,
+          "candidatesChanged": false
+        }
+      },
+      "changes": {},
+      "diffs": {
+        "titles": [],
+        "cards": [],
+        "judgments": [],
+        "nets": []
+      },
+      "originalDigest": "24ff6b9d8177d9d3a562c038e4031b2567641cfe59381e4ba4afc4649b300fef"
+    },
+    {
+      "name": "Adafruit-METRO-328-PCB",
+      "source": "https://github.com/adafruit/Adafruit-METRO-328-PCB/blob/1d635d70533c446c925ec77240370cfee4fba7ad/Metro%20Mini%20328%20V2%20-%20STEMMA%20QT.sch",
+      "sha256": "76a054aa8fd03c079976590528368323e2a5d7f8b0d112c3d2663054424eb3fc",
+      "parts": 34,
+      "nets": 44,
+      "pending": [
+        "CONN1",
+        "R11",
+        "R3",
+        "R6",
+        "R8",
+        "Y2"
+      ],
+      "eligible": [
+        "ON"
+      ],
+      "selected": 0,
+      "targets": [
+        {
+          "ref": "U3",
+          "pin": "20",
+          "net": "TXD",
+          "expect": "串口",
+          "basic": true,
+          "technical": true,
+          "match": true,
+          "feature": "USB 转串口",
+          "beginner": "它让电脑通过 USB 和板上的芯片收发数据。少装会失去这条 USB 串口通道。若下载程序或看日志靠它，就要保留。",
+          "engineer": "U3.3 (D+) 接 D+，U3.4 (D-) 接 D-，U3.21 (TXD) 接 RXD，U3.20 (RXD) 接 TXD。U3 的 TX 发送到 RXD，RX 从 TXD 接收。少装会失去这条 USB 串口通道。若下载程序或看日志靠它，就要保留。",
+          "evidence": [
+            "U3.3 (D+) → D+ ↔ X3.A6 (D+)、X3.B6 (D+)",
+            "U3.4 (D-) → D- ↔ X3.A7 (D-)、X3.B7 (D-)",
+            "U3.21 (TXD) → RXD ↔ R11.2 (2)",
+            "U3.20 (RXD) → TXD ↔ IOL.7 (7)、U2.27 ((TXD)PD1)",
+            "U3.6 (VDD) → 3.3V ↔ C3.2 (2)、C8.1 (1)、POWER1.3 (3)",
+            "U3.2 (GND) → GND ↔ C1.2 (2)、C10.1 (1)、C12.2 (2)"
+          ],
+          "signatureChanged": true,
+          "isolated": {
+            "feature": "U3 的装配用途",
+            "engineer": "U3 的 13 脚与R2 的 2 脚（1） 直接相连。留空后，U3 不再接入 N$15。还需确认这个脚在 CP2104 上负责输入、输出还是供电，才能判断R2 的哪项功能会受影响。"
+          }
+        },
+        {
+          "ref": "U4",
+          "pin": "5",
+          "net": "3.3V",
+          "expect": "稳压",
+          "basic": false,
+          "technical": true,
+          "match": false,
+          "feature": "常使能稳压输出",
+          "beginner": "它把输入的电压调到板上另一组零件需要的电压。开关控制脚接在输入电源上，通电时通常就开始工作。不装会少掉这路供电。直接用导线代替可能把输入电压送到低压器件上。",
+          "engineer": "稳压器 U4 从 +5V 向 3.3V 供电，EN 与输入同网。网名只代表标称电压，实际输出还取决于压差和负载。不装会少掉这路供电。直接用导线代替可能把输入电压送到低压器件上。 接线为 +5V ↔ U4.1 (IN) ↔ U4.3 (EN)，GND ↔ U4.2 (GND)，3.3V ↔ U4.5 (OUT)。",
+          "evidence": [
+            "+5V ↔ U4.1 (IN) ↔ U4.3 (EN)",
+            "GND ↔ U4.2 (GND)",
+            "3.3V ↔ U4.5 (OUT) ↔ C3.2 ↔ C8.1"
+          ],
+          "signatureChanged": true,
+          "isolated": {
+            "feature": "稳压输出只有一个端点",
+            "engineer": "U4.5 (OUT) 在 JW_ISOLATED_PIN 上只有这一个端点。还看不到这一路给哪个器件供电。先核对漏接、跨页连接和导出范围，不能据此判断可以不装。 接线为 +5V ↔ U4.1 (IN) ↔ U4.3 (EN)，GND ↔ U4.2 (GND)，JW_ISOLATED_PIN ↔ U4.5 (OUT)。"
+          }
+        }
+      ],
+      "comparisons": {
+        "components": {
+          "titles": 0,
+          "cards": 0,
+          "judgments": 0,
+          "nets": 0,
+          "boardChanged": false,
+          "contextChanged": false,
+          "candidatesChanged": false
+        },
+        "pins": {
+          "titles": 0,
+          "cards": 0,
+          "judgments": 0,
+          "nets": 0,
+          "boardChanged": false,
+          "contextChanged": false,
+          "candidatesChanged": false
+        },
+        "nets": {
+          "titles": 0,
+          "cards": 0,
+          "judgments": 0,
+          "nets": 0,
+          "boardChanged": false,
+          "contextChanged": false,
+          "candidatesChanged": false
+        },
+        "endpoints": {
+          "titles": 0,
+          "cards": 0,
+          "judgments": 0,
+          "nets": 0,
+          "boardChanged": false,
+          "contextChanged": false,
+          "candidatesChanged": false
+        },
+        "shuffle-17": {
+          "titles": 0,
+          "cards": 0,
+          "judgments": 0,
+          "nets": 0,
+          "boardChanged": false,
+          "contextChanged": false,
+          "candidatesChanged": false
+        },
+        "shuffle-8675309": {
+          "titles": 0,
+          "cards": 0,
+          "judgments": 0,
+          "nets": 0,
+          "boardChanged": false,
+          "contextChanged": false,
+          "candidatesChanged": false
+        }
+      },
+      "changes": {},
+      "diffs": {
+        "titles": [],
+        "cards": [],
+        "judgments": [],
+        "nets": []
+      },
+      "originalDigest": "3f5a8d0253d22140503af15542fb9c8cfa92a37dbf279f94c57fe09f51629432"
+    },
+    {
+      "name": "SparkFun_Qwiic_Speaker_Amp",
+      "source": "https://github.com/sparkfun/SparkFun_Qwiic_Speaker_Amp/blob/0666c55c884f3d58f34ac0dac3905eb5b8ca0fcf/Hardware/SparkFun_Qwiic_Speaker_Amp.sch",
+      "sha256": "0ffd0821e0cfc32f6d5d5cf8c5583091f9469fc24c260cb47e5f1d328985beb4",
+      "parts": 38,
+      "nets": 28,
+      "pending": [
+        "J2",
+        "R1",
+        "R4",
+        "R6",
+        "U6"
+      ],
+      "eligible": [
+        "R2",
+        "R3",
+        "R5、D1"
+      ],
+      "selected": 0,
+      "targets": [
+        {
+          "ref": "U6",
+          "pin": "6",
+          "net": "N$1",
+          "expect": "功放",
+          "basic": false,
+          "technical": false,
+          "match": false,
+          "feature": "U6 的装配用途",
+          "beginner": "U6 的 1 脚与C5 的 2 脚 直接相连。留空后，U6 不再接入 N$21。还需确认这个脚在 TPA2016D2 上负责输入、输出还是供电，才能判断C5 的哪项功能会受影响。",
+          "engineer": "U6 的 1 脚与C5 的 2 脚 直接相连。留空后，U6 不再接入 N$21。还需确认这个脚在 TPA2016D2 上负责输入、输出还是供电，才能判断C5 的哪项功能会受影响。",
+          "evidence": [
+            "U6 · 1/INL+ ↔ C5 · 2（N$21）",
+            "U6 · 2/INL- ↔ C6 · 2（N$22）",
+            "U6 · 3/AGND ↔ C1 · 2 ↔ C10 · 2（GND）",
+            "U6 · 8/PGND ↔ C1 · 2 ↔ C10 · 2（GND）",
+            "U6 · PAD ↔ C1 · 2 ↔ C10 · 2（GND）",
+            "U6 · 4/PVDDL@1 ↔ C13 · 1 ↔ C14 · 1（VCC）",
+            "U6 · 5/PVDDL@2 ↔ C13 · 1 ↔ C14 · 1（VCC）",
+            "U6 · 11/PVDDR@1 ↔ C13 · 1 ↔ C14 · 1（VCC）"
+          ],
+          "signatureChanged": true,
+          "isolated": {
+            "feature": "U6 的装配用途",
+            "engineer": "U6 的 1 脚与C5 的 2 脚 直接相连。留空后，U6 不再接入 N$21。还需确认这个脚在 TPA2016D2 上负责输入、输出还是供电，才能判断C5 的哪项功能会受影响。"
+          }
+        },
+        {
+          "ref": "I2C",
+          "pin": "2",
+          "net": "3.3V",
+          "expect": "焊桥",
+          "basic": true,
+          "technical": true,
+          "match": true,
+          "feature": "I2C 的焊接配置",
+          "beginner": "这几个焊盘连到 N$17、3.3V、N$16。它们用来选择线路接法。板上可能已经有铜线连着，少上锡也可能仍接通。先看实际走线和装配说明。",
+          "engineer": "N$17　I2C.1 ↔ R3.2。3.3V　I2C.2 ↔ J1.2 ↔ JP1.1。N$16　I2C.3 ↔ R2.2。改变焊桥可能切换供电、信号或地址。网表不能单独证明当前焊桥状态。核对 PCB 上的默认铜桥、已焊端和配置表。",
+          "evidence": [
+            "N$17　I2C.1 ↔ R3.2",
+            "3.3V　I2C.2 ↔ J1.2 ↔ JP1.1",
+            "N$16　I2C.3 ↔ R2.2"
+          ],
+          "signatureChanged": true,
+          "isolated": {
+            "feature": "I2C 的焊接配置",
+            "engineer": "N$17　I2C.1 ↔ R3.2。JW_ISOLATED_PIN　I2C.2。N$16　I2C.3 ↔ R2.2。改变焊桥可能切换供电、信号或地址。网表不能单独证明当前焊桥状态。核对 PCB 上的默认铜桥、已焊端和配置表。"
+          }
+        }
+      ],
+      "comparisons": {
+        "components": {
+          "titles": 0,
+          "cards": 0,
+          "judgments": 0,
+          "nets": 0,
+          "boardChanged": false,
+          "contextChanged": false,
+          "candidatesChanged": false
+        },
+        "pins": {
+          "titles": 0,
+          "cards": 0,
+          "judgments": 0,
+          "nets": 0,
+          "boardChanged": false,
+          "contextChanged": false,
+          "candidatesChanged": false
+        },
+        "nets": {
+          "titles": 0,
+          "cards": 0,
+          "judgments": 0,
+          "nets": 0,
+          "boardChanged": false,
+          "contextChanged": false,
+          "candidatesChanged": false
+        },
+        "endpoints": {
+          "titles": 0,
+          "cards": 0,
+          "judgments": 0,
+          "nets": 0,
+          "boardChanged": false,
+          "contextChanged": false,
+          "candidatesChanged": false
+        },
+        "shuffle-17": {
+          "titles": 0,
+          "cards": 0,
+          "judgments": 0,
+          "nets": 0,
+          "boardChanged": false,
+          "contextChanged": false,
+          "candidatesChanged": false
+        },
+        "shuffle-8675309": {
+          "titles": 0,
+          "cards": 0,
+          "judgments": 0,
+          "nets": 0,
+          "boardChanged": false,
+          "contextChanged": false,
+          "candidatesChanged": false
+        }
+      },
+      "changes": {},
+      "diffs": {
+        "titles": [],
+        "cards": [],
+        "judgments": [],
+        "nets": []
+      },
+      "originalDigest": "04293ea8c2b1ca22ae39df50a2aca8898a8dd4ea3915d7a745e28ec93dc70a27"
+    }
+  ]
+}

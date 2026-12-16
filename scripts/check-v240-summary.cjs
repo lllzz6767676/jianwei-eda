@@ -52,6 +52,6 @@ const output=[
 ].join('\n')+'\n';
 const dest=root+'/coverage-v'+version+'.md';
 if(process.argv.includes('--save')){
-  assert.equal(version,'2.5.0');fs.writeFileSync(dest,output);
+  assert.equal(version,'2.10.0');fs.writeFileSync(dest,output);
 }else assert.equal(fs.readFileSync(dest,'utf8').replaceAll('\r\n','\n'),output);
 console.log(all.length+' 张图，'+sum(count)+' 个位置，'+sum(b=>pending(b).length)+' 项待补充，'+choices.length+' 组选择。');

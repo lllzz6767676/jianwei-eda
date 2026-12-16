@@ -1,0 +1,5483 @@
+[
+  {
+    "release": "2.8.0",
+    "prior": "2.7.0",
+    "protocol": "f80671a947401fed09335c4c8631e413039ba5d2c0c5b483d47b24feff4707bc",
+    "organizations": {
+      "adafruit": 36,
+      "sparkfun": 14
+    },
+    "usage": {
+      "completedBatches": 10,
+      "thinkingBatches": 10,
+      "answers": 100,
+      "recoveryBatches": 3,
+      "interrupted": 3,
+      "refused": 0,
+      "total": 246532,
+      "reasoning": 183586
+    },
+    "posthoc": {
+      "distinctNew": 27,
+      "offline": 22,
+      "assisted": 23
+    },
+    "summary": {
+      "total": 50,
+      "complete": true,
+      "offline": 45,
+      "assisted": 46,
+      "initial": 46,
+      "answered": [
+        50,
+        50
+      ],
+      "pairedPass": 46,
+      "originalPairs": 30,
+      "paired": 50,
+      "deepseek": 46,
+      "glm": 43,
+      "agree": 38,
+      "bothPass": 42,
+      "verified": 37,
+      "changed": 1,
+      "rescued": 1,
+      "lost": 0
+    },
+    "citations": {
+      "total": 200,
+      "unmatched": 2,
+      "affected": 2
+    },
+    "rejected": 288,
+    "distinct": 45,
+    "checks": [
+      {
+        "id": "T01",
+        "repo": "Adafruit-Triple-LED-Matrix-Bonnet-PCB",
+        "model": "74LCX245",
+        "fresh": false,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 6,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": false,
+            "role": false,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "disagree",
+        "source": "本机"
+      },
+      {
+        "id": "T02",
+        "repo": "Qwiic_Quad_Relay",
+        "model": "ATTINY84-ARDUINO",
+        "fresh": true,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 6,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "agree",
+        "source": "本机"
+      },
+      {
+        "id": "T03",
+        "repo": "Adafruit-I2C-QT-Rotary-Encoder-PCB",
+        "model": "ATSAMD09D14A",
+        "fresh": false,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 6,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "agree",
+        "source": "本机"
+      },
+      {
+        "id": "T04",
+        "repo": "SparkFun_Qwiic_LED_Stick",
+        "model": "ATTINY85",
+        "fresh": true,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 3,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": false,
+            "role": false,
+            "grounded": 0,
+            "retry": false,
+            "error": "脚号与本机网络不匹配",
+            "cited": 2,
+            "unmatched": 1
+          }
+        ],
+        "decision": "insufficient",
+        "source": "本机"
+      },
+      {
+        "id": "T05",
+        "repo": "Serial_Basic_Breakout-CH340C",
+        "model": "CH340C",
+        "fresh": true,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 3,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": false,
+            "role": false,
+            "grounded": 0,
+            "retry": false,
+            "error": "类别不明确或两段说明不一致",
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "insufficient",
+        "source": "本机"
+      },
+      {
+        "id": "T06",
+        "repo": "Adafruit-PCF8575-PCB",
+        "model": "PCF8575",
+        "fresh": true,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 6,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "agree",
+        "source": "本机"
+      },
+      {
+        "id": "T07",
+        "repo": "Adafruit-Analog-Accelerometers-PCBs",
+        "model": "ADXL33X",
+        "fresh": true,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 6,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "agree",
+        "source": "本机"
+      },
+      {
+        "id": "T08",
+        "repo": "Adafruit-RGB-Matrix-FeatherWing-PCB",
+        "model": "LP298X",
+        "fresh": true,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 6,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "disagree",
+        "source": "本机"
+      },
+      {
+        "id": "T09",
+        "repo": "MPU-9250_Breakout",
+        "model": "MPU-9250",
+        "fresh": true,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 6,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "agree",
+        "source": "本机"
+      },
+      {
+        "id": "T10",
+        "repo": "MS5803-14BA_Breakout",
+        "model": "MS5803-14BA",
+        "fresh": true,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 6,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "disagree",
+        "source": "本机"
+      },
+      {
+        "id": "T11",
+        "repo": "Adafruit-ATWINC1500-WiFi-Breakout-PCB",
+        "model": "74LCX245",
+        "fresh": false,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 3,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": false,
+            "role": false,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": false,
+            "role": false,
+            "grounded": 0,
+            "retry": false,
+            "error": "脚号与本机网络不匹配",
+            "cited": 2,
+            "unmatched": 1
+          }
+        ],
+        "decision": "insufficient",
+        "source": "本机"
+      },
+      {
+        "id": "T12",
+        "repo": "HX711-Load-Cell-Amplifier",
+        "model": "HX711",
+        "fresh": true,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 6,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "agree",
+        "source": "本机"
+      },
+      {
+        "id": "T13",
+        "repo": "Adafruit-MAX31856-PCB",
+        "model": "MAX31856",
+        "fresh": true,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 6,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "agree",
+        "source": "本机"
+      },
+      {
+        "id": "T14",
+        "repo": "TSL2561_Luminosity_Sensor_BOB",
+        "model": "TSL2561",
+        "fresh": true,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 6,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "agree",
+        "source": "本机"
+      },
+      {
+        "id": "T15",
+        "repo": "Adafruit-VCNL4200-Breakout-PCB",
+        "model": "VCNL4200",
+        "fresh": true,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 6,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "agree",
+        "source": "本机"
+      },
+      {
+        "id": "T16",
+        "repo": "Adafruit-Feather-ESP8266-HUZZAH-PCB",
+        "model": "CP2104",
+        "fresh": false,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 6,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "agree",
+        "source": "本机"
+      },
+      {
+        "id": "T17",
+        "repo": "Adafruit-1.3inch-128x64-Mono-OLED-PCB",
+        "model": "DISP_OLED_UG-2864HSWEG01",
+        "fresh": false,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 6,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "agree",
+        "source": "本机"
+      },
+      {
+        "id": "T18",
+        "repo": "Adafruit-IS31FL3731-CharliePlex-LED-Breakout-PCB",
+        "model": "IS31FL3731",
+        "fresh": false,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 6,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "agree",
+        "source": "本机"
+      },
+      {
+        "id": "T19",
+        "repo": "Adafruit-DS1841-PCB",
+        "model": "DS1841",
+        "fresh": true,
+        "offline": false,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 6,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "agree",
+        "source": "deepseek-ai/DeepSeek-V4-Pro"
+      },
+      {
+        "id": "T20",
+        "repo": "Adafruit-AirLift-FeatherWing-PCB",
+        "model": "74AHC1G125",
+        "fresh": true,
+        "offline": false,
+        "initial": false,
+        "assisted": false,
+        "paired": true,
+        "rejected": 6,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "agree",
+        "source": "本机"
+      },
+      {
+        "id": "T21",
+        "repo": "Adafruit-Bluefruit-Classic-PCBs",
+        "model": "BLUETOOTH_MODULE",
+        "fresh": true,
+        "offline": false,
+        "initial": false,
+        "assisted": false,
+        "paired": true,
+        "rejected": 6,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": false,
+            "role": false,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": false,
+            "role": false,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "agree",
+        "source": "本机"
+      },
+      {
+        "id": "T22",
+        "repo": "Adafruit-Sparkle-Motion-Stick-PCB",
+        "model": "CH343P",
+        "fresh": false,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 6,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "agree",
+        "source": "本机"
+      },
+      {
+        "id": "T23",
+        "repo": "Adafruit-TRRS-Trinkey-PCB",
+        "model": "ATSAMD21E",
+        "fresh": false,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 6,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "agree",
+        "source": "本机"
+      },
+      {
+        "id": "T24",
+        "repo": "Adafruit-RGB-Matrix-HAT-PCB",
+        "model": "74LCX245",
+        "fresh": false,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 6,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": false,
+            "role": false,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "disagree",
+        "source": "本机"
+      },
+      {
+        "id": "T25",
+        "repo": "LSM9DS0_Breakout",
+        "model": "LSM9DS0",
+        "fresh": true,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 6,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "agree",
+        "source": "本机"
+      },
+      {
+        "id": "T26",
+        "repo": "LSM6DS3_Breakout",
+        "model": "LSM6DS3",
+        "fresh": false,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 6,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "agree",
+        "source": "本机"
+      },
+      {
+        "id": "T27",
+        "repo": "Adafruit-Proto-Tripler-PiCowbell-PCB",
+        "model": "MCP73831/2",
+        "fresh": false,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 6,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "agree",
+        "source": "本机"
+      },
+      {
+        "id": "T28",
+        "repo": "Adafruit-NeoSlider-PCB",
+        "model": "ATTINY8X7",
+        "fresh": true,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 6,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "agree",
+        "source": "本机"
+      },
+      {
+        "id": "T29",
+        "repo": "Adafruit-Rotary-Trinkey-PCB",
+        "model": "ATSAMD21E",
+        "fresh": false,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 6,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "agree",
+        "source": "本机"
+      },
+      {
+        "id": "T30",
+        "repo": "SparkFun_Qwiic_RFID_ID-XXLA",
+        "model": "ATTINY84-ARDUINO",
+        "fresh": false,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 6,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "agree",
+        "source": "本机"
+      },
+      {
+        "id": "T31",
+        "repo": "Adafruit-Airlift-Bitsy-Add-On-PCB",
+        "model": "NINA-W10X",
+        "fresh": true,
+        "offline": false,
+        "initial": false,
+        "assisted": false,
+        "paired": true,
+        "rejected": 6,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": true,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "conflict",
+        "source": "本机"
+      },
+      {
+        "id": "T32",
+        "repo": "Adafruit-2.4-TFT-FeatherWing-PCB",
+        "model": "DISP_LCD_240X320_50PIN",
+        "fresh": false,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 6,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": true,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "agree",
+        "source": "本机"
+      },
+      {
+        "id": "T33",
+        "repo": "Adafruit-Flora-Ultimate-GPS",
+        "model": "GPS_FGPMMOPA6H",
+        "fresh": false,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 6,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": true,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "agree",
+        "source": "本机"
+      },
+      {
+        "id": "T34",
+        "repo": "32U4_Breakout_Board",
+        "model": "ATMEGA32U4",
+        "fresh": false,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 6,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": true,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "agree",
+        "source": "本机"
+      },
+      {
+        "id": "T35",
+        "repo": "Adafruit-TFT-Gizmo-PCB",
+        "model": "AUDIOAMP_PAM8302A",
+        "fresh": false,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 6,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": true,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "agree",
+        "source": "本机"
+      },
+      {
+        "id": "T36",
+        "repo": "Adafruit-Airlift-Shield-PCB",
+        "model": "74HC4050D",
+        "fresh": false,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 6,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": true,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "agree",
+        "source": "本机"
+      },
+      {
+        "id": "T37",
+        "repo": "DC-DC_Converter_Breakout",
+        "model": "DC-DC_CONVERTER",
+        "fresh": true,
+        "offline": false,
+        "initial": false,
+        "assisted": false,
+        "paired": true,
+        "rejected": 6,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": true,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "disagree",
+        "source": "本机"
+      },
+      {
+        "id": "T38",
+        "repo": "Adafruit-MAX31850-thermocouple-breakout-board",
+        "model": "MAX3185X",
+        "fresh": true,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 6,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": true,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "agree",
+        "source": "本机"
+      },
+      {
+        "id": "T39",
+        "repo": "MPR121_Capacitive_Touch_Breakout",
+        "model": "MPR121",
+        "fresh": true,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 6,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": true,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "agree",
+        "source": "本机"
+      },
+      {
+        "id": "T40",
+        "repo": "Adafruit-1.28-240x240-Round-Display-PCB",
+        "model": "74HC4050D",
+        "fresh": false,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 6,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": true,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "agree",
+        "source": "本机"
+      },
+      {
+        "id": "T41",
+        "repo": "Adafruit-Si1145-Light-Sensor-PCB",
+        "model": "SI114X",
+        "fresh": false,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 6,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": true,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": true,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "disagree",
+        "source": "本机"
+      },
+      {
+        "id": "T42",
+        "repo": "CP2102_Breakout",
+        "model": "CP210X_USB_UART",
+        "fresh": true,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 6,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": true,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": true,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "agree",
+        "source": "本机"
+      },
+      {
+        "id": "T43",
+        "repo": "Adafruit-MCP9808-Breakout-PCB",
+        "model": "MCP9808",
+        "fresh": true,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 6,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": true,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": true,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "agree",
+        "source": "本机"
+      },
+      {
+        "id": "T44",
+        "repo": "Adafruit-TPS61040-PCB",
+        "model": "VREG_FAN5331",
+        "fresh": true,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 3,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": true,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": false,
+            "role": false,
+            "grounded": 0,
+            "retry": true,
+            "error": "存在否定或不确定判断",
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "insufficient",
+        "source": "本机"
+      },
+      {
+        "id": "T45",
+        "repo": "Adafruit-LED-Backpacks",
+        "model": "HT16K33_SOP28",
+        "fresh": true,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 6,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": false,
+            "role": false,
+            "grounded": 2,
+            "retry": true,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": false,
+            "role": false,
+            "grounded": 2,
+            "retry": true,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "conflict",
+        "source": "本机"
+      },
+      {
+        "id": "T46",
+        "repo": "Adafruit-16x2-LCD-Pi-Plate",
+        "model": "MCP23017",
+        "fresh": false,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 6,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": true,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": true,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "agree",
+        "source": "本机"
+      },
+      {
+        "id": "T47",
+        "repo": "Adafruit-Si5351A-Clock-Generator-with-STEMMA-QT-PCB",
+        "model": "SI5351A",
+        "fresh": false,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 6,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": true,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": true,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "agree",
+        "source": "本机"
+      },
+      {
+        "id": "T48",
+        "repo": "Adafruit-MatrixPortal-M4-PCB",
+        "model": "ATSAMD51J",
+        "fresh": false,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 6,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": true,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": true,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "agree",
+        "source": "本机"
+      },
+      {
+        "id": "T49",
+        "repo": "Adafruit-BH1750-PCB",
+        "model": "BH1750",
+        "fresh": true,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 6,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": true,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": true,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "agree",
+        "source": "本机"
+      },
+      {
+        "id": "T50",
+        "repo": "Adafruit-CAN-Pal-PCB",
+        "model": "CAN_TRANSCIEVER",
+        "fresh": true,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 6,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": true,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": true,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "agree",
+        "source": "本机"
+      }
+    ]
+  },
+  {
+    "release": "2.8.1",
+    "prior": "2.8.0",
+    "protocol": "f19bd6625a534b98e16581705c14c4f1d4c220f2e0f814da4b3c02d29b52592b",
+    "organizations": {
+      "adafruit": 40,
+      "sparkfun": 10
+    },
+    "usage": {
+      "completedBatches": 5,
+      "thinkingBatches": 5,
+      "answers": 50,
+      "recoveryBatches": 5,
+      "interrupted": 7,
+      "refused": 8,
+      "total": 113770,
+      "reasoning": 79799
+    },
+    "posthoc": {
+      "distinctNew": 28,
+      "offline": 18,
+      "assisted": null
+    },
+    "summary": {
+      "total": 50,
+      "complete": false,
+      "offline": 40,
+      "assisted": null,
+      "initial": null,
+      "answered": [
+        30,
+        20
+      ],
+      "pairedPass": 19,
+      "originalPairs": 0,
+      "paired": 20,
+      "deepseek": 27,
+      "glm": 17,
+      "agree": 18,
+      "bothPass": 17,
+      "verified": 17,
+      "changed": 1,
+      "rescued": 0,
+      "lost": 0
+    },
+    "citations": {
+      "total": 100,
+      "unmatched": 0,
+      "affected": 0
+    },
+    "rejected": 144,
+    "distinct": 47,
+    "checks": [
+      {
+        "id": "T01",
+        "repo": "Adafruit-FunHouse-PCB",
+        "model": "ESP32-S2-MODULE",
+        "fresh": true,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 6,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": true,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": true,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "agree",
+        "source": "本机"
+      },
+      {
+        "id": "T02",
+        "repo": "RFM69HCW_Breakout",
+        "model": "RFM69H",
+        "fresh": true,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 6,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": true,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": true,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "agree",
+        "source": "本机"
+      },
+      {
+        "id": "T03",
+        "repo": "Adafruit-ItsyBitsy-ESP32-PCB",
+        "model": "CP2102N-24",
+        "fresh": false,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 6,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": true,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": true,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "agree",
+        "source": "本机"
+      },
+      {
+        "id": "T04",
+        "repo": "TSL2561-breakout-board-PCB",
+        "model": "LIGHT_TSL2561",
+        "fresh": true,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 3,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": true,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": false,
+            "role": false,
+            "grounded": 0,
+            "retry": true,
+            "error": "存在否定或不确定判断",
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "insufficient",
+        "source": "本机"
+      },
+      {
+        "id": "T05",
+        "repo": "Adafruit_CC3000_Shield_PCB",
+        "model": "ARDUINO_R3_ICSP",
+        "fresh": false,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 3,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": true,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": false,
+            "role": false,
+            "grounded": 0,
+            "retry": true,
+            "error": "存在否定或不确定判断",
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "insufficient",
+        "source": "本机"
+      },
+      {
+        "id": "T06",
+        "repo": "Adafruit-PiRTC-DS3231-PCB",
+        "model": "DS3231",
+        "fresh": false,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 6,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": true,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": true,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "agree",
+        "source": "本机"
+      },
+      {
+        "id": "T07",
+        "repo": "Adafruit-LSM9DS0-PCB",
+        "model": "LSM9DS0",
+        "fresh": false,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 6,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": true,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": true,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "agree",
+        "source": "本机"
+      },
+      {
+        "id": "T08",
+        "repo": "Adafruit-LIS2MDL-PCB",
+        "model": "LIS2MDL",
+        "fresh": true,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 6,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": true,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": true,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "agree",
+        "source": "本机"
+      },
+      {
+        "id": "T09",
+        "repo": "Adafruit-ESP32-S2-TFT-Feather-PCB",
+        "model": "ESP32-S2-MODULE",
+        "fresh": false,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 6,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": true,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": true,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "agree",
+        "source": "本机"
+      },
+      {
+        "id": "T10",
+        "repo": "Adafruit-MCP9601-PCB",
+        "model": "MCP9601",
+        "fresh": true,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 6,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": true,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": true,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "agree",
+        "source": "本机"
+      },
+      {
+        "id": "T11",
+        "repo": "Adafruit-7x15-CharliePlex-LED-FeatherWing",
+        "model": "IS31FL3731",
+        "fresh": false,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 6,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": true,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": true,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "agree",
+        "source": "本机"
+      },
+      {
+        "id": "T12",
+        "repo": "Adafruit-1.12in-128x128-OLED-PCB",
+        "model": "FAN5331",
+        "fresh": false,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 6,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": true,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": true,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "agree",
+        "source": "本机"
+      },
+      {
+        "id": "T13",
+        "repo": "Adafruit-ItsyBitsy-RP2040-PCB",
+        "model": "RP2040",
+        "fresh": false,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 6,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": true,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": true,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "agree",
+        "source": "本机"
+      },
+      {
+        "id": "T14",
+        "repo": "Adafruit-PAM8302-Mono-Amplifier-PCB",
+        "model": "AUDIOAMP_PAM8302A",
+        "fresh": false,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 6,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": true,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": true,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "agree",
+        "source": "本机"
+      },
+      {
+        "id": "T15",
+        "repo": "Adafruit-Grayscale-1.5-inch-128x128-OLED-PCB",
+        "model": "FAN5331",
+        "fresh": false,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 6,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": true,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": true,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "agree",
+        "source": "本机"
+      },
+      {
+        "id": "T16",
+        "repo": "Adafruit-LSM6DSOX-PCB",
+        "model": "LSM6DS3",
+        "fresh": false,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 6,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": true,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": true,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "agree",
+        "source": "本机"
+      },
+      {
+        "id": "T17",
+        "repo": "Adafruit-RA8875-Breakout-Board-PCB",
+        "model": "RA8875",
+        "fresh": true,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 6,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": true,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": true,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "agree",
+        "source": "本机"
+      },
+      {
+        "id": "T18",
+        "repo": "Adafruit-MPL115A2-Breakout-PCB",
+        "model": "MPL115A2",
+        "fresh": true,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 6,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": true,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": true,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "agree",
+        "source": "本机"
+      },
+      {
+        "id": "T19",
+        "repo": "Adafruit-GPS-Logger-Shield-PCB",
+        "model": "PINHD-1X10",
+        "fresh": true,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 6,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": true,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": true,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "agree",
+        "source": "本机"
+      },
+      {
+        "id": "T20",
+        "repo": "Adafruit-Particle-Spark-Neopixel-Ring-PCB",
+        "model": "SPARK_CORE",
+        "fresh": true,
+        "offline": false,
+        "initial": false,
+        "assisted": false,
+        "paired": true,
+        "rejected": 6,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": false,
+            "role": false,
+            "grounded": 2,
+            "retry": true,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": false,
+            "role": false,
+            "grounded": 2,
+            "retry": true,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "agree",
+        "source": "deepseek-ai/DeepSeek-V4-Pro"
+      },
+      {
+        "id": "T21",
+        "repo": "Adafruit-LTC4311-PCB",
+        "model": "LTC4311",
+        "fresh": true,
+        "offline": false,
+        "initial": false,
+        "assisted": null,
+        "paired": false,
+        "rejected": 3,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": false,
+            "role": false,
+            "grounded": 2,
+            "retry": true,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": false,
+            "pass": null,
+            "role": false,
+            "grounded": 0,
+            "retry": false,
+            "error": "缺答、重复题号或输出被截断",
+            "cited": 0,
+            "unmatched": 0
+          }
+        ],
+        "decision": "insufficient",
+        "source": "本机"
+      },
+      {
+        "id": "T22",
+        "repo": "Adafruit-BNO055-Breakout-PCB",
+        "model": "BNO055",
+        "fresh": true,
+        "offline": true,
+        "initial": true,
+        "assisted": null,
+        "paired": false,
+        "rejected": 3,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": true,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": false,
+            "pass": null,
+            "role": false,
+            "grounded": 0,
+            "retry": false,
+            "error": "缺答、重复题号或输出被截断",
+            "cited": 0,
+            "unmatched": 0
+          }
+        ],
+        "decision": "insufficient",
+        "source": "本机"
+      },
+      {
+        "id": "T23",
+        "repo": "Adafruit-INA169-Breakout-PCB",
+        "model": "INA169",
+        "fresh": false,
+        "offline": true,
+        "initial": true,
+        "assisted": null,
+        "paired": false,
+        "rejected": 3,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": true,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": false,
+            "pass": null,
+            "role": false,
+            "grounded": 0,
+            "retry": false,
+            "error": "缺答、重复题号或输出被截断",
+            "cited": 0,
+            "unmatched": 0
+          }
+        ],
+        "decision": "insufficient",
+        "source": "本机"
+      },
+      {
+        "id": "T24",
+        "repo": "Adafruit-Bluefruit-LE-Micro-PCB",
+        "model": "ATMEGA32U4",
+        "fresh": false,
+        "offline": true,
+        "initial": true,
+        "assisted": null,
+        "paired": false,
+        "rejected": 3,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": true,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": false,
+            "pass": null,
+            "role": false,
+            "grounded": 0,
+            "retry": false,
+            "error": "缺答、重复题号或输出被截断",
+            "cited": 0,
+            "unmatched": 0
+          }
+        ],
+        "decision": "insufficient",
+        "source": "本机"
+      },
+      {
+        "id": "T25",
+        "repo": "Adafruit-PCF8591-PCB",
+        "model": "PCF8591",
+        "fresh": true,
+        "offline": false,
+        "initial": false,
+        "assisted": null,
+        "paired": false,
+        "rejected": 3,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": true,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": false,
+            "pass": null,
+            "role": false,
+            "grounded": 0,
+            "retry": false,
+            "error": "缺答、重复题号或输出被截断",
+            "cited": 0,
+            "unmatched": 0
+          }
+        ],
+        "decision": "insufficient",
+        "source": "本机"
+      },
+      {
+        "id": "T26",
+        "repo": "Adafruit_USB_Boarduino_PCB",
+        "model": "ATMEGA168*P",
+        "fresh": false,
+        "offline": true,
+        "initial": true,
+        "assisted": null,
+        "paired": false,
+        "rejected": 3,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": true,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": false,
+            "pass": null,
+            "role": false,
+            "grounded": 0,
+            "retry": false,
+            "error": "缺答、重复题号或输出被截断",
+            "cited": 0,
+            "unmatched": 0
+          }
+        ],
+        "decision": "insufficient",
+        "source": "本机"
+      },
+      {
+        "id": "T27",
+        "repo": "Adafruit-BMP085-PCB",
+        "model": "BMP085",
+        "fresh": true,
+        "offline": true,
+        "initial": true,
+        "assisted": null,
+        "paired": false,
+        "rejected": 3,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": true,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": false,
+            "pass": null,
+            "role": false,
+            "grounded": 0,
+            "retry": false,
+            "error": "缺答、重复题号或输出被截断",
+            "cited": 0,
+            "unmatched": 0
+          }
+        ],
+        "decision": "insufficient",
+        "source": "本机"
+      },
+      {
+        "id": "T28",
+        "repo": "MAX3232_Breakout",
+        "model": "MAX232",
+        "fresh": true,
+        "offline": true,
+        "initial": true,
+        "assisted": null,
+        "paired": false,
+        "rejected": 3,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": true,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": false,
+            "pass": null,
+            "role": false,
+            "grounded": 0,
+            "retry": false,
+            "error": "缺答、重复题号或输出被截断",
+            "cited": 0,
+            "unmatched": 0
+          }
+        ],
+        "decision": "insufficient",
+        "source": "本机"
+      },
+      {
+        "id": "T29",
+        "repo": "MIDI_Breakout",
+        "model": "ARDUINO_VIAS_ONLY",
+        "fresh": true,
+        "offline": false,
+        "initial": false,
+        "assisted": null,
+        "paired": false,
+        "rejected": 3,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": false,
+            "role": false,
+            "grounded": 2,
+            "retry": true,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": false,
+            "pass": null,
+            "role": false,
+            "grounded": 0,
+            "retry": false,
+            "error": "缺答、重复题号或输出被截断",
+            "cited": 0,
+            "unmatched": 0
+          }
+        ],
+        "decision": "insufficient",
+        "source": "本机"
+      },
+      {
+        "id": "T30",
+        "repo": "Adafruit-FONA-808-Breakout-PCB",
+        "model": "GSM_SIM808_LITERAL",
+        "fresh": true,
+        "offline": true,
+        "initial": true,
+        "assisted": null,
+        "paired": false,
+        "rejected": 3,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": true,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": false,
+            "pass": null,
+            "role": false,
+            "grounded": 0,
+            "retry": false,
+            "error": "缺答、重复题号或输出被截断",
+            "cited": 0,
+            "unmatched": 0
+          }
+        ],
+        "decision": "insufficient",
+        "source": "本机"
+      },
+      {
+        "id": "T31",
+        "repo": "Adafruit-Trinket-PCB",
+        "model": "ATTINY85",
+        "fresh": false,
+        "offline": true,
+        "initial": true,
+        "assisted": null,
+        "paired": false,
+        "rejected": 0,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": false,
+            "pass": null,
+            "role": false,
+            "grounded": 0,
+            "retry": false,
+            "error": "缺答、重复题号或输出被截断",
+            "cited": 0,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": false,
+            "pass": null,
+            "role": false,
+            "grounded": 0,
+            "retry": false,
+            "error": "缺答、重复题号或输出被截断",
+            "cited": 0,
+            "unmatched": 0
+          }
+        ],
+        "decision": "insufficient",
+        "source": "本机"
+      },
+      {
+        "id": "T32",
+        "repo": "Si4707_Breakout",
+        "model": "SI4707",
+        "fresh": true,
+        "offline": false,
+        "initial": false,
+        "assisted": null,
+        "paired": false,
+        "rejected": 0,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": false,
+            "pass": null,
+            "role": false,
+            "grounded": 0,
+            "retry": false,
+            "error": "缺答、重复题号或输出被截断",
+            "cited": 0,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": false,
+            "pass": null,
+            "role": false,
+            "grounded": 0,
+            "retry": false,
+            "error": "缺答、重复题号或输出被截断",
+            "cited": 0,
+            "unmatched": 0
+          }
+        ],
+        "decision": "insufficient",
+        "source": "本机"
+      },
+      {
+        "id": "T33",
+        "repo": "Adafruit_Trellis",
+        "model": "HT16K33_SOP28",
+        "fresh": false,
+        "offline": true,
+        "initial": true,
+        "assisted": null,
+        "paired": false,
+        "rejected": 0,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": false,
+            "pass": null,
+            "role": false,
+            "grounded": 0,
+            "retry": false,
+            "error": "缺答、重复题号或输出被截断",
+            "cited": 0,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": false,
+            "pass": null,
+            "role": false,
+            "grounded": 0,
+            "retry": false,
+            "error": "缺答、重复题号或输出被截断",
+            "cited": 0,
+            "unmatched": 0
+          }
+        ],
+        "decision": "insufficient",
+        "source": "本机"
+      },
+      {
+        "id": "T34",
+        "repo": "Adafruit-Qualia-S3-RGB666-PCB",
+        "model": "ESP32-S3-WROOM",
+        "fresh": false,
+        "offline": true,
+        "initial": true,
+        "assisted": null,
+        "paired": false,
+        "rejected": 0,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": false,
+            "pass": null,
+            "role": false,
+            "grounded": 0,
+            "retry": false,
+            "error": "缺答、重复题号或输出被截断",
+            "cited": 0,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": false,
+            "pass": null,
+            "role": false,
+            "grounded": 0,
+            "retry": false,
+            "error": "缺答、重复题号或输出被截断",
+            "cited": 0,
+            "unmatched": 0
+          }
+        ],
+        "decision": "insufficient",
+        "source": "本机"
+      },
+      {
+        "id": "T35",
+        "repo": "Adafruit-Feather-32u4-FONA-PCB",
+        "model": "ATMEGA32U4",
+        "fresh": false,
+        "offline": true,
+        "initial": true,
+        "assisted": null,
+        "paired": false,
+        "rejected": 0,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": false,
+            "pass": null,
+            "role": false,
+            "grounded": 0,
+            "retry": false,
+            "error": "缺答、重复题号或输出被截断",
+            "cited": 0,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": false,
+            "pass": null,
+            "role": false,
+            "grounded": 0,
+            "retry": false,
+            "error": "缺答、重复题号或输出被截断",
+            "cited": 0,
+            "unmatched": 0
+          }
+        ],
+        "decision": "insufficient",
+        "source": "本机"
+      },
+      {
+        "id": "T36",
+        "repo": "RS-485_Breakout",
+        "model": "RS485",
+        "fresh": true,
+        "offline": false,
+        "initial": false,
+        "assisted": null,
+        "paired": false,
+        "rejected": 0,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": false,
+            "pass": null,
+            "role": false,
+            "grounded": 0,
+            "retry": false,
+            "error": "缺答、重复题号或输出被截断",
+            "cited": 0,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": false,
+            "pass": null,
+            "role": false,
+            "grounded": 0,
+            "retry": false,
+            "error": "缺答、重复题号或输出被截断",
+            "cited": 0,
+            "unmatched": 0
+          }
+        ],
+        "decision": "insufficient",
+        "source": "本机"
+      },
+      {
+        "id": "T37",
+        "repo": "Adafruit-MSA301-PCB",
+        "model": "MSA301",
+        "fresh": true,
+        "offline": true,
+        "initial": true,
+        "assisted": null,
+        "paired": false,
+        "rejected": 0,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": false,
+            "pass": null,
+            "role": false,
+            "grounded": 0,
+            "retry": false,
+            "error": "缺答、重复题号或输出被截断",
+            "cited": 0,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": false,
+            "pass": null,
+            "role": false,
+            "grounded": 0,
+            "retry": false,
+            "error": "缺答、重复题号或输出被截断",
+            "cited": 0,
+            "unmatched": 0
+          }
+        ],
+        "decision": "insufficient",
+        "source": "本机"
+      },
+      {
+        "id": "T38",
+        "repo": "On_Screen_Display_Breakout-MAX7456",
+        "model": "MAX7456",
+        "fresh": true,
+        "offline": false,
+        "initial": false,
+        "assisted": null,
+        "paired": false,
+        "rejected": 0,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": false,
+            "pass": null,
+            "role": false,
+            "grounded": 0,
+            "retry": false,
+            "error": "缺答、重复题号或输出被截断",
+            "cited": 0,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": false,
+            "pass": null,
+            "role": false,
+            "grounded": 0,
+            "retry": false,
+            "error": "缺答、重复题号或输出被截断",
+            "cited": 0,
+            "unmatched": 0
+          }
+        ],
+        "decision": "insufficient",
+        "source": "本机"
+      },
+      {
+        "id": "T39",
+        "repo": "Adafruit-Fruit-Jam-PCB",
+        "model": "TLV320DAC3100",
+        "fresh": true,
+        "offline": false,
+        "initial": false,
+        "assisted": null,
+        "paired": false,
+        "rejected": 0,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": false,
+            "pass": null,
+            "role": false,
+            "grounded": 0,
+            "retry": false,
+            "error": "缺答、重复题号或输出被截断",
+            "cited": 0,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": false,
+            "pass": null,
+            "role": false,
+            "grounded": 0,
+            "retry": false,
+            "error": "缺答、重复题号或输出被截断",
+            "cited": 0,
+            "unmatched": 0
+          }
+        ],
+        "decision": "insufficient",
+        "source": "本机"
+      },
+      {
+        "id": "T40",
+        "repo": "Adafruit-ATtiny8x7-Breakout-PCB",
+        "model": "ATTINY8X7",
+        "fresh": false,
+        "offline": true,
+        "initial": true,
+        "assisted": null,
+        "paired": false,
+        "rejected": 0,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": false,
+            "pass": null,
+            "role": false,
+            "grounded": 0,
+            "retry": false,
+            "error": "缺答、重复题号或输出被截断",
+            "cited": 0,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": false,
+            "pass": null,
+            "role": false,
+            "grounded": 0,
+            "retry": false,
+            "error": "缺答、重复题号或输出被截断",
+            "cited": 0,
+            "unmatched": 0
+          }
+        ],
+        "decision": "insufficient",
+        "source": "本机"
+      },
+      {
+        "id": "T41",
+        "repo": "Adafruit-Metro-M7-with-microSD-PCB",
+        "model": "IMX_RT1010",
+        "fresh": true,
+        "offline": false,
+        "initial": false,
+        "assisted": null,
+        "paired": false,
+        "rejected": 0,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": false,
+            "pass": null,
+            "role": false,
+            "grounded": 0,
+            "retry": false,
+            "error": "缺答、重复题号或输出被截断",
+            "cited": 0,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": false,
+            "pass": null,
+            "role": false,
+            "grounded": 0,
+            "retry": false,
+            "error": "缺答、重复题号或输出被截断",
+            "cited": 0,
+            "unmatched": 0
+          }
+        ],
+        "decision": "insufficient",
+        "source": "本机"
+      },
+      {
+        "id": "T42",
+        "repo": "Adafruit-Bluefruit-LE-nRF8001-PCB",
+        "model": "NRF8001",
+        "fresh": true,
+        "offline": true,
+        "initial": true,
+        "assisted": null,
+        "paired": false,
+        "rejected": 0,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": false,
+            "pass": null,
+            "role": false,
+            "grounded": 0,
+            "retry": false,
+            "error": "缺答、重复题号或输出被截断",
+            "cited": 0,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": false,
+            "pass": null,
+            "role": false,
+            "grounded": 0,
+            "retry": false,
+            "error": "缺答、重复题号或输出被截断",
+            "cited": 0,
+            "unmatched": 0
+          }
+        ],
+        "decision": "insufficient",
+        "source": "本机"
+      },
+      {
+        "id": "T43",
+        "repo": "Adafruit-MCP3421-18-Bit-ADC-PCB",
+        "model": "MCP3421",
+        "fresh": true,
+        "offline": true,
+        "initial": true,
+        "assisted": null,
+        "paired": false,
+        "rejected": 0,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": false,
+            "pass": null,
+            "role": false,
+            "grounded": 0,
+            "retry": false,
+            "error": "缺答、重复题号或输出被截断",
+            "cited": 0,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": false,
+            "pass": null,
+            "role": false,
+            "grounded": 0,
+            "retry": false,
+            "error": "缺答、重复题号或输出被截断",
+            "cited": 0,
+            "unmatched": 0
+          }
+        ],
+        "decision": "insufficient",
+        "source": "本机"
+      },
+      {
+        "id": "T44",
+        "repo": "APDS-9960_RGB_and_Gesture_Sensor",
+        "model": "APDS-9960",
+        "fresh": false,
+        "offline": true,
+        "initial": true,
+        "assisted": null,
+        "paired": false,
+        "rejected": 0,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": false,
+            "pass": null,
+            "role": false,
+            "grounded": 0,
+            "retry": false,
+            "error": "缺答、重复题号或输出被截断",
+            "cited": 0,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": false,
+            "pass": null,
+            "role": false,
+            "grounded": 0,
+            "retry": false,
+            "error": "缺答、重复题号或输出被截断",
+            "cited": 0,
+            "unmatched": 0
+          }
+        ],
+        "decision": "insufficient",
+        "source": "本机"
+      },
+      {
+        "id": "T45",
+        "repo": "Adafruit-Color-Newxie-TFT-Display-PCB",
+        "model": "74HC4050D",
+        "fresh": false,
+        "offline": true,
+        "initial": true,
+        "assisted": null,
+        "paired": false,
+        "rejected": 0,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": false,
+            "pass": null,
+            "role": false,
+            "grounded": 0,
+            "retry": false,
+            "error": "缺答、重复题号或输出被截断",
+            "cited": 0,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": false,
+            "pass": null,
+            "role": false,
+            "grounded": 0,
+            "retry": false,
+            "error": "缺答、重复题号或输出被截断",
+            "cited": 0,
+            "unmatched": 0
+          }
+        ],
+        "decision": "insufficient",
+        "source": "本机"
+      },
+      {
+        "id": "T46",
+        "repo": "Adafruit-Slider-Trinkey-PCB",
+        "model": "ATSAMD21E",
+        "fresh": false,
+        "offline": true,
+        "initial": true,
+        "assisted": null,
+        "paired": false,
+        "rejected": 0,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": false,
+            "pass": null,
+            "role": false,
+            "grounded": 0,
+            "retry": false,
+            "error": "缺答、重复题号或输出被截断",
+            "cited": 0,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": false,
+            "pass": null,
+            "role": false,
+            "grounded": 0,
+            "retry": false,
+            "error": "缺答、重复题号或输出被截断",
+            "cited": 0,
+            "unmatched": 0
+          }
+        ],
+        "decision": "insufficient",
+        "source": "本机"
+      },
+      {
+        "id": "T47",
+        "repo": "Transceiver_Breakout-nRF24L01",
+        "model": "NRF24L01",
+        "fresh": true,
+        "offline": true,
+        "initial": true,
+        "assisted": null,
+        "paired": false,
+        "rejected": 0,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": false,
+            "pass": null,
+            "role": false,
+            "grounded": 0,
+            "retry": false,
+            "error": "缺答、重复题号或输出被截断",
+            "cited": 0,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": false,
+            "pass": null,
+            "role": false,
+            "grounded": 0,
+            "retry": false,
+            "error": "缺答、重复题号或输出被截断",
+            "cited": 0,
+            "unmatched": 0
+          }
+        ],
+        "decision": "insufficient",
+        "source": "本机"
+      },
+      {
+        "id": "T48",
+        "repo": "Adafruit-Pixel-Shifter-PCB",
+        "model": "74LVC2G34",
+        "fresh": true,
+        "offline": false,
+        "initial": false,
+        "assisted": null,
+        "paired": false,
+        "rejected": 0,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": false,
+            "pass": null,
+            "role": false,
+            "grounded": 0,
+            "retry": false,
+            "error": "缺答、重复题号或输出被截断",
+            "cited": 0,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": false,
+            "pass": null,
+            "role": false,
+            "grounded": 0,
+            "retry": false,
+            "error": "缺答、重复题号或输出被截断",
+            "cited": 0,
+            "unmatched": 0
+          }
+        ],
+        "decision": "insufficient",
+        "source": "本机"
+      },
+      {
+        "id": "T49",
+        "repo": "ISL29125_Breakout",
+        "model": "ISL29125",
+        "fresh": true,
+        "offline": true,
+        "initial": true,
+        "assisted": null,
+        "paired": false,
+        "rejected": 0,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": false,
+            "pass": null,
+            "role": false,
+            "grounded": 0,
+            "retry": false,
+            "error": "缺答、重复题号或输出被截断",
+            "cited": 0,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": false,
+            "pass": null,
+            "role": false,
+            "grounded": 0,
+            "retry": false,
+            "error": "缺答、重复题号或输出被截断",
+            "cited": 0,
+            "unmatched": 0
+          }
+        ],
+        "decision": "insufficient",
+        "source": "本机"
+      },
+      {
+        "id": "T50",
+        "repo": "FM_Tuner_Basic_Breakout-Si4703",
+        "model": "SPARKFUN_SI470X",
+        "fresh": true,
+        "offline": true,
+        "initial": true,
+        "assisted": null,
+        "paired": false,
+        "rejected": 0,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": false,
+            "pass": null,
+            "role": false,
+            "grounded": 0,
+            "retry": false,
+            "error": "缺答、重复题号或输出被截断",
+            "cited": 0,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": false,
+            "pass": null,
+            "role": false,
+            "grounded": 0,
+            "retry": false,
+            "error": "缺答、重复题号或输出被截断",
+            "cited": 0,
+            "unmatched": 0
+          }
+        ],
+        "decision": "insufficient",
+        "source": "本机"
+      }
+    ]
+  },
+  {
+    "release": "2.8.2",
+    "prior": "2.8.1",
+    "protocol": "28582a3dc12cd5b6ee74e406491ca3b3486735c8c66c5e5768cb96ed64c8d505",
+    "organizations": {
+      "adafruit": 40,
+      "sparkfun": 10
+    },
+    "usage": {
+      "completedBatches": 10,
+      "thinkingBatches": 10,
+      "answers": 100,
+      "recoveryBatches": 0,
+      "interrupted": 0,
+      "refused": 0,
+      "total": 220526,
+      "reasoning": 151418
+    },
+    "posthoc": {
+      "distinctNew": 23,
+      "offline": 19,
+      "assisted": 22
+    },
+    "summary": {
+      "total": 50,
+      "complete": true,
+      "offline": 46,
+      "assisted": 49,
+      "initial": 49,
+      "answered": [
+        50,
+        50
+      ],
+      "pairedPass": 49,
+      "originalPairs": 50,
+      "paired": 50,
+      "deepseek": 42,
+      "glm": 44,
+      "agree": 37,
+      "bothPass": 38,
+      "verified": 37,
+      "changed": 3,
+      "rescued": 3,
+      "lost": 0
+    },
+    "citations": {
+      "total": 200,
+      "unmatched": 7,
+      "affected": 5
+    },
+    "rejected": 270,
+    "distinct": 46,
+    "checks": [
+      {
+        "id": "T01",
+        "repo": "Adafruit-1.69in-280x240-Round-Rectangle-TFT-PCB",
+        "model": "74HC4050D",
+        "fresh": false,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 6,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "agree",
+        "source": "本机"
+      },
+      {
+        "id": "T02",
+        "repo": "Adafruit-ISM330DHCX-LIS3MDL-FeatherWing-PCB",
+        "model": "LSM6DSOX",
+        "fresh": true,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 6,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "agree",
+        "source": "本机"
+      },
+      {
+        "id": "T03",
+        "repo": "Adafruit-ADT7410-PCB",
+        "model": "TEMP_ADT7410",
+        "fresh": true,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 6,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "agree",
+        "source": "本机"
+      },
+      {
+        "id": "T04",
+        "repo": "Adafruit_MintyBoost_PCB",
+        "model": "LT1302",
+        "fresh": true,
+        "offline": false,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 6,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "agree",
+        "source": "deepseek-ai/DeepSeek-V4-Pro"
+      },
+      {
+        "id": "T05",
+        "repo": "Adafruit-Trinket-M0-PCB",
+        "model": "ATSAMD21E",
+        "fresh": false,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 6,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "agree",
+        "source": "本机"
+      },
+      {
+        "id": "T06",
+        "repo": "Adafruit-DS3502-PCB",
+        "model": "DS3502",
+        "fresh": true,
+        "offline": false,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 6,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "agree",
+        "source": "deepseek-ai/DeepSeek-V4-Pro"
+      },
+      {
+        "id": "T07",
+        "repo": "Adafruit-DC-Power-BFF-PCB",
+        "model": "MPM3610",
+        "fresh": false,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 6,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "agree",
+        "source": "本机"
+      },
+      {
+        "id": "T08",
+        "repo": "Adafruit-PiTFT-2.2-Inch-HAT-PCB",
+        "model": "DISP_LCD_TM022HDH26",
+        "fresh": true,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 6,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "agree",
+        "source": "本机"
+      },
+      {
+        "id": "T09",
+        "repo": "Adafruit-I2C-Quad-Rotary-Encoder-Breakout-PCB",
+        "model": "ATTINY8X7",
+        "fresh": false,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 3,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": false,
+            "role": false,
+            "grounded": 0,
+            "retry": false,
+            "error": "脚号与本机网络不匹配",
+            "cited": 2,
+            "unmatched": 2
+          }
+        ],
+        "decision": "insufficient",
+        "source": "本机"
+      },
+      {
+        "id": "T10",
+        "repo": "Adafruit-MCP2222-Breakout-PCB",
+        "model": "MCP2222",
+        "fresh": true,
+        "offline": false,
+        "initial": false,
+        "assisted": false,
+        "paired": true,
+        "rejected": 3,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": false,
+            "role": false,
+            "grounded": 0,
+            "retry": false,
+            "error": "类别不明确或两段说明不一致",
+            "cited": 2,
+            "unmatched": 2
+          }
+        ],
+        "decision": "insufficient",
+        "source": "本机"
+      },
+      {
+        "id": "T11",
+        "repo": "Adafruit-Ultimate-GPS-HAT-PCB",
+        "model": "GPS_FGPMMOPA6H",
+        "fresh": false,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 6,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "agree",
+        "source": "本机"
+      },
+      {
+        "id": "T12",
+        "repo": "Adafruit-GPIO-Expander-Bonnet-PCBs",
+        "model": "MCP23017",
+        "fresh": false,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 3,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": false,
+            "role": false,
+            "grounded": 0,
+            "retry": false,
+            "error": "类别不明确或两段说明不一致",
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "insufficient",
+        "source": "本机"
+      },
+      {
+        "id": "T13",
+        "repo": "Adafruit-RS232-Pal-PCB",
+        "model": "MAX3232*",
+        "fresh": true,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 3,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": false,
+            "role": false,
+            "grounded": 0,
+            "retry": false,
+            "error": "类别不明确或两段说明不一致",
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "insufficient",
+        "source": "本机"
+      },
+      {
+        "id": "T14",
+        "repo": "Adafruit-AP3429A-PCB",
+        "model": "VREG_BUCK_5PIN",
+        "fresh": true,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 6,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "conflict",
+        "source": "本机"
+      },
+      {
+        "id": "T15",
+        "repo": "Adafruit-Metro-M4-Express-AirLift-PCB",
+        "model": "ATSAMD51J",
+        "fresh": false,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 6,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "agree",
+        "source": "本机"
+      },
+      {
+        "id": "T16",
+        "repo": "Adafruit-PMSA003I-PCB",
+        "model": "AP3602",
+        "fresh": false,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 3,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": false,
+            "role": false,
+            "grounded": 0,
+            "retry": false,
+            "error": "类别不明确或两段说明不一致",
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": false,
+            "role": false,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "insufficient",
+        "source": "本机"
+      },
+      {
+        "id": "T17",
+        "repo": "Adafruit-nRF52-Bluefruit-Feather-PCB",
+        "model": "NRF52832_MODULE_MDBT42",
+        "fresh": true,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 6,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "agree",
+        "source": "本机"
+      },
+      {
+        "id": "T18",
+        "repo": "Adafruit-PCA9546-PCB",
+        "model": "XCA9546A",
+        "fresh": true,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 3,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": false,
+            "role": false,
+            "grounded": 0,
+            "retry": false,
+            "error": "类别不明确或两段说明不一致",
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "insufficient",
+        "source": "本机"
+      },
+      {
+        "id": "T19",
+        "repo": "Adafruit-CCS811-Breakout-PCB",
+        "model": "CCS811",
+        "fresh": false,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 6,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "agree",
+        "source": "本机"
+      },
+      {
+        "id": "T20",
+        "repo": "Adafruit-USB-Host-BFF-PCB",
+        "model": "MAX3421E",
+        "fresh": true,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 3,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": false,
+            "role": false,
+            "grounded": 0,
+            "retry": false,
+            "error": "类别不明确或两段说明不一致",
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "insufficient",
+        "source": "本机"
+      },
+      {
+        "id": "T21",
+        "repo": "Adafruit-Feather-M0-Express-PCB",
+        "model": "ATSAMD21G",
+        "fresh": false,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 6,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "agree",
+        "source": "本机"
+      },
+      {
+        "id": "T22",
+        "repo": "Adafruit-PiTFT-2.8-inch-Display-PCB",
+        "model": "RASPBERRYPI_B",
+        "fresh": false,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 6,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "agree",
+        "source": "本机"
+      },
+      {
+        "id": "T23",
+        "repo": "SparkFun_GPS_Breakout_XA1110_Qwiic",
+        "model": "TITAN_X1_GPS",
+        "fresh": true,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 6,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "agree",
+        "source": "本机"
+      },
+      {
+        "id": "T24",
+        "repo": "Qwiic_Quad_Solid_State_Relay",
+        "model": "ATTINY84-ARDUINO",
+        "fresh": false,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 6,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "agree",
+        "source": "本机"
+      },
+      {
+        "id": "T25",
+        "repo": "Adafruit-1.5inch-Color-OLED-PCB",
+        "model": "74HC4050D",
+        "fresh": false,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 6,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": false,
+            "role": false,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "disagree",
+        "source": "本机"
+      },
+      {
+        "id": "T26",
+        "repo": "Adafruit_2.8_Inch_TFT_Shield_PCB",
+        "model": "74*245",
+        "fresh": true,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 6,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": false,
+            "role": false,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "disagree",
+        "source": "本机"
+      },
+      {
+        "id": "T27",
+        "repo": "ADXL345_Breakout",
+        "model": "ADXL345",
+        "fresh": true,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 6,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "agree",
+        "source": "本机"
+      },
+      {
+        "id": "T28",
+        "repo": "Adafruit-LSM9DS1-Breakout-PCB",
+        "model": "LSM9DS1",
+        "fresh": false,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 3,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": false,
+            "role": false,
+            "grounded": 0,
+            "retry": false,
+            "error": "脚号与本机网络不匹配",
+            "cited": 2,
+            "unmatched": 1
+          }
+        ],
+        "decision": "insufficient",
+        "source": "本机"
+      },
+      {
+        "id": "T29",
+        "repo": "Adafruit-Bluefruit-EZ-Key-PCB",
+        "model": "BLUETOOTH_MODULE",
+        "fresh": false,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 6,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "agree",
+        "source": "本机"
+      },
+      {
+        "id": "T30",
+        "repo": "Si7021_Breakout",
+        "model": "SI7021",
+        "fresh": true,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 6,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "agree",
+        "source": "本机"
+      },
+      {
+        "id": "T31",
+        "repo": "Adafruit-USB-Power-Gauge-PCB",
+        "model": "ATTINY85",
+        "fresh": false,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 6,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "agree",
+        "source": "本机"
+      },
+      {
+        "id": "T32",
+        "repo": "Adafruit-RGB-Matrix-Bonnet-PCB",
+        "model": "74LCX245",
+        "fresh": false,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 3,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": false,
+            "role": false,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": false,
+            "role": false,
+            "grounded": 0,
+            "retry": false,
+            "error": "脚号与本机网络不匹配",
+            "cited": 2,
+            "unmatched": 1
+          }
+        ],
+        "decision": "insufficient",
+        "source": "本机"
+      },
+      {
+        "id": "T33",
+        "repo": "Adafruit-TFP401-HDMI-To-40Pin-TFT-PCB",
+        "model": "TFP401",
+        "fresh": false,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 6,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "agree",
+        "source": "本机"
+      },
+      {
+        "id": "T34",
+        "repo": "Adafruit-PiCowbell-Adalogger-PCB",
+        "model": "RTC_PCF8523",
+        "fresh": false,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 6,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "agree",
+        "source": "本机"
+      },
+      {
+        "id": "T35",
+        "repo": "Adafruit-DVI-Breakout-Board-PCB",
+        "model": "EEPROM_I2C_MCP24AA32",
+        "fresh": true,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 6,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "agree",
+        "source": "本机"
+      },
+      {
+        "id": "T36",
+        "repo": "Digital_Temperature_Sensor_Breakout_-_TMP102",
+        "model": "TMP102",
+        "fresh": true,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 6,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "agree",
+        "source": "本机"
+      },
+      {
+        "id": "T37",
+        "repo": "Adafruit_ADXL375_PCB",
+        "model": "ACCEL_ADXL343",
+        "fresh": false,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 6,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "agree",
+        "source": "本机"
+      },
+      {
+        "id": "T38",
+        "repo": "Battery_Babysitter",
+        "model": "BQ24075",
+        "fresh": true,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 3,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": false,
+            "role": false,
+            "grounded": 0,
+            "retry": false,
+            "error": "脚号与本机网络不匹配",
+            "cited": 2,
+            "unmatched": 1
+          }
+        ],
+        "decision": "insufficient",
+        "source": "本机"
+      },
+      {
+        "id": "T39",
+        "repo": "Adafruit-WINC1500-Shield-PCB",
+        "model": "74HC4050D",
+        "fresh": false,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 6,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "agree",
+        "source": "本机"
+      },
+      {
+        "id": "T40",
+        "repo": "Adafruit-FRAM-Breakout-PCB",
+        "model": "FRAM_SOIC8_I2C",
+        "fresh": true,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 6,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "agree",
+        "source": "本机"
+      },
+      {
+        "id": "T41",
+        "repo": "FTDI_Basic_Breakout-3.3V",
+        "model": "FT232RL",
+        "fresh": false,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 6,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "agree",
+        "source": "本机"
+      },
+      {
+        "id": "T42",
+        "repo": "Adafruit-1.3-inch-240x240-TFT-PCB",
+        "model": "74HC4050D",
+        "fresh": false,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 6,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "agree",
+        "source": "本机"
+      },
+      {
+        "id": "T43",
+        "repo": "SparkFun_Cryptographic_Co-Processor_Breakout_ATECC508A_Qwiic",
+        "model": "ATECC508A",
+        "fresh": true,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 6,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "agree",
+        "source": "本机"
+      },
+      {
+        "id": "T44",
+        "repo": "Adafruit-ICM20649-PCB",
+        "model": "ICM-20649",
+        "fresh": true,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 6,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "agree",
+        "source": "本机"
+      },
+      {
+        "id": "T45",
+        "repo": "AT42QT1010_Capacitive_Touch_Breakout",
+        "model": "AT42QT1010",
+        "fresh": true,
+        "offline": false,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 6,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "agree",
+        "source": "deepseek-ai/DeepSeek-V4-Pro"
+      },
+      {
+        "id": "T46",
+        "repo": "Adafruit-PowerBoost-1000-PCB",
+        "model": "VREG_TPS6103X",
+        "fresh": false,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 6,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "agree",
+        "source": "本机"
+      },
+      {
+        "id": "T47",
+        "repo": "Adafruit-9-DOF-and-10-DOF-PCBs",
+        "model": "LSM303DLHC",
+        "fresh": false,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 6,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "agree",
+        "source": "本机"
+      },
+      {
+        "id": "T48",
+        "repo": "SAMD21_Dev_Breakout",
+        "model": "ATSAMD21G",
+        "fresh": false,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 6,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "agree",
+        "source": "本机"
+      },
+      {
+        "id": "T49",
+        "repo": "Adafruit-TMP006-and-TMP007-PCB",
+        "model": "TMP006",
+        "fresh": true,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 6,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "agree",
+        "source": "本机"
+      },
+      {
+        "id": "T50",
+        "repo": "Adafruit-Feather-M0-WiFi-WINC1500-PCB",
+        "model": "ATSAMD21J",
+        "fresh": false,
+        "offline": true,
+        "initial": true,
+        "assisted": true,
+        "paired": true,
+        "rejected": 6,
+        "grades": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "answered": true,
+            "pass": true,
+            "role": true,
+            "grounded": 2,
+            "retry": false,
+            "cited": 2,
+            "unmatched": 0
+          }
+        ],
+        "decision": "agree",
+        "source": "本机"
+      }
+    ]
+  }
+]

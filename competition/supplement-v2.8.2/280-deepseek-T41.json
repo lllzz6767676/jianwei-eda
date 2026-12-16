@@ -1,0 +1,199 @@
+{
+  "model": "deepseek-ai/DeepSeek-V4-Pro",
+  "reportedModel": "deepseek-ai/DeepSeek-V4-Pro",
+  "protocol": "f80671a947401fed09335c4c8631e413039ba5d2c0c5b483d47b24feff4707bc",
+  "signature": "e4679017ada3efc35c457b70c6a00b06b370a284639a5fae05a91f582088db3c",
+  "options": {
+    "model": "deepseek-ai/DeepSeek-V4-Pro",
+    "stream": true,
+    "max_tokens": 8192,
+    "enable_thinking": true,
+    "response_format": {
+      "type": "json_object"
+    },
+    "thinking_budget": 32768,
+    "reasoning_effort": "max",
+    "stream_options": {
+      "include_usage": true
+    }
+  },
+  "thinking": true,
+  "finish": "stop",
+  "answerSha256": "d20f2dbe60c6ce0aa9745fd324c30607b952c7189057528204bbb6da9991efc9",
+  "items": [
+    {
+      "id": "T41",
+      "capability": "接近与手势检测",
+      "beginner": "该器件是接近与手势检测传感器，通过 SDA/SCL 上报数据，LED1 可驱动外部红外发射管，INT 输出中断。缺装后主机无法读取接近、紫外或环境光信息，相关自动亮度或手势功能失效。",
+      "engineer": "支持用途是接近与手势检测：SDA/SCL 为 I2C 接口，LED1 用于驱动外部红外发射管，INT 可报告数据就绪；芯片还集成紫外和环境光通道。需核实 I2C 上拉、LED1 限流、VDD 供电、寄存器通道选择及封装开窗；网络名不能当作实测值。",
+      "pins": [
+        {
+          "pin": "1",
+          "net": "N1"
+        },
+        {
+          "pin": "9",
+          "net": "N4"
+        }
+      ]
+    },
+    {
+      "id": "T42",
+      "capability": "USB 转串口桥接",
+      "beginner": "该芯片用作 USB 转串口桥接，把 USB D+/D- 链路转换为 RXD/TXD 串口信号，并引出 modem 控制和挂起状态。缺装后 USB 串口无法枚举，上位机不能通过该接口通信。",
+      "engineer": "支持用途是 USB 转串口桥接：D+/D- 接 USB 接口，RXD/TXD 与主控串口相连，CTS/RTS、DCD/RI/DSR/DTR 提供完整 modem 信号，REGIN 是电源输入。需核实 REGIN 供电、VDD 输出、RST 复位、SUSPEND 状态和描述符/时钟配置；不能把网络名当实际通信速率。",
+      "pins": [
+        {
+          "pin": "4",
+          "net": "N1"
+        },
+        {
+          "pin": "26",
+          "net": "N4"
+        }
+      ]
+    },
+    {
+      "id": "T43",
+      "capability": "温度测量",
+      "beginner": "该器件是 I2C 温度测量芯片，SDA/SCL 读取温度，ALERT 输出超温报警，A2/A1/A0 配置地址。缺装后主机没有温度数据，不能执行温控或超温保护。",
+      "engineer": "支持用途是温度测量：SDA/SCL 为 I2C 数据口，ALERT 输出超温/欠温报警，A2/A1/A0 通过接头上拉或跳线决定器件地址。需核实 I2C 上拉、地址配置与软件一致、ALERT 阈值和极性以及 VDD 供电；网络名不能证明实际测量精度。",
+      "pins": [
+        {
+          "pin": "1",
+          "net": "N1"
+        },
+        {
+          "pin": "3",
+          "net": "N3"
+        }
+      ]
+    },
+    {
+      "id": "T44",
+      "capability": "升压电源转换",
+      "beginner": "该器件是升压电源转换芯片，把 VIN 升压给 LED/OLED 负载，SW 接电感和续流二极管，FB 反馈设定电压，SHDN 使能。缺装后无法产生高压，显示屏或背光不工作。",
+      "engineer": "支持用途是升压电源转换：SW 为开关节点，外接电感、二极管及输出电容；FB 通过电阻网络设定输出电压；SHDN 接受使能控制。需核实 VIN 范围、电感/二极管/电容选型、反馈电阻、输出电流和负载；网络名不能证明实际电压与效率。",
+      "pins": [
+        {
+          "pin": "1",
+          "net": "N1"
+        },
+        {
+          "pin": "4",
+          "net": "N3"
+        }
+      ]
+    },
+    {
+      "id": "T45",
+      "capability": "显示驱动",
+      "beginner": "该器件是显示驱动芯片，通过 I2C 接收显示数据，ROW/COM 动态扫描驱动共阴极星形数码管。缺装后数码管没有扫描信号，显示黑屏。",
+      "engineer": "支持用途是显示驱动：SCL/SDA 为 I2C 接口，ROW/K 脚驱动段极，COM 脚扫描位选，A0/A1/A2 跳线参与地址设置。需核实 I2C 地址、段位映射、共阴极极性、扫描频率及限流；网络名不能代表实际显示亮度或段电流。",
+      "pins": [
+        {
+          "pin": "P$11",
+          "net": "N3"
+        },
+        {
+          "pin": "P$2",
+          "net": "N12"
+        }
+      ]
+    },
+    {
+      "id": "T46",
+      "capability": "输入输出扩展",
+      "beginner": "该器件是输入输出扩展芯片，从树莓派 I2C 扩展出 GPA/GPB 两组 GPIO，用于五向按钮、LED 和液晶板控制。缺装后这些按键输入和显示/指示灯控制失去连接。",
+      "engineer": "支持用途是输入输出扩展：SCL/SDA 挂到树莓派，GPB0-GPB7 接 LCD 和 LED，GPA0-GPA7 接五向按键与背光控制。需核实 I2C 地址、GPIO 方向/极性、上拉、5V 与主控电平兼容及 LCD 控制时序；引脚名不代表已配置的输入输出模式。",
+      "pins": [
+        {
+          "pin": "1",
+          "net": "N3"
+        },
+        {
+          "pin": "21",
+          "net": "N11"
+        }
+      ]
+    },
+    {
+      "id": "T47",
+      "capability": "时钟发生器",
+      "beginner": "该器件是时钟发生器，通过 I2C 配置锁相环，外接 25/27MHz 晶体后由 CLK0-CLK2 输出多路时钟。缺装后相关电路没有参考时钟，依赖时钟的通信或采样无法工作。",
+      "engineer": "支持用途是时钟发生器：SCL/SDA 配置 PLL，XA/XB 接晶体，CLK0-CLK2 输出可独立分频时钟。需核实晶体频率、负载电容、I2C 地址、输出端接和电源；输出网络名不代表已满足目标频率或相噪要求。",
+      "pins": [
+        {
+          "pin": "10",
+          "net": "N5"
+        },
+        {
+          "pin": "2",
+          "net": "N6"
+        }
+      ]
+    },
+    {
+      "id": "T48",
+      "capability": "主控微控制器",
+      "beginner": "该器件是主控微控制器，负责运行固件并协调串口、SPI、USB、ESP32 和灯带等外设。缺装后整板没有主控制器，板上各接口不能自动工作。",
+      "engineer": "支持用途是主控微控制器：PA00/PA01 串口、FLASH_IO0-IO3/SCK/CS 接 SPI 闪存，D-/D+ 接 USB，另连 ESP32、WS2812 和按键/LED。需核实未列出的电源、时钟、复位、BOOT 配置及固件；本表为部分网络，不能据此判断整机可运行。",
+      "pins": [
+        {
+          "pin": "1",
+          "net": "N1"
+        },
+        {
+          "pin": "2",
+          "net": "N2"
+        }
+      ]
+    },
+    {
+      "id": "T49",
+      "capability": "光照检测",
+      "beginner": "该器件是光照检测传感器，通过 SDA/SCL 输出环境光强度，ADDR 可选地址，DVI 为内部偏置/滤波。缺装后无法获得环境亮度，自动背光等功能失效。",
+      "engineer": "支持用途是光照检测：SDA/SCL 为 I2C 数据口，ADDR 选择器件地址，DVI 脚接电容用于内部偏置或滤波。需核实 I2C 上拉和总线电平、ADDR 配置、VDD 供电及量程/分辨率设置；网络名不能证明实际光照读数有效。",
+      "pins": [
+        {
+          "pin": "4",
+          "net": "N1"
+        },
+        {
+          "pin": "2",
+          "net": "N3"
+        }
+      ]
+    },
+    {
+      "id": "T50",
+      "capability": "CAN 总线通信",
+      "beginner": "该器件是 CAN 总线通信收发器，把 TXD/RXD 数字信号转换为 CANH/CANL 差分总线电平，支持模式/斜率控制。缺装后控制器无法接入 CAN 总线。",
+      "engineer": "支持用途是 CAN 总线通信：TXD/RXD 接 CAN 控制器，CANH/CANL 为差分总线，S 用于模式/斜率选择，VIO 给逻辑侧电平。需核实 VIO 与控制器电平一致、总线终端和拓扑、共模范围及 S 脚配置；网络名不能说明实际总线通信质量。",
+      "pins": [
+        {
+          "pin": "6",
+          "net": "N5"
+        },
+        {
+          "pin": "7",
+          "net": "N6"
+        }
+      ]
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 5126,
+    "completion_tokens": 14651,
+    "total_tokens": 19777,
+    "completion_tokens_details": {
+      "reasoning_tokens": 12848
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 5120
+    },
+    "prompt_cache_hit_tokens": 5120,
+    "prompt_cache_miss_tokens": 6
+  },
+  "durationMs": 238826
+}

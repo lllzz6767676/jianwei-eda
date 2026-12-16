@@ -1,6 +1,7 @@
 import type {CircuitIndex} from './circuit';
 import type {BoardPlan} from './board-plan';
 import {previewTrim} from './trim-preview';
+import {pathWidget} from './path-widget';
 
 export function trimWidget(index:CircuitIndex,plan:BoardPlan,focus:(ref:string)=>void){
   const node=<K extends keyof HTMLElementTagNameMap>(kind:K,text='',cls='')=>{
@@ -40,6 +41,10 @@ export function trimWidget(index:CircuitIndex,plan:BoardPlan,focus:(ref:string)=
       if(report.required.length)out.append(node('p','保留范围 · '+report.required.join('，')));
       if(report.remainingSingle.length)out.append(node('p','排除已标不装的元件后，这些线各剩一个端点 · '+report.remainingSingle.map(n=>n.name).join('、')+'。请检查是否仍有用途。','jw-caution'));
       out.append(node('small',report.warning));
+      const paths=pathWidget(report.impact);
+      paths.id='trim-path-impact';
+      paths.open=report.impact.changes.some(c=>c.protected);
+      out.append(paths);
       for(const item of report.items.slice(0,32)){
         const row=node('article','','tw-card'),heading=node('div','','jw-line');
         heading.append(node('strong',item.refs+' · '+item.feature),

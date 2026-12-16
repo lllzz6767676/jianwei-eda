@@ -45,8 +45,8 @@ function alternate(t:Trace){
     const a=byName(pins,/^A$/),y=byName(pins,/^Y$/),oe=byName(pins,/^!?OE$/);
     if(!a||!y||!oe||!pins.some(ground)||!pins.some(high)||!distinct(a,y,oe)||![a,y,oe].every(p=>signal(p)&&t.near(p).length))return;
     return t.make('共用数据线的三态缓冲器',[...t.near(a),...t.near(y).slice(0,3),...t.near(oe).slice(0,2)],
-      '多颗芯片共用一根回传数据的线。它决定什么时候让其中一个设备说话，其他时候把这路输出断开。',
-      net(a)+' 经 1G125 到 '+net(y)+'，低有效输出使能接 '+net(oe)+'。禁用时输出为高阻，仍需排查并联的旁路。',
+      '这是一个三态逻辑缓冲器。多颗芯片共用一根回传数据线时，它让选中的设备发送数据，未选中时释放这根线。',
+      net(a)+' 经 1G125 三态逻辑缓冲器到 '+net(y)+'，低有效输出使能接 '+net(oe)+'。禁用时输出为高阻，仍需排查并联的旁路。',
       '拿掉会断开这路回传。直接连在一起可能让两个输出同时驱动一根线。','核实使能时序、各从机的输出释放和旁路的装配。');
   }
   if(!part.excluded||pins.length!==2||!distinct(...pins)||!pins.every(signal)||!resistance(part))return;

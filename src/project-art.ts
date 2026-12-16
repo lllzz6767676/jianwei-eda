@@ -96,10 +96,13 @@ export function schematicArt(page: ProjectPage, index: CircuitIndex): SVGSVGElem
   return svg;
 }
 
-export function highlightArt(svg: SVGSVGElement, key: string, plan?: AssemblyPlan) {
+export function highlightArt(svg: SVGSVGElement, key: string, plan?: AssemblyPlan, route?:import('./path-impact').Route) {
   svg.querySelectorAll('.selected-part,.selected-wire,.branch-part,.branch-wire').forEach(node => node.remove());
   const branch = new Set<string>();
-  if (plan?.branch?.junction) {
+  if (route) {
+    for (const part of route.parts) branch.add('component:'+part);
+    for (const net of route.nets) branch.add('net:'+net);
+  } else if (plan?.branch?.junction) {
     for (const p of plan.parts) branch.add('component:' + p.id);
     branch.add('net:' + plan.branch.junction);
   }

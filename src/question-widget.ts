@@ -1,6 +1,9 @@
+import type { DirectClient } from './direct-client';
+import type { installNativeSetup } from './native-setup';
 import type { AnalysisContext } from './analysis';
 import type { Card, View } from './reader';
 import { groundedCardSummary, type CardSummary } from './card-summary';
+import {decideChip,reviewChip} from './cross-review';
 import { signalLimit } from './wiring-review';
 import { pdfUrl } from './catalog';
 import { assemblyReading, assemblyReviewFindings, withAssemblyReview } from './assembly-reading';
@@ -11,8 +14,8 @@ export const pairedCatalog = (path: string, payload: object) => {
   if (!paired) throw new Error('在线资料需要本机服务。请在「分析设置」连接服务，或打开商城原页。');
   return post(path, payload, paired, AbortSignal.timeout(60000));
 };
-interface ModelChoice { id: string; label: string; service: string; local: boolean }
-interface Reply { model: string; answer: string; citations: string[]; warnings?: string[]; cardSummary?: CardSummary; groundStatus?: string; deviceReview?:{status:string};
+export interface ModelChoice { id: string; label: string; service: string; local: boolean }
+export interface Reply { model: string; answer: string; citations: string[]; warnings?: string[]; cardSummary?: CardSummary; groundStatus?: string; deviceReview?:{status:string};
   branchReview?: unknown; shuntReview?: { status?:string }; error?: string; attempts?: {attempt:number; answer?:string; issue?:string}[];
   handbooks?: {ref:string; model:string; pdf:string; pages:number[]}[]; manualFailures?:string[] }
 
@@ -45,7 +48,7 @@ function printable(error: unknown): string {
   return '未能连接本机服务。请检查启动窗口；使用 EDA 时请在扩展配置中允许外部交互。';
 }
 
-export function questionWidget(root: HTMLElement, archive?: HTMLElement) {
+export function questionWidget(root: HTMLElement, archive?: HTMLElement, setup?:typeof installNativeSetup) {
   root.innerHTML = `<details class="questions detailed-review" open><summary>开始使用见微</summary>
     <form><div class="ask-fields">
     <button type="button" name="load">刷新模型</button>
@@ -91,6 +94,7 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement) {
   type Phase='idle'|'waiting'|'thinking'|'done'|'failed'|'partial'|'cache'|'review';
   let phase:Phase='idle', phaseDetail='', currentModel='';
   let boardPhase:Phase='idle', boardNote='';
+  let paused='';
   function markBoard(next:Phase,note=''){
     boardPhase=next;boardNote=note;
     const title=next==='thinking'?' · 模型思考中':next==='waiting'?' · 等待模型':next==='done'||next==='cache'?' · 已完成':
@@ -112,7 +116,7 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement) {
     }
     if(!sections.length)return;
     const onBoard=phase==='idle'&&boardPhase!=='idle';
-    const state=onBoard?boardPhase:phase;
+    const state=paused?'failed':onBoard?boardPhase:phase;
     const busy=state==='thinking'||state==='waiting';
     const label=state==='thinking'?'模型思考中':state==='waiting'?'等待模型':state==='failed'?'分析失败':
       state==='review'?'需复核':state==='partial'?'部分失败':state==='cache'?'已读缓存':state==='done'?'分析完成':'本机讲解';
@@ -120,13 +124,13 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement) {
     badge.setAttribute('role','status');
     if(currentModel)badge.title=currentModel;
     sections[0].firstElementChild?.after(badge);
-    const note=onBoard?'整图分析 · '+boardNote:busy?(short?'主模型已返回，正在等待对照结果。':'先显示本机讲解。')+phaseDetail:phaseDetail;
+    const note=paused||(onBoard?'整图分析 · '+boardNote:busy?(short?'主模型已返回，正在等待对照结果。':'先显示本机讲解。')+phaseDetail:phaseDetail);
     if(note){
       const line=node('small',note);
       line.className='reader-feedback';line.dataset.state=state;
       const failed=state==='failed'||state==='partial';
       line.setAttribute('role',failed?'alert':'status');
-      if(failed&&following){
+      if(failed&&(following||paused)){
         const action=node('span','');action.className='reader-actions';
         if(!onBoard&&retrySelection&&validChoice()){
           const retry=node('button',state==='partial'?'只重试失败的模型':'重新分析');
@@ -199,12 +203,20 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement) {
   }
   const preferred = preferences();
   let session = '';
+  let direct:DirectClient|undefined;
+  let ready:DirectClient|undefined;
+  const directPref='jianwei-direct-models-v1';
   let sessionWatch: ReturnType<typeof setInterval> | undefined;
   if(preferred.scope==='board')scope.value='board';
   function savePreference() {
     const choices = {primary:primary.value, second:second.value, scope:scope.value};
     try {
-      if (native) void Promise.resolve(eda.sys_Storage.setExtensionUserConfig(preferenceKey, {...preferences(), ...choices})).catch(()=>{});
+      if (direct) {
+        if(!direct.preferenceId)return;
+        void Promise.resolve(eda.sys_Storage.setExtensionUserConfig(directPref,
+          { ...choices, provider:direct.provider, preferenceId:direct.preferenceId })).catch(()=>{});
+      }
+      else if (native) void Promise.resolve(eda.sys_Storage.setExtensionUserConfig(preferenceKey, {...preferences(), ...choices})).catch(()=>{});
       else localStorage.setItem(preferenceKey, JSON.stringify(choices));
     } catch { /* Current selections remain usable. */ }
   }
@@ -241,7 +253,7 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement) {
     connection.setAttribute('role',state==='error'?'alert':'status');
   }
   function validChoice(){
-    return !listing&&!!paired&&paired===session&&models.some(m=>m.id===primary.value)&&
+    return !listing&&(direct ? direct===ready : !!paired&&paired===session)&&models.some(m=>m.id===primary.value)&&
       (!second.value||primary.value!==second.value&&models.some(m=>m.id===second.value));
   }
   resetModels();
@@ -257,7 +269,9 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement) {
     if (scope.value==='board' && ctx && snapshot?.pages?.length) scopeNote.textContent=
       '全图 '+ctx.componentCount+' 个元件、'+ctx.netCount+' 条网络。每个模型分 '+snapshot.pages.length+' 次分析，按段列出回答与引脚。';
     destination.textContent = where.length ? '点击后，问题和所选接线将发送至 ' + [...new Set(where)].join('、') + '。' :
-      models.length ? '已选模型在本机读取这些接线；报价单和图纸文件不随请求发送。' : '';
+      models.length ? '已选模型在本机读取这些接线。报价单和图纸文件不随请求发送。' : '';
+    if (direct && where.length) destination.textContent += picked().length > 1
+      ? ' 两款模型分别计费，整图分段会增加调用次数。' : ' 云端可能计费。';
     submit.disabled = !validChoice() || (scope.value === 'board' && !ctx);
     analyzeSelected.hidden = !following || !snapshot?.selected || entryScope() !== 'board';
     boardReport.hidden = !following || entryScope() !== 'board' || !snapshot?.board;
@@ -290,6 +304,8 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement) {
     refresh();
   }
   function clearModels() {
+    paused='';
+    ready = undefined;
     paired = '';
     following = false;
     cache.clear();
@@ -321,7 +337,9 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement) {
     return typeof value === 'string' ? value.trim() : '';
   }
   function connect(token: string) {
+    direct?.close();direct=undefined;
     session = token;
+    wantedPrimary=preferred.primary||'';wantedSecond=preferred.second||'';
     fields.hidden = submit.hidden = !session;
     if (session) {
       void readModels();
@@ -329,12 +347,51 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement) {
     }
     clearModels();
     connectionNote(native
-      ? '可直接离线点读。使用 AI 时，请在扩展配置中勾选「允许外部交互」，再用配置助手连接模型。'
+      ? '等待配置助手。请在扩展配置中勾选「允许外部交互」，并在电脑上启动助手。也可选择 API 直连。'
       : '可直接离线点读。使用 AI 时，请从配置助手打开浏览器点读，点「打开图纸」选择此文件。', 'waiting');
   }
+  const access = native && setup ? setup(form, {
+    note:connectionNote,
+    pause(reason){
+      if(!direct || ready!==direct)return;
+      paused=reason;
+      following=false;
+      clearTimeout(debounce);
+      queued.clear();
+      ready=undefined;
+      status.textContent=reason;
+      connectionNote(reason,'error');
+      refresh();
+      paintReading();
+    },
+    async forgetPreferences(){
+      // A deleted profile ID can never match a newly saved credential.
+      try { await eda.sys_Storage.setExtensionUserConfig(directPref,{}); } catch { /* optional preferences */ }
+    },
+    helper:()=>connect(sessionKey(preferences().pair)),
+    reset:()=>connect(''),
+    async connect(client,restore){
+      direct=client;session='';
+      let saved;
+      try{saved=eda.sys_Storage.getExtensionUserConfig(directPref);}catch{ /* session only */ }
+      const use=restore && !!client.preferenceId && saved?.preferenceId===client.preferenceId && saved.provider===client.provider;
+      wantedPrimary=use?saved.primary||'':'';
+      wantedSecond=use?saved.second||'':'';
+      scope.value=use&&saved.scope==='board'?'board':'selected';
+      fields.hidden=submit.hidden=true;
+      const ok=await readModels();
+      if(client!==direct)return false;
+      if(!ok)direct=undefined;
+      fields.hidden=submit.hidden=!ok;
+      refresh();
+      return ok;
+    },
+  }) : undefined;
   function syncEditor() {
+    if(direct || (access&&!access.helperAllowed()))return false;
     const token = sessionKey(preferences().pair);
     if (token === session) return false;
+    if(token)access?.foundHelper();
     connect(token);
     return true;
   }
@@ -344,19 +401,22 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement) {
     if (dialog.open) connect(sessionKey((event as CustomEvent).detail));
   });
   function openSettings() {
+    if (following) { following=false; clearAnswers(); }
     dialog.append(root);
     heading.textContent = '开始使用见微';
     heading.tabIndex = -1;
     form.hidden = false;
     details.open = true;
     dialog.showModal();
-    connect(native ? sessionKey(preferences().pair) : session);
+    if(access)access.open(!!sessionKey(preferences().pair));
+    else connect(native ? sessionKey(preferences().pair) : session);
     if (native) sessionWatch = setInterval(syncEditor, 2000);
     offlineButton.focus({preventScroll:true});
   }
   settings.addEventListener('click', openSettings);
   heading.addEventListener('click', event => { if (dialog.open) event.preventDefault(); });
   const offline = () => {
+    access?.offline();
     if(listing)clearModels();
     following=false;clearAnswers();enter();
   };
@@ -364,7 +424,7 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement) {
   dialog.addEventListener('cancel', event => { event.preventDefault(); offline(); });
 
   async function readModels() {
-    if (!session) return false;
+    if (!session&&!direct) return false;
     clearModels();
     const pending = listing = new AbortController();
     const timer = setTimeout(() => pending.abort(), 18000);
@@ -373,7 +433,7 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement) {
     submit.disabled = true;
     connectionNote('正在连接服务并读取模型…','pending');
     try {
-      const data = await post('/models', {}, session, pending.signal);
+      const data = direct ? await direct.list(pending.signal) : await post('/models', {}, session, pending.signal);
       if (pending !== listing) return false;
       if(!Array.isArray(data.models))throw Error('服务没有返回模型列表。');
       const ids=new Set<string>();
@@ -396,7 +456,8 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement) {
         primary.value='';
       } else primary.value=wantedPrimary || (models.some(m=>m.id===data.defaultModel)?data.defaultModel:models[0].id);
       if (models.some(m=>m.id===wantedSecond) && wantedSecond!==primary.value) second.value=wantedSecond;
-      paired = session;
+      if(direct)ready=direct;
+      else paired=session;
       primary.disabled = false;
       second.disabled = models.length < 2 || !primary.value;
       for (const option of second.options) option.disabled = option.value === primary.value;
@@ -408,7 +469,7 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement) {
     } catch(error) {
       if(pending===listing){
         paired='';models=[];resetModels();
-        connectionNote(pending.signal.aborted?'读取失败，连接超时。请检查本机服务后重试。':'读取失败。'+printable(error),'error');
+        connectionNote(pending.signal.aborted?'读取失败，连接超时。请检查服务和网络后重试。':'读取失败。'+printable(error),'error');
       }
       return false;
     }
@@ -491,9 +552,13 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement) {
       return;
     }
     const isBoard = target === 'board';
-    const getSummary = !isBoard && needsSummary && ctx.scope === 'component';
+    const choices = picked();
+    const compareChip = !isBoard && choices.length===2 && ctx.scope==='component' &&
+      /^(?:IC|U)\$?\d/i.test(ctx.target) && !ctx.packageSummary && !ctx.branchEvidence && !ctx.shunt;
+    const getSummary = !isBoard && (needsSummary || compareChip) && ctx.scope === 'component';
+    if (compareChip) short=undefined;
     function showSummary(reply: Reply, segment:AnalysisContext) {
-      if (!getSummary || reply.error || reply.groundStatus !== 'linked' || assemblyReading(segment,reply).warnings.length) return;
+      if (compareChip || !getSummary || reply.error || reply.groundStatus !== 'linked' || assemblyReading(segment,reply).warnings.length) return;
       const summary = groundedCardSummary(reply.cardSummary,segment,reply.citations);
       if (summary) { short = {summary,model:reply.model}; paintReading(); }
     }
@@ -503,7 +568,7 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement) {
     const area = output[target];
     const { status, result } = area;
     const sent = area.generation;
-    const pairingCode = paired;
+    const pairingCode = paired, client=direct;
     const segments = isBoard && snapshot?.pages?.length ? snapshot.pages : [ctx];
     const manuals = (isBoard ? snapshot?.boardManuals : snapshot?.selectedManuals) ?? [];
     const attached = new Set<string>();
@@ -514,7 +579,6 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement) {
       for (const part of materials) if (part.code) attached.add(part.code);
       return { segment, materials };
     });
-    const choices = picked();
     const cacheKey = JSON.stringify([target, choices, asked, parts, getSummary]);
     result.replaceChildren();
     if (!isBoard) showFindings(ctx);
@@ -547,6 +611,16 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement) {
         mark('review',flagged.map(x=>x.reply.model).join('、')+' 的回答有待核对的内容。请展开详细复核查看依据。',from);
         return;
       }
+      if(compareChip){
+        const votes=items.map(({reply,ctx})=>({model:reply.model,summary:
+          reply.groundStatus==='linked' ? groundedCardSummary(reply.cardSummary,ctx,reply.citations) : undefined}));
+        const review=reading ? reviewChip(reading.card,votes,needsSummary) : undefined;
+        const decision=review?.decision??decideChip(votes);
+        if (review?.summary) short={summary:review.summary,model:from};
+        status.textContent=decision.message;
+        mark(decision.status==='agree'?(cached?'cache':'done'):'review',decision.message,from);
+        return;
+      }
       const note=short?(cached?'复用本次会话中相同接线的结果。':''):
         (getSummary?'模型简述未通过接线核对，保留本机讲解。':'上方为本机讲解。')+from+' 的回答见详细复核。';
       mark(cached?'cache':'done',note,from);
@@ -577,8 +651,9 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement) {
       if(isBoard)markBoard('thinking','先显示本机讲解。'+(i+1)+'/'+jobs.length+' · '+id);
       else mark('thinking',(jobs.length>1?(i+1)+'/'+jobs.length+' · ':'')+id,id);
       try {
-        const data = await post('/analyze', { model: id, context: segment, question: asked, materials,
-          ...(getSummary && id === choices[0] ? {cardSummary:true} : {}) }, pairingCode, AbortSignal.timeout(605000));
+        const data = client ? await client.analyze(id,segment,asked,getSummary && (compareChip || id === choices[0]))
+          : await post('/analyze', { model: id, context: segment, question: asked, materials,
+          ...(getSummary && (compareChip || id === choices[0]) ? {cardSummary:true} : {}) }, pairingCode, AbortSignal.timeout(605000));
         if (sent !== area.generation) return;
         if (typeof data.answer !== 'string' || !Array.isArray(data.citations)) throw new Error('模型回答格式有误。');
         showReply(data, segment, result);
@@ -591,6 +666,12 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement) {
         if (sent !== area.generation) return;
         failure=id+' · '+printable(error);
         result.append(node('p',segment.target+' · '+failure));
+      }
+      // Stop queued selections and board segments after a credential, quota
+      // or rate limit failure. The user must refresh or change the connection.
+      if (client && paused) {
+        failure=paused;
+        break;
       }
     }
     if(!isBoard&&successes.size!==jobs.length)retrySelection={key:cacheKey,successes};
@@ -647,7 +728,7 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement) {
     if (!following || !context(target)) return;
     queued.add(target);
     if(target==='selected')mark('waiting',boardPhase==='thinking'?'整图请求结束后分析当前选区。':'');
-    else markBoard('waiting','等待本机服务。');
+    else markBoard('waiting',direct?'正在连接模型。':'等待本机服务。');
     output[target].status.textContent = '等待分析 ' + context(target)!.target + '…';
     void runQueued();
   }

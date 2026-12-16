@@ -93,7 +93,7 @@ async function main({ eda, out, packagePath, expectedSha }) {
         const viewer=await kit.file('viewer/project.html').async('string');
         await fs.writeFile(exportProgram,harness
           .replace('__NATIVE_FIXTURE__',()=>JSON.stringify({projectId,pageId,v2:true}))
-          .replace('__NATIVE_VIEWER__',()=>JSON.stringify(viewer))
+          .replace('__NATIVE_VIEWER__',()=>require('./native-viewer.cjs').viewerExpression(viewer))
           .replace('__NATIVE_PHASE__','"export-original"').replace('__NATIVE_PACKAGE_ENTRY__',()=>entry));
         const captured=await cli('invoke','--session',id,'--code-file',exportProgram,'--timeout','55000');
         assert.equal(captured.extensionNetworkRequests,0);

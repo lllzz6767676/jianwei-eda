@@ -1,5 +1,6 @@
 import { CircuitIndex, type Net } from './circuit';
 import { PriceBook } from './pricing';
+import { pathImpact } from './path-impact';
 import { componentCard, MODE_KEY, netCard, product, readMode, READER_FRAME_ID as frameId, REQUEST_TOPIC, VIEW_TOPIC } from './reader';
 import type { Request, View } from './reader';
 import type { ProductIdentity } from './pricing';
@@ -52,6 +53,7 @@ export function activate(): void {
 }
 
 function publish(update: Partial<View> = {}): void {
+  if ('card' in update && update.card?.kind!=='component') view.impact=undefined;
   view = { ...view, ...update };
   eda.sys_MessageBus.publish(VIEW_TOPIC, view);
 }
@@ -163,7 +165,7 @@ async function refreshSelection(): Promise<void> {
         options:[...index.components.values()].filter(c=>!boardContact(index,c) && (!c.sheetId || c.sheetId===page.uuid)).map(c=>({id:c.id,ref:c.ref})) };
     }
     selectedProduct = identity;
-    publish({ card, selectionKey: JSON.stringify([page.uuid, 'component', component.id]),
+    publish({ card, impact: pathImpact(index,new Set([component.id])), selectionKey: JSON.stringify([page.uuid, 'component', component.id]),
       analysis: { selected: makeAnalysisContext(index, 'component', component.id, { followConnectedDevices: true }),
       board, boardManuals, pages, selectedManuals: card.handbook?.materials }, hint: undefined });
     await refreshPrice(ticket, identity);
@@ -181,6 +183,22 @@ async function onRequest(message: Request & { online?: boolean }): Promise<void>
     priceOptions = { online: message.online };
     publish();
     if (selectedProduct) await refreshPrice(revision, selectedProduct);
+  } else if(message.action==='guide'){
+    try{
+      const page=await eda.dmt_Schematic.getCurrentSchematicPageInfo();
+      if(!page){if(active)publish({notice:'请打开原理图后再查看整图导读。'});return;}
+      const index=await readSchematicNetlist();
+      const current=await eda.dmt_Schematic.getCurrentSchematicPageInfo();
+      if(!active)return;
+      if(current?.uuid!==page.uuid||current.parentSchematicUuid!==page.parentSchematicUuid){
+        publish({notice:'已切换图纸，请在当前图页重新打开导读。'});return;
+      }
+      eda.sys_MessageBus.publish(VIEW_TOPIC,{mode:view.mode,guideData:{
+        components:[...index.components.values()],nets:[...index.nets.values()],key:message.key
+      }});
+    }catch{
+      if(active)publish({notice:'导读无法读取当前接线，请确认原理图已打开后重试。'});
+    }
   } else if (message.action === 'mode') {
     const mode = readMode(message.mode);
     publish({ mode });

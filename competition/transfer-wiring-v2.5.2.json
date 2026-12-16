@@ -1,0 +1,811 @@
+{
+  "sourceDigest": "aa69d841dcd062753be6062b9c360d7228d4e2a12755aab1bb97eeb279de180d",
+  "total": {
+    "boards": 11,
+    "parts": 207,
+    "nets": 195,
+    "permutations": 66,
+    "isolated": 111,
+    "changedFeature": 51
+  },
+  "results": [
+    {
+      "repo": "Adafruit-BME680-PCB",
+      "ref": "IC1",
+      "sha256": "dc47d2f80d3ebd5e56f33e4531e5725eb1a06266f31f58a9ed1b0bbbe86f1313",
+      "parts": 16,
+      "nets": 11,
+      "permutations": 6,
+      "signature": "0ec839dba49245f3680fcb8aaf8344ea53db6c02080f1d1e075a6b3009645951",
+      "feature": "气压和湿度检测",
+      "changes": [
+        {
+          "pad": "1",
+          "from": "GND",
+          "feature": "气压和湿度检测",
+          "signature": "8dfddf6c5c47c6403db5224463fe39b8d0b04abaa95314e5b592c184213950d9"
+        },
+        {
+          "pad": "2",
+          "from": "CS_3V",
+          "feature": "气压和湿度检测",
+          "signature": "83f31afbb7c9e9f9874ff0a0c49f515821b19cab4799f65ea435521a0a2603a5"
+        },
+        {
+          "pad": "3",
+          "from": "SDI_3V",
+          "feature": "IC1 的装配用途",
+          "signature": "8da694facbbb0edfa64221f77442270e6d1bea195239ce1124b54267c99cdd0e"
+        },
+        {
+          "pad": "4",
+          "from": "SCK_3V",
+          "feature": "IC1 的装配用途",
+          "signature": "a67239385cb523b9e0db0b5402cd543a33ae6fa3a028de3f95d1527d40848fe8"
+        },
+        {
+          "pad": "5",
+          "from": "SDO/ADR",
+          "feature": "气压和湿度检测",
+          "signature": "049bb93f91305624bff1b74010ccc4a5814f90764399a657a115fd5aac4427a5"
+        },
+        {
+          "pad": "6",
+          "from": "3.3V",
+          "feature": "IC1 的装配用途",
+          "signature": "76e58ec5547231a0db069980347fbb197880b65cad4dfa8b3d9139cfae6e7025"
+        },
+        {
+          "pad": "7",
+          "from": "GND",
+          "feature": "气压和湿度检测",
+          "signature": "030397285658d19fb9b973d20405d22a95f54ffb9f3139cbcbc8323105ee8d84"
+        },
+        {
+          "pad": "8",
+          "from": "3.3V",
+          "feature": "IC1 的装配用途",
+          "signature": "5d9f501ad9611375fd2054d40bf167583711fac0e27fc5dda35dea41444ce92b"
+        }
+      ]
+    },
+    {
+      "repo": "Adafruit-BMP280-Breakout-PCB",
+      "ref": "U1",
+      "sha256": "b4f4a4beaea8bb8c213b3b7cb3859e43d0cb7a149cb11014a18f0f1bfc1de8e3",
+      "parts": 16,
+      "nets": 11,
+      "permutations": 6,
+      "signature": "47ff02bde45edb4031b48bbdb748bc7850f0067f5c3433e4dab579834e2ed4fe",
+      "feature": "气压检测",
+      "changes": [
+        {
+          "pad": "1",
+          "from": "GND",
+          "feature": "气压检测",
+          "signature": "0455f65bf28c7918f5823768a79bc98f11596bc199ee2f5077a7971989b5b2c7"
+        },
+        {
+          "pad": "2",
+          "from": "CS_3V",
+          "feature": "气压检测",
+          "signature": "c964f66e61427c157a87629da8c9876ec5c9e56ca2f211b74469a68c91837485"
+        },
+        {
+          "pad": "3",
+          "from": "SDI_3V",
+          "feature": "U1 的装配用途",
+          "signature": "338ce9b969bca191c09d026907ad81c46bcc4adc95f9a58d6073675d027b9f64"
+        },
+        {
+          "pad": "4",
+          "from": "SCK_3V",
+          "feature": "U1 的装配用途",
+          "signature": "b5d9ea72ec2558a35355e4eabb0d1122c57986c4e91a5250043604ea0e9f57c3"
+        },
+        {
+          "pad": "5",
+          "from": "SDO/ADR",
+          "feature": "气压检测",
+          "signature": "fe88a910fb3179fd0133b1042e55bbeb57487166bffa3bc8585d35d32a221f86"
+        },
+        {
+          "pad": "6",
+          "from": "3.3V",
+          "feature": "U1 的装配用途",
+          "signature": "bf141b4d0f528f281c9801fab6a075886bb6afcde5d741f68ee8620f449a122e"
+        },
+        {
+          "pad": "7",
+          "from": "GND",
+          "feature": "气压检测",
+          "signature": "9af3b316a568d050d7efcc92dda8f23c086b8cbfd37ecb66d39475e9eadf5543"
+        },
+        {
+          "pad": "8",
+          "from": "3.3V",
+          "feature": "U1 的装配用途",
+          "signature": "feb275f5de5ac1effe8ea0e73f2d5b40134eda13ad0fcd6337e5020bc162470a"
+        }
+      ]
+    },
+    {
+      "repo": "Adafruit-Feather-RP2040-RFM-PCB",
+      "ref": "U1",
+      "sha256": "83823f562394b7ad5bb83c735aa68ba41bc2d69a3015624df49af4a2aa11a225",
+      "parts": 57,
+      "nets": 61,
+      "permutations": 6,
+      "signature": "2643de9378968218e2668638731be8754e94a22add2f5cb5fd5d748c6132a340",
+      "feature": "外部闪存",
+      "changes": [
+        {
+          "pad": "1",
+          "from": "QSPI_CS",
+          "feature": "U1 的装配用途",
+          "signature": "aa95878e5431922535685fb59be426f5b442a36494548201013146d91db8bd41"
+        },
+        {
+          "pad": "2",
+          "from": "QSPI_DATA[1]",
+          "feature": "U1 的装配用途",
+          "signature": "7d37891d3e7cd7669d28387edb9cc62507179b07cbf8b516bb0e7ad85c3540ab"
+        },
+        {
+          "pad": "3",
+          "from": "QSPI_DATA[2]",
+          "feature": "外部闪存",
+          "signature": "a5c7a5aa3261d1bf46303477cf6b06517a6d1a2e3f6739dc102ccba3b5b0a8ed"
+        },
+        {
+          "pad": "4",
+          "from": "GND",
+          "feature": "外部闪存",
+          "signature": "66c42d8480bb8ab3f5bd99e001c86c4aa3b9b6a3f2088e255a0a93be1e54fd9a"
+        },
+        {
+          "pad": "5",
+          "from": "QSPI_DATA[0]",
+          "feature": "U1 的装配用途",
+          "signature": "43a6d940a5fa1566660636d78b25ebb74762d60213e07d072f5eba8347e177d6"
+        },
+        {
+          "pad": "6",
+          "from": "QSPI_SCK",
+          "feature": "U1 的装配用途",
+          "signature": "2b147f10b4640e315fbc4f5e1f6bd65730967bc181731a24f6f0df988f8612d1"
+        },
+        {
+          "pad": "7",
+          "from": "QSPI_DATA[3]",
+          "feature": "外部闪存",
+          "signature": "80e5d288954292af74aad0f627ac01fdcbd2afbb281991623aaec60fcd87c15f"
+        },
+        {
+          "pad": "8",
+          "from": "+3V3",
+          "feature": "U1 的装配用途",
+          "signature": "d26e1974584c869bc4d9595861679e3d7e813033e6a30b9bae319fdb3883ac72"
+        },
+        {
+          "pad": "PAD",
+          "from": "GND",
+          "feature": "外部闪存",
+          "signature": "424dcf520373ba3c793c39d5dad727941795d5ead3dc06ad5c1151873563aa49"
+        }
+      ]
+    },
+    {
+      "repo": "Adafruit-MCP4728-PCB",
+      "ref": "IC1",
+      "sha256": "197a749936362088f6dd363b52ba8f121b22b7c875b2c292c3ffa97e8926bcab",
+      "parts": 9,
+      "nets": 11,
+      "permutations": 6,
+      "signature": "44b3b9b2c999957ca45e0e399419c9bba934d3218a6089be1cad3458c74197e5",
+      "feature": "数模转换与模拟电压输出",
+      "changes": [
+        {
+          "pad": "1",
+          "from": "VCC",
+          "feature": "IC1 的 I²C 通信",
+          "signature": "3892b7eb7229d82e431502b25de08e55309f44b690f5c75b2e894f69710244cf"
+        },
+        {
+          "pad": "2",
+          "from": "SCL",
+          "feature": "通信时钟只有一个端点",
+          "signature": "1c222c0bc5c5768a0fa3a205710bf826ac64288dd45dd00b4ff53a6483b800af"
+        },
+        {
+          "pad": "3",
+          "from": "SDA",
+          "feature": "通信数据只有一个端点",
+          "signature": "edd8d03b8887db20d70dc8b7c5474120115c63cb74fd433dabc39fbb358c2958"
+        },
+        {
+          "pad": "4",
+          "from": "!LDAC",
+          "feature": "数模转换与模拟电压输出",
+          "signature": "08bca2b0eb8b2e5b62d5d0c0d2947636fbd3b32099426f06cc4ed8e479f4c9e0"
+        },
+        {
+          "pad": "5",
+          "from": "RDY",
+          "feature": "数模转换与模拟电压输出",
+          "signature": "a0a63b8cf8bdd769ce789610c095c2da44340de62257cabb9384bdd7d22ab53a"
+        },
+        {
+          "pad": "6",
+          "from": "VOUTA",
+          "feature": "IC1 的 I²C 通信",
+          "signature": "7218ddab9a16491c800a64bff2b80a82d59789d2dd6a4d65eb5e55ae1de0d929"
+        },
+        {
+          "pad": "7",
+          "from": "VOUTB",
+          "feature": "IC1 的 I²C 通信",
+          "signature": "41c7bf5a55e3121dc4deb1f692288d4cbb6cf276b9051fc0ea24dde2ef8f1fc5"
+        },
+        {
+          "pad": "8",
+          "from": "VOUTC",
+          "feature": "IC1 的 I²C 通信",
+          "signature": "0bb9da26c13f1d8519becd6227fb8ab302c99eb642396d729b1eea7dd7c1b114"
+        },
+        {
+          "pad": "9",
+          "from": "VOUTD",
+          "feature": "IC1 的 I²C 通信",
+          "signature": "f3628d5d17de467e42ead805bc394e819099dd7b28ff5362a199ec4094c2e85e"
+        },
+        {
+          "pad": "10",
+          "from": "GND",
+          "feature": "IC1 的装配用途",
+          "signature": "d992abae78d657d6d31884eaa807fc106f8c1ed1044c41ca4e3a0c5ed144b69d"
+        }
+      ]
+    },
+    {
+      "repo": "Adafruit-RFM-LoRa-Radio-Breakout-PCB",
+      "ref": "U1",
+      "sha256": "592011501f4b5f4f383d98c4215fda1fe5e63f814c71037611e34209229eb89a",
+      "parts": 13,
+      "nets": 20,
+      "permutations": 6,
+      "signature": "4757ac4c307360414f92bc17e343fe239ef9b89e59eb0dff75f9cd06012d7359",
+      "feature": "无线收发模块",
+      "changes": [
+        {
+          "pad": "1P",
+          "from": "N$1",
+          "feature": "U1 的装配用途",
+          "signature": "c8220bb73de36f74ea2348676cd766b02baa61b52b2c834fcd6d2bb9dbad0562"
+        },
+        {
+          "pad": "6P",
+          "from": "DIO0",
+          "feature": "无线收发模块",
+          "signature": "5424f56537f930583e8a089d9c7e6c12d50beceb3e3737c71f491ce50bf56b57"
+        },
+        {
+          "pad": "7P",
+          "from": "DIO1",
+          "feature": "无线收发模块",
+          "signature": "2a1b0b85f5713e71f0535305d2c0f241d50f3fac67fdc0c8656cc7074559d368"
+        },
+        {
+          "pad": "8P",
+          "from": "DIO2",
+          "feature": "无线收发模块",
+          "signature": "1a514dce409973d1a8a224b7e1313b3a5745ad3c29183b9b25a0e4414c5ab360"
+        },
+        {
+          "pad": "3P",
+          "from": "DIO3",
+          "feature": "无线收发模块",
+          "signature": "c3907e5db960515628049233c3e23b44cb272c052a7bbbc9895c6dff030f148b"
+        },
+        {
+          "pad": "4P",
+          "from": "DIO4",
+          "feature": "无线收发模块",
+          "signature": "d09fcb0d3f8bfcf9d5d6cdec6b38ce9f576a58accaed112975a72ee3a9da3fff"
+        },
+        {
+          "pad": "15P",
+          "from": "DIO5",
+          "feature": "无线收发模块",
+          "signature": "9e97d499e7ff3b06491f57a48e5106e791c1866bb5bb1c4db4ca7ac586468f02"
+        },
+        {
+          "pad": "2P",
+          "from": "GND",
+          "feature": "无线收发模块",
+          "signature": "3f967497ed809f0a5e3f7e651d000c94af135c2dbb20d73da52d98742f13f41c"
+        },
+        {
+          "pad": "9P",
+          "from": "GND",
+          "feature": "无线收发模块",
+          "signature": "90834abed0c5594eb3a12bc66a70614b308db0cdc7b320f168c61b0d61fba25f"
+        },
+        {
+          "pad": "16P",
+          "from": "GND",
+          "feature": "无线收发模块",
+          "signature": "40848d1c2eb7717b7f25a486ef40c7d149fc89066efb01898fe9ca2fdbb55c3e"
+        },
+        {
+          "pad": "10P",
+          "from": "MISO_3V",
+          "feature": "U1 的装配用途",
+          "signature": "e5346cd152df88af652936c9ba7e613c3cdb4a9af50cc55935dde92b14a1a540"
+        },
+        {
+          "pad": "11P",
+          "from": "MOSI_3V",
+          "feature": "U1 的装配用途",
+          "signature": "2cfd55d1d26cc88222fbd4dd358dc2089eab3a392c6a3e01fc6a85298b4bcd63"
+        },
+        {
+          "pad": "13P",
+          "from": "CS_3V",
+          "feature": "U1 的装配用途",
+          "signature": "ed11933dfd9b0a0ff8a3d89f9d90a277de924e329f5086f3a33e2d5fc9273b40"
+        },
+        {
+          "pad": "14P",
+          "from": "RST_3V",
+          "feature": "无线收发模块",
+          "signature": "b2e2323df3774ca78f2e403430c089a481baf94d1528b4985dd1ea81ae923c2a"
+        },
+        {
+          "pad": "12P",
+          "from": "SCK_3V",
+          "feature": "U1 的装配用途",
+          "signature": "2b916059c900f63b12b544535e4dfbc72dd71263f02678c069fbc48738c88827"
+        },
+        {
+          "pad": "5P",
+          "from": "3.3V",
+          "feature": "U1 的装配用途",
+          "signature": "bbe80559d77a76704f9200ff6099a4024de40ba77f846350314d12f6b7ec7d95"
+        }
+      ]
+    },
+    {
+      "repo": "Adafruit-SHT31-Sensor-Breakout-PCB",
+      "ref": "U2",
+      "sha256": "caa810f64b7c554c3ee1ce536e952ef68a185bb9442d04bc0c06c626f773f4ae",
+      "parts": 10,
+      "nets": 8,
+      "permutations": 6,
+      "signature": "a2150d66049c6139763aebd04091770975bd3cac885294e335c06f1cef539055",
+      "feature": "湿度检测",
+      "changes": [
+        {
+          "pad": "1",
+          "from": "SDA",
+          "feature": "通信数据只有一个端点",
+          "signature": "5b5abadd312f511754688afda560b851486e93514c4a67fb09301041f86fb41c"
+        },
+        {
+          "pad": "2",
+          "from": "ADDR",
+          "feature": "湿度检测",
+          "signature": "d79e52a839b3e709cf6d212f96a16376d2ccfbba8de37acdf3dadabfe1c750b0"
+        },
+        {
+          "pad": "3",
+          "from": "ALERT",
+          "feature": "湿度检测",
+          "signature": "72aa0d9c55fda2be1b2d11313dd87c6ceb23fb139780426da19db651f8414268"
+        },
+        {
+          "pad": "4",
+          "from": "SCL",
+          "feature": "通信时钟只有一个端点",
+          "signature": "a738e13c564074b823eb4a62d388bfeb28c6cb547abaebeec3b4d0b06768f2c2"
+        },
+        {
+          "pad": "5",
+          "from": "VCC",
+          "feature": "U2 的 I²C 通信",
+          "signature": "ec7ae89a4356457f0bedcddb4462667e7175d73d22a9423607c3a88a8ea2bfd2"
+        },
+        {
+          "pad": "6",
+          "from": "!RESET",
+          "feature": "湿度检测",
+          "signature": "9afeba90efc0dba4a0dc6bf1cad3017d861875bec514a2fc46d48d2d706e5922"
+        },
+        {
+          "pad": "7",
+          "from": "GND",
+          "feature": "湿度检测",
+          "signature": "fe44524ce3ed98dd2b64d38ea9b82eee02a19c0d54c735db5c6cefdf0eb416ef"
+        },
+        {
+          "pad": "8",
+          "from": "GND",
+          "feature": "湿度检测",
+          "signature": "2ad225e89d07488c02e0082b86e863f666f293228660529a87090e8a913fe912"
+        },
+        {
+          "pad": "THERMAL",
+          "from": "GND",
+          "feature": "湿度检测",
+          "signature": "c69b8312b3f00496bb03d31344ed7387eff5d8453360cd4b6ef58bd5792c9759"
+        }
+      ]
+    },
+    {
+      "repo": "Adafruit-TPA2016-PCB",
+      "ref": "IC1",
+      "sha256": "4074e4440da19e4926db94fda7a135198fbad2d5ed6dc3b987f2bae6b04c39b5",
+      "parts": 18,
+      "nets": 20,
+      "permutations": 6,
+      "signature": "81c03c713afc39870460128d2a59cb05ec48010e813fc02a743e25e0b58d1c7a",
+      "feature": "扬声器音频功放",
+      "changes": [
+        {
+          "pad": "P$3",
+          "from": "AGND",
+          "feature": "扬声器音频功放",
+          "signature": "4c72317793c615e53475ec20e3c25f29bca9a966edc068caa1ca9d98723d9de3"
+        },
+        {
+          "pad": "P$13",
+          "from": "AVDD",
+          "feature": "扬声器音频功放",
+          "signature": "0da3e3c2d423ef57aef418ac79033c744cff1a2e9a766fd6e98d30b3a9fc2a48"
+        },
+        {
+          "pad": "P$1",
+          "from": "N$1",
+          "feature": "扬声器音频功放",
+          "signature": "05075ac189274c8362b36d8cf56a577691e686bc33be6cd1b79d87fd18b1e07e"
+        },
+        {
+          "pad": "P$2",
+          "from": "N$2",
+          "feature": "扬声器音频功放",
+          "signature": "2cf2d87749469e55deb82d5102b64b3201517afc122fb43a5fbac649c52c900d"
+        },
+        {
+          "pad": "P$15",
+          "from": "N$4",
+          "feature": "扬声器音频功放",
+          "signature": "3d37e662e012f9a6a10deb3e013b522a0d025dbad560013fb733d44caed7b891"
+        },
+        {
+          "pad": "P$14",
+          "from": "N$3",
+          "feature": "扬声器音频功放",
+          "signature": "0282900c0e3bc583bb8bbf52873cdbe03175f5d47a2a5e45626df452b2c2a15b"
+        },
+        {
+          "pad": "P$6",
+          "from": "OUT_L_P",
+          "feature": "扬声器音频功放",
+          "signature": "2fdc5a2ec059d6818094e4727e0ad1de47157b9369c4a8c053a504ed3c4c182e"
+        },
+        {
+          "pad": "P$7",
+          "from": "OUT_L_N",
+          "feature": "扬声器音频功放",
+          "signature": "04d43ba1861403b13bb161ffda7182b8f4ed7706cb729d76fd819523c20afdca"
+        },
+        {
+          "pad": "P$10",
+          "from": "OUT_R_P",
+          "feature": "扬声器音频功放",
+          "signature": "b3b315b299dfbd2ab14cffed7c054ab66576c5548291c94664431f13410b3b78"
+        },
+        {
+          "pad": "P$9",
+          "from": "OUT_R_N",
+          "feature": "扬声器音频功放",
+          "signature": "d51b56dd2d9b3f0dcca22cc418124f7661db29170c96fb6881001e8c605712f5"
+        },
+        {
+          "pad": "P$8",
+          "from": "GND",
+          "feature": "扬声器音频功放",
+          "signature": "3f1e2504998ee55672d7c7252b56ffb3541c5bfdd4a23b792b58e5f2eeec2d0b"
+        },
+        {
+          "pad": "P$4",
+          "from": "VDD",
+          "feature": "扬声器音频功放",
+          "signature": "b7ae9e016cac83f4e1da0bd0cf4f5ae1852c87ca0386b03d89f3f24a24249fa7"
+        },
+        {
+          "pad": "P$5",
+          "from": "VDD",
+          "feature": "扬声器音频功放",
+          "signature": "7a4013e1632fcc6efa361e01afe7789d38b479956b62b6c1676a22f0d46c706d"
+        },
+        {
+          "pad": "P$11",
+          "from": "VDD",
+          "feature": "扬声器音频功放",
+          "signature": "d5b5937506cbf0535054bb49bd0770e764cb261a0ed4e9296c08d73c3398c752"
+        },
+        {
+          "pad": "P$12",
+          "from": "VDD",
+          "feature": "扬声器音频功放",
+          "signature": "584b326caa19b43ed50633c05553e141e6abe74667acac9e81ee3550a7ef0665"
+        },
+        {
+          "pad": "P$17",
+          "from": "SCL",
+          "feature": "通信时钟只有一个端点",
+          "signature": "450d04453c81e07d811a1a6724a0b0ad6934f4849fe5f57a18a12cc73f9b8c33"
+        },
+        {
+          "pad": "P$19",
+          "from": "SDA",
+          "feature": "通信数据只有一个端点",
+          "signature": "3092cb12126b81986ff5d34db4ae853e1465833575ec955218d899742db3a8cc"
+        },
+        {
+          "pad": "P$18",
+          "from": "SHUTDOWN",
+          "feature": "扬声器音频功放",
+          "signature": "145400495ede46a04aaafb2cee20eeb3a97c50cd3ce830cf15b1b954e6553f68"
+        },
+        {
+          "pad": "P$21",
+          "from": "GND",
+          "feature": "扬声器音频功放",
+          "signature": "d87485086e50103e775fc4cff4d9f022286c948dd07c3c34f2d61b4bbde1fe0b"
+        }
+      ]
+    },
+    {
+      "repo": "Adafruit-USB-LiIon-LiPoly-Charger-PCB",
+      "ref": "U1",
+      "sha256": "e1a7d638f65b1b4650dff42abb3714a9b71bd0af723f6cdf3eead47ddf89eca1",
+      "parts": 20,
+      "nets": 12,
+      "permutations": 6,
+      "signature": "e61369dd84663b28916cff5284f5d19ad37871521eedc29bb45f0cf57851d09b",
+      "feature": "电池充电管理",
+      "changes": [
+        {
+          "pad": "P$5",
+          "from": "GND",
+          "feature": "U1 的装配用途",
+          "signature": "cc75ee96abaacde012e668077de645a3acf54d6c5e506c7c4f025f388089aecb"
+        },
+        {
+          "pad": "P$7",
+          "from": "N$6",
+          "feature": "电池充电管理",
+          "signature": "c9147a4287175750c27e503d0e00803dbbd6de63e2834077c2e6471a9959fe2d"
+        },
+        {
+          "pad": "P$6",
+          "from": "N$16",
+          "feature": "U1 的装配用途",
+          "signature": "80f391a35dc6c8f7bdd05169f990945947b2d5a56b8df5318a0aa2b3fb34bf66"
+        },
+        {
+          "pad": "P$3",
+          "from": "N$3",
+          "feature": "电池充电管理",
+          "signature": "9e22b0e47b3d95611958b87c38adba48a09c4351eecd6e3e41956ce1f9704550"
+        },
+        {
+          "pad": "P$4",
+          "from": "N$4",
+          "feature": "电池充电管理",
+          "signature": "7e6c2acd3e08a34b0294405e44445582e49bb155d6ee6498154f235d44e209c3"
+        },
+        {
+          "pad": "P$8",
+          "from": "N$5",
+          "feature": "电池充电管理",
+          "signature": "fcb6e9ad844706fa0a1ff202268e48692566dae4922f96edb1668733e59bb3df"
+        },
+        {
+          "pad": "P$9",
+          "from": "BATT",
+          "feature": "U1 的装配用途",
+          "signature": "af6d12980cca742d588be4f7ab0ce9d75f5caddda39229fa60103b66fc890422"
+        },
+        {
+          "pad": "P$10",
+          "from": "BATT",
+          "feature": "U1 的装配用途",
+          "signature": "10a0dccc45a75719a7758b77da62e7474fdbf01dd0b1984f0979e51f92987580"
+        },
+        {
+          "pad": "P$1",
+          "from": "5.0V",
+          "feature": "U1 的装配用途",
+          "signature": "c10863348da01f1edf1b14da178d85c067b6746d066a886cc0d8d65c292da4fb"
+        },
+        {
+          "pad": "P$2",
+          "from": "5.0V",
+          "feature": "U1 的装配用途",
+          "signature": "43a420e6cfd1ea9ae13893439b58b7d57d366cf49a930871eb244c4c64eae07b"
+        }
+      ]
+    },
+    {
+      "repo": "MCP4725_Breakout",
+      "ref": "U1",
+      "sha256": "fa0b20cef5f761888d02013e362be58c10c7dab054688d6a5b17507aa15d2369",
+      "parts": 9,
+      "nets": 9,
+      "permutations": 6,
+      "signature": "d3829499661caec96b7a53356dee8cab24bad6bcba78c471bc05976491c8cdf3",
+      "feature": "数模转换与模拟电压输出",
+      "changes": [
+        {
+          "pad": "1",
+          "from": "VOUT",
+          "feature": "U1 的 I²C 通信",
+          "signature": "1a853e169932ce9fdfa4f068e300c026beadf4d21e330c38c836f0b42ea1595b"
+        },
+        {
+          "pad": "2",
+          "from": "GND",
+          "feature": "U1 的装配用途",
+          "signature": "8f05aa0d41c97b5ef034889102bd4f60d7fb7ee0f3c1c09a94bfed0b9ee23669"
+        },
+        {
+          "pad": "3",
+          "from": "VCC",
+          "feature": "U1 的 I²C 通信",
+          "signature": "a6406df766b21bb37c47ab3827e1c1bb78f7a0823080c88e02cfe262f7adba4c"
+        },
+        {
+          "pad": "4",
+          "from": "SDA",
+          "feature": "通信数据只有一个端点",
+          "signature": "59cf0c364406e2a32bcddfa6e488aa514e50251fb1febd7c4f56fdea78e718fe"
+        },
+        {
+          "pad": "5",
+          "from": "SCL",
+          "feature": "通信时钟只有一个端点",
+          "signature": "97bc97d9d77fae686c116c21fd2f73a49077dc97652c3f5968f58326e2fcd2d0"
+        },
+        {
+          "pad": "6",
+          "from": "N$3",
+          "feature": "数模转换与模拟电压输出",
+          "signature": "38acc04c68a58817ac715c5d96b8df08c562c038c1f732c7e6972df67700cb2d"
+        }
+      ]
+    },
+    {
+      "repo": "SparkFun_BME280_Breakout_Board",
+      "ref": "U1",
+      "sha256": "7af5da495178987d748538128477fc1e250d6957fccd4c63435be700c9d7dfab",
+      "parts": 12,
+      "nets": 10,
+      "permutations": 6,
+      "signature": "fa594f34216203af44fdda2bd6d503fc8e65b8d88eb0d306b282fcae5a23bb05",
+      "feature": "气压和湿度检测",
+      "changes": [
+        {
+          "pad": "P$2",
+          "from": "!CS",
+          "feature": "气压和湿度检测",
+          "signature": "cccc9d18843b1a882fa4841a6532591f6e9cd5e00916c08230156beca20b6deb"
+        },
+        {
+          "pad": "P$1",
+          "from": "GND",
+          "feature": "气压和湿度检测",
+          "signature": "597593b15bf386292eb25c433ba0937a9a13398c939398b1b642eb00c8bc8ab9"
+        },
+        {
+          "pad": "P$7",
+          "from": "GND",
+          "feature": "气压和湿度检测",
+          "signature": "8686650c760665ae00d006e092250ec610cdf002ce3ee45ab74c12ba9014effb"
+        },
+        {
+          "pad": "P$4",
+          "from": "SCK/SCL",
+          "feature": "U1 的装配用途",
+          "signature": "a4ce8099b1e2f0cd31a7871dce3eee9d4f35248648225067ec6f948f2244c5c2"
+        },
+        {
+          "pad": "P$3",
+          "from": "SDI/SDA",
+          "feature": "U1 的装配用途",
+          "signature": "2493e2ec141f8aabbe5c88742036300f8b9d5a20dc98008bdb35cd4ab1949b75"
+        },
+        {
+          "pad": "P$5",
+          "from": "SDO/ADR",
+          "feature": "气压和湿度检测",
+          "signature": "6d7a9b24f2c50debd3bfd81da2f1fa42afed347a771d351327fd3d7da1351029"
+        },
+        {
+          "pad": "P$8",
+          "from": "3.3V",
+          "feature": "带片选的串行外设",
+          "signature": "d16c3d8ff527ccf1ab12638ad32e7c6b58c92ce9e9abaf244a00075162a5f4a3"
+        },
+        {
+          "pad": "P$6",
+          "from": "3.3V",
+          "feature": "带片选的串行外设",
+          "signature": "71302b9de39c1ee3ad44ddb854b8bc34b0b1a6e976b6f4978dc9147fbfb4cfe3"
+        }
+      ]
+    },
+    {
+      "repo": "SparkFun_Qwiic_Power_Switch",
+      "ref": "U2",
+      "sha256": "f3bb53382f8f1b9711e506011380e8b2cc8a1f929004a711036940283dd0e3e8",
+      "parts": 27,
+      "nets": 22,
+      "permutations": 6,
+      "signature": "d9e39da39e20cc61ae7e95b1385ab206636851797c9a23ad52ccdd5dc91379af",
+      "feature": "总线输入输出扩展",
+      "changes": [
+        {
+          "pad": "1",
+          "from": "GPIO0",
+          "feature": "总线输入输出扩展",
+          "signature": "2370656e5d55331d6b25d42f8e80241d924f21b4a14f3d3ba98425ea19b55c5c"
+        },
+        {
+          "pad": "2",
+          "from": "GPIO1",
+          "feature": "总线输入输出扩展",
+          "signature": "269387c3911b17efe7c21b03d7504548139c4a0900332f8130b6f96f7a26ac66"
+        },
+        {
+          "pad": "3",
+          "from": "GPIO2",
+          "feature": "总线输入输出扩展",
+          "signature": "b2060bfae786cb561f974b8dba902d83fa58e357286b2bb37ae4293fedc4165f"
+        },
+        {
+          "pad": "4",
+          "from": "GND",
+          "feature": "U2 的装配用途",
+          "signature": "c111394aaedba56fa55b2c65b6856c1dc6c295b3aa6f5f398dbb65647d3ae7fc"
+        },
+        {
+          "pad": "5",
+          "from": "GPIO3",
+          "feature": "总线输入输出扩展",
+          "signature": "df2e0cbee446b5a9315f08d6699a7d52c3ad4e04dbd9c16b08d43b5e0d7deb8d"
+        },
+        {
+          "pad": "6",
+          "from": "SCL",
+          "feature": "通信时钟只有一个端点",
+          "signature": "db082917cf2cb9940960631ac6693abf9efb9b0816fc90e4d70af7747595143e"
+        },
+        {
+          "pad": "7",
+          "from": "SDA",
+          "feature": "通信数据只有一个端点",
+          "signature": "477405f1fe3440aecb88e8eb21a8ed5174153189aba301ac49300d632b0e4241"
+        },
+        {
+          "pad": "8",
+          "from": "3.3V",
+          "feature": "U2 的 I²C 通信",
+          "signature": "95c9e19954e1089eb5b4d4535455ca806fef916dbb392a8c51f3a095de3b8711"
+        }
+      ]
+    }
+  ]
+}

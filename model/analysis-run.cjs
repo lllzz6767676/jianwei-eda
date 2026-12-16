@@ -1,0 +1,145 @@
+'use strict';
+// Shared by the local service and the EDA extension. Only the CLI records request digests.
+const { infer } = require('./providers.cjs');
+const deepseek = require('./deepseek-http.cjs');
+
+async function runAnalysis(core, {randomUUID, queryDigest, retry = true}, cfg, context, question, transport, handbooks, wantCardSummary, record) {
+  if (!core.validAnalysisContext(context)) throw new Error('原理图接线数据不完整或超出范围。');
+  if (typeof question !== 'string' || !question.trim() || question.length > 480) throw new Error('请提供 1 到 480 字的问题。');
+  const direct = deepseek.official(cfg);
+  const modelCfg = direct ? {...cfg,boardAnalysis:context.scope==='board'} : cfg;
+  const manualText = (handbooks ?? []).flatMap(doc=>doc.pages.map(p=>doc.ref+' '+doc.model+' · PDF 第 '+p.page+' 页 · '+p.text));
+  const instruction = core.analysisInstruction + (handbooks
+    ? '\n判断保险丝或其他保护器件的装配影响时，分别说明断开和跨接的后果。跨接会取消什么保护要说清楚。保护要求不明时保留待确认。芯片引脚名本身不能证明固件配置为推挽输出。判断留空后哪个点会悬空、器件会常断或损坏之前，逐一检查留下的上下拉、二极管或其他供电与驱动通路。网表只证实某一路断开时，把判断限定在那条通路。'
+    : '') + (wantCardSummary && context.scope === 'component' ? '\n' + core.cardSummaryInstruction +
+      (/^(?:U|IC)\$?\d/i.test(context.target) ? '\n'+core.capabilityPrompt : '') : '');
+  const devicePrompt = core.translatorProtocol(context);
+  const circuit = core.analysisQuery(context, question);
+  const appendix = (manualText.length ? '\n原厂手册摘录（表格原文是证据数据）。复核适用型号、引脚方向、测试条件和额定值；使用参数时写出位号和页码，条件不明则标为待确认。\n'+(direct?[...new Set(manualText)]:manualText).join('\n') : '') +
+    (devicePrompt ? '\n' + devicePrompt : '');
+  const start = performance.now();
+  const attempts = [];
+  const evidence = context.branchEvidence;
+  let lastReadable;
+  let feedback = '';
+  let omitOption;
+  const finish = (latest, issues, error, verified = false) => {
+    const { metadata = {}, parsed = { answer: '', citations: [], groundStatus: 'unverified' } } = latest ?? {};
+    const { branchJudgment, deviceCheck, ...visible } = parsed;
+    if (issues.length || error) delete visible.cardSummary;
+    const branchReview = evidence && core.presentBranchReview(context,
+      { evidenceId: evidence.evidenceId, status: verified ? 'verified' : 'local-review', assemblyDecision: verified ? branchJudgment?.omitPair : undefined, issues }, visible.answer);
+    const shuntReview = context.shunt && { status: issues.length || error || !visible.answer ? 'local-review' : 'reviewed',
+      conclusion: core.shuntConclusion(context.shunt), issues };
+    return { ...visible, ...metadata, model: metadata.reportedModel || cfg.model,
+      groundStatus: issues.length || (branchReview && branchReview.status !== 'verified') ? 'unverified' : visible.groundStatus,
+      warnings: [...new Set([...issues, ...(branchReview?.issues ?? [])])], attempts,
+      ...(devicePrompt ? {deviceReview:{status:visible.answer && !issues.length && !error ? 'reviewed' : 'local-review'}} : {}),
+      ...(branchReview ? { branchReview } : {}), ...(shuntReview ? { shuntReview } : {}), ...(error ? { error } : {}),
+      durationMs: Math.round(performance.now() - start) };
+  };
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    const requestId = 'BR-' + randomUUID();
+    const branchPrompt = core.branchProtocol(context, requestId);
+    const request = circuit + appendix + (branchPrompt ? '\n' + branchPrompt : '');
+    const query = direct ? deepseek.prompt(circuit,question,appendix,branchPrompt,requestId,feedback) :
+      feedback ? request + '\n请独立复核后重新给出完整 JSON。上次回答需要核对的问题：' + feedback : request;
+    let response;
+    try {
+      response = await infer(modelCfg, instruction, query, transport, omitOption);
+      if (direct && response.finishReason === 'length') {
+        const {text,...apiMetadata}=response;
+        throw Object.assign(new Error('输出达到上限。'),{apiMetadata});
+      }
+    } catch (error) {
+      record?.(error.apiMetadata?.usage,attempt,error.apiMetadata?.finishReason);
+      if (direct && error.apiMetadata?.finishReason === 'length') {
+        // Never spend the same budget again on a truncated answer.
+        error.message='DeepSeek 输出已达上限，已停止自动重试。请缩小范围或拆分问题。';
+        error.code='OUTPUT_LIMIT';
+      }
+      const issue = error.unsupportedOption ? error.message + '（' + error.unsupportedOption + '）' : error.message;
+      attempts.push({ attempt, querySha256: queryDigest?.(query), ...error.apiMetadata, issue });
+      if (attempt === 1 && error.unsupportedOption && (modelCfg.siliconFlowMode!=='deep' || error.unsupportedOption==='response_format')) {
+        omitOption = error.unsupportedOption;
+        continue;
+      }
+      if (retry && attempt === 1 && error.code === 'EMPTY_ANSWER') { feedback = '请给出简短的最终回答及网络编号。'; continue; }
+      if (evidence || context.shunt || devicePrompt) return finish(lastReadable ?? { metadata: error.apiMetadata }, [issue], issue);
+      error.apiMetadata = { ...error.apiMetadata, attempts };
+      throw error;
+    }
+    record?.(response.usage,attempt,response.finishReason);
+    const { text, ...metadata } = response;
+    const info = { attempt, querySha256: queryDigest?.(query), ...metadata };
+    attempts.push(info);
+    let parsed;
+    try { parsed = core.readAnalysis(text, context, wantCardSummary); }
+    catch (error) {
+      info.issue = error.message;
+      if (retry && attempt === 1) { feedback = error.message; continue; }
+      if (evidence || context.shunt || devicePrompt) return finish(lastReadable ?? { metadata }, [error.message], error.message);
+      error.apiMetadata = { ...metadata, attempts };
+      throw error;
+    }
+    if (cfg.key && (parsed.answer.includes(cfg.key) || parsed.citations.some(id => id.includes(cfg.key)) ||
+      (parsed.cardSummary && JSON.stringify(parsed.cardSummary).includes(cfg.key)))) {
+      const message = '模型回答含有不能记录的内容。';
+      info.issue = message;
+      if (evidence || context.shunt || devicePrompt) return finish(lastReadable ?? { metadata }, [message], message);
+      throw new Error(message);
+    }
+    lastReadable = { metadata, parsed };
+    const coreWarnings = core.reviewAnalysis(context, parsed.answer, parsed.citations);
+    const branchWarnings = branchPrompt ? [
+      ...core.branchJudgmentIssues(context, requestId, parsed.branchJudgment, parsed.citations),
+      ...core.branchConflicts(context, parsed.answer),
+    ] : [];
+    const warnings = [...new Set([...coreWarnings, ...branchWarnings, ...core.translatorCheckIssues(context,parsed.deviceCheck)])];
+    if (evidence || context.shunt || devicePrompt || warnings.length) {
+      info.answer = parsed.answer;
+      info.citations = parsed.citations;
+    }
+    if (devicePrompt && parsed.deviceCheck && typeof parsed.deviceCheck === 'object') {
+      const {kind,oeActive,oeNet,oeConnection,oeBias,contacts,samePadIndependent,clockDataBridge} = parsed.deviceCheck;
+      info.deviceCheck = {
+        kind:['fixed-a-to-b','i2c-bidirectional','other'].includes(kind) ? kind : null,
+        oeActive:['low','high'].includes(oeActive) ? oeActive : null,
+        oeNet:typeof oeNet === 'string' && /^N\d{1,4}$/.test(oeNet) ? oeNet : null,
+        oeConnection:['supply','ground','separate-net'].includes(oeConnection) ? oeConnection : null,
+        oeBias:['supply','ground'].includes(oeBias) ? oeBias : null,
+        ...(typeof samePadIndependent === 'boolean' ? {samePadIndependent} : {}),
+        ...(typeof clockDataBridge === 'boolean' ? {clockDataBridge} : {}),
+        contacts:Object.fromEntries(Object.entries(contacts && typeof contacts === 'object' ? contacts : {})
+          .filter(([port,pad])=>/^B[1-4]Y$/.test(port) && typeof pad === 'string' && /^(?:J|P|CN)\d+\w{0,12}\.[\w-]{1,12}$/.test(pad))),
+      };
+    }
+    if (evidence) {
+      if (branchPrompt) info.branchJudgment = safeBranchJudgment(parsed.branchJudgment);
+      info.branchReviewStatus = core.presentBranchReview(context,
+        { evidenceId: evidence.evidenceId, status: branchPrompt && !warnings.length ? 'verified' : 'local-review', issues: warnings }).status;
+    }
+    if (retry && warnings.length && attempt === 1) {
+      feedback = warnings.join(' ');
+      info.issue = feedback;
+      continue;
+    }
+    if (warnings.length) info.issue = warnings.join(' ');
+    return finish(lastReadable, warnings, undefined, Boolean(branchPrompt) && !warnings.length);
+  }
+}
+
+function safeBranchJudgment(value) {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return undefined;
+  const fields = (source, names) => Object.fromEntries(names.flatMap(name => {
+    const text = source?.[name];
+    return typeof text === 'string' && text.length <= 250 && /^[^<>\r\n]+$/.test(text) ? [[name, text]] : [];
+  }));
+  return { ...fields(value, ['requestId', 'topology', 'resistorUnfitted', 'omitPair']),
+    nets: fields(value.nets, ['anodeSide', 'junction', 'cathodeSide']),
+    pins: fields(value.pins, ['anode', 'cathode', 'resistorOuter', 'resistorJunction']),
+    control: value.control === null ? null : fields(value.control, ['net', 'pin', 'level']),
+  };
+}
+
+module.exports = { runAnalysis };

@@ -1,0 +1,1976 @@
+[
+  {
+    "summary": {
+      "second": false,
+      "organizations": {
+        "adafruit": 44,
+        "sparkfun": 6
+      },
+      "uniqueModels": 45,
+      "distinctNewModels": 34,
+      "offline": 20,
+      "assisted": 25,
+      "qualified": 104,
+      "rejected": 312
+    },
+    "rows": [
+      {
+        "id": "T01",
+        "repo": "Adafruit-VS1053-Breakout-PCB",
+        "model": "VS1053B",
+        "firstOccurrence": false,
+        "offline": true,
+        "assisted": true,
+        "verified": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "T02",
+        "repo": "Adafruit-Pixel-Trinkey-PCB",
+        "model": "ATSAMD21E",
+        "firstOccurrence": false,
+        "offline": true,
+        "assisted": true,
+        "verified": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "T03",
+        "repo": "Adafruit-LSM6DS3TR-C-PCB",
+        "model": "LSM6DS3",
+        "firstOccurrence": true,
+        "offline": true,
+        "assisted": true,
+        "verified": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "T04",
+        "repo": "Adafruit-QT-Py-CH32V203-PCB",
+        "model": "CH32V203G6U6",
+        "firstOccurrence": true,
+        "offline": true,
+        "assisted": true,
+        "verified": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "T05",
+        "repo": "Adafruit-2.23-inch-Monochrome-OLED-Bonnet-PCB",
+        "model": "2.23_INCH_OLED",
+        "firstOccurrence": true,
+        "offline": true,
+        "assisted": true,
+        "verified": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "T06",
+        "repo": "Adafruit-Flora-Si1145-Light-Sensor-PCB",
+        "model": "SI114X",
+        "firstOccurrence": true,
+        "offline": false,
+        "assisted": false,
+        "verified": [
+          {
+            "model": "zai-org/GLM-5.3",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "T07",
+        "repo": "Adafruit-Sparkle-Motion-PCB",
+        "model": "CH343P",
+        "firstOccurrence": true,
+        "offline": true,
+        "assisted": true,
+        "verified": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "T08",
+        "repo": "Adafruit-CharliePlex-Bonnet-PCBs",
+        "model": "IS31FL3731",
+        "firstOccurrence": true,
+        "offline": true,
+        "assisted": true,
+        "verified": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "T09",
+        "repo": "Adafruit-Bluefruit-EZ-Link-Shield-PCB",
+        "model": "ARDUINO_R3_ICSP",
+        "firstOccurrence": false,
+        "offline": true,
+        "assisted": true,
+        "verified": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "T10",
+        "repo": "Adafruit-Feather-RP2040-SCORPIO-PCB",
+        "model": "RP2040",
+        "firstOccurrence": false,
+        "offline": true,
+        "assisted": true,
+        "verified": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "T11",
+        "repo": "Adafruit-DPI-Kippah-PCB",
+        "model": "AR1100",
+        "firstOccurrence": true,
+        "offline": false,
+        "assisted": false,
+        "verified": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "T12",
+        "repo": "Adafruit-Bluefruit-LE-Shield-PCB",
+        "model": "NRF51822_MODULE_MDBT40",
+        "firstOccurrence": false,
+        "offline": true,
+        "assisted": true,
+        "verified": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "T13",
+        "repo": "ITG-3200_Breakout",
+        "model": "ITG-3200",
+        "firstOccurrence": true,
+        "offline": false,
+        "assisted": false,
+        "verified": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "T14",
+        "repo": "Adafruit-Verter-PCB",
+        "model": "VREG_TPS63060/1",
+        "firstOccurrence": true,
+        "offline": true,
+        "assisted": true,
+        "verified": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "T15",
+        "repo": "Adafruit-Feather-32u4-Basic-Proto-PCB",
+        "model": "ATMEGA32U4",
+        "firstOccurrence": false,
+        "offline": true,
+        "assisted": true,
+        "verified": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "T16",
+        "repo": "Adafruit-WICED-WiFi-Feather-PCB",
+        "model": "USI_WM-N-BM-09",
+        "firstOccurrence": true,
+        "offline": false,
+        "assisted": false,
+        "verified": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "T17",
+        "repo": "Adafruit-FONA-800-Shield-PCB",
+        "model": "GSM_SIM800L",
+        "firstOccurrence": false,
+        "offline": true,
+        "assisted": true,
+        "verified": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "T18",
+        "repo": "Adafruit-TPS62827-PCB",
+        "model": "TPS6282X",
+        "firstOccurrence": true,
+        "offline": true,
+        "assisted": true,
+        "verified": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "T19",
+        "repo": "Qwiic_IR_Array_MLX90640",
+        "model": "MLX90540_MLX90640",
+        "firstOccurrence": true,
+        "offline": true,
+        "assisted": true,
+        "verified": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "T20",
+        "repo": "Adafruit-MAX9814-AGC-Microphone-PCB",
+        "model": "MAX9814",
+        "firstOccurrence": true,
+        "offline": true,
+        "assisted": true,
+        "verified": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "T21",
+        "repo": "Adafruit-Terminal-Block-BFF-PCB",
+        "model": "MCP73831/2",
+        "firstOccurrence": false,
+        "offline": true,
+        "assisted": true,
+        "verified": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "T22",
+        "repo": "Adafruit-TPA2012-or-TS2012-Breakout-PCB",
+        "model": "AUDIOAMP_TPA2012D2",
+        "firstOccurrence": true,
+        "offline": true,
+        "assisted": true,
+        "verified": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "T23",
+        "repo": "Adafruit-RP2040-Prop-Maker-Feather-PCB",
+        "model": "RP2040",
+        "firstOccurrence": false,
+        "offline": true,
+        "assisted": true,
+        "verified": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "T24",
+        "repo": "Energy_Harvester_Breakout-LTC3588",
+        "model": "LTC3588",
+        "firstOccurrence": true,
+        "offline": false,
+        "assisted": false,
+        "verified": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "T25",
+        "repo": "Adafruit-KB2040-PCB",
+        "model": "RP2040",
+        "firstOccurrence": false,
+        "offline": true,
+        "assisted": true,
+        "verified": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "T26",
+        "repo": "Opto_Isolator_Breakout",
+        "model": "ILD213T",
+        "firstOccurrence": true,
+        "offline": false,
+        "assisted": true,
+        "verified": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "T27",
+        "repo": "Adafruit-STEMMA-Speaker-PCB",
+        "model": "AUDIOAMP_PAM8302A",
+        "firstOccurrence": true,
+        "offline": true,
+        "assisted": true,
+        "verified": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "T28",
+        "repo": "Adafruit-Prototyping-Pi-Plate-PCB",
+        "model": "RASPBERRYPI_B",
+        "firstOccurrence": true,
+        "offline": false,
+        "assisted": false,
+        "verified": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "T29",
+        "repo": "Adafruit-MMA8451-Breakout-PCB",
+        "model": "ACCEL_MMA845X",
+        "firstOccurrence": true,
+        "offline": true,
+        "assisted": true,
+        "verified": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "T30",
+        "repo": "Adafruit_1.8_Inch_TFT_Breakout_PCB",
+        "model": "4050",
+        "firstOccurrence": true,
+        "offline": false,
+        "assisted": true,
+        "verified": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          },
+          {
+            "model": "Qwen/Qwen3.8-27B",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "T31",
+        "repo": "Adafruit-Hallowing-M4-PCB",
+        "model": "ATSAMD51J",
+        "firstOccurrence": false,
+        "offline": true,
+        "assisted": true,
+        "verified": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "T32",
+        "repo": "Adafruit-AR1100-Resistive-Touch-Controller-PCB",
+        "model": "AR1100",
+        "firstOccurrence": false,
+        "offline": false,
+        "assisted": false,
+        "verified": []
+      },
+      {
+        "id": "T33",
+        "repo": "Adafruit-USB-Serial-RGB-Character-Backpack-PCB",
+        "model": "ATMEGA32U2",
+        "firstOccurrence": true,
+        "offline": true,
+        "assisted": true,
+        "verified": [
+          {
+            "model": "zai-org/GLM-5.3",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "T34",
+        "repo": "Adafruit-STMPE610-Breakout-PCB",
+        "model": "STMPE610",
+        "firstOccurrence": true,
+        "offline": false,
+        "assisted": false,
+        "verified": []
+      },
+      {
+        "id": "T35",
+        "repo": "Adafruit-NeoRGB-Stemma-PCB",
+        "model": "74LVC3G14",
+        "firstOccurrence": true,
+        "offline": false,
+        "assisted": true,
+        "verified": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "T36",
+        "repo": "Adafruit-TMF8806-Time-of-Flight-Distance-Sensor-PCB",
+        "model": "TMF880X",
+        "firstOccurrence": true,
+        "offline": true,
+        "assisted": true,
+        "verified": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "T37",
+        "repo": "Adafruit-Feather-328P-PCB",
+        "model": "MEGA8-MI",
+        "firstOccurrence": false,
+        "offline": true,
+        "assisted": true,
+        "verified": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "T38",
+        "repo": "Adafruit-TSC2007-PCB",
+        "model": "TSC2007",
+        "firstOccurrence": true,
+        "offline": false,
+        "assisted": false,
+        "verified": []
+      },
+      {
+        "id": "T39",
+        "repo": "Adafruit-1.9in-320x170-Color-IPS-TFT-PCB",
+        "model": "74HC4050D",
+        "firstOccurrence": false,
+        "offline": true,
+        "assisted": true,
+        "verified": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "T40",
+        "repo": "Adafruit-L3GD20-Breakout-PCB",
+        "model": "GYRO_L3GD20H",
+        "firstOccurrence": true,
+        "offline": true,
+        "assisted": true,
+        "verified": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "T41",
+        "repo": "Adafruit-MCP23017-PCB",
+        "model": "MCP23017",
+        "firstOccurrence": true,
+        "offline": true,
+        "assisted": true,
+        "verified": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "T42",
+        "repo": "Adafruit-PiTFT-3.5-Plus-PCB",
+        "model": "STMPE610",
+        "firstOccurrence": false,
+        "offline": false,
+        "assisted": false,
+        "verified": []
+      },
+      {
+        "id": "T43",
+        "repo": "Adafruit-DS2484-I2C-to-1-Wire-Bus-Adapter-Breakout-PCB",
+        "model": "DS248X",
+        "firstOccurrence": true,
+        "offline": false,
+        "assisted": false,
+        "verified": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "T44",
+        "repo": "Adafruit-USB-Isolator-PCB",
+        "model": "ADUM4160",
+        "firstOccurrence": true,
+        "offline": false,
+        "assisted": true,
+        "verified": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "T45",
+        "repo": "LED_RingCoder_Breakout",
+        "model": "74*595",
+        "firstOccurrence": true,
+        "offline": true,
+        "assisted": true,
+        "verified": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "T46",
+        "repo": "Adafruit-RS-232-Level-Shifter-Breakout-PCB",
+        "model": "MAX3243*",
+        "firstOccurrence": true,
+        "offline": false,
+        "assisted": true,
+        "verified": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "T47",
+        "repo": "Adafruit-MatrixPortal-S3-PCB",
+        "model": "ESP32-S3-WROOM",
+        "firstOccurrence": true,
+        "offline": true,
+        "assisted": true,
+        "verified": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "T48",
+        "repo": "Qwiic_RTC_Module",
+        "model": "RV-1805",
+        "firstOccurrence": true,
+        "offline": true,
+        "assisted": true,
+        "verified": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "T49",
+        "repo": "Adafruit-MLX90640-PCB",
+        "model": "MLX90640",
+        "firstOccurrence": true,
+        "offline": true,
+        "assisted": true,
+        "verified": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "T50",
+        "repo": "Adafruit-Arcade-Bonnet-PCB",
+        "model": "MCP23017",
+        "firstOccurrence": false,
+        "offline": true,
+        "assisted": true,
+        "verified": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "summary": {
+      "second": true,
+      "organizations": {
+        "adafruit": 41,
+        "sparkfun": 9
+      },
+      "uniqueModels": 45,
+      "distinctNewModels": 35,
+      "offline": 25,
+      "assisted": 30,
+      "qualified": 19,
+      "rejected": 57
+    },
+    "rows": [
+      {
+        "id": "T01",
+        "repo": "Adafruit-ADS7830-PCB",
+        "model": "ADC_ADS7830",
+        "firstOccurrence": true,
+        "offline": true,
+        "assisted": true,
+        "verified": []
+      },
+      {
+        "id": "T02",
+        "repo": "Adafruit-PyRuler-PCB",
+        "model": "ATSAMD21E",
+        "firstOccurrence": false,
+        "offline": true,
+        "assisted": true,
+        "verified": []
+      },
+      {
+        "id": "T03",
+        "repo": "Adafruit-TCA8418-PCB",
+        "model": "TCA8418",
+        "firstOccurrence": true,
+        "offline": false,
+        "assisted": false,
+        "verified": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "T04",
+        "repo": "INA169_Breakout",
+        "model": "INA169",
+        "firstOccurrence": true,
+        "offline": true,
+        "assisted": true,
+        "verified": []
+      },
+      {
+        "id": "T05",
+        "repo": "Adafruit-HDC1008-Breakout-PCB",
+        "model": "HDC1008",
+        "firstOccurrence": true,
+        "offline": true,
+        "assisted": true,
+        "verified": []
+      },
+      {
+        "id": "T06",
+        "repo": "Adafruit-Feather-RP2040-USB-Host-PCB",
+        "model": "RP2040",
+        "firstOccurrence": false,
+        "offline": true,
+        "assisted": true,
+        "verified": []
+      },
+      {
+        "id": "T07",
+        "repo": "Adafruit-Teensy-3.x-Feather-Adapter-PCB",
+        "model": "TEENSY_3.1_ALL_PINS",
+        "firstOccurrence": true,
+        "offline": false,
+        "assisted": false,
+        "verified": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "T08",
+        "repo": "Adafruit-TS3USB30-PCB",
+        "model": "TS3USB30RSWR",
+        "firstOccurrence": true,
+        "offline": true,
+        "assisted": true,
+        "verified": []
+      },
+      {
+        "id": "T09",
+        "repo": "Adafruit-ItsyBitsy-32u4-PCB",
+        "model": "ATMEGA32U4",
+        "firstOccurrence": false,
+        "offline": true,
+        "assisted": true,
+        "verified": []
+      },
+      {
+        "id": "T10",
+        "repo": "Audio-Sound_Breakout-WTV020SD",
+        "model": "WTV020SD",
+        "firstOccurrence": true,
+        "offline": true,
+        "assisted": true,
+        "verified": []
+      },
+      {
+        "id": "T11",
+        "repo": "MPL3115A2_Breakout",
+        "model": "MPL3115A2",
+        "firstOccurrence": false,
+        "offline": true,
+        "assisted": true,
+        "verified": []
+      },
+      {
+        "id": "T12",
+        "repo": "Adafruit-LPS2X-PCB",
+        "model": "LPS2X",
+        "firstOccurrence": true,
+        "offline": true,
+        "assisted": true,
+        "verified": []
+      },
+      {
+        "id": "T13",
+        "repo": "Adafruit-MCP2221-PCB",
+        "model": "MCP2221",
+        "firstOccurrence": true,
+        "offline": true,
+        "assisted": true,
+        "verified": []
+      },
+      {
+        "id": "T14",
+        "repo": "I2C_Expander_Breakout-PCF8575",
+        "model": "PCF8575C",
+        "firstOccurrence": true,
+        "offline": true,
+        "assisted": true,
+        "verified": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "T15",
+        "repo": "Adafruit-Feather-RP2040-DVI-PCB",
+        "model": "RP2040",
+        "firstOccurrence": false,
+        "offline": true,
+        "assisted": true,
+        "verified": []
+      },
+      {
+        "id": "T16",
+        "repo": "Adafruit-STEMMA-Audio-Amp-PCB",
+        "model": "AUDIOAMP_PAM8302A",
+        "firstOccurrence": false,
+        "offline": true,
+        "assisted": true,
+        "verified": []
+      },
+      {
+        "id": "T17",
+        "repo": "Adafruit-Proto-Shield-PCB",
+        "model": "SMD-14",
+        "firstOccurrence": true,
+        "offline": false,
+        "assisted": false,
+        "verified": []
+      },
+      {
+        "id": "T18",
+        "repo": "BMP180_Breakout",
+        "model": "BMP180",
+        "firstOccurrence": false,
+        "offline": true,
+        "assisted": true,
+        "verified": []
+      },
+      {
+        "id": "T19",
+        "repo": "Adafruit-LPS3X-PCB",
+        "model": "LPS35HW",
+        "firstOccurrence": true,
+        "offline": true,
+        "assisted": true,
+        "verified": []
+      },
+      {
+        "id": "T20",
+        "repo": "Adafruit-BrainCraft-HAT-PCB",
+        "model": "WM8960",
+        "firstOccurrence": true,
+        "offline": true,
+        "assisted": true,
+        "verified": []
+      },
+      {
+        "id": "T21",
+        "repo": "Adafruit-LSM303AGR-PCB",
+        "model": "LSM303AGR",
+        "firstOccurrence": true,
+        "offline": false,
+        "assisted": true,
+        "verified": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "T22",
+        "repo": "Adafruit-MLX90393-PCB",
+        "model": "MLX90393",
+        "firstOccurrence": true,
+        "offline": true,
+        "assisted": true,
+        "verified": []
+      },
+      {
+        "id": "T23",
+        "repo": "Adafruit-LIS331-PCB",
+        "model": "ACCEL_LIS3DHTR",
+        "firstOccurrence": true,
+        "offline": true,
+        "assisted": true,
+        "verified": []
+      },
+      {
+        "id": "T24",
+        "repo": "Adafruit-SPI-Flash-Breakout-PCB",
+        "model": "74HC4050D",
+        "firstOccurrence": false,
+        "offline": true,
+        "assisted": true,
+        "verified": []
+      },
+      {
+        "id": "T25",
+        "repo": "Adafruit-DPS310-PCB",
+        "model": "BMP280",
+        "firstOccurrence": true,
+        "offline": true,
+        "assisted": true,
+        "verified": []
+      },
+      {
+        "id": "T26",
+        "repo": "Adafruit-PCT2075-PCB",
+        "model": "PCT2075D",
+        "firstOccurrence": true,
+        "offline": true,
+        "assisted": true,
+        "verified": []
+      },
+      {
+        "id": "T27",
+        "repo": "Adafruit-BMP183-Breakout-PCB",
+        "model": "BMP183",
+        "firstOccurrence": true,
+        "offline": true,
+        "assisted": true,
+        "verified": []
+      },
+      {
+        "id": "T28",
+        "repo": "Adafruit-CH552-QT-Py-PCB",
+        "model": "CH552P",
+        "firstOccurrence": true,
+        "offline": false,
+        "assisted": true,
+        "verified": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "T29",
+        "repo": "Adafruit-1.27inch-Color-OLED-Breakout-PCB",
+        "model": "74HC4050D",
+        "firstOccurrence": false,
+        "offline": true,
+        "assisted": true,
+        "verified": []
+      },
+      {
+        "id": "T30",
+        "repo": "Adafruit-Grand-Central-PCB",
+        "model": "SAMD51PXXA",
+        "firstOccurrence": true,
+        "offline": true,
+        "assisted": true,
+        "verified": []
+      },
+      {
+        "id": "T31",
+        "repo": "74HC4051_8-Channel_Mux_Breakout",
+        "model": "74*4051",
+        "firstOccurrence": true,
+        "offline": true,
+        "assisted": true,
+        "verified": []
+      },
+      {
+        "id": "T32",
+        "repo": "Adafruit-NeoPXL8-PCBs",
+        "model": "74LCX245",
+        "firstOccurrence": false,
+        "offline": true,
+        "assisted": true,
+        "verified": []
+      },
+      {
+        "id": "T33",
+        "repo": "LSM9DS1_Breakout",
+        "model": "LSM9DS1",
+        "firstOccurrence": true,
+        "offline": true,
+        "assisted": true,
+        "verified": []
+      },
+      {
+        "id": "T34",
+        "repo": "Adafruit-Flora-LSM303-PCB",
+        "model": "LSM303DLHC",
+        "firstOccurrence": false,
+        "offline": true,
+        "assisted": true,
+        "verified": []
+      },
+      {
+        "id": "T35",
+        "repo": "Adafruit-NeoKey-Trinkey-PCB",
+        "model": "ATSAMD21E",
+        "firstOccurrence": false,
+        "offline": true,
+        "assisted": true,
+        "verified": []
+      },
+      {
+        "id": "T36",
+        "repo": "Adafruit-MPM3610-PCB",
+        "model": "MPM3610",
+        "firstOccurrence": true,
+        "offline": false,
+        "assisted": true,
+        "verified": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "T37",
+        "repo": "Adafruit-Trinkey-QT2040-PCB",
+        "model": "RP2040",
+        "firstOccurrence": false,
+        "offline": true,
+        "assisted": true,
+        "verified": []
+      },
+      {
+        "id": "T38",
+        "repo": "FT232RL_USB_Breakout",
+        "model": "FT232RL",
+        "firstOccurrence": true,
+        "offline": true,
+        "assisted": true,
+        "verified": []
+      },
+      {
+        "id": "T39",
+        "repo": "Adafruit-TXB0104-Level-Shifter-Breakout-PCB",
+        "model": "TXB0104PWR",
+        "firstOccurrence": true,
+        "offline": true,
+        "assisted": true,
+        "verified": []
+      },
+      {
+        "id": "T40",
+        "repo": "Adafruit-PiTFT-Plus-2.8-PCB",
+        "model": "DISP_LCD_240X320_50PIN",
+        "firstOccurrence": true,
+        "offline": true,
+        "assisted": true,
+        "verified": []
+      },
+      {
+        "id": "T41",
+        "repo": "Adafruit-Ultimate-GPS-FeatherWing-PCB",
+        "model": "GPS_FGPMMOPA6H",
+        "firstOccurrence": true,
+        "offline": true,
+        "assisted": true,
+        "verified": []
+      },
+      {
+        "id": "T42",
+        "repo": "Adafruit-I2S-Microphone-Breakout-PCB",
+        "model": "MIC_I2S",
+        "firstOccurrence": true,
+        "offline": false,
+        "assisted": true,
+        "verified": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "T43",
+        "repo": "Adafruit-Ethernet-FeatherWing-PCB",
+        "model": "WIZNET_W5500",
+        "firstOccurrence": true,
+        "offline": true,
+        "assisted": true,
+        "verified": []
+      },
+      {
+        "id": "T44",
+        "repo": "Adafruit-Sharp-Memory-Display-PCBs",
+        "model": "74HC4050D",
+        "firstOccurrence": false,
+        "offline": true,
+        "assisted": true,
+        "verified": []
+      },
+      {
+        "id": "T45",
+        "repo": "Adafruit-SAMD09-Breakout-PCB",
+        "model": "ATSAMD09D14A",
+        "firstOccurrence": false,
+        "offline": true,
+        "assisted": true,
+        "verified": []
+      },
+      {
+        "id": "T46",
+        "repo": "Adafruit-APDS9960-Breakout-PCB",
+        "model": "APDS-9960",
+        "firstOccurrence": true,
+        "offline": false,
+        "assisted": false,
+        "verified": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "T47",
+        "repo": "Adafruit-QT-3V-to-5V-Level-Booster-PCB",
+        "model": "AP3602",
+        "firstOccurrence": true,
+        "offline": false,
+        "assisted": false,
+        "verified": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "T48",
+        "repo": "Adafruit-Cupcade-Adapter-PCB",
+        "model": "LM339",
+        "firstOccurrence": true,
+        "offline": true,
+        "assisted": true,
+        "verified": []
+      },
+      {
+        "id": "T49",
+        "repo": "ESP32_Thing_Plus",
+        "model": "ESP-WROOM-32",
+        "firstOccurrence": true,
+        "offline": false,
+        "assisted": true,
+        "verified": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4-Pro",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          },
+          {
+            "model": "zai-org/GLM-5.3",
+            "rejections": [
+              "wrongNet",
+              "nonexistentPin",
+              "sameNet"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "T50",
+        "repo": "Adafruit-Chainable-DS18B20-Extender-Breakout-PCB",
+        "model": "74LVC1G04",
+        "firstOccurrence": true,
+        "offline": true,
+        "assisted": true,
+        "verified": []
+      }
+    ]
+  }
+]

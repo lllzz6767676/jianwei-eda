@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>见微 · 原理图点读</title>
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2="0.78" y2="1">
+      <stop stop-color="#108dfb"/>
+      <stop offset=".5" stop-color="#195bdf"/>
+      <stop offset="1" stop-color="#243abd"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="114" fill="url(#blue)"/>
+  <g fill="none" stroke="white" stroke-width="33" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M265 379C179 383 109 320 70 248C110 183 177 120 256 120S401 182 442 248Q421 282 393 309"/>
+    <circle cx="256" cy="248" r="76"/>
+    <path d="M310 302L372 364H405"/>
+  </g>
+  <circle cx="256" cy="248" r="31" fill="#60ffde"/>
+  <circle cx="405" cy="364" r="30" fill="white"/>
+  <circle cx="405" cy="364" r="12" fill="#2145cb"/>
+</svg>

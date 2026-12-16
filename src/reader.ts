@@ -1,3 +1,4 @@
+import { circuitLesson, type Lesson } from './circuit-lesson';
 import { CircuitIndex, Component, Endpoint, Net } from './circuit';
 import { explainComponent, explainNet } from './explanations';
 import type { PriceResult, ProductIdentity } from './pricing';
@@ -7,6 +8,7 @@ import { assemblyPlan, type AssemblyPlan, type AssemblyIntent } from './assembly
 import { handbookFor } from './handbook';
 import { shuntConnections } from './passive-evidence';
 import { arrayCircuit, arrayObservations } from './resistor-arrays';
+import { chipInsight } from './chip-facts';
 
 export const REQUEST_TOPIC = 'schematic-reader:request';
 export const VIEW_TOPIC = 'schematic-reader:view';
@@ -21,6 +23,7 @@ export function readMode(value: unknown): Mode {
 }
 
 export type Request =
+  | { action: 'guide'; key?: string }
   | { action: 'plan-scan' }
   | { action: 'plan-save'|'plan-delete'; token:string; choices:import('./board-plan').ChoiceInput[] }
   | { action: 'restore'|'backup-file'; token:string }
@@ -33,6 +36,7 @@ export type Request =
   | { action: 'import'; text: string; quotedAt: string; filename: string };
 
 export interface Card {
+  lesson?: Lesson;
   kind: 'component' | 'net';
   title: string;
   detail?: string;
@@ -46,10 +50,13 @@ export interface Card {
   calculation?: Calculation;
   assembly?: AssemblyPlan;
   handbook?: ReturnType<typeof handbookFor>;
+  chip?: NonNullable<ReturnType<typeof chipInsight>>['info'];
   identity?: ProductIdentity;
 }
 
 export interface View {
+  guideData?: { components:Component[]; nets:Net[]; key?:string };
+  impact?: import('./path-impact').PathImpact;
   planning?: import('./board-plan').BoardInput;
   recovery?: import('./page-backup').BackupLabel;
   mode: Mode;
@@ -112,8 +119,42 @@ export function componentCard(index: CircuitIndex, component: Component): Card {
     explanation.beginner = resistor+' 限制流过指示灯 '+led+' 的电流。图上由芯片的 '+source+' 脚给灯供电，手册不允许这样接。要用灯，先改接法。'+
       (assembly.omissionReview || '产品、调试和出厂检查都不用这盏灯时，可以考虑把灯和电阻一起留空。');
   }
+  // Preserve the connection-specific diagnosis and the independently computed
+  // assembly plan. A library description can add a nominal capability only.
+  const chip = !array && !shunt ? chipInsight(index,component) : undefined;
+  if (chip) {
+    const {info,lines}=chip;
+    const extra:string[]=[];
+    if(info){
+      extra.push(info.basis+' · '+info.title+'。'+info.verify);
+      if(explanation.needsModelSummary && !explanation.functional && !assembly.designIssue && chip.beginner && chip.engineer){
+        explanation.beginner=chip.beginner;
+        explanation.engineer=chip.engineer;
+        if(info.basis!=='引脚组合推测')delete explanation.needsModelSummary;
+      } else if (explanation.beginner.includes(info.title) && !explanation.engineer.includes(info.title)) {
+        explanation.engineer='标称用途为'+info.title+'。'+explanation.engineer;
+      } else if (!explanation.beginner.includes(info.title) && !explanation.engineer.includes(info.title) &&
+        !assembly.designIssue && !/断开|孤立|悬空|只接到|没有完整|仅剩/.test(explanation.engineer) &&
+        info.basis!=='引脚组合推测') {
+        explanation.beginner='按'+info.basis+'，这个器件用于'+info.title+'。'+explanation.beginner;
+        explanation.engineer='标称用途为'+info.title+'。'+explanation.engineer;
+      }
+    }
+    explanation.evidence=[...new Set([...explanation.evidence,...lines,...extra])];
+  }
+  // Education is read-only. Never use a teaching example to decide whether
+  // a part may be omitted or to override an existing circuit warning.
+  const branch = !assembly.designIssue && !array && !shunt ? circuitLesson(index,component) : undefined;
+  if(branch && !explanation.functional && ('matched' in branch || explanation.needsModelSummary)){
+    const nominal=branch.lesson.title==='输出反馈调节'&&chip?.info&&chip.info.basis!=='引脚组合推测'?chip.info.title:'';
+    explanation.beginner=nominal?branch.beginner.replace('负责稳压','用于'+nominal):branch.beginner;
+    explanation.engineer=(nominal?nominal+'。':'')+branch.engineer;
+    explanation.evidence=[...new Set([...branch.evidence,...explanation.evidence])];
+    delete explanation.needsModelSummary;
+  }
   return {
-    kind: 'component',
+    ...(branch ? {lesson:branch.lesson} : {}),
+    kind: 'component', ...(chip?.info ? {chip:chip.info} : {}),
     title: detail ? `${component.ref} ${detail}` : component.ref,
     detail: component.model && detail !== component.model ? component.model : undefined,
     ...explanation,

@@ -1,0 +1,3573 @@
+{
+  "protocol": "946374da3569b2c07813cce46b96e2116be06784dd0c9c70dea82a40b20e269b",
+  "baseline": "aa69d841dcd062753be6062b9c360d7228d4e2a12755aab1bb97eeb279de180d",
+  "source": "4355494498e9621dc1e9b60375e77a6df1bbca9a8dbd4c94c94268788e5e7520",
+  "summary": {
+    "boards": 50,
+    "parts": 1260,
+    "previous": 7,
+    "matches": 9,
+    "named": 11,
+    "grounded": 23,
+    "pendingBefore": 312,
+    "pendingAfter": 288,
+    "consistent": 300,
+    "permutations": 300,
+    "changedCandidates": 0,
+    "selected": 0
+  },
+  "known": {
+    "total": 539,
+    "before": 61,
+    "after": 19,
+    "stable": 21,
+    "changes": [
+      {
+        "name": "Adafruit-BME280-Breakout-PCB",
+        "base": {
+          "parts": 13,
+          "pending": [],
+          "candidates": [],
+          "selected": 0
+        },
+        "now": {
+          "parts": 13,
+          "pending": [],
+          "candidates": [],
+          "selected": 0
+        }
+      },
+      {
+        "name": "Adafruit-Feather-32u4-Adalogger-PCB",
+        "base": {
+          "parts": 29,
+          "pending": [
+            "JP3"
+          ],
+          "candidates": [
+            "R1、L1"
+          ],
+          "selected": 0
+        },
+        "now": {
+          "parts": 29,
+          "pending": [],
+          "candidates": [
+            "R1、L1"
+          ],
+          "selected": 0
+        }
+      },
+      {
+        "name": "Adafruit-Feather-M0-Adalogger-PCB",
+        "base": {
+          "parts": 32,
+          "pending": [
+            "JP3"
+          ],
+          "candidates": [],
+          "selected": 0
+        },
+        "now": {
+          "parts": 32,
+          "pending": [],
+          "candidates": [],
+          "selected": 0
+        }
+      },
+      {
+        "name": "Adafruit-Feather-M0-RFM-LoRa-PCB",
+        "base": {
+          "parts": 34,
+          "pending": [
+            "JP3"
+          ],
+          "candidates": [],
+          "selected": 0
+        },
+        "now": {
+          "parts": 34,
+          "pending": [],
+          "candidates": [],
+          "selected": 0
+        }
+      },
+      {
+        "name": "Adafruit-Feather-M4-Express-PCB",
+        "base": {
+          "parts": 42,
+          "pending": [
+            "JP3"
+          ],
+          "candidates": [],
+          "selected": 0
+        },
+        "now": {
+          "parts": 42,
+          "pending": [],
+          "candidates": [],
+          "selected": 0
+        }
+      },
+      {
+        "name": "Adafruit-MCP4725-PCB",
+        "base": {
+          "parts": 10,
+          "pending": [
+            "X1"
+          ],
+          "candidates": [
+            "D1"
+          ],
+          "selected": 0
+        },
+        "now": {
+          "parts": 10,
+          "pending": [],
+          "candidates": [
+            "D1"
+          ],
+          "selected": 0
+        }
+      },
+      {
+        "name": "Adafruit-METRO-328-PCB",
+        "base": {
+          "parts": 34,
+          "pending": [
+            "R11",
+            "R3",
+            "R6",
+            "R8",
+            "Y2"
+          ],
+          "candidates": [
+            "ON"
+          ],
+          "selected": 0
+        },
+        "now": {
+          "parts": 34,
+          "pending": [
+            "R3",
+            "R6"
+          ],
+          "candidates": [
+            "ON"
+          ],
+          "selected": 0
+        }
+      },
+      {
+        "name": "Adafruit-PowerBoost-1000C",
+        "base": {
+          "parts": 37,
+          "pending": [
+            "B1",
+            "CN1",
+            "R14",
+            "R20",
+            "R8",
+            "T1",
+            "X1"
+          ],
+          "candidates": [
+            "R5、LED2"
+          ],
+          "selected": 0
+        },
+        "now": {
+          "parts": 37,
+          "pending": [
+            "CN1",
+            "R20",
+            "T1"
+          ],
+          "candidates": [
+            "R5、LED2"
+          ],
+          "selected": 0
+        }
+      },
+      {
+        "name": "SparkFun_Qwiic_Speaker_Amp",
+        "base": {
+          "parts": 38,
+          "pending": [
+            "J2",
+            "R1",
+            "R4",
+            "R6"
+          ],
+          "candidates": [
+            "R2",
+            "R3",
+            "R5、D1"
+          ],
+          "selected": 0
+        },
+        "now": {
+          "parts": 38,
+          "pending": [
+            "R4",
+            "R6"
+          ],
+          "candidates": [
+            "R2",
+            "R3",
+            "R5、D1"
+          ],
+          "selected": 0
+        }
+      },
+      {
+        "name": "SparkFun_Thing_Plus-RP2040",
+        "base": {
+          "parts": 63,
+          "pending": [
+            "R16",
+            "R5",
+            "R7",
+            "R9"
+          ],
+          "candidates": [
+            "R10",
+            "R17",
+            "R3、D4",
+            "R8、D3"
+          ],
+          "selected": 0
+        },
+        "now": {
+          "parts": 63,
+          "pending": [
+            "R16",
+            "R5",
+            "R7"
+          ],
+          "candidates": [
+            "R10",
+            "R17",
+            "R3、D4",
+            "R8、D3"
+          ],
+          "selected": 0
+        }
+      },
+      {
+        "name": "Adafruit-BME680-PCB",
+        "base": {
+          "parts": 16,
+          "pending": [],
+          "candidates": [
+            "R1、D1"
+          ],
+          "selected": 0
+        },
+        "now": {
+          "parts": 16,
+          "pending": [],
+          "candidates": [
+            "R1、D1"
+          ],
+          "selected": 0
+        }
+      },
+      {
+        "name": "Adafruit-BMP280-Breakout-PCB",
+        "base": {
+          "parts": 16,
+          "pending": [],
+          "candidates": [
+            "R1、D1"
+          ],
+          "selected": 0
+        },
+        "now": {
+          "parts": 16,
+          "pending": [],
+          "candidates": [
+            "R1、D1"
+          ],
+          "selected": 0
+        }
+      },
+      {
+        "name": "Adafruit-Feather-RP2040-RFM-PCB",
+        "base": {
+          "parts": 57,
+          "pending": [
+            "JP3",
+            "R11",
+            "R4",
+            "SW2"
+          ],
+          "candidates": [],
+          "selected": 0
+        },
+        "now": {
+          "parts": 57,
+          "pending": [
+            "R11",
+            "R4"
+          ],
+          "candidates": [],
+          "selected": 0
+        }
+      },
+      {
+        "name": "Adafruit-MCP4728-PCB",
+        "base": {
+          "parts": 9,
+          "pending": [],
+          "candidates": [
+            "D1"
+          ],
+          "selected": 0
+        },
+        "now": {
+          "parts": 9,
+          "pending": [],
+          "candidates": [
+            "D1"
+          ],
+          "selected": 0
+        }
+      },
+      {
+        "name": "Adafruit-RFM-LoRa-Radio-Breakout-PCB",
+        "base": {
+          "parts": 13,
+          "pending": [
+            "R2",
+            "R3",
+            "U2"
+          ],
+          "candidates": [],
+          "selected": 0
+        },
+        "now": {
+          "parts": 13,
+          "pending": [
+            "R2",
+            "R3"
+          ],
+          "candidates": [],
+          "selected": 0
+        }
+      },
+      {
+        "name": "Adafruit-SHT31-Sensor-Breakout-PCB",
+        "base": {
+          "parts": 10,
+          "pending": [],
+          "candidates": [
+            "R1、D1"
+          ],
+          "selected": 0
+        },
+        "now": {
+          "parts": 10,
+          "pending": [],
+          "candidates": [
+            "R1、D1"
+          ],
+          "selected": 0
+        }
+      },
+      {
+        "name": "Adafruit-TPA2016-PCB",
+        "base": {
+          "parts": 18,
+          "pending": [
+            "J1",
+            "J2",
+            "R1",
+            "R2",
+            "R3"
+          ],
+          "candidates": [],
+          "selected": 0
+        },
+        "now": {
+          "parts": 18,
+          "pending": [],
+          "candidates": [],
+          "selected": 0
+        }
+      },
+      {
+        "name": "Adafruit-USB-LiIon-LiPoly-Charger-PCB",
+        "base": {
+          "parts": 20,
+          "pending": [
+            "R1",
+            "R2",
+            "R3",
+            "R7",
+            "RT1",
+            "RT2"
+          ],
+          "candidates": [],
+          "selected": 0
+        },
+        "now": {
+          "parts": 20,
+          "pending": [
+            "R7",
+            "RT1",
+            "RT2"
+          ],
+          "candidates": [],
+          "selected": 0
+        }
+      },
+      {
+        "name": "MCP4725_Breakout",
+        "base": {
+          "parts": 9,
+          "pending": [
+            "JP5",
+            "JP6",
+            "R3",
+            "SJ1",
+            "SJ2"
+          ],
+          "candidates": [],
+          "selected": 0
+        },
+        "now": {
+          "parts": 9,
+          "pending": [
+            "R3"
+          ],
+          "candidates": [],
+          "selected": 0
+        }
+      },
+      {
+        "name": "SparkFun_BME280_Breakout_Board",
+        "base": {
+          "parts": 12,
+          "pending": [
+            "JP2",
+            "R3",
+            "R4",
+            "SJ1",
+            "SJ2",
+            "SJ3"
+          ],
+          "candidates": [],
+          "selected": 0
+        },
+        "now": {
+          "parts": 12,
+          "pending": [
+            "R4"
+          ],
+          "candidates": [],
+          "selected": 0
+        }
+      },
+      {
+        "name": "SparkFun_Qwiic_Power_Switch",
+        "base": {
+          "parts": 27,
+          "pending": [
+            "J3",
+            "J4",
+            "R5",
+            "R6",
+            "R7",
+            "R8",
+            "U3"
+          ],
+          "candidates": [
+            "R1、D1",
+            "R3",
+            "R4"
+          ],
+          "selected": 0
+        },
+        "now": {
+          "parts": 27,
+          "pending": [],
+          "candidates": [
+            "R1、D1",
+            "R3",
+            "R4"
+          ],
+          "selected": 0
+        }
+      }
+    ]
+  },
+  "rows": [
+    {
+      "id": 1,
+      "repo": "Adafruit-Wii-Nunchuck-Breakout-Adapter-PCB",
+      "source": "https://github.com/adafruit/Adafruit-Wii-Nunchuck-Breakout-Adapter-PCB/blob/d3f2e25c4f9211553e32b36ffce03212f414ead3/Adafruit%20Wii%20Nunchuck%20Breakout%20Adapter.sch",
+      "sha256": "387dbc551eda8927a2ace91a9968cc9a16c0c566d7d8264e9e850219325e4e20",
+      "ref": "U1",
+      "role": "手柄接口",
+      "parts": 11,
+      "base": {
+        "pass": false,
+        "role": false,
+        "grounded": 3,
+        "pending": 0,
+        "feature": "U1 的 I²C 通信",
+        "candidates": [
+          "R1、D1"
+        ],
+        "active": 0,
+        "witness": "4470a6b9621983e5bff81e575384a3496192953583721070aa75b5eeb3f3b542",
+        "beginner": "芯片通过 SDA_3V 传数据，靠 SCL_3V 确定读写节拍。去掉它就失去了这颗芯片的功能，其他设备是否受影响还要看各自的接线。",
+        "engineer": "SDA_3V　U1.5 (SDA) ↔ Q2.4 (S) ↔ R3.5 (2)。SCL_3V　U1.3 (SCL) ↔ Q2.1 (S) ↔ R3.7 (2)。GND　U1.1 (GND) ↔ C2.2 ↔ C3.2。不装将失去该芯片参与的总线功能。检查芯片用途、地址设定、上拉和其他总线设备。",
+        "evidence": [
+          "SDA_3V　U1.5 (SDA) ↔ Q2.4 (S) ↔ R3.5 (2)",
+          "SCL_3V　U1.3 (SCL) ↔ Q2.1 (S) ↔ R3.7 (2)",
+          "GND　U1.1 (GND) ↔ C2.2 ↔ C3.2"
+        ]
+      },
+      "now": {
+        "pass": false,
+        "role": false,
+        "grounded": 3,
+        "pending": 0,
+        "feature": "U1 的 I²C 通信",
+        "candidates": [
+          "R1、D1"
+        ],
+        "active": 0,
+        "witness": "e7bb1b9207274f8c321dc1da50f04520a195fdc1ec5ee9d09f32641e87a0c15b",
+        "beginner": "芯片通过 SDA_3V 传数据，靠 SCL_3V 确定读写节拍。去掉它就失去了这颗芯片的功能，其他设备是否受影响还要看各自的接线。",
+        "engineer": "SDA_3V　U1.5 (SDA) ↔ Q2.4 (S) ↔ R3.5 (2)。SCL_3V　U1.3 (SCL) ↔ Q2.1 (S) ↔ R3.7 (2)。GND　U1.1 (GND) ↔ C2.2 ↔ C3.2。不装将失去该芯片参与的总线功能。检查芯片用途、地址设定、上拉和其他总线设备。",
+        "evidence": [
+          "SDA_3V　U1.5 (SDA) ↔ Q2.4 (S) ↔ R3.5 (2)",
+          "SCL_3V　U1.3 (SCL) ↔ Q2.1 (S) ↔ R3.7 (2)",
+          "GND　U1.1 (GND) ↔ C2.2 ↔ C3.2"
+        ]
+      },
+      "permutations": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": 2,
+      "repo": "Adafruit-MPR121-Capacitive-Touch-Shield-PCB",
+      "source": "https://github.com/adafruit/Adafruit-MPR121-Capacitive-Touch-Shield-PCB/blob/a18e1c035a787044fdb3ff570f4e811dee23ec7c/Adafruit%20MPR121%20Capacitive%20Touch%20Shield%20Original.sch",
+      "sha256": "75a876a775296c3cd330faaa501dab3bf568f7c94ad8fb1cfcc8adc394b30f16",
+      "ref": "U$41",
+      "role": "扩展板接口",
+      "parts": 48,
+      "base": {
+        "pass": false,
+        "role": false,
+        "grounded": 0,
+        "pending": 16,
+        "feature": "U$41 的装配用途",
+        "candidates": [
+          "R1",
+          "R3"
+        ],
+        "active": 0,
+        "witness": "7803662ca7d50de11a6ebbb877e5e09ac71ecd934490818e720ab09be34618d7",
+        "beginner": "U$41 的 A0 脚与接口 JP8 的 6 脚 直接相连。留空后，U$41 不再接入 A0。还需确认这个脚在 ARDUINO_R3_ICSP 上负责输入、输出还是供电，才能判断JP8 的哪项功能会受影响。",
+        "engineer": "U$41 的 A0 脚与接口 JP8 的 6 脚 直接相连。留空后，U$41 不再接入 A0。还需确认这个脚在 ARDUINO_R3_ICSP 上负责输入、输出还是供电，才能判断JP8 的哪项功能会受影响。",
+        "evidence": [
+          "U$41 · 3V ↔ JP4 · 5（+3V）",
+          "U$41 · 5V ↔ C5 · 1 ↔ JP4 · 4（+5V）",
+          "U$41 · A0 ↔ JP8 · 6（A0）",
+          "U$41 · A1 ↔ JP8 · 5（A1）",
+          "U$41 · A2 ↔ JP8 · 4（A2）",
+          "U$41 · A3 ↔ JP8 · 3（A3）",
+          "U$41 · A4/A4/SDA ↔ JP8 · 2（A4）",
+          "U$41 · A5/A5/SCL ↔ JP8 · 1（A5）"
+        ]
+      },
+      "now": {
+        "pass": false,
+        "role": false,
+        "grounded": 0,
+        "pending": 16,
+        "feature": "U$41 的装配用途",
+        "candidates": [
+          "R1",
+          "R3"
+        ],
+        "active": 0,
+        "witness": "76f569833b5aaa3b4f5b6ac3838dcbab937912901862188eb543eb64e5833733",
+        "beginner": "U$41 的 A0 脚与接口 JP8 的 6 脚 直接相连。留空后，U$41 不再接入 A0。还需确认这个脚在 ARDUINO_R3_ICSP 上负责输入、输出还是供电，才能判断JP8 的哪项功能会受影响。",
+        "engineer": "U$41 的 A0 脚与接口 JP8 的 6 脚 直接相连。留空后，U$41 不再接入 A0。还需确认这个脚在 ARDUINO_R3_ICSP 上负责输入、输出还是供电，才能判断JP8 的哪项功能会受影响。",
+        "evidence": [
+          "U$41 · 3V ↔ JP4 · 5（+3V）",
+          "U$41 · 5V ↔ C5 · 1 ↔ JP4 · 4（+5V）",
+          "U$41 · A0 ↔ JP8 · 6（A0）",
+          "U$41 · A1 ↔ JP8 · 5（A1）",
+          "U$41 · A2 ↔ JP8 · 4（A2）",
+          "U$41 · A3 ↔ JP8 · 3（A3）",
+          "U$41 · A4/A4/SDA ↔ JP8 · 2（A4）",
+          "U$41 · A5/A5/SCL ↔ JP8 · 1（A5）"
+        ]
+      },
+      "permutations": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": 3,
+      "repo": "Adafruit-Audio-FX-Sound-Board-PCBs",
+      "source": "https://github.com/adafruit/Adafruit-Audio-FX-Sound-Board-PCBs/blob/378d5c6b68a12f1ec56110df7422b18ddeafe679/Adafruit%20EZ-SFX%20Mini.sch",
+      "sha256": "f3a5924e7d0553dee07786877e4b4ff3d9320396dfb250558991bd61d6e16e85",
+      "ref": "U2",
+      "role": "音频播放",
+      "parts": 34,
+      "base": {
+        "pass": false,
+        "role": false,
+        "grounded": 0,
+        "pending": 10,
+        "feature": "U2 的装配用途",
+        "candidates": [],
+        "active": 0,
+        "witness": "a048d97f85c37642764d7c5b2e0fd0ad388e49d48202b2fd2b85d8fad38490e8",
+        "beginner": "U2 的 16 脚（NFCLE/GPIO0_12） 通过电阻 R8 控制灯 GREEN。少了 U2，它就不能再控制这盏灯的亮灭。如果要去掉 U2，还需核对它的其他引脚有没有承担别的功能。",
+        "engineer": "U2 的 16 脚（NFCLE/GPIO0_12） 通过电阻 R8 控制灯 GREEN。少了 U2，它就不能再控制这盏灯的亮灭。如果要去掉 U2，还需核对它的其他引脚有没有承担别的功能。",
+        "evidence": [
+          "U2 · 1/XRESET ↔ JP1 · 11 ↔ R2 · 5/2（RST）",
+          "U2 · 2/NFDIO0/GPIO0_0 ↔ JP1 · 10 ↔ R9 · 4/1（GPIO0_0）",
+          "U2 · 3/NFDIO1/GPIO0_1 ↔ JP1 · 9 ↔ R9 · 3/1（GPIO0_1）",
+          "U2 · 4/NFDIO2/GPIO0_2 ↔ JP1 · 8 ↔ R9 · 2/1（GPIO0_2）",
+          "U2 · 5/NFDIO3/GPIO0_3 ↔ JP1 · 7 ↔ R9 · 1（GPIO0_3）",
+          "U2 · 6/DGND@1 ↔ C11 · 2 ↔ C12 · 2（GND）",
+          "U2 · 8/TEST ↔ C11 · 2 ↔ C12 · 2（GND）",
+          "U2 · 18/DGND@2 ↔ C11 · 2 ↔ C12 · 2（GND）"
+        ]
+      },
+      "now": {
+        "pass": false,
+        "role": false,
+        "grounded": 0,
+        "pending": 8,
+        "feature": "U2 的装配用途",
+        "candidates": [],
+        "active": 0,
+        "witness": "6e84940d3f78e1d1e13c8b107f280591c4f190044c67deebb62104b40f28a46d",
+        "beginner": "U2 的 16 脚（NFCLE/GPIO0_12） 通过电阻 R8 控制灯 GREEN。少了 U2，它就不能再控制这盏灯的亮灭。如果要去掉 U2，还需核对它的其他引脚有没有承担别的功能。",
+        "engineer": "U2 的 16 脚（NFCLE/GPIO0_12） 通过电阻 R8 控制灯 GREEN。少了 U2，它就不能再控制这盏灯的亮灭。如果要去掉 U2，还需核对它的其他引脚有没有承担别的功能。",
+        "evidence": [
+          "U2 · 1/XRESET ↔ JP1 · 11 ↔ R2 · 5/2（RST）",
+          "U2 · 2/NFDIO0/GPIO0_0 ↔ JP1 · 10 ↔ R9 · 4/1（GPIO0_0）",
+          "U2 · 3/NFDIO1/GPIO0_1 ↔ JP1 · 9 ↔ R9 · 3/1（GPIO0_1）",
+          "U2 · 4/NFDIO2/GPIO0_2 ↔ JP1 · 8 ↔ R9 · 2/1（GPIO0_2）",
+          "U2 · 5/NFDIO3/GPIO0_3 ↔ JP1 · 7 ↔ R9 · 1（GPIO0_3）",
+          "U2 · 6/DGND@1 ↔ C11 · 2 ↔ C12 · 2（GND）",
+          "U2 · 8/TEST ↔ C11 · 2 ↔ C12 · 2（GND）",
+          "U2 · 18/DGND@2 ↔ C11 · 2 ↔ C12 · 2（GND）"
+        ]
+      },
+      "permutations": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": 4,
+      "repo": "Adafruit-AW9523-PCB",
+      "source": "https://github.com/adafruit/Adafruit-AW9523-PCB/blob/080a15c70db83a9091bdfd03ee7e85ae38b694a5/Adafruit%20AW9523.sch",
+      "sha256": "cdda65d8c7194f5b38656cf614d8ab585308fe7fa9f213aa823a66fc0cd670cd",
+      "ref": "IC1",
+      "role": "端口扩展",
+      "parts": 15,
+      "base": {
+        "pass": false,
+        "role": false,
+        "grounded": 3,
+        "pending": 4,
+        "feature": "IC1 的 I²C 通信",
+        "candidates": [
+          "R1、D1"
+        ],
+        "active": 0,
+        "witness": "60a009b50f4d407554d5503f8bb0b8f634dcc015320fc511b6f9eafd73b90c80",
+        "beginner": "芯片通过 SDA 传数据，靠 SCL 确定读写节拍。去掉它就失去了这颗芯片的功能，其他设备是否受影响还要看各自的接线。",
+        "engineer": "SDA　IC1.20 (SDA) ↔ CONN3.3 (SDA) ↔ CONN4.3 (SDA)。SCL　IC1.19 (SCL) ↔ CONN3.4 (SCL) ↔ CONN4.4 (SCL)。GND　IC1.THERM (GND) ↔ C1.2 ↔ C2.2。不装将失去该芯片参与的总线功能。检查芯片用途、地址设定、上拉和其他总线设备。",
+        "evidence": [
+          "SDA　IC1.20 (SDA) ↔ CONN3.3 (SDA) ↔ CONN4.3 (SDA)",
+          "SCL　IC1.19 (SCL) ↔ CONN3.4 (SCL) ↔ CONN4.4 (SCL)",
+          "GND　IC1.THERM (GND) ↔ C1.2 ↔ C2.2"
+        ]
+      },
+      "now": {
+        "pass": false,
+        "role": false,
+        "grounded": 3,
+        "pending": 3,
+        "feature": "IC1 的 I²C 通信",
+        "candidates": [
+          "R1、D1"
+        ],
+        "active": 0,
+        "witness": "db5fbf7f756ade312e95fa0cbaf2ac5d6b11bb9097a029c8b05bc0456ef1e1f6",
+        "beginner": "芯片通过 SDA 传数据，靠 SCL 确定读写节拍。去掉它就失去了这颗芯片的功能，其他设备是否受影响还要看各自的接线。",
+        "engineer": "SDA　IC1.20 (SDA) ↔ CONN3.3 (SDA) ↔ CONN4.3 (SDA)。SCL　IC1.19 (SCL) ↔ CONN3.4 (SCL) ↔ CONN4.4 (SCL)。GND　IC1.THERM (GND) ↔ C1.2 ↔ C2.2。不装将失去该芯片参与的总线功能。检查芯片用途、地址设定、上拉和其他总线设备。",
+        "evidence": [
+          "SDA　IC1.20 (SDA) ↔ CONN3.3 (SDA) ↔ CONN4.3 (SDA)",
+          "SCL　IC1.19 (SCL) ↔ CONN3.4 (SCL) ↔ CONN4.4 (SCL)",
+          "GND　IC1.THERM (GND) ↔ C1.2 ↔ C2.2"
+        ]
+      },
+      "permutations": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": 5,
+      "repo": "Adafruit-Feather-STM32F405-Express-PCB",
+      "source": "https://github.com/adafruit/Adafruit-Feather-STM32F405-Express-PCB/blob/f10cfb45e79fb9163b55f375cafa664dbac05268/Adafruit%20Feather%20STM32F405%20Express.sch",
+      "sha256": "86155950b655b85709ad5cf6ca3ddfc733ff493e32279fcc43ebccff73704aa9",
+      "ref": "U$3",
+      "role": "主控",
+      "parts": 52,
+      "base": {
+        "pass": false,
+        "role": true,
+        "grounded": 0,
+        "pending": 2,
+        "feature": "U$3 的程序执行和接口控制",
+        "candidates": [],
+        "active": 0,
+        "witness": "d590ee4eb147dc5471784642c09d9c27d9fa2c0af345ab10db0516ce775136a1",
+        "beginner": "板上的程序就在这颗微控制器里运行。少了它，即使接上电，板子也做不了程序安排的事，所以必须装。焊之前，看清芯片上哪个角是第 1 脚，对准电路板上的标记。",
+        "engineer": "这颗微控制器运行固件，控制板上的输入输出。图上可确认 +3V3（供电）、 !RESET（复位）、 N$6（高速外部时钟）、 N$5（低速外部时钟）、 SWCLK（调试时钟）、 GND（启动配置）。应用逻辑需查阅固件。",
+        "evidence": [
+          "U$3 · 19/VDD_1 ↔ C10 · 1 ↔ C11 · 1（+3V3）",
+          "U$3 · 7/NRST ↔ C1 · 1 ↔ JP1 · 16（!RESET）",
+          "U$3 · 5/PH0/OSC_IN(5T) ↔ C2 · 2/1 ↔ Y1 · 3/2（N$6）",
+          "U$3 · 3/PC14/OSC32_IN(5T) ↔ C2 · 4/1 ↔ X2 · P$1（N$5）",
+          "U$3 · 49/PA14/JTCK-SWCLK(5T) ↔ TP2 · P$1 ↔ X3 · 4/SWDCLK（SWCLK）",
+          "U$3 · 28/PB2/BOOT1(5T) ↔ C1 · 2 ↔ C10 · 2（GND）"
+        ]
+      },
+      "now": {
+        "pass": false,
+        "role": true,
+        "grounded": 0,
+        "pending": 1,
+        "feature": "U$3 的程序执行和接口控制",
+        "candidates": [],
+        "active": 0,
+        "witness": "d0cd7ef1d079a57e3675b5eb12b2ea46fa02f2df396214c8a7d2f5c36f6edcbc",
+        "beginner": "板上的程序就在这颗微控制器里运行。少了它，即使接上电，板子也做不了程序安排的事，所以必须装。焊之前，看清芯片上哪个角是第 1 脚，对准电路板上的标记。",
+        "engineer": "这颗微控制器运行固件，控制板上的输入输出。图上可确认 +3V3（供电）、 !RESET（复位）、 N$6（高速外部时钟）、 N$5（低速外部时钟）、 SWCLK（调试时钟）、 GND（启动配置）。应用逻辑需查阅固件。",
+        "evidence": [
+          "U$3 · 19/VDD_1 ↔ C10 · 1 ↔ C11 · 1（+3V3）",
+          "U$3 · 7/NRST ↔ C1 · 1 ↔ JP1 · 16（!RESET）",
+          "U$3 · 5/PH0/OSC_IN(5T) ↔ C2 · 2/1 ↔ Y1 · 3/2（N$6）",
+          "U$3 · 3/PC14/OSC32_IN(5T) ↔ C2 · 4/1 ↔ X2 · P$1（N$5）",
+          "U$3 · 49/PA14/JTCK-SWCLK(5T) ↔ TP2 · P$1 ↔ X3 · 4/SWDCLK（SWCLK）",
+          "U$3 · 28/PB2/BOOT1(5T) ↔ C1 · 2 ↔ C10 · 2（GND）"
+        ]
+      },
+      "permutations": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": 6,
+      "repo": "Adafruit-BMP3xx-PCB",
+      "source": "https://github.com/adafruit/Adafruit-BMP3xx-PCB/blob/e99a964dda0d6deb42314f8d9a376e4dd714fe59/Adafruit%20BMP388%20QT.sch",
+      "sha256": "e6b8b9a3104ddd91aaf14f527d62c57d0eef18d12bf3fadacf70328cae2d1bd4",
+      "ref": "IC1",
+      "role": "气压",
+      "parts": 16,
+      "base": {
+        "pass": true,
+        "role": true,
+        "grounded": 7,
+        "pending": 0,
+        "feature": "气压检测",
+        "candidates": [
+          "R5、D1"
+        ],
+        "active": 0,
+        "witness": "48a3a10de6107fada043b99e18c068b052a7922741e2ddea8ca5e262254ee2af",
+        "beginner": "这颗传感器测量周围的气压，板上的程序可以通过数据线读取测量结果。不装将失去这一路环境测量。",
+        "engineer": "IC1 是气压传感器，供电接 3.3V。IC1.4 (SDI) 接 SDI_3V，IC1.2 (SCK) 接 SCK_3V。片选脚接 CS_3V。通信方式和引脚复用需核对接口配置。不装将失去这一路环境测量。 接线为 3.3V ↔ IC1.1 (VDDIO) ↔ IC1.10 (VDD)，SCK_3V ↔ IC1.2 (SCK)，GND ↔ IC1.3 (GND) ↔ IC1.8 (GND) ↔ IC1.9 (GND)，SDI_3V ↔ IC1.4 (SDI)。",
+        "evidence": [
+          "3.3V ↔ IC1.1 (VDDIO) ↔ IC1.10 (VDD)",
+          "SCK_3V ↔ IC1.2 (SCK) ↔ Q2.1 (S)",
+          "GND ↔ IC1.3 (GND) ↔ IC1.8 (GND) ↔ IC1.9 (GND)",
+          "SDI_3V ↔ IC1.4 (SDI) ↔ Q2.4 (S)",
+          "SDO/ADR ↔ IC1.5 (SDO)",
+          "CS_3V ↔ IC1.6 (CSB)",
+          "INT ↔ IC1.7 (INT)"
+        ]
+      },
+      "now": {
+        "pass": true,
+        "role": true,
+        "grounded": 7,
+        "pending": 0,
+        "feature": "气压检测",
+        "candidates": [
+          "R5、D1"
+        ],
+        "active": 0,
+        "witness": "aed61b9aa8415dc5bceb5c1a7734d7a96391bb2505451ad22bde1e19fffd5bbf",
+        "beginner": "这颗传感器测量周围的气压，板上的程序可以通过数据线读取测量结果。不装将失去这一路环境测量。",
+        "engineer": "IC1 是气压传感器，供电接 3.3V。IC1.4 (SDI) 接 SDI_3V，IC1.2 (SCK) 接 SCK_3V。片选脚接 CS_3V。通信方式和引脚复用需核对接口配置。不装将失去这一路环境测量。 接线为 3.3V ↔ IC1.1 (VDDIO) ↔ IC1.10 (VDD)，SCK_3V ↔ IC1.2 (SCK)，GND ↔ IC1.3 (GND) ↔ IC1.8 (GND) ↔ IC1.9 (GND)，SDI_3V ↔ IC1.4 (SDI)。",
+        "evidence": [
+          "3.3V ↔ IC1.1 (VDDIO) ↔ IC1.10 (VDD)",
+          "SCK_3V ↔ IC1.2 (SCK) ↔ Q2.1 (S)",
+          "GND ↔ IC1.3 (GND) ↔ IC1.8 (GND) ↔ IC1.9 (GND)",
+          "SDI_3V ↔ IC1.4 (SDI) ↔ Q2.4 (S)",
+          "SDO/ADR ↔ IC1.5 (SDO)",
+          "CS_3V ↔ IC1.6 (CSB)",
+          "INT ↔ IC1.7 (INT)"
+        ]
+      },
+      "permutations": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": 7,
+      "repo": "Adafruit-ESP32-Feather-V2-PCB",
+      "source": "https://github.com/adafruit/Adafruit-ESP32-Feather-V2-PCB/blob/cbde2c6658acb3c788616ceb13423b5d36305ef0/Adafruit%20ESP32%20Feather%20V2.sch",
+      "sha256": "b36bab9fe7b53f3cd1ee77af42140027ae02b607c040076431ed3cbf386dc42b",
+      "ref": "IC3",
+      "role": "USB转串口",
+      "parts": 44,
+      "base": {
+        "pass": true,
+        "role": true,
+        "grounded": 6,
+        "pending": 7,
+        "feature": "USB 转串口",
+        "candidates": [],
+        "active": 0,
+        "witness": "e11f842567f9d53178a4c022f612a04946d9eb98de48200887479d10c88e017a",
+        "beginner": "它让电脑通过 USB 和板上的芯片收发数据。少装会失去这条 USB 串口通道。若下载程序或看日志靠它，就要保留。",
+        "engineer": "IC3.3 (D+) 接 D+，IC3.4 (D-) 接 D-，IC3.21 (TXD) 接 RXD0，IC3.20 (RXD) 接 TXD0。IC3 的 TX 发送到 RXD0，RX 从 TXD0 接收。少装会失去这条 USB 串口通道。若下载程序或看日志靠它，就要保留。",
+        "evidence": [
+          "IC3.3 (D+) → D+ ↔ D+1.TP (TP)、X6.A6 (D+)、X6.B6 (D+)",
+          "IC3.4 (D-) → D- ↔ D-1.TP (TP)、X6.A7 (D-)、X6.B7 (D-)",
+          "IC3.21 (TXD) → RXD0 ↔ X3.30 (RXD0)",
+          "IC3.20 (RXD) → TXD0 ↔ X3.31 (TXD0)",
+          "IC3.6 (VDD) → 3.45V ↔ C10.1 (1)、C12.1 (1)",
+          "IC3.2 (GND) → GND ↔ C1.2 (2)、C10.2 (2)、C11.2 (2)"
+        ]
+      },
+      "now": {
+        "pass": true,
+        "role": true,
+        "grounded": 6,
+        "pending": 5,
+        "feature": "USB 转串口",
+        "candidates": [],
+        "active": 0,
+        "witness": "38ef486f5e04bb7df2f65fd353424b9fd4beb4a71362ee00854eaf37a7a44c00",
+        "beginner": "它让电脑通过 USB 和板上的芯片收发数据。少装会失去这条 USB 串口通道。若下载程序或看日志靠它，就要保留。",
+        "engineer": "IC3.3 (D+) 接 D+，IC3.4 (D-) 接 D-，IC3.21 (TXD) 接 RXD0，IC3.20 (RXD) 接 TXD0。IC3 的 TX 发送到 RXD0，RX 从 TXD0 接收。少装会失去这条 USB 串口通道。若下载程序或看日志靠它，就要保留。",
+        "evidence": [
+          "IC3.3 (D+) → D+ ↔ D+1.TP (TP)、X6.A6 (D+)、X6.B6 (D+)",
+          "IC3.4 (D-) → D- ↔ D-1.TP (TP)、X6.A7 (D-)、X6.B7 (D-)",
+          "IC3.21 (TXD) → RXD0 ↔ X3.30 (RXD0)",
+          "IC3.20 (RXD) → TXD0 ↔ X3.31 (TXD0)",
+          "IC3.6 (VDD) → 3.45V ↔ C10.1 (1)、C12.1 (1)",
+          "IC3.2 (GND) → GND ↔ C1.2 (2)、C10.2 (2)、C11.2 (2)"
+        ]
+      },
+      "permutations": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": 8,
+      "repo": "Adafruit_Floppy_PCB",
+      "source": "https://github.com/adafruit/Adafruit_Floppy_PCB/blob/b6aca14941193c18e0abb5d8302ce5b7f62ed25d/floppy%20IDC%20to%20SMT%20rev%20A.sch",
+      "sha256": "8a78fcf865f87e0447df68005b37949b03276277eb5310e3836932d4c21527d3",
+      "ref": "U1",
+      "role": "总线缓冲",
+      "parts": 12,
+      "base": {
+        "pass": false,
+        "role": false,
+        "grounded": 0,
+        "pending": 5,
+        "feature": "U1 的装配用途",
+        "candidates": [],
+        "active": 0,
+        "witness": "243c621b13a2bcdf0ea69af9eea8b4bada5a89bc6296ec6e5b779cefafce3721",
+        "beginner": "U1 的 2 脚与接口 JP3 的 4 脚 直接相连。留空后，U1 不再接入 DENSITY_3V。还需确认这个脚在 74LCX245 上负责输入、输出还是供电，才能判断JP3 的哪项功能会受影响。",
+        "engineer": "U1 的 2 脚与接口 JP3 的 4 脚 直接相连。留空后，U1 不再接入 DENSITY_3V。还需确认这个脚在 74LCX245 上负责输入、输出还是供电，才能判断JP3 的哪项功能会受影响。",
+        "evidence": [
+          "U1 · 1/T/R ↔ C2 · 1 ↔ FDD2 · 1/5V（5.0V）",
+          "U1 · 20/VCC ↔ C2 · 1 ↔ FDD2 · 1/5V（5.0V）",
+          "U1 · 2/A1 ↔ JP3 · 4 ↔ R1 · 1（DENSITY_3V）",
+          "U1 · 3/A2 ↔ JP3 · 6 ↔ R1 · 2/1（SELECT_3V）",
+          "U1 · 4/A3 ↔ JP3 · 7 ↔ R1 · 3/1（MOTOR_3V）",
+          "U1 · 5/A4 ↔ JP3 · 8 ↔ R1 · 4/1（DIR_3V）",
+          "U1 · 6/A5 ↔ JP3 · 9 ↔ R2 · 5/2（STEP_3V）",
+          "U1 · 7/A6 ↔ JP3 · 10 ↔ R2 · 6/2（WRDATA_3V）"
+        ]
+      },
+      "now": {
+        "pass": false,
+        "role": false,
+        "grounded": 0,
+        "pending": 5,
+        "feature": "U1 的装配用途",
+        "candidates": [],
+        "active": 0,
+        "witness": "fbb54a1940c1b1bd94d83d0e8a482579a2007ec7f6d95bc78ddbb9594451b653",
+        "beginner": "U1 的 2 脚与接口 JP3 的 4 脚 直接相连。留空后，U1 不再接入 DENSITY_3V。还需确认这个脚在 74LCX245 上负责输入、输出还是供电，才能判断JP3 的哪项功能会受影响。",
+        "engineer": "U1 的 2 脚与接口 JP3 的 4 脚 直接相连。留空后，U1 不再接入 DENSITY_3V。还需确认这个脚在 74LCX245 上负责输入、输出还是供电，才能判断JP3 的哪项功能会受影响。",
+        "evidence": [
+          "U1 · 1/T/R ↔ C2 · 1 ↔ FDD2 · 1/5V（5.0V）",
+          "U1 · 20/VCC ↔ C2 · 1 ↔ FDD2 · 1/5V（5.0V）",
+          "U1 · 2/A1 ↔ JP3 · 4 ↔ R1 · 1（DENSITY_3V）",
+          "U1 · 3/A2 ↔ JP3 · 6 ↔ R1 · 2/1（SELECT_3V）",
+          "U1 · 4/A3 ↔ JP3 · 7 ↔ R1 · 3/1（MOTOR_3V）",
+          "U1 · 5/A4 ↔ JP3 · 8 ↔ R1 · 4/1（DIR_3V）",
+          "U1 · 6/A5 ↔ JP3 · 9 ↔ R2 · 5/2（STEP_3V）",
+          "U1 · 7/A6 ↔ JP3 · 10 ↔ R2 · 6/2（WRDATA_3V）"
+        ]
+      },
+      "permutations": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": 9,
+      "repo": "Adafruit-bq25185-Charger-Breakout-PCB",
+      "source": "https://github.com/adafruit/Adafruit-bq25185-Charger-Breakout-PCB/blob/e73b39bac750f2c90abdb5ea465c1b8128979dfa/Adafruit%20bq25185%20Breakout%20rev%20B1.sch",
+      "sha256": "b4b1f214519732803d3e9203529f42e3d2a4f95f6d53273d3b74694f89af7cdc",
+      "ref": "IC1",
+      "role": "电池充电",
+      "parts": 32,
+      "base": {
+        "pass": false,
+        "role": false,
+        "grounded": 0,
+        "pending": 12,
+        "feature": "IC1 的装配用途",
+        "candidates": [
+          "R3、VSYSOK"
+        ],
+        "active": 0,
+        "witness": "d5f892395d3be55d1d4bd2222dd51ace0ca268b814f7c1c1a616ca1fcbf3f0ee",
+        "beginner": "IC1 的 3 脚与接口 JP7 的 5 脚 直接相连。留空后，IC1 不再接入 STAT2。还需确认这个脚在 BQ25185 上负责输入、输出还是供电，才能判断JP7 的哪项功能会受影响。",
+        "engineer": "IC1 的 3 脚与接口 JP7 的 5 脚 直接相连。留空后，IC1 不再接入 STAT2。还需确认这个脚在 BQ25185 上负责输入、输出还是供电，才能判断JP7 的哪项功能会受影响。",
+        "evidence": [
+          "IC1 · 1/VSYS ↔ C3 · 1 ↔ CHG · A（5.0V）",
+          "IC1 · 2/VBAT ↔ C4 · 1 ↔ JP1 · 6（VBAT）",
+          "IC1 · 3/STAT2 ↔ JP7 · 5 ↔ R1 · 1（STAT2）",
+          "IC1 · 4//CE ↔ JP7 · 6 ↔ R6 · 2（/CE）",
+          "IC1 · 5/GND ↔ C2 · 2 ↔ C3 · 2（GND）",
+          "IC1 · PAD/GND ↔ C2 · 2 ↔ C3 · 2（GND）",
+          "IC1 · 6/TS/MR ↔ JP7 · 1 ↔ SJ1 · 2（THERM）",
+          "IC1 · 7/VSET ↔ JP7 · 2 ↔ R12 · 1（VSET）"
+        ]
+      },
+      "now": {
+        "pass": false,
+        "role": false,
+        "grounded": 0,
+        "pending": 10,
+        "feature": "IC1 的装配用途",
+        "candidates": [
+          "R3、VSYSOK"
+        ],
+        "active": 0,
+        "witness": "6c8c4326d941c92687c6a36bebb812e125fc3e545a22e75803f279b80fb3aabb",
+        "beginner": "IC1 的 3 脚与接口 JP7 的 5 脚 直接相连。留空后，IC1 不再接入 STAT2。还需确认这个脚在 BQ25185 上负责输入、输出还是供电，才能判断JP7 的哪项功能会受影响。",
+        "engineer": "IC1 的 3 脚与接口 JP7 的 5 脚 直接相连。留空后，IC1 不再接入 STAT2。还需确认这个脚在 BQ25185 上负责输入、输出还是供电，才能判断JP7 的哪项功能会受影响。",
+        "evidence": [
+          "IC1 · 1/VSYS ↔ C3 · 1 ↔ CHG · A（5.0V）",
+          "IC1 · 2/VBAT ↔ C4 · 1 ↔ JP1 · 6（VBAT）",
+          "IC1 · 3/STAT2 ↔ JP7 · 5 ↔ R1 · 1（STAT2）",
+          "IC1 · 4//CE ↔ JP7 · 6 ↔ R6 · 2（/CE）",
+          "IC1 · 5/GND ↔ C2 · 2 ↔ C3 · 2（GND）",
+          "IC1 · PAD/GND ↔ C2 · 2 ↔ C3 · 2（GND）",
+          "IC1 · 6/TS/MR ↔ JP7 · 1 ↔ SJ1 · 2（THERM）",
+          "IC1 · 7/VSET ↔ JP7 · 2 ↔ R12 · 1（VSET）"
+        ]
+      },
+      "permutations": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": 10,
+      "repo": "Adafruit-TLC5947-PCB",
+      "source": "https://github.com/adafruit/Adafruit-TLC5947-PCB/blob/696070c55d4fe90aaf5a990e6bc00d1e15d8fa9a/Adafruit%20TLC5947.sch",
+      "sha256": "bf75a1716f03100efd0586419bf40930596aef52e00e64eca61fdb6fe37e9224",
+      "ref": "IC1",
+      "role": "LED驱动",
+      "parts": 22,
+      "base": {
+        "pass": false,
+        "role": false,
+        "grounded": 0,
+        "pending": 3,
+        "feature": "IC1 的装配用途",
+        "candidates": [
+          "R2、LED1"
+        ],
+        "active": 0,
+        "witness": "7938bb7d769acf19da2225aad319332f6b494eed9355fab94cbc2adf58a69160",
+        "beginner": "IC1 的 4 脚与接口 JP1 的 4 脚 直接相连。留空后，IC1 不再接入 SIN。还需确认这个脚在 TLC5947 上负责输入、输出还是供电，才能判断JP1 的哪项功能会受影响。",
+        "engineer": "IC1 的 4 脚与接口 JP1 的 4 脚 直接相连。留空后，IC1 不再接入 SIN。还需确认这个脚在 TLC5947 上负责输入、输出还是供电，才能判断JP1 的哪项功能会受影响。",
+        "evidence": [
+          "IC1 · 1/GND ↔ C1 · 2/P$2 ↔ C2 · 2/P$2（GND）",
+          "IC1 · EXP/PAD ↔ C1 · 2/P$2 ↔ C2 · 2/P$2（GND）",
+          "IC1 · 2/BLANK ↔ JP1 · 2 ↔ JP10 · 2（BLANK）",
+          "IC1 · 3/SCLK ↔ JP1 · 3 ↔ JP10 · 3（SCLK）",
+          "IC1 · 4/SIN ↔ JP1 · 4（SIN）",
+          "IC1 · 5/OUT0 ↔ JP2 · 2（N$8）",
+          "IC1 · 6/OUT1 ↔ JP2 · 4（N$9）",
+          "IC1 · 7/OUT2 ↔ JP2 · 6（N$10）"
+        ]
+      },
+      "now": {
+        "pass": false,
+        "role": false,
+        "grounded": 0,
+        "pending": 3,
+        "feature": "IC1 的装配用途",
+        "candidates": [
+          "R2、LED1"
+        ],
+        "active": 0,
+        "witness": "8b3b1a71f32401bd63ae5897315b25357b493a2aebc0f3df9bc6394cb8b39381",
+        "beginner": "IC1 的 4 脚与接口 JP1 的 4 脚 直接相连。留空后，IC1 不再接入 SIN。还需确认这个脚在 TLC5947 上负责输入、输出还是供电，才能判断JP1 的哪项功能会受影响。",
+        "engineer": "IC1 的 4 脚与接口 JP1 的 4 脚 直接相连。留空后，IC1 不再接入 SIN。还需确认这个脚在 TLC5947 上负责输入、输出还是供电，才能判断JP1 的哪项功能会受影响。",
+        "evidence": [
+          "IC1 · 1/GND ↔ C1 · 2/P$2 ↔ C2 · 2/P$2（GND）",
+          "IC1 · EXP/PAD ↔ C1 · 2/P$2 ↔ C2 · 2/P$2（GND）",
+          "IC1 · 2/BLANK ↔ JP1 · 2 ↔ JP10 · 2（BLANK）",
+          "IC1 · 3/SCLK ↔ JP1 · 3 ↔ JP10 · 3（SCLK）",
+          "IC1 · 4/SIN ↔ JP1 · 4（SIN）",
+          "IC1 · 5/OUT0 ↔ JP2 · 2（N$8）",
+          "IC1 · 6/OUT1 ↔ JP2 · 4（N$9）",
+          "IC1 · 7/OUT2 ↔ JP2 · 6（N$10）"
+        ]
+      },
+      "permutations": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": 11,
+      "repo": "Adafruit-Joy-Bonnet-PCB",
+      "source": "https://github.com/adafruit/Adafruit-Joy-Bonnet-PCB/blob/6f2c397555472348c959db74b7dde90106c48bb4/Adafruit%20Joy%20Bonnet.sch",
+      "sha256": "48f4e133a8c108e47f794117920aab22090210cc9d4eb39bf7f24ba4a7fb1e55",
+      "ref": "U1",
+      "role": "模数转换",
+      "parts": 11,
+      "base": {
+        "pass": false,
+        "role": false,
+        "grounded": 3,
+        "pending": 10,
+        "feature": "U1 的 I²C 通信",
+        "candidates": [],
+        "active": 0,
+        "witness": "d63ca28a2b7cff6239808e03aec2c1aef411b2c589599d3292c34b2b9f92b89f",
+        "beginner": "芯片通过 SDA 传数据，靠 SCL 确定读写节拍。去掉它就失去了这颗芯片的功能，其他设备是否受影响还要看各自的接线。",
+        "engineer": "SDA　U1.9 (SDA) ↔ RPI1.3 (SDA)。SCL　U1.10 (SCL) ↔ RPI1.5 (SCL)。GND　U1.3 (GND) ↔ 1.A (P) ↔ 1.A' (P1)。不装将失去该芯片参与的总线功能。检查芯片用途、地址设定、上拉和其他总线设备。",
+        "evidence": [
+          "SDA　U1.9 (SDA) ↔ RPI1.3 (SDA)",
+          "SCL　U1.10 (SCL) ↔ RPI1.5 (SCL)",
+          "GND　U1.3 (GND) ↔ 1.A (P) ↔ 1.A' (P1)"
+        ]
+      },
+      "now": {
+        "pass": false,
+        "role": false,
+        "grounded": 3,
+        "pending": 10,
+        "feature": "U1 的 I²C 通信",
+        "candidates": [],
+        "active": 0,
+        "witness": "667c86aab2e4185f023183e5b6b9a584dc6c740eee6ac2371c2624c272427bbf",
+        "beginner": "芯片通过 SDA 传数据，靠 SCL 确定读写节拍。去掉它就失去了这颗芯片的功能，其他设备是否受影响还要看各自的接线。",
+        "engineer": "SDA　U1.9 (SDA) ↔ RPI1.3 (SDA)。SCL　U1.10 (SCL) ↔ RPI1.5 (SCL)。GND　U1.3 (GND) ↔ 1.A (P) ↔ 1.A' (P1)。不装将失去该芯片参与的总线功能。检查芯片用途、地址设定、上拉和其他总线设备。",
+        "evidence": [
+          "SDA　U1.9 (SDA) ↔ RPI1.3 (SDA)",
+          "SCL　U1.10 (SCL) ↔ RPI1.5 (SCL)",
+          "GND　U1.3 (GND) ↔ 1.A (P) ↔ 1.A' (P1)"
+        ]
+      },
+      "permutations": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": 12,
+      "repo": "Adafruit-Bluefruit-LE-USB-Friend-and-Sniffer-PCB",
+      "source": "https://github.com/adafruit/Adafruit-Bluefruit-LE-USB-Friend-and-Sniffer-PCB/blob/bb6108b9a9eb952f4e8514530771253a16800d14/Adafrruit%20Bluefruit%20LE%20USB%20Friend%20CP2102N.sch",
+      "sha256": "b1848a8fd114590867687caf4414cb7005adf1e7e659acedc52a335ad0334c56",
+      "ref": "U1",
+      "role": "低功耗蓝牙",
+      "parts": 30,
+      "base": {
+        "pass": false,
+        "role": false,
+        "grounded": 0,
+        "pending": 6,
+        "feature": "U1 的装配用途",
+        "candidates": [
+          "R1、D4",
+          "R2、D5"
+        ],
+        "active": 0,
+        "witness": "3e5d4a160887178141615e05fcf39bfce073a8947c930b3ea69c4eef341b4ff7",
+        "beginner": "U1 的 9 脚与Y1 的 2 脚 直接相连。留空后，U1 不再接入 N$13。还需确认这个脚在 NRF51822_MODULE_MDBT40 上负责输入、输出还是供电，才能判断Y1 的哪项功能会受影响。",
+        "engineer": "U1 的 9 脚与Y1 的 2 脚 直接相连。留空后，U1 不再接入 N$13。还需确认这个脚在 NRF51822_MODULE_MDBT40 上负责输入、输出还是供电，才能判断Y1 的哪项功能会受影响。",
+        "evidence": [
+          "U1 · 1/GND@1 ↔ C1 · 2 ↔ C2 · 2（GND）",
+          "U1 · 2/GND@2 ↔ C1 · 2 ↔ C2 · 2（GND）",
+          "U1 · 13/GND@3 ↔ C1 · 2 ↔ C2 · 2（GND）",
+          "U1 · 16/P0.30 ↔ C1 · 2 ↔ C2 · 2（GND）",
+          "U1 · 25/GND@4 ↔ C1 · 2 ↔ C2 · 2（GND）",
+          "U1 · 42/GND@5 ↔ C1 · 2 ↔ C2 · 2（GND）",
+          "U1 · 3/AVDD ↔ C1 · 1 ↔ C4 · 1（3.3V）",
+          "U1 · 14/VDD ↔ C1 · 1 ↔ C4 · 1（3.3V）"
+        ]
+      },
+      "now": {
+        "pass": false,
+        "role": false,
+        "grounded": 0,
+        "pending": 6,
+        "feature": "U1 的装配用途",
+        "candidates": [
+          "R1、D4",
+          "R2、D5"
+        ],
+        "active": 0,
+        "witness": "ff52621e4762bcf5f4701b7ff6c6dfda234d6f3b08576463d26ac3976cd90b5b",
+        "beginner": "U1 的 9 脚与Y1 的 2 脚 直接相连。留空后，U1 不再接入 N$13。还需确认这个脚在 NRF51822_MODULE_MDBT40 上负责输入、输出还是供电，才能判断Y1 的哪项功能会受影响。",
+        "engineer": "U1 的 9 脚与Y1 的 2 脚 直接相连。留空后，U1 不再接入 N$13。还需确认这个脚在 NRF51822_MODULE_MDBT40 上负责输入、输出还是供电，才能判断Y1 的哪项功能会受影响。",
+        "evidence": [
+          "U1 · 1/GND@1 ↔ C1 · 2 ↔ C2 · 2（GND）",
+          "U1 · 2/GND@2 ↔ C1 · 2 ↔ C2 · 2（GND）",
+          "U1 · 13/GND@3 ↔ C1 · 2 ↔ C2 · 2（GND）",
+          "U1 · 16/P0.30 ↔ C1 · 2 ↔ C2 · 2（GND）",
+          "U1 · 25/GND@4 ↔ C1 · 2 ↔ C2 · 2（GND）",
+          "U1 · 42/GND@5 ↔ C1 · 2 ↔ C2 · 2（GND）",
+          "U1 · 3/AVDD ↔ C1 · 1 ↔ C4 · 1（3.3V）",
+          "U1 · 14/VDD ↔ C1 · 1 ↔ C4 · 1（3.3V）"
+        ]
+      },
+      "permutations": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": 13,
+      "repo": "Adafruit-PiUART-PCB",
+      "source": "https://github.com/adafruit/Adafruit-PiUART-PCB/blob/d75842b7de0eb8fb496069a549c87f94542d846c/Adafruit%20PiUART%20USB%20C.sch",
+      "sha256": "d224af3e0e8660379b450a3798da1e2b595133ef42dfd796826dba945c3fdc48",
+      "ref": "U1",
+      "role": "USB转串口",
+      "parts": 18,
+      "base": {
+        "pass": true,
+        "role": true,
+        "grounded": 6,
+        "pending": 5,
+        "feature": "USB 转串口",
+        "candidates": [
+          "R2、D3"
+        ],
+        "active": 0,
+        "witness": "f0dd2a588d2e993036685f9c94768978eec2a10a6265ca9a544228fcd5d864be",
+        "beginner": "它让电脑通过 USB 和板上的芯片收发数据。少装会失去这条 USB 串口通道。若下载程序或看日志靠它，就要保留。",
+        "engineer": "U1.3 (D+) 接 N$2，U1.4 (D-) 接 N$3，U1.21 (TXD) 接 RXD，U1.20 (RXD) 接 TXD。U1 的 TX 发送到 RXD，RX 从 TXD 接收。少装会失去这条 USB 串口通道。若下载程序或看日志靠它，就要保留。",
+        "evidence": [
+          "U1.3 (D+) → N$2 ↔ X2.A6 (D+)、X2.B6 (D+)",
+          "U1.4 (D-) → N$3 ↔ X2.A7 (D-)、X2.B7 (D-)",
+          "U1.21 (TXD) → RXD ↔ U$9.10 (RXD)、U$9.10' (RXD)",
+          "U1.20 (RXD) → TXD ↔ U$9.8 (TXD)、U$9.8' (TXD)",
+          "U1.6 (VDD) → 3.3V ↔ C3.1 (1)、D1.A (A)、D2.A (A)",
+          "U1.2 (GND) → GND ↔ C1.2 (2)、C2.2 (2)、C3.2 (2)"
+        ]
+      },
+      "now": {
+        "pass": true,
+        "role": true,
+        "grounded": 6,
+        "pending": 5,
+        "feature": "USB 转串口",
+        "candidates": [
+          "R2、D3"
+        ],
+        "active": 0,
+        "witness": "20f81e641ce64ec954668b8e8f909e4fea097b84e75d86cfa240220474cf52b9",
+        "beginner": "它让电脑通过 USB 和板上的芯片收发数据。少装会失去这条 USB 串口通道。若下载程序或看日志靠它，就要保留。",
+        "engineer": "U1.3 (D+) 接 N$2，U1.4 (D-) 接 N$3，U1.21 (TXD) 接 RXD，U1.20 (RXD) 接 TXD。U1 的 TX 发送到 RXD，RX 从 TXD 接收。少装会失去这条 USB 串口通道。若下载程序或看日志靠它，就要保留。",
+        "evidence": [
+          "U1.3 (D+) → N$2 ↔ X2.A6 (D+)、X2.B6 (D+)",
+          "U1.4 (D-) → N$3 ↔ X2.A7 (D-)、X2.B7 (D-)",
+          "U1.21 (TXD) → RXD ↔ U$9.10 (RXD)、U$9.10' (RXD)",
+          "U1.20 (RXD) → TXD ↔ U$9.8 (TXD)、U$9.8' (TXD)",
+          "U1.6 (VDD) → 3.3V ↔ C3.1 (1)、D1.A (A)、D2.A (A)",
+          "U1.2 (GND) → GND ↔ C1.2 (2)、C2.2 (2)、C3.2 (2)"
+        ]
+      },
+      "permutations": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": 14,
+      "repo": "Adafruit-DS3231-Precision-RTC-FeatherWing-PCB",
+      "source": "https://github.com/adafruit/Adafruit-DS3231-Precision-RTC-FeatherWing-PCB/blob/37c7ffb587c00e67d739baa078eb755f0976d15f/Adafruit%20DS3231%20RTC%20FeatherWing.sch",
+      "sha256": "f06b7851e551587808af0a07f99cd49ef77d961a2e47b17b37533bbd14a7c103",
+      "ref": "IC1",
+      "role": "实时时钟",
+      "parts": 12,
+      "base": {
+        "pass": false,
+        "role": false,
+        "grounded": 3,
+        "pending": 4,
+        "feature": "IC1 的 I²C 通信",
+        "candidates": [
+          "R1",
+          "R2"
+        ],
+        "active": 0,
+        "witness": "6d1916ce4fd1354dbf8c43ef3c25f1c8969b889638b79805313b0424b49ea6be",
+        "beginner": "芯片通过 SDA 传数据，靠 SCL 确定读写节拍。去掉它就失去了这颗芯片的功能，其他设备是否受影响还要看各自的接线。",
+        "engineer": "SDA　IC1.15 (SDA) ↔ JP4.11 ↔ MS1.17 (GPIOSDA)。SCL　IC1.16 (SCL) ↔ JP4.10 ↔ MS1.18 (GPIOSCL)。GND　IC1.13 (GND) ↔ B1.- ↔ C1.1。不装将失去该芯片参与的总线功能。检查芯片用途、地址设定、上拉和其他总线设备。",
+        "evidence": [
+          "SDA　IC1.15 (SDA) ↔ JP4.11 ↔ MS1.17 (GPIOSDA)",
+          "SCL　IC1.16 (SCL) ↔ JP4.10 ↔ MS1.18 (GPIOSCL)",
+          "GND　IC1.13 (GND) ↔ B1.- ↔ C1.1"
+        ]
+      },
+      "now": {
+        "pass": false,
+        "role": false,
+        "grounded": 3,
+        "pending": 3,
+        "feature": "IC1 的 I²C 通信",
+        "candidates": [
+          "R1",
+          "R2"
+        ],
+        "active": 0,
+        "witness": "3d3e21e86718ca5da1c6a27e9c05ccb4a05ee5fca5e39d9ea8eb93ec08be0cad",
+        "beginner": "芯片通过 SDA 传数据，靠 SCL 确定读写节拍。去掉它就失去了这颗芯片的功能，其他设备是否受影响还要看各自的接线。",
+        "engineer": "SDA　IC1.15 (SDA) ↔ JP4.11 ↔ MS1.17 (GPIOSDA)。SCL　IC1.16 (SCL) ↔ JP4.10 ↔ MS1.18 (GPIOSCL)。GND　IC1.13 (GND) ↔ B1.- ↔ C1.1。不装将失去该芯片参与的总线功能。检查芯片用途、地址设定、上拉和其他总线设备。",
+        "evidence": [
+          "SDA　IC1.15 (SDA) ↔ JP4.11 ↔ MS1.17 (GPIOSDA)",
+          "SCL　IC1.16 (SCL) ↔ JP4.10 ↔ MS1.18 (GPIOSCL)",
+          "GND　IC1.13 (GND) ↔ B1.- ↔ C1.1"
+        ]
+      },
+      "permutations": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": 15,
+      "repo": "Adafruit-AD5693R-Breakout-Board-PCB",
+      "source": "https://github.com/adafruit/Adafruit-AD5693R-Breakout-Board-PCB/blob/5eaa6eb797945a917ff46a1db228a3c6ca9b0e8d/Adafruit%20AD5693R%20Breakout%20Board.sch",
+      "sha256": "25b7925b153a9bb7736fa5dc7daffb5aad885fd6a269b2b8faa0f5f9b4f91b3c",
+      "ref": "IC2",
+      "role": "数模转换",
+      "parts": 14,
+      "base": {
+        "pass": false,
+        "role": false,
+        "grounded": 3,
+        "pending": 1,
+        "feature": "IC2 的 I²C 通信",
+        "candidates": [
+          "R2、D1"
+        ],
+        "active": 0,
+        "witness": "1846810ccf1d0c95ceadc9db79c7ca88e28f97cf27105e74f03621d199766a40",
+        "beginner": "芯片通过 SDA 传数据，靠 SCL 确定读写节拍。去掉它就失去了这颗芯片的功能，其他设备是否受影响还要看各自的接线。",
+        "engineer": "SDA　IC2.8 (SDA) ↔ CONN3.3 (SDA) ↔ CONN4.3 (SDA)。SCL　IC2.7 (SCL) ↔ CONN3.4 (SCL) ↔ CONN4.4 (SCL)。GND　IC2.5 (GND) ↔ C1.2 ↔ C3.2。不装将失去该芯片参与的总线功能。检查芯片用途、地址设定、上拉和其他总线设备。",
+        "evidence": [
+          "SDA　IC2.8 (SDA) ↔ CONN3.3 (SDA) ↔ CONN4.3 (SDA)",
+          "SCL　IC2.7 (SCL) ↔ CONN3.4 (SCL) ↔ CONN4.4 (SCL)",
+          "GND　IC2.5 (GND) ↔ C1.2 ↔ C3.2"
+        ]
+      },
+      "now": {
+        "pass": false,
+        "role": false,
+        "grounded": 3,
+        "pending": 0,
+        "feature": "IC2 的 I²C 通信",
+        "candidates": [
+          "R2、D1"
+        ],
+        "active": 0,
+        "witness": "a6af1efd85d2bae42d90162b419fd41bff29cb863c03c21e723aecc88d7b01b6",
+        "beginner": "芯片通过 SDA 传数据，靠 SCL 确定读写节拍。去掉它就失去了这颗芯片的功能，其他设备是否受影响还要看各自的接线。",
+        "engineer": "SDA　IC2.8 (SDA) ↔ CONN3.3 (SDA) ↔ CONN4.3 (SDA)。SCL　IC2.7 (SCL) ↔ CONN3.4 (SCL) ↔ CONN4.4 (SCL)。GND　IC2.5 (GND) ↔ C1.2 ↔ C3.2。不装将失去该芯片参与的总线功能。检查芯片用途、地址设定、上拉和其他总线设备。",
+        "evidence": [
+          "SDA　IC2.8 (SDA) ↔ CONN3.3 (SDA) ↔ CONN4.3 (SDA)",
+          "SCL　IC2.7 (SCL) ↔ CONN3.4 (SCL) ↔ CONN4.4 (SCL)",
+          "GND　IC2.5 (GND) ↔ C1.2 ↔ C3.2"
+        ]
+      },
+      "permutations": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": 16,
+      "repo": "Qwiic_FM_Transceiver_Si4721",
+      "source": "https://github.com/sparkfun/Qwiic_FM_Transceiver_Si4721/blob/2b7bdbd08b28164e3bf4c40216db85fcfae36f89/Hardware/Qwiic_FM_Transceiver_Si4721.sch",
+      "sha256": "ca8d8e07125207202c944dc8fd961b6ee53357792dc81385fbd377390e8eba69",
+      "ref": "U1",
+      "role": "调频收发",
+      "parts": 37,
+      "base": {
+        "pass": false,
+        "role": false,
+        "grounded": 0,
+        "pending": 11,
+        "feature": "U1 的装配用途",
+        "candidates": [
+          "R8、D1"
+        ],
+        "active": 0,
+        "witness": "8c57f9bbbb9953f2535677764f9d5579588c026b802b5f9e091596245f5052ba",
+        "beginner": "U1 的 2 脚与C3 的 1 脚 直接相连。留空后，U1 不再接入 FMI。还需确认这个脚在 SI4721 上负责输入、输出还是供电，才能判断C3 的哪项功能会受影响。",
+        "engineer": "U1 的 2 脚与C3 的 1 脚 直接相连。留空后，U1 不再接入 FMI。还需确认这个脚在 SI4721 上负责输入、输出还是供电，才能判断C3 的哪项功能会受影响。",
+        "evidence": [
+          "U1 · 2/FMI ↔ C3 · 1（FMI）",
+          "U1 · 3/RFGND ↔ C1 · 1 ↔ C12 · 2（GND）",
+          "U1 · 12/GND ↔ C1 · 1 ↔ C12 · 2（GND）",
+          "U1 · 21/GND ↔ C1 · 1 ↔ C12 · 2（GND）",
+          "U1 · 4/TXO ↔ J3 · P2/2 ↔ J3 · P4/2（TXO）",
+          "U1 · 5/!RST ↔ C13 · 1 ↔ R1 · 2（N$1）",
+          "U1 · 6/!SEN ↔ JP2 · 1 ↔ R10 · 1（ADDR）",
+          "U1 · 7/SCLK ↔ J4 · 4 ↔ J5 · 4（SCLK）"
+        ]
+      },
+      "now": {
+        "pass": false,
+        "role": false,
+        "grounded": 0,
+        "pending": 11,
+        "feature": "U1 的装配用途",
+        "candidates": [
+          "R8、D1"
+        ],
+        "active": 0,
+        "witness": "deaaf97d9cd10a6220b060a777341cfb0610ca0fac26876242785cc8ce8b7fbd",
+        "beginner": "U1 的 2 脚与C3 的 1 脚 直接相连。留空后，U1 不再接入 FMI。还需确认这个脚在 SI4721 上负责输入、输出还是供电，才能判断C3 的哪项功能会受影响。",
+        "engineer": "U1 的 2 脚与C3 的 1 脚 直接相连。留空后，U1 不再接入 FMI。还需确认这个脚在 SI4721 上负责输入、输出还是供电，才能判断C3 的哪项功能会受影响。",
+        "evidence": [
+          "U1 · 2/FMI ↔ C3 · 1（FMI）",
+          "U1 · 3/RFGND ↔ C1 · 1 ↔ C12 · 2（GND）",
+          "U1 · 12/GND ↔ C1 · 1 ↔ C12 · 2（GND）",
+          "U1 · 21/GND ↔ C1 · 1 ↔ C12 · 2（GND）",
+          "U1 · 4/TXO ↔ J3 · P2/2 ↔ J3 · P4/2（TXO）",
+          "U1 · 5/!RST ↔ C13 · 1 ↔ R1 · 2（N$1）",
+          "U1 · 6/!SEN ↔ JP2 · 1 ↔ R10 · 1（ADDR）",
+          "U1 · 7/SCLK ↔ J4 · 4 ↔ J5 · 4（SCLK）"
+        ]
+      },
+      "permutations": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": 17,
+      "repo": "Qwiic_BME280_CCS811_Combo",
+      "source": "https://github.com/sparkfun/Qwiic_BME280_CCS811_Combo/blob/24f21ee7b71bf2f07594b96909ee8045eb931575/Hardware/CSS811_BME280_Breakout.sch",
+      "sha256": "ecd1245bade582313056e5ed3075763ada7acc25b8f57c0be85e95bf76d57ca9",
+      "ref": "U2",
+      "role": "气体检测",
+      "parts": 17,
+      "base": {
+        "pass": false,
+        "role": false,
+        "grounded": 3,
+        "pending": 3,
+        "feature": "U2 的 I²C 通信",
+        "candidates": [
+          "J3"
+        ],
+        "active": 0,
+        "witness": "fe2bca4cf3c5ef8979098f799cd6a2aae2259a15ae2666ef82aabb43e225a26d",
+        "beginner": "芯片通过 SDA 传数据，靠 SCL 确定读写节拍。去掉它就失去了这颗芯片的功能，其他设备是否受影响还要看各自的接线。",
+        "engineer": "SDA　U2.9 (SDA) ↔ J1.3 ↔ J3.3。SCL　U2.10 (SCL) ↔ J1.4 ↔ J3.4。GND　U2.EP (GND) ↔ ADR1.1 ↔ ADR2.1。不装将失去该芯片参与的总线功能。检查芯片用途、地址设定、上拉和其他总线设备。",
+        "evidence": [
+          "SDA　U2.9 (SDA) ↔ J1.3 ↔ J3.3",
+          "SCL　U2.10 (SCL) ↔ J1.4 ↔ J3.4",
+          "GND　U2.EP (GND) ↔ ADR1.1 ↔ ADR2.1"
+        ]
+      },
+      "now": {
+        "pass": true,
+        "role": true,
+        "grounded": 8,
+        "pending": 3,
+        "feature": "气体检测与通信接口",
+        "candidates": [
+          "J3"
+        ],
+        "active": 0,
+        "witness": "12a20466a61822a868eb903a8fae952f95ae16c87aa7b14b2d703484c99cb57a",
+        "beginner": "按元件库说明，这颗芯片用于气体检测。图上引出了数据和时钟两根线，可供外部设备与它通信。不装将失去这颗芯片提供的功能。",
+        "engineer": "元件库标注的用途为气体检测。U2.6 (VDD) 接 3.3V，U2.EP (GND) 接 GND。U2.9 (SDA) 接 SDA，U2.10 (SCL) 接 SCL。仅凭这些接线无法确认通信模式和固件配置。不装将失去这颗芯片提供的功能。 接线为 CCS811_ADDR ↔ U2.1 (ADDR)，!RST ↔ U2.2 (!RESET!)，!INT ↔ U2.3 (!INT!)，NTC_SENSE ↔ U2.4 (PWM) ↔ U2.5 (SENSE)。",
+        "evidence": [
+          "CCS811_ADDR ↔ U2.1 (ADDR)",
+          "!RST ↔ U2.2 (!RESET!)",
+          "!INT ↔ U2.3 (!INT!)",
+          "NTC_SENSE ↔ U2.4 (PWM) ↔ U2.5 (SENSE)",
+          "3.3V ↔ U2.6 (VDD)",
+          "!WAKE ↔ U2.7 (!WAKE!)",
+          "SDA ↔ U2.9 (SDA) ↔ J1.3",
+          "SCL ↔ U2.10 (SCL) ↔ J1.4",
+          "GND ↔ U2.EP (GND)"
+        ]
+      },
+      "permutations": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": 18,
+      "repo": "Adafruit-MAX9744-Amplifier-PCB",
+      "source": "https://github.com/adafruit/Adafruit-MAX9744-Amplifier-PCB/blob/8df09f97bcc66b78a54ca049957f7637fdd513c0/Adafruit%20MAX9744.sch",
+      "sha256": "4a584aec7671dd3a3fa4b3e9bc496cf3cff9a4d415d33d6da397c8ec80a39380",
+      "ref": "U1",
+      "role": "音频功放",
+      "parts": 58,
+      "base": {
+        "pass": false,
+        "role": false,
+        "grounded": 0,
+        "pending": 22,
+        "feature": "U1 的装配用途",
+        "candidates": [],
+        "active": 0,
+        "witness": "20c3cf85ef969ef9b95e151c607c63fdff9a5ef55a595bd7c3090352be49d2e8",
+        "beginner": "U1 的 1 脚与C15 的 2 脚 直接相连。留空后，U1 不再接入 N$23。还需确认这个脚在 AUDIOAMP_MAX9744 上负责输入、输出还是供电，才能判断C15 的哪项功能会受影响。",
+        "engineer": "U1 的 1 脚与C15 的 2 脚 直接相连。留空后，U1 不再接入 N$23。还需确认这个脚在 AUDIOAMP_MAX9744 上负责输入、输出还是供电，才能判断C15 的哪项功能会受影响。",
+        "evidence": [
+          "U1 · 1/BOOTL+ ↔ C15 · 2（N$23）",
+          "U1 · 2/OUTL+@1 ↔ C15 · 1 ↔ FB5 · 1/P$1（N$16）",
+          "U1 · 3/OUTL+@2 ↔ C15 · 1 ↔ FB5 · 1/P$1（N$16）",
+          "U1 · 4/PVDD@1 ↔ C1 · + ↔ C10 · 2（VDD）",
+          "U1 · 5/PVDD@2 ↔ C1 · + ↔ C10 · 2（VDD）",
+          "U1 · 29/PVDD@3 ↔ C1 · + ↔ C10 · 2（VDD）",
+          "U1 · 30/PVDD@4 ↔ C1 · + ↔ C10 · 2（VDD）",
+          "U1 · 6/VDD@1 ↔ C4 · 1 ↔ Q2 · 1/G（3.3V）"
+        ]
+      },
+      "now": {
+        "pass": false,
+        "role": false,
+        "grounded": 0,
+        "pending": 22,
+        "feature": "U1 的装配用途",
+        "candidates": [],
+        "active": 0,
+        "witness": "a823fd60dac83964810374d32dfce29a61fa78d240ed94fbd471ebf8c3284529",
+        "beginner": "U1 的 1 脚与C15 的 2 脚 直接相连。留空后，U1 不再接入 N$23。还需确认这个脚在 AUDIOAMP_MAX9744 上负责输入、输出还是供电，才能判断C15 的哪项功能会受影响。",
+        "engineer": "U1 的 1 脚与C15 的 2 脚 直接相连。留空后，U1 不再接入 N$23。还需确认这个脚在 AUDIOAMP_MAX9744 上负责输入、输出还是供电，才能判断C15 的哪项功能会受影响。",
+        "evidence": [
+          "U1 · 1/BOOTL+ ↔ C15 · 2（N$23）",
+          "U1 · 2/OUTL+@1 ↔ C15 · 1 ↔ FB5 · 1/P$1（N$16）",
+          "U1 · 3/OUTL+@2 ↔ C15 · 1 ↔ FB5 · 1/P$1（N$16）",
+          "U1 · 4/PVDD@1 ↔ C1 · + ↔ C10 · 2（VDD）",
+          "U1 · 5/PVDD@2 ↔ C1 · + ↔ C10 · 2（VDD）",
+          "U1 · 29/PVDD@3 ↔ C1 · + ↔ C10 · 2（VDD）",
+          "U1 · 30/PVDD@4 ↔ C1 · + ↔ C10 · 2（VDD）",
+          "U1 · 6/VDD@1 ↔ C4 · 1 ↔ Q2 · 1/G（3.3V）"
+        ]
+      },
+      "permutations": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": 19,
+      "repo": "Adafruit-Si5351A-Clock-Generator-Breakout-PCB",
+      "source": "https://github.com/adafruit/Adafruit-Si5351A-Clock-Generator-Breakout-PCB/blob/14a50ca2041bbcccc6a2b1378cb72424603f5d20/Adafruit%20Si5351A.sch",
+      "sha256": "c84014e9887b62f3e38cd992ef4065eadadf21a65ddd6ee007bda9092aace020",
+      "ref": "U1",
+      "role": "时钟发生",
+      "parts": 17,
+      "base": {
+        "pass": false,
+        "role": false,
+        "grounded": 3,
+        "pending": 2,
+        "feature": "U1 的 I²C 通信",
+        "candidates": [
+          "R5",
+          "R6"
+        ],
+        "active": 0,
+        "witness": "43ac6480d4c6d632e144b4ce90c6b8e082e34d7f7e6a01934f4eacbaec11a703",
+        "beginner": "芯片通过 SDA_3V 传数据，靠 SCL_3V 确定读写节拍。去掉它就失去了这颗芯片的功能，其他设备是否受影响还要看各自的接线。",
+        "engineer": "SDA_3V　U1.5 (SDA) ↔ Q1.2 (S) ↔ R6.1。SCL_3V　U1.4 (SCL) ↔ Q2.2 (S) ↔ R5.1。GND　U1.8 (GND) ↔ C1.2 ↔ C2.2。不装将失去该芯片参与的总线功能。检查芯片用途、地址设定、上拉和其他总线设备。",
+        "evidence": [
+          "SDA_3V　U1.5 (SDA) ↔ Q1.2 (S) ↔ R6.1",
+          "SCL_3V　U1.4 (SCL) ↔ Q2.2 (S) ↔ R5.1",
+          "GND　U1.8 (GND) ↔ C1.2 ↔ C2.2"
+        ]
+      },
+      "now": {
+        "pass": false,
+        "role": false,
+        "grounded": 3,
+        "pending": 2,
+        "feature": "U1 的 I²C 通信",
+        "candidates": [
+          "R5",
+          "R6"
+        ],
+        "active": 0,
+        "witness": "5b10d520d40f3f66a2770700c37fb1837ad81c470883a0b905e45d441e7399ef",
+        "beginner": "芯片通过 SDA_3V 传数据，靠 SCL_3V 确定读写节拍。去掉它就失去了这颗芯片的功能，其他设备是否受影响还要看各自的接线。",
+        "engineer": "SDA_3V　U1.5 (SDA) ↔ Q1.2 (S) ↔ R6.1。SCL_3V　U1.4 (SCL) ↔ Q2.2 (S) ↔ R5.1。GND　U1.8 (GND) ↔ C1.2 ↔ C2.2。不装将失去该芯片参与的总线功能。检查芯片用途、地址设定、上拉和其他总线设备。",
+        "evidence": [
+          "SDA_3V　U1.5 (SDA) ↔ Q1.2 (S) ↔ R6.1",
+          "SCL_3V　U1.4 (SCL) ↔ Q2.2 (S) ↔ R5.1",
+          "GND　U1.8 (GND) ↔ C1.2 ↔ C2.2"
+        ]
+      },
+      "permutations": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": 20,
+      "repo": "Adafruit-STEMMA-Soil-Sensor-PCB",
+      "source": "https://github.com/adafruit/Adafruit-STEMMA-Soil-Sensor-PCB/blob/b20a708dd015cb81da8740460d47aae1555a1781/Adafruit%20STEMMA%20Soil%20Sensor.sch",
+      "sha256": "c03d0994b59640a89bd1d2da9967bbd47c6d52b1f6081118511fb2780a153624",
+      "ref": "IC1",
+      "role": "主控",
+      "parts": 16,
+      "base": {
+        "pass": false,
+        "role": false,
+        "grounded": 0,
+        "pending": 6,
+        "feature": "IC1 的装配用途",
+        "candidates": [],
+        "active": 0,
+        "witness": "b03b8ec59098307660e1ed65fa1b30eb0ed712617746d6acc3d74593f4fae2d3",
+        "beginner": "IC1 的 3 脚与TP3 的 TP 脚 直接相连。留空后，IC1 不再接入 SENSOR。还需确认这个脚在 ATSAMD10D14A 上负责输入、输出还是供电，才能判断TP3 的哪项功能会受影响。",
+        "engineer": "IC1 的 3 脚与TP3 的 TP 脚 直接相连。留空后，IC1 不再接入 SENSOR。还需确认这个脚在 ATSAMD10D14A 上负责输入、输出还是供电，才能判断TP3 的哪项功能会受影响。",
+        "evidence": [
+          "IC1 · 1/PA02/I2/AIN0/Y0/DAC（PA02）",
+          "IC1 · 2/PA03/I3/VREFA/AIN1/Y1（PA03）",
+          "IC1 · 3/PA04/I4/VREFB/AIN2/Y2/SERCOM0.2+0 ↔ TP3 · TP（SENSOR）",
+          "IC1 · 4/PA05/I5/AIN3/Y3/SERCOM0.3+1（PA05）",
+          "IC1 · 5/PA06/I6/AIN4/Y4/SERCOM0.0+2（PA06）",
+          "IC1 · 6/PA07/I7/AIN5/Y5/SERCOM0.1+3（PA07）",
+          "IC1 · 7/PA08/I6/SERCOM1+0.2（PA08）",
+          "IC1 · 8/PA09/I7/SERCOM1+0.3（PA09）"
+        ]
+      },
+      "now": {
+        "pass": false,
+        "role": false,
+        "grounded": 0,
+        "pending": 6,
+        "feature": "IC1 的装配用途",
+        "candidates": [],
+        "active": 0,
+        "witness": "8250291d290a6c7709890967ae1c9b4ff55b79a8e05c5fa219fad5e10ea017f6",
+        "beginner": "IC1 的 3 脚与TP3 的 TP 脚 直接相连。留空后，IC1 不再接入 SENSOR。还需确认这个脚在 ATSAMD10D14A 上负责输入、输出还是供电，才能判断TP3 的哪项功能会受影响。",
+        "engineer": "IC1 的 3 脚与TP3 的 TP 脚 直接相连。留空后，IC1 不再接入 SENSOR。还需确认这个脚在 ATSAMD10D14A 上负责输入、输出还是供电，才能判断TP3 的哪项功能会受影响。",
+        "evidence": [
+          "IC1 · 1/PA02/I2/AIN0/Y0/DAC（PA02）",
+          "IC1 · 2/PA03/I3/VREFA/AIN1/Y1（PA03）",
+          "IC1 · 3/PA04/I4/VREFB/AIN2/Y2/SERCOM0.2+0 ↔ TP3 · TP（SENSOR）",
+          "IC1 · 4/PA05/I5/AIN3/Y3/SERCOM0.3+1（PA05）",
+          "IC1 · 5/PA06/I6/AIN4/Y4/SERCOM0.0+2（PA06）",
+          "IC1 · 6/PA07/I7/AIN5/Y5/SERCOM0.1+3（PA07）",
+          "IC1 · 7/PA08/I6/SERCOM1+0.2（PA08）",
+          "IC1 · 8/PA09/I7/SERCOM1+0.3（PA09）"
+        ]
+      },
+      "permutations": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": 21,
+      "repo": "Adafruit-LSM303-PCB",
+      "source": "https://github.com/adafruit/Adafruit-LSM303-PCB/blob/a8ab2a829a88f3b57baff0d8324b4454cdb8a08f/Adafruit_LSM303DLHC.sch",
+      "sha256": "60e0420215c529683fe1d2fde170d32d9d7dc70c8963a312f544ec16be5e1566",
+      "ref": "U1",
+      "role": "运动检测",
+      "parts": 14,
+      "base": {
+        "pass": false,
+        "role": false,
+        "grounded": 3,
+        "pending": 2,
+        "feature": "U1 的 I²C 通信",
+        "candidates": [
+          "R1",
+          "R2"
+        ],
+        "active": 0,
+        "witness": "5fac7d4efc875eb732eb1c206803338ce0f48051211f0373108f67e9c8f7c684",
+        "beginner": "芯片通过 N$1 传数据，靠 N$2 确定读写节拍。去掉它就失去了这颗芯片的功能，其他设备是否受影响还要看各自的接线。",
+        "engineer": "N$1　U1.3 (SDA) ↔ Q1.2 (S) ↔ R2.1。N$2　U1.2 (SCL) ↔ Q2.2 (S) ↔ R1.1。GND　U1.11 (GND@3) ↔ C1.2 (P$2) ↔ C2.2 (P$2)。不装将失去该芯片参与的总线功能。检查芯片用途、地址设定、上拉和其他总线设备。",
+        "evidence": [
+          "N$1　U1.3 (SDA) ↔ Q1.2 (S) ↔ R2.1",
+          "N$2　U1.2 (SCL) ↔ Q2.2 (S) ↔ R1.1",
+          "GND　U1.11 (GND@3) ↔ C1.2 (P$2) ↔ C2.2 (P$2)"
+        ]
+      },
+      "now": {
+        "pass": false,
+        "role": false,
+        "grounded": 3,
+        "pending": 2,
+        "feature": "U1 的 I²C 通信",
+        "candidates": [
+          "R1",
+          "R2"
+        ],
+        "active": 0,
+        "witness": "a4b69ad5492511a49e5b6661e3defb1af09f9d103c64b1ba8574a26b94ac0dc3",
+        "beginner": "芯片通过 N$1 传数据，靠 N$2 确定读写节拍。去掉它就失去了这颗芯片的功能，其他设备是否受影响还要看各自的接线。",
+        "engineer": "N$1　U1.3 (SDA) ↔ Q1.2 (S) ↔ R2.1。N$2　U1.2 (SCL) ↔ Q2.2 (S) ↔ R1.1。GND　U1.11 (GND@3) ↔ C1.2 (P$2) ↔ C2.2 (P$2)。不装将失去该芯片参与的总线功能。检查芯片用途、地址设定、上拉和其他总线设备。",
+        "evidence": [
+          "N$1　U1.3 (SDA) ↔ Q1.2 (S) ↔ R2.1",
+          "N$2　U1.2 (SCL) ↔ Q2.2 (S) ↔ R1.1",
+          "GND　U1.11 (GND@3) ↔ C1.2 (P$2) ↔ C2.2 (P$2)"
+        ]
+      },
+      "permutations": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": 22,
+      "repo": "Adafruit-Menta-PCB",
+      "source": "https://github.com/adafruit/Adafruit-Menta-PCB/blob/7a7800ca4fa0c04895c53ce35ad4735e0c8afc6a/menta.sch",
+      "sha256": "3766bb50e96730e59d5e5c71ac2876f1ec0d99e6c64292b5c8f0d303a220e00b",
+      "ref": "IC1",
+      "role": "主控",
+      "parts": 27,
+      "base": {
+        "pass": false,
+        "role": true,
+        "grounded": 0,
+        "pending": 5,
+        "feature": "IC1 的程序执行和接口控制",
+        "candidates": [
+          "R2、D2"
+        ],
+        "active": 0,
+        "witness": "811ba53c4218e8c94931c4159a58a774bcf3b2c36a1cade5ea0aabba04c281de",
+        "beginner": "板上的程序就在这颗微控制器里运行。少了它，即使接上电，板子也做不了程序安排的事，所以必须装。焊之前，看清芯片上哪个角是第 1 脚，对准电路板上的标记。",
+        "engineer": "这颗微控制器运行固件，控制板上的输入输出。图上可确认 +5V（供电）。应用逻辑需查阅固件。",
+        "evidence": [
+          "IC1 · 7/VCC ↔ IC2 · 2/IN ↔ JP2 · 3（+5V）"
+        ]
+      },
+      "now": {
+        "pass": false,
+        "role": true,
+        "grounded": 0,
+        "pending": 5,
+        "feature": "IC1 的程序执行和接口控制",
+        "candidates": [
+          "R2、D2"
+        ],
+        "active": 0,
+        "witness": "09b3a3a8f2bf855f34ef5cb32530d02ad8a74167c264e59040464377e176a6e9",
+        "beginner": "板上的程序就在这颗微控制器里运行。少了它，即使接上电，板子也做不了程序安排的事，所以必须装。焊之前，看清芯片上哪个角是第 1 脚，对准电路板上的标记。",
+        "engineer": "这颗微控制器运行固件，控制板上的输入输出。图上可确认 +5V（供电）。应用逻辑需查阅固件。",
+        "evidence": [
+          "IC1 · 7/VCC ↔ IC2 · 2/IN ↔ JP2 · 3（+5V）"
+        ]
+      },
+      "permutations": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": 23,
+      "repo": "Adafruit-TCA9548A-I2C-Multiplexer-PCB",
+      "source": "https://github.com/adafruit/Adafruit-TCA9548A-I2C-Multiplexer-PCB/blob/c5bdfe4c8e860cee7400539d6e45a235da7afcd2/Adafruit%20TCA9548A.sch",
+      "sha256": "45e6787c46112056932781c802ffc76bf46c5f9c889b1e5e29078bef65df659d",
+      "ref": "U1",
+      "role": "总线选通",
+      "parts": 15,
+      "base": {
+        "pass": false,
+        "role": false,
+        "grounded": 3,
+        "pending": 8,
+        "feature": "U1 的 I²C 通信",
+        "candidates": [],
+        "active": 0,
+        "witness": "f5b392773fee20c9120d09c6edfac3529e8a431b9e831a4e53d31670b2f0e71c",
+        "beginner": "芯片通过 INPUTSDA 传数据，靠 INPUTSCL 确定读写节拍。去掉它就失去了这颗芯片的功能，其他设备是否受影响还要看各自的接线。",
+        "engineer": "INPUTSDA　U1.23 (SDA) ↔ JP3.3 ↔ SDAPU.1。INPUTSCL　U1.22 (SCL) ↔ JP3.4 ↔ SCLPU.1。GND　U1.12 (GND) ↔ C1.2 ↔ JP3.2。不装将失去该芯片参与的总线功能。检查芯片用途、地址设定、上拉和其他总线设备。",
+        "evidence": [
+          "INPUTSDA　U1.23 (SDA) ↔ JP3.3 ↔ SDAPU.1",
+          "INPUTSCL　U1.22 (SCL) ↔ JP3.4 ↔ SCLPU.1",
+          "GND　U1.12 (GND) ↔ C1.2 ↔ JP3.2"
+        ]
+      },
+      "now": {
+        "pass": false,
+        "role": false,
+        "grounded": 3,
+        "pending": 6,
+        "feature": "U1 的 I²C 通信",
+        "candidates": [],
+        "active": 0,
+        "witness": "365dd35b3dfeaa85000daf32c940ade7b5821f899711ef861e2e1bbf4708023d",
+        "beginner": "芯片通过 INPUTSDA 传数据，靠 INPUTSCL 确定读写节拍。去掉它就失去了这颗芯片的功能，其他设备是否受影响还要看各自的接线。",
+        "engineer": "INPUTSDA　U1.23 (SDA) ↔ JP3.3 ↔ SDAPU.1。INPUTSCL　U1.22 (SCL) ↔ JP3.4 ↔ SCLPU.1。GND　U1.12 (GND) ↔ C1.2 ↔ JP3.2。不装将失去该芯片参与的总线功能。检查芯片用途、地址设定、上拉和其他总线设备。",
+        "evidence": [
+          "INPUTSDA　U1.23 (SDA) ↔ JP3.3 ↔ SDAPU.1",
+          "INPUTSCL　U1.22 (SCL) ↔ JP3.4 ↔ SCLPU.1",
+          "GND　U1.12 (GND) ↔ C1.2 ↔ JP3.2"
+        ]
+      },
+      "permutations": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": 24,
+      "repo": "Adafruit-SMT-Breakout-PCBs",
+      "source": "https://github.com/adafruit/Adafruit-SMT-Breakout-PCBs/blob/dbd7a1928c2b668a9edf3d53277063eac4c3e938/14-pin%20SOIC%2BTSSOP.sch",
+      "sha256": "c4bcf9dd6f17d1c9d99e9852b8f9d3b16efa2e970d43cfef06c2fce7793c8798",
+      "ref": "U$1",
+      "role": "引脚转接",
+      "parts": 6,
+      "base": {
+        "pass": false,
+        "role": false,
+        "grounded": 0,
+        "pending": 2,
+        "feature": "U$1 的装配用途",
+        "candidates": [],
+        "active": 0,
+        "witness": "46c24e88225cc1b6b19512e81be3bbce70a9441e4d1aaa6b32345d5d5e849715",
+        "beginner": "U$1 的 P$1 脚与接口 JP2 的 1 脚 直接相连。留空后，U$1 不再接入 N$1。还需确认这个脚在 14-PIN 上负责输入、输出还是供电，才能判断JP2 的哪项功能会受影响。",
+        "engineer": "U$1 的 P$1 脚与接口 JP2 的 1 脚 直接相连。留空后，U$1 不再接入 N$1。还需确认这个脚在 14-PIN 上负责输入、输出还是供电，才能判断JP2 的哪项功能会受影响。",
+        "evidence": [
+          "U$1 · P$1 ↔ JP2 · 1 ↔ U$2 · P$14（N$1）",
+          "U$1 · P$10 ↔ JP3 · 2 ↔ U$2 · P$5（N$12）",
+          "U$1 · P$11 ↔ JP3 · 1 ↔ U$2 · P$4（N$11）",
+          "U$1 · P$12 ↔ JP1 · 3 ↔ U$2 · P$3（N$10）",
+          "U$1 · P$13 ↔ JP1 · 2 ↔ U$2 · P$2（N$9）",
+          "U$1 · P$14 ↔ JP1 · 1 ↔ U$2 · P$1（N$8）",
+          "U$1 · P$2 ↔ JP2 · 2 ↔ U$2 · P$13（N$2）",
+          "U$1 · P$3 ↔ JP2 · 3 ↔ U$2 · P$12（N$3）"
+        ]
+      },
+      "now": {
+        "pass": false,
+        "role": false,
+        "grounded": 0,
+        "pending": 2,
+        "feature": "U$1 的装配用途",
+        "candidates": [],
+        "active": 0,
+        "witness": "eae546f0cd5de43937029a958f9dddcf815ecc361a0f69ff42347390e6a262e5",
+        "beginner": "U$1 的 P$1 脚与接口 JP2 的 1 脚 直接相连。留空后，U$1 不再接入 N$1。还需确认这个脚在 14-PIN 上负责输入、输出还是供电，才能判断JP2 的哪项功能会受影响。",
+        "engineer": "U$1 的 P$1 脚与接口 JP2 的 1 脚 直接相连。留空后，U$1 不再接入 N$1。还需确认这个脚在 14-PIN 上负责输入、输出还是供电，才能判断JP2 的哪项功能会受影响。",
+        "evidence": [
+          "U$1 · P$1 ↔ JP2 · 1 ↔ U$2 · P$14（N$1）",
+          "U$1 · P$10 ↔ JP3 · 2 ↔ U$2 · P$5（N$12）",
+          "U$1 · P$11 ↔ JP3 · 1 ↔ U$2 · P$4（N$11）",
+          "U$1 · P$12 ↔ JP1 · 3 ↔ U$2 · P$3（N$10）",
+          "U$1 · P$13 ↔ JP1 · 2 ↔ U$2 · P$2（N$9）",
+          "U$1 · P$14 ↔ JP1 · 1 ↔ U$2 · P$1（N$8）",
+          "U$1 · P$2 ↔ JP2 · 2 ↔ U$2 · P$13（N$2）",
+          "U$1 · P$3 ↔ JP2 · 3 ↔ U$2 · P$12（N$3）"
+        ]
+      },
+      "permutations": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": 25,
+      "repo": "Adafruit-7-HDMI-Backpack-PCB",
+      "source": "https://github.com/adafruit/Adafruit-7-HDMI-Backpack-PCB/blob/8285985bc9f0eac63062c7d2f8349ac4be4ecb68/Adafruit%207in%20HDMI%20Backpack.sch",
+      "sha256": "c661d35920ab36941e66a3e5474b704f4b2b9b77a7fde5f93431dab5cf73d996",
+      "ref": "U1",
+      "role": "视频接收",
+      "parts": 85,
+      "base": {
+        "pass": false,
+        "role": false,
+        "grounded": 0,
+        "pending": 18,
+        "feature": "U1 的装配用途",
+        "candidates": [
+          "R19、LED2"
+        ],
+        "active": 0,
+        "witness": "0f1513970264da2de27fe5e5ef60e8b4ce509a09b8418cdcc09c307ac6576b00",
+        "beginner": "U1 的 10 脚与R10 的 4 脚（1） 直接相连。留空后，U1 不再接入 B0。还需确认这个脚在 TFP401 上负责输入、输出还是供电，才能判断R10 的哪项功能会受影响。",
+        "engineer": "U1 的 10 脚与R10 的 4 脚（1） 直接相连。留空后，U1 不再接入 B0。还需确认这个脚在 TFP401 上负责输入、输出还是供电，才能判断R10 的哪项功能会受影响。",
+        "evidence": [
+          "U1 · 1/DFO ↔ C10 · 2 ↔ C11 · 2（GND）",
+          "U1 · 4/PIXS ↔ C10 · 2 ↔ C11 · 2（GND）",
+          "U1 · 5/GND@1 ↔ C10 · 2 ↔ C11 · 2（GND）",
+          "U1 · 19/OGND@1 ↔ C10 · 2 ↔ C11 · 2（GND）",
+          "U1 · 28/OGND@2 ↔ C10 · 2 ↔ C11 · 2（GND）",
+          "U1 · 39/GND@2 ↔ C10 · 2 ↔ C11 · 2（GND）",
+          "U1 · 45/OGND@3 ↔ C10 · 2 ↔ C11 · 2（GND）",
+          "U1 · 58/OGND@4 ↔ C10 · 2 ↔ C11 · 2（GND）"
+        ]
+      },
+      "now": {
+        "pass": false,
+        "role": false,
+        "grounded": 0,
+        "pending": 18,
+        "feature": "U1 的装配用途",
+        "candidates": [
+          "R19、LED2"
+        ],
+        "active": 0,
+        "witness": "210f8163ce056889b4db6e96da927692f0e1d39ab8465e9a89a1829afc82d77d",
+        "beginner": "U1 的 10 脚与R10 的 4 脚（1） 直接相连。留空后，U1 不再接入 B0。还需确认这个脚在 TFP401 上负责输入、输出还是供电，才能判断R10 的哪项功能会受影响。",
+        "engineer": "U1 的 10 脚与R10 的 4 脚（1） 直接相连。留空后，U1 不再接入 B0。还需确认这个脚在 TFP401 上负责输入、输出还是供电，才能判断R10 的哪项功能会受影响。",
+        "evidence": [
+          "U1 · 1/DFO ↔ C10 · 2 ↔ C11 · 2（GND）",
+          "U1 · 4/PIXS ↔ C10 · 2 ↔ C11 · 2（GND）",
+          "U1 · 5/GND@1 ↔ C10 · 2 ↔ C11 · 2（GND）",
+          "U1 · 19/OGND@1 ↔ C10 · 2 ↔ C11 · 2（GND）",
+          "U1 · 28/OGND@2 ↔ C10 · 2 ↔ C11 · 2（GND）",
+          "U1 · 39/GND@2 ↔ C10 · 2 ↔ C11 · 2（GND）",
+          "U1 · 45/OGND@3 ↔ C10 · 2 ↔ C11 · 2（GND）",
+          "U1 · 58/OGND@4 ↔ C10 · 2 ↔ C11 · 2（GND）"
+        ]
+      },
+      "permutations": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": 26,
+      "repo": "Adafruit-Servo-HAT-Bonnet-PCB",
+      "source": "https://github.com/adafruit/Adafruit-Servo-HAT-Bonnet-PCB/blob/b15611b66fcf0dffc06f1d888e84cd751dda3e4a/Adafruit%20Servo%20HAT%20rev%20A.sch",
+      "sha256": "199583378d7acbdbb9723b72e003abaa4e4ac9b375d457e76321e0eef7fdc7fa",
+      "ref": "U2",
+      "role": "脉宽调制",
+      "parts": 38,
+      "base": {
+        "pass": false,
+        "role": false,
+        "grounded": 3,
+        "pending": 16,
+        "feature": "U2 的 I²C 通信",
+        "candidates": [
+          "R10、LED1"
+        ],
+        "active": 0,
+        "witness": "b6f34db9b574f26e2061232b37335264ccbff8e221ab6d7d87141cabae8211ea",
+        "beginner": "芯片通过 SDA 传数据，靠 SCL 确定读写节拍。去掉它就失去了这颗芯片的功能，其他设备是否受影响还要看各自的接线。",
+        "engineer": "SDA　U2.27 (SDA) ↔ CONN1.1 ↔ RPI1.3 (SDA)。SCL　U2.26 (SCL) ↔ CONN1.2 ↔ RPI1.5 (SCL)。GND　U2.25 (EXTCLK) ↔ 5VIN.2 ↔ C1.2。不装将失去该芯片参与的总线功能。检查芯片用途、地址设定、上拉和其他总线设备。",
+        "evidence": [
+          "SDA　U2.27 (SDA) ↔ CONN1.1 ↔ RPI1.3 (SDA)",
+          "SCL　U2.26 (SCL) ↔ CONN1.2 ↔ RPI1.5 (SCL)",
+          "GND　U2.25 (EXTCLK) ↔ 5VIN.2 ↔ C1.2"
+        ]
+      },
+      "now": {
+        "pass": false,
+        "role": false,
+        "grounded": 3,
+        "pending": 16,
+        "feature": "U2 的 I²C 通信",
+        "candidates": [
+          "R10、LED1"
+        ],
+        "active": 0,
+        "witness": "fe2f3170ee20a0ce1640d1fe01cf0a9362828dcf503312026f1a1311e900bbb1",
+        "beginner": "芯片通过 SDA 传数据，靠 SCL 确定读写节拍。去掉它就失去了这颗芯片的功能，其他设备是否受影响还要看各自的接线。",
+        "engineer": "SDA　U2.27 (SDA) ↔ CONN1.1 ↔ RPI1.3 (SDA)。SCL　U2.26 (SCL) ↔ CONN1.2 ↔ RPI1.5 (SCL)。GND　U2.25 (EXTCLK) ↔ 5VIN.2 ↔ C1.2。不装将失去该芯片参与的总线功能。检查芯片用途、地址设定、上拉和其他总线设备。",
+        "evidence": [
+          "SDA　U2.27 (SDA) ↔ CONN1.1 ↔ RPI1.3 (SDA)",
+          "SCL　U2.26 (SCL) ↔ CONN1.2 ↔ RPI1.5 (SCL)",
+          "GND　U2.25 (EXTCLK) ↔ 5VIN.2 ↔ C1.2"
+        ]
+      },
+      "permutations": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": 27,
+      "repo": "Adafruit-Gemma-M0-PCB",
+      "source": "https://github.com/adafruit/Adafruit-Gemma-M0-PCB/blob/682dbf68e51ad478915fdf6520119f15588f4375/Adafruit%20Gemma%20M0.sch",
+      "sha256": "514b8b3cca45965e34eb821becb59f39d21267191b530abed917385a45a597e3",
+      "ref": "IC1",
+      "role": "主控",
+      "parts": 24,
+      "base": {
+        "pass": true,
+        "role": true,
+        "grounded": 14,
+        "pending": 5,
+        "feature": "运行程序的主控芯片",
+        "candidates": [],
+        "active": 0,
+        "witness": "16c8317beed63e52a06b4e45601f47cb558c7409d0d6f4a9241609991a133f3f",
+        "beginner": "它按程序读取按钮和传感器，再控制灯、声音或其他设备。通电后，它还需要正确的启动和复位信号。拿掉主控后，依靠程序的功能都不能工作。",
+        "engineer": "IC1 的输入电源为 3.3V，复位为 !RESET，调试时钟为 SWCLK。实际引脚功能需核对程序。拿掉主控后，依靠程序的功能都不能工作。 接线为 D3 ↔ IC1.1 (PA00/EINT0/SERCOM1.0)，D4 ↔ IC1.2 (PA01/EINT1/SERCOM1.1)，D1_A0 ↔ IC1.3 (PA02/EINT2/AIN0/Y0/VOUT)，D0_SDA_TX ↔ IC1.5 (PA04/EINT4/VREFB/AIN4/SERCOM0.0)。",
+        "evidence": [
+          "D3 ↔ IC1.1 (PA00/EINT0/SERCOM1.0)",
+          "D4 ↔ IC1.2 (PA01/EINT1/SERCOM1.1)",
+          "D1_A0 ↔ IC1.3 (PA02/EINT2/AIN0/Y0/VOUT)",
+          "D0_SDA_TX ↔ IC1.5 (PA04/EINT4/VREFB/AIN4/SERCOM0.0)",
+          "D2_SCL_RX ↔ IC1.6 (PA05/EINT5/AIN5/SERCOM0.1)",
+          "3.3V ↔ IC1.9 (VDDA) ↔ IC1.30 (VDDIN)",
+          "GND ↔ IC1.10 (GND) ↔ IC1.28 (GNDA) ↔ IC1.33 (GND)",
+          "D13 ↔ IC1.22 (PA23/I2C/I7/SERCOM3+5.1/SOF)",
+          "D- ↔ IC1.23 (PA24/I12/SERCOM3+5.2/D-)",
+          "D+ ↔ IC1.24 (PA25/I13/SERCOM3+5.3/D+)",
+          "!RESET ↔ IC1.26 (/RESET) ↔ Q1.A (P) ↔ Q1.A' (P1)",
+          "VDDCORE ↔ IC1.29 (VDDCORE)",
+          "SWCLK ↔ IC1.31 (PA30/I10/SECOM1.2/SWCLK) ↔ SWC.TP",
+          "SWDIO ↔ IC1.32 (PA31/I11/SECOM1.3/SWDIO)"
+        ]
+      },
+      "now": {
+        "pass": true,
+        "role": true,
+        "grounded": 14,
+        "pending": 5,
+        "feature": "运行程序的主控芯片",
+        "candidates": [],
+        "active": 0,
+        "witness": "8f3c134150764216b23464fbf72d0d8d542f9e6e8767d4bb5d7bed8aa3733787",
+        "beginner": "它按程序读取按钮和传感器，再控制灯、声音或其他设备。通电后，它还需要正确的启动和复位信号。拿掉主控后，依靠程序的功能都不能工作。",
+        "engineer": "IC1 的输入电源为 3.3V，复位为 !RESET，调试时钟为 SWCLK。实际引脚功能需核对程序。拿掉主控后，依靠程序的功能都不能工作。 接线为 D3 ↔ IC1.1 (PA00/EINT0/SERCOM1.0)，D4 ↔ IC1.2 (PA01/EINT1/SERCOM1.1)，D1_A0 ↔ IC1.3 (PA02/EINT2/AIN0/Y0/VOUT)，D0_SDA_TX ↔ IC1.5 (PA04/EINT4/VREFB/AIN4/SERCOM0.0)。",
+        "evidence": [
+          "D3 ↔ IC1.1 (PA00/EINT0/SERCOM1.0)",
+          "D4 ↔ IC1.2 (PA01/EINT1/SERCOM1.1)",
+          "D1_A0 ↔ IC1.3 (PA02/EINT2/AIN0/Y0/VOUT)",
+          "D0_SDA_TX ↔ IC1.5 (PA04/EINT4/VREFB/AIN4/SERCOM0.0)",
+          "D2_SCL_RX ↔ IC1.6 (PA05/EINT5/AIN5/SERCOM0.1)",
+          "3.3V ↔ IC1.9 (VDDA) ↔ IC1.30 (VDDIN)",
+          "GND ↔ IC1.10 (GND) ↔ IC1.28 (GNDA) ↔ IC1.33 (GND)",
+          "D13 ↔ IC1.22 (PA23/I2C/I7/SERCOM3+5.1/SOF)",
+          "D- ↔ IC1.23 (PA24/I12/SERCOM3+5.2/D-)",
+          "D+ ↔ IC1.24 (PA25/I13/SERCOM3+5.3/D+)",
+          "!RESET ↔ IC1.26 (/RESET) ↔ Q1.A (P) ↔ Q1.A' (P1)",
+          "VDDCORE ↔ IC1.29 (VDDCORE)",
+          "SWCLK ↔ IC1.31 (PA30/I10/SECOM1.2/SWCLK) ↔ SWC.TP",
+          "SWDIO ↔ IC1.32 (PA31/I11/SECOM1.3/SWDIO)"
+        ]
+      },
+      "permutations": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": 28,
+      "repo": "3.5inch-TFT-Breakout-PCB",
+      "source": "https://github.com/adafruit/3.5inch-TFT-Breakout-PCB/blob/f229969d9b1416f34bedc4015fce967aaf7c5b00/Adafruit%203.5%20inch%20480x320%20Capacitive%20Touch%20Display.sch",
+      "sha256": "8add977d50d87d5216cbd60e2e9a4b9e9fa7983f2462e1cb226128cd6b315847",
+      "ref": "U1",
+      "role": "总线缓冲",
+      "parts": 40,
+      "base": {
+        "pass": false,
+        "role": false,
+        "grounded": 0,
+        "pending": 20,
+        "feature": "U1 的装配用途",
+        "candidates": [],
+        "active": 0,
+        "witness": "84e4438f7527b881da7ce41011d03476e73674eb504a5da4079a28ae698aa9e8",
+        "beginner": "U1 的 2 脚与JP1 的 13 脚 直接相连。留空后，U1 不再接入 LCD_DATA0_5V。还需确认这个脚在 74LCX245 上负责输入、输出还是供电，才能判断JP1 的哪项功能会受影响。",
+        "engineer": "U1 的 2 脚与JP1 的 13 脚 直接相连。留空后，U1 不再接入 LCD_DATA0_5V。还需确认这个脚在 74LCX245 上负责输入、输出还是供电，才能判断JP1 的哪项功能会受影响。",
+        "evidence": [
+          "U1 · 1/T/R ↔ JP1 · 6 ↔ R12 · 2（LCD_RD_5V）",
+          "U1 · 2/A1 ↔ JP1 · 13（LCD_DATA0_5V）",
+          "U1 · 3/A2 ↔ JP1 · 14（LCD_DATA1_5V）",
+          "U1 · 4/A3 ↔ JP1 · 15（LCD_DATA2_5V）",
+          "U1 · 5/A4 ↔ JP1 · 16（LCD_DATA3_5V）",
+          "U1 · 6/A5 ↔ JP1 · 17（LCD_DATA4_5V）",
+          "U1 · 7/A6 ↔ JP1 · 18（LCD_DATA5_5V）",
+          "U1 · 8/A7 ↔ JP1 · 19（LCD_DATA6_5V）"
+        ]
+      },
+      "now": {
+        "pass": false,
+        "role": false,
+        "grounded": 0,
+        "pending": 18,
+        "feature": "U1 的装配用途",
+        "candidates": [],
+        "active": 0,
+        "witness": "f1fc35fdb3c88130548f4fff7587af82a026de4a08240bcd9158131437812aa9",
+        "beginner": "U1 的 2 脚与JP1 的 13 脚 直接相连。留空后，U1 不再接入 LCD_DATA0_5V。还需确认这个脚在 74LCX245 上负责输入、输出还是供电，才能判断JP1 的哪项功能会受影响。",
+        "engineer": "U1 的 2 脚与JP1 的 13 脚 直接相连。留空后，U1 不再接入 LCD_DATA0_5V。还需确认这个脚在 74LCX245 上负责输入、输出还是供电，才能判断JP1 的哪项功能会受影响。",
+        "evidence": [
+          "U1 · 1/T/R ↔ JP1 · 6 ↔ R12 · 2（LCD_RD_5V）",
+          "U1 · 2/A1 ↔ JP1 · 13（LCD_DATA0_5V）",
+          "U1 · 3/A2 ↔ JP1 · 14（LCD_DATA1_5V）",
+          "U1 · 4/A3 ↔ JP1 · 15（LCD_DATA2_5V）",
+          "U1 · 5/A4 ↔ JP1 · 16（LCD_DATA3_5V）",
+          "U1 · 6/A5 ↔ JP1 · 17（LCD_DATA4_5V）",
+          "U1 · 7/A6 ↔ JP1 · 18（LCD_DATA5_5V）",
+          "U1 · 8/A7 ↔ JP1 · 19（LCD_DATA6_5V）"
+        ]
+      },
+      "permutations": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": 29,
+      "repo": "Adafruit-DRV8871-Breakout-PCB",
+      "source": "https://github.com/adafruit/Adafruit-DRV8871-Breakout-PCB/blob/4183ffe41cac746a327c60825b18fa814e081e0f/Adafruit%20DRV8871.sch",
+      "sha256": "c60d6c3d5caf7e71aae325451f9afd247c9e04a343c76ded8958c8818fa8d6f0",
+      "ref": "U1",
+      "role": "电机驱动",
+      "parts": 7,
+      "base": {
+        "pass": false,
+        "role": false,
+        "grounded": 0,
+        "pending": 4,
+        "feature": "U1 的装配用途",
+        "candidates": [],
+        "active": 0,
+        "witness": "eab7c14545f73678e33f878fdb33cecab2c7a9074c3d7fee13ef139230140087",
+        "beginner": "U1 的 2 脚与接口 JP2 的 4 脚 直接相连。留空后，U1 不再接入 IN2。还需确认这个脚在 DRV8871 上负责输入、输出还是供电，才能判断JP2 的哪项功能会受影响。",
+        "engineer": "U1 的 2 脚与接口 JP2 的 4 脚 直接相连。留空后，U1 不再接入 IN2。还需确认这个脚在 DRV8871 上负责输入、输出还是供电，才能判断JP2 的哪项功能会受影响。",
+        "evidence": [
+          "U1 · 1/GND ↔ C1 · 2 ↔ C2 · -（GND）",
+          "U1 · 7/PGND ↔ C1 · 2 ↔ C2 · -（GND）",
+          "U1 · GND ↔ C1 · 2 ↔ C2 · -（GND）",
+          "U1 · P$1/GND ↔ C1 · 2 ↔ C2 · -（GND）",
+          "U1 · P$2/GND ↔ C1 · 2 ↔ C2 · -（GND）",
+          "U1 · P$3/GND ↔ C1 · 2 ↔ C2 · -（GND）",
+          "U1 · P$4/GND ↔ C1 · 2 ↔ C2 · -（GND）",
+          "U1 · 2/IN2 ↔ JP2 · 4（IN2）"
+        ]
+      },
+      "now": {
+        "pass": false,
+        "role": false,
+        "grounded": 0,
+        "pending": 4,
+        "feature": "U1 的装配用途",
+        "candidates": [],
+        "active": 0,
+        "witness": "61f1b6bfeea9cfca2fdaef24e31963553449d61eece60e6c4be7d5c36327c744",
+        "beginner": "U1 的 2 脚与接口 JP2 的 4 脚 直接相连。留空后，U1 不再接入 IN2。还需确认这个脚在 DRV8871 上负责输入、输出还是供电，才能判断JP2 的哪项功能会受影响。",
+        "engineer": "U1 的 2 脚与接口 JP2 的 4 脚 直接相连。留空后，U1 不再接入 IN2。还需确认这个脚在 DRV8871 上负责输入、输出还是供电，才能判断JP2 的哪项功能会受影响。",
+        "evidence": [
+          "U1 · 1/GND ↔ C1 · 2 ↔ C2 · -（GND）",
+          "U1 · 7/PGND ↔ C1 · 2 ↔ C2 · -（GND）",
+          "U1 · GND ↔ C1 · 2 ↔ C2 · -（GND）",
+          "U1 · P$1/GND ↔ C1 · 2 ↔ C2 · -（GND）",
+          "U1 · P$2/GND ↔ C1 · 2 ↔ C2 · -（GND）",
+          "U1 · P$3/GND ↔ C1 · 2 ↔ C2 · -（GND）",
+          "U1 · P$4/GND ↔ C1 · 2 ↔ C2 · -（GND）",
+          "U1 · 2/IN2 ↔ JP2 · 4（IN2）"
+        ]
+      },
+      "permutations": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": 30,
+      "repo": "Adafruit-NeoKey-1x4-PCB",
+      "source": "https://github.com/adafruit/Adafruit-NeoKey-1x4-PCB/blob/54262bcfc402392ed569482824f7cf7e87473f18/Adafruit%20NeoKey%201x4%20QT%20I2C.sch",
+      "sha256": "23db94aa6e2a0e9171b3a03081523d832a5ab540d55fe53780cbc665de36274d",
+      "ref": "IC2",
+      "role": "主控",
+      "parts": 35,
+      "base": {
+        "pass": false,
+        "role": false,
+        "grounded": 0,
+        "pending": 3,
+        "feature": "IC2 的装配用途",
+        "candidates": [
+          "R1、D2"
+        ],
+        "active": 0,
+        "witness": "15fafa547cf25b67585ee34954adf6bd258383129174add4393ddf6d3791e941",
+        "beginner": "IC2 的 3 脚与SW4 的 2 脚（P$2） 直接相连。留空后，IC2 不再接入 SWITCHA。还需确认这个脚在 ATSAMD09D14A 上负责输入、输出还是供电，才能判断SW4 的哪项功能会受影响。",
+        "engineer": "IC2 的 3 脚与SW4 的 2 脚（P$2） 直接相连。留空后，IC2 不再接入 SWITCHA。还需确认这个脚在 ATSAMD09D14A 上负责输入、输出还是供电，才能判断SW4 的哪项功能会受影响。",
+        "evidence": [
+          "IC2 · 2/PA03/I3/VREFA/AIN1 ↔ IC3 · 2/I ↔ R2 · 2（LED_3V）",
+          "IC2 · 3/PA04/I4/VREFB/AIN2/SERCOM0.2+0 ↔ SW4 · 2/P$2（SWITCHA）",
+          "IC2 · 4/PA05/I5/AIN3/SERCOM0.3+1 ↔ SW3 · 2/P$2（SWITCHB）",
+          "IC2 · 5/PA06/I6/AIN4/SERCOM0.0+2 ↔ SW2 · 2/P$2（SWITCHC）",
+          "IC2 · 6/PA07/I7/AIN5/SERCOM0.1+3 ↔ SW1 · 2/P$2（SWITCHD）",
+          "IC2 · 8/PA09/I7/SERCOM1+0.3 ↔ SJ2 · 1（ADDR0）",
+          "IC2 · 11/PA14/I2C/AIN6/SERCOM0.0 ↔ SJ3 · 1（ADDR1）",
+          "IC2 · 12/PA15/I2C/I1/AIN7/SERCOM0.1 ↔ SJ4 · 1（ADDR2）"
+        ]
+      },
+      "now": {
+        "pass": false,
+        "role": false,
+        "grounded": 0,
+        "pending": 3,
+        "feature": "IC2 的装配用途",
+        "candidates": [
+          "R1、D2"
+        ],
+        "active": 0,
+        "witness": "cc191c7cab619cf854b115b61808f43a11ed918cbfca634e17e26a97955efbb7",
+        "beginner": "IC2 的 3 脚与SW4 的 2 脚（P$2） 直接相连。留空后，IC2 不再接入 SWITCHA。还需确认这个脚在 ATSAMD09D14A 上负责输入、输出还是供电，才能判断SW4 的哪项功能会受影响。",
+        "engineer": "IC2 的 3 脚与SW4 的 2 脚（P$2） 直接相连。留空后，IC2 不再接入 SWITCHA。还需确认这个脚在 ATSAMD09D14A 上负责输入、输出还是供电，才能判断SW4 的哪项功能会受影响。",
+        "evidence": [
+          "IC2 · 2/PA03/I3/VREFA/AIN1 ↔ IC3 · 2/I ↔ R2 · 2（LED_3V）",
+          "IC2 · 3/PA04/I4/VREFB/AIN2/SERCOM0.2+0 ↔ SW4 · 2/P$2（SWITCHA）",
+          "IC2 · 4/PA05/I5/AIN3/SERCOM0.3+1 ↔ SW3 · 2/P$2（SWITCHB）",
+          "IC2 · 5/PA06/I6/AIN4/SERCOM0.0+2 ↔ SW2 · 2/P$2（SWITCHC）",
+          "IC2 · 6/PA07/I7/AIN5/SERCOM0.1+3 ↔ SW1 · 2/P$2（SWITCHD）",
+          "IC2 · 8/PA09/I7/SERCOM1+0.3 ↔ SJ2 · 1（ADDR0）",
+          "IC2 · 11/PA14/I2C/AIN6/SERCOM0.0 ↔ SJ3 · 1（ADDR1）",
+          "IC2 · 12/PA15/I2C/I1/AIN7/SERCOM0.1 ↔ SJ4 · 1（ADDR2）"
+        ]
+      },
+      "permutations": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": 31,
+      "repo": "Adafruit-TPS61023-PCB",
+      "source": "https://github.com/adafruit/Adafruit-TPS61023-PCB/blob/82b5a33a1900a5c13849029bc84e7856a44086e0/Adafruit%20TPS61023.sch",
+      "sha256": "ae9f9e9f5587018ee950311ffd6f205caa244c6c4115db3b9d5b9ea5cfee9575",
+      "ref": "IC1",
+      "role": "升压",
+      "parts": 9,
+      "base": {
+        "pass": false,
+        "role": false,
+        "grounded": 0,
+        "pending": 4,
+        "feature": "IC1 的装配用途",
+        "candidates": [],
+        "active": 0,
+        "witness": "55b3a04f807c48489b2eebaf6cb08801c3e77c9aca628aeae4e3d89149cb4847",
+        "beginner": "IC1 的 5 脚与L1 的 P$2 脚（2） 直接相连。留空后，IC1 不再接入 SW。还需确认这个脚在 TPS61023 上负责输入、输出还是供电，才能判断L1 的哪项功能会受影响。",
+        "engineer": "IC1 的 5 脚与L1 的 P$2 脚（2） 直接相连。留空后，IC1 不再接入 SW。还需确认这个脚在 TPS61023 上负责输入、输出还是供电，才能判断L1 的哪项功能会受影响。",
+        "evidence": [
+          "IC1 · 1/FB ↔ R2 · 2 ↔ R3 · 1（FB）",
+          "IC1 · 2/EN ↔ JP1 · 1 ↔ R1 · 2（EN）",
+          "IC1 · 3/VIN ↔ C2 · 1 ↔ JP1 · 4（VIN）",
+          "IC1 · 4/GND ↔ C1 · 2 ↔ C2 · 2（GND）",
+          "IC1 · 5/SW ↔ L1 · P$2/2（SW）",
+          "IC1 · 6/VOUT ↔ C1 · 1 ↔ C3 · 1（VDD）"
+        ]
+      },
+      "now": {
+        "pass": false,
+        "role": false,
+        "grounded": 0,
+        "pending": 3,
+        "feature": "IC1 的装配用途",
+        "candidates": [],
+        "active": 0,
+        "witness": "1f6db44f3c0db8c292a836bd6922352a0f5dc0017ead3275f5f36c3590a7356a",
+        "beginner": "IC1 的 5 脚与L1 的 P$2 脚（2） 直接相连。留空后，IC1 不再接入 SW。还需确认这个脚在 TPS61023 上负责输入、输出还是供电，才能判断L1 的哪项功能会受影响。",
+        "engineer": "IC1 的 5 脚与L1 的 P$2 脚（2） 直接相连。留空后，IC1 不再接入 SW。还需确认这个脚在 TPS61023 上负责输入、输出还是供电，才能判断L1 的哪项功能会受影响。",
+        "evidence": [
+          "IC1 · 1/FB ↔ R2 · 2 ↔ R3 · 1（FB）",
+          "IC1 · 2/EN ↔ JP1 · 1 ↔ R1 · 2（EN）",
+          "IC1 · 3/VIN ↔ C2 · 1 ↔ JP1 · 4（VIN）",
+          "IC1 · 4/GND ↔ C1 · 2 ↔ C2 · 2（GND）",
+          "IC1 · 5/SW ↔ L1 · P$2/2（SW）",
+          "IC1 · 6/VOUT ↔ C1 · 1 ↔ C3 · 1（VDD）"
+        ]
+      },
+      "permutations": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": 32,
+      "repo": "Adafruit-CAN-Bus-BFF-PCB",
+      "source": "https://github.com/adafruit/Adafruit-CAN-Bus-BFF-PCB/blob/7456bb16b65da5de6bae232dbe146e98cf4b0a5b/Adafruit%20CAN%20Bus%20BFF.sch",
+      "sha256": "1997bb7df79e88ea0ebdeb60263e1b805603e90950925663962701f63a3ee27e",
+      "ref": "IC4",
+      "role": "CAN通信",
+      "parts": 21,
+      "base": {
+        "pass": false,
+        "role": false,
+        "grounded": 0,
+        "pending": 4,
+        "feature": "IC4 的装配用途",
+        "candidates": [],
+        "active": 0,
+        "witness": "a91b6504b7113760c10e32c1643511a623fd9c763f2ff260a5260a36f0fd84f6",
+        "beginner": "IC4 的 25 脚与SJ5 的 2 脚 直接相连。留空后，IC4 不再接入 CAN_INT。还需确认这个脚在 MCP25625 上负责输入、输出还是供电，才能判断SJ5 的哪项功能会受影响。",
+        "engineer": "IC4 的 25 脚与SJ5 的 2 脚 直接相连。留空后，IC4 不再接入 CAN_INT。还需确认这个脚在 MCP25625 上负责输入、输出还是供电，才能判断SJ5 的哪项功能会受影响。",
+        "evidence": [
+          "IC4 · 1/CS ↔ R16 · 1 ↔ SJ1 · 2（CAN_CS）",
+          "IC4 · 2/RESET ↔ R17 · 1 ↔ SJ2 · 2（CAN_RESET）",
+          "IC4 · 3/VDD ↔ JP3 · 5 ↔ JP3 · 5C/5（3.3V）",
+          "IC4 · 11/VIO ↔ JP3 · 5 ↔ JP3 · 5C/5（3.3V）",
+          "IC4 · 4/TXCAN（N$12）",
+          "IC4 · 16/TXD（N$12）",
+          "IC4 · 5/RXCAN（N$11）",
+          "IC4 · 10/RXD（N$11）"
+        ]
+      },
+      "now": {
+        "pass": false,
+        "role": false,
+        "grounded": 0,
+        "pending": 4,
+        "feature": "IC4 的装配用途",
+        "candidates": [],
+        "active": 0,
+        "witness": "2d37ff0f8ff17d9a441ba34cc7ff48feba4d4b8b3d26da1fb1e3af74df7d2202",
+        "beginner": "IC4 的 25 脚与SJ5 的 2 脚 直接相连。留空后，IC4 不再接入 CAN_INT。还需确认这个脚在 MCP25625 上负责输入、输出还是供电，才能判断SJ5 的哪项功能会受影响。",
+        "engineer": "IC4 的 25 脚与SJ5 的 2 脚 直接相连。留空后，IC4 不再接入 CAN_INT。还需确认这个脚在 MCP25625 上负责输入、输出还是供电，才能判断SJ5 的哪项功能会受影响。",
+        "evidence": [
+          "IC4 · 1/CS ↔ R16 · 1 ↔ SJ1 · 2（CAN_CS）",
+          "IC4 · 2/RESET ↔ R17 · 1 ↔ SJ2 · 2（CAN_RESET）",
+          "IC4 · 3/VDD ↔ JP3 · 5 ↔ JP3 · 5C/5（3.3V）",
+          "IC4 · 11/VIO ↔ JP3 · 5 ↔ JP3 · 5C/5（3.3V）",
+          "IC4 · 4/TXCAN（N$12）",
+          "IC4 · 16/TXD（N$12）",
+          "IC4 · 5/RXCAN（N$11）",
+          "IC4 · 10/RXD（N$11）"
+        ]
+      },
+      "permutations": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": 33,
+      "repo": "Adafruit-PowerBoost-500-Basic-PCB",
+      "source": "https://github.com/adafruit/Adafruit-PowerBoost-500-Basic-PCB/blob/ce7199be2eb4bc33deb4a0a9f407b9dc05df20ea/Adafruit%20PowerBoost%20500%20Basic.sch",
+      "sha256": "f34403fc2a120e54c7681891cb795c21a003823c6513b073775397491a1c6a79",
+      "ref": "U1",
+      "role": "升压",
+      "parts": 24,
+      "base": {
+        "pass": true,
+        "role": true,
+        "grounded": 8,
+        "pending": 5,
+        "feature": "电感升压与输出反馈",
+        "candidates": [
+          "R5、PWR"
+        ],
+        "active": 0,
+        "witness": "8dfedb25fa63286c0874c29d9bea08cae3a06fe3b0bebec97983043b3d0a7259",
+        "beginner": "这颗升压芯片通过电感储存和释放能量，把输入电压升高。两颗电阻把输出电压的一部分送回芯片，让它据此调节输出。少装会失去这一路受控升压。",
+        "engineer": "升压输入 VBAT 经 L1 接 U1.3 (SW)。5.0V 经 R3 和 R4 分压，节点接 U1.14 (FB)。少装会失去这一路受控升压。 接线为 5.0V ↔ U1.1 (VOUT) ↔ U1.15 (VOUT) ↔ U1.16 (VOUT)，N$1 ↔ U1.3 (SW) ↔ U1.4 (SW)，GND ↔ U1.5 (PGND) ↔ U1.6 (PGND) ↔ U1.7 (PGND) ↔ U1.10 (SYNC) ↔ U1.13 (GND) ↔ U1.P$18 (PGND) ↔ U1.P$19 (PGND) ↔ U1.P$20 (PGND) ↔ U1.P$21 (PGND) ↔ U1.P$22 (PGND) ↔ U1.THERMAL (PGND)，VBAT ↔ U1.8 (VBAT)。",
+        "evidence": [
+          "5.0V ↔ U1.1 (VOUT) ↔ U1.15 (VOUT) ↔ U1.16 (VOUT) ↔ R3.2",
+          "N$1 ↔ U1.3 (SW) ↔ U1.4 (SW) ↔ L1.P$2 (2)",
+          "GND ↔ U1.5 (PGND) ↔ U1.6 (PGND) ↔ U1.7 (PGND) ↔ U1.10 (SYNC) ↔ U1.13 (GND) ↔ U1.P$18 (PGND) ↔ U1.P$19 (PGND) ↔ U1.P$20 (PGND) ↔ U1.P$21 (PGND) ↔ U1.P$22 (PGND) ↔ U1.THERMAL (PGND) ↔ R4.1",
+          "VBAT ↔ U1.8 (VBAT) ↔ L1.P$1 (1)",
+          "N$3 ↔ U1.9 (LBI)",
+          "ENABLE ↔ U1.11 (EN)",
+          "LBO ↔ U1.12 (LBO)",
+          "N$5 ↔ U1.14 (FB) ↔ R3.1 ↔ R4.2"
+        ]
+      },
+      "now": {
+        "pass": true,
+        "role": true,
+        "grounded": 8,
+        "pending": 3,
+        "feature": "电感升压与输出反馈",
+        "candidates": [
+          "R5、PWR"
+        ],
+        "active": 0,
+        "witness": "8255d6d9e318c95cf03f920a00dff81696e75ccb9992d4c9c46b22af77200fa4",
+        "beginner": "这颗升压芯片通过电感储存和释放能量，把输入电压升高。两颗电阻把输出电压的一部分送回芯片，让它据此调节输出。少装会失去这一路受控升压。",
+        "engineer": "升压输入 VBAT 经 L1 接 U1.3 (SW)。5.0V 经 R3 和 R4 分压，节点接 U1.14 (FB)。少装会失去这一路受控升压。 接线为 5.0V ↔ U1.1 (VOUT) ↔ U1.15 (VOUT) ↔ U1.16 (VOUT)，N$1 ↔ U1.3 (SW) ↔ U1.4 (SW)，GND ↔ U1.5 (PGND) ↔ U1.6 (PGND) ↔ U1.7 (PGND) ↔ U1.10 (SYNC) ↔ U1.13 (GND) ↔ U1.P$18 (PGND) ↔ U1.P$19 (PGND) ↔ U1.P$20 (PGND) ↔ U1.P$21 (PGND) ↔ U1.P$22 (PGND) ↔ U1.THERMAL (PGND)，VBAT ↔ U1.8 (VBAT)。",
+        "evidence": [
+          "5.0V ↔ U1.1 (VOUT) ↔ U1.15 (VOUT) ↔ U1.16 (VOUT) ↔ R3.2",
+          "N$1 ↔ U1.3 (SW) ↔ U1.4 (SW) ↔ L1.P$2 (2)",
+          "GND ↔ U1.5 (PGND) ↔ U1.6 (PGND) ↔ U1.7 (PGND) ↔ U1.10 (SYNC) ↔ U1.13 (GND) ↔ U1.P$18 (PGND) ↔ U1.P$19 (PGND) ↔ U1.P$20 (PGND) ↔ U1.P$21 (PGND) ↔ U1.P$22 (PGND) ↔ U1.THERMAL (PGND) ↔ R4.1",
+          "VBAT ↔ U1.8 (VBAT) ↔ L1.P$1 (1)",
+          "N$3 ↔ U1.9 (LBI)",
+          "ENABLE ↔ U1.11 (EN)",
+          "LBO ↔ U1.12 (LBO)",
+          "N$5 ↔ U1.14 (FB) ↔ R3.1 ↔ R4.2"
+        ]
+      },
+      "permutations": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": 34,
+      "repo": "QwiicBus_MidPoint",
+      "source": "https://github.com/sparkfun/QwiicBus_MidPoint/blob/4a813ba1ff6069cf9f8473cf5f2bc29935edf28c/Hardware/SparkFun_QwiicBus-Midpoint.sch",
+      "sha256": "9a16c4eb2f69cd5886d67ae6686a6467989913bac430b5a5aafa736126f3620a",
+      "ref": "U1",
+      "role": "差分总线",
+      "parts": 38,
+      "base": {
+        "pass": false,
+        "role": false,
+        "grounded": 3,
+        "pending": 4,
+        "feature": "U1 的 I²C 通信",
+        "candidates": [
+          "J2",
+          "R7",
+          "R8"
+        ],
+        "active": 0,
+        "witness": "d31c28fd31e9232056555c19e820c02023de809ef324b487ede4046104094dc5",
+        "beginner": "芯片通过 SDA 传数据，靠 SCL 确定读写节拍。去掉它就失去了这颗芯片的功能，其他设备是否受影响还要看各自的接线。",
+        "engineer": "SDA　U1.2 (SDA) ↔ J1.3 ↔ J2.3。SCL　U1.4 (SCL) ↔ J1.4 ↔ J2.4。GND　U1.5 (GND) ↔ C1.2 ↔ C10.2。不装将失去该芯片参与的总线功能。检查芯片用途、地址设定、上拉和其他总线设备。",
+        "evidence": [
+          "SDA　U1.2 (SDA) ↔ J1.3 ↔ J2.3",
+          "SCL　U1.4 (SCL) ↔ J1.4 ↔ J2.4",
+          "GND　U1.5 (GND) ↔ C1.2 ↔ C10.2"
+        ]
+      },
+      "now": {
+        "pass": false,
+        "role": false,
+        "grounded": 3,
+        "pending": 4,
+        "feature": "U1 的 I²C 通信",
+        "candidates": [
+          "J2",
+          "R7",
+          "R8"
+        ],
+        "active": 0,
+        "witness": "82ab4f337888e538d653408282ab0746f1e49496e5b4c80d6cb1e7fdfce7bba4",
+        "beginner": "芯片通过 SDA 传数据，靠 SCL 确定读写节拍。去掉它就失去了这颗芯片的功能，其他设备是否受影响还要看各自的接线。",
+        "engineer": "SDA　U1.2 (SDA) ↔ J1.3 ↔ J2.3。SCL　U1.4 (SCL) ↔ J1.4 ↔ J2.4。GND　U1.5 (GND) ↔ C1.2 ↔ C10.2。不装将失去该芯片参与的总线功能。检查芯片用途、地址设定、上拉和其他总线设备。",
+        "evidence": [
+          "SDA　U1.2 (SDA) ↔ J1.3 ↔ J2.3",
+          "SCL　U1.4 (SCL) ↔ J1.4 ↔ J2.4",
+          "GND　U1.5 (GND) ↔ C1.2 ↔ C10.2"
+        ]
+      },
+      "permutations": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": 35,
+      "repo": "Adafruit-VL53L0X-ToF-Distance-Sensor-PCB",
+      "source": "https://github.com/adafruit/Adafruit-VL53L0X-ToF-Distance-Sensor-PCB/blob/1ef873512150740edc9798f90028facfa35fd81f/Adafruit%20VL530X%20STEMMA%20QT.sch",
+      "sha256": "3c734c2bce34fda502dfeaa486c2d6464c2a916313b183ce69f4326c4e5b85d6",
+      "ref": "U1",
+      "role": "测距",
+      "parts": 15,
+      "base": {
+        "pass": false,
+        "role": false,
+        "grounded": 0,
+        "pending": 3,
+        "feature": "U1 的装配用途",
+        "candidates": [
+          "R3、D2"
+        ],
+        "active": 0,
+        "witness": "caaafc9b1989ae7cce3f959195b4d0251b700a52f4548a49cc7d431f910132ab",
+        "beginner": "U1 的 5 脚与D1 的 A 脚 直接相连。留空后，U1 不再接入 XSHUT_2.8V。还需确认这个脚在 VL53L0X 上负责输入、输出还是供电，才能判断D1 的哪项功能会受影响。",
+        "engineer": "U1 的 5 脚与D1 的 A 脚 直接相连。留空后，U1 不再接入 XSHUT_2.8V。还需确认这个脚在 VL53L0X 上负责输入、输出还是供电，才能判断D1 的哪项功能会受影响。",
+        "evidence": [
+          "U1 · 1/AVDDVCSEL ↔ C5 · 1 ↔ C6 · 1（2.8V）",
+          "U1 · 11/AVDD ↔ C5 · 1 ↔ C6 · 1（2.8V）",
+          "U1 · 2/AVSSVCSEL ↔ C4 · 2 ↔ C5 · 2（GND）",
+          "U1 · 3/GND@1 ↔ C4 · 2 ↔ C5 · 2（GND）",
+          "U1 · 4/GND@2 ↔ C4 · 2 ↔ C5 · 2（GND）",
+          "U1 · 6/GND@3 ↔ C4 · 2 ↔ C5 · 2（GND）",
+          "U1 · 12/GND@4 ↔ C4 · 2 ↔ C5 · 2（GND）",
+          "U1 · 5/XSHUT ↔ D1 · A ↔ R1 · 1（XSHUT_2.8V）"
+        ]
+      },
+      "now": {
+        "pass": false,
+        "role": false,
+        "grounded": 0,
+        "pending": 3,
+        "feature": "U1 的装配用途",
+        "candidates": [
+          "R3、D2"
+        ],
+        "active": 0,
+        "witness": "bcd36396483235d70c85221f8c30a3e6aa14d92fe9f50590621df8ec77363153",
+        "beginner": "U1 的 5 脚与D1 的 A 脚 直接相连。留空后，U1 不再接入 XSHUT_2.8V。还需确认这个脚在 VL53L0X 上负责输入、输出还是供电，才能判断D1 的哪项功能会受影响。",
+        "engineer": "U1 的 5 脚与D1 的 A 脚 直接相连。留空后，U1 不再接入 XSHUT_2.8V。还需确认这个脚在 VL53L0X 上负责输入、输出还是供电，才能判断D1 的哪项功能会受影响。",
+        "evidence": [
+          "U1 · 1/AVDDVCSEL ↔ C5 · 1 ↔ C6 · 1（2.8V）",
+          "U1 · 11/AVDD ↔ C5 · 1 ↔ C6 · 1（2.8V）",
+          "U1 · 2/AVSSVCSEL ↔ C4 · 2 ↔ C5 · 2（GND）",
+          "U1 · 3/GND@1 ↔ C4 · 2 ↔ C5 · 2（GND）",
+          "U1 · 4/GND@2 ↔ C4 · 2 ↔ C5 · 2（GND）",
+          "U1 · 6/GND@3 ↔ C4 · 2 ↔ C5 · 2（GND）",
+          "U1 · 12/GND@4 ↔ C4 · 2 ↔ C5 · 2（GND）",
+          "U1 · 5/XSHUT ↔ D1 · A ↔ R1 · 1（XSHUT_2.8V）"
+        ]
+      },
+      "permutations": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": 36,
+      "repo": "Adafruit-SGP30-PCB",
+      "source": "https://github.com/adafruit/Adafruit-SGP30-PCB/blob/7050ebded47a6c29e98e50ed1329a57262b66f66/SGP30%20Rev%20C.sch",
+      "sha256": "db08e8d26d0b75183a9d73a557dfabb003f246435e7bd0668a74a97b0434c23b",
+      "ref": "U$2",
+      "role": "气体检测",
+      "parts": 12,
+      "base": {
+        "pass": false,
+        "role": false,
+        "grounded": 0,
+        "pending": 1,
+        "feature": "U$2 的装配用途",
+        "candidates": [
+          "R2、D1"
+        ],
+        "active": 0,
+        "witness": "ad44f3d97fbaea8ca3084667f88381dacc28a6a47d95c09afa8d74b7992ad75a",
+        "beginner": "U$2 的 3 脚与Q2 的 4 脚（S） 直接相连。留空后，U$2 不再接入 SDA_2V。还需确认这个脚在 SGP30 上负责输入、输出还是供电，才能判断Q2 的哪项功能会受影响。",
+        "engineer": "U$2 的 3 脚与Q2 的 4 脚（S） 直接相连。留空后，U$2 不再接入 SDA_2V。还需确认这个脚在 SGP30 上负责输入、输出还是供电，才能判断Q2 的哪项功能会受影响。",
+        "evidence": [
+          "U$2 · 1/VDD ↔ C5 · 1 ↔ C6 · 1（1.8V）",
+          "U$2 · 5/VDDH ↔ C5 · 1 ↔ C6 · 1（1.8V）",
+          "U$2 · 2/VSS ↔ C4 · 2 ↔ C5 · 2（GND）",
+          "U$2 · 4/R ↔ C4 · 2 ↔ C5 · 2（GND）",
+          "U$2 · P$7/VSS ↔ C4 · 2 ↔ C5 · 2（GND）",
+          "U$2 · 3/SDA ↔ Q2 · 4/S ↔ R3 · 5/2（SDA_2V）",
+          "U$2 · 6/SCL ↔ Q2 · 1/S ↔ R3 · 7/2（SCL_2V）"
+        ]
+      },
+      "now": {
+        "pass": false,
+        "role": false,
+        "grounded": 0,
+        "pending": 1,
+        "feature": "U$2 的装配用途",
+        "candidates": [
+          "R2、D1"
+        ],
+        "active": 0,
+        "witness": "68dca0986b3dd3d140ef7db5a3fb281bcebe0fee694a75ccb81c6fd4cbac1e1f",
+        "beginner": "U$2 的 3 脚与Q2 的 4 脚（S） 直接相连。留空后，U$2 不再接入 SDA_2V。还需确认这个脚在 SGP30 上负责输入、输出还是供电，才能判断Q2 的哪项功能会受影响。",
+        "engineer": "U$2 的 3 脚与Q2 的 4 脚（S） 直接相连。留空后，U$2 不再接入 SDA_2V。还需确认这个脚在 SGP30 上负责输入、输出还是供电，才能判断Q2 的哪项功能会受影响。",
+        "evidence": [
+          "U$2 · 1/VDD ↔ C5 · 1 ↔ C6 · 1（1.8V）",
+          "U$2 · 5/VDDH ↔ C5 · 1 ↔ C6 · 1（1.8V）",
+          "U$2 · 2/VSS ↔ C4 · 2 ↔ C5 · 2（GND）",
+          "U$2 · 4/R ↔ C4 · 2 ↔ C5 · 2（GND）",
+          "U$2 · P$7/VSS ↔ C4 · 2 ↔ C5 · 2（GND）",
+          "U$2 · 3/SDA ↔ Q2 · 4/S ↔ R3 · 5/2（SDA_2V）",
+          "U$2 · 6/SCL ↔ Q2 · 1/S ↔ R3 · 7/2（SCL_2V）"
+        ]
+      },
+      "permutations": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": 37,
+      "repo": "Adafruit-bq25185-with-3.3V-Buck-PCB",
+      "source": "https://github.com/adafruit/Adafruit-bq25185-with-3.3V-Buck-PCB/blob/a28ea1355e38f7f310f64ec49bac85a8aacb365c/Adafruit%20bq25185%20with%203.3V%20Output.sch",
+      "sha256": "ca0644e894840f134d7baedb8fb86622543717999e030995cb7aaf0c925c8b0f",
+      "ref": "IC2",
+      "role": "电池充电",
+      "parts": 31,
+      "base": {
+        "pass": false,
+        "role": false,
+        "grounded": 0,
+        "pending": 11,
+        "feature": "IC2 的装配用途",
+        "candidates": [
+          "R10、LED3"
+        ],
+        "active": 0,
+        "witness": "9b4d12550d0f7739c9b0ec155f0c50775c73a04fb113dd009ef185bf8a457797",
+        "beginner": "IC2 的 3 脚与R12 的 1 脚 直接相连。留空后，IC2 不再接入 STAT2。还需确认这个脚在 BQ25185 上负责输入、输出还是供电，才能判断R12 的哪项功能会受影响。",
+        "engineer": "IC2 的 3 脚与R12 的 1 脚 直接相连。留空后，IC2 不再接入 STAT2。还需确认这个脚在 BQ25185 上负责输入、输出还是供电，才能判断R12 的哪项功能会受影响。",
+        "evidence": [
+          "IC2 · 1/VSYS ↔ C4 · 1 ↔ C7 · 1（5.0V）",
+          "IC2 · 2/VBAT ↔ C8 · 1 ↔ JP3 · 6（VBAT）",
+          "IC2 · 3/STAT2 ↔ R12 · 1（STAT2）",
+          "IC2 · 4//CE ↔ C3 · 2 ↔ C4 · 2（GND）",
+          "IC2 · 5/GND ↔ C3 · 2 ↔ C4 · 2（GND）",
+          "IC2 · PAD/GND ↔ C3 · 2 ↔ C4 · 2（GND）",
+          "IC2 · 6/TS/MR ↔ R16 · 2（THERM）",
+          "IC2 · 7/VSET ↔ R19 · 1（VSET）"
+        ]
+      },
+      "now": {
+        "pass": false,
+        "role": false,
+        "grounded": 0,
+        "pending": 9,
+        "feature": "IC2 的装配用途",
+        "candidates": [
+          "R10、LED3"
+        ],
+        "active": 0,
+        "witness": "e6e732fa6ae07b07d3d6ff290cc1932c964d55d11aa4407ebb3471a8cb97bf1b",
+        "beginner": "IC2 的 3 脚与R12 的 1 脚 直接相连。留空后，IC2 不再接入 STAT2。还需确认这个脚在 BQ25185 上负责输入、输出还是供电，才能判断R12 的哪项功能会受影响。",
+        "engineer": "IC2 的 3 脚与R12 的 1 脚 直接相连。留空后，IC2 不再接入 STAT2。还需确认这个脚在 BQ25185 上负责输入、输出还是供电，才能判断R12 的哪项功能会受影响。",
+        "evidence": [
+          "IC2 · 1/VSYS ↔ C4 · 1 ↔ C7 · 1（5.0V）",
+          "IC2 · 2/VBAT ↔ C8 · 1 ↔ JP3 · 6（VBAT）",
+          "IC2 · 3/STAT2 ↔ R12 · 1（STAT2）",
+          "IC2 · 4//CE ↔ C3 · 2 ↔ C4 · 2（GND）",
+          "IC2 · 5/GND ↔ C3 · 2 ↔ C4 · 2（GND）",
+          "IC2 · PAD/GND ↔ C3 · 2 ↔ C4 · 2（GND）",
+          "IC2 · 6/TS/MR ↔ R16 · 2（THERM）",
+          "IC2 · 7/VSET ↔ R19 · 1（VSET）"
+        ]
+      },
+      "permutations": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": 38,
+      "repo": "Adafruit-2.8-TFT-Shield-v2-PCB",
+      "source": "https://github.com/adafruit/Adafruit-2.8-TFT-Shield-v2-PCB/blob/607bcb39927756fdf6f26de358471e876bbd9bbf/Adafruit%20TFT%202.8in%20Resistive%20Touchshield%20rev%20E.sch",
+      "sha256": "00f1c2d93e6c0f7df99339b786c4e9419e13f4e1eb7fbb376586ffa9cdc7cc22",
+      "ref": "U3",
+      "role": "电平转换",
+      "parts": 48,
+      "base": {
+        "pass": false,
+        "role": false,
+        "grounded": 0,
+        "pending": 13,
+        "feature": "U3 的装配用途",
+        "candidates": [
+          "R5",
+          "R7"
+        ],
+        "active": 0,
+        "witness": "1336aa8aed4f01d3c6128b67349f110fdf289d3fe1f35d0a5ea4caab6aef590e",
+        "beginner": "U3 的 4 脚与X1 的 2 脚（CS） 直接相连。留空后，U3 不再接入 CARD_CS_3V。还需确认这个脚在 74HC4050D 上负责输入、输出还是供电，才能判断X1 的哪项功能会受影响。",
+        "engineer": "U3 的 4 脚与X1 的 2 脚（CS） 直接相连。留空后，U3 不再接入 CARD_CS_3V。还需确认这个脚在 74HC4050D 上负责输入、输出还是供电，才能判断X1 的哪项功能会受影响。",
+        "evidence": [
+          "U3 · 1/VCC ↔ C1 · 1 ↔ C2 · 1（3.3V）",
+          "U3 · 2/1Y ↔ TFT1 · 37/RS ↔ X1 · 5/SCLK（SCLK_3V）",
+          "U3 · 3/1A ↔ ICSP_CLK · 1 ↔ SJ3 · 2（SCLK_5V）",
+          "U3 · 4/2Y ↔ X1 · 2/CS（CARD_CS_3V）",
+          "U3 · 5/2A ↔ ARD · D4 ↔ R8 · 1（CARDCS_5V）",
+          "U3 · 6/3Y ↔ TFT1 · 36/#WR（TFT_DC_3V）",
+          "U3 · 7/3A ↔ ARD · D9（TFT_DC_5V）",
+          "U3 · 8/GND ↔ ARD · GND ↔ ARD · GND@1（GND）"
+        ]
+      },
+      "now": {
+        "pass": true,
+        "role": true,
+        "grounded": 12,
+        "pending": 12,
+        "feature": "信号电平转换",
+        "candidates": [
+          "R5",
+          "R7"
+        ],
+        "active": 0,
+        "witness": "66650a3e10ad173758aaf02717126f2d5fef87ec0fb0a8ca854cd38b52419d59",
+        "beginner": "它连接两侧的信号线，让不同电平的电路交换信号。留空会失去经这颗芯片的信号通路。",
+        "engineer": "元件库标为电平转换器。U3.3 (1A) 接 SCLK_5V，U3.2 (1Y) 接 SCLK_3V，U3.5 (2A) 接 CARDCS_5V，U3.4 (2Y) 接 CARD_CS_3V，U3.7 (3A) 接 TFT_DC_5V，U3.6 (3Y) 接 TFT_DC_3V，U3.9 (4A) 接 TFT_CS_5V，U3.10 (4Y) 接 TFT_CS_3V，U3.11 (5A) 接 MOSI_5V，U3.12 (5Y) 接 MOSI_3V。接线不能证明通道已使能。留空会失去经这颗芯片的信号通路。 接线为 3.3V ↔ U3.1 (VCC)，SCLK_3V ↔ U3.2 (1Y)，SCLK_5V ↔ U3.3 (1A)，CARD_CS_3V ↔ U3.4 (2Y)。",
+        "evidence": [
+          "3.3V ↔ U3.1 (VCC)",
+          "SCLK_3V ↔ U3.2 (1Y) ↔ TFT1.37 (RS)",
+          "SCLK_5V ↔ U3.3 (1A) ↔ ICSP_CLK.1",
+          "CARD_CS_3V ↔ U3.4 (2Y) ↔ X1.2 (CS)",
+          "CARDCS_5V ↔ U3.5 (2A) ↔ ARD.D4",
+          "TFT_DC_3V ↔ U3.6 (3Y) ↔ TFT1.36 (#WR)",
+          "TFT_DC_5V ↔ U3.7 (3A) ↔ ARD.D9",
+          "GND ↔ U3.8 (GND)",
+          "TFT_CS_5V ↔ U3.9 (4A) ↔ ARD.D10",
+          "TFT_CS_3V ↔ U3.10 (4Y) ↔ TFT1.38 (#CS)",
+          "MOSI_5V ↔ U3.11 (5A) ↔ ICSP_SI.1",
+          "MOSI_3V ↔ U3.12 (5Y) ↔ TFT1.34 (SDI)"
+        ]
+      },
+      "permutations": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": 39,
+      "repo": "Qwiic_Transparent_OLED_HUD",
+      "source": "https://github.com/sparkfun/Qwiic_Transparent_OLED_HUD/blob/a7a6ec8931fb1f958dfa0b2ff5fa88ad5ff9b6e7/Hardware/QwiicHUD.sch",
+      "sha256": "a62603b664d3cb203f05c9f9ccd2d56f62de0940ca632cfed95c4cba9e0957e5",
+      "ref": "U1",
+      "role": "升压",
+      "parts": 26,
+      "base": {
+        "pass": false,
+        "role": false,
+        "grounded": 0,
+        "pending": 5,
+        "feature": "U1 的装配用途",
+        "candidates": [
+          "R5、D1"
+        ],
+        "active": 0,
+        "witness": "30dbd8adf120a30572aae30002b9fc2eace32864c8ba31dddb69750d057a91d9",
+        "beginner": "U1 的 1 脚与D2 的 A 脚 直接相连。留空后，U1 不再接入 N$4。还需确认这个脚在 AP3012 上负责输入、输出还是供电，才能判断D2 的哪项功能会受影响。",
+        "engineer": "U1 的 1 脚与D2 的 A 脚 直接相连。留空后，U1 不再接入 N$4。还需确认这个脚在 AP3012 上负责输入、输出还是供电，才能判断D2 的哪项功能会受影响。",
+        "evidence": [
+          "U1 · 1/SW ↔ D2 · A ↔ L1 · P$2/2（N$4）",
+          "U1 · 2/GND ↔ C1 · 2 ↔ C10 · 2（GND）",
+          "U1 · 3/FB ↔ R6 · 1 ↔ R7 · 2（N$5）",
+          "U1 · 4/!SHDN! ↔ C10 · 1 ↔ C2 · 2（3.3V）",
+          "U1 · 5/VIN ↔ C10 · 1 ↔ C2 · 2（3.3V）"
+        ]
+      },
+      "now": {
+        "pass": false,
+        "role": false,
+        "grounded": 0,
+        "pending": 5,
+        "feature": "U1 的装配用途",
+        "candidates": [
+          "R5、D1"
+        ],
+        "active": 0,
+        "witness": "aa667045e21558d04bcdf66843b90ac5028374cf48477e8daf83a82c77f10480",
+        "beginner": "U1 的 1 脚与D2 的 A 脚 直接相连。留空后，U1 不再接入 N$4。还需确认这个脚在 AP3012 上负责输入、输出还是供电，才能判断D2 的哪项功能会受影响。",
+        "engineer": "U1 的 1 脚与D2 的 A 脚 直接相连。留空后，U1 不再接入 N$4。还需确认这个脚在 AP3012 上负责输入、输出还是供电，才能判断D2 的哪项功能会受影响。",
+        "evidence": [
+          "U1 · 1/SW ↔ D2 · A ↔ L1 · P$2/2（N$4）",
+          "U1 · 2/GND ↔ C1 · 2 ↔ C10 · 2（GND）",
+          "U1 · 3/FB ↔ R6 · 1 ↔ R7 · 2（N$5）",
+          "U1 · 4/!SHDN! ↔ C10 · 1 ↔ C2 · 2（3.3V）",
+          "U1 · 5/VIN ↔ C10 · 1 ↔ C2 · 2（3.3V）"
+        ]
+      },
+      "permutations": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": 40,
+      "repo": "Adafruit-RGB-Matrix-Shield-PCB",
+      "source": "https://github.com/adafruit/Adafruit-RGB-Matrix-Shield-PCB/blob/d49153b7b42f584c5b243d7605a7ec9c75c3b934/Adafruit%20RGB%20Matrix%20Shield.sch",
+      "sha256": "c72cfefddb2d4fdda72cd38bb6b4a3eef086f76727b9d813e08c16bce84d6e6a",
+      "ref": "U$41",
+      "role": "扩展板接口",
+      "parts": 23,
+      "base": {
+        "pass": false,
+        "role": false,
+        "grounded": 0,
+        "pending": 4,
+        "feature": "U$41 的装配用途",
+        "candidates": [],
+        "active": 0,
+        "witness": "7deda44330f519bf18ae915171a36717f81ff4dafe15dcc39c273e81e6d95320",
+        "beginner": "U$41 的 A4 脚与接口 JP8 的 2 脚 直接相连。留空后，U$41 不再接入 A4。还需确认这个脚在 ARDUINO_R3_ICSP 上负责输入、输出还是供电，才能判断JP8 的哪项功能会受影响。",
+        "engineer": "U$41 的 A4 脚与接口 JP8 的 2 脚 直接相连。留空后，U$41 不再接入 A4。还需确认这个脚在 ARDUINO_R3_ICSP 上负责输入、输出还是供电，才能判断JP8 的哪项功能会受影响。",
+        "evidence": [
+          "U$41 · 3V ↔ JP4 · 5（+3V）",
+          "U$41 · 5V ↔ JP4 · 4 ↔ MATRIX_PWR · P$4/P2（+5V）",
+          "U$41 · 5V_ICSP/5V@1 ↔ JP4 · 4 ↔ MATRIX_PWR · P$4/P2（+5V）",
+          "U$41 · A0 ↔ JP8 · 6 ↔ SJ6 · 1（A0）",
+          "U$41 · A1 ↔ JP8 · 5 ↔ SJ12 · 2（A1）",
+          "U$41 · A2 ↔ JP8 · 4 ↔ SJ7 · 1（A2）",
+          "U$41 · A3 ↔ JP8 · 3 ↔ SJ13 · 2（A3）",
+          "U$41 · A4/A4/SDA ↔ JP8 · 2（A4）"
+        ]
+      },
+      "now": {
+        "pass": false,
+        "role": false,
+        "grounded": 0,
+        "pending": 4,
+        "feature": "U$41 的装配用途",
+        "candidates": [],
+        "active": 0,
+        "witness": "d7333075404b94d8efc3b6615bbcc1e2b6cd55251ecceb1133d6d30db3baca96",
+        "beginner": "U$41 的 A4 脚与接口 JP8 的 2 脚 直接相连。留空后，U$41 不再接入 A4。还需确认这个脚在 ARDUINO_R3_ICSP 上负责输入、输出还是供电，才能判断JP8 的哪项功能会受影响。",
+        "engineer": "U$41 的 A4 脚与接口 JP8 的 2 脚 直接相连。留空后，U$41 不再接入 A4。还需确认这个脚在 ARDUINO_R3_ICSP 上负责输入、输出还是供电，才能判断JP8 的哪项功能会受影响。",
+        "evidence": [
+          "U$41 · 3V ↔ JP4 · 5（+3V）",
+          "U$41 · 5V ↔ JP4 · 4 ↔ MATRIX_PWR · P$4/P2（+5V）",
+          "U$41 · 5V_ICSP/5V@1 ↔ JP4 · 4 ↔ MATRIX_PWR · P$4/P2（+5V）",
+          "U$41 · A0 ↔ JP8 · 6 ↔ SJ6 · 1（A0）",
+          "U$41 · A1 ↔ JP8 · 5 ↔ SJ12 · 2（A1）",
+          "U$41 · A2 ↔ JP8 · 4 ↔ SJ7 · 1（A2）",
+          "U$41 · A3 ↔ JP8 · 3 ↔ SJ13 · 2（A3）",
+          "U$41 · A4/A4/SDA ↔ JP8 · 2（A4）"
+        ]
+      },
+      "permutations": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": 41,
+      "repo": "ADS1X15-Breakout-Board-PCBs",
+      "source": "https://github.com/adafruit/ADS1X15-Breakout-Board-PCBs/blob/5aa7dbfdd92692a7751740b0f622606c2ff9ca55/Adafruit%20ADS1015%20ADC%20STEMMA%20QT.sch",
+      "sha256": "711dc11b21118d8e4629344a9f6037f183b348321b721bb0f74129a19570205b",
+      "ref": "U1",
+      "role": "模数转换",
+      "parts": 15,
+      "base": {
+        "pass": false,
+        "role": false,
+        "grounded": 3,
+        "pending": 0,
+        "feature": "U1 的 I²C 通信",
+        "candidates": [],
+        "active": 0,
+        "witness": "6e98834f4e98ea174e1784cb88a592913e55a1350db30e5f51b3d5ac1283b8b8",
+        "beginner": "芯片通过 SDA 传数据，靠 SCL 确定读写节拍。去掉它就失去了这颗芯片的功能，其他设备是否受影响还要看各自的接线。",
+        "engineer": "SDA　U1.9 (SDA) ↔ CONN3.3 (SDA) ↔ CONN4.3 (SDA)。SCL　U1.10 (SCL) ↔ CONN3.4 (SCL) ↔ CONN4.4 (SCL)。AGND　U1.3 (GND) ↔ C1.1 ↔ C5.2。不装将失去该芯片参与的总线功能。检查芯片用途、地址设定、上拉和其他总线设备。",
+        "evidence": [
+          "SDA　U1.9 (SDA) ↔ CONN3.3 (SDA) ↔ CONN4.3 (SDA)",
+          "SCL　U1.10 (SCL) ↔ CONN3.4 (SCL) ↔ CONN4.4 (SCL)",
+          "AGND　U1.3 (GND) ↔ C1.1 ↔ C5.2"
+        ]
+      },
+      "now": {
+        "pass": false,
+        "role": false,
+        "grounded": 3,
+        "pending": 0,
+        "feature": "U1 的 I²C 通信",
+        "candidates": [],
+        "active": 0,
+        "witness": "ebf5d8d7e7614f8400dc5f8f5683f274932e5b7ac0d145980b90184a1a2e83c0",
+        "beginner": "芯片通过 SDA 传数据，靠 SCL 确定读写节拍。去掉它就失去了这颗芯片的功能，其他设备是否受影响还要看各自的接线。",
+        "engineer": "SDA　U1.9 (SDA) ↔ CONN3.3 (SDA) ↔ CONN4.3 (SDA)。SCL　U1.10 (SCL) ↔ CONN3.4 (SCL) ↔ CONN4.4 (SCL)。AGND　U1.3 (GND) ↔ C1.1 ↔ C5.2。不装将失去该芯片参与的总线功能。检查芯片用途、地址设定、上拉和其他总线设备。",
+        "evidence": [
+          "SDA　U1.9 (SDA) ↔ CONN3.3 (SDA) ↔ CONN4.3 (SDA)",
+          "SCL　U1.10 (SCL) ↔ CONN3.4 (SCL) ↔ CONN4.4 (SCL)",
+          "AGND　U1.3 (GND) ↔ C1.1 ↔ C5.2"
+        ]
+      },
+      "permutations": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": 42,
+      "repo": "Adafruit-DS3231-Precision-RTC-Breakout-PCB",
+      "source": "https://github.com/adafruit/Adafruit-DS3231-Precision-RTC-Breakout-PCB/blob/1d60495b54bd6ff8fa4d5acca7a6e1c1a317cfe1/Adafruit%20DS3231%20RTC%20Breakout.sch",
+      "sha256": "06d67f4d3a582151c09e80944cc77f930e6dffdf93f356b95f9db0378fcb795b",
+      "ref": "IC1",
+      "role": "实时时钟",
+      "parts": 6,
+      "base": {
+        "pass": false,
+        "role": false,
+        "grounded": 3,
+        "pending": 1,
+        "feature": "IC1 的 I²C 通信",
+        "candidates": [
+          "R1",
+          "R2"
+        ],
+        "active": 0,
+        "witness": "1845a4580c7adc7c3db8bb545625350e9a2fa736db2e4709d9e19fb6f2f9f106",
+        "beginner": "芯片通过 SDA 传数据，靠 SCL 确定读写节拍。去掉它就失去了这颗芯片的功能，其他设备是否受影响还要看各自的接线。",
+        "engineer": "SDA　IC1.15 (SDA) ↔ JP1.4 ↔ R1.2。SCL　IC1.16 (SCL) ↔ JP1.3 ↔ R2.2。GND　IC1.13 (GND) ↔ B1.- ↔ C1.1。不装将失去该芯片参与的总线功能。检查芯片用途、地址设定、上拉和其他总线设备。",
+        "evidence": [
+          "SDA　IC1.15 (SDA) ↔ JP1.4 ↔ R1.2",
+          "SCL　IC1.16 (SCL) ↔ JP1.3 ↔ R2.2",
+          "GND　IC1.13 (GND) ↔ B1.- ↔ C1.1"
+        ]
+      },
+      "now": {
+        "pass": false,
+        "role": false,
+        "grounded": 3,
+        "pending": 0,
+        "feature": "IC1 的 I²C 通信",
+        "candidates": [
+          "R1",
+          "R2"
+        ],
+        "active": 0,
+        "witness": "8e22897d3e3a90c4e80105e8866816b5eae1a11de7bc651bfdc73d06f11f792c",
+        "beginner": "芯片通过 SDA 传数据，靠 SCL 确定读写节拍。去掉它就失去了这颗芯片的功能，其他设备是否受影响还要看各自的接线。",
+        "engineer": "SDA　IC1.15 (SDA) ↔ JP1.4 ↔ R1.2。SCL　IC1.16 (SCL) ↔ JP1.3 ↔ R2.2。GND　IC1.13 (GND) ↔ B1.- ↔ C1.1。不装将失去该芯片参与的总线功能。检查芯片用途、地址设定、上拉和其他总线设备。",
+        "evidence": [
+          "SDA　IC1.15 (SDA) ↔ JP1.4 ↔ R1.2",
+          "SCL　IC1.16 (SCL) ↔ JP1.3 ↔ R2.2",
+          "GND　IC1.13 (GND) ↔ B1.- ↔ C1.1"
+        ]
+      },
+      "permutations": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": 43,
+      "repo": "Adafruit-BMP180-PCB",
+      "source": "https://github.com/adafruit/Adafruit-BMP180-PCB/blob/b47479ee8a43e5b217078e9e3b3a166479a68f7e/Adafruit%20BMP180.sch",
+      "sha256": "c27fcea07ffcd8d77200d101f62579b129cc709833d54c4f71d02a20c36965fd",
+      "ref": "U3",
+      "role": "气压",
+      "parts": 11,
+      "base": {
+        "pass": false,
+        "role": false,
+        "grounded": 3,
+        "pending": 2,
+        "feature": "U3 的 I²C 通信",
+        "candidates": [
+          "R1",
+          "R4"
+        ],
+        "active": 0,
+        "witness": "7574b83274da01160c3e3889bc13fa74e232de1a30e7b46789d5219762c518a5",
+        "beginner": "芯片通过 SDA_3.3V 传数据，靠 SCL_3.3V 确定读写节拍。去掉它就失去了这颗芯片的功能，其他设备是否受影响还要看各自的接线。",
+        "engineer": "SDA_3.3V　U3.P$6 (SDA) ↔ Q2.2 (S) ↔ R4.2。SCL_3.3V　U3.P$5 (SCL) ↔ Q1.2 (S) ↔ R1.1。GND　U3.P$7 (GND) ↔ C1.2 ↔ C2.2。不装将失去该芯片参与的总线功能。检查芯片用途、地址设定、上拉和其他总线设备。",
+        "evidence": [
+          "SDA_3.3V　U3.P$6 (SDA) ↔ Q2.2 (S) ↔ R4.2",
+          "SCL_3.3V　U3.P$5 (SCL) ↔ Q1.2 (S) ↔ R1.1",
+          "GND　U3.P$7 (GND) ↔ C1.2 ↔ C2.2"
+        ]
+      },
+      "now": {
+        "pass": false,
+        "role": false,
+        "grounded": 3,
+        "pending": 2,
+        "feature": "U3 的 I²C 通信",
+        "candidates": [
+          "R1",
+          "R4"
+        ],
+        "active": 0,
+        "witness": "f4f6ba2f6fff4334da92c7fe7a632ca68d6017a98b2c32e22759518bec858706",
+        "beginner": "芯片通过 SDA_3.3V 传数据，靠 SCL_3.3V 确定读写节拍。去掉它就失去了这颗芯片的功能，其他设备是否受影响还要看各自的接线。",
+        "engineer": "SDA_3.3V　U3.P$6 (SDA) ↔ Q2.2 (S) ↔ R4.2。SCL_3.3V　U3.P$5 (SCL) ↔ Q1.2 (S) ↔ R1.1。GND　U3.P$7 (GND) ↔ C1.2 ↔ C2.2。不装将失去该芯片参与的总线功能。检查芯片用途、地址设定、上拉和其他总线设备。",
+        "evidence": [
+          "SDA_3.3V　U3.P$6 (SDA) ↔ Q2.2 (S) ↔ R4.2",
+          "SCL_3.3V　U3.P$5 (SCL) ↔ Q1.2 (S) ↔ R1.1",
+          "GND　U3.P$7 (GND) ↔ C1.2 ↔ C2.2"
+        ]
+      },
+      "permutations": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": 44,
+      "repo": "SparkFun_Environmental_Sensor_Breakout_BME680",
+      "source": "https://github.com/sparkfun/SparkFun_Environmental_Sensor_Breakout_BME680/blob/ff6f1f269c195a209b036d0325c8b94deaeae1ab/Hardware/Qwiic%20Environmental%20BME680.sch",
+      "sha256": "64699278216b2388c8fa6c35de73d295a28ba7a94403100a711e6ef61967808f",
+      "ref": "U1",
+      "role": "气压",
+      "parts": 16,
+      "base": {
+        "pass": true,
+        "role": true,
+        "grounded": 6,
+        "pending": 1,
+        "feature": "气压和湿度检测",
+        "candidates": [
+          "R2、D1"
+        ],
+        "active": 0,
+        "witness": "780b693870edf211657197d0ec09574e34fb22edca85de99d5e91a0dc2475190",
+        "beginner": "这颗传感器测量周围的气压和湿度，板上的程序可以通过数据线读取测量结果。不装将失去这一路环境测量。",
+        "engineer": "U1 是气压和湿度传感器，供电接 3.3V。U1.3 (SDI/SDA) 接 SDI/SDA，U1.4 (SCK/SCL) 接 SCK/SCL。片选脚接 !CS。通信方式和引脚复用需核对接口配置。不装将失去这一路环境测量。 接线为 GND ↔ U1.1 (GND) ↔ U1.7 (GND)，!CS ↔ U1.2 (!CS)，SDI/SDA ↔ U1.3 (SDI/SDA)，SCK/SCL ↔ U1.4 (SCK/SCL)。",
+        "evidence": [
+          "GND ↔ U1.1 (GND) ↔ U1.7 (GND)",
+          "!CS ↔ U1.2 (!CS)",
+          "SDI/SDA ↔ U1.3 (SDI/SDA) ↔ J1.3",
+          "SCK/SCL ↔ U1.4 (SCK/SCL) ↔ J1.4",
+          "SDO/ADR ↔ U1.5 (SDO/ADR)",
+          "3.3V ↔ U1.6 (VDDIO) ↔ U1.8 (VDD)"
+        ]
+      },
+      "now": {
+        "pass": true,
+        "role": true,
+        "grounded": 6,
+        "pending": 1,
+        "feature": "气压和湿度检测",
+        "candidates": [
+          "R2、D1"
+        ],
+        "active": 0,
+        "witness": "a8a63d47a69cb6ecaa096a74f944666ef61f5e94f20426bf104592934b1ae067",
+        "beginner": "这颗传感器测量周围的气压和湿度，板上的程序可以通过数据线读取测量结果。不装将失去这一路环境测量。",
+        "engineer": "U1 是气压和湿度传感器，供电接 3.3V。U1.3 (SDI/SDA) 接 SDI/SDA，U1.4 (SCK/SCL) 接 SCK/SCL。片选脚接 !CS。通信方式和引脚复用需核对接口配置。不装将失去这一路环境测量。 接线为 GND ↔ U1.1 (GND) ↔ U1.7 (GND)，!CS ↔ U1.2 (!CS)，SDI/SDA ↔ U1.3 (SDI/SDA)，SCK/SCL ↔ U1.4 (SCK/SCL)。",
+        "evidence": [
+          "GND ↔ U1.1 (GND) ↔ U1.7 (GND)",
+          "!CS ↔ U1.2 (!CS)",
+          "SDI/SDA ↔ U1.3 (SDI/SDA) ↔ J1.3",
+          "SCK/SCL ↔ U1.4 (SCK/SCL) ↔ J1.4",
+          "SDO/ADR ↔ U1.5 (SDO/ADR)",
+          "3.3V ↔ U1.6 (VDDIO) ↔ U1.8 (VDD)"
+        ]
+      },
+      "permutations": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": 45,
+      "repo": "Adafruit-Feather-M0-Basic-Proto-PCB",
+      "source": "https://github.com/adafruit/Adafruit-Feather-M0-Basic-Proto-PCB/blob/1de541ff46165575234d826ae64be64a82e8bc93/Adafruit%20Feather%20M0%20Basic%20rev%20C.sch",
+      "sha256": "321b6b6d35f7c0237ed51c712fc36ba67495380d394442085400454e71349c71",
+      "ref": "U$4",
+      "role": "主控",
+      "parts": 29,
+      "base": {
+        "pass": true,
+        "role": true,
+        "grounded": 31,
+        "pending": 1,
+        "feature": "运行程序的主控芯片",
+        "candidates": [],
+        "active": 0,
+        "witness": "f7e21aa3704c87299e2cce0aa5359250e243e8fc68ab1a996d4cb69d71c338b5",
+        "beginner": "它按程序读取按钮和传感器，再控制灯、声音或其他设备。通电后，它还需要正确的启动和复位信号。拿掉主控后，依靠程序的功能都不能工作。",
+        "engineer": "U$4 的输入电源为 +3V3，复位为 !RESET，调试时钟为 SWCLK。实际引脚功能需核对程序。拿掉主控后，依靠程序的功能都不能工作。 接线为 N$5 ↔ U$4.1 (PA00/EINT0/SERCOM1.0)，N$7 ↔ U$4.2 (PA01/EINT1/SERCOM1.1)，A0 ↔ U$4.3 (PA02/EINT2/AIN0/Y0/VOUT)，AREF ↔ U$4.4 (PA03/EINT3/VREFA/AIN1)。",
+        "evidence": [
+          "N$5 ↔ U$4.1 (PA00/EINT0/SERCOM1.0)",
+          "N$7 ↔ U$4.2 (PA01/EINT1/SERCOM1.1)",
+          "A0 ↔ U$4.3 (PA02/EINT2/AIN0/Y0/VOUT)",
+          "AREF ↔ U$4.4 (PA03/EINT3/VREFA/AIN1)",
+          "GND ↔ U$4.5 (GNDA) ↔ U$4.18 (GND) ↔ U$4.35 (GND) ↔ U$4.42 (GND) ↔ U$4.THERMAL (GND)",
+          "+3V3 ↔ U$4.6 (VDDA) ↔ U$4.17 (VDDIO) ↔ U$4.36 (VDDIO) ↔ U$4.44 (VDDIN)",
+          "A1 ↔ U$4.7 (PB08/I8/AIN2/SERCOM4.0)",
+          "A2 ↔ U$4.8 (PB09/I9/AIN3/SERCOM4.1)",
+          "A3 ↔ U$4.9 (PA04/EINT4/VREFB/AIN4/SERCOM0.0)",
+          "A4 ↔ U$4.10 (PA05/EINT5/AIN5/SERCOM0.1)",
+          "D8 ↔ U$4.11 (PA06/EINT6/AIN6/SERCOM0.2)",
+          "D9 ↔ U$4.12 (PA07/I7/AIN7/SERCOM0.3/I2SD0)",
+          "D4 ↔ U$4.13 (PA08/I2C/AIN16/SERCOM0+2.0/I2SD1)",
+          "D3 ↔ U$4.14 (PA09/I2C/I9/AIN17/SERCOM0+2.1/I2SMC)",
+          "D1 ↔ U$4.15 (PA10/I10/AIN18/SERCOM0+2.2/I2SCK)",
+          "D0 ↔ U$4.16 (PA11/I11/AIN19/SERCOM0+2.3/I2SF0)",
+          "MOSI ↔ U$4.19 (PB10/I10/SERCOM4.2/I2SMC)",
+          "SCK ↔ U$4.20 (PB11/I11/SERCOM4.3/I2SCL)",
+          "MISO ↔ U$4.21 (PA12/I12/I2C/SERCOM2+4.0)",
+          "D2 ↔ U$4.23 (PA14/I14/SERCOM2+4.2)",
+          "D5 ↔ U$4.24 (PA15/I15/SERCOM3+4.3)",
+          "D11 ↔ U$4.25 (PA16/I2C/I0/SERCOM1+3.0)",
+          "D13 ↔ U$4.26 (PA17/I2C/I1/SERCOM1+3.1)",
+          "D10 ↔ U$4.27 (PA18/I2/SERCOM1+3.2)",
+          "D12 ↔ U$4.28 (PA19/I3/SERCOM1+3.3/I2SD0)",
+          "D6 ↔ U$4.29 (PA20/I4/SERCOM3+5.2/I2SSC)",
+          "D7 ↔ U$4.30 (PA21/I5/SERCOM3+5.3/I2SFS0)",
+          "SDA ↔ U$4.31 (PA22/I2C/I6/SERCOM3+5.0)",
+          "SCL ↔ U$4.32 (PA23/I2C/I7/SERCOM3+5.1/SOF)",
+          "D- ↔ U$4.33 (PA24/I12/SERCOM3+5.2/D-)",
+          "D+ ↔ U$4.34 (PA25/I13/SERCOM3+5.3/D+)",
+          "!RESET ↔ U$4.40 (/RESET) ↔ JP1.16 ↔ SW1.1 (P)",
+          "VDDCORE ↔ U$4.43 (VDDCORE)",
+          "SWCLK ↔ U$4.45 (PA30/I10/SECOM1.2/SWCLK) ↔ TP1.P$1",
+          "SWDIO ↔ U$4.46 (PA31/I11/SECOM1.3/SWDIO)",
+          "A5 ↔ U$4.47 (PB02/I2/AIN10/SERCOM5.0)"
+        ]
+      },
+      "now": {
+        "pass": true,
+        "role": true,
+        "grounded": 31,
+        "pending": 0,
+        "feature": "运行程序的主控芯片",
+        "candidates": [],
+        "active": 0,
+        "witness": "206f846a35d75391cc7de5fd295a2351059453ba1fae4606789fd011c38bafdd",
+        "beginner": "它按程序读取按钮和传感器，再控制灯、声音或其他设备。通电后，它还需要正确的启动和复位信号。拿掉主控后，依靠程序的功能都不能工作。",
+        "engineer": "U$4 的输入电源为 +3V3，复位为 !RESET，调试时钟为 SWCLK。实际引脚功能需核对程序。拿掉主控后，依靠程序的功能都不能工作。 接线为 N$5 ↔ U$4.1 (PA00/EINT0/SERCOM1.0)，N$7 ↔ U$4.2 (PA01/EINT1/SERCOM1.1)，A0 ↔ U$4.3 (PA02/EINT2/AIN0/Y0/VOUT)，AREF ↔ U$4.4 (PA03/EINT3/VREFA/AIN1)。",
+        "evidence": [
+          "N$5 ↔ U$4.1 (PA00/EINT0/SERCOM1.0)",
+          "N$7 ↔ U$4.2 (PA01/EINT1/SERCOM1.1)",
+          "A0 ↔ U$4.3 (PA02/EINT2/AIN0/Y0/VOUT)",
+          "AREF ↔ U$4.4 (PA03/EINT3/VREFA/AIN1)",
+          "GND ↔ U$4.5 (GNDA) ↔ U$4.18 (GND) ↔ U$4.35 (GND) ↔ U$4.42 (GND) ↔ U$4.THERMAL (GND)",
+          "+3V3 ↔ U$4.6 (VDDA) ↔ U$4.17 (VDDIO) ↔ U$4.36 (VDDIO) ↔ U$4.44 (VDDIN)",
+          "A1 ↔ U$4.7 (PB08/I8/AIN2/SERCOM4.0)",
+          "A2 ↔ U$4.8 (PB09/I9/AIN3/SERCOM4.1)",
+          "A3 ↔ U$4.9 (PA04/EINT4/VREFB/AIN4/SERCOM0.0)",
+          "A4 ↔ U$4.10 (PA05/EINT5/AIN5/SERCOM0.1)",
+          "D8 ↔ U$4.11 (PA06/EINT6/AIN6/SERCOM0.2)",
+          "D9 ↔ U$4.12 (PA07/I7/AIN7/SERCOM0.3/I2SD0)",
+          "D4 ↔ U$4.13 (PA08/I2C/AIN16/SERCOM0+2.0/I2SD1)",
+          "D3 ↔ U$4.14 (PA09/I2C/I9/AIN17/SERCOM0+2.1/I2SMC)",
+          "D1 ↔ U$4.15 (PA10/I10/AIN18/SERCOM0+2.2/I2SCK)",
+          "D0 ↔ U$4.16 (PA11/I11/AIN19/SERCOM0+2.3/I2SF0)",
+          "MOSI ↔ U$4.19 (PB10/I10/SERCOM4.2/I2SMC)",
+          "SCK ↔ U$4.20 (PB11/I11/SERCOM4.3/I2SCL)",
+          "MISO ↔ U$4.21 (PA12/I12/I2C/SERCOM2+4.0)",
+          "D2 ↔ U$4.23 (PA14/I14/SERCOM2+4.2)",
+          "D5 ↔ U$4.24 (PA15/I15/SERCOM3+4.3)",
+          "D11 ↔ U$4.25 (PA16/I2C/I0/SERCOM1+3.0)",
+          "D13 ↔ U$4.26 (PA17/I2C/I1/SERCOM1+3.1)",
+          "D10 ↔ U$4.27 (PA18/I2/SERCOM1+3.2)",
+          "D12 ↔ U$4.28 (PA19/I3/SERCOM1+3.3/I2SD0)",
+          "D6 ↔ U$4.29 (PA20/I4/SERCOM3+5.2/I2SSC)",
+          "D7 ↔ U$4.30 (PA21/I5/SERCOM3+5.3/I2SFS0)",
+          "SDA ↔ U$4.31 (PA22/I2C/I6/SERCOM3+5.0)",
+          "SCL ↔ U$4.32 (PA23/I2C/I7/SERCOM3+5.1/SOF)",
+          "D- ↔ U$4.33 (PA24/I12/SERCOM3+5.2/D-)",
+          "D+ ↔ U$4.34 (PA25/I13/SERCOM3+5.3/D+)",
+          "!RESET ↔ U$4.40 (/RESET) ↔ JP1.16 ↔ SW1.1 (P)",
+          "VDDCORE ↔ U$4.43 (VDDCORE)",
+          "SWCLK ↔ U$4.45 (PA30/I10/SECOM1.2/SWCLK) ↔ TP1.P$1",
+          "SWDIO ↔ U$4.46 (PA31/I11/SECOM1.3/SWDIO)",
+          "A5 ↔ U$4.47 (PB02/I2/AIN10/SERCOM5.0)"
+        ]
+      },
+      "permutations": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": 46,
+      "repo": "Adafruit-UDA1334A-I2S-Stereo-DAC-PCB",
+      "source": "https://github.com/adafruit/Adafruit-UDA1334A-I2S-Stereo-DAC-PCB/blob/e836025c26c8dcfa3fab3e9aa7756542770f4849/Adafruit%20UDA1334%20I2S%20DAC.sch",
+      "sha256": "ed5f22fd2b645d797d97316cc02a8872d747e7b37163ff7cb2b6bfcdabc89327",
+      "ref": "U1",
+      "role": "音频数模",
+      "parts": 29,
+      "base": {
+        "pass": false,
+        "role": false,
+        "grounded": 0,
+        "pending": 12,
+        "feature": "U1 的装配用途",
+        "candidates": [],
+        "active": 0,
+        "witness": "655c84bea253158825bf470705d1686000599ad238609a9167691d31c33497f7",
+        "beginner": "U1 的 1 脚与接口 JP3 的 6 脚 直接相连。留空后，U1 不再接入 BITCLK_IN。还需确认这个脚在 AUDIO_I2S_UDA1334 上负责输入、输出还是供电，才能判断JP3 的哪项功能会受影响。",
+        "engineer": "U1 的 1 脚与接口 JP3 的 6 脚 直接相连。留空后，U1 不再接入 BITCLK_IN。还需确认这个脚在 AUDIO_I2S_UDA1334 上负责输入、输出还是供电，才能判断JP3 的哪项功能会受影响。",
+        "evidence": [
+          "U1 · 1/BCK ↔ JP3 · 6（BITCLK_IN）",
+          "U1 · 2/WS ↔ JP3 · 4（WORDSEL_IN）",
+          "U1 · 3/DATAI ↔ JP3 · 5（DATA_IN）",
+          "U1 · 4/VDDD ↔ C12 · 1 ↔ C3 · 1（3.3V）",
+          "U1 · 5/VSSD ↔ C11 · 2 ↔ C12 · 2（GND）",
+          "U1 · 6/SYSCLK/PLL1 ↔ JP1 · 1 ↔ R7 · 2（SYSCLK_IN）",
+          "U1 · 7/SFOR1 ↔ JP1 · 2 ↔ R2 · 2（SFOR1）",
+          "U1 · 8/MUTE ↔ JP1 · 3 ↔ R9 · 2（MUTE）"
+        ]
+      },
+      "now": {
+        "pass": false,
+        "role": false,
+        "grounded": 0,
+        "pending": 12,
+        "feature": "U1 的装配用途",
+        "candidates": [],
+        "active": 0,
+        "witness": "e2e358f891dd273813d4462002e0e80a56616723776bb601d0e34fc98d7a0acf",
+        "beginner": "U1 的 1 脚与接口 JP3 的 6 脚 直接相连。留空后，U1 不再接入 BITCLK_IN。还需确认这个脚在 AUDIO_I2S_UDA1334 上负责输入、输出还是供电，才能判断JP3 的哪项功能会受影响。",
+        "engineer": "U1 的 1 脚与接口 JP3 的 6 脚 直接相连。留空后，U1 不再接入 BITCLK_IN。还需确认这个脚在 AUDIO_I2S_UDA1334 上负责输入、输出还是供电，才能判断JP3 的哪项功能会受影响。",
+        "evidence": [
+          "U1 · 1/BCK ↔ JP3 · 6（BITCLK_IN）",
+          "U1 · 2/WS ↔ JP3 · 4（WORDSEL_IN）",
+          "U1 · 3/DATAI ↔ JP3 · 5（DATA_IN）",
+          "U1 · 4/VDDD ↔ C12 · 1 ↔ C3 · 1（3.3V）",
+          "U1 · 5/VSSD ↔ C11 · 2 ↔ C12 · 2（GND）",
+          "U1 · 6/SYSCLK/PLL1 ↔ JP1 · 1 ↔ R7 · 2（SYSCLK_IN）",
+          "U1 · 7/SFOR1 ↔ JP1 · 2 ↔ R2 · 2（SFOR1）",
+          "U1 · 8/MUTE ↔ JP1 · 3 ↔ R9 · 2（MUTE）"
+        ]
+      },
+      "permutations": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": 47,
+      "repo": "Adafruit-40-pin-TFT-Friend",
+      "source": "https://github.com/adafruit/Adafruit-40-pin-TFT-Friend/blob/f9efc2816b9a4665d219ac4bde7d5dddc7d82945/Adafruit%2040pin%20TFT%20friend.sch",
+      "sha256": "664f66b2b811e3342cd97a2697bdf0a72db10528febd6e40f512accea2bfea24",
+      "ref": "U3",
+      "role": "升压",
+      "parts": 26,
+      "base": {
+        "pass": false,
+        "role": false,
+        "grounded": 0,
+        "pending": 7,
+        "feature": "U3 的装配用途",
+        "candidates": [],
+        "active": 0,
+        "witness": "5932c786aa73bb5e958ba557141c8ef2081f39fa42337d35d0478232fc480058",
+        "beginner": "U3 的 1 脚与D2 的 A 脚 直接相连。留空后，U3 不再接入 N$5。还需确认这个脚在 FAN5331 上负责输入、输出还是供电，才能判断D2 的哪项功能会受影响。",
+        "engineer": "U3 的 1 脚与D2 的 A 脚 直接相连。留空后，U3 不再接入 N$5。还需确认这个脚在 FAN5331 上负责输入、输出还是供电，才能判断D2 的哪项功能会受影响。",
+        "evidence": [
+          "U3 · 1/SW ↔ D2 · A ↔ L1 · P$2/2（N$5）",
+          "U3 · 2/GND ↔ C1 · 2 ↔ C2 · 2（GND）",
+          "U3 · 3/FB ↔ C1 · 1 ↔ D1 · A（LEDK）",
+          "U3 · 4/SHDN ↔ JP1 · 2 ↔ R1 · 1（PWM）",
+          "U3 · 5/VIN ↔ C6 · 1 ↔ C7 · 1（VIN）"
+        ]
+      },
+      "now": {
+        "pass": false,
+        "role": false,
+        "grounded": 0,
+        "pending": 7,
+        "feature": "U3 的装配用途",
+        "candidates": [],
+        "active": 0,
+        "witness": "31825957f6927304a7479bc1cd245687b5e51e4fedc5630ea02e0ba25b17713c",
+        "beginner": "U3 的 1 脚与D2 的 A 脚 直接相连。留空后，U3 不再接入 N$5。还需确认这个脚在 FAN5331 上负责输入、输出还是供电，才能判断D2 的哪项功能会受影响。",
+        "engineer": "U3 的 1 脚与D2 的 A 脚 直接相连。留空后，U3 不再接入 N$5。还需确认这个脚在 FAN5331 上负责输入、输出还是供电，才能判断D2 的哪项功能会受影响。",
+        "evidence": [
+          "U3 · 1/SW ↔ D2 · A ↔ L1 · P$2/2（N$5）",
+          "U3 · 2/GND ↔ C1 · 2 ↔ C2 · 2（GND）",
+          "U3 · 3/FB ↔ C1 · 1 ↔ D1 · A（LEDK）",
+          "U3 · 4/SHDN ↔ JP1 · 2 ↔ R1 · 1（PWM）",
+          "U3 · 5/VIN ↔ C6 · 1 ↔ C7 · 1（VIN）"
+        ]
+      },
+      "permutations": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": 48,
+      "repo": "Adafruit-1.8-TFT-Shield-PCB",
+      "source": "https://github.com/adafruit/Adafruit-1.8-TFT-Shield-PCB/blob/ba3e2280aa1ab70d103751cacf497217959ab986/Adafruit%201.8%20TFTshield%20rev%20B.sch",
+      "sha256": "06b04be7bf9e1cc6fee55adbb9b1e92a401fb94bb74d3c244f27d94967893df1",
+      "ref": "IC1",
+      "role": "主控",
+      "parts": 30,
+      "base": {
+        "pass": false,
+        "role": false,
+        "grounded": 0,
+        "pending": 10,
+        "feature": "IC1 的装配用途",
+        "candidates": [],
+        "active": 0,
+        "witness": "c0b5fe5591ec77e0cea9badb54001bba413b1e70864ca5299dfc556756b92df8",
+        "beginner": "IC1 的 4 脚与SW1 的 1 脚（N） 直接相连。留空后，IC1 不再接入 PA05。还需确认这个脚在 ATSAMD09D14A 上负责输入、输出还是供电，才能判断SW1 的哪项功能会受影响。",
+        "engineer": "IC1 的 4 脚与SW1 的 1 脚（N） 直接相连。留空后，IC1 不再接入 PA05。还需确认这个脚在 ATSAMD09D14A 上负责输入、输出还是供电，才能判断SW1 的哪项功能会受影响。",
+        "evidence": [
+          "IC1 · 1/PA02/I2/AIN0（PA02_A0）",
+          "IC1 · 2/PA03/I3/VREFA/AIN1 ↔ R2 · 1 ↔ U$1 · 6/RESET（TFTRESET_3V）",
+          "IC1 · 3/PA04/I4/VREFB/AIN2/SERCOM0.2+0 ↔ Q2 · 1/G ↔ R9 · 1（PA04）",
+          "IC1 · 4/PA05/I5/AIN3/SERCOM0.3+1 ↔ SW1 · 1/N（PA05）",
+          "IC1 · 5/PA06/I6/AIN4/SERCOM0.0+2 ↔ SW1 · 2/W（PA06）",
+          "IC1 · 6/PA07/I7/AIN5/SERCOM0.1+3 ↔ SW1 · 6/IN（PA07）",
+          "IC1 · 7/PA08/I6/SERCOM1+0.2 ↔ SW1 · 3/S（PA08）",
+          "IC1 · 8/PA09/I7/SERCOM1+0.3 ↔ SW1 · 5/E（PA09）"
+        ]
+      },
+      "now": {
+        "pass": false,
+        "role": false,
+        "grounded": 0,
+        "pending": 8,
+        "feature": "IC1 的装配用途",
+        "candidates": [],
+        "active": 0,
+        "witness": "242f9a017b1aadf35561f9d3f6608288ea5b4fc7956feafa6adb59b5cf3fa49d",
+        "beginner": "IC1 的 4 脚与SW1 的 1 脚（N） 直接相连。留空后，IC1 不再接入 PA05。还需确认这个脚在 ATSAMD09D14A 上负责输入、输出还是供电，才能判断SW1 的哪项功能会受影响。",
+        "engineer": "IC1 的 4 脚与SW1 的 1 脚（N） 直接相连。留空后，IC1 不再接入 PA05。还需确认这个脚在 ATSAMD09D14A 上负责输入、输出还是供电，才能判断SW1 的哪项功能会受影响。",
+        "evidence": [
+          "IC1 · 1/PA02/I2/AIN0（PA02_A0）",
+          "IC1 · 2/PA03/I3/VREFA/AIN1 ↔ R2 · 1 ↔ U$1 · 6/RESET（TFTRESET_3V）",
+          "IC1 · 3/PA04/I4/VREFB/AIN2/SERCOM0.2+0 ↔ Q2 · 1/G ↔ R9 · 1（PA04）",
+          "IC1 · 4/PA05/I5/AIN3/SERCOM0.3+1 ↔ SW1 · 1/N（PA05）",
+          "IC1 · 5/PA06/I6/AIN4/SERCOM0.0+2 ↔ SW1 · 2/W（PA06）",
+          "IC1 · 6/PA07/I7/AIN5/SERCOM0.1+3 ↔ SW1 · 6/IN（PA07）",
+          "IC1 · 7/PA08/I6/SERCOM1+0.2 ↔ SW1 · 3/S（PA08）",
+          "IC1 · 8/PA09/I7/SERCOM1+0.3 ↔ SW1 · 5/E（PA09）"
+        ]
+      },
+      "permutations": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": 49,
+      "repo": "Adafruit-I2S-Audio-Bonnet-for-Raspberry-Pi-PCB",
+      "source": "https://github.com/adafruit/Adafruit-I2S-Audio-Bonnet-for-Raspberry-Pi-PCB/blob/eafc762a0cb25abfc437afecab66a5e88e5a5338/Adafruit%20I2S%20Audio%20UDA1334%20Bonnet.sch",
+      "sha256": "4a753c299df345cb834c11b4640d6d751be9ce49cbbac10607874ce6ed85f558",
+      "ref": "U1",
+      "role": "音频数模",
+      "parts": 31,
+      "base": {
+        "pass": false,
+        "role": false,
+        "grounded": 0,
+        "pending": 10,
+        "feature": "U1 的装配用途",
+        "candidates": [],
+        "active": 0,
+        "witness": "05c10a9db2019ec5510da12a3b86f7d2067a154742d253f1e2f569f33b5dc4f2",
+        "beginner": "U1 的 14 脚与C6 的 + 脚 直接相连。留空后，U1 不再接入 N$5。还需确认这个脚在 AUDIO_I2S_UDA1334 上负责输入、输出还是供电，才能判断C6 的哪项功能会受影响。",
+        "engineer": "U1 的 14 脚与C6 的 + 脚 直接相连。留空后，U1 不再接入 N$5。还需确认这个脚在 AUDIO_I2S_UDA1334 上负责输入、输出还是供电，才能判断C6 的哪项功能会受影响。",
+        "evidence": [
+          "U1 · 1/BCK ↔ JP4 · 7 ↔ RPI1 · 12/GPIO18（BITCLK）",
+          "U1 · 2/WS ↔ JP4 · 23 ↔ RPI1 · 35/GPIO19（LRCLK）",
+          "U1 · 3/DATAI ↔ JP5 · 2 ↔ RPI1 · 40/GPIO21（DATAIN）",
+          "U1 · 4/VDDD ↔ C3 · 1 ↔ Q1 · 2/S（3.3V）",
+          "U1 · 5/VSSD ↔ C11 · 2 ↔ C13 · 2（GND）",
+          "U1 · 6/SYSCLK/PLL1 ↔ C11 · 2 ↔ C13 · 2（GND）",
+          "U1 · 7/SFOR1 ↔ C11 · 2 ↔ C13 · 2（GND）",
+          "U1 · 9/DEEM/CLKOUT ↔ C11 · 2 ↔ C13 · 2（GND）"
+        ]
+      },
+      "now": {
+        "pass": false,
+        "role": false,
+        "grounded": 0,
+        "pending": 10,
+        "feature": "U1 的装配用途",
+        "candidates": [],
+        "active": 0,
+        "witness": "48d2cb2bcac25efc3c45e06f36add4f66085269d1a743fd8b8b16f35676e96c4",
+        "beginner": "U1 的 14 脚与C6 的 + 脚 直接相连。留空后，U1 不再接入 N$5。还需确认这个脚在 AUDIO_I2S_UDA1334 上负责输入、输出还是供电，才能判断C6 的哪项功能会受影响。",
+        "engineer": "U1 的 14 脚与C6 的 + 脚 直接相连。留空后，U1 不再接入 N$5。还需确认这个脚在 AUDIO_I2S_UDA1334 上负责输入、输出还是供电，才能判断C6 的哪项功能会受影响。",
+        "evidence": [
+          "U1 · 1/BCK ↔ JP4 · 7 ↔ RPI1 · 12/GPIO18（BITCLK）",
+          "U1 · 2/WS ↔ JP4 · 23 ↔ RPI1 · 35/GPIO19（LRCLK）",
+          "U1 · 3/DATAI ↔ JP5 · 2 ↔ RPI1 · 40/GPIO21（DATAIN）",
+          "U1 · 4/VDDD ↔ C3 · 1 ↔ Q1 · 2/S（3.3V）",
+          "U1 · 5/VSSD ↔ C11 · 2 ↔ C13 · 2（GND）",
+          "U1 · 6/SYSCLK/PLL1 ↔ C11 · 2 ↔ C13 · 2（GND）",
+          "U1 · 7/SFOR1 ↔ C11 · 2 ↔ C13 · 2（GND）",
+          "U1 · 9/DEEM/CLKOUT ↔ C11 · 2 ↔ C13 · 2（GND）"
+        ]
+      },
+      "permutations": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": 50,
+      "repo": "Adafruit-MPL3115A2-PCB",
+      "source": "https://github.com/adafruit/Adafruit-MPL3115A2-PCB/blob/c57b3e05fa7907f850a4f0af6fb211ae9c831847/MPL3115A2_v0.2.sch",
+      "sha256": "e4ce4dd4fcf78df8a85738dd8249a93ee3db1a9a45ac3b26134efc378ecc23c3",
+      "ref": "IC1",
+      "role": "气压",
+      "parts": 13,
+      "base": {
+        "pass": false,
+        "role": false,
+        "grounded": 3,
+        "pending": 2,
+        "feature": "IC1 的 I²C 通信",
+        "candidates": [
+          "R5",
+          "R6"
+        ],
+        "active": 0,
+        "witness": "1223370a0616cc36f446c3e00e472c8d33510101ee43cc5e7cc0ec2477e83b40",
+        "beginner": "芯片通过 SDA_3.3V 传数据，靠 SCL_3.3V 确定读写节拍。去掉它就失去了这颗芯片的功能，其他设备是否受影响还要看各自的接线。",
+        "engineer": "SDA_3.3V　IC1.P$7 (SDA) ↔ Q2.2 (S) ↔ R5.2。SCL_3.3V　IC1.P$8 (SCL) ↔ Q1.2 (S) ↔ R6.1。GND　IC1.P$3 (GND) ↔ C1.2 ↔ C2.2。不装将失去该芯片参与的总线功能。检查芯片用途、地址设定、上拉和其他总线设备。",
+        "evidence": [
+          "SDA_3.3V　IC1.P$7 (SDA) ↔ Q2.2 (S) ↔ R5.2",
+          "SCL_3.3V　IC1.P$8 (SCL) ↔ Q1.2 (S) ↔ R6.1",
+          "GND　IC1.P$3 (GND) ↔ C1.2 ↔ C2.2"
+        ]
+      },
+      "now": {
+        "pass": false,
+        "role": false,
+        "grounded": 3,
+        "pending": 2,
+        "feature": "IC1 的 I²C 通信",
+        "candidates": [
+          "R5",
+          "R6"
+        ],
+        "active": 0,
+        "witness": "9d68275356484dc9c8c69f794579af52fe54b597370a20bb832466ff057f6691",
+        "beginner": "芯片通过 SDA_3.3V 传数据，靠 SCL_3.3V 确定读写节拍。去掉它就失去了这颗芯片的功能，其他设备是否受影响还要看各自的接线。",
+        "engineer": "SDA_3.3V　IC1.P$7 (SDA) ↔ Q2.2 (S) ↔ R5.2。SCL_3.3V　IC1.P$8 (SCL) ↔ Q1.2 (S) ↔ R6.1。GND　IC1.P$3 (GND) ↔ C1.2 ↔ C2.2。不装将失去该芯片参与的总线功能。检查芯片用途、地址设定、上拉和其他总线设备。",
+        "evidence": [
+          "SDA_3.3V　IC1.P$7 (SDA) ↔ Q2.2 (S) ↔ R5.2",
+          "SCL_3.3V　IC1.P$8 (SCL) ↔ Q1.2 (S) ↔ R6.1",
+          "GND　IC1.P$3 (GND) ↔ C1.2 ↔ C2.2"
+        ]
+      },
+      "permutations": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    }
+  ]
+}

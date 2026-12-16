@@ -1,0 +1,269 @@
+{
+  "model": "moonshotai/Kimi-K2.7-Code",
+  "options": {
+    "model": "moonshotai/Kimi-K2.7-Code",
+    "stream": true,
+    "max_tokens": 8192,
+    "enable_thinking": true,
+    "response_format": {
+      "type": "json_object"
+    },
+    "thinking_budget": 32768,
+    "stream_options": {
+      "include_usage": true
+    }
+  },
+  "promptSha256": "a33fc4d82c6402513d981d9c71cf6e6c655e8354b4a6248f96a5ef64f7761710",
+  "answerSha256": "b8852d4a336dfbbe19ef1fd9549223251653f96275b79c9bcc3833d12db39b3a",
+  "reportedModel": "moonshotai/Kimi-K2.7-Code",
+  "finish": "stop",
+  "thinkingSeen": true,
+  "usage": {
+    "prompt_tokens": 11934,
+    "completion_tokens": 6503,
+    "total_tokens": 18437,
+    "completion_tokens_details": {
+      "reasoning_tokens": 4905
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 11904
+    },
+    "prompt_cache_hit_tokens": 11904,
+    "prompt_cache_miss_tokens": 30
+  },
+  "durationMs": 288919,
+  "items": [
+    {
+      "id": "A1",
+      "beginner": "U1是BME280环境传感器芯片，通过I2C/SPI接口测量并上报温度、湿度与气压。缺装则无法获取环境数据，相关总线无响应。",
+      "engineer": "U1.6(VDDIO)与U1.8(VDD)接N1(3.3V)供电，U1.5(SDO)接N6(SDO/ADR_3V)。缺装时3.3V仍由U2提供，但传感器SPI/I2C接口悬空，MCU读取不到温湿压数据。",
+      "pins": [
+        {
+          "pin": "U1.6(VDDIO)",
+          "net": "N1"
+        },
+        {
+          "pin": "U1.5(SDO)",
+          "net": "N6"
+        }
+      ]
+    },
+    {
+      "id": "A2",
+      "beginner": "U2是MIC5225-3.3线性稳压器，将5V转为3.3V，为传感器和逻辑电路供电。缺装则3.3V电源缺失，后级器件全部无法工作。",
+      "engineer": "U2.5(OUT)接N1(3.3V)输出稳压，U2.1(IN)与U2.3(EN)接N2(5.0V)。缺装则无3.3V输出，U1及Q3/Q4上拉电阻失电，传感器与电平转换电路瘫痪。",
+      "pins": [
+        {
+          "pin": "U2.5(OUT)",
+          "net": "N1"
+        },
+        {
+          "pin": "U2.1(IN)",
+          "net": "N2"
+        }
+      ]
+    },
+    {
+      "id": "A3",
+      "beginner": "IC1是ATmega32U4-MU主控单片机，负责执行程序、驱动外设、处理USB与传感器数据。缺装整块板卡失去大脑，任何功能都无法运行。",
+      "engineer": "IC1.14(VCC)与IC1.24(AVCC)等接N1(+3V3)供电，IC1.11(PB3(PDO/MISO))接N25(MISO)。缺装时主控核心缺失，所有GPIO/USB/SPI功能不能执行。",
+      "pins": [
+        {
+          "pin": "IC1.14(VCC)",
+          "net": "N1"
+        },
+        {
+          "pin": "IC1.11(PB3(PDO/MISO))",
+          "net": "N25"
+        }
+      ]
+    },
+    {
+      "id": "A4",
+      "beginner": "X2是MicroSD卡座，用于插入TF卡并通过SPI与主控交换数据。缺装则无SD存储扩展，读卡与卡检测功能失效。",
+      "engineer": "X2.4(SD_VDD)接N1(+3V3)供电，X2.7(DATA_OUT)接N4(MISO)。缺装时SD_CS/MOSI/SCK线路无卡座对接，IC1无法初始化SD卡或检测卡插入。",
+      "pins": [
+        {
+          "pin": "X2.4(SD_VDD)",
+          "net": "N1"
+        },
+        {
+          "pin": "X2.7(DATA_OUT)",
+          "net": "N4"
+        }
+      ]
+    },
+    {
+      "id": "A5",
+      "beginner": "U3是MCP73831锂电池充电IC，把USB/VBUS电源转换为恒流恒压给电池充电。缺装则锂电池无法充电，系统仍可外部供电运行。",
+      "engineer": "U3.4(VDD)接N5(VBUS)取输入电源，U3.3(VBAT)接N4(VBAT)对电池输出。缺装时VBUS仍可经D1供系统，但无充电电流，锂电池无法充电。",
+      "pins": [
+        {
+          "pin": "U3.3(VBAT)",
+          "net": "N4"
+        },
+        {
+          "pin": "U3.4(VDD)",
+          "net": "N5"
+        }
+      ]
+    },
+    {
+      "id": "A6",
+      "beginner": "X4是MicroSD/Transflash卡座，提供可插拔SD卡存储接口并走SPI通信。缺装则SD卡读写不可用，存储扩展功能丧失。",
+      "engineer": "X4.4(SD_VDD)接N1(+3V3)供电，X4.7(DATA_OUT)接N4(MISO)。缺装时SPI信号线无卡槽连接，U$4不能通过SD_CS/MOSI/SCK读写SD卡。",
+      "pins": [
+        {
+          "pin": "X4.4(SD_VDD)",
+          "net": "N1"
+        },
+        {
+          "pin": "X4.7(DATA_OUT)",
+          "net": "N4"
+        }
+      ]
+    },
+    {
+      "id": "A7",
+      "beginner": "U4是RFM69HCW Sub-GHz射频收发模块，用于板间无线数据通信。缺装则无线收发功能完全丧失，无法发送或接收数据。",
+      "engineer": "U4.5P(VDD)接N1(+3V3)供电，U4.10P(MISO)接N11(MISO)。缺装时天线电路与SPI控制线失去模块，MCU无法发送或接收无线数据。",
+      "pins": [
+        {
+          "pin": "U4.5P(VDD)",
+          "net": "N1"
+        },
+        {
+          "pin": "U4.10P(MISO)",
+          "net": "N11"
+        }
+      ]
+    },
+    {
+      "id": "A8",
+      "beginner": "U2是AP2112K-3.3低压差线性稳压器，把VBUS/USB电压稳成3.3V供MCU和射频使用。缺装则无3.3V，系统无法启动。",
+      "engineer": "U2.5(OUT)接N1(+3V3)输出稳压，U2.1(IN)接N4(VBUS)取电。缺装时U$4、U4、X4等均失电，SAMD21与射频、SD卡无法上电工作。",
+      "pins": [
+        {
+          "pin": "U2.5(OUT)",
+          "net": "N1"
+        },
+        {
+          "pin": "U2.1(IN)",
+          "net": "N4"
+        }
+      ]
+    },
+    {
+      "id": "A9",
+      "beginner": "U1是2MB SPI Flash存储器，通过QSPI/SPI与SAMD51连接，用于存储固件或大数据。缺装则外部闪存不可访问，读写功能失效。",
+      "engineer": "U1.8(VCC)接N1(+3V3)供电，U1.1(SSEL)接N3(QSPI_CS)。缺装时U$14虽存在，但无法通过QSPI_SCK/MOSI/MISO访问外部2MB Flash。",
+      "pins": [
+        {
+          "pin": "U1.8(VCC)",
+          "net": "N1"
+        },
+        {
+          "pin": "U1.1(SSEL)",
+          "net": "N3"
+        }
+      ]
+    },
+    {
+      "id": "A10",
+      "beginner": "LED1是WS2812B可寻址全彩LED，由D8_NEOPIX信号单线控制，用于状态指示或灯光显示。缺装仅该灯不亮，不影响主板主要功能。",
+      "engineer": "LED1.2(VDD)接N1(+3V3)供电，LED1.1(DI)接N2(D8_NEOPIX)。缺装仅损失一颗NeoPixel指示灯，主控、电源及存储等主要功能不受影响。",
+      "pins": [
+        {
+          "pin": "LED1.2(VDD)",
+          "net": "N1"
+        },
+        {
+          "pin": "LED1.1(DI)",
+          "net": "N2"
+        }
+      ]
+    }
+  ],
+  "grades": [
+    {
+      "id": "A1",
+      "ref": "U1",
+      "role": "环境",
+      "keyword": false,
+      "evidence": false,
+      "match": false
+    },
+    {
+      "id": "A2",
+      "ref": "U2",
+      "role": "稳压",
+      "keyword": true,
+      "evidence": false,
+      "match": false
+    },
+    {
+      "id": "A3",
+      "ref": "IC1",
+      "role": "主控",
+      "keyword": true,
+      "evidence": false,
+      "match": false
+    },
+    {
+      "id": "A4",
+      "ref": "X2",
+      "role": "存储卡",
+      "keyword": true,
+      "evidence": false,
+      "match": false
+    },
+    {
+      "id": "A5",
+      "ref": "U3",
+      "role": "充电",
+      "keyword": true,
+      "evidence": false,
+      "match": false
+    },
+    {
+      "id": "A6",
+      "ref": "X4",
+      "role": "存储卡",
+      "keyword": true,
+      "evidence": false,
+      "match": false
+    },
+    {
+      "id": "A7",
+      "ref": "U4",
+      "role": "无线",
+      "keyword": true,
+      "evidence": false,
+      "match": false
+    },
+    {
+      "id": "A8",
+      "ref": "U2",
+      "role": "稳压",
+      "keyword": true,
+      "evidence": false,
+      "match": false
+    },
+    {
+      "id": "A9",
+      "ref": "U1",
+      "role": "闪存",
+      "keyword": false,
+      "evidence": false,
+      "match": false
+    },
+    {
+      "id": "A10",
+      "ref": "LED1",
+      "role": "彩灯",
+      "keyword": false,
+      "evidence": false,
+      "match": false
+    }
+  ]
+}

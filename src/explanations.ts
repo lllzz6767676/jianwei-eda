@@ -15,6 +15,9 @@ import {interfacePaths} from './interface-paths';
 import {controlPaths} from './control-paths';
 import {modulePaths} from './module-paths';
 import {signalPaths} from './signal-paths';
+import {devicePaths} from './device-paths';
+import {connectedReading,documentedBus} from './connected-reading';
+import {functionalWiring} from './functional-wiring';
 import {portReading} from './port-reading';
 
 export interface Explanation {
@@ -104,6 +107,24 @@ export function pinRole(component: Component, endpoint: Endpoint): PinRole | und
 export function connections(index: CircuitIndex, component: Component): ConnectedPin[] {
   return index.netsFor(component.id).flatMap(net => net.endpoints
     .filter(endpoint => endpoint.componentId === component.id).map(endpoint => ({ net, endpoint })));
+}
+
+export function isRegulator(part: Component) {
+  return kind(part) === 'regulator' || /^(?:NCP1117|LM1117|LD1117|AP2112|MC33269)/i.test(part.value || part.model);
+}
+
+// A rail can simultaneously be an upstream output and a downstream input.
+// Keep the actual pads for evidence, including multiple OUT pads on one device.
+export function regulatorPins(index: CircuitIndex, net: Net) {
+  const inputs: Endpoint[] = [], outputs: Endpoint[] = [];
+  for (const pin of net.endpoints) {
+    const owner = index.components.get(pin.componentId);
+    if (!owner || owner.excluded || !isRegulator(owner)) continue;
+    const role = pinRole(owner,pin);
+    if (role === 'vin') inputs.push(pin);
+    if (role === 'vout') outputs.push(pin);
+  }
+  return {inputs,outputs,shared:inputs.length > 0 && outputs.length > 0};
 }
 
 /** Require a matching pin on an IC. A label on an otherwise unrelated wire is insufficient. */
@@ -584,6 +605,15 @@ function explainCapacitor(index: CircuitIndex, pins: ConnectedPin[]): Explanatio
   if (pins.length !== 2 || !ground || !signal) return undefined;
   const { net } = signal;
   const selected = index.components.get(signal.endpoint.componentId)!;
+  const rail = regulatorPins(index,net);
+  if (rail.shared) {
+    const endpoints = [...rail.outputs,...rail.inputs];
+    return {
+      beginner: `${netName(net)} 同时接着稳压器的输出脚和输入脚。这颗电容能减小这条线上的电压波动。先保留它，再对照板上位置和两端的要求。`,
+      engineer: `${selected.ref} 跨接 ${netName(net)} 和 ${netName(ground.net)}。同网稳压器输出端有 ${endpointNames(index,rail.outputs)}，输入端有 ${endpointNames(index,rail.inputs)}。仅凭网表无法确定它靠近哪一端，需结合布局与两端的有效电容要求复核。`,
+      evidence: [trace(index,net,[signal.endpoint,...endpoints]),trace(index,ground.net,[ground.endpoint])],
+    };
+  }
   const timed = chipPin(index,net,/^CT$/i);
   if (timed) {
     const controller = index.components.get(timed.componentId)!;
@@ -621,8 +651,8 @@ function explainCapacitor(index: CircuitIndex, pins: ConnectedPin[]): Explanatio
   const clock = neighbor(index, net, 'mcu', 'hse') ?? neighbor(index, net, 'mcu', 'lse') ?? oscillator;
   const reset = neighbor(index, net, 'mcu', 'reset');
   const mcuSupply = neighbor(index, net, 'mcu', 'supply') ?? chipPin(index, net, /^(?:V\+|VCCA?|VCCB|VDD|AVDD|DVDD|VDD3P3)(?:[@_][\w]+)?$/i);
-  const regulatorOutput = neighbor(index, net, 'regulator', 'vout');
-  const regulatorInput = neighbor(index, net, 'regulator', 'vin');
+  const regulatorOutput = rail.outputs[0];
+  const regulatorInput = rail.inputs[0];
   const preferred = [crystal, clock, reset, regulatorOutput, regulatorInput, mcuSupply]
     .filter((endpoint): endpoint is Endpoint => Boolean(endpoint));
   const evidence = evidenceFor(index, [ground, signal], preferred);
@@ -754,7 +784,7 @@ function simpleDevice(index: CircuitIndex, part: Component, pins: ConnectedPin[]
             '要保留这路灯，就按图装。留空会断开这条回流通路，用导线短接又会丢掉测量电流所需的电压。',
             '按原厂反馈基准和阻值，用 I ≈ V_FB / R 复核设定电流，并检查电阻功耗。');
         const control = chipPin(index,pin.net,/^(?:OE|[12]OE|EN|ENABLE|ON|CHIP_PU)$/i);
-        if (control && (toGround || supplyName.test(other.net.name) || chipPin(index,other.net,/^(?:VCC[AB]?|VDD)$/i)))
+        if (control && !supplyName.test(pin.net.name) && !groundName.test(pin.net.name) && (toGround || supplyName.test(other.net.name) || chipPin(index,other.net,/^(?:VCC[AB]?|VDD)$/i)))
           return make(netName(pin.net) + ' 的默认控制电平','没有别的器件主动控制时，这颗电阻让 ' + partRef(index,control) + ' 的开启控制脚保持' +
             (toGround ? '低电压' : '接近 ' + netName(other.net) + ' 的电压') + '。',
             '留空会少掉这一条默认通路。上电时要保持确定的开关状态，就先保留它。','核对使能极性、内部上下拉和上电顺序。');
@@ -811,10 +841,16 @@ export function explainComponent(index: CircuitIndex, component: Component): Exp
   const evidence = evidenceFor(index, pins);
   const type = kind(component);
   const roleOf = (pin: ConnectedPin) => pinRole(component, pin.endpoint);
+  // A complete device path gives more information than a generic SPI or I²C pin set.
+  // An isolated signal still takes precedence over a device's nominal function.
+  const context = new Trace(index,component,pins);
+  const specific = devicePaths(context);
+  if (specific) return {...(isolatedTerminal(context) ?? specific),functional:true,branchReading:true};
+  const category=functionalWiring(context)??documentedBus(context);
+  if (category) return {...(isolatedTerminal(context) ?? category),functional:true,branchReading:true};
   const functional = sensePath(index,component)?.reading ?? instrument(index,component,pins) ?? parallelPort(index,component)?.reading ?? dualChannel(index,component) ?? sensingDivider(index,component) ?? peripheral(index,component,pins) ?? componentFunction(index,component,pins) ?? cellularReading(index, component, pins) ?? powerPathReading(index, component, pins) ??
     bufferReading(index, component, pins) ?? displayConnector(index, component, pins);
   if (functional) return {...functional, functional:true};
-  const context = new Trace(index,component,pins);
   const device = isolatedTerminal(context) ?? signalPaths(context) ?? powerPaths(context) ?? interfacePaths(context) ?? controlPaths(context) ?? modulePaths(context) ?? portReading(context);
   if (device) return {...device,functional:true,branchReading:true};
   if (type === 'tvs' && pins.length >= 2) {
@@ -894,8 +930,8 @@ export function explainComponent(index: CircuitIndex, component: Component): Exp
       return connected ? [{ ...connected, label }] : [];
     });
     return {
-      engineer: `此器件运行固件并控制板上的输入输出。${main.length ? `图上可确认${main.map(pin => ` ${pin.net.name}（${pin.label}）`).join('、')}。` : ''}应用逻辑需查阅固件。`,
-      beginner: '板上的程序就在这颗芯片里运行。少了它，即使接上电，板子也做不了程序安排的事，所以必须装。焊之前，看清芯片上哪个角是第 1 脚，对准电路板上的标记。',
+      engineer: `这颗微控制器运行固件，控制板上的输入输出。${main.length ? `图上可确认${main.map(pin => ` ${pin.net.name}（${pin.label}）`).join('、')}。` : ''}应用逻辑需查阅固件。`,
+      beginner: '板上的程序就在这颗微控制器里运行。少了它，即使接上电，板子也做不了程序安排的事，所以必须装。焊之前，看清芯片上哪个角是第 1 脚，对准电路板上的标记。',
       evidence: evidenceFor(index, main.length ? main : pins),
     };
   } else if (type === 'usb' && pins.length) {
@@ -925,6 +961,9 @@ export function explainComponent(index: CircuitIndex, component: Component): Exp
   const simple = simpleDevice(index,component,pins,type);
   if (simple) return simple;
   const review = reviewConnections(index, component, pins);
+  const limited=('limited' in review && review.limited) || (type === 'resistor' && !isZeroOhm(component));
+  const fallback=limited && connectedReading(context);
+  if (fallback) return {...fallback,functional:true,branchReading:true};
   const identity = component.ref + (component.value ? '（' + component.value + '）' : '');
   let engineering = review.connected + review.loss + review.check;
   if (type === 'resistor' && pins.length === 2 && pins[0].net.id !== pins[1].net.id) {
@@ -933,7 +972,7 @@ export function explainComponent(index: CircuitIndex, component: Component): Exp
       '以两个引脚的实际压差 ΔV 和非零阻值 R 复核电流，I = ΔV / R。');
   }
   return { beginner: review.connected + review.loss + review.check,
-    engineer: engineering, evidence, ...(('limited' in review && review.limited) || (type === 'resistor' && !isZeroOhm(component)) ? {needsModelSummary:true as const} : {}) };
+    engineer: engineering, evidence, ...(limited ? {needsModelSummary:true as const} : {}) };
 }
 
 function powerEndpoints(index: CircuitIndex, net: Net): Endpoint[] {
@@ -974,12 +1013,21 @@ export function explainNet(index: CircuitIndex, net: Net): NetExplanation {
       : `接在 ${partRef(index, header)} 的调试工具用这条线打拍子。就像按拍子齐步走，芯片靠一连串电脉冲判断什么时候该读数据。`,
     evidence: [trace(index, net, [header, debug])], keyEndpoints: [header, debug],
   };
+  const rail = regulatorPins(index,net);
+  if (rail.shared && !groundName.test(net.name)) {
+    const keyEndpoints = [...rail.outputs,...rail.inputs];
+    return {
+      engineer: `${netName(net)} 同时连接稳压器输出端 ${endpointNames(index,rail.outputs)} 和输入端 ${endpointNames(index,rail.inputs)}。需核对供电使能及实际电压。`,
+      beginner: '这条线同时连到稳压器的输出脚和输入脚。点选两端的器件，核对前一级给哪一级供电。',
+      keyEndpoints, evidence:[trace(index,net,keyEndpoints)],
+    };
+  }
   if (supplyName.test(net.name) || groundName.test(net.name)) {
     const isGround = groundName.test(net.name);
     const keyEndpoints = powerEndpoints(index, net);
-    const output = neighbor(index, net, 'regulator', 'vout');
+    const output = rail.outputs[0];
     const usbPower = neighbor(index, net, 'usb', 'supply');
-    const regulatorInput = neighbor(index, net, 'regulator', 'vin');
+    const regulatorInput = rail.inputs[0];
     const mcuSupply = neighbor(index, net, 'mcu', 'supply');
     let beginner = '图上把这条线标作供电线。下方列出了它接到的地方，可以顺着这些接点看电从哪里来。';
     if (isGround) {

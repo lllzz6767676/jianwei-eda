@@ -1,0 +1,350 @@
+{
+  "version": "2.0.0",
+  "components": {
+    "r2": {
+      "props": {
+        "Designator": "R2",
+        "Unique ID": "r2",
+        "DeviceName": "电阻",
+        "Value": "100k"
+      },
+      "pinInfoMap": {
+        "1": {
+          "number": "1",
+          "name": "1",
+          "net": "+5V"
+        },
+        "2": {
+          "number": "2",
+          "name": "2",
+          "net": "FB"
+        }
+      }
+    },
+    "r3": {
+      "props": {
+        "Designator": "R3",
+        "Unique ID": "r3",
+        "DeviceName": "电阻",
+        "Value": "18.7k"
+      },
+      "pinInfoMap": {
+        "1": {
+          "number": "1",
+          "name": "1",
+          "net": "FB"
+        },
+        "2": {
+          "number": "2",
+          "name": "2",
+          "net": "GND"
+        }
+      }
+    },
+    "u1": {
+      "props": {
+        "Designator": "U1",
+        "Unique ID": "u1",
+        "DeviceName": "MPM3610",
+        "Value": "MPM3610"
+      },
+      "pinInfoMap": {
+        "1": {
+          "number": "1",
+          "name": "FB",
+          "net": "FB"
+        },
+        "7": {
+          "number": "7",
+          "name": "OUT",
+          "net": "+5V"
+        },
+        "3": {
+          "number": "3",
+          "name": "AGND",
+          "net": "GND"
+        },
+        "16": {
+          "number": "16",
+          "name": "IN",
+          "net": "12V"
+        }
+      }
+    },
+    "j1": {
+      "props": {
+        "Designator": "J1",
+        "Unique ID": "j1",
+        "DeviceName": "Connector",
+        "Value": "输入接口"
+      },
+      "pinInfoMap": {
+        "1": {
+          "number": "1",
+          "name": "VIN",
+          "net": "12V"
+        },
+        "2": {
+          "number": "2",
+          "name": "GND",
+          "net": "GND"
+        }
+      }
+    },
+    "r1": {
+      "props": {
+        "Designator": "R1",
+        "Unique ID": "r1",
+        "DeviceName": "电阻",
+        "Value": "1k"
+      },
+      "pinInfoMap": {
+        "1": {
+          "number": "1",
+          "name": "1",
+          "net": "LED_A"
+        },
+        "2": {
+          "number": "2",
+          "name": "2",
+          "net": "RUN"
+        }
+      }
+    },
+    "d1": {
+      "props": {
+        "Designator": "D1",
+        "Unique ID": "d1",
+        "DeviceName": "LED",
+        "Value": "绿色 LED"
+      },
+      "pinInfoMap": {
+        "1": {
+          "number": "1",
+          "name": "A",
+          "net": "LED_A"
+        },
+        "2": {
+          "number": "2",
+          "name": "K",
+          "net": "GND"
+        }
+      }
+    },
+    "u2": {
+      "props": {
+        "Designator": "U2",
+        "Unique ID": "u2",
+        "DeviceName": "MCU",
+        "Value": "MCU"
+      },
+      "pinInfoMap": {
+        "1": {
+          "number": "1",
+          "name": "VDD",
+          "net": "+5V"
+        },
+        "2": {
+          "number": "2",
+          "name": "GND",
+          "net": "GND"
+        },
+        "3": {
+          "number": "3",
+          "name": "GPIO1",
+          "net": "RUN"
+        },
+        "4": {
+          "number": "4",
+          "name": "SDA",
+          "net": "SDA"
+        },
+        "5": {
+          "number": "5",
+          "name": "SCL",
+          "net": "SCL"
+        },
+        "6": {
+          "number": "6",
+          "name": "RESET",
+          "net": "RESET"
+        },
+        "7": {
+          "number": "7",
+          "name": "ADC0",
+          "net": "AIN"
+        }
+      }
+    },
+    "u3": {
+      "props": {
+        "Designator": "U3",
+        "Unique ID": "u3",
+        "DeviceName": "I2C Sensor",
+        "Value": "温度传感器"
+      },
+      "pinInfoMap": {
+        "1": {
+          "number": "1",
+          "name": "VDD",
+          "net": "+5V"
+        },
+        "2": {
+          "number": "2",
+          "name": "GND",
+          "net": "GND"
+        },
+        "3": {
+          "number": "3",
+          "name": "SDA",
+          "net": "SDA"
+        },
+        "4": {
+          "number": "4",
+          "name": "SCL",
+          "net": "SCL"
+        }
+      }
+    },
+    "r4": {
+      "props": {
+        "Designator": "R4",
+        "Unique ID": "r4",
+        "DeviceName": "电阻",
+        "Value": "4.7k"
+      },
+      "pinInfoMap": {
+        "1": {
+          "number": "1",
+          "name": "1",
+          "net": "+5V"
+        },
+        "2": {
+          "number": "2",
+          "name": "2",
+          "net": "SDA"
+        }
+      }
+    },
+    "r5": {
+      "props": {
+        "Designator": "R5",
+        "Unique ID": "r5",
+        "DeviceName": "电阻",
+        "Value": "4.7k"
+      },
+      "pinInfoMap": {
+        "1": {
+          "number": "1",
+          "name": "1",
+          "net": "+5V"
+        },
+        "2": {
+          "number": "2",
+          "name": "2",
+          "net": "SCL"
+        }
+      }
+    },
+    "r6": {
+      "props": {
+        "Designator": "R6",
+        "Unique ID": "r6",
+        "DeviceName": "电阻",
+        "Value": "10k"
+      },
+      "pinInfoMap": {
+        "1": {
+          "number": "1",
+          "name": "1",
+          "net": "+5V"
+        },
+        "2": {
+          "number": "2",
+          "name": "2",
+          "net": "RESET"
+        }
+      }
+    },
+    "sw1": {
+      "props": {
+        "Designator": "SW1",
+        "Unique ID": "sw1",
+        "DeviceName": "SPST TACT",
+        "Value": "复位按键"
+      },
+      "pinInfoMap": {
+        "1": {
+          "number": "1",
+          "name": "P",
+          "net": "RESET"
+        },
+        "2": {
+          "number": "2",
+          "name": "S",
+          "net": "GND"
+        }
+      }
+    },
+    "j2": {
+      "props": {
+        "Designator": "J2",
+        "Unique ID": "j2",
+        "DeviceName": "Connector",
+        "Value": "模拟信号输入"
+      },
+      "pinInfoMap": {
+        "1": {
+          "number": "1",
+          "name": "SIG",
+          "net": "SENSE"
+        },
+        "2": {
+          "number": "2",
+          "name": "GND",
+          "net": "GND"
+        }
+      }
+    },
+    "r7": {
+      "props": {
+        "Designator": "R7",
+        "Unique ID": "r7",
+        "DeviceName": "电阻",
+        "Value": "10k"
+      },
+      "pinInfoMap": {
+        "1": {
+          "number": "1",
+          "name": "1",
+          "net": "SENSE"
+        },
+        "2": {
+          "number": "2",
+          "name": "2",
+          "net": "AIN"
+        }
+      }
+    },
+    "c1": {
+      "props": {
+        "Designator": "C1",
+        "Unique ID": "c1",
+        "DeviceName": "电容",
+        "Value": "10nF"
+      },
+      "pinInfoMap": {
+        "1": {
+          "number": "1",
+          "name": "1",
+          "net": "AIN"
+        },
+        "2": {
+          "number": "2",
+          "name": "2",
+          "net": "GND"
+        }
+      }
+    }
+  }
+}

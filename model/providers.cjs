@@ -44,6 +44,14 @@ function config(options = {}, env = process.env) {
   const timeout = Number(options.timeout || env.READER_TIMEOUT_MS || (profile === 'siliconflow' ? 240000 : 90000));
   if (!Number.isInteger(timeout) || timeout < 100 || timeout > 600000) throw new Error('超时毫秒值应在 100 到 600000 之间。');
   const cfg={ profile, protocol, base, model, key, timeout };
+  if(profile==='siliconflow' && protocol==='chat' && base===profiles.siliconflow[1]){
+    const mode=options.siliconFlowMode??env.READER_SILICONFLOW_MODE??'fast';
+    if(!['fast','deep'].includes(mode)) throw new Error('READER_SILICONFLOW_MODE 仅支持 fast 或 deep。');
+    if(mode==='deep'){
+      cfg.siliconFlowMode=mode;
+      if(!options.timeout&&!env.READER_TIMEOUT_MS)cfg.timeout=540000;
+    }
+  }
   if(deepseek.official(cfg)){
     const mode=options.deepSeekMode??env.READER_DEEPSEEK_MODE??'fast';
     if(!['fast','deep'].includes(mode))throw new Error('READER_DEEPSEEK_MODE 仅支持 fast 或 deep。');
@@ -84,7 +92,15 @@ function requestFor(cfg, instruction, question, omitOption) {
   if (cfg.profile === 'siliconflow') {
     const body = { model, messages: [{ role: 'system', content: instruction }, { role: 'user', content: question }],
       stream: false, max_tokens: 4096, temperature: 0, enable_thinking: false, response_format: { type: 'json_object' } };
-    if (['enable_thinking', 'response_format', 'temperature', 'max_tokens'].includes(omitOption)) delete body[omitOption];
+    if(cfg.siliconFlowMode==='deep' && cfg.base===profiles.siliconflow[1]){
+      body.max_tokens=8192;
+      body.enable_thinking=true;
+      body.thinking_budget=32768;
+      delete body.temperature;
+      if(/^(Pro\/)?(deepseek-ai\/DeepSeek-V4|zai-org\/GLM-5\.[23])/.test(model))body.reasoning_effort='max';
+    }
+    const optional=cfg.siliconFlowMode==='deep'?['response_format']:['enable_thinking','response_format','temperature','max_tokens'];
+    if (optional.includes(omitOption)) delete body[omitOption];
     return { path: '/chat/completions', headers, body };
   }
   return { path: '/chat/completions', headers, body: { model, messages, stream: false } };
@@ -141,7 +157,7 @@ async function infer(cfg, instruction, question, transport = fetch, omitOption) 
         const data = await res.json().catch(() => ({}));
         const message = [data.error?.param, data.error?.message, data.message].filter(x => typeof x === 'string').join(' ');
         if (/not support|unsupported|not (?:allowed|permitted)|invalid|only support|cannot|must be|should be|不支持|无效/i.test(message)) {
-          failure.unsupportedOption = ['enable_thinking', 'response_format', 'temperature', 'max_tokens']
+          failure.unsupportedOption = ['enable_thinking', 'thinking_budget', 'reasoning_effort', 'response_format', 'temperature', 'max_tokens']
             .find(option => Object.hasOwn(req.body, option) && message.toLowerCase().includes(option));
         }
       } else await res.body?.cancel();

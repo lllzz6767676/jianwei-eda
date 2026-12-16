@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>见微 · 陌生原理图盲测复核</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#f3f6fa;--ink:#172b44;--muted:#526781;--edge:#dfe6ee;--main:#1757be;--green:#08785f;--amber:#9c5007}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.65 "Microsoft YaHei",system-ui,sans-serif;overflow-wrap:anywhere}
+main,.mast{max-width:1260px;margin:auto;padding:0 32px}
+header{background:#102941;color:#fff}
+.mast,nav,.line,.pager,.tabs,.key,.legend{display:flex;align-items:center;gap:12px}
+.mast{min-height:68px}
+.logo{font-size:22px;font-weight:700;letter-spacing:.18em}
+.mast span{font-size:15px;color:#dfebfb;border-left:1px solid #51708b;padding-left:17px}
+nav{margin-left:auto;gap:6px}
+h1,h2,h3,p{margin:0}
+h1{font-size:22px;line-height:1.4;letter-spacing:.01em}
+h2{font-size:20px}h3{font-size:15px}p{margin:.5em 0}
+.muted,small{color:var(--muted);font-size:13px}
+a{color:var(--main);text-underline-offset:3px}
+button,input,select{border:1px solid #c7d4e3;border-radius:7px;background:white;color:inherit;font:inherit;padding:6px 12px;min-width:0}
+button{cursor:pointer;transition:background-color .12s}button:hover:not(:disabled){background:#edf4ff}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #f19b1b;outline-offset:2px}
+nav button{background:transparent;border-color:transparent;color:#d6e7f8}
+nav button[aria-pressed=true],nav button:hover:not(:disabled){background:#284d70;color:white;border-color:#54779b}
+.panel{border:1px solid var(--edge);border-radius:13px;background:white;box-shadow:0 2px 3px #112a441f}
+.hero{display:grid;grid-template-columns:1.15fr 1fr;margin-top:22px;gap:32px;padding:20px 26px}
+.eyebrow{letter-spacing:.05em;font-size:12px;color:#526781;font-weight:600;margin-bottom:5px}
+.key{gap:24px;flex-wrap:wrap}
+.metric{display:flex;align-items:baseline;gap:7px}
+#score{font:bold 49px/1.3 system-ui;color:var(--main);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+#count{font-weight:600}
+#note{max-width:550px}
+.figure{align-self:center;padding-left:29px;border-left:1px solid var(--edge)}
+#grid{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:4px;margin:12px 0}
+.dot{background:#d7dee7;aspect-ratio:1;border-radius:3px;max-height:18px}
+.dot.local,.swatch.local{background:#3269c8}
+.dot.gain,.swatch.gain{background:#17a583}
+.dot.missing,.swatch.missing{background:repeating-linear-gradient(135deg,#f5e8cf 0 3px,#cdb48b 3px 4px)}
+.swatch{display:inline-block;width:10px;height:10px;margin-right:6px;border-radius:2px;background:#d7dee7}
+.legend{gap:8px 21px;flex-wrap:wrap;font-size:13px}
+details.protocol{margin:11px 4px 15px;color:#455f7a;font-size:13px}
+summary{cursor:pointer;color:var(--main);font-weight:600}
+details.protocol p{max-width:950px}
+.workspace{display:grid;grid-template-columns:319px minmax(0,1fr);gap:18px;align-items:start}
+aside{padding:15px}
+.search{display:grid;gap:8px;margin-bottom:10px}
+#num{color:var(--muted);font-size:13px;margin:6px 2px}
+#list{max-height:530px;overflow-y:auto;display:grid;gap:3px}
+#list button{display:grid;grid-template-columns:30px minmax(0,1fr) auto;align-items:center;gap:6px;text-align:left;border:1px solid transparent;padding:9px 7px}
+#list button[aria-pressed=true],.tabs button[aria-pressed=true]{background:#eaf2ff;color:#0f4ca4;border-color:#b7d2fa}
+#list button strong{font-weight:600}#list button small{display:block;font-size:12px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;max-width:100%}
+#list button>span{min-width:0}
+.ord{color:#70839b;font:13px ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.tag{padding:3px 8px;border-radius:6px;background:#edf2f7;color:#405771;font-size:12px;white-space:nowrap;font-weight:600}
+.tag.ok{background:#e1f5ec;color:#05694f}.tag.error{background:#ffefd9;color:#8f4700}.tag.new{color:#164fa2;background:#d8e9ff}
+article{padding:21px 24px;min-width:0}
+.line{justify-content:space-between;flex-wrap:wrap;gap:9px}
+.pager{gap:6px}.pager button{padding:4px 10px}
+#ref{display:inline-block;font-weight:500;color:var(--muted);margin-right:10px;font-size:16px}
+#origin{margin:5px 0 13px;overflow-wrap:anywhere}
+.reason{padding:11px 14px;background:#eef7f5;border-left:3px solid #24957d;color:#14564c;border-radius:5px}
+.reason.warn{background:#fff6e8;color:#734310;border-color:#cc750e}.reason.plain{background:#f1f5fa;color:#405771;border-color:#8399b1}
+.tabs{flex-wrap:wrap;gap:6px;margin:17px 0 11px}.tabs button{font-size:13px;padding:5px 11px}
+.answer{padding:16px 17px;border-radius:9px;border:1px solid var(--edge)}
+.answer p{font-size:15px;line-height:1.8}
+.caption{font-weight:600;font-size:13px;color:var(--muted);margin-top:12px}
+ul{margin:7px 0 0;padding:0;list-style:none}li{border-radius:5px;background:#f3f6fa;margin-top:5px;padding:7px 10px}
+#issue,#citations .wrong{color:#9c5007}
+#citations{font-size:13px;overflow-wrap:anywhere}
+#citations li{border:1px solid #dce4ee;background:transparent}
+#citations .wrong{border-color:#e9c58d;background:#fffbf2}
+#foot{display:flex;flex-wrap:wrap;gap:7px 17px;margin-top:13px;align-items:center}
+#hash{font-family:monospace;color:var(--muted);font-size:12px}
+#empty{text-align:center;padding:45px}
+footer{font-size:12px;color:#586e84;margin:15px 0 32px}
+@media(max-width:940px){main,.mast{padding:0 18px}.workspace{grid-template-columns:262px minmax(0,1fr)}.hero{gap:18px}.figure{padding-left:18px}#grid{gap:3px}.legend{gap:6px 9px}.key{gap:9px}article{padding:16px}}
+@media(max-width:730px){
+main,.mast{padding:0 12px}.mast{flex-wrap:wrap;padding-top:8px;padding-bottom:10px;gap:5px 11px}.mast span{padding-left:10px}.logo{font-size:19px}nav{width:100%;margin:0}nav button{flex:1;padding:5px;font-size:13px}
+.hero,.workspace{grid-template-columns:minmax(0,1fr);gap:11px}.hero{padding:14px;margin-top:12px}.figure{border:0;padding:0}#grid{margin:6px 0}.legend{font-size:12px}.figure strong{font-size:13px}
+h1,h2{font-size:18px}#score{font-size:40px}aside{padding:10px}.search{grid-template-columns:minmax(0,1fr) 118px;gap:5px;margin:0}input,select{padding:5px;font-size:13px}#num{margin:4px 0}
+#list{max-height:115px}#list button{padding:4px 8px}#list button small{display:inline;margin-left:6px}#list button>span:not(.tag){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+article{padding:13px}.answer{padding:12px}.tabs{gap:4px;margin:12px 0}.tabs button{padding:4px 8px}.answer p{font-size:14px}.key{gap:5px 14px}.pager button{font-size:13px}
+}
+
+:root{--main:#1b56a5;--edge:#dce4ee;--green:#007564;--bg:#f2f5f8}
+header{background:#102b43}
+body{font-size:14px;line-height:1.66}
+nav{gap:5px}
+nav button[aria-pressed=true]{background:#e4f0fd;border-color:#e4f0fd;color:#103e72}
+.mast span{font-size:14px}
+.hero{gap:22px;grid-template-columns:1fr 1fr}
+.metric{gap:4px;display:grid}.metric .number{font:bold 38px/1.12 system-ui;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.metric small{font-size:13px;color:var(--muted);font-weight:500;letter-spacing:0}
+#score{font-size:40px;line-height:1.1;color:var(--green)}
+#count,#baseCount{color:var(--ink);font-weight:600}
+.key{gap:24px;flex-wrap:nowrap;margin:12px 0 8px}
+.pipe{height:54px;width:1px;background:var(--edge)}
+#compare{font-size:13px}
+#grid button{min-height:0;line-height:1;padding:0;border:0;position:relative;border-radius:3px}
+#grid button[aria-pressed=true]{outline:2px solid #092a48;outline-offset:1px}
+#grid button:hover{background:#f39d3a}
+.legend{margin-bottom:10px}
+#metrics{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--edge);padding-top:9px;gap:6px}
+#metrics b{display:block;font:600 18px/1.45 system-ui}
+#note{margin-top:10px;color:var(--muted);font-size:13px}
+#note strong{color:#805320}
+#title{font-size:18px}
+h1,h2{letter-spacing:.005em}
+#gate{font-size:14px}
+#issue{font-size:13px;margin-top:5px}
+#casebar{font-size:13px;letter-spacing:.015em}
+#author{font-size:15px}#source,#manual{font-size:13px}
+#card[hidden]{display:none}
+.evidenceTitle{display:flex;justify-content:space-between;align-items:baseline}
+#caption{font-size:12px;color:var(--muted)}
+#evidence li{font:13px/1.7 "Cascadia Mono","Microsoft YaHei",monospace;white-space:pre-wrap}
+.tabs button{font-size:14px}
+.tabs button[aria-pressed=true]{box-shadow:inset 0 -2px #3874ce}
+#list button:hover{border-color:#c6d8ec}
+#list button small{color:#5e7188}
+#list button strong{display:block;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+#hash{margin-left:auto}
+#statusbar{padding:8px 0 0}
+#statusbar span{color:#67430d}
+#original{border-left:3px solid #c6891b;background:#fff5df;padding:8px 12px;margin:12px 0 0;border-radius:4px;color:#704504;font-size:13px}
+@media(max-width:930px){
+  .key{gap:13px}.hero{padding:16px}.figure{padding-left:15px}
+  .mast{min-height:62px;gap:7px}.mast span{font-size:13px;padding-left:11px}nav button{font-size:13px;padding:6px 8px}
+}
+@media(max-width:730px){
+ .hero{grid-template-columns:1fr;gap:7px;padding:13px 14px;margin-top:11px}.figure{padding:0}
+ #title{font-size:16px}.metric .number,#score{font-size:32px}.key{gap:16px;margin:8px 0}
+ .key .metric{gap:1px}.metric small,#compare,#note{font-size:12px}
+ .mast{gap:6px;padding-bottom:10px}.mast span{display:block}.mast nav{gap:4px}
+ nav button{font-size:12px;padding:6px 2px;white-space:nowrap}
+ #grid{margin-top:4px}#metrics{padding-top:6px}#metrics b{font-size:16px}
+ #metrics small{font-size:12px}#note{margin-top:5px}
+ #list{max-height:106px}#list button strong{display:inline}
+ #list button small{max-width:95px;vertical-align:middle;display:inline-block}
+ #card{scroll-margin-top:10px}#hash{margin-left:0}#gate,.tabs button{font-size:13px}
+ .tabs button{padding:4px 8px}#evidence li{font-size:12px}.workspace{gap:11px}
+ .reason{font-size:13px}details.protocol{margin:7px 2px 10px}
+}
+</style>
+<header><div class="mast"><div class="logo">见微</div><span>陌生原理图实测</span>
+<nav aria-label="选择盲测批次"><button id="round0">第三组 · 验收</button><button id="round1">第二组 · 改进</button><button id="round2">第一组 · 起点</button></nav>
+</div></header>
+<main>
+<div class="hero panel">
+  <div>
+    <div class="eyebrow" id="kicker"></div>
+    <h1 id="title">同一张图，两种讲解，两条接线依据</h1>
+    <div class="key">
+      <div class="metric"><small id="baseCount"></small><span class="number" id="base"></span></div>
+      <div class="pipe"></div>
+      <div class="metric"><small id="count"></small><span class="number" id="score"></span></div>
+    </div>
+    <div id="compare" class="muted"></div>
+    <div id="original" hidden></div>
+  </div>
+  <section class="figure">
+    <strong>每格一张图，点击查看原答</strong>
+    <div id="grid"></div>
+    <div class="legend"><span><i class="swatch local"></i><span id="local"></span></span><span><i class="swatch gain"></i><span id="gain"></span></span><span><i class="swatch"></i><span id="miss"></span></span><span id="pending" hidden><i class="swatch missing"></i><span id="gap"></span></span></div>
+    <div id="metrics"><div><small>DeepSeek 通过</small><b id="ds"></b></div><div><small>GLM 通过</small><b id="glm"></b></div><div><small>两者均通过</small><b id="both"></b></div></div>
+    <div id="note"></div>
+  </section>
+</div>
+<details class="protocol">
+ <summary>判分规则、样本来源和首次记录</summary>
+ <p>在预先排列的 Adafruit、SparkFun 公开仓库中顺序抽图。每个仓库最多一张，默认取连接网络数量最多的 U 或 IC。三组各 50 题，代码快照分别保存。前两组用于后续开发，最终验收只看第三组。人工标注由开发者完成。</p>
+ <p>入门和工程师讲解都要命中预设用途，至少两条不同网络的证据要同时包含位号、脚号和实际网名，还要有有效对端，并且卡片不再待补充。关键词判分可能遗漏同义词或误判语义。以上结果只针对单个器件，无法证明整板电气正确。</p>
+ <p>DeepSeek-V4-Pro 与 GLM-5.3 独立读取相同的公开网表片段，各自选择真实脚号和网络编号，由本机排成证据行。两款模型的独立得分、两者均通过的题数与联合成绩分别展示。只在用途一致、证据有效且本机待补充或仅有总线说明时采用主模型简述。两者都通过判分也可能在类别名称上存在分歧。原始引用的 N 编号只在本题有效，引用能对应接线也不保证讲解中的每句话正确。</p>
+ <p id="detail"></p><p id="seal"></p>
+</details>
+<div class="workspace">
+ <aside class="panel">
+  <div class="search"><input type="search" id="search" placeholder="搜题号、型号或用途" aria-label="查找题目">
+  <select id="filter" aria-label="筛选结果">
+    <option value="all">全部题目</option><option value="gain">模型补回</option><option value="local">离线漏判</option><option value="miss">仍未通过</option>
+    <option value="warn">分歧与缺证</option><option value="both">两者均通过</option><option value="fresh">新型号去重</option><option value="retry">补测记录</option><option value="missing">双份未齐</option><option value="pins">引脚不匹配</option>
+  </select></div>
+  <div id="num" aria-live="polite"></div><div id="list"></div>
+ </aside>
+ <div class="panel" id="empty" hidden>没有找到对应的题目，请更换关键词或筛选条件。</div>
+ <article class="panel" id="card">
+  <div class="line"><h2><span id="ref"></span><span id="heading"></span></h2><div class="pager"><button id="prev">上一题</button><button id="next">下一题</button></div></div>
+  <p class="muted" id="origin"></p>
+  <div class="reason" id="gate"></div>
+  <div class="tabs" id="tabs"></div>
+  <section class="answer" aria-live="polite">
+   <div class="line"><h3 id="author"></h3><span id="pass" class="tag"></span></div>
+   <div class="caption">入门讲解</div><p id="plain"></p>
+   <div class="caption">工程师讲解</div><p id="tech"></p>
+   <div class="evidenceTitle"><div class="caption" id="basis"></div><div id="caption"></div></div><div id="issue"></div><ul id="evidence"></ul>
+   <div id="raw" hidden><div class="caption">原始引用与题目对应关系</div><ul id="citations"></ul></div>
+  </section>
+  <div id="foot"><a id="source" target="_blank" rel="noopener noreferrer">查看 GitHub 原图 ↗</a><a id="manual" target="_blank" rel="noopener noreferrer"></a><span id="hash"></span></div>
+ </article>
+</div>
+<footer>见微 v2.8.2　·　离线复核，无需密钥。只有打开来源链接才会联网。</footer>
+</main>
+<script type="application/json" id="data">REVIEW_282_DATA</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),db=JSON.parse($('data').textContent);
+const text=(id,v)=>{$(id).textContent=v};
+function el(tag,label='',cl=''){const n=document.createElement(tag);n.textContent=label;n.className=cl;return n}
+function press(n,b){n.setAttribute('aria-pressed',String(!!b))}
+const result=r=>!r.paired?['未齐','']:!r.pass?['未通过','error']:!r.local.pass?['补回','new']:['通过','ok'];
+let g,rows=[],sel;
+const pct=x=>Math.round(x*100/g.summary.total)+'%';
+const count=(x,n=g.summary.total)=>x+' / '+n;
+function part(k){
+  g=db[k];const s=g.summary,a=g.stats;
+  db.forEach((_,i)=>press($('round'+i),k===i));
+  text('kicker','见微 v'+a.release+'　/　'+['最终验收','第二组首测','第一组首测'][k]+'　/　50 张公开图');
+  text('base',pct(s.offline));text('baseCount','离线首次　'+count(s.offline));
+  text('score',s.complete?pct(s.assisted):'未齐');
+  text('count',s.complete?(s.originalPairs<s.paired?'联合含补测':'联合首次')+'　'+count(s.assisted):'双份已收　'+count(s.paired));
+  text('compare','同题 v'+a.prior+' 离线 '+count(g.previous)+'　·　'+(s.complete?'补回 '+s.rescued+' 题，回退 '+s.lost+' 题':'缺 '+(s.total-s.paired)+' 题，暂不计联合成绩'));
+  $('original').hidden=s.originalPairs===s.total;
+  text('original',s.originalPairs?'首次拿到 '+s.originalPairs+' 题双模型回答，联合通过 '+count(s.initial)+'。剩余题目另列补测。':
+    '首轮未收到完整回答。'+(s.complete?'上方联合成绩采用恢复服务后的补测。':'补测中断，模型分母只计各自已收到的回答。'));
+  text('local',(s.complete?'本机通过 ':'沿用本机通过 ')+(s.pairedPass-s.rescued));text('gain','模型补回 '+s.rescued);text('miss','未通过 '+(s.paired-s.pairedPass));
+  $('pending').hidden=s.complete;text('gap','双份未齐 '+(s.total-s.paired));
+  text('detail','本组两款模型共返回 '+a.usage.answers+' 条逐题回答。'+(g.retest!=null?'开发复测 '+count(g.retest)+'，不计入首次成绩。':'本组封存后未按结果调参。')+'按目标型号去重并排除 v2.6.0、v2.7.0 和此前各组已见的型号后，剩 '+a.posthoc.distinctNew+' 题，离线通过 '+a.posthoc.offline+' 题'+(s.complete?'，联合通过 '+a.posthoc.assisted+' 题':'')+'。此项是事后统计。');
+  text('seal','逐项比对 '+a.citations.total+' 条原始引脚引用，'+a.citations.affected+' 题中有 '+a.citations.unmatched+' 条与接线不匹配。封存清单 SHA-256　'+a.protocol);
+  text('ds',count(s.deepseek,s.answered[0]));text('glm',count(s.glm,s.answered[1]));text('both',count(s.bothPass,s.paired));
+  text('note','收到双份答复 '+s.paired+' 题，'+s.agree+' 题达成共识，其中 '+s.verified+' 题两款模型均通过判分。');
+  $('grid').replaceChildren(...g.items.map(r=>{
+    const n=el('button','','dot '+(!r.paired?'missing':r.pass?r.local.pass?'local':'gain':''));n.title=r.rowId+' · '+r.model+' · '+result(r)[0];
+    n.setAttribute('aria-label',n.title);n.onclick=()=>{$('search').value='';$('filter').value='all';sel=r;refresh()};return n;
+  }));
+  $('search').value='';$('filter').value='all';sel=g.items.find(r=>r.pass&&!r.local.pass)||g.items.find(r=>!r.pass)||g.items[0];refresh();
+}
+function refresh(){
+  const filter=$('filter').value,term=$('search').value.trim().toLowerCase();
+  rows=g.items.filter(r=>({all:true,pins:r.votes.some(v=>v.citations.some(c=>!c.match)),missing:!r.paired,gain:r.paired&&r.pass&&!r.local.pass,miss:r.paired&&!r.pass,local:!r.local.pass,both:r.votes.every(v=>v.pass),fresh:r.fresh,retry:r.votes.some(v=>v.retry),warn:r.paired&&r.decision.status!=='agree'})[filter]&&
+    [r.rowId,r.model,r.repo,r.ref,r.role].join(' ').toLowerCase().includes(term));
+  $('empty').hidden=!!rows.length;$('card').hidden=!rows.length;text('num',rows.length+' 张图　·　每图一个目标');
+  $('list').replaceChildren(...rows.map(r=>{
+    const b=el('button'),title=el('span'),badge=result(r);
+    title.append(el('strong',r.model),el('small',r.role));
+    b.append(el('span',r.rowId,'ord'),title,el('span',badge[0],'tag '+badge[1]));b.onclick=()=>choose(r);return b;
+  }));
+  if(rows.length)choose(rows.includes(sel)?sel:rows[0]);
+}
+function choose(r){
+  sel=r;const i=rows.indexOf(r);
+  [...$('list').children].forEach((b,j)=>press(b,i===j));
+  [...$('grid').children].forEach((n,k)=>press(n,r.id===k+1));
+  const b=$('list').children[i],parent=$('list');
+  const delta=b.getBoundingClientRect().top-parent.getBoundingClientRect().top;
+  if(delta<0||delta+b.offsetHeight>parent.clientHeight)parent.scrollTop+=delta-parent.clientHeight/2+b.offsetHeight/2;
+  $('prev').disabled=i===0;$('next').disabled=i===rows.length-1;
+  text('ref',r.rowId+' · '+r.ref);text('heading',r.model);
+  text('origin','预设用途为'+r.role+'　·　'+r.parts+' 个器件　·　'+r.repo);
+
+  let msg=r.decision.message;
+  if(r.decision.status==='agree')msg+=r.changed?'已采用模型补充。':'本机用途说明完整，继续保留。';
+  msg+=!r.paired?'未收齐回答，本题只看离线结果。':!r.pass?'联合未通过。':!r.local.pass?'联合补回此题。':'联合通过。';
+  if(r.votes.some(v=>v.retry))msg+=g.summary.originalPairs?' 含补测回答，首轮'+(r.initial?'通过。':'未通过。'):' 此题含补测回答，首轮没有完整答复。';
+  text('gate',msg);$('gate').className='reason '+(!r.pass?'warn':r.changed?'':'plain');
+  $('source').href=r.url;text('hash','SHA-256　'+r.sha256.slice(0,16)+'…');
+  const doc=r.chip?.doc;$('manual').hidden=!doc;
+  if(doc){$('manual').href=doc.url;text('manual',doc.brand+' · '+doc.name+' ↗')}
+  const panes=[{label:'最终讲解',item:r.final,full:r.changed?'本机核对后的模型补充':'沿用离线讲解'},
+    {label:'离线首测',item:r.local,full:'v'+g.stats.release+' 离线首次讲解'},
+    ...r.votes.map((v,j)=>({label:(j?'GLM':'DeepSeek')+(!v.answer?' · 缺答':v.retry?' · 补测':''),item:v,full:v.model+(v.retry?'　补测':''),model:true})),
+    {label:'上一版',item:r.old,full:'v'+g.stats.prior+' 同题离线对照'}];
+  if(r.newer)panes.push({label:'开发复测',item:r.newer,full:'优化后复测 · 不计入首次成绩'});
+  function show(k){
+    [...$('tabs').children].forEach((b,j)=>press(b,k===j));
+    const {item,full,model}=panes[k],c=model?item.answer:item;
+    text('author',full);text('pass',model&&!c?'未收到':item.pass?'本项通过':'本项未通过');$('pass').className='tag '+(item.pass?'ok':'error');
+    text('plain',c?.beginner||'无可用的完整原文');text('tech',c?.engineer||'无可用的完整原文');
+    text('basis',model?'模型引用与实际接线':'连接依据');text('caption',model?c?.capability||'':'');
+    text('issue',model&&!c?'此批次缺少完整回答，未计入该模型的统计。':item.error||'');
+    $('raw').hidden=!model||!item.citations.length;
+    $('citations').replaceChildren(...(item.citations||[]).map(v=>el('li',
+      (v.match?'对应':'不匹配')+'　'+r.ref+'.'+v.pin+' → '+v.net+'　·　'+v.actual,v.match?'':'wrong')));
+    $('evidence').replaceChildren(...(item.evidence||[]).map(v=>el('li',v)));
+  }
+  $('tabs').replaceChildren(...panes.map(({label},k)=>{const b=el('button',label);b.onclick=()=>show(k);return b}));
+  show(0);
+}
+db.forEach((d,i)=>$('round'+i).onclick=()=>part(i));
+$('search').oninput=refresh;$('filter').onchange=refresh;
+$('prev').onclick=()=>choose(rows[rows.indexOf(sel)-1]);$('next').onclick=()=>choose(rows[rows.indexOf(sel)+1]);
+part(0);
+</script></html>

@@ -1,0 +1,104 @@
+{
+  "commit": "ee8ffaab6bd305d79ea33b23be1f8033d2c2c109",
+  "cases": [
+    {
+      "repo": "Adafruit-BME680-PCB",
+      "org": "adafruit",
+      "commit": "2d1e857d88c157422347d2568fdfcd76155c1997",
+      "schematic": "Adafruit BME680.sch",
+      "sha256": "dc47d2f80d3ebd5e56f33e4531e5725eb1a06266f31f58a9ed1b0bbbe86f1313",
+      "ref": "IC1",
+      "role": "environment"
+    },
+    {
+      "repo": "Adafruit-BMP280-Breakout-PCB",
+      "org": "adafruit",
+      "commit": "1ba329baf692f9e681e0deb891c98ce6579a5c26",
+      "schematic": "Adafruit BMP280 STEMMA QT.sch",
+      "sha256": "b4f4a4beaea8bb8c213b3b7cb3859e43d0cb7a149cb11014a18f0f1bfc1de8e3",
+      "ref": "U1",
+      "role": "environment"
+    },
+    {
+      "repo": "Adafruit-Feather-RP2040-RFM-PCB",
+      "org": "adafruit",
+      "commit": "e7c663f0e25d1f043d91e50bf284a5c97b28cdc5",
+      "schematic": "Adafruit Feather RP2040 RFM.sch",
+      "sha256": "83823f562394b7ad5bb83c735aa68ba41bc2d69a3015624df49af4a2aa11a225",
+      "ref": "U1",
+      "role": "flash"
+    },
+    {
+      "repo": "Adafruit-MCP4728-PCB",
+      "org": "adafruit",
+      "commit": "ab66f6aaf2e95f0027f17c2dde804d79508300f2",
+      "schematic": "Adafruit MCP4728.sch",
+      "sha256": "197a749936362088f6dd363b52ba8f121b22b7c875b2c292c3ffa97e8926bcab",
+      "ref": "IC1",
+      "role": "dac"
+    },
+    {
+      "repo": "Adafruit-RFM-LoRa-Radio-Breakout-PCB",
+      "org": "adafruit",
+      "commit": "3ad6bed6e1b407afa7119ae548b5c2f1b107c6b1",
+      "schematic": "Adafruit RFM+LoRa Breakout.sch",
+      "sha256": "592011501f4b5f4f383d98c4215fda1fe5e63f814c71037611e34209229eb89a",
+      "ref": "U1",
+      "role": "radio"
+    },
+    {
+      "repo": "Adafruit-SHT31-Sensor-Breakout-PCB",
+      "org": "adafruit",
+      "commit": "00cb07abd32b2a1bcfb4534cd69d71cc91630a36",
+      "schematic": "Adafruit SHT31-D STEMMA QT Breakout.sch",
+      "sha256": "caa810f64b7c554c3ee1ce536e952ef68a185bb9442d04bc0c06c626f773f4ae",
+      "ref": "U2",
+      "role": "environment"
+    },
+    {
+      "repo": "Adafruit-TPA2016-PCB",
+      "org": "adafruit",
+      "commit": "cad449b53378a89066d524a24f085207d74faf06",
+      "schematic": "Adafruit TPA2016D2.sch",
+      "sha256": "4074e4440da19e4926db94fda7a135198fbad2d5ed6dc3b987f2bae6b04c39b5",
+      "ref": "IC1",
+      "role": "audio"
+    },
+    {
+      "repo": "Adafruit-USB-LiIon-LiPoly-Charger-PCB",
+      "org": "adafruit",
+      "commit": "e8bcaf9566ca85bc555d8c7c849adb473948dc5f",
+      "schematic": "Adafruit USB LiIon-LiPoly Charger.sch",
+      "sha256": "e1a7d638f65b1b4650dff42abb3714a9b71bd0af723f6cdf3eead47ddf89eca1",
+      "ref": "U1",
+      "role": "charge"
+    },
+    {
+      "repo": "MCP4725_Breakout",
+      "org": "sparkfun",
+      "commit": "669e8aeca5987b5b91f3b7a623907a0f53e6e9fd",
+      "schematic": "Hardware/MCP4725_Breakout.sch",
+      "sha256": "fa0b20cef5f761888d02013e362be58c10c7dab054688d6a5b17507aa15d2369",
+      "ref": "U1",
+      "role": "dac"
+    },
+    {
+      "repo": "SparkFun_BME280_Breakout_Board",
+      "org": "sparkfun",
+      "commit": "91f0c754a30c304afdd3717e64423aaae459d84a",
+      "schematic": "Hardware/SparkFun_BME280_Breakout.sch",
+      "sha256": "7af5da495178987d748538128477fc1e250d6957fccd4c63435be700c9d7dfab",
+      "ref": "U1",
+      "role": "environment"
+    },
+    {
+      "repo": "SparkFun_Qwiic_Power_Switch",
+      "org": "sparkfun",
+      "commit": "53923a22dddca15f32a1b240cad53cb96e67f99f",
+      "schematic": "Hardware/Qwiic Power Switch.sch",
+      "sha256": "f3bb53382f8f1b9711e506011380e8b2cc8a1f929004a711036940283dd0e3e8",
+      "ref": "U2",
+      "role": "io"
+    }
+  ]
+}

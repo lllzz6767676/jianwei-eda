@@ -6,7 +6,7 @@ export function portReading(t:Trace){
   if(c.excluded)return;
   const pad=(n:number)=>p.find(a=>a.endpoint.pin===String(n));
   const contact=(a:Pin)=>!/^(?:MT|MOUNT|SHIELD|TAB)\d*$/i.test(label(a));
-  const g=p.find(a=>contact(a)&&ground(a)),v=p.find(a=>contact(a)&&high(a));
+  const g=p.find(a=>contact(a)&&ground(a)),v=p.find(a=>contact(a)&&(high(a)||/^VCCIO$/i.test(net(a))&&/^V\+$/.test(label(a))));
   const onPin=(x:Pin)=>t.one(x,logic)??t.near(x,(d,p)=>logic(d)&&resetLabel(label(p)))[0];
   const named=(pattern:RegExp)=>p.find(a=>pattern.test(net(a)));
 
@@ -84,9 +84,9 @@ export function portReading(t:Trace){
       const peer=peers[0],level=t.near(data,d=>/MOSFET|BSS138/i.test(id(d)))[0];
       const pwr=net(v);
       return t.make('两线通信与供电接口',[peer,level,...t.near(clock).slice(0,2)],
-        '这个接口用一根线传数据，另一根线给出读写节奏，还接着 '+pwr+' 和地。'+
+        '这个接口用两根线通信，一根传数据，另一根提供时钟，还接着 '+pwr+' 和地。'+
         (level?'外形相同的插座也可能接在不同电压的一侧，不能直接互相替代。':peer?'图上还有接口接在这四根线上，但插头尺寸和使用位置仍要确认。':''),
-        ref+' 引出 '+net(data)+'、'+net(clock)+'、'+pwr+' 和地。'+
+        ref+' 引出 I²C 总线的 '+net(data)+'、'+net(clock)+'，还接到 '+pwr+' 和地。'+
         (level?'数据侧接 '+t.endpoint(level)+'，需区分电平转换的两侧。':peer?'与 '+t.owner(peer).ref+' 共享四个网络，未据此假定线序、线束或供电可替代。':'检查供电方向和上拉来源。'),
         '不装就少了从这里接电或传数据的入口。先确认供电和下一个设备是否经过这里。','核对针序、总线电压、接线方式和调试用途。');
     }
@@ -114,7 +114,7 @@ export function portReading(t:Trace){
         '不焊端子就不能在这里夹线。需要测电流时，先确认是否还有合适的接线位置。','核对外接方向、端子载流能力和采样电阻额定功率。');
     }
   }
-  if(/SWITCH[_ -]TACT|TACTILE/i.test(model)&&g&&new Set(p.map(a=>a.net.id)).size===2){
+  if(/(?:SWITCH|SPST)[_ -]TACT|TACTILE/i.test(model)&&g&&new Set(p.map(a=>a.net.id)).size===2){
     const rst=p.find(x=>signal(x)&&resetLabel(net(x)));
     const chip=rst&&t.near(rst,(_,a)=>resetLabel(label(a)))[0];
     if(chip)return t.make('手动复位按键',[chip],
@@ -126,7 +126,7 @@ export function portReading(t:Trace){
     const input=byName(p,/^(VIN|IN)$/),out=byName(p,/^(VOUT|OUT)$/),en=byName(p,/^(EN|ENABLE)$/);
     if(input&&out&&en&&distinct(input,out,g)&&input.net===en.net&&high(input)&&high(out)&&t.near(out).length)
       return t.make('常使能稳压输出',[...t.near(out).slice(0,2)],
-        '它把输入的电压调到板上另一组零件需要的电压。开关控制脚接在输入电源上，通电时通常就开始工作。',
+        '这个稳压器把输入电压调到板上另一组零件需要的电压。开关控制脚接在输入电源上，通电时通常就开始工作。',
         '稳压器 '+ref+' 从 '+net(input)+' 向 '+net(out)+' 供电，EN 与输入同网。网名只代表标称电压，实际输出还取决于压差和负载。',
         '不装会少掉这路供电。直接用导线代替可能把输入电压送到低压器件上。','核实实装稳压器、输入范围、负载和温升。');
   }
