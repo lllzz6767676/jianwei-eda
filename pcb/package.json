@@ -1,0 +1,17 @@
+{
+  "name": "jianwei-pcb",
+  "version": "0.5.1",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node build.cjs",
+    "test": "npm run build && node --test tests/*.test.cjs",
+    "check:browser": "python tests/browser.py"
+  },
+  "devDependencies": {
+    "@jlceda/pro-api-types": "0.4.33",
+    "esbuild": "0.28.2",
+    "jszip": "3.10.1",
+    "typescript": "5.9.3"
+  }
+}

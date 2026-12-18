@@ -1,3 +1,6 @@
+import {roleLine} from './stage-widget';
+import {firstRoutes} from './board-guide';
+import {openReview,reviewActions} from './review-space';
 import { lessonWidget, openGuide } from './guide-widget';
 import { CircuitIndex } from './circuit';
 import { pathImpact } from './path-impact';
@@ -201,18 +204,25 @@ function locateObject(key:string){
   }
   selection.scrollIntoView({block:'nearest'});
 }
-get('guide-open').addEventListener('click',()=>openGuide(index,mode,undefined,locateObject));
+get('guide-open').addEventListener('click',()=>openGuide(index,mode,undefined,locateObject,reviewPanel.boardAction(index)));
+function requestReview(details=false){
+  const {page,schematic:s}=pages[Number(pagesMenu.value)];
+  openReview(index,{mode,key:picker.value,title:s.name,page:page.name,details,joint:s.joint,locate:locateObject,
+    choices:[...currentChoices().values()].map(c=>c.saved)});
+}
+get('pair-open').addEventListener('click',()=>requestReview());
 function renderCard(card: Card, references: ProjectReference[]) {
   selection.replaceChildren(element('h2', card.title, 'part-title'));
   if (card.detail) selection.append(element('div', card.detail, 'detail'));
   designWarning(selection,card.assembly);
+  selection.append(roleLine(card),reviewActions(requestReview));
   for (const reading of readings) {
     if (mode !== 'both' && mode !== reading.mode) continue;
     const section = element('section', undefined, 'reading');
     section.dataset.mode = reading.mode;
     section.append(element('h3', reading.title), element('p', card[reading.mode])); selection.append(section);
   }
-  if(card.lesson)selection.append(lessonWidget(card.lesson,locateObject));
+  if(card.lesson)selection.append(lessonWidget(card.lesson,locateObject,mode));
   if (card.kind==='component') {
     const key=picker.value;
     const current=art;
@@ -243,8 +253,13 @@ function renderCard(card: Card, references: ProjectReference[]) {
   showDetails(sources, '对照网表接线', card.evidence);
   showDetails(sources, '全部端点（' + card.endpoints.length + '）', card.endpoints);
 }
+let lastFocus = '';
 function select() {
   const key = picker.value;
+  const focus = pagesMenu.value+'|'+key;
+  const pane = selection.closest('aside');
+  if(lastFocus!==focus && pane)pane.scrollTop=0;
+  lastFocus=focus;
   const i = key.indexOf(':'), kind = key.slice(0, i), id = key.slice(i + 1);
   const part = kind === 'component' ? index.components.get(id) : undefined;
   const net = kind === 'net' ? index.nets.get(id) : undefined;
@@ -268,6 +283,14 @@ function openPage() {
   index = new CircuitIndex(schematic.components, schematic.nets); board = makeAnalysisContext(index, 'board');
   boardManuals=boardHandbooks(index);
   segments=boardPages(index,board);
+  const preview=get('board-overview');
+  preview.replaceChildren();
+  for(const route of firstRoutes(index)){
+    const link=element('button',route.label);
+    link.onclick=()=>openGuide(index,mode,route.key,locateObject,reviewPanel.boardAction(index));
+    preview.append(link);
+  }
+  preview.hidden=!preview.childElementCount;
   get('counts').textContent = '本原理图 · ' + index.components.size + ' 个元件 · ' + index.nets.size + ' 条网络';
   const parts = element('optgroup'), nets = element('optgroup');
   parts.label = '元件'; nets.label = '网络';

@@ -1,0 +1,2862 @@
+{
+  "protocol": "34379e0ec6f0c0948acdb1b66803b218204be06251d9ba2af06eff4151f53f7a",
+  "source": "79e703963a4b640a20bb11e8f61acdfab353ca578743cd8617c38b42ddfffcb8",
+  "summary": {
+    "total": 50,
+    "first": 44,
+    "parts": 1440,
+    "grounded": 50,
+    "extraCount": 39,
+    "extraPass": 12,
+    "stageBoards": 13,
+    "stageCards": 35,
+    "pending": 224,
+    "consistent": 300,
+    "permutations": 300,
+    "active": 0
+  },
+  "rows": [
+    {
+      "id": 1,
+      "repo": "Adafruit-QT-Py-ESP32-C3-PCB",
+      "sha256": "af6d9edfde7492297091703b7d3273f6009b588ddf6af33ef4b78945db86df3d",
+      "ref": "U2",
+      "expected": "主控",
+      "parts": 41,
+      "now": {
+        "pass": true,
+        "role": true,
+        "grounded": 4,
+        "pending": 5,
+        "feature": "U2 的程序执行和接口控制",
+        "candidates": [],
+        "active": 0,
+        "witness": "4aa4e892bfa85c7746b8873370e9ac8f3955b54994394b054dcc9e39380aa13a",
+        "beginner": "按图纸型号族，这个器件用于主控微控制器。板上的程序就在这颗微控制器里运行。少了它，即使接上电，板子也做不了程序安排的事，所以必须装。焊之前，看清芯片上哪个角是第 1 脚，对准电路板上的标记。",
+        "engineer": "标称用途为主控微控制器。这颗微控制器运行固件，控制板上的输入输出。图上可确认 3.3V（供电）、 BOOT（启动配置）。应用逻辑需查阅固件。",
+        "evidence": [
+          "U2 · 31/VDDA ↔ C10 · 1 ↔ C14 · 1（3.3V）",
+          "U2 · 15/BOOT/GPIO9 ↔ Q1 · A/P ↔ Q1 · A'/P1（BOOT）",
+          "U2.4 (GPIO0/XTAL_32K+) → A3 → JP1.4",
+          "U2.5 (GPIO1/XTAL_32K-) → A2 → JP1.3",
+          "U2.6 (GPIO2) → NEOPIX → LED1.1",
+          "U2.8 (GPIO3) → A1 → JP1.2",
+          "图纸型号族 · 主控微控制器。按实装型号核对引脚表、工作模式和供电条件。"
+        ]
+      },
+      "extra": {
+        "category": "reset",
+        "ref": "C3",
+        "nets": [
+          "!RESET",
+          "GND"
+        ],
+        "pass": false,
+        "role": false,
+        "effect": false,
+        "evidence": false,
+        "loss": "少装它，这根线仍然接通，但对快速电压变化的反应会改变。 少装它，这根线仍然接通，但对快速电压变化的反应会改变",
+        "pending": false,
+        "beginner": "这颗电容让 !RESET 上的电压变化得慢一些。少装它，这根线仍然接通，但对快速电压变化的反应会改变。",
+        "engineer": "C3 · 1 接 !RESET，C3 · 2 接 GND。结合这根线的驱动阻抗和实际波形确认所需电容量。",
+        "pins": [
+          "C3 · 1 ↔ Q2 · A/P ↔ Q2 · A'/P1（!RESET）",
+          "C3 · 2 ↔ C1 · 2 ↔ C10 · 2（GND）"
+        ]
+      },
+      "stages": [],
+      "consistent": 6
+    },
+    {
+      "id": 2,
+      "repo": "MPU-9150_Breakout",
+      "sha256": "21fd4f99d14786e87fffb03a397ff1eef45da25157a3af1222916bacdda0d034",
+      "ref": "U1",
+      "expected": "惯性测量",
+      "parts": 11,
+      "now": {
+        "pass": true,
+        "role": true,
+        "grounded": 4,
+        "pending": 0,
+        "feature": "U1 的装配用途",
+        "candidates": [
+          "R1",
+          "R2"
+        ],
+        "active": 0,
+        "witness": "3cd63f4828990a8073b8680d4ea7bb811c8757e663d534829b586c8e48e40692",
+        "beginner": "按KiCad 符号库，这个器件用于加速度与运动检测。典型作用是测量运动引起的加速度变化。留空会断开它与周边器件的连接。",
+        "engineer": "U1 的标称用途为加速度与运动检测。U1.1 (CLKIN) → CLKIN → JP1.4，U1.12 (INT) → INT → JP1.1。图上能确认接线，不能确认当前工作状态。按实装型号核对引脚表、工作模式和供电条件。",
+        "evidence": [
+          "U1 · 1/CLKIN ↔ JP1 · 4 ↔ SJ2** · 2（CLKIN）",
+          "U1 · 3/VDD@3 ↔ C1 · 1 ↔ C3 · 1（VCC）",
+          "U1 · 8/VLOGIC ↔ C1 · 1 ↔ C3 · 1（VCC）",
+          "U1 · 13/VDD@13 ↔ C1 · 1 ↔ C3 · 1（VCC）",
+          "U1 · 6/E_SDA ↔ JP1 · 7（ESD）",
+          "U1 · 7/E_SCL ↔ JP1 · 6（ESC）",
+          "U1 · 9/AD0 ↔ JP1 · 3 ↔ SJ1 · 2（AD0）",
+          "U1 · 10/REGOUT ↔ C4 · 1（N$2）",
+          "U1.1 (CLKIN) → CLKIN → JP1.4",
+          "U1.12 (INT) → INT → JP1.1",
+          "U1.22 (CLKOUT) → CLKOUT → JP1.5",
+          "U1.23 (SCL) → SCL → JP1.8",
+          "KiCad 符号库 · 加速度与运动检测。按实装型号核对引脚表、工作模式和供电条件。"
+        ]
+      },
+      "extra": {
+        "category": "pull",
+        "ref": "R1",
+        "nets": [
+          "SDA",
+          "VCC"
+        ],
+        "pass": true,
+        "role": true,
+        "effect": true,
+        "evidence": true,
+        "loss": "SDA 失去这条上拉路径。还要查其他板卡和内部上拉，不能断言线路一定悬空。 留空这颗电阻会去掉本板给这根线提供的上拉，其他线仍要单独检查。 若不装 R1，SDA 失去这条上拉路径",
+        "pending": false,
+        "beginner": "R1 接在 VCC 和 SDA 之间。I²C 设备只主动拉低，大家松手时，R1 帮数据线回到高电平。阻值过大升得慢，过小又让拉低的一方承受更大电流。",
+        "engineer": "SDA 数据上拉电阻。R1 10000 Ω 从 VCC 上拉 SDA，接 U1.24 (SDA)。按开漏总线估算，tᵣ ≈ 0.8473 × R等效 × C总线。 等效上拉 10000 Ω。若不装 R1，SDA 失去这条上拉路径。还要查其他板卡和内部上拉，不能断言线路一定悬空。",
+        "pins": [
+          "SDA ↔ R1.1 ↔ U1.24 (SDA)",
+          "VCC ↔ R1.2",
+          "R1 10000 Ω 从 VCC 上拉 SDA，接 U1.24 (SDA)。按开漏总线估算，tᵣ ≈ 0.8473 × R等效 × C总线。",
+          "等效上拉 10000 Ω",
+          "R1 · 1 ↔ U1 · 24/SDA ↔ JP1 · 9（SDA）",
+          "R1 · 2 ↔ C1 · 1 ↔ C3 · 1（VCC）"
+        ]
+      },
+      "stages": [
+        {
+          "ref": "R1",
+          "role": "SDA 数据上拉电阻",
+          "family": "pull"
+        },
+        {
+          "ref": "R2",
+          "role": "SCL 时钟上拉电阻",
+          "family": "pull"
+        }
+      ],
+      "consistent": 6
+    },
+    {
+      "id": 3,
+      "repo": "Adafruit-CP2102N-Friend-PCB",
+      "sha256": "c57f64b5d9d5f6a9953fad49b6bc1f1538a705bb4159e4bbe8a11b83b1763bed",
+      "ref": "IC1",
+      "expected": "USB转串口",
+      "parts": 18,
+      "now": {
+        "pass": true,
+        "role": true,
+        "grounded": 8,
+        "pending": 0,
+        "feature": "USB 转串口",
+        "candidates": [],
+        "active": 0,
+        "witness": "35af382d873cb0e89780eb37f9855ae5b0bbe0e7cdad68b0f2015da5cb5e3dd6",
+        "beginner": "按图纸型号族，这个器件用于USB 转串口桥接。它让电脑通过 USB 和板上的芯片收发数据。少装会失去这条 USB 串口通道。若下载程序或看日志靠它，就要保留。",
+        "engineer": "标称用途为USB 转串口桥接。IC1.3 (D+) 接 D+，IC1.4 (D-) 接 D-，IC1.21 (TXD) 接 TXD，IC1.20 (RXD) 接 RXD。IC1 的 TX 发送到 TXD，RX 从 RXD 接收。少装会失去这条 USB 串口通道。若下载程序或看日志靠它，就要保留。",
+        "evidence": [
+          "IC1.3 (D+) → D+ ↔ X2.A6 (D+)、X2.B6 (D+)",
+          "IC1.4 (D-) → D- ↔ X2.A7 (D-)、X2.B7 (D-)",
+          "IC1.21 (TXD) → TXD ↔ JP1.4 (4)、JP2.4 (4)",
+          "IC1.20 (RXD) → RXD ↔ JP1.5 (5)、JP2.3 (3)",
+          "IC1.6 (VDD) → 3.3V ↔ C1.1 (1)、C3.1 (1)、JP4.2 (2)",
+          "IC1.2 (GND) → GND ↔ C1.2 (2)、C2.2 (2)、C3.2 (2)",
+          "IC1.3 (D+) → D+ → X2.A6",
+          "IC1.4 (D-) → D- → X2.A7",
+          "IC1.11 (GPIO3) → GPIO3 → JP4.5",
+          "IC1.12 (GPIO2) → GPIO2 → JP4.6",
+          "图纸型号族 · USB 转串口桥接。按实装型号核对引脚表、工作模式和供电条件。"
+        ]
+      },
+      "extra": {
+        "category": "bypass",
+        "ref": "C1",
+        "nets": [
+          "3.3V",
+          "GND"
+        ],
+        "pass": false,
+        "role": true,
+        "effect": false,
+        "evidence": false,
+        "loss": "留空后芯片仍与电源相连，但这里少了一颗能缓解电压波动的电容。 想少装，先在试板上确认那些位置的电压也能保持稳定",
+        "pending": false,
+        "beginner": "芯片突然需要更多电流时，这颗电容会放电，让 3.3V 这条电源线的电压不容易一下子掉下去。第一次装板建议保留。几颗电容即使接在同一条线上，也可能各自给附近的芯片脚补电。想少装，先在试板上确认那些位置的电压也能保持稳定。",
+        "engineer": "该电容跨接 3.3V 和 GND，为本电源网提供旁路，有助于降低电压扰动。同网供电端包括 IC1 · 6/VDD。",
+        "pins": [
+          "C1 · 2 ↔ C2 · 2 ↔ C3 · 2（GND）",
+          "C1 · 1 ↔ IC1 · 6/VDD ↔ C3 · 1（3.3V）"
+        ]
+      },
+      "stages": [],
+      "consistent": 6
+    },
+    {
+      "id": 4,
+      "repo": "Adafruit-24LC32-PCB",
+      "sha256": "aa270ce7c06e9349dced5e0cfcf75c237c41aad73d9c740ea11deaf0e8544620",
+      "ref": "U1",
+      "expected": "非易失存储",
+      "parts": 17,
+      "now": {
+        "pass": true,
+        "role": true,
+        "grounded": 8,
+        "pending": 0,
+        "feature": "非易失数据存储与通信接口",
+        "candidates": [
+          "D1"
+        ],
+        "active": 0,
+        "witness": "7a426904bc812065d26fbca3a7d78d1c446b8ec3e5b7d742641499c1abea9416",
+        "beginner": "按图纸型号族，这个器件用于非易失存储器。按元件库说明，这颗芯片用于非易失数据存储。图上引出了数据和时钟两根线，可供外部设备与它通信。不装将失去这颗芯片提供的功能。",
+        "engineer": "标称用途为非易失存储器。元件库标注的用途为非易失数据存储。U1.8 (VCC) 接 3.3V，U1.4 (GND) 接 GND。U1.5 (SDA) 接 SDA_3V，U1.6 (SCL) 接 SCL_3V。仅凭这些接线无法确认通信模式和固件配置。不装将失去这颗芯片提供的功能。 接线为 A0 ↔ U1.1 (A0)，A1 ↔ U1.2 (A1)，A2 ↔ U1.3 (A2)，GND ↔ U1.4 (GND)。",
+        "evidence": [
+          "A0 ↔ U1.1 (A0)",
+          "A1 ↔ U1.2 (A1)",
+          "A2 ↔ U1.3 (A2)",
+          "GND ↔ U1.4 (GND)",
+          "SDA_3V ↔ U1.5 (SDA) ↔ U3.5 (SDA)",
+          "SCL_3V ↔ U1.6 (SCL) ↔ U3.6 (SCL)",
+          "WP ↔ U1.7 (WP)",
+          "3.3V ↔ U1.8 (VCC)",
+          "U1.5 (SDA) → SDA_3V → Q2.4",
+          "U1.6 (SCL) → SCL_3V → Q2.1",
+          "U1.1 (A0) → A0 → JP3.3",
+          "U1.2 (A1) → A1 → JP3.2",
+          "图纸型号族 · 非易失存储器。按实装型号核对引脚表、工作模式和供电条件。"
+        ]
+      },
+      "extra": {
+        "category": "bypass",
+        "ref": "C1",
+        "nets": [
+          "3.3V",
+          "GND"
+        ],
+        "pass": false,
+        "role": true,
+        "effect": false,
+        "evidence": false,
+        "loss": "留空后芯片仍与电源相连，但这里少了一颗能缓解电压波动的电容。",
+        "pending": false,
+        "beginner": "这颗电容靠充放电减小 U2 的输出电压波动。第一次装板先按图装。想少用几颗电容，先按芯片手册核对留下的电容有多大、焊在哪里，再实测电压，确认给主控的电也稳。",
+        "engineer": "该电容跨接 3.3V 和 GND，为 U2 的输出端提供电源旁路。稳压器所需的有效电容及布局以器件规格为准。",
+        "pins": [
+          "C1 · 2 ↔ C2 · 2 ↔ C3 · 2（GND）",
+          "C1 · 1 ↔ U2 · 5/OUT ↔ U1 · 8/VCC（3.3V）"
+        ]
+      },
+      "stages": [],
+      "consistent": 6
+    },
+    {
+      "id": 5,
+      "repo": "Adafruit-LSM6DSOX-LIS3MDL-PCB",
+      "sha256": "c0569340b68ecff5f40151d2302b528006a035e777e5db19824cb1021dce8b58",
+      "ref": "IC1",
+      "expected": "磁场测量",
+      "parts": 18,
+      "now": {
+        "pass": true,
+        "role": true,
+        "grounded": 6,
+        "pending": 0,
+        "feature": "加速度检测传感器",
+        "candidates": [
+          "D1"
+        ],
+        "active": 0,
+        "witness": "d0033a1827abe7dacc293abc462f57db62eb069b38e6db1e002a2b6d119592cd",
+        "beginner": "按KiCad 符号库，这个器件用于磁场检测。这颗传感器用于测量运动时的加速度，测量数据可通过接口读取。留空会失去这一路测量。",
+        "engineer": "标称用途为磁场检测。加速度检测传感器。IC1.11 (SDA) 接 SDA_3V，IC1.1 (SCL) 接 SCL_3V，IC1.5 (VDD) 接 3.3V，IC1.2 (GND) 接 GND，IC1.6 (VDDIO) 接 3.3V。采样配置和复用模式需要结合程序确认。留空会失去这一路测量。",
+        "evidence": [
+          "SDA_3V ↔ IC1.11 (SDA) ↔ Q2.4 (S) ↔ R3.5 (2)",
+          "SCL_3V ↔ IC1.1 (SCL) ↔ Q2.1 (S) ↔ R3.7 (2)",
+          "3.3V ↔ IC1.5 (VDD) ↔ IC1.6 (VDDIO) ↔ C1.1 ↔ C3.1",
+          "GND ↔ IC1.2 (GND) ↔ C1.2 ↔ C2.2",
+          "IC1.1 (SCL) → SCL_3V → Q2.1",
+          "IC1.7 (INT) → INTM → JP1.4",
+          "IC1.9 (SDO) → ADM → JP1.2",
+          "IC1.11 (SDA) → SDA_3V → Q2.4",
+          "KiCad 符号库 · 磁场检测。按实装型号核对引脚表、工作模式和供电条件。"
+        ]
+      },
+      "extra": {
+        "category": "bypass",
+        "ref": "C1",
+        "nets": [
+          "3.3V",
+          "GND"
+        ],
+        "pass": false,
+        "role": true,
+        "effect": false,
+        "evidence": false,
+        "loss": "留空后芯片仍与电源相连，但这里少了一颗能缓解电压波动的电容。",
+        "pending": false,
+        "beginner": "这颗电容靠充放电减小 U2 的输出电压波动。第一次装板先按图装。想少用几颗电容，先按芯片手册核对留下的电容有多大、焊在哪里，再实测电压，确认给主控的电也稳。",
+        "engineer": "该电容跨接 3.3V 和 GND，为 U2 的输出端提供电源旁路。稳压器所需的有效电容及布局以器件规格为准。",
+        "pins": [
+          "C1 · 2 ↔ C2 · 2 ↔ C3 · 2（GND）",
+          "C1 · 1 ↔ U2 · 5/OUT ↔ IC1 · 5/VDD（3.3V）"
+        ]
+      },
+      "stages": [],
+      "consistent": 6
+    },
+    {
+      "id": 6,
+      "repo": "Adafruit-Animated-Eyes-Bonnet-PCB",
+      "sha256": "4edd01c56ef1099809b17c521175c9a22ac32e9abb097a2e3ca7aedfc1367e52",
+      "ref": "U1",
+      "expected": "模数转换",
+      "parts": 15,
+      "now": {
+        "pass": true,
+        "role": true,
+        "grounded": 8,
+        "pending": 6,
+        "feature": "模数转换与采样",
+        "candidates": [],
+        "active": 0,
+        "witness": "51e62d92a7581103e3646f10533ed780d96457b1bb5f90e2bd01df6d81079127",
+        "beginner": "这颗模数转换器把外部的模拟电压变成数字，供程序读取。留空后少了这一路电压采样。",
+        "engineer": "模数转换与采样。U1.9 (SDA) 接 SDA，U1.10 (SCL) 接 SCL，U1.4 (AIN0) 接 AIN0，U1.8 (VDD) 接 3.3V，U1.3 (GND) 接 GND。采样范围、差分配置和采样率由寄存器与输入接线决定。留空后少了这一路电压采样。",
+        "evidence": [
+          "SDA ↔ U1.9 (SDA) ↔ CONN1.2 ↔ RPI1.3 (SDA)",
+          "SCL ↔ U1.10 (SCL) ↔ CONN1.1 ↔ RPI1.5 (SCL)",
+          "AIN0 ↔ U1.4 (AIN0) ↔ JP9.1",
+          "3.3V ↔ U1.8 (VDD) ↔ C1.2 ↔ JP6.1",
+          "GND ↔ U1.3 (GND) ↔ C1.1 ↔ JP1.11",
+          "U1.4 (AIN0) → AIN0 → JP9.1",
+          "U1.5 (AIN1) → AIN1 → JP9.2",
+          "U1.6 (AIN2) → AIN2 → JP9.3",
+          "U1.7 (AIN3) → AIN3 → JP9.4",
+          "图纸型号族 · 模数转换。核对输入量程、参考电压和通道选择。"
+        ]
+      },
+      "extra": null,
+      "stages": [],
+      "consistent": 6
+    },
+    {
+      "id": 7,
+      "repo": "Adafruit-Mini-Sparkle-Motion-PCB",
+      "sha256": "a2a88ba81f76f8a1daf122fa411153b3b1091f4d591b7d197f1bcfd45c4157e4",
+      "ref": "IC1",
+      "expected": "USB转串口",
+      "parts": 38,
+      "now": {
+        "pass": true,
+        "role": true,
+        "grounded": 4,
+        "pending": 6,
+        "feature": "IC1 的装配用途",
+        "candidates": [
+          "R9、D4"
+        ],
+        "active": 0,
+        "witness": "af5e1c8f5d1f190fea2719e232a6460f8b7ff217efa1ada3de515bc02c1e8762",
+        "beginner": "按KiCad 符号库，这个器件用于USB 转串口桥接。典型作用是让电脑通过 USB 和板上的串口交换数据。留空会断开它与周边器件的连接。",
+        "engineer": "IC1 的标称用途为USB 转串口桥接。IC1.4 (TXD) → RXD0 → X4.35，IC1.5 (RXD) → TXD0 → X4.36。图上能确认接线，不能确认当前工作状态。按实装型号核对引脚表、工作模式和供电条件。",
+        "evidence": [
+          "IC1 · 1/VIO ↔ C1 · 1 ↔ C10 · 1（3.3V）",
+          "IC1 · 3/VDD5 ↔ C1 · 1 ↔ C10 · 1（3.3V）",
+          "IC1 · 6/V3 ↔ C1 · 1 ↔ C10 · 1（3.3V）",
+          "IC1 · 2/GND ↔ C1 · 2 ↔ C10 · 2（GND）",
+          "IC1 · THERMAL/GND ↔ C1 · 2 ↔ C10 · 2（GND）",
+          "IC1 · 4/TXD ↔ X4 · 35/RXD0（RXD0）",
+          "IC1 · 5/RXD ↔ X4 · 36/TXD0（TXD0）",
+          "IC1 · 7/D+ ↔ X5 · A6/D+ ↔ X5 · B6/D+（D+）",
+          "IC1.4 (TXD) → RXD0 → X4.35",
+          "IC1.5 (RXD) → TXD0 → X4.36",
+          "IC1.7 (D+) → D+ → X5.A6",
+          "IC1.8 (D-) → D- → X5.A7",
+          "KiCad 符号库 · USB 转串口桥接。按实装型号核对引脚表、工作模式和供电条件。"
+        ]
+      },
+      "extra": {
+        "category": "reset",
+        "ref": "C4",
+        "nets": [
+          "!RESET",
+          "GND"
+        ],
+        "pass": false,
+        "role": false,
+        "effect": false,
+        "evidence": false,
+        "loss": "少装它，这根线仍然接通，但对快速电压变化的反应会改变。 少装它，这根线仍然接通，但对快速电压变化的反应会改变",
+        "pending": false,
+        "beginner": "这颗电容让 !RESET 上的电压变化得慢一些。少装它，这根线仍然接通，但对快速电压变化的反应会改变。",
+        "engineer": "C4 · 1 接 !RESET，C4 · 2 接 GND。结合这根线的驱动阻抗和实际波形确认所需电容量。",
+        "pins": [
+          "C4 · 1 ↔ Q5 · 3/D ↔ R6 · 1（!RESET）",
+          "C4 · 2 ↔ C1 · 2 ↔ C10 · 2（GND）"
+        ]
+      },
+      "stages": [],
+      "consistent": 6
+    },
+    {
+      "id": 8,
+      "repo": "Adafruit-Digital-Audio-Bit-PCB",
+      "sha256": "e4d5d6e50315a38911425f8e7918ec9a1b16f4a8dc77260b706f8c5da1f5a149",
+      "ref": "U1",
+      "expected": "音频功放",
+      "parts": 24,
+      "now": {
+        "pass": true,
+        "role": true,
+        "grounded": 4,
+        "pending": 11,
+        "feature": "U1 的装配用途",
+        "candidates": [],
+        "active": 0,
+        "witness": "48204eb4ec9325221b554812f1f20fb8bee1b1f01acf327063f8dad537b7276c",
+        "beginner": "按原厂产品资料，这个器件用于音频功放。典型作用是把声音信号放大，用于推动扬声器。留空会断开它与周边器件的连接。",
+        "engineer": "U1 的标称用途为音频功放。U1.9 (OUTP) → OUTP → R7.1，U1.10 (OUTN) → OUTN → R8.1。图上能确认接线，不能确认当前工作状态。核对输入格式、输出接法和负载阻抗。",
+        "evidence": [
+          "U1 · 1/DIN ↔ MB1 · P2 ↔ R6 · 1（DIN）",
+          "U1 · 2/GAIN ↔ SW2 · 3/P（GAIN）",
+          "U1 · 3/GND ↔ C1 · 2 ↔ C2 · 2（GND）",
+          "U1 · 11/GND ↔ C1 · 2 ↔ C2 · 2（GND）",
+          "U1 · 15/GND ↔ C1 · 2 ↔ C2 · 2（GND）",
+          "U1 · THERMAL/GND ↔ C1 · 2 ↔ C2 · 2（GND）",
+          "U1 · 4/!SD_MODE ↔ R1 · 2 ↔ SW1 · B/P（SD_MODE）",
+          "U1 · 7/VDD ↔ C1 · 1 ↔ C2 · 1（3.3V）",
+          "U1.9 (OUTP) → OUTP → R7.1",
+          "U1.10 (OUTN) → OUTN → R8.1",
+          "U1.1 (DIN) → DIN → MB1.P2",
+          "U1.2 (GAIN) → GAIN → SW2.3",
+          "原厂产品资料 · 音频功放。核对输入格式、输出接法和负载阻抗。"
+        ]
+      },
+      "extra": {
+        "category": "bypass",
+        "ref": "C1",
+        "nets": [
+          "3.3V",
+          "GND"
+        ],
+        "pass": false,
+        "role": true,
+        "effect": false,
+        "evidence": false,
+        "loss": "留空后芯片仍与电源相连，但这里少了一颗能缓解电压波动的电容。 想少装，先在试板上确认那些位置的电压也能保持稳定",
+        "pending": false,
+        "beginner": "芯片突然需要更多电流时，这颗电容会放电，让 3.3V 这条电源线的电压不容易一下子掉下去。第一次装板建议保留。几颗电容即使接在同一条线上，也可能各自给附近的芯片脚补电。想少装，先在试板上确认那些位置的电压也能保持稳定。",
+        "engineer": "该电容跨接 3.3V 和 GND，为本电源网提供旁路，有助于降低电压扰动。同网供电端包括 U1 · 7/VDD。",
+        "pins": [
+          "C1 · 2 ↔ C2 · 2 ↔ C3 · 2（GND）",
+          "C1 · 1 ↔ U1 · 7/VDD ↔ C2 · 1（3.3V）"
+        ]
+      },
+      "stages": [],
+      "consistent": 6
+    },
+    {
+      "id": 9,
+      "repo": "Adafruit_Crickit_PCBs",
+      "sha256": "4addb870bb23c4ea0486e91354eeedb49d05765457aad2836c7c87f957ef2ef2",
+      "ref": "U$4",
+      "expected": "主控",
+      "parts": 81,
+      "now": {
+        "pass": true,
+        "role": true,
+        "grounded": 7,
+        "pending": 19,
+        "feature": "运行程序的主控芯片",
+        "candidates": [
+          "R2、POWEROK"
+        ],
+        "active": 0,
+        "witness": "8ec1830599f49389ada0e3d7e66470df0e495f9529f7397d5658d14928cfd23a",
+        "beginner": "按图纸型号族，这个器件用于主控微控制器。这颗微控制器执行程序，通过多根引脚读取或控制板上电路。少装后这颗芯片负责的控制逻辑无法运行。",
+        "engineer": "标称用途为主控微控制器。运行程序的主控芯片。U$4.6 (VDDA) 接 VDD，U$4.5 (GNDA) 接 GND，U$4.40 (/RESET) 接 SEESAW_RESET，U$4.1 (PA00/EINT0/SERCOM1.0) 接 SDA，U$4.2 (PA01/EINT1/SERCOM1.1) 接 SCL，U$4.3 (PA02/EINT2/AIN0/Y0/VOUT) 接 ANALOG1。仅按已连接的复位与接口脚判断，不能确认程序、启动方式或引脚复用。少装后这颗芯片负责的控制逻辑无法运行。",
+        "evidence": [
+          "VDD ↔ U$4.6 (VDDA) ↔ C11.1 ↔ C12.1",
+          "GND ↔ U$4.5 (GNDA) ↔ C1.2 ↔ C10.-",
+          "SEESAW_RESET ↔ U$4.40 (/RESET) ↔ C20.1 ↔ R17.1",
+          "SDA ↔ U$4.1 (PA00/EINT0/SERCOM1.0) ↔ JP4.12 ↔ MS2.17 (GPIOSDA)",
+          "SCL ↔ U$4.2 (PA01/EINT1/SERCOM1.1) ↔ JP4.11 ↔ MS2.18 (GPIOSCL)",
+          "ANALOG1 ↔ U$4.3 (PA02/EINT2/AIN0/Y0/VOUT) ↔ GPIO.1",
+          "U$4.1 (PA00/EINT0/SERCOM1.0) → SDA → JP4.12",
+          "U$4.2 (PA01/EINT1/SERCOM1.1) → SCL → JP4.11",
+          "U$4.3 (PA02/EINT2/AIN0/Y0/VOUT) → ANALOG1 → GPIO.1",
+          "U$4.4 (PA03/EINT3/VREFA/AIN1) → ANALOG2 → GPIO.4",
+          "图纸型号族 · 主控微控制器。按实装型号核对引脚表、工作模式和供电条件。"
+        ]
+      },
+      "extra": {
+        "category": "pull",
+        "ref": "R5",
+        "nets": [
+          "SDA",
+          "3.3V"
+        ],
+        "pass": false,
+        "role": false,
+        "effect": false,
+        "evidence": false,
+        "loss": "少焊 R5，经过这颗电阻的路就断了。 留空会断开这条路",
+        "pending": true,
+        "beginner": "R5 把 SDA 这条线连到电源线 3.3V。少焊 R5，经过这颗电阻的路就断了。先核对 SDA 和 3.3V 之间是否还需要经过这颗电阻的电流。",
+        "engineer": "R5（2.2K） 串接 SDA 与 3.3V。留空会断开这条路。以两个引脚的实际压差 ΔV 和非零阻值 R 复核电流，I = ΔV / R。",
+        "pins": [
+          "R5 · 1 ↔ JP4 · 12 ↔ MS2 · 17/GPIOSDA（SDA）",
+          "R5 · 2 ↔ C16 · 1 ↔ C17 · 1（3.3V）"
+        ]
+      },
+      "stages": [],
+      "consistent": 6
+    },
+    {
+      "id": 10,
+      "repo": "Adafruit-VEML7700-PCB",
+      "sha256": "4028c7a6c7297eabceed690e8255fbd492f20a7443143668928aa9022324d9ea",
+      "ref": "IC1",
+      "expected": "环境光",
+      "parts": 13,
+      "now": {
+        "pass": true,
+        "role": true,
+        "grounded": 4,
+        "pending": 0,
+        "feature": "环境光检测传感器",
+        "candidates": [],
+        "active": 0,
+        "witness": "b9ed2dd8dec3b5ec688a8b0f26cc5f5427bd08c986e7251495993e4ea33418d4",
+        "beginner": "按图纸型号族，这个器件用于光照检测。这颗传感器用于测量周围的光照，测量数据可通过接口读取。留空会失去这一路测量。",
+        "engineer": "标称用途为光照检测。环境光检测传感器。IC1.4 (SDA) 接 SDA_3V，IC1.1 (SCL) 接 SCL_3V，IC1.2 (VDD) 接 3.3V，IC1.3 (GND) 接 GND。采样配置和复用模式需要结合程序确认。留空会失去这一路测量。",
+        "evidence": [
+          "SDA_3V ↔ IC1.4 (SDA) ↔ Q2.4 (S) ↔ R3.5 (2)",
+          "SCL_3V ↔ IC1.1 (SCL) ↔ Q2.1 (S) ↔ R3.7 (2)",
+          "3.3V ↔ IC1.2 (VDD) ↔ C1.1 ↔ C3.1",
+          "GND ↔ IC1.3 (GND) ↔ C1.2 ↔ C2.2",
+          "IC1.1 (SCL) → SCL_3V → Q2.1",
+          "IC1.4 (SDA) → SDA_3V → Q2.4",
+          "IC1.2 (VDD) → 3.3V → C1.1",
+          "IC1.3 (GND) → GND → C1.2",
+          "图纸型号族 · 光照检测。按实装型号核对引脚表、工作模式和供电条件。"
+        ]
+      },
+      "extra": {
+        "category": "bypass",
+        "ref": "C1",
+        "nets": [
+          "3.3V",
+          "GND"
+        ],
+        "pass": false,
+        "role": true,
+        "effect": false,
+        "evidence": false,
+        "loss": "留空后芯片仍与电源相连，但这里少了一颗能缓解电压波动的电容。",
+        "pending": false,
+        "beginner": "这颗电容靠充放电减小 U2 的输出电压波动。第一次装板先按图装。想少用几颗电容，先按芯片手册核对留下的电容有多大、焊在哪里，再实测电压，确认给主控的电也稳。",
+        "engineer": "该电容跨接 3.3V 和 GND，为 U2 的输出端提供电源旁路。稳压器所需的有效电容及布局以器件规格为准。",
+        "pins": [
+          "C1 · 2 ↔ C2 · 2 ↔ C3 · 2（GND）",
+          "C1 · 1 ↔ U2 · 5/OUT ↔ IC1 · 2/VDD（3.3V）"
+        ]
+      },
+      "stages": [],
+      "consistent": 6
+    },
+    {
+      "id": 11,
+      "repo": "Adafruit-Flora-TSL2561-Lux-Sensor-PCB",
+      "sha256": "2c37f4ed1d4b61f00dbd8eb83c654355b8ce1010191697fb7353edb8d854388b",
+      "ref": "U2",
+      "expected": "环境光",
+      "parts": 11,
+      "now": {
+        "pass": true,
+        "role": true,
+        "grounded": 4,
+        "pending": 0,
+        "feature": "U2 的装配用途",
+        "candidates": [
+          "R2",
+          "R3"
+        ],
+        "active": 0,
+        "witness": "78a0d24600be906a97697b67f25a692c0f4ca8c4d6cc093d55033e80e65e6eaf",
+        "beginner": "按图纸型号族，这个器件用于光照检测。典型作用是测量落到感光面上的光强。留空会断开它与周边器件的连接。",
+        "engineer": "U2 的标称用途为光照检测。U2.CLK (SCL) → SCL → R3.1，U2.DATA (SDA) → SDA → R2.1。图上能确认接线，不能确认当前工作状态。按实装型号核对引脚表、工作模式和供电条件。",
+        "evidence": [
+          "U2 · ADR/ADDRSEL ↔ SJ1 · 2（ADDR）",
+          "U2 · CLK/SCL ↔ R3 · 1 ↔ SCL1 · TAP/SEW（SCL）",
+          "U2 · DATA/SDA ↔ R2 · 1 ↔ SDA1 · TAP/SEW（SDA）",
+          "U2 · VDD/3.3V ↔ C1 · 1 ↔ R2 · 2（3.3V）",
+          "U2 · VSS/GND ↔ C1 · 2 ↔ GND · TAP/SEW（GND）",
+          "U2.CLK (SCL) → SCL → R3.1",
+          "U2.DATA (SDA) → SDA → R2.1",
+          "U2.ADR (ADDRSEL) → ADDR → SJ1.2",
+          "U2.VDD (3.3V) → 3.3V → C1.1",
+          "图纸型号族 · 光照检测。按实装型号核对引脚表、工作模式和供电条件。"
+        ]
+      },
+      "extra": {
+        "category": "pull",
+        "ref": "R2",
+        "nets": [
+          "SDA",
+          "3.3V"
+        ],
+        "pass": true,
+        "role": true,
+        "effect": true,
+        "evidence": true,
+        "loss": "SDA 失去这条上拉路径。还要查其他板卡和内部上拉，不能断言线路一定悬空。 留空这颗电阻会去掉本板给这根线提供的上拉，其他线仍要单独检查。 若不装 R2，SDA 失去这条上拉路径",
+        "pending": false,
+        "beginner": "R2 接在 3.3V 和 SDA 之间。I²C 设备只主动拉低，大家松手时，R2 帮数据线回到高电平。阻值过大升得慢，过小又让拉低的一方承受更大电流。",
+        "engineer": "SDA 数据上拉电阻。R2 10000 Ω 从 3.3V 上拉 SDA，接 U2.DATA (SDA)。按开漏总线估算，tᵣ ≈ 0.8473 × R等效 × C总线。 等效上拉 10000 Ω。若不装 R2，SDA 失去这条上拉路径。还要查其他板卡和内部上拉，不能断言线路一定悬空。",
+        "pins": [
+          "SDA ↔ R2.1 ↔ U2.DATA (SDA)",
+          "3.3V ↔ R2.2",
+          "R2 10000 Ω 从 3.3V 上拉 SDA，接 U2.DATA (SDA)。按开漏总线估算，tᵣ ≈ 0.8473 × R等效 × C总线。",
+          "等效上拉 10000 Ω",
+          "R2 · 1 ↔ U2 · DATA/SDA ↔ SDA1 · TAP/SEW（SDA）",
+          "R2 · 2 ↔ C1 · 1 ↔ R3 · 2（3.3V）"
+        ]
+      },
+      "stages": [
+        {
+          "ref": "R2",
+          "role": "SDA 数据上拉电阻",
+          "family": "pull"
+        },
+        {
+          "ref": "R3",
+          "role": "SCL 时钟上拉电阻",
+          "family": "pull"
+        }
+      ],
+      "consistent": 6
+    },
+    {
+      "id": 12,
+      "repo": "Adafruit-Push-Button-Power-Switch-PCB",
+      "sha256": "63817c5e44bb3567bad5bcbd3a2c6b14237e5cedd1f4201cc7d4935b797ce03f",
+      "ref": "IC1",
+      "expected": "施密特与非门",
+      "parts": 12,
+      "now": {
+        "pass": false,
+        "role": false,
+        "grounded": 4,
+        "pending": 4,
+        "feature": "IC1 的装配用途",
+        "candidates": [],
+        "active": 0,
+        "witness": "db4dfca38b7ec536a02a18c3d6a2e6e03630432f1db1b6bbd93442c0d72c1714",
+        "beginner": "IC1 的 11 脚与Q2 的 1 脚（G） 直接相连。留空后，IC1 不再接入 GATE。还需确认这个脚在 4093 上负责输入、输出还是供电，才能判断Q2 的哪项功能会受影响。",
+        "engineer": "IC1 的 11 脚与Q2 的 1 脚（G） 直接相连。留空后，IC1 不再接入 GATE。还需确认这个脚在 4093 上负责输入、输出还是供电，才能判断Q2 的哪项功能会受影响。",
+        "evidence": [
+          "IC1 · 1/I0 ↔ C1 · 2 ↔ CN1 · 2（GND）",
+          "IC1 · 2/I1 ↔ C1 · 2 ↔ CN1 · 2（GND）",
+          "IC1 · 5/I0 ↔ C1 · 2 ↔ CN1 · 2（GND）",
+          "IC1 · 6/I1 ↔ C1 · 2 ↔ CN1 · 2（GND）",
+          "IC1 · 7/VSS ↔ C1 · 2 ↔ CN1 · 2（GND）",
+          "IC1 · 8/I0 ↔ R2 · 2 ↔ S1 · 1/S（N$7）",
+          "IC1 · 9/I1 ↔ R2 · 2 ↔ S1 · 1/S（N$7）",
+          "IC1 · 10/O ↔ Q1 · C ↔ R3 · 1（N$2）",
+          "IC1.1 (I0) → GND → C1.2",
+          "IC1.8 (I0) → N$7 → R2.2",
+          "IC1.10 (O) → N$2 → Q1.C",
+          "IC1.11 (O) → GATE → Q2.1"
+        ]
+      },
+      "extra": null,
+      "stages": [],
+      "consistent": 6
+    },
+    {
+      "id": 13,
+      "repo": "Adafruit-HMC5883-Mag-Compass-Sensor-PCB",
+      "sha256": "76f23242bcaca20c6e8d2799da10b16018896b3bca4b8ffbf65bdabd962746e4",
+      "ref": "U1",
+      "expected": "磁场测量",
+      "parts": 13,
+      "now": {
+        "pass": true,
+        "role": true,
+        "grounded": 5,
+        "pending": 0,
+        "feature": "U1 的 I²C 通信",
+        "candidates": [
+          "R1",
+          "R2"
+        ],
+        "active": 0,
+        "witness": "4ac9d97de91feedecf691752e5bcf71ea3b7facdfc2acba0f80af614c2a9a56f",
+        "beginner": "按图纸型号族，这个器件用于磁场检测。芯片通过 SDA_3.3V 传数据，靠 SCL_3.3V 确定读写节拍。去掉它就失去了这颗芯片的功能，其他设备是否受影响还要看各自的接线。",
+        "engineer": "标称用途为磁场检测。SDA_3.3V　U1.16 (SDA) ↔ Q1.2 (S) ↔ R1.1。SCL_3.3V　U1.1 (SCL) ↔ Q2.2 (S) ↔ R2.1。GND　U1.11 (GND2) ↔ C2.2 ↔ C3.2。不装将失去该芯片参与的总线功能。检查芯片用途、地址设定、上拉和其他总线设备。",
+        "evidence": [
+          "SDA_3.3V　U1.16 (SDA) ↔ Q1.2 (S) ↔ R1.1",
+          "SCL_3.3V　U1.1 (SCL) ↔ Q2.2 (S) ↔ R2.1",
+          "GND　U1.11 (GND2) ↔ C2.2 ↔ C3.2",
+          "U1.1 (SCL) → SCL_3.3V → Q2.2",
+          "U1.16 (SDA) → SDA_3.3V → Q1.2",
+          "U1.8 (SETP) → N$2 → C4.2",
+          "U1.10 (C1) → N$3 → C2.1",
+          "图纸型号族 · 磁场检测。按实装型号核对引脚表、工作模式和供电条件。"
+        ]
+      },
+      "extra": {
+        "category": "shift",
+        "ref": "Q1",
+        "nets": [
+          "3.3V",
+          "SDA_3.3V",
+          "SDA_5.0V"
+        ],
+        "pass": true,
+        "role": true,
+        "effect": true,
+        "evidence": true,
+        "loss": "两侧的数据线失去这条双向低电平通路。另一路仍连接也无法代替它。 留空会断开这颗开关提供的通路。还要靠这条路送电，就保留它。 若不装 Q1，两侧的数据线失去这条双向低电平通路",
+        "pending": false,
+        "beginner": "Q1 给 I²C 的数据线做双向电平转换。两边各用自己的电源表示高电平，一边拉低时由 Q1 把低电平传过去。Q2 单独照顾时钟线。",
+        "engineer": "SDA 双向电平转换。Q1 的 G 接 3.3V，S 接 SDA_3.3V，D 接 SDA_5.0V。R1、R3 分别上拉到 3.3V 和 VIN。Q2 对应 SCL。按开漏方式分析。 R1 10000 Ω，R3 10000 Ω。若不装 Q1，两侧的数据线失去这条双向低电平通路。另一路仍连接也无法代替它。",
+        "pins": [
+          "3.3V ↔ Q1.1 (G) ↔ R1.2 ↔ Q2.1 (G)",
+          "SDA_3.3V ↔ Q1.2 (S) ↔ R1.1",
+          "SDA_5.0V ↔ Q1.3 (D) ↔ R3.1",
+          "VIN ↔ R3.2",
+          "SCL_3.3V ↔ Q2.2 (S)",
+          "SCL_5.0V ↔ Q2.3 (D)",
+          "Q1 的 G 接 3.3V，S 接 SDA_3.3V，D 接 SDA_5.0V。R1、R3 分别上拉到 3.3V 和 VIN。Q2 对应 SCL。按开漏方式分析。",
+          "R1 10000 Ω，R3 10000 Ω",
+          "Q1.1 (G) 接 3.3V ↔ C3.1",
+          "Q1.2 (S) 接 SDA_3.3V ↔ R1.1",
+          "Q1.3 (D) 接 SDA_5.0V ↔ JP1.4"
+        ]
+      },
+      "stages": [
+        {
+          "ref": "Q1",
+          "role": "SDA 双向电平转换",
+          "family": "shift"
+        },
+        {
+          "ref": "Q2",
+          "role": "SCL 双向电平转换",
+          "family": "shift"
+        },
+        {
+          "ref": "R1",
+          "role": "SDA 源极侧上拉电阻",
+          "family": "shift"
+        },
+        {
+          "ref": "R2",
+          "role": "SCL 源极侧上拉电阻",
+          "family": "shift"
+        },
+        {
+          "ref": "R3",
+          "role": "SDA 漏极侧上拉电阻",
+          "family": "shift"
+        },
+        {
+          "ref": "R4",
+          "role": "SCL 漏极侧上拉电阻",
+          "family": "shift"
+        }
+      ],
+      "consistent": 6
+    },
+    {
+      "id": 14,
+      "repo": "Adafruit-ESP32-S2-Reverse-TFT-Feather-PCB",
+      "sha256": "0ba7d89b9a2b664e1d1625faad16094551739e9a3be788d267d1b00e1fcd76fc",
+      "ref": "U1",
+      "expected": "主控",
+      "parts": 47,
+      "now": {
+        "pass": true,
+        "role": true,
+        "grounded": 4,
+        "pending": 7,
+        "feature": "U1 的装配用途",
+        "candidates": [],
+        "active": 0,
+        "witness": "0ebbf29a7276782dcdbcfbc4edf0730e3d2f43b50c86042b78db9ad248d53880",
+        "beginner": "按图纸型号族，这个器件用于主控微控制器。板上的程序就在这颗微控制器里运行。少了它，即使接上电，板子也做不了程序安排的事，所以必须装。焊之前，看清芯片上哪个角是第 1 脚，对准电路板上的标记。",
+        "engineer": "标称用途为主控微控制器。这颗微控制器运行固件，控制板上的输入输出。应用逻辑需查阅固件。",
+        "evidence": [
+          "U1 · 1/GND ↔ C1 · 2 ↔ C10 · 2（GND）",
+          "U1 · 2/GND ↔ C1 · 2 ↔ C10 · 2（GND）",
+          "U1 · 30/GND ↔ C1 · 2 ↔ C10 · 2（GND）",
+          "U1 · 42/GND ↔ C1 · 2 ↔ C10 · 2（GND）",
+          "U1 · 43/GND ↔ C1 · 2 ↔ C10 · 2（GND）",
+          "U1 · 46/GND ↔ C1 · 2 ↔ C10 · 2（GND）",
+          "U1 · 47/GND ↔ C1 · 2 ↔ C10 · 2（GND）",
+          "U1 · 48/GND ↔ C1 · 2 ↔ C10 · 2（GND）",
+          "U1.39 (TXD0) → TXD0 → JP1.1",
+          "U1.4 (IO0_BOOT0) → BOOT0 → SW1.B",
+          "U1.5 (IO1) → D1 → SW5.B",
+          "U1.6 (IO2) → D2 → SW3.B",
+          "图纸型号族 · 主控微控制器。按实装型号核对引脚表、工作模式和供电条件。"
+        ]
+      },
+      "extra": {
+        "category": "reset",
+        "ref": "C4",
+        "nets": [
+          "RESET",
+          "GND"
+        ],
+        "pass": true,
+        "role": true,
+        "effect": true,
+        "evidence": true,
+        "loss": "少了这部分储能，释放时上升更快，短暂干扰也更容易改变脚上电压。 少装它，这根线仍然接通，但对快速电压变化的反应会改变。 若不装 C4，少了这部分储能，释放时上升更快，短暂干扰也更容易改变脚上电压",
+        "pending": false,
+        "beginner": "C4 要先存下电荷，电压才会升高。当 RESET 从低电平被松开，U1 的 EN 脚会逐渐升高。电阻或电容越大，升得越慢。",
+        "engineer": "使能延时电容。U1.45 (EN) 接 RESET。R1 上拉至 3.3V，C4 接 GND。由零充电时 V(t) ≈ V电源 × (1 − exp(−t/RC))。 时间常数 10 ms。若不装 C4，少了这部分储能，释放时上升更快，短暂干扰也更容易改变脚上电压。",
+        "pins": [
+          "RESET ↔ R1.1 ↔ C4.1 ↔ U1.45 (EN)",
+          "3.3V ↔ R1.2",
+          "GND ↔ C4.2",
+          "U1.45 (EN) 接 RESET。R1 上拉至 3.3V，C4 接 GND。由零充电时 V(t) ≈ V电源 × (1 − exp(−t/RC))。",
+          "时间常数 10 ms",
+          "C4 · 1 ↔ JP1 · 16 ↔ R1 · 1（RESET）",
+          "C4 · 2 ↔ C1 · 2 ↔ C10 · 2（GND）"
+        ]
+      },
+      "stages": [
+        {
+          "ref": "C4",
+          "role": "使能延时电容",
+          "family": "reset"
+        },
+        {
+          "ref": "R1",
+          "role": "使能上拉电阻",
+          "family": "reset"
+        }
+      ],
+      "consistent": 6
+    },
+    {
+      "id": 15,
+      "repo": "Qwiic_Human_Presence_Sensor_Breakout_AK9753",
+      "sha256": "9d555ae9eb5ab0aff428b36d8d3b6bda92052d8d68cd495b0f176aaa0dd0185f",
+      "ref": "U2",
+      "expected": "人体感应",
+      "parts": 17,
+      "now": {
+        "pass": false,
+        "role": false,
+        "grounded": 5,
+        "pending": 3,
+        "feature": "U2 的 I²C 通信",
+        "candidates": [],
+        "active": 0,
+        "witness": "08ee371978af9f736ccb222f619b5ddbbab1d268aac6bf83bf030e07f7345385",
+        "beginner": "芯片通过 SDA 传数据，靠 SCL 确定读写节拍。去掉它就失去了这颗芯片的功能，其他设备是否受影响还要看各自的接线。",
+        "engineer": "SDA　U2.5 (SDA) ↔ J2.3 ↔ J3.3。SCL　U2.4 (SCL) ↔ J2.4 ↔ J3.4。GND　U2.2 (GND) ↔ C1.2 ↔ C4.2。不装将失去该芯片参与的总线功能。检查芯片用途、地址设定、上拉和其他总线设备。",
+        "evidence": [
+          "SDA　U2.5 (SDA) ↔ J2.3 ↔ J3.3",
+          "SCL　U2.4 (SCL) ↔ J2.4 ↔ J3.4",
+          "GND　U2.2 (GND) ↔ C1.2 ↔ C4.2",
+          "U2.4 (SCL) → SCL → J2.4",
+          "U2.5 (SDA) → SDA → J2.3",
+          "U2.7 (INT) → !INT → J5.1",
+          "U2.3 (DVDD) → 3.3V → C1.1"
+        ]
+      },
+      "extra": null,
+      "stages": [],
+      "consistent": 6
+    },
+    {
+      "id": 16,
+      "repo": "Adafruit-MiCS-5524-Gas-Sensor-Breakout-PCB",
+      "sha256": "dfb56bb0b082fbed0d21ef6f86966dc03777affdeaa4f9b5bcbd9a591b0f71da",
+      "ref": "U1",
+      "expected": "气体检测",
+      "parts": 6,
+      "now": {
+        "pass": true,
+        "role": true,
+        "grounded": 3,
+        "pending": 2,
+        "feature": "U1 的装配用途",
+        "candidates": [],
+        "active": 0,
+        "witness": "c6fb43fa20f7e21b780b247e87ae8bd502e0600cbf89666aae9f0d31022536a4",
+        "beginner": "按KiCad 符号库，这个器件用于气体检测。典型作用是把空气中相关气体的变化变成读数。留空会断开它与周边器件的连接。",
+        "engineer": "U1 的标称用途为气体检测。U1.C → HEATER → R1.2，U1.D → AOUT → JP2.3。图上能确认接线，不能确认当前工作状态。按实装型号核对引脚表、工作模式和供电条件。",
+        "evidence": [
+          "U1 · C ↔ R1 · 2（HEATER）",
+          "U1 · D ↔ JP2 · 3 ↔ R2 · 2（AOUT）",
+          "U1 · F ↔ Q1 · 3/D（N$2）",
+          "U1 · G ↔ Q1 · 3/D（N$2）",
+          "U1 · K（N$1）",
+          "U1.C → HEATER → R1.2",
+          "U1.D → AOUT → JP2.3",
+          "U1.F → N$2 → Q1.3",
+          "KiCad 符号库 · 气体检测。按实装型号核对引脚表、工作模式和供电条件。"
+        ]
+      },
+      "extra": null,
+      "stages": [],
+      "consistent": 6
+    },
+    {
+      "id": 17,
+      "repo": "Adafruit-ESP32-C6-Feather-PCB",
+      "sha256": "32f7f2eaf0b08697959cf98a157d24b4201a5a676e7084237cd8243af4249d1f",
+      "ref": "U1",
+      "expected": "主控",
+      "parts": 39,
+      "now": {
+        "pass": true,
+        "role": true,
+        "grounded": 4,
+        "pending": 2,
+        "feature": "U1 的装配用途",
+        "candidates": [],
+        "active": 0,
+        "witness": "1789db5efe3bcbd2aac6ba0e6e07b45e9adeec642168bccebee32a460f56f705",
+        "beginner": "按图纸型号族，这个器件用于主控微控制器。板上的程序就在这颗微控制器里运行。少了它，即使接上电，板子也做不了程序安排的事，所以必须装。焊之前，看清芯片上哪个角是第 1 脚，对准电路板上的标记。",
+        "engineer": "标称用途为主控微控制器。这颗微控制器运行固件，控制板上的输入输出。应用逻辑需查阅固件。",
+        "evidence": [
+          "U1 · 1/GND ↔ C1 · 2 ↔ C10 · 2（GND）",
+          "U1 · 2/GND ↔ C1 · 2 ↔ C10 · 2（GND）",
+          "U1 · 11/GND ↔ C1 · 2 ↔ C10 · 2（GND）",
+          "U1 · 14/GND ↔ C1 · 2 ↔ C10 · 2（GND）",
+          "U1 · 36/GND ↔ C1 · 2 ↔ C10 · 2（GND）",
+          "U1 · 37/GND ↔ C1 · 2 ↔ C10 · 2（GND）",
+          "U1 · 38/GND ↔ C1 · 2 ↔ C10 · 2（GND）",
+          "U1 · 39/GND ↔ C1 · 2 ↔ C10 · 2（GND）",
+          "U1.30 (RXD0) → RX → JP1.3",
+          "U1.31 (TXD0) → TX → JP1.2",
+          "U1.5 (IO2/ADC1_2) → A5 → JP1.7",
+          "U1.6 (IO3/ADC1_3) → A4 → JP1.8",
+          "图纸型号族 · 主控微控制器。按实装型号核对引脚表、工作模式和供电条件。"
+        ]
+      },
+      "extra": {
+        "category": "reset",
+        "ref": "C4",
+        "nets": [
+          "RESET",
+          "GND"
+        ],
+        "pass": true,
+        "role": true,
+        "effect": true,
+        "evidence": true,
+        "loss": "少了这部分储能，释放时上升更快，短暂干扰也更容易改变脚上电压。 少装它，这根线仍然接通，但对快速电压变化的反应会改变。 若不装 C4，少了这部分储能，释放时上升更快，短暂干扰也更容易改变脚上电压",
+        "pending": false,
+        "beginner": "C4 要先存下电荷，电压才会升高。当 RESET 从低电平被松开，U1 的 EN 脚会逐渐升高。电阻或电容越大，升得越慢。",
+        "engineer": "使能延时电容。U1.8 (EN) 接 RESET。R1 上拉至 3.3V，C4 接 GND。由零充电时 V(t) ≈ V电源 × (1 − exp(−t/RC))。 时间常数 5.1 ms。若不装 C4，少了这部分储能，释放时上升更快，短暂干扰也更容易改变脚上电压。",
+        "pins": [
+          "RESET ↔ R1.1 ↔ C4.1 ↔ U1.8 (EN)",
+          "3.3V ↔ R1.2",
+          "GND ↔ C4.2",
+          "U1.8 (EN) 接 RESET。R1 上拉至 3.3V，C4 接 GND。由零充电时 V(t) ≈ V电源 × (1 − exp(−t/RC))。",
+          "时间常数 5.1 ms",
+          "C4 · 1 ↔ JP1 · 16 ↔ R1 · 1（RESET）",
+          "C4 · 2 ↔ C1 · 2 ↔ C10 · 2（GND）"
+        ]
+      },
+      "stages": [
+        {
+          "ref": "C4",
+          "role": "使能延时电容",
+          "family": "reset"
+        },
+        {
+          "ref": "R1",
+          "role": "使能上拉电阻",
+          "family": "reset"
+        }
+      ],
+      "consistent": 6
+    },
+    {
+      "id": 18,
+      "repo": "Adafruit-SHT4x-Trinkey-PCB",
+      "sha256": "b04262783803ebb565f3adcdc5e312418473f006c6219bcf9f8a465c664b38aa",
+      "ref": "IC3",
+      "expected": "主控",
+      "parts": 16,
+      "now": {
+        "pass": true,
+        "role": true,
+        "grounded": 6,
+        "pending": 5,
+        "feature": "运行程序的主控芯片",
+        "candidates": [],
+        "active": 0,
+        "witness": "df66b993e39d119dcd40244f90eb9e0f71c1242bc7d2ffc51faf5068a7390faa",
+        "beginner": "按图纸型号族，这个器件用于主控微控制器。这颗微控制器执行程序，通过多根引脚读取或控制板上电路。少装后这颗芯片负责的控制逻辑无法运行。",
+        "engineer": "标称用途为主控微控制器。运行程序的主控芯片。IC3.9 (VDDA) 接 3.3V，IC3.10 (GND) 接 GND，IC3.26 (/RESET) 接 !RESET，IC3.4 (PA03/EINT3/VREFA/AIN1) 接 N$1，IC3.5 (PA04/EINT4/VREFB/AIN4/SERCOM0.0) 接 SDA，IC3.6 (PA05/EINT5/AIN5/SERCOM0.1) 接 SCL。仅按已连接的复位与接口脚判断，不能确认程序、启动方式或引脚复用。少装后这颗芯片负责的控制逻辑无法运行。",
+        "evidence": [
+          "3.3V ↔ IC3.9 (VDDA) ↔ C4.1 ↔ C8.1",
+          "GND ↔ IC3.10 (GND) ↔ C3.2 ↔ C4.2",
+          "!RESET ↔ IC3.26 (/RESET) ↔ RESET.A (P) ↔ RESET.A' (P1)",
+          "N$1 ↔ IC3.4 (PA03/EINT3/VREFA/AIN1) ↔ LED1.1 (DI)",
+          "SDA ↔ IC3.5 (PA04/EINT4/VREFB/AIN4/SERCOM0.0) ↔ R1.1 ↔ X1.1 (SDA)",
+          "SCL ↔ IC3.6 (PA05/EINT5/AIN5/SERCOM0.1) ↔ R2.1 ↔ X1.2 (SCL)",
+          "IC3.4 (PA03/EINT3/VREFA/AIN1) → N$1 → LED1.1",
+          "IC3.5 (PA04/EINT4/VREFB/AIN4/SERCOM0.0) → SDA → R1.1",
+          "IC3.6 (PA05/EINT5/AIN5/SERCOM0.1) → SCL → R2.1",
+          "IC3.26 (/RESET) → !RESET → RESET.A",
+          "图纸型号族 · 主控微控制器。按实装型号核对引脚表、工作模式和供电条件。"
+        ]
+      },
+      "extra": {
+        "category": "pull",
+        "ref": "R1",
+        "nets": [
+          "SDA",
+          "3.3V"
+        ],
+        "pass": true,
+        "role": true,
+        "effect": true,
+        "evidence": true,
+        "loss": "少装可能改变默认电平或信号上升时间。 少装可能改变默认电平或信号上升时间 少装可能改变默认电平或信号上升时间",
+        "pending": false,
+        "beginner": "这颗电阻把传感器接口的一根线拉向电源，让没有被主动拉低的线有确定的高电平。少装可能改变默认电平或信号上升时间。",
+        "engineer": "R1 从 3.3V 上拉 SDA。同网有 X1.1 (SDA)。具体接口模式需要确认。少装可能改变默认电平或信号上升时间。 接线为 SDA ↔ R1.1，3.3V ↔ R1.2。",
+        "pins": [
+          "SDA ↔ R1.1 ↔ X1.1 (SDA)",
+          "3.3V ↔ R1.2 ↔ X1.3 (VDD)"
+        ]
+      },
+      "stages": [],
+      "consistent": 6
+    },
+    {
+      "id": 19,
+      "repo": "Adafruit-RP2350-HSTX-to-DVI-Adapter-PCB",
+      "sha256": "8ec86e60dd3b31dde66655bb1a927ab8bc6dd3f91649a35fb1f201d8ce84e3f8",
+      "ref": "U4",
+      "expected": "电荷泵升压",
+      "parts": 16,
+      "now": {
+        "pass": true,
+        "role": true,
+        "grounded": 4,
+        "pending": 4,
+        "feature": "U4 的装配用途",
+        "candidates": [],
+        "active": 0,
+        "witness": "b02320e87cac770e478f60e0ba61cc5f6bde533bf15eb0d922c93aded119d34c",
+        "beginner": "按图纸型号族，这个器件用于升压电源转换。典型作用是把输入电压升高，供后级取电。留空会断开它与周边器件的连接。",
+        "engineer": "U4 的标称用途为升压电源转换。U4.3 (!SHDN) → 3.3V → C19.1，U4.4 (C-) → N$8 → C21.1。图上能确认接线，不能确认当前工作状态。核对输入、输出和储能元件，不能仅凭输出网名推断电压。",
+        "evidence": [
+          "U4 · 1/5VO ↔ C16 · 1 ↔ C26 · 2（5.0V）",
+          "U4 · 2/GND ↔ C16 · 2 ↔ C19 · 2（GND）",
+          "U4 · 3/!SHDN ↔ C19 · 1 ↔ C28 · 1（3.3V）",
+          "U4 · 5/VIN ↔ C19 · 1 ↔ C28 · 1（3.3V）",
+          "U4 · 4/C- ↔ C21 · 1（N$8）",
+          "U4 · 6/C+ ↔ C21 · 2（N$9）",
+          "U4.3 (!SHDN) → 3.3V → C19.1",
+          "U4.4 (C-) → N$8 → C21.1",
+          "U4.6 (C+) → N$9 → C21.2",
+          "U4.1 (5VO) → 5.0V → C16.1",
+          "图纸型号族 · 升压电源转换。核对输入、输出和储能元件，不能仅凭输出网名推断电压。"
+        ]
+      },
+      "extra": null,
+      "stages": [],
+      "consistent": 6
+    },
+    {
+      "id": 20,
+      "repo": "Adafruit-Metro-ESP32-P4-Hydra-PCB",
+      "sha256": "d77724a8383bd1bbc660edfabb6b95daeefd13037f61ec45ba70701b8dbfe9a7",
+      "ref": "U1",
+      "expected": "主控",
+      "parts": 159,
+      "now": {
+        "pass": true,
+        "role": true,
+        "grounded": 4,
+        "pending": 29,
+        "feature": "U1 的装配用途",
+        "candidates": [
+          "RON、ON",
+          "RUSER、L"
+        ],
+        "active": 0,
+        "witness": "38cac91df161da67c44d8d4fb536885808b44ccb7b9a446f8175eb0f5c8e8a10",
+        "beginner": "按图纸型号族，这个器件用于主控微控制器。板上的程序就在这颗微控制器里运行。少了它，即使接上电，板子也做不了程序安排的事，所以必须装。焊之前，看清芯片上哪个角是第 1 脚，对准电路板上的标记。",
+        "engineer": "标称用途为主控微控制器。这颗微控制器运行固件，控制板上的输入输出。图上可确认 BOOT（启动配置）。应用逻辑需查阅固件。",
+        "evidence": [
+          "U1 · 66/GPIO35/BOOT/STRAP ↔ JP1 · 1 ↔ R23 · 2（BOOT）",
+          "U1.1 (GPIO1/XTAL32KP) → TX → IOL.7",
+          "U1.2 (GPIO2/MTCK) → D2 → IOL.6",
+          "U1.3 (GPIO3/MTDI) → D3 → IOL.5",
+          "U1.4 (GPIO4/MTMS) → D4 → IOL.4",
+          "图纸型号族 · 主控微控制器。按实装型号核对引脚表、工作模式和供电条件。"
+        ]
+      },
+      "extra": {
+        "category": "reset",
+        "ref": "C46",
+        "nets": [
+          "RESET",
+          "GND"
+        ],
+        "pass": false,
+        "role": true,
+        "effect": true,
+        "evidence": false,
+        "loss": "留空后，C46 不再接入 RESET。",
+        "pending": false,
+        "beginner": "它接在主控的启动脚和地之间。装上后，启动线电压上升得更慢。改变这颗电容前，要确认主控仍能按要求启动。",
+        "engineer": "U1 · 103/CHIP_PU 所在的 RESET 通过此电容对地充放电。结合上拉和其他复位驱动核对 CHIP_PU 上升沿与上电延时。",
+        "pins": [
+          "C46 · 1 ↔ U1 · 103/CHIP_PU ↔ ICSP · 5（RESET）",
+          "C46 · 2 ↔ C10 · 2 ↔ C11 · 2（GND）"
+        ]
+      },
+      "stages": [
+        {
+          "ref": "R53",
+          "role": "SDA 数据上拉电阻",
+          "family": "pull"
+        },
+        {
+          "ref": "R54",
+          "role": "SCL 时钟上拉电阻",
+          "family": "pull"
+        }
+      ],
+      "consistent": 6
+    },
+    {
+      "id": 21,
+      "repo": "Low_Current_Sensor_Breakout-ACS712",
+      "sha256": "9291d14c9a6290f2e6b795ec04ddc8d0ffdd953425c5a9c64bf1dbecfe740ef3",
+      "ref": "U1",
+      "expected": "电流检测",
+      "parts": 16,
+      "now": {
+        "pass": true,
+        "role": true,
+        "grounded": 4,
+        "pending": 9,
+        "feature": "U1 的装配用途",
+        "candidates": [],
+        "active": 0,
+        "witness": "bbc9ef15a7f4799e4a6020986f89c0f1e38eed7b7145f3ab2aa1326de1af138d",
+        "beginner": "按图纸型号族，这个器件用于电流与功率测量。典型作用是采集电流相关信号，供程序监测负载。留空会断开它与周边器件的连接。",
+        "engineer": "U1 的标称用途为电流与功率测量。U1.1 (IP+@1) → IP+ → JP1.1，U1.3 (IP-@3) → IP- → JP2.1。图上能确认接线，不能确认当前工作状态。核对电流路径、量程和校准条件。",
+        "evidence": [
+          "U1 · 1/IP+@1 ↔ JP1 · 1 ↔ JP4 · 1（IP+）",
+          "U1 · 2/IP+@2 ↔ JP1 · 1 ↔ JP4 · 1（IP+）",
+          "U1 · 3/IP-@3 ↔ JP2 · 1 ↔ JP5 · 1（IP-）",
+          "U1 · 4/IP-@4 ↔ JP2 · 1 ↔ JP5 · 1（IP-）",
+          "U1 · 5/GND ↔ C2 · 2 ↔ C3 · 2（GND）",
+          "U1 · 6/FILT ↔ C5 · 1（N$8）",
+          "U1 · 7/VOUT ↔ R2 · 2（N$3）",
+          "U1 · 8/VCC ↔ C3 · 1 ↔ C4 · 2（5V）",
+          "U1.1 (IP+@1) → IP+ → JP1.1",
+          "U1.3 (IP-@3) → IP- → JP2.1",
+          "U1.6 (FILT) → N$8 → C5.1",
+          "U1.7 (VOUT) → N$3 → R2.2",
+          "图纸型号族 · 电流与功率测量。核对电流路径、量程和校准条件。"
+        ]
+      },
+      "extra": {
+        "category": "bypass",
+        "ref": "C3",
+        "nets": [
+          "5V",
+          "GND"
+        ],
+        "pass": false,
+        "role": true,
+        "effect": false,
+        "evidence": false,
+        "loss": "留空后芯片仍与电源相连，但这里少了一颗能缓解电压波动的电容。 想少装，先在试板上确认那些位置的电压也能保持稳定",
+        "pending": false,
+        "beginner": "芯片突然需要更多电流时，这颗电容会放电，让 5V 这条电源线的电压不容易一下子掉下去。第一次装板建议保留。几颗电容即使接在同一条线上，也可能各自给附近的芯片脚补电。想少装，先在试板上确认那些位置的电压也能保持稳定。",
+        "engineer": "该电容跨接 5V 和 GND，为本电源网提供旁路，有助于降低电压扰动。同网供电端包括 U1 · 8/VCC。",
+        "pins": [
+          "C3 · 2 ↔ C2 · 2 ↔ C4 · 1（GND）",
+          "C3 · 1 ↔ U1 · 8/VCC ↔ C4 · 2（5V）"
+        ]
+      },
+      "stages": [],
+      "consistent": 6
+    },
+    {
+      "id": 22,
+      "repo": "Adafruit-ESP32-S3-Reverse-TFT-Feather-PCB",
+      "sha256": "dc2fe163aa731c9a055ad2cbf974b035f8131d5cd5db96a418b6aaf3db72dfc6",
+      "ref": "U1",
+      "expected": "主控",
+      "parts": 47,
+      "now": {
+        "pass": true,
+        "role": true,
+        "grounded": 4,
+        "pending": 7,
+        "feature": "U1 的装配用途",
+        "candidates": [],
+        "active": 0,
+        "witness": "4c140ae858152f144e75753532568f22be84065bcc71a2ebb5486bf61cff7348",
+        "beginner": "按图纸型号族，这个器件用于主控微控制器。板上的程序就在这颗微控制器里运行。少了它，即使接上电，板子也做不了程序安排的事，所以必须装。焊之前，看清芯片上哪个角是第 1 脚，对准电路板上的标记。",
+        "engineer": "标称用途为主控微控制器。这颗微控制器运行固件，控制板上的输入输出。应用逻辑需查阅固件。",
+        "evidence": [
+          "U1 · 1/GND ↔ C1 · 2 ↔ C10 · 2（GND）",
+          "U1 · 2/GND ↔ C1 · 2 ↔ C10 · 2（GND）",
+          "U1 · 42/GND ↔ C1 · 2 ↔ C10 · 2（GND）",
+          "U1 · 43/GND ↔ C1 · 2 ↔ C10 · 2（GND）",
+          "U1 · 46/GND ↔ C1 · 2 ↔ C10 · 2（GND）",
+          "U1 · 47/GND ↔ C1 · 2 ↔ C10 · 2（GND）",
+          "U1 · 48/GND ↔ C1 · 2 ↔ C10 · 2（GND）",
+          "U1 · 49/GND ↔ C1 · 2 ↔ C10 · 2（GND）",
+          "U1.39 (TXD0) → TXD0 → JP1.1",
+          "U1.4 (IO0_BOOT0) → BOOT0 → SW1.B",
+          "U1.5 (IO1) → D1 → SW5.B",
+          "U1.6 (IO2) → D2 → SW3.B",
+          "图纸型号族 · 主控微控制器。按实装型号核对引脚表、工作模式和供电条件。"
+        ]
+      },
+      "extra": {
+        "category": "reset",
+        "ref": "C4",
+        "nets": [
+          "RESET",
+          "GND"
+        ],
+        "pass": true,
+        "role": true,
+        "effect": true,
+        "evidence": true,
+        "loss": "少了这部分储能，释放时上升更快，短暂干扰也更容易改变脚上电压。 少装它，这根线仍然接通，但对快速电压变化的反应会改变。 若不装 C4，少了这部分储能，释放时上升更快，短暂干扰也更容易改变脚上电压",
+        "pending": false,
+        "beginner": "C4 要先存下电荷，电压才会升高。当 RESET 从低电平被松开，U1 的 EN 脚会逐渐升高。电阻或电容越大，升得越慢。",
+        "engineer": "使能延时电容。U1.45 (EN) 接 RESET。R1 上拉至 3.3V，C4 接 GND。由零充电时 V(t) ≈ V电源 × (1 − exp(−t/RC))。 时间常数 10 ms。若不装 C4，少了这部分储能，释放时上升更快，短暂干扰也更容易改变脚上电压。",
+        "pins": [
+          "RESET ↔ R1.1 ↔ C4.1 ↔ U1.45 (EN)",
+          "3.3V ↔ R1.2",
+          "GND ↔ C4.2",
+          "U1.45 (EN) 接 RESET。R1 上拉至 3.3V，C4 接 GND。由零充电时 V(t) ≈ V电源 × (1 − exp(−t/RC))。",
+          "时间常数 10 ms",
+          "C4 · 1 ↔ JP1 · 16 ↔ R1 · 1（RESET）",
+          "C4 · 2 ↔ C1 · 2 ↔ C10 · 2（GND）"
+        ]
+      },
+      "stages": [
+        {
+          "ref": "C4",
+          "role": "使能延时电容",
+          "family": "reset"
+        },
+        {
+          "ref": "R1",
+          "role": "使能上拉电阻",
+          "family": "reset"
+        }
+      ],
+      "consistent": 6
+    },
+    {
+      "id": 23,
+      "repo": "Adafruit-VEML6075-UV-Sensor-PCB",
+      "sha256": "71f24008e5ea7f217ebf5144f9fdcf027d615043246125d4d5cdaaeff487c82c",
+      "ref": "U$12",
+      "expected": "紫外检测",
+      "parts": 8,
+      "now": {
+        "pass": true,
+        "role": true,
+        "grounded": 4,
+        "pending": 0,
+        "feature": "U$12 的装配用途",
+        "candidates": [],
+        "active": 0,
+        "witness": "b9c718f8270fea5b0c3f9bbad666c8d79fb8250d02be332afface65a3d95a9c8",
+        "beginner": "按图纸型号族，这个器件用于紫外线检测。典型作用是感应紫外光并送出测量信号。留空会断开它与周边器件的连接。",
+        "engineer": "U$12 的标称用途为紫外线检测。U$12.2 (SDA) → SDA_3V → Q2.4，U$12.3 (SCL) → SCL_3V → Q2.1。图上能确认接线，不能确认当前工作状态。按实装型号核对引脚表、工作模式和供电条件。",
+        "evidence": [
+          "U$12 · 1/GND ↔ C1 · 2 ↔ C2 · 2（GND）",
+          "U$12 · 2/SDA ↔ Q2 · 4/S ↔ R3 · 5/2（SDA_3V）",
+          "U$12 · 3/SCL ↔ Q2 · 1/S ↔ R3 · 7/2（SCL_3V）",
+          "U$12 · 4/VDD ↔ C1 · 1 ↔ C3 · 1（3.3V）",
+          "U$12.2 (SDA) → SDA_3V → Q2.4",
+          "U$12.3 (SCL) → SCL_3V → Q2.1",
+          "U$12.1 (GND) → GND → C1.2",
+          "U$12.4 (VDD) → 3.3V → C1.1",
+          "图纸型号族 · 紫外线检测。按实装型号核对引脚表、工作模式和供电条件。"
+        ]
+      },
+      "extra": {
+        "category": "bypass",
+        "ref": "C1",
+        "nets": [
+          "3.3V",
+          "GND"
+        ],
+        "pass": false,
+        "role": true,
+        "effect": true,
+        "evidence": false,
+        "loss": "留空不会切断这根电源线，但会少一处缓冲，负载变化时电压可能不稳。",
+        "pending": false,
+        "beginner": "这颗电容能存一点电荷。3.3V 的电压短暂下降时，它能放电缓解波动。想省掉时，先查这条线给哪些零件供电，再核对这些零件对电容的要求。",
+        "engineer": "该电容跨接 3.3V 和 GND，为本电源网提供旁路，有助于降低电压扰动。",
+        "pins": [
+          "C1 · 2 ↔ C2 · 2 ↔ C3 · 2（GND）",
+          "C1 · 1 ↔ C3 · 1 ↔ JP2 · 2（3.3V）"
+        ]
+      },
+      "stages": [],
+      "consistent": 6
+    },
+    {
+      "id": 24,
+      "repo": "Adafruit-MPU6050-PCB",
+      "sha256": "f9d0515ad7abb345f690007beb38886ee34b8c311c03923efe23ba95c0169d0c",
+      "ref": "U1",
+      "expected": "惯性测量",
+      "parts": 19,
+      "now": {
+        "pass": true,
+        "role": true,
+        "grounded": 5,
+        "pending": 1,
+        "feature": "U1 的 I²C 通信",
+        "candidates": [
+          "R4、D1"
+        ],
+        "active": 0,
+        "witness": "de71ac17a9e8463fea34b6935996acd2146b0155f6ec35005198f305874fcc8c",
+        "beginner": "按KiCad 符号库，这个器件用于加速度与运动检测。芯片通过 SDA_3V 传数据，靠 SCL_3V 确定读写节拍。去掉它就失去了这颗芯片的功能，其他设备是否受影响还要看各自的接线。",
+        "engineer": "标称用途为加速度与运动检测。SDA_3V　U1.24 (SDA) ↔ Q2.4 (S) ↔ R3.5 (2)。SCL_3V　U1.23 (SCL) ↔ Q2.1 (S) ↔ R3.7 (2)。GND　U1.THERM (THERMAL) ↔ C1.2 ↔ C2.2。不装将失去该芯片参与的总线功能。检查芯片用途、地址设定、上拉和其他总线设备。",
+        "evidence": [
+          "SDA_3V　U1.24 (SDA) ↔ Q2.4 (S) ↔ R3.5 (2)",
+          "SCL_3V　U1.23 (SCL) ↔ Q2.1 (S) ↔ R3.7 (2)",
+          "GND　U1.THERM (THERMAL) ↔ C1.2 ↔ C2.2",
+          "U1.1 (CLKIN) → CLKIN → JP2.5",
+          "U1.12 (INT) → INT → JP3.6",
+          "U1.23 (SCL) → SCL_3V → Q2.1",
+          "U1.24 (SDA) → SDA_3V → Q2.4",
+          "KiCad 符号库 · 加速度与运动检测。按实装型号核对引脚表、工作模式和供电条件。"
+        ]
+      },
+      "extra": {
+        "category": "bypass",
+        "ref": "C7",
+        "nets": [
+          "3.3V",
+          "GND"
+        ],
+        "pass": false,
+        "role": true,
+        "effect": false,
+        "evidence": false,
+        "loss": "留空后芯片仍与电源相连，但这里少了一颗能缓解电压波动的电容。",
+        "pending": false,
+        "beginner": "这颗电容靠充放电减小 U3 的输出电压波动。第一次装板先按图装。想少用几颗电容，先按芯片手册核对留下的电容有多大、焊在哪里，再实测电压，确认给主控的电也稳。",
+        "engineer": "该电容跨接 3.3V 和 GND，为 U3 的输出端提供电源旁路。稳压器所需的有效电容及布局以器件规格为准。",
+        "pins": [
+          "C7 · 2 ↔ C1 · 2 ↔ C2 · 2（GND）",
+          "C7 · 1 ↔ U3 · 5/OUT ↔ U1 · 13/VDD（3.3V）"
+        ]
+      },
+      "stages": [],
+      "consistent": 6
+    },
+    {
+      "id": 25,
+      "repo": "Adafruit-bq25185-with-5V-Boost-PCB",
+      "sha256": "d1f47f395296bb3e6450014745ead0d2665607e3f17d18c433826c5c35a9e039",
+      "ref": "IC2",
+      "expected": "电池充电",
+      "parts": 31,
+      "now": {
+        "pass": true,
+        "role": true,
+        "grounded": 6,
+        "pending": 5,
+        "feature": "电池充电与系统供电路径",
+        "candidates": [
+          "R10、LED3"
+        ],
+        "active": 0,
+        "witness": "c810d996bcb4369798046dae77ad7f6c401cc9bc92d9bb2167a81013a829eed7",
+        "beginner": "按原厂产品资料，这个器件用于电池充电管理。它连接外部电源、电池和系统负载，管理电池充电。不装会失去经这颗芯片的充电和供电路径。",
+        "engineer": "标称用途为电池充电管理。电池充电与系统供电路径。IC2.10 (VBUS) 接 N$2，IC2.2 (VBAT) 接 VBAT，IC2.1 (VSYS) 接 V+，IC2.8 (ISET) 接 ISET，IC2.5 (GND) 接 GND。检查输入、设定电阻和电池规格，无法据此判断正在充电。不装会失去经这颗芯片的充电和供电路径。",
+        "evidence": [
+          "N$2 ↔ IC2.10 (VBUS) ↔ C6.1 ↔ D1.C",
+          "VBAT ↔ IC2.2 (VBAT) ↔ C8.1 ↔ JP3.6",
+          "V+ ↔ IC2.1 (VSYS) ↔ C7.1 ↔ CHG.A",
+          "ISET ↔ IC2.8 (ISET) ↔ R1.1 ↔ R20.1",
+          "GND ↔ IC2.5 (GND) ↔ C1.2 ↔ C2.2",
+          "IC2.1 (VSYS) → V+ → C7.1",
+          "IC2.2 (VBAT) → VBAT → C8.1",
+          "IC2.3 (STAT2) → STAT2 → R12.1",
+          "IC2.4 (/CE) → GND → C1.2",
+          "原厂产品资料 · 电池充电管理。核对电芯规格、编程电流和温度保护。"
+        ]
+      },
+      "extra": null,
+      "stages": [],
+      "consistent": 6
+    },
+    {
+      "id": 26,
+      "repo": "Adafruit-PowerBoost-500-Shield-PCB",
+      "sha256": "00aff3cc7202af941d47e72b3961ca85847edb462f21c9201636e7a1f296bb2f",
+      "ref": "U2",
+      "expected": "扩展板接口",
+      "parts": 38,
+      "now": {
+        "pass": false,
+        "role": false,
+        "grounded": 4,
+        "pending": 6,
+        "feature": "U2 的装配用途",
+        "candidates": [],
+        "active": 0,
+        "witness": "7753b94d4d4d369656c4a52e0277cec573e2b734ec227f84d4091b46bac5fca1",
+        "beginner": "U2 的 A0 脚与接口 ANALOG 的 6 脚 直接相连。留空后，U2 不再接入 A0。还需确认这个脚在 ARDUINOR3 上负责输入、输出还是供电，才能判断ANALOG 的哪项功能会受影响。",
+        "engineer": "U2 的 A0 脚与接口 ANALOG 的 6 脚 直接相连。留空后，U2 不再接入 A0。还需确认这个脚在 ARDUINOR3 上负责输入、输出还是供电，才能判断ANALOG 的哪项功能会受影响。",
+        "evidence": [
+          "U2 · 5V ↔ D1 · C（+5V）",
+          "U2 · A0 ↔ ANALOG · 6 ↔ SJ1 · 2（A0）",
+          "U2 · A1 ↔ ANALOG · 5 ↔ SJ2 · 2（A1）",
+          "U2 · A2 ↔ ANALOG · 4 ↔ SJ3 · 2（A2）",
+          "U2 · A3 ↔ ANALOG · 3 ↔ SJ4 · 2（A3）",
+          "U2 · A4/A4/SDA ↔ ANALOG · 2 ↔ SJ5 · 2（A4）",
+          "U2 · A5/A5/SCL ↔ ANALOG · 1 ↔ SJ6 · 2（A5）",
+          "U2 · GND ↔ BATT_IN · 2/1 ↔ C4 · 2（GND）",
+          "U2.A0 → A0 → ANALOG.6",
+          "U2.A1 → A1 → ANALOG.5",
+          "U2.A2 → A2 → ANALOG.4",
+          "U2.A3 → A3 → ANALOG.3"
+        ]
+      },
+      "extra": null,
+      "stages": [],
+      "consistent": 6
+    },
+    {
+      "id": 27,
+      "repo": "Adafruit-PCA9548-PCB",
+      "sha256": "7eaccaee7f683655147e400657d6a2388ef03f38267723f539d984af746e5123",
+      "ref": "U1",
+      "expected": "总线选通",
+      "parts": 42,
+      "now": {
+        "pass": true,
+        "role": true,
+        "grounded": 8,
+        "pending": 1,
+        "feature": "I²C 多路选通",
+        "candidates": [],
+        "active": 0,
+        "witness": "b99283e0223bc41147705978945f8c0cd006272c16f288dd791deb5e027a87fb",
+        "beginner": "按原厂产品资料，这个器件用于多路复用与通道切换。它让主控在多组数据线和时钟线之间切换通道，可以分开访问不同支路。留空会切断经这颗芯片访问下游的路径。",
+        "engineer": "标称用途为多路复用与通道切换。I²C 多路选通。U1.23 (SDA) 接 SDA_IO，U1.22 (SCL) 接 SCL_IO，U1.4 (SDA0) 接 0SDA，U1.5 (SCL0) 接 0SCL，U1.6 (SDA1) 接 1SDA，U1.7 (SCL1) 接 1SCL，U1.24 (VCC) 接 VCCIO，U1.12 (GND) 接 GND。不能从接线判断哪些通道当前被选中。留空会切断经这颗芯片访问下游的路径。",
+        "evidence": [
+          "SDA_IO ↔ U1.23 (SDA) ↔ Q2.4 (S) ↔ R7.8 (2)",
+          "SCL_IO ↔ U1.22 (SCL) ↔ Q2.1 (S) ↔ R7.6 (2)",
+          "0SDA ↔ U1.4 (SDA0) ↔ CONN1.3 (SDA) ↔ TP16.P$1",
+          "0SCL ↔ U1.5 (SCL0) ↔ CONN1.4 (SCL) ↔ TP15.P$1",
+          "1SDA ↔ U1.6 (SDA1) ↔ CONN2.3 (SDA) ↔ TP14.P$1",
+          "1SCL ↔ U1.7 (SCL1) ↔ CONN2.4 (SCL) ↔ TP13.P$1",
+          "VCCIO ↔ U1.24 (VCC) ↔ A0.2 ↔ A1.2",
+          "GND ↔ U1.12 (GND) ↔ C1.2 ↔ C2.2",
+          "U1.4 (SDA0) → 0SDA → CONN1.3",
+          "U1.5 (SCL0) → 0SCL → CONN1.4",
+          "U1.6 (SDA1) → 1SDA → CONN2.3",
+          "U1.7 (SCL1) → 1SCL → CONN2.4",
+          "原厂产品资料 · 多路复用与通道切换。核对通道控制、复位状态和各侧上拉。"
+        ]
+      },
+      "extra": {
+        "category": "bypass",
+        "ref": "C1",
+        "nets": [
+          "VCCIO",
+          "GND"
+        ],
+        "pass": false,
+        "role": true,
+        "effect": true,
+        "evidence": false,
+        "loss": "留空后，C1 不再接入 VCCIO。 想少装，先在试板上确认那些位置的电压也能保持稳定",
+        "pending": false,
+        "beginner": "芯片突然需要更多电流时，这颗电容会放电，让 VCCIO 这条电源线的电压不容易一下子掉下去。第一次装板建议保留。几颗电容即使接在同一条线上，也可能各自给附近的芯片脚补电。想少装，先在试板上确认那些位置的电压也能保持稳定。",
+        "engineer": "该电容跨接 VCCIO 和 GND，为本电源网提供旁路，有助于降低电压扰动。同网供电端包括 U1 · 24/VCC。",
+        "pins": [
+          "C1 · 2 ↔ C2 · 2 ↔ C3 · 2（GND）",
+          "C1 · 1 ↔ U1 · 24/VCC ↔ A0 · 2（VCCIO）"
+        ]
+      },
+      "stages": [],
+      "consistent": 6
+    },
+    {
+      "id": 28,
+      "repo": "Adafruit-CAN-Bus-FeatherWing-PCB",
+      "sha256": "8316448d56688f25d6a6963e1a317e5291c273742aa242ac958a2519f741063a",
+      "ref": "IC2",
+      "expected": "CAN控制器",
+      "parts": 31,
+      "now": {
+        "pass": true,
+        "role": true,
+        "grounded": 8,
+        "pending": 4,
+        "feature": "带片选的串行外设",
+        "candidates": [],
+        "active": 0,
+        "witness": "bcbd6372c8bd8b1ffde31794cc60d2bada237278fe80046d51464d79fd5f29ff",
+        "beginner": "按图纸型号族，这个器件用于CAN 总线通信。主控可以用一根线选中它，再按时钟节奏收发数据。少装会失去这颗芯片提供的数据。其他设备可能共用时钟线。",
+        "engineer": "标称用途为CAN 总线通信。IC2.16 (!CS) 接 CAN_CS，IC2.13 (SCK) 接 SCK，IC2.14 (SDI) 接 MOSI，IC2.15 (SDO) 接 MISO。这组引脚具有 SPI 功能，协议和采样时序仍要核对程序。少装会失去这颗芯片提供的数据。其他设备可能共用时钟线。",
+        "evidence": [
+          "IC2.18 (VDD) → 3.3V ↔ C11.2 (2)、C14.1 (1)、C2.1 (1)",
+          "IC2.9 (VSS) → GND ↔ C1.2 (2)、C10.1 (1)、C11.1 (1)",
+          "IC2.16 (!CS) → CAN_CS ↔ JP4.2 (2)、R2.1 (1)、SJ1.2 (2)",
+          "IC2.13 (SCK) → SCK ↔ JP1.6 (6)、MS1.11 (GPIOSCK)",
+          "IC2.14 (SDI) → MOSI ↔ JP1.5 (5)、MS1.12 (GPIOMOSI)",
+          "IC2.15 (SDO) → MISO ↔ JP1.4 (4)、MS1.13 (GPIOMISO)",
+          "IC2.1 (TXCAN) → CAN_TX → IC1.1",
+          "IC2.2 (RXCAN) → CAN_RX → IC1.4",
+          "IC2.13 (SCK) → SCK → JP1.6",
+          "IC2.14 (SDI) → MOSI → JP1.5",
+          "图纸型号族 · CAN 总线通信。按实装型号核对引脚表、工作模式和供电条件。"
+        ]
+      },
+      "extra": {
+        "category": "xtal",
+        "ref": "Y1",
+        "nets": [
+          "OSC2",
+          "OSC1"
+        ],
+        "pass": false,
+        "role": true,
+        "effect": true,
+        "evidence": false,
+        "loss": "还要靠这个节拍计时或运行，就保留它。留空会失去这一路时钟。 留空会失去这一路时钟",
+        "pending": false,
+        "beginner": "这颗晶体按固定频率振动，给这路电路提供计时的节拍。还要靠这个节拍计时或运行，就保留它。留空会失去这一路时钟。",
+        "engineer": "Y1 · 1 接 OSC2，Y1 · 2 接 OSC1。核对芯片的时钟来源、负载电容和起振条件。",
+        "pins": [
+          "Y1 · 1 ↔ C8 · 2 ↔ IC2 · 7/OSC2（OSC2）",
+          "Y1 · 2 ↔ C7 · 2 ↔ IC2 · 8/OSC1（OSC1）"
+        ]
+      },
+      "stages": [],
+      "consistent": 6
+    },
+    {
+      "id": 29,
+      "repo": "ESP8266_Thing",
+      "sha256": "740a8aa63ecfd4e98f27d33b6d914493ed61aeb6f3f9fed316bcb719a2c77a1e",
+      "ref": "U1",
+      "expected": "主控",
+      "parts": 62,
+      "now": {
+        "pass": false,
+        "role": false,
+        "grounded": 4,
+        "pending": 12,
+        "feature": "U1 的装配用途",
+        "candidates": [
+          "R16、D4"
+        ],
+        "active": 0,
+        "witness": "cf2e532de6ff0482d1e26bcbf6e97e4612f98b5ed2c42205ee84f0267dc82449",
+        "beginner": "按图纸型号族，这个器件用于无线射频通信。U1 的 24 脚（GPIO5） 通过电阻 R8 控制灯 D2。少了 U1，它就不能再控制这盏灯的亮灭。如果要去掉 U1，还需核对它的其他引脚有没有承担别的功能。",
+        "engineer": "标称用途为无线射频通信。U1 的 24 脚（GPIO5） 通过电阻 R8 控制灯 D2。少了 U1，它就不能再控制这盏灯的亮灭。如果要去掉 U1，还需核对它的其他引脚有没有承担别的功能。",
+        "evidence": [
+          "U1 · 1/VDDA@1 ↔ C1 · 1 ↔ C10 · 1（VCC）",
+          "U1 · 3/VDD3P3@3 ↔ C1 · 1 ↔ C10 · 1（VCC）",
+          "U1 · 4/VDD3P3@4 ↔ C1 · 1 ↔ C10 · 1（VCC）",
+          "U1 · 11/VDDPST@11 ↔ C1 · 1 ↔ C10 · 1（VCC）",
+          "U1 · 17/VDDPST@17 ↔ C1 · 1 ↔ C10 · 1（VCC）",
+          "U1 · 29/VDDD ↔ C1 · 1 ↔ C10 · 1（VCC）",
+          "U1 · 30/VDDA@30 ↔ C1 · 1 ↔ C10 · 1（VCC）",
+          "U1 · 2/LNA ↔ C8 · 1 ↔ L1 · 1（LNA）",
+          "U1.14 (GPIO2) → GPIO2/SDA → JP5.3",
+          "U1.16 (GPIO4) → GPIO4 → JP3.5",
+          "U1.24 (GPIO5) → GPIO5 → D2.A",
+          "U1.2 (LNA) → LNA → C8.1",
+          "图纸型号族 · 无线射频通信。按实装型号核对引脚表、工作模式和供电条件。"
+        ]
+      },
+      "extra": {
+        "category": "bypass",
+        "ref": "C10",
+        "nets": [
+          "VCC",
+          "GND"
+        ],
+        "pass": false,
+        "role": true,
+        "effect": false,
+        "evidence": false,
+        "loss": "留空后芯片仍与电源相连，但这里少了一颗能缓解电压波动的电容。",
+        "pending": false,
+        "beginner": "这颗电容靠充放电减小 U4 的输出电压波动。第一次装板先按图装。想少用几颗电容，先按芯片手册核对留下的电容有多大、焊在哪里，再实测电压，确认给主控的电也稳。",
+        "engineer": "该电容跨接 VCC 和 GND，为 U4 的输出端提供电源旁路。稳压器所需的有效电容及布局以器件规格为准。",
+        "pins": [
+          "C10 · 2 ↔ C1 · 2 ↔ C11 · 2（GND）",
+          "C10 · 1 ↔ U4 · 5/OUT ↔ U1 · 3/VDD3P3@3（VCC）"
+        ]
+      },
+      "stages": [],
+      "consistent": 6
+    },
+    {
+      "id": 30,
+      "repo": "Adafruit-Capacitive-Touch-HAT-PCB",
+      "sha256": "bf15c3cd835ef668b7ff74973a8c1e72a3d0051ffa7c040d4bb89ea9ab149167",
+      "ref": "U2",
+      "expected": "电容触摸",
+      "parts": 43,
+      "now": {
+        "pass": true,
+        "role": true,
+        "grounded": 5,
+        "pending": 15,
+        "feature": "U2 的 I²C 通信",
+        "candidates": [],
+        "active": 0,
+        "witness": "bfb41e5fdf1cbba8bbf32b04a3bc9725c57e1b99704090fd4108e6d254aeb575",
+        "beginner": "按图纸型号族，这个器件用于电容触摸检测。芯片通过 SDA 传数据，靠 SCL 确定读写节拍。去掉它就失去了这颗芯片的功能，其他设备是否受影响还要看各自的接线。",
+        "engineer": "标称用途为电容触摸检测。SDA　U2.3 (SDA) ↔ CONN1.1 ↔ RPI1.3 (SDA)。SCL　U2.2 (SCL) ↔ CONN1.2 ↔ RPI1.5 (SCL)。GND　U2.6 (VSS) ↔ C1.2 ↔ C3.2。不装将失去该芯片参与的总线功能。检查芯片用途、地址设定、上拉和其他总线设备。",
+        "evidence": [
+          "SDA　U2.3 (SDA) ↔ CONN1.1 ↔ RPI1.3 (SDA)",
+          "SCL　U2.2 (SCL) ↔ CONN1.2 ↔ RPI1.5 (SCL)",
+          "GND　U2.6 (VSS) ↔ C1.2 ↔ C3.2",
+          "U2.2 (SCL) → SCL → CONN1.2",
+          "U2.3 (SDA) → SDA → CONN1.1",
+          "U2.1 (#IRQ) → IRQ → D1.C",
+          "U2.4 (ADDR) → ADDR → ADDR.1",
+          "图纸型号族 · 电容触摸检测。核对感应电极、通道启用和灵敏度设置。"
+        ]
+      },
+      "extra": {
+        "category": "bypass",
+        "ref": "C3",
+        "nets": [
+          "3.3V",
+          "GND"
+        ],
+        "pass": false,
+        "role": true,
+        "effect": false,
+        "evidence": false,
+        "loss": "留空后芯片仍与电源相连，但这里少了一颗能缓解电压波动的电容。 想少装，先在试板上确认那些位置的电压也能保持稳定",
+        "pending": false,
+        "beginner": "芯片突然需要更多电流时，这颗电容会放电，让 3.3V 这条电源线的电压不容易一下子掉下去。第一次装板建议保留。几颗电容即使接在同一条线上，也可能各自给附近的芯片脚补电。想少装，先在试板上确认那些位置的电压也能保持稳定。",
+        "engineer": "该电容跨接 3.3V 和 GND，为本电源网提供旁路，有助于降低电压扰动。同网供电端包括 U1 · 8/VCC。",
+        "pins": [
+          "C3 · 2 ↔ C1 · 2 ↔ C4 · 2（GND）",
+          "C3 · 1 ↔ U1 · 8/VCC ↔ C1 · 1（3.3V）"
+        ]
+      },
+      "stages": [],
+      "consistent": 6
+    },
+    {
+      "id": 31,
+      "repo": "Adafruit-I2C-SPI-LCD-Backpack-PCB",
+      "sha256": "0d8541f365c4fea7a276bf6d732a669ca5e1dff6787e6275293f508f16decb51",
+      "ref": "IC1",
+      "expected": "端口扩展",
+      "parts": 29,
+      "now": {
+        "pass": true,
+        "role": true,
+        "grounded": 15,
+        "pending": 2,
+        "feature": "输入输出扩展与通信接口",
+        "candidates": [],
+        "active": 0,
+        "witness": "541c4bd396ebe9aa165692aa0ae5eb827491439f59a0567d24597a8a6904f646",
+        "beginner": "按元件库说明，这颗芯片用于输入输出扩展。图上引出了数据和时钟两根线，可供外部设备与它通信。不装将失去这颗芯片提供的功能。",
+        "engineer": "元件库标注的用途为输入输出扩展。IC1.18 (VCC) 接 5.0V，IC1.9 (GND) 接 GND。IC1.2 (SDA) 接 DATA_5V，IC1.1 (SCL) 接 CLOCK_5V。仅凭这些接线无法确认通信模式和固件配置。不装将失去这颗芯片提供的功能。 接线为 CLOCK_5V ↔ IC1.1 (SCL)，DATA_5V ↔ IC1.2 (SDA)，A2 ↔ IC1.3 (A2)，A1 ↔ IC1.4 (A1)。",
+        "evidence": [
+          "CLOCK_5V ↔ IC1.1 (SCL) ↔ IC2.11 (SCK)",
+          "DATA_5V ↔ IC1.2 (SDA) ↔ IC2.14 (SER)",
+          "A2 ↔ IC1.3 (A2)",
+          "A1 ↔ IC1.4 (A1)",
+          "A0 ↔ IC1.5 (A0)",
+          "CS ↔ IC1.6 (/RST)",
+          "GND ↔ IC1.9 (GND)",
+          "RS ↔ IC1.11 (GP1)",
+          "E ↔ IC1.12 (GP2)",
+          "DB4 ↔ IC1.13 (GP3)",
+          "DB5 ↔ IC1.14 (GP4)",
+          "DB6 ↔ IC1.15 (GP5)",
+          "DB7 ↔ IC1.16 (GP6)",
+          "LITE ↔ IC1.17 (GP7)",
+          "5.0V ↔ IC1.18 (VCC)",
+          "IC1.1 (SCL) → CLOCK_5V → IC2.11",
+          "IC1.2 (SDA) → DATA_5V → IC2.14",
+          "IC1.3 (A2) → A2 → A2.2",
+          "IC1.4 (A1) → A1 → A1.1",
+          "图纸型号族 · 输入输出扩展。按实装型号核对引脚表、工作模式和供电条件。"
+        ]
+      },
+      "extra": {
+        "category": "bypass",
+        "ref": "C1",
+        "nets": [
+          "5.0V",
+          "GND"
+        ],
+        "pass": false,
+        "role": true,
+        "effect": false,
+        "evidence": false,
+        "loss": "留空后芯片仍与电源相连，但这里少了一颗能缓解电压波动的电容。 想少装，先在试板上确认那些位置的电压也能保持稳定",
+        "pending": false,
+        "beginner": "芯片突然需要更多电流时，这颗电容会放电，让 5.0V 这条电源线的电压不容易一下子掉下去。第一次装板建议保留。几颗电容即使接在同一条线上，也可能各自给附近的芯片脚补电。想少装，先在试板上确认那些位置的电压也能保持稳定。",
+        "engineer": "该电容跨接 5.0V 和 GND，为本电源网提供旁路，有助于降低电压扰动。同网供电端包括 IC1 · 18/VCC。",
+        "pins": [
+          "C1 · 2 ↔ C2 · 2 ↔ C4 · 2（GND）",
+          "C1 · 1 ↔ IC1 · 18/VCC ↔ A0 · 2（5.0V）"
+        ]
+      },
+      "stages": [],
+      "consistent": 6
+    },
+    {
+      "id": 32,
+      "repo": "Analog_Digital_MUX_Breakout",
+      "sha256": "5bb39ca81efcf248f6fb680c5b4eba4ba4b9e6f1aec0c7223e50122347ec8a05",
+      "ref": "U1",
+      "expected": "总线选通",
+      "parts": 5,
+      "now": {
+        "pass": true,
+        "role": true,
+        "grounded": 4,
+        "pending": 1,
+        "feature": "U1 的装配用途",
+        "candidates": [],
+        "active": 0,
+        "witness": "4485561a84f8a0104ca93e236f4db6b6ab673876a14e81b1b357c3809abac969",
+        "beginner": "按图纸型号族，这个器件用于多路复用与通道切换。典型作用是按选择信号把不同通道接到公共端。留空会断开它与周边器件的连接。",
+        "engineer": "U1 的标称用途为多路复用与通道切换。U1.1 (COM) → SIG → JP3.8，U1.2 (CHAN7) → C7 → JP1.8。图上能确认接线，不能确认当前工作状态。核对通道控制、复位状态和各侧上拉。",
+        "evidence": [
+          "U1 · 1/COM ↔ JP3 · 8（SIG）",
+          "U1 · 2/CHAN7 ↔ JP1 · 8（C7）",
+          "U1 · 3/CHAN6 ↔ JP1 · 7（C6）",
+          "U1 · 4/CHAN5 ↔ JP1 · 6（C5）",
+          "U1 · 5/CHAN4 ↔ JP1 · 5（C4）",
+          "U1 · 6/CHAN3 ↔ JP1 · 4（C3）",
+          "U1 · 7/CHAN2 ↔ JP1 · 3（C2）",
+          "U1 · 8/CHAN1 ↔ JP1 · 2（C1）",
+          "U1.1 (COM) → SIG → JP3.8",
+          "U1.2 (CHAN7) → C7 → JP1.8",
+          "U1.3 (CHAN6) → C6 → JP1.7",
+          "U1.4 (CHAN5) → C5 → JP1.6",
+          "图纸型号族 · 多路复用与通道切换。核对通道控制、复位状态和各侧上拉。"
+        ]
+      },
+      "extra": {
+        "category": "bypass",
+        "ref": "C1",
+        "nets": [
+          "VCC",
+          "GND"
+        ],
+        "pass": false,
+        "role": true,
+        "effect": false,
+        "evidence": false,
+        "loss": "留空后芯片仍与电源相连，但这里少了一颗能缓解电压波动的电容。 想少装，先在试板上确认那些位置的电压也能保持稳定",
+        "pending": false,
+        "beginner": "芯片突然需要更多电流时，这颗电容会放电，让 VCC 这条电源线的电压不容易一下子掉下去。第一次装板建议保留。几颗电容即使接在同一条线上，也可能各自给附近的芯片脚补电。想少装，先在试板上确认那些位置的电压也能保持稳定。",
+        "engineer": "该电容跨接 VCC 和 GND，为本电源网提供旁路，有助于降低电压扰动。同网供电端包括 U1 · 24/VCC。",
+        "pins": [
+          "C1 · 2 ↔ JP3 · 1 ↔ R1 · 1（GND）",
+          "C1 · 1 ↔ U1 · 24/VCC ↔ JP3 · 2（VCC）"
+        ]
+      },
+      "stages": [],
+      "consistent": 6
+    },
+    {
+      "id": 33,
+      "repo": "Adafruit-VCNL40X0-PCB",
+      "sha256": "be05f3b00edd216144c9fb56141c6ef585da73662aa72f34e619edb836769bc9",
+      "ref": "U1",
+      "expected": "接近与环境光",
+      "parts": 10,
+      "now": {
+        "pass": true,
+        "role": true,
+        "grounded": 6,
+        "pending": 0,
+        "feature": "光照检测与通信接口",
+        "candidates": [],
+        "active": 0,
+        "witness": "30160af71a0655e133620d515d03586f89dfef350b41b1cd8d44901ae3b3e1cd",
+        "beginner": "按图纸型号族，这个器件用于接近与手势检测。按元件库说明，这颗芯片用于光照检测。图上引出了数据和时钟两根线，可供外部设备与它通信。不装将失去这颗芯片提供的功能。",
+        "engineer": "标称用途为接近与手势检测。元件库标注的用途为光照检测。U1.7 (VDD) 接 3.3V，U1.12 (GND1) 接 GND。U1.4 (SDA) 接 SDA，U1.5 (SCL) 接 SCL。仅凭这些接线无法确认通信模式和固件配置。不装将失去这颗芯片提供的功能。 接线为 VIN ↔ U1.1 (IR_A)，SDA ↔ U1.4 (SDA)，SCL ↔ U1.5 (SCL)，INT ↔ U1.6 (INT)。",
+        "evidence": [
+          "VIN ↔ U1.1 (IR_A)",
+          "SDA ↔ U1.4 (SDA) ↔ JP2.2",
+          "SCL ↔ U1.5 (SCL) ↔ JP2.3",
+          "INT ↔ U1.6 (INT)",
+          "3.3V ↔ U1.7 (VDD)",
+          "GND ↔ U1.12 (GND1) ↔ U1.13 (GND2)",
+          "U1.4 (SDA) → SDA → JP2.2",
+          "U1.5 (SCL) → SCL → JP2.3",
+          "U1.6 (INT) → INT → JP2.1",
+          "U1.1 (IR_A) → VIN → C2.1",
+          "图纸型号族 · 接近与手势检测。核对发光端、接收窗口、中断线及配置寄存器，确认启用了哪些检测模式。"
+        ]
+      },
+      "extra": {
+        "category": "pull",
+        "ref": "R1",
+        "nets": [
+          "SDA",
+          "VIN"
+        ],
+        "pass": true,
+        "role": true,
+        "effect": true,
+        "evidence": true,
+        "loss": "SDA 失去这条上拉路径。还要查其他板卡和内部上拉，不能断言线路一定悬空。 少装会移除这一路偏置。 若不装 R1，SDA 失去这条上拉路径",
+        "pending": false,
+        "beginner": "R1 接在 VIN 和 SDA 之间。I²C 设备只主动拉低，大家松手时，R1 帮数据线回到高电平。阻值过大升得慢，过小又让拉低的一方承受更大电流。",
+        "engineer": "SDA 数据上拉电阻。R1 10000 Ω 从 VIN 上拉 SDA，接 U1.4 (SDA)。按开漏总线估算，tᵣ ≈ 0.8473 × R等效 × C总线。 等效上拉 10000 Ω。若不装 R1，SDA 失去这条上拉路径。还要查其他板卡和内部上拉，不能断言线路一定悬空。",
+        "pins": [
+          "SDA ↔ R1.1 ↔ U1.4 (SDA)",
+          "VIN ↔ R1.2",
+          "R1 10000 Ω 从 VIN 上拉 SDA，接 U1.4 (SDA)。按开漏总线估算，tᵣ ≈ 0.8473 × R等效 × C总线。",
+          "等效上拉 10000 Ω"
+        ]
+      },
+      "stages": [
+        {
+          "ref": "R1",
+          "role": "SDA 数据上拉电阻",
+          "family": "pull"
+        },
+        {
+          "ref": "R2",
+          "role": "SCL 时钟上拉电阻",
+          "family": "pull"
+        }
+      ],
+      "consistent": 6
+    },
+    {
+      "id": 34,
+      "repo": "Adafruit-96x64-RGB-OLED-Breakout-PCB",
+      "sha256": "9ff04877acf982a8d95d6930228955cd43131a094c9e2567d71556a24afdd917",
+      "ref": "U2",
+      "expected": "逻辑电平转换",
+      "parts": 17,
+      "now": {
+        "pass": false,
+        "role": false,
+        "grounded": 14,
+        "pending": 1,
+        "feature": "信号电平转换",
+        "candidates": [],
+        "active": 0,
+        "witness": "1b96c5a7354cb1d0847bf240959a8042e60fb951feef152d39914ebbf05a1aba",
+        "beginner": "它连接两侧的信号线，让不同电平的电路交换信号。留空会失去经这颗芯片的信号通路。",
+        "engineer": "元件库标为电平转换器。U2.3 (1A) 接 RESET_5V，U2.2 (1Y) 接 RESET_3.3，U2.5 (2A) 接 DC_5V，U2.4 (2Y) 接 DC_3.3，U2.7 (3A) 接 SCK_5V，U2.6 (3Y) 接 SCK_3.3，U2.9 (4A) 接 MOSI_5V，U2.10 (4Y) 接 MOSI_3.3，U2.11 (5A) 接 LCD_CS_5V，U2.12 (5Y) 接 LCD_CS_3.3，U2.14 (6A) 接 SD_CS_5V，U2.15 (6Y) 接 SD_CS_3.3。接线不能证明通道已使能。留空会失去经这颗芯片的信号通路。 接线为 3.3V ↔ U2.1 (VCC)，RESET_3.3 ↔ U2.2 (1Y)，RESET_5V ↔ U2.3 (1A)，DC_3.3 ↔ U2.4 (2Y)。",
+        "evidence": [
+          "3.3V ↔ U2.1 (VCC)",
+          "RESET_3.3 ↔ U2.2 (1Y) ↔ LCD1.9 (RES#)",
+          "RESET_5V ↔ U2.3 (1A) ↔ JP2.6",
+          "DC_3.3 ↔ U2.4 (2Y) ↔ LCD1.10 (D/C#)",
+          "DC_5V ↔ U2.5 (2A) ↔ JP2.5",
+          "SCK_3.3 ↔ U2.6 (3Y) ↔ CN1.5 (SCLK)",
+          "SCK_5V ↔ U2.7 (3A) ↔ JP2.4",
+          "GND ↔ U2.8 (GND)",
+          "MOSI_5V ↔ U2.9 (4A) ↔ JP2.3",
+          "MOSI_3.3 ↔ U2.10 (4Y) ↔ CN1.3 (DATA_IN)",
+          "LCD_CS_5V ↔ U2.11 (5A) ↔ JP2.7",
+          "LCD_CS_3.3 ↔ U2.12 (5Y) ↔ LCD1.8 (CS#)",
+          "SD_CS_5V ↔ U2.14 (6A) ↔ JP2.8",
+          "SD_CS_3.3 ↔ U2.15 (6Y) ↔ CN1.2 (CS)",
+          "U2.2 (1Y) → RESET_3.3 → LCD1.9",
+          "U2.3 (1A) → RESET_5V → JP2.6",
+          "U2.4 (2Y) → DC_3.3 → LCD1.10",
+          "U2.5 (2A) → DC_5V → JP2.5",
+          "图纸型号族 · 电平转换。按实装型号核对引脚表、工作模式和供电条件。"
+        ]
+      },
+      "extra": null,
+      "stages": [],
+      "consistent": 6
+    },
+    {
+      "id": 35,
+      "repo": "RP2040-Based-Tester-Brains-PCB",
+      "sha256": "718375f09eb561bcff5ec1a73ddec7fcbf2b7e371bccadb8dd5376a85acf055f",
+      "ref": "IC1",
+      "expected": "LED驱动",
+      "parts": 40,
+      "now": {
+        "pass": true,
+        "role": true,
+        "grounded": 4,
+        "pending": 9,
+        "feature": "IC1 的装配用途",
+        "candidates": [],
+        "active": 0,
+        "witness": "59c52b5aacfb4a4b3235b74708801ca6d3aaf24f160011cbf458d2227ceb68cf",
+        "beginner": "按KiCad 符号库，这个器件用于LED 亮度驱动。典型作用是控制灯的点亮和亮度。留空会断开它与周边器件的连接。",
+        "engineer": "IC1 的标称用途为LED 亮度驱动。IC1.1 (R) → LCD_RED → JP1.31，IC1.2 (G) → LCD_GREEN → JP1.33。图上能确认接线，不能确认当前工作状态。按实装型号核对引脚表、工作模式和供电条件。",
+        "evidence": [
+          "IC1 · 1/R ↔ JP1 · 31 ↔ JP1 · 32（LCD_RED）",
+          "IC1 · 2/G ↔ JP1 · 33 ↔ JP1 · 34（LCD_GREEN）",
+          "IC1 · 3/B ↔ JP1 · 35 ↔ JP1 · 36（LCD_BLUE）",
+          "IC1 · 4/GND ↔ C1 · 2 ↔ C2 · 2（GND）",
+          "IC1 · 6/DIN ↔ CB1 · S33/GPIO13 ↔ CB1 · S34/GPIO13（LCD_NEO）",
+          "IC1 · 8/VDD ↔ C2 · 1 ↔ C3 · 1（3.3V）",
+          "IC1.1 (R) → LCD_RED → JP1.31",
+          "IC1.2 (G) → LCD_GREEN → JP1.33",
+          "IC1.3 (B) → LCD_BLUE → JP1.35",
+          "IC1.6 (DIN) → LCD_NEO → CB1.S33",
+          "KiCad 符号库 · LED 亮度驱动。按实装型号核对引脚表、工作模式和供电条件。"
+        ]
+      },
+      "extra": null,
+      "stages": [],
+      "consistent": 6
+    },
+    {
+      "id": 36,
+      "repo": "Adafruit-PiTFT-Plus-3.2-PCB",
+      "sha256": "3f971ebce747d5d0c9af17447ffdfb84d41233c9916a2991811dcf308c0a9d33",
+      "ref": "U$1",
+      "expected": "显示",
+      "parts": 42,
+      "now": {
+        "pass": true,
+        "role": true,
+        "grounded": 4,
+        "pending": 4,
+        "feature": "U$1 的装配用途",
+        "candidates": [],
+        "active": 0,
+        "witness": "abf0ea85f4336cb3d9fbe9c7d7c00663d5a3c3b37ea2acb4179453a71c55ef6b",
+        "beginner": "按图纸型号族，这个器件用于屏幕显示。典型作用是把送来的文字或图像显示在屏幕上。留空会断开它与周边器件的连接。",
+        "engineer": "U$1 的标称用途为屏幕显示。U$1.33 (SDO) → MISO → JP1.21，U$1.34 (SDI) → SDI → R23.2。图上能确认接线，不能确认当前工作状态。按实装型号核对引脚表、工作模式和供电条件。",
+        "evidence": [
+          "U$1 · 1/LEDK ↔ Q2 · 3/D（N$22）",
+          "U$1 · 2/LEDA@1 ↔ R1 · 2（N$2）",
+          "U$1 · 3/LEDA@2 ↔ R15 · 2（N$23）",
+          "U$1 · 4/LEDA@3 ↔ R16 · 2（N$24）",
+          "U$1 · 5/LEDA@4 ↔ R17 · 2（N$25）",
+          "U$1 · 6/IM0 ↔ C1 · 2 ↔ C4 · 2（GND）",
+          "U$1 · 43/GND@1 ↔ C1 · 2 ↔ C4 · 2（GND）",
+          "U$1 · 50/GND@2 ↔ C1 · 2 ↔ C4 · 2（GND）",
+          "U$1.33 (SDO) → MISO → JP1.21",
+          "U$1.34 (SDI) → SDI → R23.2",
+          "U$1.1 (LEDK) → N$22 → Q2.3",
+          "U$1.2 (LEDA@1) → N$2 → R1.2",
+          "图纸型号族 · 屏幕显示。按实装型号核对引脚表、工作模式和供电条件。"
+        ]
+      },
+      "extra": {
+        "category": "bypass",
+        "ref": "C4",
+        "nets": [
+          "3.3V",
+          "GND"
+        ],
+        "pass": false,
+        "role": true,
+        "effect": false,
+        "evidence": false,
+        "loss": "留空后芯片仍与电源相连，但这里少了一颗能缓解电压波动的电容。 想少装，先在试板上确认那些位置的电压也能保持稳定",
+        "pending": false,
+        "beginner": "芯片突然需要更多电流时，这颗电容会放电，让 3.3V 这条电源线的电压不容易一下子掉下去。第一次装板建议保留。几颗电容即使接在同一条线上，也可能各自给附近的芯片脚补电。想少装，先在试板上确认那些位置的电压也能保持稳定。",
+        "engineer": "该电容跨接 3.3V 和 GND，为本电源网提供旁路，有助于降低电压扰动。同网供电端包括 IC5 · 3/VCC。",
+        "pins": [
+          "C4 · 2 ↔ C1 · 2 ↔ IC5 · 1/GND（GND）",
+          "C4 · 1 ↔ IC5 · 3/VCC ↔ C1 · 1（3.3V）"
+        ]
+      },
+      "stages": [],
+      "consistent": 6
+    },
+    {
+      "id": 37,
+      "repo": "Adafruit-TCS3448-14-Channel-Light-Color-Sensor-Breakout-PCB",
+      "sha256": "bda7b4b6cfae0cb4bdd40666d84d847db167c371915ec6d3b6841b66ae526a72",
+      "ref": "U1",
+      "expected": "双路稳压",
+      "parts": 18,
+      "now": {
+        "pass": true,
+        "role": true,
+        "grounded": 4,
+        "pending": 3,
+        "feature": "U1 的装配用途",
+        "candidates": [],
+        "active": 0,
+        "witness": "0dcfb5b8475a69d661408a86fd975870725733bc5365a8f50f9e2e39e6e5c7de",
+        "beginner": "按图纸型号族，这个器件用于稳压与电源转换。典型作用是将输入电源调节为后级所需的供电。留空会断开它与周边器件的连接。",
+        "engineer": "U1 的标称用途为稳压与电源转换。U1.1 (VOUT2) → 3.3V → C4.1，U1.3 (EN2) → VCC → C2.1。图上能确认接线，不能确认当前工作状态。核对输入范围、使能脚与输出电容。",
+        "evidence": [
+          "U1 · 1/VOUT2 ↔ C4 · 1 ↔ R1 · 1（3.3V）",
+          "U1 · 2/GND ↔ C1 · 2 ↔ C2 · 2（GND）",
+          "U1 · 3/EN2 ↔ C2 · 1 ↔ CONN3 · 2/V+（VCC）",
+          "U1 · 4/EN1 ↔ C2 · 1 ↔ CONN3 · 2/V+（VCC）",
+          "U1 · 5/VIN ↔ C2 · 1 ↔ CONN3 · 2/V+（VCC）",
+          "U1 · 6/VOUT1 ↔ C3 · 1 ↔ Q2 · 2/G（1.8V）",
+          "U1.1 (VOUT2) → 3.3V → C4.1",
+          "U1.3 (EN2) → VCC → C2.1",
+          "U1.6 (VOUT1) → 1.8V → C3.1",
+          "U1.2 (GND) → GND → C1.2",
+          "图纸型号族 · 稳压与电源转换。核对输入范围、使能脚与输出电容。"
+        ]
+      },
+      "extra": null,
+      "stages": [],
+      "consistent": 6
+    },
+    {
+      "id": 38,
+      "repo": "Adafruit-WCH-CH9102F-Friend-PCB",
+      "sha256": "9508a2b89bbb403e43e1b850dfa9a986e75b5c08f419f2885610413d509e1821",
+      "ref": "IC1",
+      "expected": "USB转串口",
+      "parts": 19,
+      "now": {
+        "pass": true,
+        "role": true,
+        "grounded": 8,
+        "pending": 0,
+        "feature": "USB 转串口",
+        "candidates": [],
+        "active": 0,
+        "witness": "ebcd66b01e6980146ca9fe448b7b9ea2beadc67203e3daba8d76add2aedba93a",
+        "beginner": "按KiCad 符号库，这个器件用于USB 转串口桥接。它让电脑通过 USB 和板上的芯片收发数据。少装会失去这条 USB 串口通道。若下载程序或看日志靠它，就要保留。",
+        "engineer": "标称用途为USB 转串口桥接。IC1.3 (D+) 接 D+，IC1.4 (D-) 接 D-，IC1.21 (TXD) 接 TXD，IC1.20 (RXD) 接 RXD。IC1 的 TX 发送到 TXD，RX 从 RXD 接收。少装会失去这条 USB 串口通道。若下载程序或看日志靠它，就要保留。",
+        "evidence": [
+          "IC1.3 (D+) → D+ ↔ X2.A6 (D+)、X2.B6 (D+)",
+          "IC1.4 (D-) → D- ↔ X2.A7 (D-)、X2.B7 (D-)",
+          "IC1.21 (TXD) → TXD ↔ JP1.4 (4)、JP2.4 (4)",
+          "IC1.20 (RXD) → RXD ↔ JP1.5 (5)、JP2.3 (3)",
+          "IC1.6 (VDD) → 3.3V ↔ C1.1 (1)、C3.1 (1)、JP4.2 (2)",
+          "IC1.2 (GND) → GND ↔ C1.2 (2)、C2.2 (2)、C3.2 (2)",
+          "IC1.3 (D+) → D+ → X2.A6",
+          "IC1.4 (D-) → D- → X2.A7",
+          "IC1.11 (GPIO3) → GPIO3 → JP4.5",
+          "IC1.12 (GPIO2) → GPIO2 → JP4.6",
+          "KiCad 符号库 · USB 转串口桥接。按实装型号核对引脚表、工作模式和供电条件。"
+        ]
+      },
+      "extra": {
+        "category": "bypass",
+        "ref": "C1",
+        "nets": [
+          "3.3V",
+          "GND"
+        ],
+        "pass": false,
+        "role": true,
+        "effect": false,
+        "evidence": false,
+        "loss": "留空后芯片仍与电源相连，但这里少了一颗能缓解电压波动的电容。 想少装，先在试板上确认那些位置的电压也能保持稳定",
+        "pending": false,
+        "beginner": "芯片突然需要更多电流时，这颗电容会放电，让 3.3V 这条电源线的电压不容易一下子掉下去。第一次装板建议保留。几颗电容即使接在同一条线上，也可能各自给附近的芯片脚补电。想少装，先在试板上确认那些位置的电压也能保持稳定。",
+        "engineer": "该电容跨接 3.3V 和 GND，为本电源网提供旁路，有助于降低电压扰动。同网供电端包括 IC1 · 6/VDD。",
+        "pins": [
+          "C1 · 2 ↔ C2 · 2 ↔ C3 · 2（GND）",
+          "C1 · 1 ↔ IC1 · 6/VDD ↔ C3 · 1（3.3V）"
+        ]
+      },
+      "stages": [],
+      "consistent": 6
+    },
+    {
+      "id": 39,
+      "repo": "Qwiic_Magnetometer_MLX90393",
+      "sha256": "acba7b6ce666b33f419dc1fc0ddf62176113bbf2099a5b473f66e02aa4ff70a1",
+      "ref": "U1",
+      "expected": "磁场测量",
+      "parts": 13,
+      "now": {
+        "pass": true,
+        "role": true,
+        "grounded": 10,
+        "pending": 0,
+        "feature": "磁场检测与通信接口",
+        "candidates": [
+          "J4"
+        ],
+        "active": 0,
+        "witness": "86b2f0802a32db057893dddbd140b0bf8c2f1f3e44d980364980f7240fd2a821",
+        "beginner": "按元件库说明，这颗芯片用于磁场检测。图上引出了数据和时钟两根线，可供外部设备与它通信。不装将失去这颗芯片提供的功能。",
+        "engineer": "元件库标注的用途为磁场检测。U1.15 (VDD) 接 3.3V，U1.13 (GND) 接 GND。U1.5 (SDA/MOSI) 接 SDA，U1.3 (SCL/SCLK) 接 SCL。仅凭这些接线无法确认通信模式和固件配置。不装将失去这颗芯片提供的功能。 接线为 INT ↔ U1.1 (INT)，CS ↔ U1.2 (SENB/CS)，SCL ↔ U1.3 (SCL/SCLK)，SDA ↔ U1.5 (SDA/MOSI)。",
+        "evidence": [
+          "INT ↔ U1.1 (INT)",
+          "CS ↔ U1.2 (SENB/CS)",
+          "SCL ↔ U1.3 (SCL/SCLK) ↔ J1.4",
+          "SDA ↔ U1.5 (SDA/MOSI) ↔ J1.3",
+          "MISO ↔ U1.6 (MISO)",
+          "TRIG ↔ U1.7 (INT/TRIG)",
+          "3.3V ↔ U1.8 (VDDIO) ↔ U1.15 (VDD)",
+          "A1 ↔ U1.11 (A1)",
+          "A0 ↔ U1.12 (A0)",
+          "GND ↔ U1.13 (GND)",
+          "U1.1 (INT) → INT → J1.5",
+          "U1.3 (SCL/SCLK) → SCL → J1.4",
+          "U1.5 (SDA/MOSI) → SDA → J1.3",
+          "U1.6 (MISO) → MISO → J2.4",
+          "图纸型号族 · 磁场检测。按实装型号核对引脚表、工作模式和供电条件。"
+        ]
+      },
+      "extra": {
+        "category": "bypass",
+        "ref": "C1",
+        "nets": [
+          "3.3V",
+          "GND"
+        ],
+        "pass": false,
+        "role": true,
+        "effect": false,
+        "evidence": false,
+        "loss": "留空后芯片仍与电源相连，但这里少了一颗能缓解电压波动的电容。 想少装，先在试板上确认那些位置的电压也能保持稳定",
+        "pending": false,
+        "beginner": "芯片突然需要更多电流时，这颗电容会放电，让 3.3V 这条电源线的电压不容易一下子掉下去。第一次装板建议保留。几颗电容即使接在同一条线上，也可能各自给附近的芯片脚补电。想少装，先在试板上确认那些位置的电压也能保持稳定。",
+        "engineer": "该电容跨接 3.3V 和 GND，为本电源网提供旁路，有助于降低电压扰动。同网供电端包括 U1 · 15/VDD。",
+        "pins": [
+          "C1 · 2 ↔ C4 · 2 ↔ J1 · 1（GND）",
+          "C1 · 1 ↔ U1 · 15/VDD ↔ C4 · 1（3.3V）"
+        ]
+      },
+      "stages": [],
+      "consistent": 6
+    },
+    {
+      "id": 40,
+      "repo": "Adafruit-50pin-to-40pin-TFT-with-AR1100-Adapter-PCB",
+      "sha256": "d9d8f3937be6936307302f054dcefcc93b26ae1776ec741c53688b6ecd36834c",
+      "ref": "IC1",
+      "expected": "电阻式触屏",
+      "parts": 21,
+      "now": {
+        "pass": true,
+        "role": true,
+        "grounded": 4,
+        "pending": 3,
+        "feature": "IC1 的装配用途",
+        "candidates": [
+          "R3、LED1"
+        ],
+        "active": 0,
+        "witness": "de5d0ce97b095d7c1a9902c473d2e956f4dd50b9451b193579cc7f313d3c589a",
+        "beginner": "按原厂产品资料，这个器件用于电阻触摸屏控制器。典型作用是读取触摸屏两轴的电压，计算按下位置。留空会断开它与周边器件的连接。",
+        "engineer": "IC1 的标称用途为电阻触摸屏控制器。IC1.18 (D-) → D- → X1.D-，IC1.19 (D+) → D+ → X1.D+。图上能确认接线，不能确认当前工作状态。核对 X、Y 电极接法和触点校准，别把背光当作触摸接口。",
+        "evidence": [
+          "IC1 · 1/VDD ↔ C1 · 2 ↔ C2 · 2（5.0V）",
+          "IC1 · 4/MODE ↔ C1 · 2 ↔ C2 · 2（5.0V）",
+          "IC1 · 2/OSC1 ↔ Y1 · 1（N$1）",
+          "IC1 · 3/OSC2 ↔ Y1 · 3（N$2）",
+          "IC1 · 5/LED ↔ LED2 · A（N$8）",
+          "IC1 · 6/(Y+) ↔ C1 · 1 ↔ C2 · 1（GND）",
+          "IC1 · 8/SY- ↔ C1 · 1 ↔ C2 · 1（GND）",
+          "IC1 · 9/SX+ ↔ C1 · 1 ↔ C2 · 1（GND）",
+          "IC1.18 (D-) → D- → X1.D-",
+          "IC1.19 (D+) → D+ → X1.D+",
+          "IC1.2 (OSC1) → N$1 → Y1.1",
+          "IC1.3 (OSC2) → N$2 → Y1.3",
+          "原厂产品资料 · 电阻触摸屏控制器。核对 X、Y 电极接法和触点校准，别把背光当作触摸接口。"
+        ]
+      },
+      "extra": {
+        "category": "bypass",
+        "ref": "C2",
+        "nets": [
+          "GND",
+          "5.0V"
+        ],
+        "pass": false,
+        "role": true,
+        "effect": false,
+        "evidence": false,
+        "loss": "留空后芯片仍与电源相连，但这里少了一颗能缓解电压波动的电容。 想少装，先在试板上确认那些位置的电压也能保持稳定",
+        "pending": false,
+        "beginner": "芯片突然需要更多电流时，这颗电容会放电，让 5.0V 这条电源线的电压不容易一下子掉下去。第一次装板建议保留。几颗电容即使接在同一条线上，也可能各自给附近的芯片脚补电。想少装，先在试板上确认那些位置的电压也能保持稳定。",
+        "engineer": "该电容跨接 5.0V 和 GND，为本电源网提供旁路，有助于降低电压扰动。同网供电端包括 IC1 · 1/VDD。",
+        "pins": [
+          "C2 · 1 ↔ C1 · 1 ↔ C3 · 2（GND）",
+          "C2 · 2 ↔ IC1 · 1/VDD ↔ C1 · 2（5.0V）"
+        ]
+      },
+      "stages": [],
+      "consistent": 6
+    },
+    {
+      "id": 41,
+      "repo": "Adafruit-NeoPixel-Shield-PCB",
+      "sha256": "32ccc621f88d4e3f4e7ff35810defa5d5ce1b043f8e6cb0f404289f5fa448d2b",
+      "ref": "U1",
+      "expected": "扩展板接口",
+      "parts": 83,
+      "now": {
+        "pass": false,
+        "role": false,
+        "grounded": 4,
+        "pending": 4,
+        "feature": "U1 的装配用途",
+        "candidates": [],
+        "active": 0,
+        "witness": "de1ed1fc96df0d2528322a5db0f0aacf8ed5b7b047d93c55072abb01ea6dd7f1",
+        "beginner": "U1 的 5V 脚与SJ1 的 2 脚 直接相连。留空后，U1 不再接入 N$41。还需确认这个脚在 ARDUINOR3 上负责输入、输出还是供电，才能判断SJ1 的哪项功能会受影响。",
+        "engineer": "U1 的 5V 脚与SJ1 的 2 脚 直接相连。留空后，U1 不再接入 N$41。还需确认这个脚在 ARDUINOR3 上负责输入、输出还是供电，才能判断SJ1 的哪项功能会受影响。",
+        "evidence": [
+          "U1 · 5V ↔ SJ1 · 2（N$41）",
+          "U1 · D6 ↔ JP1 · 1 ↔ JP1 · 2（N$44）",
+          "U1 · GND ↔ C1 · 2 ↔ C10 · 2（GND）",
+          "U1 · GND1 ↔ C1 · 2 ↔ C10 · 2（GND）",
+          "U1 · GND2 ↔ C1 · 2 ↔ C10 · 2（GND）",
+          "U1 · RESET//RESET ↔ SW1 · B/S ↔ SW1 · B'/S1（N$40）",
+          "U1.D6 → N$44 → JP1.1",
+          "U1.RESET (/RESET) → N$40 → SW1.B",
+          "U1.5V → N$41 → SJ1.2",
+          "U1.GND → GND → C1.2"
+        ]
+      },
+      "extra": null,
+      "stages": [],
+      "consistent": 6
+    },
+    {
+      "id": 42,
+      "repo": "Adafruit-MPR121-PCB",
+      "sha256": "957554b07247ce6c8478179f3005ee49a53135b01857d12a0a4e9079b21a9229",
+      "ref": "U1",
+      "expected": "电容触摸",
+      "parts": 18,
+      "now": {
+        "pass": true,
+        "role": true,
+        "grounded": 5,
+        "pending": 1,
+        "feature": "U1 的 I²C 通信",
+        "candidates": [
+          "R1",
+          "R3"
+        ],
+        "active": 0,
+        "witness": "a4aaff5bc386559446b788d687d1fca974add7303aa2da9cc40cb370682f7dee",
+        "beginner": "按图纸型号族，这个器件用于电容触摸检测。芯片通过 SDA_3V 传数据，靠 SCL_3V 确定读写节拍。去掉它就失去了这颗芯片的功能，其他设备是否受影响还要看各自的接线。",
+        "engineer": "标称用途为电容触摸检测。SDA_3V　U1.3 (SDA) ↔ Q1.2 (S) ↔ R1.1。SCL_3V　U1.2 (SCL) ↔ Q2.2 (S) ↔ R3.1。GND　U1.6 (VSS) ↔ C1.2 ↔ C2.2。不装将失去该芯片参与的总线功能。检查芯片用途、地址设定、上拉和其他总线设备。",
+        "evidence": [
+          "SDA_3V　U1.3 (SDA) ↔ Q1.2 (S) ↔ R1.1",
+          "SCL_3V　U1.2 (SCL) ↔ Q2.2 (S) ↔ R3.1",
+          "GND　U1.6 (VSS) ↔ C1.2 ↔ C2.2",
+          "U1.2 (SCL) → SCL_3V → Q2.2",
+          "U1.3 (SDA) → SDA_3V → Q1.2",
+          "U1.1 (#IRQ) → IRQ → D1.C",
+          "U1.4 (ADDR) → ADDR → JP2.4",
+          "图纸型号族 · 电容触摸检测。核对感应电极、通道启用和灵敏度设置。"
+        ]
+      },
+      "extra": {
+        "category": "shift",
+        "ref": "Q1",
+        "nets": [
+          "3.3V",
+          "SDA_3V",
+          "SDA_5V"
+        ],
+        "pass": true,
+        "role": true,
+        "effect": true,
+        "evidence": true,
+        "loss": "两侧的数据线失去这条双向低电平通路。另一路仍连接也无法代替它。 留空会断开这颗开关提供的通路。还要靠这条路送电，就保留它。 若不装 Q1，两侧的数据线失去这条双向低电平通路",
+        "pending": false,
+        "beginner": "Q1 给 I²C 的数据线做双向电平转换。两边各用自己的电源表示高电平，一边拉低时由 Q1 把低电平传过去。Q2 单独照顾时钟线。",
+        "engineer": "SDA 双向电平转换。Q1 的 G 接 3.3V，S 接 SDA_3V，D 接 SDA_5V。R1、R2 分别上拉到 3.3V 和 VIN。Q2 对应 SCL。按开漏方式分析。 R1 10000 Ω，R2 10000 Ω。若不装 Q1，两侧的数据线失去这条双向低电平通路。另一路仍连接也无法代替它。",
+        "pins": [
+          "3.3V ↔ Q1.1 (G) ↔ R1.2 ↔ Q2.1 (G)",
+          "SDA_3V ↔ Q1.2 (S) ↔ R1.1",
+          "SDA_5V ↔ Q1.3 (D) ↔ R2.1",
+          "VIN ↔ R2.2",
+          "SCL_3V ↔ Q2.2 (S)",
+          "SCL_5V ↔ Q2.3 (D)",
+          "Q1 的 G 接 3.3V，S 接 SDA_3V，D 接 SDA_5V。R1、R2 分别上拉到 3.3V 和 VIN。Q2 对应 SCL。按开漏方式分析。",
+          "R1 10000 Ω，R2 10000 Ω",
+          "Q1.1 (G) 接 3.3V ↔ C2.1",
+          "Q1.2 (S) 接 SDA_3V ↔ R1.1",
+          "Q1.3 (D) 接 SDA_5V ↔ JP2.5"
+        ]
+      },
+      "stages": [
+        {
+          "ref": "Q1",
+          "role": "SDA 双向电平转换",
+          "family": "shift"
+        },
+        {
+          "ref": "Q2",
+          "role": "SCL 双向电平转换",
+          "family": "shift"
+        },
+        {
+          "ref": "R1",
+          "role": "SDA 源极侧上拉电阻",
+          "family": "shift"
+        },
+        {
+          "ref": "R2",
+          "role": "SDA 漏极侧上拉电阻",
+          "family": "shift"
+        },
+        {
+          "ref": "R3",
+          "role": "SCL 源极侧上拉电阻",
+          "family": "shift"
+        },
+        {
+          "ref": "R4",
+          "role": "SCL 漏极侧上拉电阻",
+          "family": "shift"
+        }
+      ],
+      "consistent": 6
+    },
+    {
+      "id": 43,
+      "repo": "Adafruit-BMP5xx-Temperature-and-Pressure-Sensor-PCB",
+      "sha256": "e4cd064a17b11cd5546841ce73480274f21faaf6a81b5eb670142db58d253123",
+      "ref": "IC1",
+      "expected": "气压",
+      "parts": 16,
+      "now": {
+        "pass": true,
+        "role": true,
+        "grounded": 7,
+        "pending": 0,
+        "feature": "气压检测",
+        "candidates": [
+          "R5、D1"
+        ],
+        "active": 0,
+        "witness": "41ae786abe17ad04f4fbedbfea6609182181d559b0a353e1a75add7c4b2724c8",
+        "beginner": "按图纸型号族，这个器件用于气压检测。这颗传感器测量周围的气压，板上的程序可以通过数据线读取测量结果。不装将失去这一路环境测量。",
+        "engineer": "标称用途为气压检测。IC1 是气压传感器，供电接 3.3V。IC1.4 (SDI) 接 SDI_3V，IC1.2 (SCK) 接 SCK_3V。片选脚接 CS_3V。通信方式和引脚复用需核对接口配置。不装将失去这一路环境测量。 接线为 3.3V ↔ IC1.1 (VDDIO) ↔ IC1.10 (VDD)，SCK_3V ↔ IC1.2 (SCK)，GND ↔ IC1.3 (GND) ↔ IC1.8 (GND) ↔ IC1.9 (GND)，SDI_3V ↔ IC1.4 (SDI)。",
+        "evidence": [
+          "3.3V ↔ IC1.1 (VDDIO) ↔ IC1.10 (VDD)",
+          "SCK_3V ↔ IC1.2 (SCK) ↔ Q2.1 (S)",
+          "GND ↔ IC1.3 (GND) ↔ IC1.8 (GND) ↔ IC1.9 (GND)",
+          "SDI_3V ↔ IC1.4 (SDI) ↔ Q2.4 (S)",
+          "SDO/ADR ↔ IC1.5 (SDO)",
+          "CS_3V ↔ IC1.6 (CSB)",
+          "INT ↔ IC1.7 (INT)",
+          "IC1.2 (SCK) → SCK_3V → Q2.1",
+          "IC1.4 (SDI) → SDI_3V → Q2.4",
+          "IC1.5 (SDO) → SDO/ADR → JP1.5",
+          "IC1.6 (CSB) → CS_3V → D2.A",
+          "图纸型号族 · 气压检测。按实装型号核对引脚表、工作模式和供电条件。"
+        ]
+      },
+      "extra": {
+        "category": "bypass",
+        "ref": "C6",
+        "nets": [
+          "3.3V",
+          "GND"
+        ],
+        "pass": false,
+        "role": true,
+        "effect": false,
+        "evidence": false,
+        "loss": "留空后芯片仍与电源相连，但这里少了一颗能缓解电压波动的电容。 想少装，先在试板上确认那些位置的电压也能保持稳定",
+        "pending": false,
+        "beginner": "芯片突然需要更多电流时，这颗电容会放电，让 3.3V 这条电源线的电压不容易一下子掉下去。第一次装板建议保留。几颗电容即使接在同一条线上，也可能各自给附近的芯片脚补电。想少装，先在试板上确认那些位置的电压也能保持稳定。",
+        "engineer": "该电容跨接 3.3V 和 GND，为本电源网提供旁路，有助于降低电压扰动。同网供电端包括 IC1 · 10/VDD。",
+        "pins": [
+          "C6 · 2 ↔ C4 · 2 ↔ C5 · 2（GND）",
+          "C6 · 1 ↔ IC1 · 10/VDD ↔ C5 · 1（3.3V）"
+        ]
+      },
+      "stages": [],
+      "consistent": 6
+    },
+    {
+      "id": 44,
+      "repo": "Adafruit-TLV493D-PCB",
+      "sha256": "869ab980f3132b24d2bda798748b8a397cb85621f1d9107bf7467c14f5ee6449",
+      "ref": "IC1",
+      "expected": "磁场测量",
+      "parts": 12,
+      "now": {
+        "pass": true,
+        "role": true,
+        "grounded": 4,
+        "pending": 0,
+        "feature": "IC1 的装配用途",
+        "candidates": [
+          "R1、D1"
+        ],
+        "active": 0,
+        "witness": "9b0b6de3d3b4518ef63f7d15c13050a586444f0287c7d4c232eac2cbba38ac2a",
+        "beginner": "按KiCad 符号库，这个器件用于磁场检测。典型作用是检测磁场变化，给后级提供磁场数据。留空会断开它与周边器件的连接。",
+        "engineer": "IC1 的标称用途为磁场检测。IC1.1 (SCL/INT) → SCL_3V → Q2.1，IC1.6 (SDA/ADDR) → SDA_3V → Q2.4。图上能确认接线，不能确认当前工作状态。按实装型号核对引脚表、工作模式和供电条件。",
+        "evidence": [
+          "IC1 · 1/SCL/INT ↔ Q2 · 1/S ↔ R3 · 7/2（SCL_3V）",
+          "IC1 · 2/GND ↔ C1 · 2 ↔ C2 · 2（GND）",
+          "IC1 · 3/GND ↔ C1 · 2 ↔ C2 · 2（GND）",
+          "IC1 · 5/GND ↔ C1 · 2 ↔ C2 · 2（GND）",
+          "IC1 · 4/VDD ↔ C1 · 1 ↔ C3 · 1（3.3V）",
+          "IC1 · 6/SDA/ADDR ↔ Q2 · 4/S ↔ R3 · 5/2（SDA_3V）",
+          "IC1.1 (SCL/INT) → SCL_3V → Q2.1",
+          "IC1.6 (SDA/ADDR) → SDA_3V → Q2.4",
+          "IC1.2 (GND) → GND → C1.2",
+          "IC1.4 (VDD) → 3.3V → C1.1",
+          "KiCad 符号库 · 磁场检测。按实装型号核对引脚表、工作模式和供电条件。"
+        ]
+      },
+      "extra": {
+        "category": "bypass",
+        "ref": "C1",
+        "nets": [
+          "3.3V",
+          "GND"
+        ],
+        "pass": false,
+        "role": true,
+        "effect": false,
+        "evidence": false,
+        "loss": "留空后芯片仍与电源相连，但这里少了一颗能缓解电压波动的电容。",
+        "pending": false,
+        "beginner": "这颗电容靠充放电减小 U2 的输出电压波动。第一次装板先按图装。想少用几颗电容，先按芯片手册核对留下的电容有多大、焊在哪里，再实测电压，确认给主控的电也稳。",
+        "engineer": "该电容跨接 3.3V 和 GND，为 U2 的输出端提供电源旁路。稳压器所需的有效电容及布局以器件规格为准。",
+        "pins": [
+          "C1 · 2 ↔ C2 · 2 ↔ C3 · 2（GND）",
+          "C1 · 1 ↔ U2 · 5/OUT ↔ IC1 · 4/VDD（3.3V）"
+        ]
+      },
+      "stages": [],
+      "consistent": 6
+    },
+    {
+      "id": 45,
+      "repo": "nRF52832_Breakout",
+      "sha256": "4fa55ebb89732202c3ea081c59e91cfee3c0393b3039bab956fa5ec629594005",
+      "ref": "U2",
+      "expected": "低功耗蓝牙",
+      "parts": 42,
+      "now": {
+        "pass": true,
+        "role": true,
+        "grounded": 4,
+        "pending": 3,
+        "feature": "U2 的装配用途",
+        "candidates": [],
+        "active": 0,
+        "witness": "cb962d31dfe66452432cf21b51c9977b754310fcf7f90d05a4b65107aadf1a4a",
+        "beginner": "按图纸型号族，这个器件用于低功耗蓝牙微控制器。典型作用是让附近设备通过蓝牙无线交换数据。留空会断开它与周边器件的连接。",
+        "engineer": "U2 的标称用途为低功耗蓝牙微控制器。U2.25 (SWDCLK) → SWDCLK → J5.4，U2.26 (SWDIO) → SWDIO → J5.2。图上能确认接线，不能确认当前工作状态。按实装型号核对引脚表、工作模式和供电条件。",
+        "evidence": [
+          "U2 · 1/DEC1 ↔ C3 · 2（DEC1）",
+          "U2 · 2/P0.00/XL1 ↔ J4 · 4 ↔ JP4 · 2（P00）",
+          "U2 · 3/P0.01/XL2 ↔ J4 · 5 ↔ JP5 · 2（P01）",
+          "U2 · 4/P0.02/AIN0 ↔ J4 · 6（P02）",
+          "U2 · 5/P0.03/AIN1 ↔ J4 · 7（P03）",
+          "U2 · 6/P0.04/AIN2 ↔ J4 · 8（P04）",
+          "U2 · 7/P0.05/AIN3 ↔ J4 · 9（P05）",
+          "U2 · 8/P0.06 ↔ SW2 · 1 ↔ SW2 · 2（P06）",
+          "U2.25 (SWDCLK) → SWDCLK → J5.4",
+          "U2.26 (SWDIO) → SWDIO → J5.2",
+          "U2.30 (ANT) → ANT → C11.2",
+          "U2.1 (DEC1) → DEC1 → C3.2",
+          "图纸型号族 · 低功耗蓝牙通信。按实装型号核对引脚表、工作模式和供电条件。"
+        ]
+      },
+      "extra": {
+        "category": "xtal",
+        "ref": "Y1",
+        "nets": [
+          "XC2",
+          "XC1"
+        ],
+        "pass": true,
+        "role": true,
+        "effect": true,
+        "evidence": true,
+        "loss": "这一路失去晶体频率基准。芯片有无备用时钟取决于配置。 还要靠这个节拍计时或运行，就保留它。留空会失去这一路时钟。 若不装 Y1，这一路失去晶体频率基准",
+        "pending": false,
+        "beginner": "Y1 给 U2 的振荡电路提供频率基准。 C10 和 C9 分别接在晶体两端，算负载时不能把两颗电容直接相加。",
+        "engineer": "外部无源晶体。Y1 跨接 U2.35 (XC2(32MHZ)) 和 U2.34 (XC1(32MHZ))。C10、C9 回到 GND。CL ≈ C1 × C2 / (C1 + C2) + C杂散。 两颗外接电容的串联等效值 3 pF。若不装 Y1，这一路失去晶体频率基准。芯片有无备用时钟取决于配置。",
+        "pins": [
+          "XC2 ↔ Y1.1 ↔ U2.35 (XC2(32MHZ)) ↔ C10.1",
+          "XC1 ↔ Y1.3 (2) ↔ U2.34 (XC1(32MHZ)) ↔ C9.2",
+          "GND ↔ C10.2 ↔ C9.1",
+          "Y1 跨接 U2.35 (XC2(32MHZ)) 和 U2.34 (XC1(32MHZ))。C10、C9 回到 GND。CL ≈ C1 × C2 / (C1 + C2) + C杂散。",
+          "两颗外接电容的串联等效值 3 pF",
+          "Y1 · 1 ↔ C10 · 1 ↔ U2 · 35/XC2(32MHZ)（XC2）",
+          "Y1 · 3/2 ↔ C9 · 2 ↔ U2 · 34/XC1(32MHZ)（XC1）"
+        ]
+      },
+      "stages": [
+        {
+          "ref": "C10",
+          "role": "晶体负载电容",
+          "family": "xtal"
+        },
+        {
+          "ref": "C9",
+          "role": "晶体负载电容",
+          "family": "xtal"
+        },
+        {
+          "ref": "Y1",
+          "role": "外部无源晶体",
+          "family": "xtal"
+        }
+      ],
+      "consistent": 6
+    },
+    {
+      "id": 46,
+      "repo": "MEMS_Mic_Breakout-ADMP401",
+      "sha256": "4d4da3c2eb00eba2d2f33953eedfd9adad9fb058f0106f41805735030ee75498",
+      "ref": "U1",
+      "expected": "运算放大",
+      "parts": 11,
+      "now": {
+        "pass": true,
+        "role": true,
+        "grounded": 4,
+        "pending": 6,
+        "feature": "U1 的装配用途",
+        "candidates": [],
+        "active": 0,
+        "witness": "096c600d027bcebcdd498d37f6765a83db7bcda1cb3a112cc8a53e0123538500",
+        "beginner": "按图纸型号族，这个器件用于运算放大器。典型作用是根据两输入端的电压差改变输出，具体作用取决于反馈接法。留空会断开它与周边器件的连接。",
+        "engineer": "U1 的标称用途为运算放大器。U1.1 (OUT) → AUD → C3.2，U1.2 (V-) → GND → C2.2。图上能确认接线，不能确认当前工作状态。按实装型号核对引脚表、工作模式和供电条件。",
+        "evidence": [
+          "U1 · 1/OUT ↔ C3 · 2 ↔ JP1 · 3（AUD）",
+          "U1 · 2/V- ↔ C2 · 2 ↔ C4 · 1（GND）",
+          "U1 · 3/+IN ↔ C2 · 1 ↔ R1 · 1（N$7）",
+          "U1 · 4/-IN ↔ C3 · 1 ↔ R3 · 1（N$2）",
+          "U1 · 5/V+ ↔ C4 · 2 ↔ JP1 · 1（VCC）",
+          "U1.1 (OUT) → AUD → C3.2",
+          "U1.2 (V-) → GND → C2.2",
+          "U1.3 (+IN) → N$7 → C2.1",
+          "U1.4 (-IN) → N$2 → C3.1",
+          "图纸型号族 · 运算放大器。按实装型号核对引脚表、工作模式和供电条件。"
+        ]
+      },
+      "extra": {
+        "category": "bypass",
+        "ref": "C4",
+        "nets": [
+          "GND",
+          "VCC"
+        ],
+        "pass": false,
+        "role": true,
+        "effect": false,
+        "evidence": false,
+        "loss": "留空后芯片仍与电源相连，但这里少了一颗能缓解电压波动的电容。 想少装，先在试板上确认那些位置的电压也能保持稳定",
+        "pending": false,
+        "beginner": "芯片突然需要更多电流时，这颗电容会放电，让 VCC 这条电源线的电压不容易一下子掉下去。第一次装板建议保留。几颗电容即使接在同一条线上，也可能各自给附近的芯片脚补电。想少装，先在试板上确认那些位置的电压也能保持稳定。",
+        "engineer": "该电容跨接 VCC 和 GND，为本电源网提供旁路，有助于降低电压扰动。同网供电端包括 U1 · 5/V+。",
+        "pins": [
+          "C4 · 1 ↔ C2 · 2 ↔ JP1 · 2（GND）",
+          "C4 · 2 ↔ U1 · 5/V+ ↔ JP1 · 1（VCC）"
+        ]
+      },
+      "stages": [],
+      "consistent": 6
+    },
+    {
+      "id": 47,
+      "repo": "Adafruit-Prop-Maker-FeatherWing-PCB",
+      "sha256": "38f89ea485ec3d07e690f7c439c369881efaee8e1c0e38aac0142db75ceee104",
+      "ref": "U5",
+      "expected": "音频功放",
+      "parts": 40,
+      "now": {
+        "pass": true,
+        "role": true,
+        "grounded": 4,
+        "pending": 11,
+        "feature": "U5 的装配用途",
+        "candidates": [
+          "R2",
+          "R3"
+        ],
+        "active": 0,
+        "witness": "016f71b8e40a211369d44fecf3c69c964a9a2871e58c56621921d7ed48a523d7",
+        "beginner": "按图纸型号族，这个器件用于音频功放。典型作用是把声音信号放大，用于推动扬声器。留空会断开它与周边器件的连接。",
+        "engineer": "U5 的标称用途为音频功放。U5.3 (IN_P) → N$20 → R13.2，U5.4 (IN_N) → N$19 → R12.2。图上能确认接线，不能确认当前工作状态。核对输入格式、输出接法和负载阻抗。",
+        "evidence": [
+          "U5 · 1//SD ↔ C1 · 1 ↔ C15 · 1（V+）",
+          "U5 · 6/VDD ↔ C1 · 1 ↔ C15 · 1（V+）",
+          "U5 · 3/IN_P ↔ R13 · 2（N$20）",
+          "U5 · 4/IN_N ↔ R12 · 2（N$19）",
+          "U5 · 5/VO_P ↔ U$1 · 1 ↔ X6 · 2（SPKR+）",
+          "U5 · 7/GND ↔ C1 · 2 ↔ C15 · 2（GND）",
+          "U5 · 8/VO_N ↔ U$1 · 2 ↔ X6 · 1（SPKR-）",
+          "U5.3 (IN_P) → N$20 → R13.2",
+          "U5.4 (IN_N) → N$19 → R12.2",
+          "U5.1 (/SD) → V+ → C1.1",
+          "U5.5 (VO_P) → SPKR+ → U$1.1",
+          "图纸型号族 · 音频功放。核对输入格式、输出接法和负载阻抗。"
+        ]
+      },
+      "extra": {
+        "category": "pull",
+        "ref": "R2",
+        "nets": [
+          "+3V3",
+          "SCL"
+        ],
+        "pass": true,
+        "role": true,
+        "effect": true,
+        "evidence": true,
+        "loss": "SCL 失去这条上拉路径。还要查其他板卡和内部上拉，不能断言线路一定悬空。 留空这颗电阻会去掉本板给这根线提供的上拉，其他线仍要单独检查。 若不装 R2，SCL 失去这条上拉路径",
+        "pending": false,
+        "beginner": "R2 接在 +3V3 和 SCL 之间。I²C 设备只主动拉低，大家松手时，R2 帮时钟线回到高电平。阻值过大升得慢，过小又让拉低的一方承受更大电流。",
+        "engineer": "SCL 时钟上拉电阻。R2 10000 Ω 从 +3V3 上拉 SCL，接 IC4.4 (SCL)。按开漏总线估算，tᵣ ≈ 0.8473 × R等效 × C总线。 等效上拉 10000 Ω。若不装 R2，SCL 失去这条上拉路径。还要查其他板卡和内部上拉，不能断言线路一定悬空。",
+        "pins": [
+          "SCL ↔ R2.2 ↔ IC4.4 (SCL)",
+          "+3V3 ↔ R2.1",
+          "R2 10000 Ω 从 +3V3 上拉 SCL，接 IC4.4 (SCL)。按开漏总线估算，tᵣ ≈ 0.8473 × R等效 × C总线。",
+          "等效上拉 10000 Ω",
+          "R2 · 1 ↔ C4 · 1 ↔ IC4 · 1/VDDIO（+3V3）",
+          "R2 · 2 ↔ IC4 · 4/SCL ↔ JP1 · 11（SCL）"
+        ]
+      },
+      "stages": [
+        {
+          "ref": "R2",
+          "role": "SCL 时钟上拉电阻",
+          "family": "pull"
+        },
+        {
+          "ref": "R3",
+          "role": "SDA 数据上拉电阻",
+          "family": "pull"
+        }
+      ],
+      "consistent": 6
+    },
+    {
+      "id": 48,
+      "repo": "Adafruit-Adalogger-FeatherWing-PCB",
+      "sha256": "5a7e23ac2d583654b23aebf90a0e13a78f2a305d514b5a8da3cae3cf3a35bf63",
+      "ref": "IC1",
+      "expected": "实时时钟",
+      "parts": 18,
+      "now": {
+        "pass": true,
+        "role": true,
+        "grounded": 5,
+        "pending": 2,
+        "feature": "IC1 的 I²C 通信",
+        "candidates": [
+          "R1",
+          "R2"
+        ],
+        "active": 0,
+        "witness": "7814c0b54d9187edf69f25dfd7b55a8a130a57776768d9b7860dd8baa5d655ce",
+        "beginner": "按KiCad 符号库，这个器件用于实时时钟。芯片通过 SDA 传数据，靠 SCL 确定读写节拍。去掉它就失去了这颗芯片的功能，其他设备是否受影响还要看各自的接线。",
+        "engineer": "标称用途为实时时钟。SDA　IC1.5 (SDA) ↔ JP1.11 ↔ MS1.17 (GPIOSDA)。SCL　IC1.6 (SCL) ↔ JP1.10 ↔ MS1.18 (GPIOSCL)。GND　IC1.4 (VSS) ↔ B1.- ↔ C1.2。不装将失去该芯片参与的总线功能。检查芯片用途、地址设定、上拉和其他总线设备。",
+        "evidence": [
+          "SDA　IC1.5 (SDA) ↔ JP1.11 ↔ MS1.17 (GPIOSDA)",
+          "SCL　IC1.6 (SCL) ↔ JP1.10 ↔ MS1.18 (GPIOSCL)",
+          "GND　IC1.4 (VSS) ↔ B1.- ↔ C1.2",
+          "IC1.5 (SDA) → SDA → JP1.11",
+          "IC1.6 (SCL) → SCL → JP1.10",
+          "IC1.1 (XI) → N$7 → Y1.P$4",
+          "IC1.2 (XO) → N$8 → Y1.P$1",
+          "KiCad 符号库 · 实时时钟。核对备用电源、振荡器及走时设置。"
+        ]
+      },
+      "extra": {
+        "category": "xtal",
+        "ref": "Y1",
+        "nets": [
+          "N$8",
+          "N$7"
+        ],
+        "pass": false,
+        "role": true,
+        "effect": true,
+        "evidence": false,
+        "loss": "还要靠这个节拍计时或运行，就保留它。留空会失去这一路时钟。 留空会失去这一路时钟",
+        "pending": false,
+        "beginner": "这颗晶体按固定频率振动，给这路电路提供计时的节拍。还要靠这个节拍计时或运行，就保留它。留空会失去这一路时钟。",
+        "engineer": "Y1 · P$1/1 接 N$8，Y1 · P$4/2 接 N$7。核对芯片的时钟来源、负载电容和起振条件。",
+        "pins": [
+          "Y1 · P$1/1 ↔ IC1 · 2/XO（N$8）",
+          "Y1 · P$4/2 ↔ IC1 · 1/XI（N$7）"
+        ]
+      },
+      "stages": [
+        {
+          "ref": "R1",
+          "role": "SDA 数据上拉电阻",
+          "family": "pull"
+        },
+        {
+          "ref": "R2",
+          "role": "SCL 时钟上拉电阻",
+          "family": "pull"
+        }
+      ],
+      "consistent": 6
+    },
+    {
+      "id": 49,
+      "repo": "Adafruit-RGB-LCD-shield-PCB",
+      "sha256": "5e0430c7d8166b5e36b9584c05071ed5db9c466861e5765a8ff5319bece41eaf",
+      "ref": "IC1",
+      "expected": "端口扩展",
+      "parts": 18,
+      "now": {
+        "pass": true,
+        "role": true,
+        "grounded": 8,
+        "pending": 11,
+        "feature": "输入输出扩展",
+        "candidates": [],
+        "active": 0,
+        "witness": "b9375ecf7726e4143eb0ca7d61272eb1ebb96be3431224c295ac036926c5d863",
+        "beginner": "这颗输入输出扩展器把多根引脚接到通信总线上，供程序读取或控制。不装会失去这组扩展引脚。",
+        "engineer": "输入输出扩展。IC1.13 (SDA) 接 SDA，IC1.12 (SCL) 接 SCL，IC1.21 (GPA0) 接 GPA0，IC1.22 (GPA1) 接 GPA1，IC1.9 (VDD) 接 +5V，IC1.10 (VSS) 接 GND。端口的方向和模式需要检查固件。不装会失去这组扩展引脚。",
+        "evidence": [
+          "SDA ↔ IC1.13 (SDA) ↔ R2.1 ↔ SJ3.1",
+          "SCL ↔ IC1.12 (SCL) ↔ R1.1 ↔ SJ2.2",
+          "GPA0 ↔ IC1.21 (GPA0) ↔ SELECT.A (P) ↔ SELECT.A' (P1)",
+          "GPA1 ↔ IC1.22 (GPA1) ↔ RIGHT.A (P) ↔ RIGHT.A' (P1)",
+          "+5V ↔ IC1.9 (VDD) ↔ SJ1.1 ↔ TM1.1 (E)",
+          "GND ↔ IC1.10 (VSS) ↔ DOWN.B (S) ↔ DOWN.B' (S1)",
+          "IC1.12 (SCL) → SCL → R1.1",
+          "IC1.13 (SDA) → SDA → R2.1",
+          "IC1.1 (GPB0) → GPB0 → BLUE.2",
+          "IC1.2 (GPB1) → GPB1 → U$1.14",
+          "图纸型号族 · 输入输出扩展。按实装型号核对引脚表、工作模式和供电条件。"
+        ]
+      },
+      "extra": {
+        "category": "pull",
+        "ref": "R1",
+        "nets": [
+          "SCL",
+          "VDDIO"
+        ],
+        "pass": true,
+        "role": true,
+        "effect": true,
+        "evidence": true,
+        "loss": "SCL 失去这条上拉路径。还要查其他板卡和内部上拉，不能断言线路一定悬空。 少焊 R1，经过这颗电阻的路就断了。 若不装 R1，SCL 失去这条上拉路径",
+        "pending": false,
+        "beginner": "R1 接在 VDDIO 和 SCL 之间。I²C 设备只主动拉低，大家松手时，R1 帮时钟线回到高电平。阻值过大升得慢，过小又让拉低的一方承受更大电流。",
+        "engineer": "SCL 时钟上拉电阻。R1 4700 Ω 从 VDDIO 上拉 SCL，接 IC1.12 (SCL)、U1.SCL。按开漏总线估算，tᵣ ≈ 0.8473 × R等效 × C总线。 等效上拉 4700 Ω。若不装 R1，SCL 失去这条上拉路径。还要查其他板卡和内部上拉，不能断言线路一定悬空。",
+        "pins": [
+          "SCL ↔ R1.1 ↔ IC1.12 (SCL) ↔ U1.SCL",
+          "VDDIO ↔ R1.2",
+          "R1 4700 Ω 从 VDDIO 上拉 SCL，接 IC1.12 (SCL)、U1.SCL。按开漏总线估算，tᵣ ≈ 0.8473 × R等效 × C总线。",
+          "等效上拉 4700 Ω",
+          "R1 · 1 ↔ IC1 · 12/SCL ↔ SJ2 · 2（SCL）",
+          "R1 · 2 ↔ R2 · 2 ↔ SJ1 · 2（VDDIO）"
+        ]
+      },
+      "stages": [
+        {
+          "ref": "R1",
+          "role": "SCL 时钟上拉电阻",
+          "family": "pull"
+        },
+        {
+          "ref": "R2",
+          "role": "SDA 数据上拉电阻",
+          "family": "pull"
+        }
+      ],
+      "consistent": 6
+    },
+    {
+      "id": 50,
+      "repo": "Adafruit-LIS3MDL-PCB",
+      "sha256": "e94dd4a8167bb0fe7ac568f55d7558c211ceecad412a74f35fa6e3cc624427b8",
+      "ref": "IC1",
+      "expected": "磁场测量",
+      "parts": 19,
+      "now": {
+        "pass": true,
+        "role": true,
+        "grounded": 7,
+        "pending": 0,
+        "feature": "加速度检测传感器",
+        "candidates": [
+          "R1、D1"
+        ],
+        "active": 0,
+        "witness": "2b30ec8818ecd20b9dee08870679eaddd5b7bd0b2c2c8070423c663678b5ef09",
+        "beginner": "按KiCad 符号库，这个器件用于磁场检测。这颗传感器用于测量运动时的加速度，测量数据可通过接口读取。留空会失去这一路测量。",
+        "engineer": "标称用途为磁场检测。加速度检测传感器。IC1.11 (SDA) 接 SDA_3V，IC1.1 (SCL) 接 SCL_3V，IC1.5 (VDD) 接 3.3V，IC1.2 (GND) 接 GND，IC1.6 (VDDIO) 接 3.3V。采样配置和复用模式需要结合程序确认。留空会失去这一路测量。",
+        "evidence": [
+          "SDA_3V ↔ IC1.11 (SDA) ↔ Q2.4 (S) ↔ R3.5 (2)",
+          "SCL_3V ↔ IC1.1 (SCL) ↔ Q2.1 (S) ↔ R3.7 (2)",
+          "3.3V ↔ IC1.5 (VDD) ↔ IC1.6 (VDDIO) ↔ C1.1 ↔ C3.1",
+          "GND ↔ IC1.2 (GND) ↔ C1.2 ↔ C2.2",
+          "IC1.1 (SCL) → SCL_3V → Q2.1",
+          "IC1.7 (INT) → INT → JP4.6",
+          "IC1.9 (SDO) → SDO → JP1.3",
+          "IC1.10 (CS) → CS_3V → D2.A",
+          "KiCad 符号库 · 磁场检测。按实装型号核对引脚表、工作模式和供电条件。"
+        ]
+      },
+      "extra": {
+        "category": "bypass",
+        "ref": "C1",
+        "nets": [
+          "3.3V",
+          "GND"
+        ],
+        "pass": false,
+        "role": true,
+        "effect": false,
+        "evidence": false,
+        "loss": "留空后芯片仍与电源相连，但这里少了一颗能缓解电压波动的电容。",
+        "pending": false,
+        "beginner": "这颗电容靠充放电减小 U2 的输出电压波动。第一次装板先按图装。想少用几颗电容，先按芯片手册核对留下的电容有多大、焊在哪里，再实测电压，确认给主控的电也稳。",
+        "engineer": "该电容跨接 3.3V 和 GND，为 U2 的输出端提供电源旁路。稳压器所需的有效电容及布局以器件规格为准。",
+        "pins": [
+          "C1 · 2 ↔ C2 · 2 ↔ C3 · 2（GND）",
+          "C1 · 1 ↔ U2 · 5/OUT ↔ IC1 · 5/VDD（3.3V）"
+        ]
+      },
+      "stages": [],
+      "consistent": 6
+    }
+  ]
+}

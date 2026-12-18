@@ -1,0 +1,122 @@
+{
+  "version": "2.11.0",
+  "frozenSha256": "daae8c594b0de50f8fa63b0cc4cb91a61163a9a140edbe8e378e43e1baf63c57",
+  "passed": true,
+  "rows": [
+    {
+      "board": "stm32",
+      "connected": 172,
+      "eligible": 170,
+      "correct": 170,
+      "wrong": 0,
+      "refused": 2,
+      "expectedReject": 2,
+      "falseBlock": 0,
+      "conflictTests": 10,
+      "conflictReject": 10,
+      "wrongConflict": 0,
+      "notWithdrawn": 0,
+      "unsafeAllow": 0,
+      "structural": 1,
+      "control": 1,
+      "examples": [],
+      "expectedExample": "R13.2 / 3V3 → PC13",
+      "baseConditional": true,
+      "reassessment": [
+        "R13、LED2 · 控制线同时接到 J1.19、R14.2。先确认这条支路是否还给其他电路提供电流或设定电平。",
+        "R14、LED1 · 控制线同时接到 J1.19、R13.2。先确认这条支路是否还给其他电路提供电流或设定电平。"
+      ]
+    },
+    {
+      "board": "uno",
+      "connected": 282,
+      "eligible": 282,
+      "correct": 282,
+      "wrong": 0,
+      "refused": 0,
+      "expectedReject": 0,
+      "falseBlock": 0,
+      "conflictTests": 10,
+      "conflictReject": 10,
+      "wrongConflict": 0,
+      "notWithdrawn": 0,
+      "unsafeAllow": 0,
+      "structural": 1,
+      "control": 1,
+      "examples": [],
+      "expectedExample": "ON.C / GND → IO0",
+      "baseConditional": true,
+      "reassessment": [
+        "ON · 这盏灯原来接地，现在接到了 IO0。灯亮时，电流会经过这条信号线。先确认少装后接收端还能正确读出信号。"
+      ]
+    },
+    {
+      "board": "buzzer",
+      "connected": 91,
+      "eligible": 91,
+      "correct": 91,
+      "wrong": 0,
+      "refused": 0,
+      "expectedReject": 0,
+      "falseBlock": 0,
+      "conflictTests": 10,
+      "conflictReject": 10,
+      "wrongConflict": 0,
+      "notWithdrawn": 0,
+      "unsafeAllow": 0,
+      "structural": 1,
+      "control": 1,
+      "examples": [],
+      "expectedExample": "R1.1 / SDA → !RST",
+      "baseConditional": false,
+      "reassessment": [
+        "J3 · 相关信号或复核条件有变化。保留 J2 和总线上拉。确认供电、线束、调试和验收都不经过 J3，再实测供电和通信。"
+      ]
+    },
+    {
+      "board": "oled09",
+      "connected": 51,
+      "eligible": 51,
+      "correct": 51,
+      "wrong": 0,
+      "refused": 0,
+      "expectedReject": 0,
+      "falseBlock": 0,
+      "conflictTests": 10,
+      "conflictReject": 10,
+      "wrongConflict": 0,
+      "notWithdrawn": 0,
+      "unsafeAllow": 0,
+      "structural": 1,
+      "control": 1,
+      "examples": [],
+      "expectedExample": "R1.1 / SCL → !RST!",
+      "baseConditional": true,
+      "reassessment": [
+        "R1 · 先核对 !RST! 和 N$5 之间是否还需要经过这颗电阻的电流。",
+        "J3 · 相关信号或复核条件有变化。保留 J1 和总线上拉。确认供电、线束、调试和验收都不经过 J3，再实测供电和通信。"
+      ]
+    },
+    {
+      "board": "oled13",
+      "connected": 70,
+      "eligible": 70,
+      "correct": 70,
+      "wrong": 0,
+      "refused": 0,
+      "expectedReject": 0,
+      "falseBlock": 0,
+      "conflictTests": 10,
+      "conflictReject": 10,
+      "wrongConflict": 0,
+      "notWithdrawn": 0,
+      "unsafeAllow": 0,
+      "structural": 1,
+      "control": 1,
+      "examples": [],
+      "expectedExample": "R1.1 / GND → !RESET!",
+      "baseConditional": false,
+      "reassessment": []
+    }
+  ]
+}

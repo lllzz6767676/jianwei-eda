@@ -4,6 +4,7 @@ import { passiveValue } from './calculations';
 type Row = Record<string, unknown>;
 const nativeLibrary = {
   array: 'resistor-dil_4R-N_CAY16',
+  dual: 'linear_LMV358?*_MM',
   led: 'led_LED_CHIP-LED0805',
   testpoint: 'SmartPrj_TP_SP_',
   atmega328: 'SmartPrj_ATMEGA328P-_PU',
@@ -53,6 +54,16 @@ function enrich(part: Row) {
   const identity = props['Origin Footprint'];
   const symbolName = props.Name;
   switch (props.DeviceName) {
+    case nativeLibrary.dual: {
+      // Some imports keep the exact part number in Name only. Do not
+      // promote a library alias or a conflicting value to a physical model.
+      const labels=['OUT','-IN','+IN','V-','+IN','-IN','OUT','V+'];
+      const name=firstText(symbolName);
+      if(identity==='MSOP08'&&pins.size===8&&name&&/^LMV358IDGK[RT]?$/i.test(name)&&
+         !firstText(props.Value,props['Manufacturer Part'],props.MPN)&&
+         labels.every((n,i)=>pins.get(String(i+1))?.name===n))props.Value=name;
+      break;
+    }
     case nativeLibrary.array:
       enableArray(props, pins);
       break;

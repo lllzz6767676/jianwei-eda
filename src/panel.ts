@@ -1,3 +1,5 @@
+import {roleLine} from './stage-widget';
+import {openReview,reviewActions} from './review-space';
 import { lessonWidget, openGuide } from './guide-widget';
 import { CircuitIndex } from './circuit';
 import { pathWidget } from './path-widget';
@@ -59,12 +61,41 @@ function requestGuide(key?:string){
   send({action:'guide',key});
 }
 document.querySelector<HTMLButtonElement>('#guide-open')!.onclick=()=>requestGuide();
+function requestReview(details=false){
+  notice.hidden=false;notice.textContent='核对同一板组。将临时打开 PCB 并返回本页…';
+  send({action:'pair',selectionKey:activeSelection,details});
+}
+document.querySelector<HTMLButtonElement>('#pair-open')!.onclick=()=>requestReview();
 function render(view: View): void {
-  if(view.guideData){
-    const {components,nets,key}=view.guideData;
-    openGuide(new CircuitIndex(components,nets),view.mode,key);
+  if(view.invalidateReview){
+    const review=document.querySelector<HTMLDialogElement>('dialog.jw-trial[data-live][open]');
+    if(review){
+      review.close();
+      notice.hidden=false;notice.textContent='检测到图纸或选区更新，已撤回复核副本。请重新读取图板。';
+    }
     return;
   }
+  if(view.pairData){
+    notice.hidden=true;
+    const data=view.pairData;
+    openReview(new CircuitIndex(data.components,data.nets),{...data,mode:view.mode,
+      reload:()=>requestReview(),jump:expected=>send({action:'pair',expected})});
+    return;
+  }
+  if(view.guideData){
+    const {components,nets,key}=view.guideData;
+    const index=new CircuitIndex(components,nets);
+    openGuide(index,view.mode,key,undefined,reviewPanel.boardAction(index));
+    return;
+  }
+  const overview=document.querySelector<HTMLElement>('#board-overview')!;
+  overview.replaceChildren();
+  for(const route of view.overview||[]){
+    const link=element('button',route.label);
+    link.onclick=()=>requestGuide(route.key);
+    overview.append(link);
+  }
+  overview.hidden=!overview.childElementCount;
   const input=view.planning;
   if(input)openBoard({...input,catalog:[...catalogSnapshot.rows,...input.catalog]},{
     lookup:catalog.lookup,
@@ -120,6 +151,7 @@ function render(view: View): void {
   if (card.detail) top.append(element('p', beginner && card.kind === 'net' ? `连着 ${card.endpoints.length} 个引脚` : card.detail, 'sub'));
   article.append(top);
   designWarning(article,card.assembly);
+  article.append(roleLine(card),reviewActions(requestReview));
   for (const reading of readings) {
     if (view.mode !== 'both' && view.mode !== reading.mode) continue;
     const section = element('div', undefined, 'reading');
@@ -127,7 +159,7 @@ function render(view: View): void {
     section.append(element('h2', reading.title), element('p', card[reading.mode]));
     article.append(section);
   }
-  if(card.lesson)article.append(lessonWidget(card.lesson,requestGuide));
+  if(card.lesson)article.append(lessonWidget(card.lesson,requestGuide,view.mode));
   if (card.kind==='component' && view.impact) {
     const detail=pathWidget(view.impact);
     detail.open=oldDetails.has(detail.id);
@@ -278,7 +310,11 @@ async function preview(): Promise<void> {
     }
   }
   send = request => {
-    if(request.action==='guide'){openGuide(index,view.mode,request.key);return;}
+    if(request.action==='pair'){
+      notice.hidden=true;
+      openReview(index,{mode:view.mode,title:'离线预览',key:picker.value,page:'教学图',details:request.details});return;
+    }
+    if(request.action==='guide'){openGuide(index,view.mode,request.key,undefined,reviewPanel.boardAction(index));return;}
     if (request.action === 'plan-scan') {
       const plan=new BoardPlan(index);
       for(const f of plan.features)f.intent=readIntent(previewIntents.get(f.plan.signature));

@@ -1,0 +1,301 @@
+[
+  {
+    "category": "bypass",
+    "ref": "C5",
+    "nets": [
+      "VDD",
+      "GND"
+    ]
+  },
+  {
+    "category": "pull",
+    "ref": "R1",
+    "nets": [
+      "SCL",
+      "VDD"
+    ]
+  },
+  null,
+  {
+    "category": "shift",
+    "ref": "Q1",
+    "nets": [
+      "+3V3",
+      "SCL_3.3V",
+      "SCL_5.0V"
+    ]
+  },
+  {
+    "category": "bypass",
+    "ref": "C3",
+    "nets": [
+      "VCC",
+      "GND"
+    ]
+  },
+  {
+    "category": "xtal",
+    "ref": "Y1",
+    "nets": [
+      "N$1",
+      "N$2"
+    ]
+  },
+  {
+    "category": "pull",
+    "ref": "R1",
+    "nets": [
+      "SCL_3V",
+      "+3V3"
+    ]
+  },
+  {
+    "category": "reset",
+    "ref": "C4",
+    "nets": [
+      "RESET",
+      "GND"
+    ]
+  },
+  {
+    "category": "reset",
+    "ref": "C3",
+    "nets": [
+      "!RESET",
+      "GND"
+    ]
+  },
+  {
+    "category": "bypass",
+    "ref": "C1",
+    "nets": [
+      "+5V",
+      "GND"
+    ]
+  },
+  {
+    "category": "bypass",
+    "ref": "C5",
+    "nets": [
+      "+3V3",
+      "GND"
+    ]
+  },
+  {
+    "category": "bypass",
+    "ref": "C1",
+    "nets": [
+      "VDD",
+      "GND"
+    ]
+  },
+  {
+    "category": "shift",
+    "ref": "Q4",
+    "nets": [
+      "3.3V",
+      "SDA_3V",
+      "SDA"
+    ]
+  },
+  {
+    "category": "bypass",
+    "ref": "C4",
+    "nets": [
+      "3.3V",
+      "GND"
+    ]
+  },
+  {
+    "category": "bypass",
+    "ref": "C6",
+    "nets": [
+      "VDDIO",
+      "GND"
+    ]
+  },
+  {
+    "category": "xtal",
+    "ref": "Y1",
+    "nets": [
+      "N$10",
+      "N$9"
+    ]
+  },
+  {
+    "category": "bypass",
+    "ref": "C1",
+    "nets": [
+      "3.3V",
+      "GND"
+    ]
+  },
+  {
+    "category": "shift",
+    "ref": "Q2",
+    "nets": [
+      "VCC",
+      "SCL_3V",
+      "SCL_5V"
+    ]
+  },
+  null,
+  {
+    "category": "bypass",
+    "ref": "C2",
+    "nets": [
+      "VDD",
+      "GND"
+    ]
+  },
+  {
+    "category": "bypass",
+    "ref": "C6",
+    "nets": [
+      "+5V",
+      "GND"
+    ]
+  },
+  {
+    "category": "xtal",
+    "ref": "Y1",
+    "nets": [
+      "XIN",
+      "N$10"
+    ]
+  },
+  {
+    "category": "pull",
+    "ref": "R1",
+    "nets": [
+      "SDA",
+      "VIN"
+    ]
+  },
+  {
+    "category": "bypass",
+    "ref": "C6",
+    "nets": [
+      "VDDIO",
+      "GND"
+    ]
+  },
+  {
+    "category": "xtal",
+    "ref": "Y1",
+    "nets": [
+      "OSC2",
+      "OSC1"
+    ]
+  },
+  {
+    "category": "bypass",
+    "ref": "C1",
+    "nets": [
+      "VCC",
+      "GND"
+    ]
+  },
+  null,
+  {
+    "category": "bypass",
+    "ref": "C1",
+    "nets": [
+      "3.3V",
+      "GND"
+    ]
+  },
+  null,
+  {
+    "category": "bypass",
+    "ref": "C1",
+    "nets": [
+      "+5V",
+      "GND"
+    ]
+  },
+  {
+    "category": "bypass",
+    "ref": "C2",
+    "nets": [
+      "3.3V",
+      "GND"
+    ]
+  },
+  {
+    "category": "shift",
+    "ref": "Q1",
+    "nets": [
+      "1.8V",
+      "LV_SDA",
+      "SDA"
+    ]
+  },
+  {
+    "category": "bypass",
+    "ref": "C6",
+    "nets": [
+      "2.8V",
+      "GND"
+    ]
+  },
+  null,
+  {
+    "category": "bypass",
+    "ref": "C1",
+    "nets": [
+      "+3V",
+      "GND"
+    ]
+  },
+  null,
+  {
+    "category": "pull",
+    "ref": "R4",
+    "nets": [
+      "SDA",
+      "VCC"
+    ]
+  },
+  {
+    "category": "pull",
+    "ref": "R3",
+    "nets": [
+      "PA22_SDA",
+      "3.3V"
+    ]
+  },
+  null,
+  null,
+  {
+    "category": "bypass",
+    "ref": "C6",
+    "nets": [
+      "VDD",
+      "GND"
+    ]
+  },
+  {
+    "category": "reset",
+    "ref": "C14",
+    "nets": [
+      "RESET",
+      "GND"
+    ]
+  },
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  {
+    "category": "bypass",
+    "ref": "C6",
+    "nets": [
+      "3.3V",
+      "GND"
+    ]
+  },
+  null
+]

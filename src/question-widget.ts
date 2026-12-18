@@ -1,6 +1,8 @@
 import type { DirectClient } from './direct-client';
 import type { installNativeSetup } from './native-setup';
-import type { AnalysisContext } from './analysis';
+import { makeAnalysisContext, type AnalysisContext } from './analysis';
+import { boardPages } from './board-pages';
+import type { CircuitIndex } from './circuit';
 import type { Card, View } from './reader';
 import { groundedCardSummary, type CardSummary } from './card-summary';
 import {decideChip,reviewChip} from './cross-review';
@@ -50,7 +52,10 @@ function printable(error: unknown): string {
 
 export function questionWidget(root: HTMLElement, archive?: HTMLElement, setup?:typeof installNativeSetup) {
   root.innerHTML = `<details class="questions detailed-review" open><summary>开始使用见微</summary>
-    <form><div class="ask-fields">
+    <form><div class="jw-offline-open">
+      <div><b>先读这张图</b><small>无需密钥。看供电、点元件、查接线。</small></div>
+      <button type="button" name="offline">仅离线点读</button>
+    </div><div class="ask-fields">
     <button type="button" name="load">刷新模型</button>
     <div class="model-choices"><label>主模型<select name="primary"></select></label>
     <label>对照模型<select name="second"></select></label></div>
@@ -60,9 +65,8 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement, setup?:
     <label class="ask-use-evidence" hidden><input type="checkbox" name="withEvidence"> 附上本机网表复核</label>
     <small class="ask-destination"></small></div>
     <p role="status" class="ask-connection"></p>
-    <div class="ask-actions"><button type="button" name="offline">仅离线点读</button><button type="submit" disabled>开始</button></div></form>
+    <div class="ask-actions"><span>模型分析可选</span><button type="submit" disabled>开始</button></div></form>
     <div class="review-body"><p role="status" class="ask-status"></p>
-    <button class="ask-selected" type="button" hidden>分析当前选中项</button>
     <section class="ask-evidence" hidden><h3>本机网表核对</h3><ul></ul></section>
     <div class="ask-answer"></div><button class="review-settings" type="button">更换模型或分析方式</button>
     <div class="review-sources"></div></div></details>`;
@@ -80,6 +84,7 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement, setup?:
   boardStatus.setAttribute('role', 'status');
   const boardResult = node('div', '');
   boardResult.className = 'board-result';
+  boardResult.setAttribute('aria-label', '整图模型回答');
   boardReport.append(node('summary', '整图分析'), boardStatus, boardResult);
   const slot = document.createComment('见微分析设置');
   root.before(boardReport, slot);
@@ -97,6 +102,8 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement, setup?:
   let paused='';
   function markBoard(next:Phase,note=''){
     boardPhase=next;boardNote=note;
+    boardReport.dataset.state=next;
+    boardReport.hidden=next==='idle';
     const title=next==='thinking'?' · 模型思考中':next==='waiting'?' · 等待模型':next==='done'||next==='cache'?' · 已完成':
       next==='partial'?' · 部分失败':next==='failed'?' · 失败':'';
     boardReport.querySelector('summary')!.textContent='整图分析'+title;
@@ -112,11 +119,13 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement, setup?:
     for (const section of sections) {
       const mode = section.dataset.mode === 'beginner' ? 'beginner' : 'engineer';
       section.querySelector('p')!.textContent = short?.summary[mode] ?? card[mode];
-      section.querySelectorAll('.summary-source,.reader-indicator,.reader-feedback').forEach(el=>el.remove());
+      section.querySelectorAll('.summary-source,.reader-indicator,.reader-feedback,.reader-answer-action').forEach(el=>el.remove());
     }
     if(!sections.length)return;
     const onBoard=phase==='idle'&&boardPhase!=='idle';
-    const state=paused?'failed':onBoard?boardPhase:phase;
+    // A completed overview is not an analysis of the highlighted part.
+    const boardOnly=onBoard&&(boardPhase==='done'||boardPhase==='cache');
+    const state=paused?'failed':onBoard&&!boardOnly?boardPhase:phase;
     const busy=state==='thinking'||state==='waiting';
     const label=state==='thinking'?'模型思考中':state==='waiting'?'等待模型':state==='failed'?'分析失败':
       state==='review'?'需复核':state==='partial'?'部分失败':state==='cache'?'已读缓存':state==='done'?'分析完成':'本机讲解';
@@ -124,12 +133,31 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement, setup?:
     badge.setAttribute('role','status');
     if(currentModel)badge.title=currentModel;
     sections[0].firstElementChild?.after(badge);
-    const note=paused||(onBoard?'整图分析 · '+boardNote:busy?(short?'主模型已返回，正在等待对照结果。':'先显示本机讲解。')+phaseDetail:phaseDetail);
+    const note=paused||(boardOnly?'整图回答在上方。当前选区还没有单独分析。':
+      onBoard?'整图分析 · '+boardNote:busy?(short?'主模型已返回，正在等待对照结果。':'先显示本机讲解。')+phaseDetail:phaseDetail);
     if(note){
       const line=node('small',note);
       line.className='reader-feedback';line.dataset.state=state;
       const failed=state==='failed'||state==='partial';
       line.setAttribute('role',failed?'alert':'status');
+      const askTarget=onBoard&&following&&validChoice()&&!busy ? snapshot?.selected?.target : undefined;
+      const canRead=!onBoard&&result.querySelector('article')&&!busy&&phase!=='idle'&&phase!=='failed';
+      if(askTarget||canRead){
+        const link=node('button',askTarget?'单独分析 '+askTarget:'查看模型回答');
+        link.type='button';
+        link.className='reader-answer-action '+(askTarget?'ask-selected':'reader-show-answer');
+        link.onclick=()=>{
+          if(!parent.contains(link))return;
+          if(askTarget){
+            if(phase==='idle'&&validChoice()&&snapshot?.selected?.target===askTarget)queue('selected');
+            return;
+          }
+          details.open=true;
+          for(const raw of result.querySelectorAll<HTMLDetailsElement>('.model-original'))raw.open=true;
+          result.scrollIntoView({block:'start'});
+        };
+        badge.after(link);
+      }
       if(failed&&(following||paused)){
         const action=node('span','');action.className='reader-actions';
         if(!onBoard&&retrySelection&&validChoice()){
@@ -184,7 +212,6 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement, setup?:
   const includeEvidence = field('withEvidence') as HTMLInputElement;
   const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
   const status = root.querySelector<HTMLElement>('.ask-status')!;
-  const analyzeSelected = root.querySelector<HTMLButtonElement>('.ask-selected')!;
   const connection = root.querySelector<HTMLElement>('.ask-connection')!;
   const result = root.querySelector<HTMLElement>('.ask-answer')!;
   const evidence = root.querySelector<HTMLElement>('.ask-evidence')!;
@@ -210,6 +237,9 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement, setup?:
   if(preferred.scope==='board')scope.value='board';
   function savePreference() {
     const choices = {primary:primary.value, second:second.value, scope:scope.value};
+    // Reopening the helper must validate the last submitted choice against
+    // the refreshed list, even if persistent storage is unavailable.
+    if(!direct)Object.assign(preferred,choices);
     try {
       if (direct) {
         if(!direct.preferenceId)return;
@@ -273,8 +303,6 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement, setup?:
     if (direct && where.length) destination.textContent += picked().length > 1
       ? ' 两款模型分别计费，整图分段会增加调用次数。' : ' 云端可能计费。';
     submit.disabled = !validChoice() || (scope.value === 'board' && !ctx);
-    analyzeSelected.hidden = !following || !snapshot?.selected || entryScope() !== 'board';
-    boardReport.hidden = !following || entryScope() !== 'board' || !snapshot?.board;
   }
   function showFindings(ctx?: AnalysisContext) {
     const findings = ctx ? assemblyReviewFindings(ctx) : [];
@@ -287,7 +315,10 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement, setup?:
     queued.delete(target);
     area.result.replaceChildren();
     area.status.textContent = '';
-    if(target==='board')markBoard('idle');
+    if(target==='board'){
+      boardReport.open=false;
+      markBoard('idle');
+    }
     if (target === 'selected') {
       clearTimeout(debounce);
       retrySelection=undefined;
@@ -300,7 +331,6 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement, setup?:
   function clearAnswers() {
     clearOutput('selected');
     clearOutput('board');
-    boardReport.open = false;
     refresh();
   }
   function clearModels() {
@@ -480,8 +510,13 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement, setup?:
   });
 
   function showReply(reply: Reply, ctx: AnalysisContext, parent: HTMLElement) {
+    const isBoard=ctx.scope==='board';
+    if(isBoard&&(reply.error||!reply.answer.trim())){
+      parent.append(node('p',ctx.target+' · '+reply.model+' · '+(reply.error||'没有收到可读的模型正文。')));
+      return;
+    }
     const article = document.createElement('article');
-    if (ctx.scope !== 'board') article.append(node('strong', reply.model));
+    if (!isBoard) article.append(node('strong', reply.model));
     const review = assemblyReading(ctx, reply);
     if (review.conclusion && review.status) {
       const labels = {verified:'模型的结构化引脚和支路判断已通过当前接线核对', reviewed:'本机核对的焊盘与芯片引脚',
@@ -503,6 +538,7 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement, setup?:
     if (!review.status && !warnings.length) article.append(node('p', reply.answer));
     if (review.status || warnings.length || failedAttempt) {
       const raw = document.createElement('details');
+      raw.className='model-original';
       raw.append(node('summary', '查看模型原文与重试记录'));
       for (const entry of reply.attempts ?? []) {
         if (entry.issue) raw.append(node('small', '第 ' + entry.attempt + ' 次 · ' + entry.issue));
@@ -533,11 +569,14 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement, setup?:
       article.append(details);
     }
     if (!linked.length || linked.length !== ids.size) article.append(node('small', '部分判断缺少可定位的网络引用，请对照原图。'));
-    if (ctx.scope === 'board') {
+    if (isBoard) {
       const section = document.createElement('details');
       section.className = 'board-answer';
+      // Show the first usable result as soon as it arrives. A later segment
+      // must not undo a collapse made by the reader. Cache hits use this path too.
+      section.open = !parent.querySelector('.board-answer');
       section.append(node('summary', ctx.target + ' · ' + reply.model), article);
-      parent.append(section);
+      parent.insertBefore(section,parent.querySelector(':scope > p'));
     } else parent.append(article);
   }
 
@@ -555,10 +594,14 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement, setup?:
     const choices = picked();
     const compareChip = !isBoard && choices.length===2 && ctx.scope==='component' &&
       /^(?:IC|U)\$?\d/i.test(ctx.target) && !ctx.packageSummary && !ctx.branchEvidence && !ctx.shunt;
-    const getSummary = !isBoard && (needsSummary || compareChip) && ctx.scope === 'component';
+    const followPart = entryScope()==='board' && !isBoard && ctx.scope==='component' &&
+      !ctx.branchEvidence && !ctx.shunt && !ctx.packageSummary && !signalLimit(ctx) && !reading?.card.assembly?.designIssue;
+    const getSummary = !isBoard && (needsSummary || compareChip || followPart) && ctx.scope === 'component';
     if (compareChip) short=undefined;
     function showSummary(reply: Reply, segment:AnalysisContext) {
-      if (compareChip || !getSummary || reply.error || reply.groundStatus !== 'linked' || assemblyReading(segment,reply).warnings.length) return;
+      if (compareChip || !getSummary || reply.error || !reply.answer.trim() || reply.groundStatus !== 'linked') return;
+      const review=assemblyReading(segment,reply);
+      if (review.warnings.length || review.status || reading?.card.assembly?.designIssue) return;
       const summary = groundedCardSummary(reply.cardSummary,segment,reply.citations);
       if (summary) { short = {summary,model:reply.model}; paintReading(); }
     }
@@ -595,8 +638,10 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement, setup?:
         return;
       }
       if(isBoard){
-        if(readable.length!==expected)markBoard('partial','已收到 '+readable.length+'/'+expected+' 份结果。'+reason);
-        else markBoard(cached?'cache':'done','结果见「整图分析」。点选元件可单独分析。');
+        if(readable.length!==expected){
+          status.textContent='已收到 '+readable.length+'/'+expected+' 份结果。'+reason;
+          markBoard('partial',status.textContent);
+        }else markBoard(cached?'cache':'done');
         return;
       }
       const from=readable.map(x=>x.reply.model).join('、');
@@ -727,16 +772,19 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement, setup?:
   function queue(target: Scope) {
     if (!following || !context(target)) return;
     queued.add(target);
-    if(target==='selected')mark('waiting',boardPhase==='thinking'?'整图请求结束后分析当前选区。':'');
-    else markBoard('waiting',direct?'正在连接模型。':'等待本机服务。');
+    if(target==='selected'){
+      boardReport.open=false;
+      mark('waiting',boardPhase==='thinking'?'整图请求结束后分析当前选区。':'');
+    }else{
+      markBoard('waiting',direct?'正在连接模型。':'等待本机服务。');
+      boardReport.open=true;
+      boardResult.scrollTop=0;
+      boardReport.scrollIntoView({block:'nearest'});
+    }
     output[target].status.textContent = '等待分析 ' + context(target)!.target + '…';
     void runQueued();
   }
 
-  analyzeSelected.addEventListener('click', () => {
-    if (status.textContent?.match(/正在分析|等待分析/)) return;
-    queue('selected');
-  });
   form.addEventListener('submit', async event => {
     event.preventDefault();
     if (submit.disabled || !dialog.open) return;
@@ -756,21 +804,45 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement, setup?:
     needsSummary = requestSummary;
     const boardKey = next ? JSON.stringify([next.board, next.pages, next.boardManuals]) : '';
     const selectionKey = next?.selected ? JSON.stringify([next.selected, next.selectedManuals, needsSummary]) : '';
-    if (keys.board !== boardKey) {
+    const boardChanged=keys.board !== boardKey;
+    const selectionChanged=keys.selected !== selectionKey;
+    if (boardChanged) {
       keys.board = boardKey;
       clearOutput('board');
-      if (entryScope() === 'board') queue('board');
+      if(entryScope()==='board'){
+        if(!selectionChanged)clearOutput('selected');
+        queue('board');
+      }
     }
-    if (keys.selected !== selectionKey) {
+    if (selectionChanged) {
       keys.selected = selectionKey;
       clearOutput('selected');
-      if (following && next?.selected) {
+      if (following && next?.selected && !(boardChanged && entryScope()==='board')) {
         status.textContent = '等待分析 ' + next.selected.target + '…';
         mark('waiting');
         debounce = setTimeout(() => queue('selected'), 350);
       }
+      if(!next?.selected && boardPhase!=='idle')boardReport.open=true;
     }
     refresh();
   }
-  return { mount, update };
+  // The native guide takes a fresh snapshot. Never link a different circuit's
+  // analysis just because the two diagrams have the same component count.
+  function boardAction(index:CircuitIndex){
+    if(boardReport.hidden||!snapshot)return;
+    const board=makeAnalysisContext(index,'board');
+    if(JSON.stringify([board,boardPages(index,board)])!==JSON.stringify([snapshot.board,snapshot.pages]))return;
+    const generation=output.board.generation;
+    return ()=>{
+      if(boardReport.hidden||output.board.generation!==generation)return;
+      boardReport.open=true;
+      if(!boardResult.querySelector('.board-answer[open]')){
+        const first=boardResult.querySelector<HTMLDetailsElement>('.board-answer');
+        if(first)first.open=true;
+      }
+      boardReport.querySelector('summary')!.focus({preventScroll:true});
+      boardReport.scrollIntoView({block:'start'});
+    };
+  }
+  return { mount, update, boardAction };
 }

@@ -166,6 +166,13 @@ async function main() {
           window.mockQuestions.push(b.question);
           await new Promise((r) => setTimeout(r, 490));
           active = false;
+          if (b.context.target === 'J2' && b.cardSummary) {
+            const refs=['EXT_IO','GND'].map(name=>b.context.nets.find(n=>n.line.startsWith(name+' = ')).id);
+            return Response.json({model:preset,answer:'接口信号和地均能在网表中找到。',citations:refs,groundStatus:'linked',
+              cardSummary:{beginner:'这个接口把信号线和地线引出，方便连接外部设备。',
+                engineer:'J2.1 接 EXT_IO，J2.2 接 GND，接口将信号与参考地引出。',
+                pins:refs.map((net,i)=>({pin:String(i+1),net}))}});
+          }
           return Response.json({ model: 'primary', answer: '当前对象 ' + b.context.target, citations: ['N1'] });
         };
         const f = document.querySelector('#ask form'),
@@ -213,6 +220,17 @@ async function main() {
         assert(lanes.boardOutsideCard && lanes.boardClosed);
         assert.equal(lanes.questions[0], '整图的各路供电是什么？');
         assert.match(lanes.questions[1], /当前选中的器件或网络/);
+        await choose('j2');
+        await until(()=>browser.evaluate(()=>document.querySelector('#selection').innerText.includes('这个接口把信号线和地线引出')),
+          '整图之后点选已有本机讲解的元件，显示引脚核对通过的模型简述');
+        await browser.evaluate(()=>document.querySelector('[data-mode="engineer"]').click());
+        assert(await browser.evaluate(()=>document.querySelector('#selection').innerText.includes('J2.1 接 EXT_IO') &&
+          !!document.querySelector('#selection .summary-source')));
+        await browser.evaluate(()=>document.querySelector('#guide-open').click());
+        await browser.evaluate(()=>document.querySelector('.jw-guide[open] .jw-open-report').click());
+        assert(await browser.evaluate(()=>document.body.innerText.includes('当前对象 整板')&&
+          !document.querySelector('.jw-guide[open]')&&document.querySelector('.board-answer[open] article').getBoundingClientRect().height>0));
+        assert.deepEqual(await browser.evaluate(()=>window.mockCalls),['整板','R8','J2']);
       } else {
         assert.deepEqual(calls, ['R2', 'R8']);
         await choose('r2');

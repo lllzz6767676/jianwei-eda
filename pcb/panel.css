@@ -1,0 +1,93 @@
+*{box-sizing:border-box}
+/* Match the light desktop controls in EDA Pro. Keep electrical artwork and warnings separate. */
+:root {
+  color-scheme: light;
+  --ui-font: Arial, "Microsoft YaHei", sans-serif;
+  --ink: #333333;
+  --muted: #666666;
+  --paper: #ffffff;
+  --base: #f5f5f5;
+  --subtle: #fafafa;
+  --line: #d9d9d9;
+  --accent: #1890ff;
+  --hover: #40a9ff;
+  --pressed: #096dd9;
+  --link: #095eb0;
+  --brand: #5588ff;
+  --soft: #e6f7ff;
+  --edge: #91d5ff;
+  --radius: 2px;
+  --warn: #8c5415;
+  --warn-bg: #fff4dc;
+  accent-color: var(--accent);
+}
+:root { font:13px/1.55 var(--ui-font); color:var(--ink); background:var(--base); }
+body{margin:0;overflow-y:auto}
+[hidden]{display:none!important}
+main{max-width:620px;margin:3vh auto;padding:0 12px 20px;overflow-wrap:anywhere}
+.native main{margin:0 auto;padding:8px 8px 12px}
+button,select,input{font:inherit;color:inherit}
+button{border:0;background:none;cursor:pointer;padding:5px 8px;border-radius:var(--radius);font-size:13px}
+button:hover,summary:hover{color:var(--link);background:var(--soft)}
+button:disabled{cursor:default;color:#91a3a8}
+:focus-visible,.choose:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+header,.status,nav,.toggle,.choose,#object,.chips,.buttons{display:flex;align-items:center}
+header,.status{justify-content:space-between;gap:8px}
+header{margin:0 0 10px;background:var(--brand);padding:6px 10px;color:white}
+header strong{font-size:17px;letter-spacing:1px;color:white}
+header strong span{color:white;letter-spacing:0;font-size:13px;padding-left:8px}
+header button{border:1px solid white;background:white;color:var(--link)}
+#project{font-weight:650;font-size:16px}
+.status{margin:0 1px 9px;font-size:12px;color:var(--muted)}
+#summary:before{display:inline-block;content:"";margin-right:6px;background:var(--accent);width:7px;height:7px;border-radius:50%}
+.toggle{gap:0;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);flex-shrink:0}
+.toggle button{font-size:12px;padding:3px 9px;white-space:nowrap}
+.toggle [aria-pressed=true]{background:var(--accent);color:white;font-weight:600}
+#message{font-size:13px;padding:7px 10px;margin-bottom:8px;border-radius:var(--radius);background:#fef3db;color:#7a4608}
+#work{background:white;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+nav{border-bottom:1px solid var(--line)}
+nav button{flex:1;font-weight:550;font-size:14px;position:relative;color:var(--muted);border-radius:0;padding:7px}
+nav button[aria-pressed=true]{color:var(--link);background:var(--soft);font-weight:600}
+nav button[aria-pressed=true]:after{content:"";position:absolute;bottom:-1px;left:0;width:100%;height:2px;background:var(--accent)}
+.choose{position:relative;min-width:0;margin:10px 12px 0;padding:6px 25px 6px 9px;border:1px solid var(--line);border-radius:var(--radius)}
+.choose:after{content:"";position:absolute;right:11px;top:calc(50% - 7px);width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);pointer-events:none}
+.choose:hover:after{border-color:var(--link)}
+#object{gap:9px;flex-wrap:wrap;min-width:0}
+#object strong{font:600 16px/1.32 var(--ui-font);min-width:0;letter-spacing:.1px}
+#object span{font-size:12px;background:var(--soft);color:var(--link);padding:2px 8px;border-radius:var(--radius)}
+#pick{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+article{padding:9px 12px 0}
+h1{font-size:15px;font-weight:600;line-height:1.5;margin:0 0 9px;color:var(--ink)}
+p{margin:0}
+.line{display:grid;grid-template-columns:2.25em minmax(0,1fr);gap:8px;margin:9px 0;line-height:1.65}
+.line b{color:var(--link);font-weight:650}
+.avoid{background:#fff6e7;border-radius:var(--radius);padding:9px 10px;color:#633d11}
+.avoid b{color:#96520b}
+.chips,.buttons{gap:6px;flex-wrap:wrap;margin:11px 0}
+.chips button,.buttons button{font-size:12px;padding:4px 9px;background:var(--paper);border:1px solid var(--edge);color:var(--link);overflow-wrap:anywhere;max-width:100%}
+.chips button:hover,.buttons button:hover{background:var(--soft);color:var(--link)}
+.chips span,small,.detail{color:var(--muted);font-size:12px}
+#more{margin:0 12px}
+details{border-top:1px solid var(--line);font-size:13px}
+summary{cursor:pointer;font-size:13px;color:var(--muted);padding:10px 0}
+details[open]{padding-bottom:11px}
+details p+p{margin-top:6px}
+#tools{display:flex;flex-wrap:wrap;gap:0 5px;align-items:baseline;font-size:12px;color:var(--muted);padding:6px 2px}
+#tools button{font-size:12px;padding:4px 6px}
+#tools span{flex:1}
+#tools details{width:100%;border-top:none}
+#tools p{color:var(--ink)}
+.issue{display:block;text-align:left;width:100%;margin-bottom:6px;background:white;border:1px solid var(--line);padding:9px}
+.issue small{display:block;margin-top:4px}
+.inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(95px,1fr));gap:7px;margin:5px 0 10px}
+input{display:block;width:100%;border:1px solid var(--line);background:#fff;border-radius:var(--radius);padding:5px}
+@media(max-width:600px){main{margin:0 auto;padding:12px}.line{font-size:14px}}
+@media(max-width:360px){.toggle button{padding:3px 6px}.native main{padding:8px}.choose{margin:11px 12px 0}article{padding:8px 12px 0}#more{margin:0 12px}h1{font-size:16px}}
+
+
+.toggle button { border-radius:0 }
+.toggle button[aria-pressed=true]:hover { background:var(--hover); color:white }
+.toggle button:active { background:var(--pressed) }
+nav button:focus-visible { outline-offset:-3px }
+.choose:hover, input:hover, .issue:hover, .chips button:hover, .buttons button:hover { border-color:var(--hover) }
+#reverse { margin:8px 12px 0; border:1px solid var(--edge); color:var(--link); }

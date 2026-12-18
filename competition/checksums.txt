@@ -393,3 +393,15 @@ c5f26260adc4b021aa62da3480d769c95cdbd59d2acf66f290ed549a3304448f  build/dist/v2.
 39da1174cb262be92f7abbf968a19494115ee38f68975dff8f5ef51c3f4863ae  build/dist/v2.8.2/jianwei-api.zip
 8f646e5d5c6883190b312617d46f541da16de5be359bf04c8cc9b99dcac6edc0  build/dist/v2.9.0/jianwei-field-demo.html
 7324d513ce86a1b8f3e1db866d3571d7da95923d9699d9f0b82c6e7d2c33ccd1  build/dist/schematic-reader_v2.9.0.eext
+cbeb215aecfe001256e9720fd1b39ef3988368238819331cd12eb297bcb93ed5  build/dist/schematic-reader_v2.13.4.eext
+3605bfb13d4deaf718129505a5818cce459e66485d298afb19dbee91a730c1c6  build/dist/marketplace/schematic-reader_v2.13.4.eext
+2be8d2039a82546db9720b5aff75947c85911a0f6597f1087c79ce5026bd969e  pcb/dist/jianwei-pcb_v0.5.1.eext
+bec94bbfc5611f99364bb04a7305db7a3cdb3eb469aa81d70ae73e9eeb67765e  build/dist/v2.13.4/jianwei-api.zip
+7a09f9c7a6d13437fd3faf9b304312338519bd54b34b6c22da6324cd26cc39fa  pcb/dist/jianwei-pcb-demo.html
+5bc285b2ead0584accbd8749b594c59fe0d784c92ede6fe3942b05cf55bfa49c  build/dist/v2.13.4/jianwei-assembly-demo.html
+b60e608f67130edd34e266e1920873fcbbe3fb96c6e431065d68cf55241fc934  build/dist/v2.13.4/jianwei-field-demo.html
+407ecada7c02c3760ed9fd64cc831a305aff98452c8f6ca43c5405ad8d3865bd  build/dist/v2.13.4/jianwei-handbook-demo.html
+f7be5ea444da86c204b31720d318ef80d1a037f03598b39ba96b6db3879032b0  build/dist/v2.13.4/jianwei-learn.html
+1a1d0026d62bc9c5f1dfb1fc66d464a91053565b4c06eac299329c87ebc88a98  build/dist/v2.13.4/jianwei-review-lab.html
+3b9958200f4bdc6ebf2f082f5e4719d6c767bb343f06d0c39f59d8651bd027fc  build/dist/v2.13.4/jianwei-stages.html
+a59b4f076cd5dfc820435569f4a31e9ec0c69b13c230fb50c09f349d1ad6d609  build/dist/v2.13.4/jianwei-uno-demo.html

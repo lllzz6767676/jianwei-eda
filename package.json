@@ -1,6 +1,6 @@
 {
   "name": "schematic-reader",
-  "version": "2.10.0",
+  "version": "2.13.4",
   "private": true,
   "license": "MIT",
   "browser": {
@@ -11,6 +11,10 @@
   },
   "scripts": {
     "build": "tsc --noEmit && node scripts/build.cjs",
+    "build:pair": "npm run build && tsc -p tsconfig.test.json && node scripts/build-pair-demo.cjs",
+    "check:pair": "node scripts/replay-pair.cjs",
+    "check:pair:browser": "node scripts/check-pair-browser.cjs",
+    "check:pair:host": "node scripts/check-pair-package.cjs",
     "check:direct": "node scripts/check-direct-browser.cjs",
     "package:marketplace": "node scripts/package-marketplace.cjs",
     "check:release": "node scripts/release-safety.cjs",
@@ -40,7 +44,10 @@
     "score:reasoning": "node scripts/score-reasoning.cjs",
     "check:reasoning": "node scripts/check-reasoning.cjs",
     "check:v240": "node scripts/check-v240.cjs",
-    "test": "tsc -p tsconfig.test.json && node --test tests/*.test.cjs",
+    "test": "tsc -p tsconfig.test.json && node --test --test-concurrency=2 tests/*.test.cjs",
+    "build:stages": "npm run build:pair && node scripts/build-stages.cjs",
+    "check:stages": "node scripts/check-stages.cjs",
+    "package:ui": "node scripts/package-eda-ui.cjs",
     "preview": "node scripts/preview.cjs",
     "share": "node scripts/build-share.cjs",
     "export": "node scripts/export-project.cjs",

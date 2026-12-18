@@ -1,0 +1,30 @@
+{
+  "name": "jianwei-pcb",
+  "uuid": "ad089b765bf94b19a649eaf6d971233e",
+  "displayName": "见微｜PCB 点读",
+  "version": "0.5.1",
+  "description": "先分析整板。点元件看摆放，起线时跟随网络显示走法、避让对象和线宽。",
+  "publisher": "lllzz6767676",
+  "engines": { "eda": "^4.1.0" },
+  "license": "MIT",
+  "repository": { "type": "extension-store", "url": "" },
+  "categories": "PCB",
+  "keywords": ["PCB", "布局", "布线", "点读"],
+  "images": {},
+  "homepage": "",
+  "bugs": "",
+  "activationEvents": {},
+  "entry": "./dist/index",
+  "dependentExtensions": {},
+  "headerMenus": {
+    "pcb": [{
+      "id": "jianwei-pcb",
+      "title": "见微 · PCB 点读",
+      "menuItems": [
+        { "id": "pcb-start", "title": "开启 PCB 点读", "registerFn": "openPcb" },
+        { "id": "pcb-refresh", "title": "重新分析整板", "registerFn": "refreshPcb" },
+        { "id": "pcb-stop", "title": "关闭 PCB 点读", "registerFn": "closePcb" }
+      ]
+    }]
+  }
+}

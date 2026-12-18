@@ -1,0 +1,3286 @@
+{
+  "summary": {
+    "sheets": 150,
+    "cards": 3681,
+    "pending": 531,
+    "signals": 131,
+    "lessonSheets": 134,
+    "stageSheets": 112,
+    "stageCards": 319,
+    "groups": {
+      "shift": {
+        "sheets": 6,
+        "cards": 36
+      },
+      "pull": {
+        "sheets": 16,
+        "cards": 32
+      },
+      "reset": {
+        "sheets": 3,
+        "cards": 6
+      },
+      "xtal": {
+        "sheets": 8,
+        "cards": 28
+      },
+      "supply": {
+        "sheets": 103,
+        "cards": 217
+      }
+    }
+  },
+  "t12": [
+    {
+      "ref": "Q1",
+      "role": "SCL 双向电平转换",
+      "beginner": "Q1 给 I²C 的时钟线做双向电平转换。两边各用自己的电源表示高电平，一边拉低时由 Q1 把低电平传过去。Q2 单独照顾数据线。",
+      "engineer": "SCL 双向电平转换。Q1 的 G 接 3.3V，S 接 SCL_3V，D 接 SCL。R7、R4 分别上拉到 3.3V 和 VCCIO。Q2 对应 SDA。按开漏方式分析。 R7 10000 Ω，R4 10000 Ω。若不装 Q1，两侧的时钟线失去这条双向低电平通路。另一路仍连接也无法代替它。",
+      "loss": "两侧的时钟线失去这条双向低电平通路。另一路仍连接也无法代替它。"
+    },
+    {
+      "ref": "Q2",
+      "role": "SDA 双向电平转换",
+      "beginner": "Q2 给 I²C 的数据线做双向电平转换。两边各用自己的电源表示高电平，一边拉低时由 Q2 把低电平传过去。Q1 单独照顾时钟线。",
+      "engineer": "SDA 双向电平转换。Q2 的 G 接 3.3V，S 接 SDA_3V，D 接 SDA。R6、R5 分别上拉到 3.3V 和 VCCIO。Q1 对应 SCL。按开漏方式分析。 R6 10000 Ω，R5 10000 Ω。若不装 Q2，两侧的数据线失去这条双向低电平通路。另一路仍连接也无法代替它。",
+      "loss": "两侧的数据线失去这条双向低电平通路。另一路仍连接也无法代替它。"
+    },
+    {
+      "ref": "R4",
+      "role": "SCL 漏极侧上拉电阻",
+      "beginner": "R4 是 I²C 时钟线的上拉。松开时，它把 SCL 拉向 VCCIO。两边各用自己的电源表示高电平，一边拉低时由 Q1 把低电平传过去。Q2 单独照顾数据线。",
+      "engineer": "SCL 漏极侧上拉电阻。Q1 的 G 接 3.3V，S 接 SCL_3V，D 接 SCL。R7、R4 分别上拉到 3.3V 和 VCCIO。Q2 对应 SDA。按开漏方式分析。 R7 10000 Ω，R4 10000 Ω。若不装 R4，SCL 失去这条回到 VCCIO 的上拉路径。若无其他上拉，松开后高电平就不可靠。",
+      "loss": "SCL 失去这条回到 VCCIO 的上拉路径。若无其他上拉，松开后高电平就不可靠。"
+    },
+    {
+      "ref": "R5",
+      "role": "SDA 漏极侧上拉电阻",
+      "beginner": "R5 是 I²C 数据线的上拉。松开时，它把 SDA 拉向 VCCIO。两边各用自己的电源表示高电平，一边拉低时由 Q2 把低电平传过去。Q1 单独照顾时钟线。",
+      "engineer": "SDA 漏极侧上拉电阻。Q2 的 G 接 3.3V，S 接 SDA_3V，D 接 SDA。R6、R5 分别上拉到 3.3V 和 VCCIO。Q1 对应 SCL。按开漏方式分析。 R6 10000 Ω，R5 10000 Ω。若不装 R5，SDA 失去这条回到 VCCIO 的上拉路径。若无其他上拉，松开后高电平就不可靠。",
+      "loss": "SDA 失去这条回到 VCCIO 的上拉路径。若无其他上拉，松开后高电平就不可靠。"
+    },
+    {
+      "ref": "R6",
+      "role": "SDA 源极侧上拉电阻",
+      "beginner": "R6 是 I²C 数据线的上拉。松开时，它把 SDA_3V 拉向 3.3V。两边各用自己的电源表示高电平，一边拉低时由 Q2 把低电平传过去。Q1 单独照顾时钟线。",
+      "engineer": "SDA 源极侧上拉电阻。Q2 的 G 接 3.3V，S 接 SDA_3V，D 接 SDA。R6、R5 分别上拉到 3.3V 和 VCCIO。Q1 对应 SCL。按开漏方式分析。 R6 10000 Ω，R5 10000 Ω。若不装 R6，SDA_3V 失去这条回到 3.3V 的上拉路径。若无其他上拉，松开后高电平就不可靠。",
+      "loss": "SDA_3V 失去这条回到 3.3V 的上拉路径。若无其他上拉，松开后高电平就不可靠。"
+    },
+    {
+      "ref": "R7",
+      "role": "SCL 源极侧上拉电阻",
+      "beginner": "R7 是 I²C 时钟线的上拉。松开时，它把 SCL_3V 拉向 3.3V。两边各用自己的电源表示高电平，一边拉低时由 Q1 把低电平传过去。Q2 单独照顾数据线。",
+      "engineer": "SCL 源极侧上拉电阻。Q1 的 G 接 3.3V，S 接 SCL_3V，D 接 SCL。R7、R4 分别上拉到 3.3V 和 VCCIO。Q2 对应 SDA。按开漏方式分析。 R7 10000 Ω，R4 10000 Ω。若不装 R7，SCL_3V 失去这条回到 3.3V 的上拉路径。若无其他上拉，松开后高电平就不可靠。",
+      "loss": "SCL_3V 失去这条回到 3.3V 的上拉路径。若无其他上拉，松开后高电平就不可靠。"
+    }
+  ],
+  "rows": [
+    {
+      "source": "blind-280",
+      "n": 1,
+      "sha256": "c0ac41fe0141c93968a6cef70ec75f1d43305ff0b94e53b5138f96e4caed3485",
+      "parts": 11,
+      "signals": 1,
+      "lessons": 0,
+      "pending": 5,
+      "stages": []
+    },
+    {
+      "source": "blind-280",
+      "n": 2,
+      "sha256": "0813c3b4798bb083a28b1967fa788017b8fe57f4e4ef72f2b858a8c3454e4b22",
+      "parts": 59,
+      "signals": 0,
+      "lessons": 9,
+      "pending": 11,
+      "stages": [
+        {
+          "ref": "C5",
+          "role": "供电去耦",
+          "family": "supply"
+        }
+      ]
+    },
+    {
+      "source": "blind-280",
+      "n": 3,
+      "sha256": "220075efe689fb514b3ee198810e13c284dfb402971610669a8e722479e3ab22",
+      "parts": 23,
+      "signals": 1,
+      "lessons": 4,
+      "pending": 0,
+      "stages": [
+        {
+          "ref": "C4",
+          "role": "供电去耦",
+          "family": "supply"
+        }
+      ]
+    },
+    {
+      "source": "blind-280",
+      "n": 4,
+      "sha256": "fcc58cd2888e6f480095d3e6cddf84cc824a6582f98dcd7bcaa1eff32ffef76c",
+      "parts": 28,
+      "signals": 0,
+      "lessons": 2,
+      "pending": 10,
+      "stages": [
+        {
+          "ref": "C4",
+          "role": "供电去耦",
+          "family": "supply"
+        }
+      ]
+    },
+    {
+      "source": "blind-280",
+      "n": 5,
+      "sha256": "7a6e5f7cfae9dc3ee190e1c1d8544868de51b8672e9021379e042ffdc9de347d",
+      "parts": 15,
+      "signals": 0,
+      "lessons": 2,
+      "pending": 0,
+      "stages": []
+    },
+    {
+      "source": "blind-280",
+      "n": 6,
+      "sha256": "259ecc687fa41808df2e636e212ab0c59c5c2b0f66c891bd00ffb6698bfa322c",
+      "parts": 19,
+      "signals": 2,
+      "lessons": 1,
+      "pending": 0,
+      "stages": [
+        {
+          "ref": "C1",
+          "role": "供电去耦",
+          "family": "supply"
+        }
+      ]
+    },
+    {
+      "source": "blind-280",
+      "n": 7,
+      "sha256": "3ea150f80a04c7d570756346c7cf77a90ca760920587916599b531614b40ee35",
+      "parts": 8,
+      "signals": 0,
+      "lessons": 0,
+      "pending": 0,
+      "stages": []
+    },
+    {
+      "source": "blind-280",
+      "n": 8,
+      "sha256": "75e76c5f915d6ac5cf04295c752a1fc331a99c74d4e5fcd45ae9c3941307d2f4",
+      "parts": 14,
+      "signals": 1,
+      "lessons": 2,
+      "pending": 2,
+      "stages": []
+    },
+    {
+      "source": "blind-280",
+      "n": 9,
+      "sha256": "de476216497b955caa773463f45aebe9b2d97549316274450d61d6f5e007581d",
+      "parts": 11,
+      "signals": 1,
+      "lessons": 4,
+      "pending": 4,
+      "stages": [
+        {
+          "ref": "C2",
+          "role": "供电去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "R1",
+          "role": "SDA 数据上拉电阻",
+          "family": "pull"
+        },
+        {
+          "ref": "R2",
+          "role": "SCL 时钟上拉电阻",
+          "family": "pull"
+        }
+      ]
+    },
+    {
+      "source": "blind-280",
+      "n": 10,
+      "sha256": "b0a23959969589844ecbb5a7b189e10e56aa8af33fee883eae03879824ac404c",
+      "parts": 10,
+      "signals": 0,
+      "lessons": 1,
+      "pending": 1,
+      "stages": [
+        {
+          "ref": "C1",
+          "role": "供电去耦",
+          "family": "supply"
+        }
+      ]
+    },
+    {
+      "source": "blind-280",
+      "n": 11,
+      "sha256": "37571c051012fa898ef64efcb5a8a37e9ca17ad3a59a0b6df0fb5acc2a35f3df",
+      "parts": 16,
+      "signals": 6,
+      "lessons": 1,
+      "pending": 3,
+      "stages": [
+        {
+          "ref": "C4",
+          "role": "共用电源去耦",
+          "family": "supply"
+        }
+      ]
+    },
+    {
+      "source": "blind-280",
+      "n": 12,
+      "sha256": "9eda665c31cf007e8e8d94b3a75c601522415a7624cc55ef63657fb3b0a4ada0",
+      "parts": 19,
+      "signals": 0,
+      "lessons": 1,
+      "pending": 9,
+      "stages": [
+        {
+          "ref": "C4",
+          "role": "供电去耦",
+          "family": "supply"
+        }
+      ]
+    },
+    {
+      "source": "blind-280",
+      "n": 13,
+      "sha256": "d41f676097c402307ed05d1ffc9b7310eb57ebaf85c1776298ac23405176ae83",
+      "parts": 19,
+      "signals": 1,
+      "lessons": 3,
+      "pending": 5,
+      "stages": [
+        {
+          "ref": "C4",
+          "role": "供电去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C5",
+          "role": "供电去耦",
+          "family": "supply"
+        }
+      ]
+    },
+    {
+      "source": "blind-280",
+      "n": 14,
+      "sha256": "f2d6910ffc1206aab3ff8fe9fcc22b18297dcc61ee74767805fb0608ea54e60e",
+      "parts": 9,
+      "signals": 2,
+      "lessons": 2,
+      "pending": 1,
+      "stages": [
+        {
+          "ref": "C1",
+          "role": "供电去耦",
+          "family": "supply"
+        }
+      ]
+    },
+    {
+      "source": "blind-280",
+      "n": 15,
+      "sha256": "40b519bfd8cf4617df45118e914228c7b3e0f84539b362a0650a169e9dbe33c1",
+      "parts": 19,
+      "signals": 2,
+      "lessons": 4,
+      "pending": 1,
+      "stages": [
+        {
+          "ref": "C1",
+          "role": "供电去耦",
+          "family": "supply"
+        }
+      ]
+    },
+    {
+      "source": "blind-280",
+      "n": 16,
+      "sha256": "d2d9007a4133052b720ee361daed2a275fe999c511ea753bd86e5d8cee00dcf3",
+      "parts": 31,
+      "signals": 5,
+      "lessons": 8,
+      "pending": 7,
+      "stages": []
+    },
+    {
+      "source": "blind-280",
+      "n": 17,
+      "sha256": "de202f74c2997219795224f7f26d2694cd393c7401d1186284472e8338d5449e",
+      "parts": 27,
+      "signals": 2,
+      "lessons": 3,
+      "pending": 0,
+      "stages": [
+        {
+          "ref": "C1",
+          "role": "共用电源去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C17",
+          "role": "共用电源去耦",
+          "family": "supply"
+        }
+      ]
+    },
+    {
+      "source": "blind-280",
+      "n": 18,
+      "sha256": "811c6e9dea24da40f603c5fb8381dddbe6a8e92bf6dfeb993be544076f18bf4e",
+      "parts": 18,
+      "signals": 2,
+      "lessons": 5,
+      "pending": 2,
+      "stages": [
+        {
+          "ref": "C5",
+          "role": "供电去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "R3",
+          "role": "SDA 数据上拉电阻",
+          "family": "pull"
+        },
+        {
+          "ref": "R4",
+          "role": "SCL 时钟上拉电阻",
+          "family": "pull"
+        }
+      ]
+    },
+    {
+      "source": "blind-280",
+      "n": 19,
+      "sha256": "49ef1b7b79744a997e02e17064ede9eb0bc98f589a414e4ee3877727cf58e070",
+      "parts": 12,
+      "signals": 1,
+      "lessons": 2,
+      "pending": 0,
+      "stages": [
+        {
+          "ref": "C1",
+          "role": "供电去耦",
+          "family": "supply"
+        }
+      ]
+    },
+    {
+      "source": "blind-280",
+      "n": 20,
+      "sha256": "f0a55c0c607cb36d69d6e323238d01989c3c4d69bc553004cc32fd50da8958e9",
+      "parts": 28,
+      "signals": 2,
+      "lessons": 2,
+      "pending": 7,
+      "stages": [
+        {
+          "ref": "C12",
+          "role": "供电去耦",
+          "family": "supply"
+        }
+      ]
+    },
+    {
+      "source": "blind-280",
+      "n": 21,
+      "sha256": "89bef2b4779c17570b0839569e97bf94fbe9192a4559ea61162df8a34f37296e",
+      "parts": 22,
+      "signals": 2,
+      "lessons": 4,
+      "pending": 3,
+      "stages": []
+    },
+    {
+      "source": "blind-280",
+      "n": 22,
+      "sha256": "b537124d85e35431283ca437753a4a15d7a4cf60cdf8e7a1c69067509dfa948f",
+      "parts": 31,
+      "signals": 3,
+      "lessons": 5,
+      "pending": 7,
+      "stages": [
+        {
+          "ref": "C10",
+          "role": "供电去耦",
+          "family": "supply"
+        }
+      ]
+    },
+    {
+      "source": "blind-280",
+      "n": 23,
+      "sha256": "b4bc9eaa0775399e554c482ae540430ef019d0792d5bf79eab436aae5b089d8c",
+      "parts": 14,
+      "signals": 3,
+      "lessons": 2,
+      "pending": 4,
+      "stages": [
+        {
+          "ref": "C4",
+          "role": "供电去耦",
+          "family": "supply"
+        }
+      ]
+    },
+    {
+      "source": "blind-280",
+      "n": 24,
+      "sha256": "b46a939e8bd02e8762f7daf763ad1f729fba630609e40e722f297e83f342c5c6",
+      "parts": 38,
+      "signals": 6,
+      "lessons": 5,
+      "pending": 6,
+      "stages": []
+    },
+    {
+      "source": "blind-280",
+      "n": 25,
+      "sha256": "3a25f9480db2e5875f9bf32c927fa0e660d6f02c6193e6cab64c5ddc702ebd2e",
+      "parts": 15,
+      "signals": 1,
+      "lessons": 1,
+      "pending": 4,
+      "stages": [
+        {
+          "ref": "C4",
+          "role": "供电去耦",
+          "family": "supply"
+        }
+      ]
+    },
+    {
+      "source": "blind-280",
+      "n": 26,
+      "sha256": "f25c67a75a1a2fa9d7ba80ff58be41172b6fe6da23fe3199feff35ade29bb0fb",
+      "parts": 15,
+      "signals": 3,
+      "lessons": 3,
+      "pending": 3,
+      "stages": [
+        {
+          "ref": "C3",
+          "role": "供电去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C4",
+          "role": "供电去耦",
+          "family": "supply"
+        }
+      ]
+    },
+    {
+      "source": "blind-280",
+      "n": 27,
+      "sha256": "f10001abdce08c0604f59fb2dea8ff673c2adc512e0aaf9e7f7fc450e3e4347e",
+      "parts": 30,
+      "signals": 3,
+      "lessons": 3,
+      "pending": 16,
+      "stages": []
+    },
+    {
+      "source": "blind-280",
+      "n": 28,
+      "sha256": "00cd9e8da6f8e73214e0d3bce8f03ebd3ec1c3785307b7f1d8e6d23b723821e0",
+      "parts": 29,
+      "signals": 1,
+      "lessons": 9,
+      "pending": 1,
+      "stages": [
+        {
+          "ref": "C1",
+          "role": "供电去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C4",
+          "role": "供电去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C5",
+          "role": "供电去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C6",
+          "role": "供电去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C7",
+          "role": "供电去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "R3",
+          "role": "SCL 时钟上拉电阻",
+          "family": "pull"
+        },
+        {
+          "ref": "R4",
+          "role": "SDA 数据上拉电阻",
+          "family": "pull"
+        }
+      ]
+    },
+    {
+      "source": "blind-280",
+      "n": 29,
+      "sha256": "489f4a25079c43b7f898757258c8f88850c9edf63d58aee8967d7ed5ea16f40f",
+      "parts": 14,
+      "signals": 2,
+      "lessons": 3,
+      "pending": 4,
+      "stages": [
+        {
+          "ref": "C4",
+          "role": "供电去耦",
+          "family": "supply"
+        }
+      ]
+    },
+    {
+      "source": "blind-280",
+      "n": 30,
+      "sha256": "6468fd15d627da2d9b6f3bf6c56ba71846fb99407cf39e2455eae0cd4b3b7465",
+      "parts": 26,
+      "signals": 1,
+      "lessons": 4,
+      "pending": 4,
+      "stages": [
+        {
+          "ref": "C1",
+          "role": "共用电源去耦",
+          "family": "supply"
+        }
+      ]
+    },
+    {
+      "source": "blind-280",
+      "n": 31,
+      "sha256": "8accdad0782cbb96830cbf9a7d4a0b69d807b6704aa74249f039ca6c95a88a7c",
+      "parts": 18,
+      "signals": 1,
+      "lessons": 1,
+      "pending": 2,
+      "stages": [
+        {
+          "ref": "C6",
+          "role": "共用电源去耦",
+          "family": "supply"
+        }
+      ]
+    },
+    {
+      "source": "blind-280",
+      "n": 32,
+      "sha256": "f0da254003daa19a792260da119edca58d3ac707c60c0ba13d800f042472677a",
+      "parts": 63,
+      "signals": 2,
+      "lessons": 11,
+      "pending": 4,
+      "stages": [
+        {
+          "ref": "C1",
+          "role": "供电去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C4",
+          "role": "供电去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "R8",
+          "role": "SCL 时钟上拉电阻",
+          "family": "pull"
+        },
+        {
+          "ref": "R9",
+          "role": "SDA 数据上拉电阻",
+          "family": "pull"
+        }
+      ]
+    },
+    {
+      "source": "blind-280",
+      "n": 33,
+      "sha256": "1df7992cb07c9573d9743953af7d931330414b680279d49feda5d14984169edf",
+      "parts": 13,
+      "signals": 1,
+      "lessons": 0,
+      "pending": 3,
+      "stages": []
+    },
+    {
+      "source": "blind-280",
+      "n": 34,
+      "sha256": "719f82ce928f7ddd6e5886396cdeb057b303cf1915b43eaa98846d92f5bcc2d4",
+      "parts": 25,
+      "signals": 3,
+      "lessons": 10,
+      "pending": 2,
+      "stages": [
+        {
+          "ref": "C2",
+          "role": "晶体负载电容",
+          "family": "xtal"
+        },
+        {
+          "ref": "C3",
+          "role": "晶体负载电容",
+          "family": "xtal"
+        },
+        {
+          "ref": "C6",
+          "role": "供电去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C7",
+          "role": "供电去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C9",
+          "role": "供电去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "Y1",
+          "role": "外部无源晶体",
+          "family": "xtal"
+        }
+      ]
+    },
+    {
+      "source": "blind-280",
+      "n": 35,
+      "sha256": "0aa030e870380d9c2c1f313474d843709f97ce6f00bd9b22378197371c9b0cf7",
+      "parts": 40,
+      "signals": 1,
+      "lessons": 3,
+      "pending": 17,
+      "stages": []
+    },
+    {
+      "source": "blind-280",
+      "n": 36,
+      "sha256": "12b8be2f48ff03698fb05f255c97ac1069d048d5d1f028b3b856698b1b7c67a7",
+      "parts": 51,
+      "signals": 4,
+      "lessons": 1,
+      "pending": 6,
+      "stages": [
+        {
+          "ref": "C5",
+          "role": "共用电源去耦",
+          "family": "supply"
+        }
+      ]
+    },
+    {
+      "source": "blind-280",
+      "n": 37,
+      "sha256": "940e85e3463e3d78361f17154445ed68ff1cb6492bf0f44bf189786d8c658e97",
+      "parts": 9,
+      "signals": 0,
+      "lessons": 0,
+      "pending": 4,
+      "stages": []
+    },
+    {
+      "source": "blind-280",
+      "n": 38,
+      "sha256": "77a915386255ba4083f2b933cfd09231c31b24722730e5ee2e6c1013ff4648f3",
+      "parts": 13,
+      "signals": 0,
+      "lessons": 0,
+      "pending": 1,
+      "stages": []
+    },
+    {
+      "source": "blind-280",
+      "n": 39,
+      "sha256": "34f6f4a225a372d6d9f885b7761b30e6003a0e55c128d755bee20577ee5856fa",
+      "parts": 16,
+      "signals": 1,
+      "lessons": 1,
+      "pending": 9,
+      "stages": [
+        {
+          "ref": "C2",
+          "role": "供电去耦",
+          "family": "supply"
+        }
+      ]
+    },
+    {
+      "source": "blind-280",
+      "n": 40,
+      "sha256": "418f4762b44f9f17c864584e3ef7ba8c2594337bda67a161740754217a85bc3a",
+      "parts": 18,
+      "signals": 2,
+      "lessons": 7,
+      "pending": 2,
+      "stages": [
+        {
+          "ref": "C3",
+          "role": "供电去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C5",
+          "role": "供电去耦",
+          "family": "supply"
+        }
+      ]
+    },
+    {
+      "source": "blind-280",
+      "n": 41,
+      "sha256": "be1a83921acfc004dcca9acd1658e13df5af432bdd17331331df2ad382f9fb38",
+      "parts": 12,
+      "signals": 4,
+      "lessons": 7,
+      "pending": 0,
+      "stages": [
+        {
+          "ref": "Q1",
+          "role": "SCL 双向电平转换",
+          "family": "shift"
+        },
+        {
+          "ref": "Q2",
+          "role": "SDA 双向电平转换",
+          "family": "shift"
+        },
+        {
+          "ref": "R1",
+          "role": "SCL 源极侧上拉电阻",
+          "family": "shift"
+        },
+        {
+          "ref": "R2",
+          "role": "SCL 漏极侧上拉电阻",
+          "family": "shift"
+        },
+        {
+          "ref": "R3",
+          "role": "SDA 漏极侧上拉电阻",
+          "family": "shift"
+        },
+        {
+          "ref": "R4",
+          "role": "SDA 源极侧上拉电阻",
+          "family": "shift"
+        }
+      ]
+    },
+    {
+      "source": "blind-280",
+      "n": 42,
+      "sha256": "2b2d4b2ee9eb78cb1d0e60e0243ad3636f45ce6039a2e44c63e302d957e140bc",
+      "parts": 11,
+      "signals": 3,
+      "lessons": 2,
+      "pending": 1,
+      "stages": [
+        {
+          "ref": "C2",
+          "role": "供电去耦",
+          "family": "supply"
+        }
+      ]
+    },
+    {
+      "source": "blind-280",
+      "n": 43,
+      "sha256": "86f1348f6e105eb3bd5acdc84952fbb485b9b9d4882f1e2567bdb9dd51dc0d8b",
+      "parts": 8,
+      "signals": 1,
+      "lessons": 6,
+      "pending": 0,
+      "stages": [
+        {
+          "ref": "C1",
+          "role": "供电去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "R1",
+          "role": "SDA 数据上拉电阻",
+          "family": "pull"
+        },
+        {
+          "ref": "R2",
+          "role": "SCL 时钟上拉电阻",
+          "family": "pull"
+        }
+      ]
+    },
+    {
+      "source": "blind-280",
+      "n": 44,
+      "sha256": "4fa563a3539d2d0bfcb613154f1e241a86d39f3fe55a575403c64f6fe14c0e1c",
+      "parts": 10,
+      "signals": 1,
+      "lessons": 5,
+      "pending": 0,
+      "stages": []
+    },
+    {
+      "source": "blind-280",
+      "n": 45,
+      "sha256": "473b61dc0e7c3c8d4d2025a6cb81034a03fd61a4e75aa59b23de00eb2fb45d88",
+      "parts": 20,
+      "signals": 1,
+      "lessons": 3,
+      "pending": 5,
+      "stages": [
+        {
+          "ref": "R1",
+          "role": "SCL 时钟上拉电阻",
+          "family": "pull"
+        },
+        {
+          "ref": "R2",
+          "role": "SDA 数据上拉电阻",
+          "family": "pull"
+        }
+      ]
+    },
+    {
+      "source": "blind-280",
+      "n": 46,
+      "sha256": "575f15a1bcee3e2bad1f437e3cfc4315c33fa54ffd767bf3fa8b8c78a637e175",
+      "parts": 15,
+      "signals": 1,
+      "lessons": 0,
+      "pending": 13,
+      "stages": []
+    },
+    {
+      "source": "blind-280",
+      "n": 47,
+      "sha256": "9962b7a3d767f0fcca5c1f7cde2c4cce48dd40784e128a5f612ba1e0ed48015f",
+      "parts": 17,
+      "signals": 2,
+      "lessons": 3,
+      "pending": 0,
+      "stages": [
+        {
+          "ref": "C1",
+          "role": "供电去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C4",
+          "role": "供电去耦",
+          "family": "supply"
+        }
+      ]
+    },
+    {
+      "source": "blind-280",
+      "n": 48,
+      "sha256": "6bd4ea418236921dd679861e76e10cccb75086be9b8a6e14372af9c51cc07306",
+      "parts": 55,
+      "signals": 5,
+      "lessons": 16,
+      "pending": 1,
+      "stages": [
+        {
+          "ref": "C10",
+          "role": "共用电源去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C11",
+          "role": "共用电源去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C13",
+          "role": "共用电源去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C14",
+          "role": "共用电源去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C15",
+          "role": "共用电源去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C16",
+          "role": "共用电源去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C5",
+          "role": "共用电源去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C6",
+          "role": "共用电源去耦",
+          "family": "supply"
+        }
+      ]
+    },
+    {
+      "source": "blind-280",
+      "n": 49,
+      "sha256": "7b9d85d7e9fc1619f206993d08b88701ba894eca9965b2ff278523cf436e421d",
+      "parts": 16,
+      "signals": 2,
+      "lessons": 3,
+      "pending": 1,
+      "stages": [
+        {
+          "ref": "C1",
+          "role": "供电去耦",
+          "family": "supply"
+        }
+      ]
+    },
+    {
+      "source": "blind-280",
+      "n": 50,
+      "sha256": "82d30b950907537b3754f419cf006143fdc1043da7e8a6a1949f4bfaf1688bbf",
+      "parts": 11,
+      "signals": 1,
+      "lessons": 0,
+      "pending": 4,
+      "stages": []
+    },
+    {
+      "source": "confirm-281",
+      "n": 1,
+      "sha256": "8300fd10edf46c18d49a8702da00b5e027c30bb41e00b7394059058fc3b33243",
+      "parts": 82,
+      "signals": 3,
+      "lessons": 13,
+      "pending": 21,
+      "stages": [
+        {
+          "ref": "C12",
+          "role": "共用电源去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C14",
+          "role": "复位线上使能延时电容",
+          "family": "reset"
+        },
+        {
+          "ref": "C2",
+          "role": "共用电源去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C5",
+          "role": "共用电源去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "R1",
+          "role": "复位线上使能上拉电阻",
+          "family": "reset"
+        },
+        {
+          "ref": "R5",
+          "role": "SCL 时钟上拉电阻",
+          "family": "pull"
+        },
+        {
+          "ref": "R7",
+          "role": "SDA 数据上拉电阻",
+          "family": "pull"
+        }
+      ]
+    },
+    {
+      "source": "confirm-281",
+      "n": 2,
+      "sha256": "6e57b243a0ededc6905e59ac3edb298bfb5109e9df86b3151fcf0baef8cc671d",
+      "parts": 8,
+      "signals": 2,
+      "lessons": 0,
+      "pending": 4,
+      "stages": []
+    },
+    {
+      "source": "confirm-281",
+      "n": 3,
+      "sha256": "8907118d165786627c502b2d71117aee5d3d65b1db21128b2d44e5c34c5446a5",
+      "parts": 35,
+      "signals": 5,
+      "lessons": 9,
+      "pending": 6,
+      "stages": [
+        {
+          "ref": "C10",
+          "role": "供电去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C22",
+          "role": "供电去耦",
+          "family": "supply"
+        }
+      ]
+    },
+    {
+      "source": "confirm-281",
+      "n": 4,
+      "sha256": "b58bb38ce9f3fcac9ca48b1b9d70faf8a8b6698ab8f37bd9f730e0f8b6490448",
+      "parts": 12,
+      "signals": 2,
+      "lessons": 0,
+      "pending": 2,
+      "stages": []
+    },
+    {
+      "source": "confirm-281",
+      "n": 5,
+      "sha256": "c9f3532bf04326cad05c2a95f25417f3a65629ecf79273db31bce6526bdd8d3f",
+      "parts": 36,
+      "signals": 3,
+      "lessons": 4,
+      "pending": 3,
+      "stages": [
+        {
+          "ref": "C4",
+          "role": "共用电源去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C5",
+          "role": "共用电源去耦",
+          "family": "supply"
+        }
+      ]
+    },
+    {
+      "source": "confirm-281",
+      "n": 6,
+      "sha256": "6bae541b60ad56d0c0debace89a88b420b48b4e936285bf3862f45e7b877d7ec",
+      "parts": 5,
+      "signals": 1,
+      "lessons": 0,
+      "pending": 2,
+      "stages": []
+    },
+    {
+      "source": "confirm-281",
+      "n": 7,
+      "sha256": "9eff03467ecd1ff3d80e4f0189553f40f431a9bce7b1e599708c7101618a5c3b",
+      "parts": 22,
+      "signals": 3,
+      "lessons": 6,
+      "pending": 3,
+      "stages": [
+        {
+          "ref": "Q1",
+          "role": "SDA 双向电平转换",
+          "family": "shift"
+        },
+        {
+          "ref": "Q2",
+          "role": "SCL 双向电平转换",
+          "family": "shift"
+        },
+        {
+          "ref": "R1",
+          "role": "SDA 源极侧上拉电阻",
+          "family": "shift"
+        },
+        {
+          "ref": "R2",
+          "role": "SDA 漏极侧上拉电阻",
+          "family": "shift"
+        },
+        {
+          "ref": "R3",
+          "role": "SCL 源极侧上拉电阻",
+          "family": "shift"
+        },
+        {
+          "ref": "R4",
+          "role": "SCL 漏极侧上拉电阻",
+          "family": "shift"
+        }
+      ]
+    },
+    {
+      "source": "confirm-281",
+      "n": 8,
+      "sha256": "17fec87c8f1e8dd7c72dcf1a09e75af0cd2c7d093844f0322e2ae290011cc632",
+      "parts": 17,
+      "signals": 2,
+      "lessons": 4,
+      "pending": 1,
+      "stages": [
+        {
+          "ref": "C1",
+          "role": "供电去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C5",
+          "role": "供电去耦",
+          "family": "supply"
+        }
+      ]
+    },
+    {
+      "source": "confirm-281",
+      "n": 9,
+      "sha256": "74ab49c11f28bbfdb9d01ce57a9ee588f9c52098d3fb2895af9971480e40acde",
+      "parts": 45,
+      "signals": 4,
+      "lessons": 7,
+      "pending": 4,
+      "stages": [
+        {
+          "ref": "C4",
+          "role": "复位线上使能延时电容",
+          "family": "reset"
+        },
+        {
+          "ref": "R1",
+          "role": "复位线上使能上拉电阻",
+          "family": "reset"
+        }
+      ]
+    },
+    {
+      "source": "confirm-281",
+      "n": 10,
+      "sha256": "d22575c3945f676fd10b80ddd367f8cdfe1aa60c1187498f5b18036c98962ce1",
+      "parts": 20,
+      "signals": 1,
+      "lessons": 0,
+      "pending": 8,
+      "stages": []
+    },
+    {
+      "source": "confirm-281",
+      "n": 11,
+      "sha256": "488fdeb6cfd789112aeb9706e3a8fc324cf3a2cce7796fbf1f14d8844bfdc405",
+      "parts": 112,
+      "signals": 1,
+      "lessons": 1,
+      "pending": 1,
+      "stages": [
+        {
+          "ref": "C5",
+          "role": "供电去耦",
+          "family": "supply"
+        }
+      ]
+    },
+    {
+      "source": "confirm-281",
+      "n": 12,
+      "sha256": "9a136fe30d18fd44956e6792b7bcfdea00e1c69f85fd5a7b07c4e7b198e93471",
+      "parts": 32,
+      "signals": 2,
+      "lessons": 7,
+      "pending": 1,
+      "stages": [
+        {
+          "ref": "C1",
+          "role": "供电去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C17",
+          "role": "供电去耦",
+          "family": "supply"
+        }
+      ]
+    },
+    {
+      "source": "confirm-281",
+      "n": 13,
+      "sha256": "8d5d6a3b01a20e27f033d9ecd89bc9c35e5861065f3d9de93c058b50bf08d3a2",
+      "parts": 37,
+      "signals": 4,
+      "lessons": 11,
+      "pending": 2,
+      "stages": [
+        {
+          "ref": "C10",
+          "role": "供电去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C11",
+          "role": "供电去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C12",
+          "role": "供电去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C13",
+          "role": "供电去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C16",
+          "role": "供电去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C2",
+          "role": "供电去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C3",
+          "role": "供电去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C4",
+          "role": "供电去耦",
+          "family": "supply"
+        }
+      ]
+    },
+    {
+      "source": "confirm-281",
+      "n": 14,
+      "sha256": "eef0a979581d1551756267ae02931e9b393ef56a8124662f5ec18fdeb145f366",
+      "parts": 14,
+      "signals": 0,
+      "lessons": 0,
+      "pending": 5,
+      "stages": []
+    },
+    {
+      "source": "confirm-281",
+      "n": 15,
+      "sha256": "2d6e1e700e54a3b7b534933897e547b5e09c0d55362957272c8030ddbf6e1d53",
+      "parts": 32,
+      "signals": 2,
+      "lessons": 7,
+      "pending": 1,
+      "stages": [
+        {
+          "ref": "C1",
+          "role": "供电去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C17",
+          "role": "供电去耦",
+          "family": "supply"
+        }
+      ]
+    },
+    {
+      "source": "confirm-281",
+      "n": 16,
+      "sha256": "358b77972a7556b381cf56a2690b27cd64616d427021a598e481969154407bab",
+      "parts": 15,
+      "signals": 4,
+      "lessons": 1,
+      "pending": 0,
+      "stages": [
+        {
+          "ref": "C1",
+          "role": "供电去耦",
+          "family": "supply"
+        }
+      ]
+    },
+    {
+      "source": "confirm-281",
+      "n": 17,
+      "sha256": "fceaedebed832e93b1365e2eb2be305a5dc5e90c29149c01c9771cf12e8baa32",
+      "parts": 45,
+      "signals": 4,
+      "lessons": 10,
+      "pending": 5,
+      "stages": [
+        {
+          "ref": "C11",
+          "role": "共用电源去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C2",
+          "role": "晶体负载电容",
+          "family": "xtal"
+        },
+        {
+          "ref": "C3",
+          "role": "晶体负载电容",
+          "family": "xtal"
+        },
+        {
+          "ref": "C4",
+          "role": "共用电源去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C5",
+          "role": "共用电源去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C6",
+          "role": "共用电源去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C7",
+          "role": "共用电源去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "R3",
+          "role": "晶体两端的跨接电阻",
+          "family": "xtal"
+        },
+        {
+          "ref": "Y1",
+          "role": "外部无源晶体",
+          "family": "xtal"
+        }
+      ]
+    },
+    {
+      "source": "confirm-281",
+      "n": 18,
+      "sha256": "2f2cadcb6e5f6363e98216aacc638eb21e62425aa7c5b110b1a1703ca6b2a63d",
+      "parts": 8,
+      "signals": 3,
+      "lessons": 5,
+      "pending": 0,
+      "stages": [
+        {
+          "ref": "C2",
+          "role": "供电去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "R1",
+          "role": "SCL 时钟上拉电阻",
+          "family": "pull"
+        },
+        {
+          "ref": "R2",
+          "role": "SDA 数据上拉电阻",
+          "family": "pull"
+        }
+      ]
+    },
+    {
+      "source": "confirm-281",
+      "n": 19,
+      "sha256": "7768a41a3a349a310aa5884a296923130c0754ef8603d22689abada32a067f52",
+      "parts": 29,
+      "signals": 4,
+      "lessons": 3,
+      "pending": 4,
+      "stages": []
+    },
+    {
+      "source": "confirm-281",
+      "n": 20,
+      "sha256": "5853696bb2aff569e04a8999136990af31f7c74991303e6debe01939e4d241a9",
+      "parts": 47,
+      "signals": 0,
+      "lessons": 15,
+      "pending": 2,
+      "stages": [
+        {
+          "ref": "C10",
+          "role": "供电去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C12",
+          "role": "供电去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C14",
+          "role": "供电去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C16",
+          "role": "供电去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C17",
+          "role": "供电去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C19",
+          "role": "供电去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C2",
+          "role": "供电去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C20",
+          "role": "供电去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C21",
+          "role": "供电去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C22",
+          "role": "供电去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C3",
+          "role": "供电去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C4",
+          "role": "供电去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C5",
+          "role": "供电去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C7",
+          "role": "供电去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C8",
+          "role": "供电去耦",
+          "family": "supply"
+        }
+      ]
+    },
+    {
+      "source": "confirm-281",
+      "n": 21,
+      "sha256": "6809565795e861fc9196b786fab3ef51f4949e28ebe606e25f28a10b90f5d6c2",
+      "parts": 8,
+      "signals": 2,
+      "lessons": 1,
+      "pending": 0,
+      "stages": [
+        {
+          "ref": "C1",
+          "role": "供电去耦",
+          "family": "supply"
+        }
+      ]
+    },
+    {
+      "source": "confirm-281",
+      "n": 22,
+      "sha256": "656dfc3fe09ee88c0e04bc03816494d07e971745dccd528c87cda2c7ce25e71c",
+      "parts": 20,
+      "signals": 3,
+      "lessons": 5,
+      "pending": 0,
+      "stages": [
+        {
+          "ref": "C1",
+          "role": "晶体负载电容",
+          "family": "xtal"
+        },
+        {
+          "ref": "C2",
+          "role": "晶体负载电容",
+          "family": "xtal"
+        },
+        {
+          "ref": "C9",
+          "role": "供电去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "X2",
+          "role": "外部无源晶体",
+          "family": "xtal"
+        }
+      ]
+    },
+    {
+      "source": "confirm-281",
+      "n": 23,
+      "sha256": "7bf75177735900a234a2a7d649733d7838a4898737ccf78427bc3fb8dd56269d",
+      "parts": 6,
+      "signals": 0,
+      "lessons": 1,
+      "pending": 3,
+      "stages": [
+        {
+          "ref": "C1",
+          "role": "供电去耦",
+          "family": "supply"
+        }
+      ]
+    },
+    {
+      "source": "confirm-281",
+      "n": 24,
+      "sha256": "12ba9844284fcde9424f3654dee186eed702d0c59cc346841fb8ba37c77518fa",
+      "parts": 32,
+      "signals": 4,
+      "lessons": 10,
+      "pending": 0,
+      "stages": [
+        {
+          "ref": "C15",
+          "role": "共用电源去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C2",
+          "role": "共用电源去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C9",
+          "role": "共用电源去耦",
+          "family": "supply"
+        }
+      ]
+    },
+    {
+      "source": "confirm-281",
+      "n": 25,
+      "sha256": "72b1f8bbce7f5b4f444822a84ed5440b18d15d7ad60d94d5fb219bafce8748ff",
+      "parts": 15,
+      "signals": 1,
+      "lessons": 1,
+      "pending": 1,
+      "stages": [
+        {
+          "ref": "C1",
+          "role": "供电去耦",
+          "family": "supply"
+        }
+      ]
+    },
+    {
+      "source": "confirm-281",
+      "n": 26,
+      "sha256": "85559bfd09f607766aaa6ec7c2e9e21a0a8be125e6c450ab540510874542eb49",
+      "parts": 28,
+      "signals": 2,
+      "lessons": 8,
+      "pending": 1,
+      "stages": [
+        {
+          "ref": "C1",
+          "role": "供电去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C5",
+          "role": "晶体负载电容",
+          "family": "xtal"
+        },
+        {
+          "ref": "C6",
+          "role": "晶体负载电容",
+          "family": "xtal"
+        },
+        {
+          "ref": "X1",
+          "role": "外部无源晶体",
+          "family": "xtal"
+        }
+      ]
+    },
+    {
+      "source": "confirm-281",
+      "n": 27,
+      "sha256": "3c5bebb167631858bfe7570292f74fd38e00767e0b66074241f9e259e00cd948",
+      "parts": 12,
+      "signals": 3,
+      "lessons": 7,
+      "pending": 0,
+      "stages": [
+        {
+          "ref": "C1",
+          "role": "供电去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "Q1",
+          "role": "SCL 双向电平转换",
+          "family": "shift"
+        },
+        {
+          "ref": "Q2",
+          "role": "SDA 双向电平转换",
+          "family": "shift"
+        },
+        {
+          "ref": "R1",
+          "role": "SCL 源极侧上拉电阻",
+          "family": "shift"
+        },
+        {
+          "ref": "R2",
+          "role": "SCL 漏极侧上拉电阻",
+          "family": "shift"
+        },
+        {
+          "ref": "R3",
+          "role": "SDA 漏极侧上拉电阻",
+          "family": "shift"
+        },
+        {
+          "ref": "R4",
+          "role": "SDA 源极侧上拉电阻",
+          "family": "shift"
+        }
+      ]
+    },
+    {
+      "source": "confirm-281",
+      "n": 28,
+      "sha256": "d287b2c850bb6507cbb7537223392730259bd790c92bc3cc80755bbeaf9859b9",
+      "parts": 7,
+      "signals": 4,
+      "lessons": 2,
+      "pending": 0,
+      "stages": [
+        {
+          "ref": "C3",
+          "role": "供电去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C5",
+          "role": "供电去耦",
+          "family": "supply"
+        }
+      ]
+    },
+    {
+      "source": "confirm-281",
+      "n": 29,
+      "sha256": "9739c77c3beb39bed7bbf4ac25d3cd444699481bb15a158ddf952f2d3c44bcd2",
+      "parts": 21,
+      "signals": 1,
+      "lessons": 0,
+      "pending": 17,
+      "stages": []
+    },
+    {
+      "source": "confirm-281",
+      "n": 30,
+      "sha256": "b0fe002cb787032aa8f21c20161a0e73e7937c20dc125ff6f8f255188c6e8d3f",
+      "parts": 43,
+      "signals": 2,
+      "lessons": 4,
+      "pending": 9,
+      "stages": []
+    },
+    {
+      "source": "confirm-281",
+      "n": 31,
+      "sha256": "b26a5d99caa7515001b5fe315978942e2a8267df3f96978e9f84c076a2dbc1f4",
+      "parts": 20,
+      "signals": 2,
+      "lessons": 0,
+      "pending": 3,
+      "stages": []
+    },
+    {
+      "source": "confirm-281",
+      "n": 32,
+      "sha256": "1ef7f65fce7ab27984d647ef1ffe8aa98ec7cc39e1df9c072aed3464d967b2f4",
+      "parts": 34,
+      "signals": 1,
+      "lessons": 4,
+      "pending": 17,
+      "stages": [
+        {
+          "ref": "C1",
+          "role": "共用电源去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C11",
+          "role": "共用电源去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C2",
+          "role": "共用电源去耦",
+          "family": "supply"
+        }
+      ]
+    },
+    {
+      "source": "confirm-281",
+      "n": 33,
+      "sha256": "164f0c9fe89330e2144df3acfed854002c77570bb776a44875b14c6223dec567",
+      "parts": 36,
+      "signals": 1,
+      "lessons": 2,
+      "pending": 5,
+      "stages": [
+        {
+          "ref": "R1",
+          "role": "SCL 时钟上拉电阻",
+          "family": "pull"
+        },
+        {
+          "ref": "R2",
+          "role": "SDA 数据上拉电阻",
+          "family": "pull"
+        }
+      ]
+    },
+    {
+      "source": "confirm-281",
+      "n": 34,
+      "sha256": "1e2a679fdf5c6f3b1f469d25276b3f82ba087f9112f9e623fa73fc41246c8e53",
+      "parts": 63,
+      "signals": 3,
+      "lessons": 10,
+      "pending": 12,
+      "stages": [
+        {
+          "ref": "C10",
+          "role": "供电去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C11",
+          "role": "供电去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C14",
+          "role": "供电去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C15",
+          "role": "供电去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C17",
+          "role": "复位线上使能延时电容",
+          "family": "reset"
+        },
+        {
+          "ref": "C24",
+          "role": "供电去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "R16",
+          "role": "复位线上使能上拉电阻",
+          "family": "reset"
+        }
+      ]
+    },
+    {
+      "source": "confirm-281",
+      "n": 35,
+      "sha256": "816d9009ecd48e203bd3bfc394a95f20eeeb012ad642fa41b1ff0121e3ae8bce",
+      "parts": 47,
+      "signals": 7,
+      "lessons": 9,
+      "pending": 4,
+      "stages": [
+        {
+          "ref": "C7",
+          "role": "供电去耦",
+          "family": "supply"
+        }
+      ]
+    },
+    {
+      "source": "confirm-281",
+      "n": 36,
+      "sha256": "d732fdbf8fcd3f0e82470873e48bd8c25480bc563b8e610e556c4d47724599ce",
+      "parts": 10,
+      "signals": 0,
+      "lessons": 2,
+      "pending": 4,
+      "stages": [
+        {
+          "ref": "C3",
+          "role": "供电去耦",
+          "family": "supply"
+        }
+      ]
+    },
+    {
+      "source": "confirm-281",
+      "n": 37,
+      "sha256": "318ef6ed9344ada1b94d6c5ce434fa8d475b6ad0e3f1b90b208c16c3439e3344",
+      "parts": 12,
+      "signals": 3,
+      "lessons": 2,
+      "pending": 0,
+      "stages": [
+        {
+          "ref": "C1",
+          "role": "供电去耦",
+          "family": "supply"
+        }
+      ]
+    },
+    {
+      "source": "confirm-281",
+      "n": 38,
+      "sha256": "b70bbd1f5086b52de56d09721aee2bba01709d1bef35a230c95f6765e609dfca",
+      "parts": 17,
+      "signals": 0,
+      "lessons": 3,
+      "pending": 6,
+      "stages": [
+        {
+          "ref": "C1",
+          "role": "供电去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C2",
+          "role": "供电去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C3",
+          "role": "供电去耦",
+          "family": "supply"
+        }
+      ]
+    },
+    {
+      "source": "confirm-281",
+      "n": 39,
+      "sha256": "a5016c7d1abe705a7b3c368f5b46b84f6b00167c797732cad5dc8ee2f01e7c5b",
+      "parts": 134,
+      "signals": 6,
+      "lessons": 21,
+      "pending": 30,
+      "stages": [
+        {
+          "ref": "C11",
+          "role": "共用电源去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C12",
+          "role": "共用电源去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C13",
+          "role": "共用电源去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C17",
+          "role": "共用电源去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C2",
+          "role": "共用电源去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C21",
+          "role": "共用电源去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C22",
+          "role": "共用电源去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C24",
+          "role": "共用电源去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C25",
+          "role": "共用电源去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C28",
+          "role": "共用电源去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C36",
+          "role": "共用电源去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C39",
+          "role": "共用电源去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C40",
+          "role": "共用电源去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C55",
+          "role": "共用电源去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C6",
+          "role": "共用电源去耦",
+          "family": "supply"
+        }
+      ]
+    },
+    {
+      "source": "confirm-281",
+      "n": 40,
+      "sha256": "95038144e1b94fa9e5ae0dfcbdbb021e21a60e6dde04e7229e163b7c682cc92c",
+      "parts": 14,
+      "signals": 1,
+      "lessons": 1,
+      "pending": 1,
+      "stages": [
+        {
+          "ref": "C5",
+          "role": "供电去耦",
+          "family": "supply"
+        }
+      ]
+    },
+    {
+      "source": "confirm-281",
+      "n": 41,
+      "sha256": "9aefa1ce8a5764fe0af96659286c9a6f8a233239dd190e704a90aa133dc18f4e",
+      "parts": 91,
+      "signals": 3,
+      "lessons": 18,
+      "pending": 10,
+      "stages": [
+        {
+          "ref": "C13",
+          "role": "共用电源去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C30",
+          "role": "共用电源去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C32",
+          "role": "共用电源去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C33",
+          "role": "共用电源去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C35",
+          "role": "共用电源去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C37",
+          "role": "共用电源去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C41",
+          "role": "共用电源去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C44",
+          "role": "共用电源去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C53",
+          "role": "共用电源去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C54",
+          "role": "共用电源去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C56",
+          "role": "共用电源去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C57",
+          "role": "共用电源去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C6",
+          "role": "共用电源去耦",
+          "family": "supply"
+        }
+      ]
+    },
+    {
+      "source": "confirm-281",
+      "n": 42,
+      "sha256": "7fe02a8f08875322fb12f7989158c4f9d5e95841aad9746b779bec1ac50fbfa6",
+      "parts": 32,
+      "signals": 2,
+      "lessons": 7,
+      "pending": 2,
+      "stages": [
+        {
+          "ref": "C1",
+          "role": "晶体负载电容",
+          "family": "xtal"
+        },
+        {
+          "ref": "C12",
+          "role": "共用电源去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C13",
+          "role": "晶体负载电容",
+          "family": "xtal"
+        },
+        {
+          "ref": "C14",
+          "role": "晶体负载电容",
+          "family": "xtal"
+        },
+        {
+          "ref": "C2",
+          "role": "晶体负载电容",
+          "family": "xtal"
+        },
+        {
+          "ref": "Y1",
+          "role": "外部无源晶体",
+          "family": "xtal"
+        },
+        {
+          "ref": "Y2",
+          "role": "外部无源晶体",
+          "family": "xtal"
+        }
+      ]
+    },
+    {
+      "source": "confirm-281",
+      "n": 43,
+      "sha256": "05b46337f87d7611258c5af048efb40cb6e6d9fb83a79e107b3eb4da85fafbb0",
+      "parts": 10,
+      "signals": 1,
+      "lessons": 1,
+      "pending": 1,
+      "stages": [
+        {
+          "ref": "C4",
+          "role": "供电去耦",
+          "family": "supply"
+        }
+      ]
+    },
+    {
+      "source": "confirm-281",
+      "n": 44,
+      "sha256": "72200d26958763fed67613549530c821849aecd16beb49f2fce056f6739049d0",
+      "parts": 11,
+      "signals": 2,
+      "lessons": 2,
+      "pending": 1,
+      "stages": [
+        {
+          "ref": "C3",
+          "role": "供电去耦",
+          "family": "supply"
+        }
+      ]
+    },
+    {
+      "source": "confirm-281",
+      "n": 45,
+      "sha256": "cf5be42117dc3839fbc4c29cc11ca6243c5482ecf424b9ce6b7718335080d20b",
+      "parts": 14,
+      "signals": 0,
+      "lessons": 4,
+      "pending": 3,
+      "stages": [
+        {
+          "ref": "C3",
+          "role": "共用电源去耦",
+          "family": "supply"
+        }
+      ]
+    },
+    {
+      "source": "confirm-281",
+      "n": 46,
+      "sha256": "394c8ec0aeb519f74f996d986caa2fa919a0f22f43aca09c11a994e286ea80f6",
+      "parts": 15,
+      "signals": 2,
+      "lessons": 2,
+      "pending": 4,
+      "stages": [
+        {
+          "ref": "C4",
+          "role": "供电去耦",
+          "family": "supply"
+        }
+      ]
+    },
+    {
+      "source": "confirm-281",
+      "n": 47,
+      "sha256": "03a97fcf39858d5b5b60f6f0f2cefae83d724081e6221872aeebbb88221abe53",
+      "parts": 23,
+      "signals": 3,
+      "lessons": 2,
+      "pending": 4,
+      "stages": [
+        {
+          "ref": "C8",
+          "role": "供电去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C9",
+          "role": "供电去耦",
+          "family": "supply"
+        }
+      ]
+    },
+    {
+      "source": "confirm-281",
+      "n": 48,
+      "sha256": "07adb839560ed7f5575adc5c6439fc48e1a6397d26ff04917ca3fdfc4b92f4b9",
+      "parts": 13,
+      "signals": 0,
+      "lessons": 0,
+      "pending": 4,
+      "stages": []
+    },
+    {
+      "source": "confirm-281",
+      "n": 49,
+      "sha256": "a5aeaa1cd7d073c1b7701e72ac0614f32e24ba424055140f30bc96d9f9244cb2",
+      "parts": 9,
+      "signals": 2,
+      "lessons": 1,
+      "pending": 1,
+      "stages": []
+    },
+    {
+      "source": "confirm-281",
+      "n": 50,
+      "sha256": "e6a57599ee191a9cb999a153134c991cf01df789fba499bc2ceb7e26febb4283",
+      "parts": 20,
+      "signals": 1,
+      "lessons": 1,
+      "pending": 9,
+      "stages": []
+    },
+    {
+      "source": "holdout-282",
+      "n": 1,
+      "sha256": "663fb3123e966ffb6447153541c336257d41ddbb5a3329c150e2ea9c7bd808a7",
+      "parts": 18,
+      "signals": 2,
+      "lessons": 7,
+      "pending": 1,
+      "stages": [
+        {
+          "ref": "C3",
+          "role": "共用电源去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C5",
+          "role": "共用电源去耦",
+          "family": "supply"
+        }
+      ]
+    },
+    {
+      "source": "holdout-282",
+      "n": 2,
+      "sha256": "8c032683c181eb4bdd33bf90f10ccb3da14cccdde5964adc3c97d6f4131c4da4",
+      "parts": 22,
+      "signals": 5,
+      "lessons": 9,
+      "pending": 0,
+      "stages": [
+        {
+          "ref": "C1",
+          "role": "共用电源去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C5",
+          "role": "共用电源去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "R1",
+          "role": "SCL 时钟上拉电阻",
+          "family": "pull"
+        },
+        {
+          "ref": "R7",
+          "role": "SDA 数据上拉电阻",
+          "family": "pull"
+        }
+      ]
+    },
+    {
+      "source": "holdout-282",
+      "n": 3,
+      "sha256": "91aea6dd05e9d2b6ef3b97419fa1220fd41a7e5d23f812a23fc946403ad3b122",
+      "parts": 10,
+      "signals": 2,
+      "lessons": 6,
+      "pending": 1,
+      "stages": [
+        {
+          "ref": "C1",
+          "role": "供电去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "R1",
+          "role": "SDA 数据上拉电阻",
+          "family": "pull"
+        },
+        {
+          "ref": "R2",
+          "role": "SCL 时钟上拉电阻",
+          "family": "pull"
+        }
+      ]
+    },
+    {
+      "source": "holdout-282",
+      "n": 4,
+      "sha256": "86d5080f62472a163291e235aa84a273048e47d10bc36850c3592ce2f0177d5a",
+      "parts": 14,
+      "signals": 0,
+      "lessons": 5,
+      "pending": 2,
+      "stages": []
+    },
+    {
+      "source": "holdout-282",
+      "n": 5,
+      "sha256": "1d419f20aad342c8a8c792a2c2aa8dee3a5be90333e53874f60a85b8ab580307",
+      "parts": 20,
+      "signals": 2,
+      "lessons": 4,
+      "pending": 3,
+      "stages": [
+        {
+          "ref": "C2",
+          "role": "供电去耦",
+          "family": "supply"
+        }
+      ]
+    },
+    {
+      "source": "holdout-282",
+      "n": 6,
+      "sha256": "86c390bf8dfc95e52f5af95c9af5bc86d061ff195df8320527400bcdf092ff52",
+      "parts": 13,
+      "signals": 1,
+      "lessons": 3,
+      "pending": 0,
+      "stages": [
+        {
+          "ref": "C1",
+          "role": "供电去耦",
+          "family": "supply"
+        }
+      ]
+    },
+    {
+      "source": "holdout-282",
+      "n": 7,
+      "sha256": "fb96d3be350bf8e7934091870be6f1660266aff2e08d1f56579fe4f379a3cbdb",
+      "parts": 18,
+      "signals": 1,
+      "lessons": 5,
+      "pending": 1,
+      "stages": []
+    },
+    {
+      "source": "holdout-282",
+      "n": 8,
+      "sha256": "15f7d16782097a8296bac3977c08dde65696d4e93c64efe4da7faa6ae142bc12",
+      "parts": 22,
+      "signals": 6,
+      "lessons": 13,
+      "pending": 3,
+      "stages": []
+    },
+    {
+      "source": "holdout-282",
+      "n": 9,
+      "sha256": "1e034a5bc56585c475531bc9f6a040fe368054762f5d74dfbf39a9df9558a586",
+      "parts": 34,
+      "signals": 1,
+      "lessons": 14,
+      "pending": 3,
+      "stages": [
+        {
+          "ref": "C1",
+          "role": "供电去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C4",
+          "role": "供电去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C5",
+          "role": "供电去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C6",
+          "role": "供电去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C7",
+          "role": "供电去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "R3",
+          "role": "SCL 时钟上拉电阻",
+          "family": "pull"
+        },
+        {
+          "ref": "R4",
+          "role": "SDA 数据上拉电阻",
+          "family": "pull"
+        }
+      ]
+    },
+    {
+      "source": "holdout-282",
+      "n": 10,
+      "sha256": "3b4866bdb6f5dfc2759bff4baf26a05aca4d6e2c57a35ae4a65afb2c6f5a7412",
+      "parts": 21,
+      "signals": 5,
+      "lessons": 5,
+      "pending": 1,
+      "stages": [
+        {
+          "ref": "C6",
+          "role": "供电去耦",
+          "family": "supply"
+        }
+      ]
+    },
+    {
+      "source": "holdout-282",
+      "n": 11,
+      "sha256": "e1c773a53f381e3faa57109bf76f33ab8eb49c1b7b9a4f23e9d4427269546df8",
+      "parts": 17,
+      "signals": 5,
+      "lessons": 6,
+      "pending": 2,
+      "stages": [
+        {
+          "ref": "C1",
+          "role": "供电去耦",
+          "family": "supply"
+        }
+      ]
+    },
+    {
+      "source": "holdout-282",
+      "n": 12,
+      "sha256": "2a5a3d332f0d47c32dbdbd201fb9f0290eacc644398c96c42255131fe6296a5c",
+      "parts": 30,
+      "signals": 6,
+      "lessons": 12,
+      "pending": 2,
+      "stages": [
+        {
+          "ref": "C2",
+          "role": "供电去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "Q1",
+          "role": "SCL 双向电平转换",
+          "family": "shift"
+        },
+        {
+          "ref": "Q2",
+          "role": "SDA 双向电平转换",
+          "family": "shift"
+        },
+        {
+          "ref": "R4",
+          "role": "SCL 漏极侧上拉电阻",
+          "family": "shift"
+        },
+        {
+          "ref": "R5",
+          "role": "SDA 漏极侧上拉电阻",
+          "family": "shift"
+        },
+        {
+          "ref": "R6",
+          "role": "SDA 源极侧上拉电阻",
+          "family": "shift"
+        },
+        {
+          "ref": "R7",
+          "role": "SCL 源极侧上拉电阻",
+          "family": "shift"
+        }
+      ]
+    },
+    {
+      "source": "holdout-282",
+      "n": 13,
+      "sha256": "3656a7e88096c5e4c10c0bfc024fd4b5081ea9c92e13b0b301c743b44a78c82a",
+      "parts": 8,
+      "signals": 4,
+      "lessons": 1,
+      "pending": 0,
+      "stages": [
+        {
+          "ref": "C2",
+          "role": "供电去耦",
+          "family": "supply"
+        }
+      ]
+    },
+    {
+      "source": "holdout-282",
+      "n": 14,
+      "sha256": "c5e960cb69c43c38fde7b29cc3c9b228f0caff1e19078048a4a51db7c0e62421",
+      "parts": 9,
+      "signals": 1,
+      "lessons": 4,
+      "pending": 0,
+      "stages": []
+    },
+    {
+      "source": "holdout-282",
+      "n": 15,
+      "sha256": "8ba94d4f5731d1fba8281db42f458aaf26c49240523ae4d9edfb9da9564d789e",
+      "parts": 63,
+      "signals": 4,
+      "lessons": 9,
+      "pending": 5,
+      "stages": [
+        {
+          "ref": "C10",
+          "role": "共用电源去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C11",
+          "role": "共用电源去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C13",
+          "role": "共用电源去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C14",
+          "role": "共用电源去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C15",
+          "role": "共用电源去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C16",
+          "role": "共用电源去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C6",
+          "role": "共用电源去耦",
+          "family": "supply"
+        }
+      ]
+    },
+    {
+      "source": "holdout-282",
+      "n": 16,
+      "sha256": "6ee062b70ce7714c84d1491226945e02802fff0d7b520c1be67c22cad707595f",
+      "parts": 20,
+      "signals": 2,
+      "lessons": 2,
+      "pending": 1,
+      "stages": []
+    },
+    {
+      "source": "holdout-282",
+      "n": 17,
+      "sha256": "4e1a2755478199334cb065626932b78d03b4da85e8e1af00149f4caef3efbee6",
+      "parts": 47,
+      "signals": 4,
+      "lessons": 11,
+      "pending": 2,
+      "stages": [
+        {
+          "ref": "C1",
+          "role": "晶体负载电容",
+          "family": "xtal"
+        },
+        {
+          "ref": "C10",
+          "role": "供电去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C2",
+          "role": "晶体负载电容",
+          "family": "xtal"
+        },
+        {
+          "ref": "X4",
+          "role": "外部无源晶体",
+          "family": "xtal"
+        }
+      ]
+    },
+    {
+      "source": "holdout-282",
+      "n": 18,
+      "sha256": "77a524f1688084b321fdffcaddac76c84b32d2f7fe3a22f2a8a71ed2b8eeaaf2",
+      "parts": 15,
+      "signals": 2,
+      "lessons": 4,
+      "pending": 2,
+      "stages": []
+    },
+    {
+      "source": "holdout-282",
+      "n": 19,
+      "sha256": "213fcd331d7d63100c43417562ae5424851d75e7f07a2dc9287d817a39fce78e",
+      "parts": 16,
+      "signals": 5,
+      "lessons": 1,
+      "pending": 0,
+      "stages": [
+        {
+          "ref": "C6",
+          "role": "供电去耦",
+          "family": "supply"
+        }
+      ]
+    },
+    {
+      "source": "holdout-282",
+      "n": 20,
+      "sha256": "db91692a2ab8fd54ba774d3cef421151240249cad1c6a33a2c6ce31f314de9bd",
+      "parts": 32,
+      "signals": 4,
+      "lessons": 12,
+      "pending": 2,
+      "stages": [
+        {
+          "ref": "C18",
+          "role": "供电去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C19",
+          "role": "晶体负载电容",
+          "family": "xtal"
+        },
+        {
+          "ref": "C20",
+          "role": "晶体负载电容",
+          "family": "xtal"
+        },
+        {
+          "ref": "C3",
+          "role": "供电去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "Y1",
+          "role": "外部无源晶体",
+          "family": "xtal"
+        }
+      ]
+    },
+    {
+      "source": "holdout-282",
+      "n": 21,
+      "sha256": "8eb1e5986ade72c1a2b66dd57ed25b6cdbedd8cf3d06005ee0b9bf230b6c61c4",
+      "parts": 32,
+      "signals": 4,
+      "lessons": 5,
+      "pending": 0,
+      "stages": [
+        {
+          "ref": "C7",
+          "role": "共用电源去耦",
+          "family": "supply"
+        }
+      ]
+    },
+    {
+      "source": "holdout-282",
+      "n": 22,
+      "sha256": "0526913a3e47eaaa0612643c83ea619820e487dd3d38d521491f6d49b71e5536",
+      "parts": 27,
+      "signals": 5,
+      "lessons": 8,
+      "pending": 1,
+      "stages": [
+        {
+          "ref": "C2",
+          "role": "共用电源去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C3",
+          "role": "共用电源去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C4",
+          "role": "共用电源去耦",
+          "family": "supply"
+        }
+      ]
+    },
+    {
+      "source": "holdout-282",
+      "n": 23,
+      "sha256": "154919f01d9d4d0fbc2bd7733c17f331ba146d558ba300710de0c0c54bb600c8",
+      "parts": 26,
+      "signals": 4,
+      "lessons": 6,
+      "pending": 1,
+      "stages": [
+        {
+          "ref": "C1",
+          "role": "供电去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C2",
+          "role": "供电去耦",
+          "family": "supply"
+        }
+      ]
+    },
+    {
+      "source": "holdout-282",
+      "n": 24,
+      "sha256": "f31302ce265e8c3c6761ee556a35746ab9dd2aebd10c465e03e358e985378802",
+      "parts": 39,
+      "signals": 0,
+      "lessons": 10,
+      "pending": 10,
+      "stages": [
+        {
+          "ref": "C5",
+          "role": "供电去耦",
+          "family": "supply"
+        }
+      ]
+    },
+    {
+      "source": "holdout-282",
+      "n": 25,
+      "sha256": "2661de2b42c7e3e5ff18a37128511c0bd4302ae06379e4abf8f7b74488b3ea92",
+      "parts": 25,
+      "signals": 0,
+      "lessons": 6,
+      "pending": 1,
+      "stages": [
+        {
+          "ref": "C3",
+          "role": "共用电源去耦",
+          "family": "supply"
+        }
+      ]
+    },
+    {
+      "source": "holdout-282",
+      "n": 26,
+      "sha256": "8cfa9f969cd7abdef57679dd94c53fb6968bec9b11ad120638ee8d6853d28413",
+      "parts": 21,
+      "signals": 2,
+      "lessons": 8,
+      "pending": 3,
+      "stages": [
+        {
+          "ref": "C2",
+          "role": "共用电源去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C3",
+          "role": "共用电源去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C4",
+          "role": "共用电源去耦",
+          "family": "supply"
+        }
+      ]
+    },
+    {
+      "source": "holdout-282",
+      "n": 27,
+      "sha256": "1ca358d24cc7b226e3a95ddc1944b6dc33b06dbd7d4242354fbf29ee530c4f7f",
+      "parts": 5,
+      "signals": 3,
+      "lessons": 2,
+      "pending": 0,
+      "stages": [
+        {
+          "ref": "C1",
+          "role": "供电去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "CIO",
+          "role": "供电去耦",
+          "family": "supply"
+        }
+      ]
+    },
+    {
+      "source": "holdout-282",
+      "n": 28,
+      "sha256": "0f874bd4ad47097c65cc6447382cf7d90cdcc704e3cc88f26ec4e604c50429d2",
+      "parts": 22,
+      "signals": 3,
+      "lessons": 8,
+      "pending": 1,
+      "stages": [
+        {
+          "ref": "Q1",
+          "role": "SDA 双向电平转换",
+          "family": "shift"
+        },
+        {
+          "ref": "Q2",
+          "role": "SCL 双向电平转换",
+          "family": "shift"
+        },
+        {
+          "ref": "R1",
+          "role": "SDA 源极侧上拉电阻",
+          "family": "shift"
+        },
+        {
+          "ref": "R2",
+          "role": "SDA 漏极侧上拉电阻",
+          "family": "shift"
+        },
+        {
+          "ref": "R3",
+          "role": "SCL 源极侧上拉电阻",
+          "family": "shift"
+        },
+        {
+          "ref": "R4",
+          "role": "SCL 漏极侧上拉电阻",
+          "family": "shift"
+        }
+      ]
+    },
+    {
+      "source": "holdout-282",
+      "n": 29,
+      "sha256": "4e6436df3379ea207b98050ec42405bc5d4d0957f3f0e2ddba866f6471d2e1a6",
+      "parts": 16,
+      "signals": 2,
+      "lessons": 4,
+      "pending": 2,
+      "stages": []
+    },
+    {
+      "source": "holdout-282",
+      "n": 30,
+      "sha256": "722f3fcdfc0f3622e096d71bae1dedc0f66ae0141cda62f47cac4ee17bf40ffd",
+      "parts": 6,
+      "signals": 1,
+      "lessons": 1,
+      "pending": 1,
+      "stages": [
+        {
+          "ref": "C2",
+          "role": "供电去耦",
+          "family": "supply"
+        }
+      ]
+    },
+    {
+      "source": "holdout-282",
+      "n": 31,
+      "sha256": "e2724ca67c19637b70d3437235215b02900cf72da77d555e6af88a67c502d8b8",
+      "parts": 18,
+      "signals": 1,
+      "lessons": 3,
+      "pending": 3,
+      "stages": []
+    },
+    {
+      "source": "holdout-282",
+      "n": 32,
+      "sha256": "5ddea83b5ee1beb1935a19dd4955242d25999565bbac6e04ebb0d6de82c62b39",
+      "parts": 16,
+      "signals": 1,
+      "lessons": 2,
+      "pending": 5,
+      "stages": []
+    },
+    {
+      "source": "holdout-282",
+      "n": 33,
+      "sha256": "d8160e36719d1105205d33701d0b2ac4c70a577cc29effa21d3d3e5d4401b6c6",
+      "parts": 83,
+      "signals": 4,
+      "lessons": 11,
+      "pending": 8,
+      "stages": [
+        {
+          "ref": "C2",
+          "role": "供电去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C20",
+          "role": "供电去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C3",
+          "role": "供电去耦",
+          "family": "supply"
+        }
+      ]
+    },
+    {
+      "source": "holdout-282",
+      "n": 34,
+      "sha256": "a859da9c4d137b2d324c98fb19835e470e4fb8426063b57d80fca290ebe85805",
+      "parts": 16,
+      "signals": 1,
+      "lessons": 3,
+      "pending": 4,
+      "stages": [
+        {
+          "ref": "R1",
+          "role": "SDA 数据上拉电阻",
+          "family": "pull"
+        },
+        {
+          "ref": "R2",
+          "role": "SCL 时钟上拉电阻",
+          "family": "pull"
+        }
+      ]
+    },
+    {
+      "source": "holdout-282",
+      "n": 35,
+      "sha256": "e8256b77b125ee89afbae9c20cbd8ff9305a4bc3be5f2bd03eaf50fffbd11f80",
+      "parts": 8,
+      "signals": 1,
+      "lessons": 1,
+      "pending": 2,
+      "stages": [
+        {
+          "ref": "C1",
+          "role": "供电去耦",
+          "family": "supply"
+        }
+      ]
+    },
+    {
+      "source": "holdout-282",
+      "n": 36,
+      "sha256": "2523c8d5b553246843b75752e8c7bb018ebcf0d7ded8de17258ff9a5c8e7cd18",
+      "parts": 7,
+      "signals": 1,
+      "lessons": 4,
+      "pending": 1,
+      "stages": [
+        {
+          "ref": "C1",
+          "role": "供电去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "R1",
+          "role": "SDA 数据上拉电阻",
+          "family": "pull"
+        },
+        {
+          "ref": "R2",
+          "role": "SCL 时钟上拉电阻",
+          "family": "pull"
+        }
+      ]
+    },
+    {
+      "source": "holdout-282",
+      "n": 37,
+      "sha256": "53910d8e8fbcd27c17fc5f9fdb247b112444cd59e477ef02f549b61b39db93d3",
+      "parts": 15,
+      "signals": 4,
+      "lessons": 0,
+      "pending": 0,
+      "stages": []
+    },
+    {
+      "source": "holdout-282",
+      "n": 38,
+      "sha256": "8470f20139d2d9e6dd233dc6933df9cfb26ea2af7da28330769f991f9cb38ae4",
+      "parts": 48,
+      "signals": 4,
+      "lessons": 13,
+      "pending": 16,
+      "stages": [
+        {
+          "ref": "C4",
+          "role": "供电去耦",
+          "family": "supply"
+        }
+      ]
+    },
+    {
+      "source": "holdout-282",
+      "n": 39,
+      "sha256": "94ad413a6465bc82b4e4920c99dccab2304ab3e6615e8c1e826e4ac598b9672c",
+      "parts": 43,
+      "signals": 7,
+      "lessons": 4,
+      "pending": 5,
+      "stages": [
+        {
+          "ref": "C5",
+          "role": "共用电源去耦",
+          "family": "supply"
+        }
+      ]
+    },
+    {
+      "source": "holdout-282",
+      "n": 40,
+      "sha256": "aae071fc2878faa12d67968b409d4e4a644eaf19180859095465be87cad14ad3",
+      "parts": 5,
+      "signals": 2,
+      "lessons": 2,
+      "pending": 0,
+      "stages": [
+        {
+          "ref": "R1",
+          "role": "SCL 时钟上拉电阻",
+          "family": "pull"
+        },
+        {
+          "ref": "R2",
+          "role": "SDA 数据上拉电阻",
+          "family": "pull"
+        }
+      ]
+    },
+    {
+      "source": "holdout-282",
+      "n": 41,
+      "sha256": "bed8729268cd5576574bbfd564e97b9c427429aafd9d46e33dbfd7ed36758dc2",
+      "parts": 11,
+      "signals": 2,
+      "lessons": 3,
+      "pending": 0,
+      "stages": [
+        {
+          "ref": "C2",
+          "role": "供电去耦",
+          "family": "supply"
+        }
+      ]
+    },
+    {
+      "source": "holdout-282",
+      "n": 42,
+      "sha256": "1c43738e8e288fa0f7466e0ac68e7009006219324e88c02a3b6e6da31da3b7f8",
+      "parts": 14,
+      "signals": 2,
+      "lessons": 3,
+      "pending": 1,
+      "stages": [
+        {
+          "ref": "C4",
+          "role": "供电去耦",
+          "family": "supply"
+        }
+      ]
+    },
+    {
+      "source": "holdout-282",
+      "n": 43,
+      "sha256": "1cfbea25da41e862917c0aec7864ea17a3e6e17e7e692350b9f129350879ea6d",
+      "parts": 11,
+      "signals": 1,
+      "lessons": 2,
+      "pending": 0,
+      "stages": [
+        {
+          "ref": "C1",
+          "role": "供电去耦",
+          "family": "supply"
+        }
+      ]
+    },
+    {
+      "source": "holdout-282",
+      "n": 44,
+      "sha256": "2940005838d5ad040fa4c1b775e60ec99318a60ac6e3b2b3fcc5120dc6de0eda",
+      "parts": 17,
+      "signals": 4,
+      "lessons": 1,
+      "pending": 0,
+      "stages": [
+        {
+          "ref": "C7",
+          "role": "供电去耦",
+          "family": "supply"
+        }
+      ]
+    },
+    {
+      "source": "holdout-282",
+      "n": 45,
+      "sha256": "cecc28de1b59ddb7130a3d9ea6d15ac48db5f7689b597089ca104239b5d9c63e",
+      "parts": 15,
+      "signals": 0,
+      "lessons": 4,
+      "pending": 3,
+      "stages": [
+        {
+          "ref": "C1",
+          "role": "供电去耦",
+          "family": "supply"
+        }
+      ]
+    },
+    {
+      "source": "holdout-282",
+      "n": 46,
+      "sha256": "374791ee72acf98377f213186cab2ae64005c73896af35d3f43552039eb068cf",
+      "parts": 26,
+      "signals": 2,
+      "lessons": 3,
+      "pending": 2,
+      "stages": []
+    },
+    {
+      "source": "holdout-282",
+      "n": 47,
+      "sha256": "1663e5748a8b85366719281966e01f017459043bd86275f0700c4970d87c86bf",
+      "parts": 23,
+      "signals": 7,
+      "lessons": 10,
+      "pending": 1,
+      "stages": [
+        {
+          "ref": "C3",
+          "role": "共用电源去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C4",
+          "role": "共用电源去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "Q1",
+          "role": "SDA 双向电平转换",
+          "family": "shift"
+        },
+        {
+          "ref": "Q2",
+          "role": "SCL 双向电平转换",
+          "family": "shift"
+        },
+        {
+          "ref": "R4",
+          "role": "SCL 源极侧上拉电阻",
+          "family": "shift"
+        },
+        {
+          "ref": "R5",
+          "role": "SDA 源极侧上拉电阻",
+          "family": "shift"
+        },
+        {
+          "ref": "R6",
+          "role": "SDA 漏极侧上拉电阻",
+          "family": "shift"
+        },
+        {
+          "ref": "R7",
+          "role": "SCL 漏极侧上拉电阻",
+          "family": "shift"
+        }
+      ]
+    },
+    {
+      "source": "holdout-282",
+      "n": 48,
+      "sha256": "8cf6b17ebe7fdda966209217fb742b1e51fe2bfef47b8e4856889be2681dbb5b",
+      "parts": 51,
+      "signals": 4,
+      "lessons": 16,
+      "pending": 6,
+      "stages": [
+        {
+          "ref": "C11",
+          "role": "供电去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C12",
+          "role": "供电去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C3",
+          "role": "供电去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C7",
+          "role": "晶体负载电容",
+          "family": "xtal"
+        },
+        {
+          "ref": "C8",
+          "role": "供电去耦",
+          "family": "supply"
+        },
+        {
+          "ref": "C9",
+          "role": "晶体负载电容",
+          "family": "xtal"
+        },
+        {
+          "ref": "Y1",
+          "role": "外部无源晶体",
+          "family": "xtal"
+        }
+      ]
+    },
+    {
+      "source": "holdout-282",
+      "n": 49,
+      "sha256": "853947a76d4badac8e48f8ddc7e61000908d50ad3ebf0a645e5a566bf36a8246",
+      "parts": 8,
+      "signals": 2,
+      "lessons": 5,
+      "pending": 0,
+      "stages": [
+        {
+          "ref": "R1",
+          "role": "SCL 时钟上拉电阻",
+          "family": "pull"
+        },
+        {
+          "ref": "R2",
+          "role": "SDA 数据上拉电阻",
+          "family": "pull"
+        }
+      ]
+    },
+    {
+      "source": "holdout-282",
+      "n": 50,
+      "sha256": "cb8ca30f187e3b43dc21fefcbe5773aaa62fcc3ecade4eff49f42dd1f6a91192",
+      "parts": 37,
+      "signals": 8,
+      "lessons": 9,
+      "pending": 1,
+      "stages": [
+        {
+          "ref": "C7",
+          "role": "供电去耦",
+          "family": "supply"
+        }
+      ]
+    }
+  ]
+}

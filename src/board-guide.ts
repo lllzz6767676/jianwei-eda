@@ -1,11 +1,12 @@
 import type {CircuitIndex,Component,Net} from './circuit';
+import type {AnalogChain,Stage as LessonStage,Filter} from './stage-analysis';
 import {componentCard} from './reader';
 import {chipInsight} from './chip-facts';
 import {connections,isRegulator,kind} from './explanations';
 import {Trace,type Pin,label,logic,distinct,signal,net,high,ground,id} from './branch-context';
 import {type Step,partStep,wireStep,outputPath,circuitLesson} from './circuit-lesson';
 
-export interface Route {title:string;summary:string;steps:Step[];focus:string}
+export interface Route {chain?:AnalogChain;plain?:string;title:string;summary:string;steps:Step[];focus:string}
 export interface PowerRow {rail:Step;via?:Step;depth:number;loads:Step[];focus:string;shared:boolean}
 export interface GuideSection {title:string;question:string;routes:Route[];tree?:PowerRow[]}
 interface Stage {input:Net;output:Net;via:Step;route:Route}
@@ -69,10 +70,11 @@ function supplyTree(ix:CircuitIndex,stages:Stage[]){
 
 // Never merge by a displayed label. Two sheets may both call a private
 // wire SDA, and a multiplexed pin name alone cannot prove a live bus.
-export function boardGuide(ix:CircuitIndex):GuideSection[]{
+export function boardGuide(ix:CircuitIndex,roles?:Map<string,string>):GuideSection[]{
   const power:Route[]=[],modules:Route[]=[],signals:Route[]=[],lessons:Route[]=[];
   const seen=new Set<string>(),rails=new Set<Net>();
   const stages:Stage[]=[];
+  const sources:{route:Route;path:Step[];stage:LessonStage}[]=[], destinations=new Map<string,{route:Route;filter:Filter}[]>();
   const parts=[...ix.components.values()].filter(c=>!c.excluded);
   const role=new Map<string,string>();
   for(const c of parts){
@@ -80,9 +82,10 @@ export function boardGuide(ix:CircuitIndex):GuideSection[]{
     if(!pins.length)continue;
     const ic=logic(c)||isRegulator(c)||peripheral(c);
     const connected=ic?pins.filter(p=>p.net.endpoints.some(e=>e.componentId!==c.id&&ix.components.has(e.componentId)&&!ix.components.get(e.componentId)?.excluded)):[];
+    const local=logic(c)?circuitLesson(ix,c)?.lesson:undefined;
     if(ic){
       const info=chipInsight(ix,c);
-      const title=info?.info?moduleTitle(c,info):(logic(c)?circuitLesson(ix,c)?.lesson.title:undefined)??moduleTitle(c,info);
+      const title=local?.stage?.role??(info?.info?moduleTitle(c,info):local?.title??moduleTitle(c,info));
       role.set(c.id,title);
       const feed=connected.filter(p=>powerPin.test(label(p))&&!ground(p));
       const io=connected.filter(p=>signal(p)&&!powerPin.test(label(p))&&!/^(?:NC|GND|VSS|EP)$/.test(label(p)));
@@ -150,20 +153,62 @@ export function boardGuide(ix:CircuitIndex):GuideSection[]{
         signals.push({title:'控制与状态 · '+net(pin),summary:assign(t,pin).label+' 同线接到 '+neighbors.slice(0,4).map(p=>assign(t,p).label).join('、')+'。先查上电默认电平，再查谁会改变它。',steps:pack([assign(t,pin),wireStep(pin),...neighbors.slice(0,6).map(p=>partStep(t.owner(p)))]),focus:key});
       }
     }
-    if(!ic||kind(c)==='resistor'||kind(c)==='capacitor'){
-      const hit=circuitLesson(ix,c);
-      if(hit&&componentCard(ix,c).lesson){
-        const lesson=hit.lesson;
-        const k=lesson.divider?'分压'+JSON.stringify(lesson.path.filter(p=>p.key.startsWith('net:')).map(p=>p.key)):
-          lesson.title+JSON.stringify(lesson.path.map(p=>p.key));
+    if(!ic||local?.stage||kind(c)==='resistor'||kind(c)==='capacitor'){
+      const lesson=logic(c)?local:circuitLesson(ix,c)?.lesson;
+      if(lesson&&componentCard(ix,c).lesson){
+        roles?.set(c.id,lesson.stage?.role??lesson.title);
+        if(lesson.stage?.compare&&lesson.stage.focus!==partStep(c).key)continue;
+        const k=lesson.stage?.key??(lesson.divider?'分压'+JSON.stringify(lesson.path.filter(p=>p.key.startsWith('net:')).map(p=>p.key)):
+          lesson.title+JSON.stringify(lesson.path.map(p=>p.key)));
         if(!seen.has(k)){
           seen.add(k);
           const d=lesson.divider;
           const title=d?d.top+' + '+d.bottom+' · '+(lesson.title.includes('取样')?'电压取样':lesson.title.includes('偏置')?'接口偏置':'反馈分压'):c.ref+' · '+lesson.title;
           const summary=d?'点开两颗电阻，试着只增大其中一颗，取样电压会往哪边变？':'点开相邻元件，看看它们如何配合。';
-          lessons.push({title,summary,steps:lesson.path,focus:partStep(c).key});
+          const stage=lesson.stage;
+          const plain=stage?.network?.type==='shift'?'先看两侧各自的上拉，再试着从两端分别拉低 '+stage.network.line+'。':
+            stage?.network?.type==='pull'?'看看松开信号线后，它靠哪颗电阻回到高电平。':
+            stage?.network?.type==='reset'?'沿电阻到电容追踪充电回路，估算电压升高需要多久。':
+            stage?.network?.type==='supply'?'先找到同一电源和地上的芯片，再看电流突增时电容能补多少电荷。':
+            stage?.network?.type==='xtal'?'找到晶体两侧各自对地的电容，试算外接负载。':
+            stage?.gain?'先看信号送进哪个输入端，再找 '+stage.gain.rf+' 怎样把输出送回负输入。':
+            stage?.compare?'查看分压和参考分别送到哪一脚，再沿控制线点开 '+stage.compare.switch+'。':
+            stage?.gate?'先看谁控制栅极，再沿电源到地的方向找负载 '+stage.gate.load+'。':
+            stage?.filter?'沿串联电阻找到采样脚。对地电容能减弱尖峰，也会让电压变化慢下来。':
+            stage?.follower?'输出直接回到负输入，信号经过缓冲再送给后级。':'';
+          const route={title:stage?.name||title,summary:stage?.facts||summary,steps:lesson.path,focus:stage?.focus??partStep(c).key,
+            ...(plain?{plain}:{})};
+          lessons.push(route);
+          if(stage?.network?.type==='shift')signals.push({...route,steps:stage.routes[0].steps});
+          if(stage?.compare){
+            const a=stage.compare,rows=stage.routes;
+            signals.push({title:'供电选择 · '+a.source+' → '+a.switch,
+              summary:stage.facts,plain:a.chip+' 先比较分压和 '+a.ref+'，再通过 '+a.control+' 改变开关状态。',
+              steps:[...rows[0].steps,...rows[2].steps.slice(2)],focus:rows[0].steps[0].key});
+            const led=rows.find(r=>r.name.startsWith('B 路 · 缓冲'));
+            if(led)signals.push({title:'信号缓冲 · '+led.steps[0].label+' → '+led.steps.at(-1)!.label,
+              summary:a.chip+' 的 B 路跟随输入信号，用自己的输出驱动指示灯。同一个封装里的 A 路还负责电源选择。',
+              steps:led.steps,focus:led.steps[0].key});
+          }
+          if(stage?.filter){
+            const input=stage.routes[0].steps[0].key;
+            destinations.set(input,[...(destinations.get(input)??[]),{route,filter:stage.filter}]);
+          }
+          if(stage?.gain||stage?.follower)sources.push({route,path:stage.routes[0].steps,stage});
         }
       }
+    }
+  }
+  // Join at the exact net object, never by printed name. Only the output
+  // port of a confirmed amplifier and the input of an ADC filter may join.
+  for(const {route:r,path,stage} of sources){
+    const output=path.at(-1)!;
+    for(const {route:load,filter} of destinations.get(output.key)||[]){
+      const target=load.steps[3];
+      const steps=[...path,...load.steps.slice(1,4)];
+      signals.push({title:'模拟信号 · '+path[0].label+' → '+target.label,
+        summary:'先看 '+r.title+'，再沿 '+output.label+' 找到 '+load.steps[1].label+' 和对地电容。到 '+target.label+' 前，检查输出摆幅和采样建立时间。',
+        steps,focus:path[0].key,chain:{gain:stage.gain,filter,output:output.label,target:target.label}});
     }
   }
   const tree=supplyTree(ix,stages);
@@ -188,11 +233,23 @@ export function boardGuide(ix:CircuitIndex):GuideSection[]{
     }
   }
   signals.sort((a,b)=>Number(a.title.startsWith('控制'))-Number(b.title.startsWith('控制')));
-  lessons.sort((a,b)=>Number(!a.title.includes('分压'))-Number(!b.title.includes('分压')));
+  // Keep repeated bypass capacitors behind the main signal and feedback paths.
+  const rank=(title:string)=>title.includes('分压')?0:title.includes('供电去耦')?2:1;
+  lessons.sort((a,b)=>rank(a.title)-rank(b.title));
   return [
     {title:'供电路径',question:'电从哪里来，经过谁，送给谁？',routes:power,tree},
     {title:'功能模块',question:'每个芯片和接口负责哪一段？',routes:modules},
-    {title:'信号路径',question:'谁在通信，哪些线控制启动？',routes:signals},
+    {title:'信号路径',question:'信号从哪来，经过什么处理，最后到哪一脚？',routes:signals},
     {title:'关键支路',question:'为什么这里要放这颗元件？',routes:lessons}
   ];
+}
+
+// A small reading order based on observed routes. Never promote a part's
+// possible identity into a claim about the end product.
+export function firstRoutes(ix:CircuitIndex){
+  const [power,modules,signals,lessons]=boardGuide(ix);
+  const core=modules.routes.find(r=>/主控|微控制器|转换器|传感器|驱动|存储器/.test(r.title))??
+    modules.routes.find(r=>/^(U|IC)\d/i.test(r.title))??modules.routes[0];
+  return [[core,'从这里看'],[power.routes[0],'供电'],[signals.routes[0],'信号'],[lessons.routes[0],'复核']]
+    .flatMap(([v,name])=>v&&typeof v!=='string'?[{label:name+'　'+v.title,key:v.focus}]:[]);
 }

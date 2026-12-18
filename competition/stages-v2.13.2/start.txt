@@ -1,0 +1,17 @@
+见微 v2.13.2　|　读懂一颗器件在这里做什么
+
+先完整解压。双击 jianwei-stages.html，用 Edge 或 Chrome 选择「仅离线点读」，无需登录或配置模型。
+看中文演示请打开 jianwei-stages.mp4。画面自带字幕，另有同名 SRT 供剪辑。
+
+第一次试用
+1. 第 1 页点 T1，沿 GATE_CMD 回看 U5。两路运放共用封装，去掉灯还得保留电源选择功能。
+2. 第 2 页点 Q1，选择两侧松开、源极侧拉低、漏极侧拉低。点 R2 查高电平来自哪里。
+3. 第 3 页点 R2 试加倍，再预演不装。试算跟随接线变化，原图不改。
+4. 打开 jianwei-verification.html，查看三批首次成绩，点「只看未通过」核验失败题。点仓库名时才联网访问原图。
+
+安装到嘉立创 EDA 专业版
+在扩展管理器导入 schematic-reader_v2.13.2.eext 并启用，打开原理图后从见微菜单开启点读。PCB 点读是可选的独立扩展 jianwei-pcb_v0.5.0.eext。
+jianwei-review-lab.html 提供图板复核练习。jianwei-uno-demo.html 和 jianwei-field-demo.html 包含历史问答记录，与本轮离线首测分开。
+
+关于数据
+验证说明.md、checks.json 和 records 文件夹分别提供结果说明、实机摘要和原始测试记录。SHA256SUMS.txt 可校验解压文件。本轮未做真人测试或新增在线模型测试。电路推断和理想试算均需对照实际型号、器件手册与实板条件复核。

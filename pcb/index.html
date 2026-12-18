@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>见微 · PCB 点读</title>
+<link rel="stylesheet" href="panel.css">
+</head>
+<body>
+<main>
+  <header id="offline"><strong>见微 <span>PCB 点读</span></strong><button data-do="open">打开 .epcb2</button></header>
+  <div id="project" hidden></div>
+  <div class="status">
+    <span id="summary">正在分析整板…</span>
+    <div class="toggle" aria-label="提示深度">
+      <button data-mode="0" aria-pressed="true">入门</button><button data-mode="1" aria-pressed="false">工程师</button>
+    </div>
+  </div>
+  <div id="message" role="status" hidden></div>
+  <section id="work" hidden>
+    <nav aria-label="点读对象">
+      <button data-tab="part">元件</button><button data-tab="net">走线</button>
+    </nav>
+    <div class="choose">
+      <div id="object"></div>
+      <select id="pick" aria-label="选择元件或网络"></select>
+    </div>
+    <button id="reverse" type="button" hidden>回到原理图</button>
+    <article id="info" aria-live="polite"></article>
+    <div id="more"></div>
+  </section>
+  <aside id="tools"></aside>
+  <input id="file" type="file" hidden accept=".epcb2">
+</main>
+<script type="application/json" id="sample"></script>
+<script src="panel.js"></script>
+</body>
+</html>

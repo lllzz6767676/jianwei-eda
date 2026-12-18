@@ -1,14 +1,18 @@
 # 见微｜原理图点读与装配取舍
 
-**工具生态赛道 · #嘉立创EDA AI生态热身赛**　[下载 v2.10.0](https://github.com/lllzz6767676/jianwei-eda/releases/tag/v2.10.0) · [扩展广场](https://jlc-ext.com/item/lllzz6767676/schematic-reader) · [安装图解](使用指南.md#安装到嘉立创-eda) · [本版验证](competition/v2.10.0.md)
+**工具生态赛道 · #嘉立创EDA AI生态热身赛**　[下载 v2.13.4](https://github.com/lllzz6767676/jianwei-eda/releases/tag/v2.13.4) · [扩展广场](https://jlc-ext.com/item/lllzz6767676/schematic-reader) · [安装图解](使用指南.md#安装到嘉立创-eda) · [本版验证](competition/v2.13.4.md)
+
+**v2.13.4** 把首份整图回答展开在面板顶部，当前元件的本机讲解单独标明。遇到陌生原理图，可以先看供电和信号路径，再按位号点到具体引脚。
+
+[六页点读练习](https://github.com/lllzz6767676/jianwei-eda/releases/download/v2.13.4/jianwei-stages.html)　·　[图板复核与单脚改接](https://github.com/lllzz6767676/jianwei-eda/releases/download/v2.13.4/jianwei-review-lab.html)　·　[本版记录](competition/v2.13.4.md)
 
 **接手一张陌生原理图，先用「整图导读」看电源树、功能模块和信号路径。点一颗零件，沿真实接线看它和谁配合、为什么放在这里、改变它会怎样。**
 
-同样是 10 kΩ，为什么 R6 能让复位脚保持默认电平，R7 却能让采样值少受尖峰干扰？在[离线教学简图](https://github.com/lllzz6767676/jianwei-eda/releases/download/v2.10.0/jianwei-learn.html)里点开两颗电阻，看看它们各自接到了谁。
+同样是 10 kΩ，为什么 R6 能让复位脚保持默认电平，R7 却能让采样值少受尖峰干扰？在[离线教学简图](https://github.com/lllzz6767676/jianwei-eda/releases/download/v2.13.4/jianwei-learn.html)里点开两颗电阻，看看它们各自接到了谁。
 
-**[下载插件 v2.10.0](https://github.com/lllzz6767676/jianwei-eda/releases/download/v2.10.0/schematic-reader_v2.10.0.eext)**　·　[看图安装](使用指南.md#安装到嘉立创-eda)　·　[免安装试用](https://github.com/lllzz6767676/jianwei-eda/releases/download/v2.10.0/jianwei-learn.html)
+**[下载插件 v2.13.4](https://github.com/lllzz6767676/jianwei-eda/releases/download/v2.13.4/schematic-reader_v2.13.4.eext)**　·　[看图安装](使用指南.md#安装到嘉立创-eda)　·　[免安装试用](https://github.com/lllzz6767676/jianwei-eda/releases/download/v2.13.4/jianwei-learn.html)
 
-**[粘贴一次 API Key 开启点读](使用指南.md#插件内直连模型)**　·　[Windows 配置助手（可选）](https://github.com/lllzz6767676/jianwei-eda/releases/download/v2.10.0/jianwei-2.10.0.zip)
+**[粘贴一次 API Key 开启点读](使用指南.md#插件内直连模型)**　·　[Windows 配置助手（可选）](https://github.com/lllzz6767676/jianwei-eda/releases/download/v2.13.4/jianwei-2.13.4.zip)
 
 > **在扩展配置中勾选「允许外部交互」**，开启点读，选 **API 直连** 和你使用的平台。粘贴密钥，个人电脑可勾选 **在本机加密记住**，点 **连接并读取模型**。选好模型后点 **开始**。无需另开服务或输入配对码。
 
@@ -22,11 +26,11 @@
 
 第三组 50 张图在封存 v2.8.2 后首次评测。纯离线通过 **46/50**，双模型复核补回 3 题，联合通过 **49/50**。两款模型各自都通过的有 38 题。按此前未见的目标型号去重后，离线通过 19/23，联合通过 22/23。每图只核对一个器件的用途和接线证据。[查看三组首次成绩、补测和漏判](competition/v2.8.2.md)
 
-[离线试读真实板](https://github.com/lllzz6767676/jianwei-eda/releases/download/v2.10.0/jianwei-field-demo.html)时选择 TMP117 上的 U1，在详细复核里核对原厂资料。用自己的图纸实测时，请在分析设置里分别选「主模型」和「对照模型」。两个模型按各自的服务计费。[操作说明](使用指南.md#芯片用途与双模型复核)
+[离线试读真实板](https://github.com/lllzz6767676/jianwei-eda/releases/download/v2.13.4/jianwei-field-demo.html)时选择 TMP117 上的 U1，在详细复核里核对原厂资料。用自己的图纸实测时，请在分析设置里分别选「主模型」和「对照模型」。两个模型按各自的服务计费。[操作说明](使用指南.md#芯片用途与双模型复核)
 
 ## 一颗保险丝不装，哪条供电路径会消失？
 
-打开 [装配取舍示例](https://github.com/lllzz6767676/jianwei-eda/releases/download/v2.10.0/jianwei-assembly-demo.html)，选「仅离线点读」，点 **F1**，展开「留空 F1 会怎样？」，再点「高亮通路」。图上可以看到从 **J1** 经过 **F1** 到 **U1** 的供电路径。换成 **R8**，就能核对芯片和扩展口之间的信号连接。
+打开 [装配取舍示例](https://github.com/lllzz6767676/jianwei-eda/releases/download/v2.13.4/jianwei-assembly-demo.html)，选「仅离线点读」，点 **F1**，展开「留空 F1 会怎样？」，再点「高亮通路」。图上可以看到从 **J1** 经过 **F1** 到 **U1** 的供电路径。换成 **R8**，就能核对芯片和扩展口之间的信号连接。
 
 在「整板取舍 → 功能清单 → 按功能预演」里，填写去掉 F1、保留 U1。见微会在内存里排除所选元件，再按接线寻找其他路径。预演不会更改原图和装配选择。其他路径能否工作，还要核对供电、使能和外部条件。
 
@@ -38,7 +42,7 @@
 
 要在自己的原理图上点读，只需下载 **一个插件文件**。离线点读无需 API 密钥，也不用敲命令。
 
-1. **下载插件。** 保存 [schematic-reader_v2.10.0.eext](https://github.com/lllzz6767676/jianwei-eda/releases/download/v2.10.0/schematic-reader_v2.10.0.eext)，不用解压或双击。
+1. **下载插件。** 保存 [schematic-reader_v2.13.4.eext](https://github.com/lllzz6767676/jianwei-eda/releases/download/v2.13.4/schematic-reader_v2.13.4.eext)，不用解压或双击。
 2. **导入插件。** 打开嘉立创 EDA **专业版**，进入一张原理图。点顶部 **高级 → 扩展管理器 → 左下角「导入」**，选刚下载的文件。
 3. **确认启用。** 在 **已安装** 里选 **见微**。右侧显示 **已启用** 后，关闭扩展管理器。
 4. **开启点读。** 回到原理图，点 **高级 → 见微 · 原理图点读 → 开启点读**。在弹窗点 **仅离线点读**，或按[直连步骤](使用指南.md#插件内直连模型)启用 AI。
@@ -64,23 +68,23 @@
 
 ## 只接一根线，能去掉第二个接口吗？
 
-打开 [TMP117 原图](https://github.com/lllzz6767676/jianwei-eda/releases/download/v2.10.0/jianwei-field-demo.html)，选「仅离线点读」。分别点 **J3** 和 **J2**，可以看到地、电源、数据和时钟四根线一一相连。只用 J2 时，在「整板取舍」的 J3 一行点 **仅保留 J2**。确认供电、级联、调试和验收都用不到 J3，它才进入候选。
+打开 [TMP117 原图](https://github.com/lllzz6767676/jianwei-eda/releases/download/v2.13.4/jianwei-field-demo.html)，选「仅离线点读」。分别点 **J3** 和 **J2**，可以看到地、电源、数据和时钟四根线一一相连。只用 J2 时，在「整板取舍」的 J3 一行点 **仅保留 J2**。确认供电、级联、调试和验收都用不到 J3，它才进入候选。
 
 ![TMP117 上 J3 的装配条件和保留接口](docs/installation/port-v231.png)
 
 在「整板取舍」中可以切换功能清单、改版复核和采购对比。[接口取舍步骤](使用指南.md#裁剪第二个扩展口) · [本版复测](competition/v2.10.0.md)
 
-同样的思路还能防止多删。在 [UNO 示例](https://github.com/lllzz6767676/jianwei-eda/releases/download/v2.10.0/jianwei-uno-demo.html)右侧选择 **U5**。这颗芯片一路带指示灯，另一路还控制电源开关。即使用不到灯，也要保留整颗芯片。
+同样的思路还能防止多删。在 [UNO 示例](https://github.com/lllzz6767676/jianwei-eda/releases/download/v2.13.4/jianwei-uno-demo.html)右侧选择 **U5**。这颗芯片一路带指示灯，另一路还控制电源开关。即使用不到灯，也要保留整颗芯片。
 
 ## 改版与采购对比
 
-**上次决定不焊的灯，改版后还能省吗？** 打开 [UNO 点读示例](https://github.com/lllzz6767676/jianwei-eda/releases/download/v2.10.0/jianwei-uno-demo.html)，选「仅离线点读 → 对比两版接线」。两版有 112 个共同位号，只改了电源指示灯 ON 的阴极。原来它接地，改后接到串口信号 IO0。少装这盏灯会改变信号线上的负载，要先核对串口接收。RX、TX 两项的已核条件没变。点「查看原图」和「查看改后」可以回到相应支路。
+**上次决定不焊的灯，改版后还能省吗？** 打开 [UNO 点读示例](https://github.com/lllzz6767676/jianwei-eda/releases/download/v2.13.4/jianwei-uno-demo.html)，选「仅离线点读 → 对比两版接线」。两版有 112 个共同位号，只改了电源指示灯 ON 的阴极。原来它接地，改后接到串口信号 IO0。少装这盏灯会改变信号线上的负载，要先核对串口接收。RX、TX 两项的已核条件没变。点「查看原图」和「查看改后」可以回到相应支路。
 
 ![改版复核中标出 ON.C 改接和需要重新确认的原因](docs/installation/revision-v210.png)
 
 给同事发[这张离线复核单](https://github.com/lllzz6767676/jianwei-eda/releases/download/v2.10.0/jianwei-uno-review.html)就能看明白变化。检查自己的图纸时，打开「整板取舍 → 改版复核」，导入上版的基准、点读 HTML 或 JLCEDA 网表 JSON。对比在本机完成，不需要密钥。[操作与限制](使用指南.md#改版复核) · [五张板的验证结果](competition/v2.1.0.md)
 
-**取消一盏指示灯，做一块板能省多少钱？** 打开[采购示例](https://github.com/lllzz6767676/jianwei-eda/releases/download/v2.10.0/jianwei-handbook-demo.html)，选「仅离线点读 → 整板取舍」。在 R13、LED2 这组选择「接受失去」，确认调试和生产验收也用不到它。做 1 块时还要为另一盏灯买同款料，起购数量没变。切到 100 块，两项用料合计预计少付 **¥6.86**。这次快照中主控库存不够 100 块，所以只列 17 项可比小计。[看报价依据与复算过程](competition/v2.0.0.md)
+**取消一盏指示灯，做一块板能省多少钱？** 打开[采购示例](https://github.com/lllzz6767676/jianwei-eda/releases/download/v2.13.4/jianwei-handbook-demo.html)，选「仅离线点读 → 整板取舍」。在 R13、LED2 这组选择「接受失去」，确认调试和生产验收也用不到它。做 1 块时还要为另一盏灯买同款料，起购数量没变。切到 100 块，两项用料合计预计少付 **¥6.86**。这次快照中主控库存不够 100 块，所以只列 17 项可比小计。[看报价依据与复算过程](competition/v2.0.0.md)
 
 ![整板取舍中两种物料的原需求、方案用量和实际需买数量](docs/installation/board-cost-v231.png)
 
@@ -98,7 +102,7 @@
 
 **从旧版升级**　先退出旧助手，解压下面的同版配置助手，再把包内的插件导入 EDA。仓库 `windows/` 下的历史安装文件和旧版 PowerShell 命令仍对应 v1.8.9。
 
-**[下载 API 配置助手（含插件）](https://github.com/lllzz6767676/jianwei-eda/releases/download/v2.10.0/jianwei-2.10.0.zip)**　[跟着截图填](使用指南.md#手动配置-api)　[配置自建服务](使用指南.md#自定义接口地址)
+**[下载 API 配置助手（含插件）](https://github.com/lllzz6767676/jianwei-eda/releases/download/v2.13.4/jianwei-2.13.4.zip)**　[跟着截图填](使用指南.md#手动配置-api)　[配置自建服务](使用指南.md#自定义接口地址)
 
 1. **解压**整个 ZIP。在 EDA 的 **高级 → 扩展管理器 → 已安装 → 见微 → 配置** 勾选 **允许外部交互**。关掉之前的问答服务窗口。
 2. **双击** `双击配置API.cmd`。首次联网安装依赖，等浏览器自动打开。保留命令窗口。
@@ -140,14 +144,14 @@ $p="$env:TEMP\jianwei-setup.ps1"; curl.exe -fsSL https://github.com/lllzz6767676
 
 ## 示例与更多用法
 
-[下载 UNO 双模型示例](https://github.com/lllzz6767676/jianwei-eda/releases/download/v2.10.0/jianwei-uno-demo.html) · [观看操作实录](competition/见微-UNO装配复核.mp4) · [完整使用指南](使用指南.md) · [v2.10.0 发布文件](https://github.com/lllzz6767676/jianwei-eda/releases/tag/v2.10.0)
+[下载 UNO 双模型示例](https://github.com/lllzz6767676/jianwei-eda/releases/download/v2.13.4/jianwei-uno-demo.html) · [观看操作实录](competition/见微-UNO装配复核.mp4) · [完整使用指南](使用指南.md) · [v2.13.4 发布文件](https://github.com/lllzz6767676/jianwei-eda/releases/tag/v2.13.4)
 
 [目标验收表](competition/acceptance.md) · [模型实测记录](competition/compatibility.md)
 
 <details>
 <summary><strong>看真实原理图，比较改线前后的判断</strong></summary>
 
-[三张真实板点读](https://github.com/lllzz6767676/jianwei-eda/releases/download/v2.10.0/jianwei-field-demo.html) · [整板点读](build/dist/见微-原理图点读示例.html)
+[三张真实板点读](https://github.com/lllzz6767676/jianwei-eda/releases/download/v2.13.4/jianwei-field-demo.html) · [整板点读](build/dist/见微-原理图点读示例.html)
 
 **试试一盏能省的灯和一颗要保留的排阻。** 打开 UNO 点读 HTML，选择「仅离线点读」，点绿灯 ON。产品、调试和验收都用不到上电提示时，可以只省这颗灯。再点图中 RN4 的任意一节，能看到它的四节电阻实际装在同一个八脚封装内。拿掉整颗还会断开 USB 上传所需的两条串口线。切到「单脚改接副本」，同一颗灯接到了共享的 IO0，点亮条件和装配建议随之改变。两图可对照两款模型的原话、引脚依据与工程复核。[独立实板记录和采购差额](competition/uno-evidence.md) · [双模型逐题结果与复跑命令](competition/uno-results.md)
 
@@ -281,14 +285,14 @@ npm run matrix
 
 ## 开发与验证
 
-[v2.10.0 发布文件](https://github.com/lllzz6767676/jianwei-eda/releases/tag/v2.10.0)中的独立插件和配置助手 ZIP 内的插件，均与提交扩展广场的文件一致。若广场仍显示早期版本，可通过上面的独立插件安装。
+[v2.13.4 发布文件](https://github.com/lllzz6767676/jianwei-eda/releases/tag/v2.13.4)中的独立插件和配置助手 ZIP 内的插件，均与提交扩展广场的文件一致。若广场仍显示早期版本，可通过上面的独立插件安装。
 
 开发和测试需要 Node.js 22.13 或以上和 Git。重建样板测试数据另需 Python 3。
 
 从包含完整提交记录的仓库复跑。测试与云模型记录回放均可离线执行。
 
 ```powershell
-git clone --branch v2.10.0 https://github.com/lllzz6767676/jianwei-eda.git
+git clone --branch v2.13.4 https://github.com/lllzz6767676/jianwei-eda.git
 cd jianwei-eda
 npm ci
 npm run build

@@ -1,0 +1,6481 @@
+{
+  "version": "2.11.0",
+  "rules": {
+    "positive": "All connected source contacts with one physical pad and equal endpoint sets. Correct requires page, ref, stable ID, pad, net and reverse pin. A refusal on an eligible row is a false block.",
+    "negative": "Reject ambiguous/missing and unsynced rows. Per board, corrupt one attribute for each named case. Any returned pad is a wrong jump. Any conditional omission candidate on these conflicts is a false allow.",
+    "withdrawal": "Recompute each single-pin change and removal from baseline. Check exact endpoints, all other pins and immutable source. Reject old PCB mapping and conditional omission after the change. Unrelated-net edit must keep the original pin.",
+    "scope": "Offline pair matching and structural impact only. Not an opinion about general comprehension, physical continuity, user speed or model accuracy.",
+    "negatives": [
+      "different-project",
+      "stale",
+      "missing-pad",
+      "renumbered",
+      "dnp",
+      "duplicate-id",
+      "duplicate-net",
+      "wrong-net",
+      "missing-peer",
+      "duplicate-pad"
+    ],
+    "dev": [
+      "stm32",
+      "uno",
+      "buzzer"
+    ],
+    "reserved": [
+      "oled09",
+      "oled13"
+    ]
+  },
+  "inputs": {
+    "sample/cli-converted/stm32/pcb/PCB1_1.epcb2": "e013fd73d1ce42e85f1a6506d46522db05fba8510c9cdddeb20b9d843027c1bd",
+    "tests/fixtures/host-netlist.json": "c6ec380f40e6bca98ad3c984f1a36093bcb3991e2f1e94d68fbab60b0e605497",
+    "sample/cli-converted/stm32/sch/Schematic1_1/P1.esch2": "e662de1530e96324cde559f2a064fbbf86f863366e52b56fc6f88fc4a087bfb1",
+    "upstream/Hardware/ProPrj_stm32_2025-12-13.epro": "66e823abdfdf5571b7648eb047586b3c74efeb98731ec41bb0ddaccf7c3a834e",
+    "examples/uno-rev3/A000066-cad-files.zip": "532b306cb153846eafc0ca9fe991d7a4dfa0c52dcefafa2efeaebf4b845ec820",
+    "examples/uno-rev3/original.netlist.json": "0220cfd00e7795f8299875ee93f547f57614ea7d2c9814f54985461e54bbffa0",
+    "examples/uno-rev3/rewired.netlist.json": "8b1f6e34be85d83bee24d8c032a8b0931a4a0bfda73c6f11d866d3c64ed3aae2",
+    "examples/learn.netlist.json": "d574f3519fb5d887e677ba027362db4d1dbf17c932dac10fc18afb679abf9b76",
+    "examples/paired/buzzer.zip": "f1442d5c9d7d05150e5e0f0b878b67bfc9cda5a97379a4c1d9a01401a998a8f0",
+    "examples/paired/oled09.zip": "694108b3b9808facb2456278073120087f293bcef6dfec609a8400571ba531f4",
+    "examples/paired/oled13.zip": "231c3fdeafb0d307568ebfff9f97d35aabf4deb6bcea9b97a3dd0005558afffc",
+    "scripts/field-boards.py": "a30d47cc25c4a8cab61b81b8f118ea693514d6a293a3431a9f60c0a6d4429274",
+    "scripts/paired-oracle.py": "cf21c19ccee702ac5d7727a42e752992a4a561e491a4ad346e058c795487d386",
+    "scripts/paired-eagle.py": "ccc38eefc310f4be07ebbd9887f51f82d50277fc94d8a44be50a1632c45e876d",
+    "scripts/pair-fixtures.cjs": "ab2a941712966a9df631a6e3a400b0e976ca9f027e0ebe11a727f59f3c61bb06",
+    "scripts/validate-pair.cjs": "56374a8ddc037464a200db34265acef6328e20a850e28e3b2f6a222ad6bd8327",
+    "scripts/check-pair-package.cjs": "3a82b1b553fb74c62a8e6fa142cc1d8eb1f10515dadbef06f760b0bf5d9b378c",
+    "scripts/check-pair-browser.cjs": "2606ebd60f8ae9b615603ef695d59b01be91adc2fa6c4b7e009a87470cd43b88",
+    "tests/pair.test.cjs": "c960540d50c51ec7d151e61c866930ccf57b3797fbebddf1938946f3cdb8652a",
+    "package-lock.json": "6a91ded900fea6d75fc654b4589b4ecf0c895fec60b3700c86a7d7a292de3013",
+    "pcb/package-lock.json": "e3bb542b0b5509a52c98fa5941e2c72a0636fb3dc788377fa6d38f22ca571e6b",
+    "extension.json": "19ea17c1521593d8008ee6eae1b266b52b3bc098d91ea44876f7073d1dbb58fb",
+    "pcb/extension.json": "a5a87ebb65a84b1a9f9eaf5254013634b1e4252821e603f74699a3f5cde6cbd7",
+    "project/index.html": "ba5ea54a28f7a43d6cdf3beefb653f56dcdbad3c0ad226aa50545eb1768b8440",
+    "iframe/index.html": "aaa8d1c458a2a891c1b3059441a8d661ef1311794870332d24db518ab7de8701",
+    "iframe/theme.css": "6ef76e38099812f8af0740751b3c62bd1e44c3889e292cc6695cd8f2a2c33e09",
+    "pcb/index.html": "47a0d5e6aeab342b3690bf1047abeba9471d8df4c99f3eb04e9a7e590a70f740",
+    "src/analysis.ts": "c04f5c007f4e6e1140289e95b8e88d74e8660b1b79d93b29e379253a21cdea9c",
+    "src/answer-evidence.ts": "2c1d164a6ddc56a8cadaa00bc6b9d36a49120f24f38dce44a948ee2762134c5e",
+    "src/assembly-reading.ts": "d01bbbac80b22a1eb2e2eab2398980fc9c7f8b370a6c892e21dd1c26c5207727",
+    "src/assembly-store.ts": "febc331ed4767328477f6195aff1b11006cb08684c2e3d964d20e3f9cedc49d7",
+    "src/assembly-widget.ts": "1ac84510304cf173d642d92ef5b05ecae3702c7488541b539ec1c4e7e5976188",
+    "src/assembly.ts": "656f649495e6d4dd361035e743f40207d1455d70231facb302af421528f67b70",
+    "src/bias-reading.ts": "2ad4cb0c51127acf6f8c48be99394a42167d23bd06ee4e6ee1066e1448666e87",
+    "src/board-cost.ts": "c15c8ac5e75b9dcad4154bc9e377238a34506e48c13b0c4f716227034d5c38b0",
+    "src/board-guide.ts": "7f1d6d86049f75e69c1002b62fb17bb90897b83162ac82b2957799bcd0018f62",
+    "src/board-pages.ts": "0f8404320d12189fcb352771c964636507cd41fcc776bec5ac4134f240d860f5",
+    "src/board-plan.ts": "8afe17934e0cd0dc135f26821a7fde670deac1bdc1fe221d345ae12e19b9b5b7",
+    "src/board-widget.ts": "7adbb3fdf06c9504330ac5b4ec49a9d3f280857394ec9c38a1f92631433fca58",
+    "src/branch-context.ts": "1a1f6723a89092ab5cda2ac9544914fee97ee122d022034de9ac6c0e2ac44737",
+    "src/calculation-widget.ts": "f2537ed0c8f128f775dd009c9cda0c9cbef53f34ca61524d0bc18a8fbbb1f89f",
+    "src/calculations.ts": "27b4bd093cacc2aa04bc44b0287e733f20bd7bce24edbc609164a35aff0c530a",
+    "src/capture-active-page.ts": "03385ecba64194bb704952d3e84676dfff713ff4e55811b698810465e81b4cc6",
+    "src/capture-project.ts": "b21c5aa66147c3a415e5e4bd7e3fd9fa7b36c8b43a069b9382f14b9369d8b3f8",
+    "src/card-summary.ts": "73b4b7ae7d3c4e3061e3c9ba2a69bb93729a58babfc13d48e449f44b3bca14a3",
+    "src/catalog-widget.ts": "1bfe93cfd879f5e0d89985497d6c53d00732539f4dffa2c0371eef7ceb088cd3",
+    "src/catalog.ts": "d4a089bccb49b1b6e4bb9ce0377f494ad99eab4601c2206030e21591b95d00d0",
+    "src/chip-facts.ts": "8a7a0cbf3dce517439d8609b7325c11adba9b78577ce403958e4696e46a260c0",
+    "src/chip-index.ts": "5f35ee0c98e518e50ec35794a3c30a45eef577eb10169a34461484d98a4fdd0f",
+    "src/chip-roles.ts": "01d39345ae0972a62322954dff24a804d5d99cbf544177fb487dea1b3846c45b",
+    "src/circuit-lesson.ts": "a40e6ad1af75bd9f1eac594eac7fec6209899111ed4ca996b3e6b7aa5f48c8e3",
+    "src/circuit.ts": "8be1a5ec7e068aac05d2e36fbd70e3f1e7309394de4ccbb2f3e943bfbf1b16ea",
+    "src/component-functions.ts": "31cd22e53718dfd68d4fc850039f3eca0850b93a333f70de27304b980483cce0",
+    "src/connected-reading.ts": "db65a79ef66bcc90966c29962e1d3b6d63b9b721666d6c654c29e209ccf844c9",
+    "src/control-paths.ts": "aa61b644ad1445f4007e9e62cb8724f1904cd035c6bc8948edd983811ff0fb7d",
+    "src/cross-review.ts": "c2c7e93ce7d73d857f3ec4a2c2791e3b650db4b0cd3a0371cb6ed91f43c4fa5f",
+    "src/current-sense.ts": "571ac85ed72ad2957c3a3f8e6da00b0c0d7e1c347eed91568ef3b020b73b515d",
+    "src/device-paths.ts": "9bda7ae76fa7d0f7ed6cd4bd6cf9b8175cb6d9a80ca425723890004cf0eca415",
+    "src/direct-client.ts": "e34bcaa14258825c940d5dede85b9aa87dedd511a3615971a13ac00e173ed880",
+    "src/explanations.ts": "b818f65771d01fcb0b15673ef03b68398d503c1ca73df7df04aa92ddf6cd0a8d",
+    "src/floating-reader.ts": "653a9d1276d157a75a8fef96781b5a6aae03b099b627fd3cc78a1546ed3cc3c8",
+    "src/functional-wiring.ts": "e2c99db09c2e0ebb3b82aa81cc272922c58a3b4d41910bce6c849ce346eef2b2",
+    "src/guide-widget.ts": "81d095e1bcc87452c2c7de288b481b0c3b9eb0b287d8a4a9b0829f744b45423c",
+    "src/handbook.ts": "0acc66071b853edf834ad93305a607e8931a1dd09ac8f80a396d9dd0a8802d15",
+    "src/host-edits.ts": "6146d5fa5a6b96a903a3d0c5bdf52ae923e3160af784f0aebc006b2157296d57",
+    "src/i2c-review.ts": "5ad5203172038e845a8aa474c345b71c6ebd37a56a086a5905d82ae28ec4ece6",
+    "src/i2c-signals.ts": "0cc7494a0658beb6d7fcc6a64df3243a66af058f2a354c556d45c9e5358ad2c1",
+    "src/index.ts": "f292766ab8fbc5e9784c5f5564ff87d072027c0b2f3971bfe30d09dfc405eb37",
+    "src/instrumentation.ts": "8e07c658b5c8847faf6075a3a92c7d61f65521245353a832f96eef6ef163210f",
+    "src/interface-paths.ts": "1fb7d02dfee2c77e220e31d07286dd91ffeb9a04d1c8115d653351d0df53dd19",
+    "src/load-reading.ts": "592a8d5d85d25a4b44b6709e736cb265a63523fd34529592f26e6d00ab4276d3",
+    "src/model-core.ts": "5cc27763dc5646c45aa200321e14ef9cbe9bb67b9fbd5c9269f7405982f5ebf4",
+    "src/module-paths.ts": "fca8dc65d4fd01cbf38b8446474ae742f848c52353cb214f51e1d6fb726adac2",
+    "src/mounting.ts": "177b002cb222ebfd73cd00ffb48b0294ad4022b2a4bd6ac0dcf0824462e5eb96",
+    "src/native-key.ts": "57a6b7ae57db1d5efdc0083e7c7475552031f82dca21746ca9cd69b2c6d8b282",
+    "src/native-netlist.ts": "f8e2a1cfe63623ab54443bf9a18d3d0b558e2acab86c59f8add9fde3e377b378",
+    "src/native-setup.ts": "7623004336bc0d9c5090c321044bac6649425e0bb7d087ab1d7ae082894a139e",
+    "src/netlist-project.ts": "404db6459235c6f447e75f8d3d69a53e24cf94c3172bf3ad76cd6a87ca84d684",
+    "src/package-diagram.ts": "6b373ed52bfd2638773efd690c144cce86c2cd79362790068277d3861da55231",
+    "src/pad-view.ts": "66379d37f365e22df11a9d70717b1e8268d1f80deb19ef2547059d2dba73465e",
+    "src/page-backup.ts": "946257019d70456f48978d8eb30b2a52a240be6cf4fd984d67387e7ac5ccb7a4",
+    "src/panel.ts": "785f595a524fc0d04abc5bb97d217809dfc9f20fcf17895e2fd6c5570cd75d9a",
+    "src/parallel-port.ts": "14bc225991d68c1124bf0d6a18c702cece5063073c10f0fc6bb939e07b92178c",
+    "src/passive-evidence.ts": "ee19071ba4448e131eadaf7d72a80321a44659d1cf3a8ff21165a5e359a90cb8",
+    "src/path-impact.ts": "f0713d9537fb7e2cdbfca8745fa70edee5ff29624c13d9fb401dc28b4df57c2b",
+    "src/path-widget.ts": "f0d3b5205c1774abc2cd34b9613aa5eb73f16caa14ef4764bbc713cbadfc116c",
+    "src/peripherals.ts": "be96fa06f780ca651caa2f9a3e7b28807e87479158c11fa605c5dc38124968bc",
+    "src/port-reading.ts": "09d07deddd1edcd18cfb6442b83f085de725dfeaca31f5a2d5baf591da5021e1",
+    "src/power-paths.ts": "d1245b8fcee9923dc9937de99ff0be9731018cef8a1a704b6e6916c250f271c2",
+    "src/pricing.ts": "5e5439d594c891b1f5904a2fe4a16355a629885eab55325075b70aee2aaceba7",
+    "src/project-art.ts": "f671de406490355962a1a571e714f25024445ec21f16c8db17a9872099caf52b",
+    "src/project-data.ts": "27807e1786298b5d93d27685b274e34f0d278190a8267b2f46311dd3434931a9",
+    "src/project-view.ts": "ae175c57a390b1876f5403ef061f7518526f2634b4b1f7874a472af2056a01ad",
+    "src/question-widget.ts": "730096b05a3bb407241137256cff0f47fb87848fa3851d8b067f55cbb26b312e",
+    "src/questions.ts": "ec607195530787e4d6f50d98de4306c5e073a3f6cb3b5435f220c71a605c108b",
+    "src/quickstart-ui.ts": "e78c607b2edff7fb506c154f87e8b09dc1a0ab5ca9f49f49ea7d15843792d10f",
+    "src/reader.ts": "26b5df444778d72a1ac96c00502fa196127461b9c918ed8891426a054f1988be",
+    "src/rehearsal-report.ts": "adb466d6510d1b83c935145761adda426d98c9c1680a6a612f647647579ef4f6",
+    "src/rehearsal.ts": "d6ce5652906194b2b675ca28b525fac6e80fec86e7799103ccd84ccdf9df5a05",
+    "src/removal.ts": "d65d67ce58b34d3ea2ed7eb42703acdb9bfbc718e2181e7f983a36f9fe518f40",
+    "src/resistor-arrays.ts": "796d8eb3cdd674514556ca04257d1134eb6d8ab6cf8859515bbfd215fa4eee58",
+    "src/review-space.ts": "da447debbab6a5a70280dbe4104e98a731c90cbe6b662c2f7df0e1c77b72bce8",
+    "src/revision-report.ts": "14707b82f0cfc0956a713d5a9f63e3b28d937156f249539e42e16ae4f2d3dc38",
+    "src/revision-widget.ts": "ab2f7885f659f47fe52ceaee0c8579f7cd407e5376bbe440f7f76978209e46c8",
+    "src/revision.ts": "ff4bc90b8f0ba179d92a162566017953fd1e250b576b06712daf77727fa89d4e",
+    "src/selection.ts": "ae9cab882806500940ac079ec8004c42837bf14096d782f3945878e00a12bd19",
+    "src/share.ts": "56e37aecd50c43c63ce395741cd300dc50c08b2e66f010e747220b94bc57e82a",
+    "src/signal-paths.ts": "b5b357c25bc47e670fb053c43e3fcf999f409b9af1b95ad9bff6a4c49bf663ca",
+    "src/topology.ts": "af9611c1c33d50892914174e3c0171ee434ac802c04f78e84e4739a82e30736f",
+    "src/translator-reference.ts": "1d24cc27605bfce12da9c2803883862b6beae1751769de56a44fabb1d968bdb8",
+    "src/trim-preview.ts": "98affa1581bd24ce8a502d2b62d84e2d6cfbfc63a98add756dc349d38b5cd7e6",
+    "src/trim-widget.ts": "6fed3f3e9248d10d341d52a9090c0ac1f7192d9fc28b6348291891c3f8a661c6",
+    "src/wiring-review.ts": "bba3e7855344162a041e72ee3783a337b3128d540c492f65a40a901ce9222e63",
+    "pcb/src/coach.ts": "f185f5bbd2e4dfbcafb01ab7fdf2fe16f439843509a3fc6c2f2885b613603bf1",
+    "pcb/src/edge.ts": "145376726cc3e5ca7864e1994d75369fdf5769dd8bc7249cf6634087f726df7b",
+    "pcb/src/follow.ts": "bdf73d48f859278b700dfc329e73b8a508fcb35b8316fb9dd4b748c135fd95cc",
+    "pcb/src/host.ts": "c8bba37674c62465a2479897f3a4671c62c46438a0ef61f7338bfcd664056860",
+    "pcb/src/live.ts": "eacc0433d959d0d3290264119d225c102b94a3c4b1dea80c30492d0109d013ca",
+    "pcb/src/model.ts": "7204644c2bcfe3006b457d3fcd690dd11b86d3d98cb5f10dd92a45d2678e8aa8",
+    "pcb/src/pair.ts": "67e40222ad623542bb46086abab986e5a71d1554812549fc0639819e4593f5f8",
+    "pcb/src/panel.ts": "bb9e3513fb10a7fd4525c20395d96e9fed8148e83a3a9afe39f5053ee5a84b8c",
+    "pcb/src/pcb-path.ts": "256f1700f8d590562d1c3c12cb7d10a3de3f4fbab855e6567378ae757757615a",
+    "pcb/src/protocol.ts": "e71ca2247ea349b96b1804554b72f00d274bed46ae91723daca9ce20480c134e",
+    "pcb/src/study.ts": "f88c6b1ff0b30d5b49f9d7725e8a08c580670c87ccab777844e9d3752c007d5d",
+    "pcb/src/tips.ts": "0577fd537fecf5cb6e7a0f07340abcc39a737e02a7d4bfbf81a4063fa42d7aa8",
+    "build/test/src/analysis.js": "b45a838746b8411400e3394cf774b21b1fba90edee68052ce74ccccbf0c2a8ca",
+    "build/test/src/answer-evidence.js": "5df1b9002021da2651eac83695a663674880f138a202de4c16b2933ed01ec84f",
+    "build/test/src/assembly-reading.js": "a294197a3a355297b9e9e318649bd771e1516308d9b0c7d0e33d11c823d83ee7",
+    "build/test/src/assembly-store.js": "b6640dbc5c96a4f32b53a16820b197ca07394d675593dc16345c907e07cdfb4c",
+    "build/test/src/assembly-widget.js": "d6f1ccb2183abe7f171af2a5b0d6837e647dac208a4597897087c71c45d956db",
+    "build/test/src/assembly.js": "3df11dfd7aea352400a4101c491d9c25500271c558c03f2c53d66e81a67dd312",
+    "build/test/src/bench-widget.js": "9c76c04a098615b01850d6688c9bf0f775f284ca410452d5254423a65da10416",
+    "build/test/src/bench.js": "01ff8efd04443a17115cb0b0940f8b3477191e2f90e739546716343f85169473",
+    "build/test/src/bias-reading.js": "fade9920f1020ce11cc652e6976db8b683fc2538deba189bb3ed8185ae9efcbd",
+    "build/test/src/board-cost.js": "02eb413b9714a4ce0d03e66d525163e95798ac7d05b0e52366ad52d71d0b1bba",
+    "build/test/src/board-guide.js": "8f04a4060cda70ef17f3a2f76d3cb88153589112a53ad1f9212fd4a163abfd8e",
+    "build/test/src/board-pages.js": "9f4193f5f65b654196e037ca49fd3e28c3ae17f136ee4ffa2b6cd2cc4d7f5e0f",
+    "build/test/src/board-plan.js": "3db45aa14c9ed1a93503b08b3b3089cd5e64c13b76d8efe0b79ec1b72bdf1d7a",
+    "build/test/src/board-widget.js": "8fe7b806af4b0dad15814e39a62d5f39f73eff51fc5e45d5fd58449757701199",
+    "build/test/src/bom-file.js": "25e920225f6fc6caa05d30f87a27a62b8bc0c95d6c9afd293cf44ba2b112e3b8",
+    "build/test/src/bom-review.js": "41b43181a2c2e41b12a8da31c7c903fdddc19a8a1ddc9cf1887544b792ba4b57",
+    "build/test/src/bom-widget.js": "a35dfdae128f5dc47705c58f48489be59f4d3dc60d522a8290687e8cdf906419",
+    "build/test/src/branch-context.js": "63f70ef79366585d3cd87401e4b14d0d93a8ac1035796882788739c8e939c467",
+    "build/test/src/calculation-widget.js": "83b2ea6544e8812101cafcd6f45e29ad5ff0d9472182951f2b2b9e38304aa0f2",
+    "build/test/src/calculations.js": "838ec9c62b9c823e077106e04e751bd26de662a68823fe316d48c8cff882fe4b",
+    "build/test/src/capture-active-page.js": "39d5cd0d886294c1574fcc50eec1abbb7345639a6f024f952d0c198d4d86ae2a",
+    "build/test/src/capture-project.js": "ff95fcea49fb3a6541435e89413b7f4752fe5c8d84ad0bfe36dfe025b606d8a3",
+    "build/test/src/card-summary.js": "d12ff566edffefe9769881e442c290cf4fe45f77c3883090a34bc53821ad4d1a",
+    "build/test/src/catalog-widget.js": "b0ab390f72f2f4e3249f92f9c11bc1d2e1c818fc70ded7cb2c1be0f0131d8f89",
+    "build/test/src/catalog.js": "5dd731f82192ef5a010fc641309499cada41d09f90442af2a087b6e41cd6bd99",
+    "build/test/src/chip-facts.js": "57ef22da579108e22409a9c06adcfc1f00dab439ffeee654240bc7b6d3235aa3",
+    "build/test/src/chip-index.js": "8efe59fbe15f1529a4525e5d70c56cd546695e60a6b2dc156b364e8048c30ce8",
+    "build/test/src/chip-roles.js": "78f8c791e3e3270d1c191969c84d6a2ff7ad2f5a9a0f3b80bc6216cdb06be1d9",
+    "build/test/src/circuit-lesson.js": "591791c2808c840574624c3b3fad8cc189a02897946e41bde722a27e3fa461c1",
+    "build/test/src/circuit.js": "2ec23636137f5e5c74f48a945d247326a9ff53018fd5cf7869970aec78a69934",
+    "build/test/src/component-functions.js": "741240fbe54b320a11dc5b4154bcbc535c678e411bf0a2cd8d9ee21752912721",
+    "build/test/src/connected-reading.js": "0e121636a17bfac5ff3f0e10080aba72972ebe46dba8cc8aa76961dcfb00c893",
+    "build/test/src/control-paths.js": "ef4338ba96bfe097038654f9ca1dc769d8bff94fa3951fff2ff1d9d3cf82216c",
+    "build/test/src/cross-review.js": "47b64d27f2da86081d21069a3483f6464f1439e8ee3b3cf79d18cb48e6f2c4ec",
+    "build/test/src/current-sense.js": "d87d519c407a5a72e68cd4fc2096d863c073b222a0bfd148599336d1500b20de",
+    "build/test/src/device-paths.js": "6ea145be3677014848f70493361224634f24111300dbd7340fbd0de8b0796fa0",
+    "build/test/src/direct-client.js": "1baf123ad7d4dd1cc6c5ebb365aaeb230882ac21e279cfe04b881a3751609a36",
+    "build/test/src/explanations.js": "fa5df18f9ce8f1582e274a0c85f742a9a75e65792ac7f0ad0e94430367635dcc",
+    "build/test/src/floating-reader.js": "7ebdab78102347bb42790497b72f9e008ad64a0aeed314229a99a7708a848fe7",
+    "build/test/src/functional-wiring.js": "87b202637c5152143550ed06601fabf6b28b0297cb8b78191feec72cb3206c05",
+    "build/test/src/guide-widget.js": "37ecd688e51b98c34922a3eec14ba0a0cd0fc615d7526af2c7e997370541211e",
+    "build/test/src/handbook.js": "4fa43188201636ccabf2bf509b98bdac711b44672d547ab84933bfc7d1e9e047",
+    "build/test/src/host-edits.js": "9964bd090e1f44b4e3f4a7e575718c93dbffaf96cc723ef22c383880806cee2f",
+    "build/test/src/i2c-review.js": "20333b22e3361878a80ee9335a268b3ced9a94d0ab6c530975e162793441a21d",
+    "build/test/src/i2c-signals.js": "6ed3f74490bbd04cc879e71877e9f0f89ff7e743fca077f95e450a7dba6312ae",
+    "build/test/src/index.js": "67e5bff542a91d1dcc30b76ed02ef5d1eb663f316126138887b3cea02d1abedc",
+    "build/test/src/instrumentation.js": "1698552f00c291aef7eac000b8f2e71bdfb3dbe8e62925d249d6241ab340d36b",
+    "build/test/src/interface-paths.js": "51d3f0af75be92a355ed3ef4495ef1443f7987cf4a00572f062a1877b11ef048",
+    "build/test/src/load-reading.js": "88b13eb2f7baa32cc0deb5139f4f74cec981ae5399214071c72f867daf08de52",
+    "build/test/src/model-core.js": "e0fc042a516f2c9641b81d2fb7830f002225bab90bba02afdbc854dc0c166f96",
+    "build/test/src/module-paths.js": "1900d2d0a8ce05adbbbe32fa01c7e269c52be43eca318edd400eb775c0d74349",
+    "build/test/src/mounting.js": "b6fdaaa5def49b21aca5a72e7196318ebb1da54c41e68dced75e22f88dd53791",
+    "build/test/src/native-key.js": "d939b060c53b6e9f9e011799674e1b8f9ebd3259103f8d9d325ffce1967128ef",
+    "build/test/src/native-netlist.js": "58bba4f5b945d47807d711f399a9ce22bcbe44d438f47199c0af0679de665a6e",
+    "build/test/src/native-setup.js": "6f94c03fc666573a855b416a5b0ddd1636e1a02460024afae39db91fcae4836e",
+    "build/test/src/netlist-project.js": "500ba8aa2fff260492264692fb40577682d0aaa83d623372618e2dccdae8a712",
+    "build/test/src/package-diagram.js": "51c3d27d309e741631b80c60aa2f33ed78fea779cf2858d1be7f0cd4c6a02f79",
+    "build/test/src/pad-view.js": "c851eaf159d99114f67eb9f423e6bcbf640275c1e134d65d0fe9829aa82dc7a6",
+    "build/test/src/page-backup.js": "1df669bc3cc4f18af75bcc231a250b0e269ca43c71166dff869773277bf3b96f",
+    "build/test/src/panel.js": "08ad75abfbd35feca09bd772afd612062854760d969ea7ebb129ae5dcef32c40",
+    "build/test/src/parallel-port.js": "77be5fb5b66c89740632ac8175b5bfd03a8f07ff5fa7a310345fb399ead52550",
+    "build/test/src/passive-evidence.js": "97b3dd1523bb048f569185f1773536be1521241ff960be9c62e09e4f1037542c",
+    "build/test/src/path-impact.js": "2083c0df1e8df86cb1e4601fe6b13622aca77dc620fac1e96d526e6808bfeaa1",
+    "build/test/src/path-widget.js": "21bf1abbac8c89bb160409429e04e0e499531ab6c9a20edc98d883d7b1757d9f",
+    "build/test/src/peripherals.js": "3f315e2447f566d798e467b9152a3ce7a6866c33633c8c2ddcebd47e0b53bf3b",
+    "build/test/src/port-reading.js": "a7fc15d10bc201894b79ddbfa1b63495cc7aef2f0a61c5eaebef5e878769880d",
+    "build/test/src/power-paths.js": "050b2944f96f08e26464c351f88813a7551830357697c0661c9e00a32a58bf11",
+    "build/test/src/pricing.js": "b9edf86bea5967f118365522f292f15f40fdf3986fbe7b94786e788188dbea7b",
+    "build/test/src/project-art.js": "5e95ac319c4daa8f364ec5e615ed25225a50eb8f2aea54d2015314dc93ce5704",
+    "build/test/src/project-data.js": "29bc358a7b2129bb71700537b0532feffa3d1e381b77cade81fdc572d466b9eb",
+    "build/test/src/project-view.js": "2b6dd897561eb4635c9eba8a560e109d4eada192950f12ca42e9d8ea320e48a8",
+    "build/test/src/question-widget.js": "667c92766bdbf1ad216fa3961ac5005faacee8c730277ec5b41c9c4634d080d8",
+    "build/test/src/questions.js": "75037a6c48d7921425234a2a83298c2c24623958890afe84c75040da8b8cd2f8",
+    "build/test/src/quickstart-ui.js": "d4a89283c5efb854dcae20cb47e3c7fb8975c59431e0d4ad3e9a491668722a55",
+    "build/test/src/reader.js": "9a2b6aec70fb932c2673a26c23d6b830552dca03ccdb1b287c82d3bd3645b6e3",
+    "build/test/src/rehearsal-report.js": "a9ad109b5b230a42a15ba78b9f81180f2420f2ed5ec2a8a41fda715bbc7eef42",
+    "build/test/src/rehearsal.js": "57079dec586a50f8b1f1673b8e807edc3d51f4d7db66326de4431e6c3f7fdd60",
+    "build/test/src/removal.js": "015ac186d72c7881ef2faf018d3d7428857b0ae66b1e3487d9a642689e3f5e87",
+    "build/test/src/resistor-arrays.js": "8d0fb1abc3be0255a95c7e360a0b90b35928f7cb795e359aea905dac95c04851",
+    "build/test/src/review-space.js": "fd8e7e9f3c5153a1060f1302cc575847f6be959f8496b77deeee610e79b6077d",
+    "build/test/src/revision-report.js": "65be8a834c85cc7f01b217f1d9e06d728deacc55651b6ee90cd058f84420ab5d",
+    "build/test/src/revision-widget.js": "1cda39abacfe28bb94be17b60b5cb756d8dd2df8427736d4448aec2fe31399d8",
+    "build/test/src/revision.js": "6536be904705c20ffc1986e927ef6d742537b51cc576a0fc123c8bd90444e1eb",
+    "build/test/src/selection.js": "87ec0f01647cdb48db43bb81dd23fb4a431ee2044f4a19e958192a56cef7acd1",
+    "build/test/src/share.js": "9f829cc5a59233789d3d2b3764ca720b30d615ac496d376eb6f22d81021ecd3a",
+    "build/test/src/signal-paths.js": "1e8dc11266f1dc0d5e9fba62f31a50b1d482ef6eed4265827fe89a8cfdc9e53d",
+    "build/test/src/topology.js": "cea4797ac30ea8b23963ef18b601276e180cb2f1c0dda67f24d209f9e70c7867",
+    "build/test/src/translator-reference.js": "35de541443d749a578b6d40ad1e8db33729a440faf53c61d9ab02ba8d5c13973",
+    "build/test/src/trim-preview.js": "7e52944d3e3db446a2a34f97d763001891a291127bc390209529f0f05574cea4",
+    "build/test/src/trim-widget.js": "ba8e6faadba83161af805950976ae0e1e8ab0f11bbf13ed0961f88ad84ad3b4b",
+    "build/test/src/wiring-review.js": "f581765875fc3db3a64eafedf0c8d9a9690a93d4d26b43523375e783ee39cf5d",
+    "build/test/pcb/src/edge.js": "e6ac1564c6e5afb3dc8654f7688b05e6df2e93029be407137e5f62958f8e9728",
+    "build/test/pcb/src/live.js": "02c968e612bde3e5906b100ac97f40cf6a5745146d6e121f5194d88e0a944a3c",
+    "build/test/pcb/src/model.js": "43a721db216ac2fc234053d5226cd102b6c96cd1de09907a0964b4c3a0db3240",
+    "build/test/pcb/src/pair.js": "bf10e2e503fa832580f975e3c20e526aca5ed7bd43d9385048d8f57425bb4352",
+    "build/test/pcb/src/pcb-path.js": "2490f636570ca28634c8c8fc9038a79bad522c8e6dbdee678f4ad78c883df6d9",
+    "build/test/pcb/src/study.js": "fdc3e2493317b46eba4ab89e75b01106c5981f77f88db7194c6ce68c97df3add"
+  },
+  "truth": {
+    "stm32": {
+      "rows": [
+        {
+          "id": "gge1",
+          "ref": "USB1",
+          "pin": "1",
+          "net": "GND",
+          "page": "P1",
+          "pad": "e33e37",
+          "reason": ""
+        },
+        {
+          "id": "gge1",
+          "ref": "USB1",
+          "pin": "10",
+          "net": "$1N481",
+          "page": "P1",
+          "pad": "e33e46",
+          "reason": ""
+        },
+        {
+          "id": "gge1",
+          "ref": "USB1",
+          "pin": "11",
+          "net": "+5V",
+          "page": "P1",
+          "pad": "e33e47",
+          "reason": ""
+        },
+        {
+          "id": "gge1",
+          "ref": "USB1",
+          "pin": "12",
+          "net": "GND",
+          "page": "P1",
+          "pad": "e33e48",
+          "reason": ""
+        },
+        {
+          "id": "gge1",
+          "ref": "USB1",
+          "pin": "13",
+          "net": "GND",
+          "page": "P1",
+          "pad": null,
+          "reason": "missing or shared pad"
+        },
+        {
+          "id": "gge1",
+          "ref": "USB1",
+          "pin": "14",
+          "net": "GND",
+          "page": "P1",
+          "pad": null,
+          "reason": "missing or shared pad"
+        },
+        {
+          "id": "gge1",
+          "ref": "USB1",
+          "pin": "2",
+          "net": "+5V",
+          "page": "P1",
+          "pad": "e33e38",
+          "reason": ""
+        },
+        {
+          "id": "gge1",
+          "ref": "USB1",
+          "pin": "4",
+          "net": "$1N493",
+          "page": "P1",
+          "pad": "e33e40",
+          "reason": ""
+        },
+        {
+          "id": "gge1",
+          "ref": "USB1",
+          "pin": "5",
+          "net": "USB_D-_PA11",
+          "page": "P1",
+          "pad": "e33e41",
+          "reason": ""
+        },
+        {
+          "id": "gge1",
+          "ref": "USB1",
+          "pin": "6",
+          "net": "USB_D+_PA12",
+          "page": "P1",
+          "pad": "e33e42",
+          "reason": ""
+        },
+        {
+          "id": "gge1",
+          "ref": "USB1",
+          "pin": "7",
+          "net": "USB_D-_PA11",
+          "page": "P1",
+          "pad": "e33e43",
+          "reason": ""
+        },
+        {
+          "id": "gge1",
+          "ref": "USB1",
+          "pin": "8",
+          "net": "USB_D+_PA12",
+          "page": "P1",
+          "pad": "e33e44",
+          "reason": ""
+        },
+        {
+          "id": "gge10",
+          "ref": "C4",
+          "pin": "1",
+          "net": "3.3V",
+          "page": "P1",
+          "pad": "e3e17",
+          "reason": ""
+        },
+        {
+          "id": "gge10",
+          "ref": "C4",
+          "pin": "2",
+          "net": "GND",
+          "page": "P1",
+          "pad": "e3e16",
+          "reason": ""
+        },
+        {
+          "id": "gge11",
+          "ref": "R13",
+          "pin": "1",
+          "net": "$1N1790",
+          "page": "P1",
+          "pad": "e26e13",
+          "reason": ""
+        },
+        {
+          "id": "gge11",
+          "ref": "R13",
+          "pin": "2",
+          "net": "3V3",
+          "page": "P1",
+          "pad": "e26e12",
+          "reason": ""
+        },
+        {
+          "id": "gge12",
+          "ref": "R14",
+          "pin": "1",
+          "net": "$1N1788",
+          "page": "P1",
+          "pad": "e27e13",
+          "reason": ""
+        },
+        {
+          "id": "gge12",
+          "ref": "R14",
+          "pin": "2",
+          "net": "PC13",
+          "page": "P1",
+          "pad": "e27e12",
+          "reason": ""
+        },
+        {
+          "id": "gge13",
+          "ref": "LED1",
+          "pin": "1",
+          "net": "GND",
+          "page": "P1",
+          "pad": "e20e21",
+          "reason": ""
+        },
+        {
+          "id": "gge13",
+          "ref": "LED1",
+          "pin": "2",
+          "net": "$1N1788",
+          "page": "P1",
+          "pad": "e20e22",
+          "reason": ""
+        },
+        {
+          "id": "gge14",
+          "ref": "LED2",
+          "pin": "1",
+          "net": "GND",
+          "page": "P1",
+          "pad": "e21e21",
+          "reason": ""
+        },
+        {
+          "id": "gge14",
+          "ref": "LED2",
+          "pin": "2",
+          "net": "$1N1790",
+          "page": "P1",
+          "pad": "e21e22",
+          "reason": ""
+        },
+        {
+          "id": "gge15",
+          "ref": "SW1",
+          "pin": "1",
+          "net": "GND",
+          "page": "P1",
+          "pad": "e31e9",
+          "reason": ""
+        },
+        {
+          "id": "gge15",
+          "ref": "SW1",
+          "pin": "2",
+          "net": "NRST",
+          "page": "P1",
+          "pad": "e31e10",
+          "reason": ""
+        },
+        {
+          "id": "gge16",
+          "ref": "R15",
+          "pin": "1",
+          "net": "NRST",
+          "page": "P1",
+          "pad": "e28e13",
+          "reason": ""
+        },
+        {
+          "id": "gge16",
+          "ref": "R15",
+          "pin": "2",
+          "net": "3V3",
+          "page": "P1",
+          "pad": "e28e12",
+          "reason": ""
+        },
+        {
+          "id": "gge17",
+          "ref": "R16",
+          "pin": "1",
+          "net": "$1N2803",
+          "page": "P1",
+          "pad": "e29e13",
+          "reason": ""
+        },
+        {
+          "id": "gge17",
+          "ref": "R16",
+          "pin": "2",
+          "net": "BOOT0",
+          "page": "P1",
+          "pad": "e29e12",
+          "reason": ""
+        },
+        {
+          "id": "gge18",
+          "ref": "C5",
+          "pin": "1",
+          "net": "GND",
+          "page": "P1",
+          "pad": "e4e17",
+          "reason": ""
+        },
+        {
+          "id": "gge18",
+          "ref": "C5",
+          "pin": "2",
+          "net": "NRST",
+          "page": "P1",
+          "pad": "e4e16",
+          "reason": ""
+        },
+        {
+          "id": "gge19",
+          "ref": "R17",
+          "pin": "1",
+          "net": "BOOT1",
+          "page": "P1",
+          "pad": "e30e13",
+          "reason": ""
+        },
+        {
+          "id": "gge19",
+          "ref": "R17",
+          "pin": "2",
+          "net": "$1N3005",
+          "page": "P1",
+          "pad": "e30e12",
+          "reason": ""
+        },
+        {
+          "id": "gge2",
+          "ref": "R9",
+          "pin": "1",
+          "net": "$1N481",
+          "page": "P1",
+          "pad": "e22e13",
+          "reason": ""
+        },
+        {
+          "id": "gge2",
+          "ref": "R9",
+          "pin": "2",
+          "net": "GND",
+          "page": "P1",
+          "pad": "e22e12",
+          "reason": ""
+        },
+        {
+          "id": "gge20",
+          "ref": "H3",
+          "pin": "1",
+          "net": "3V3",
+          "page": "P1",
+          "pad": "e14e11",
+          "reason": ""
+        },
+        {
+          "id": "gge20",
+          "ref": "H3",
+          "pin": "2",
+          "net": "$1N2803",
+          "page": "P1",
+          "pad": "e14e12",
+          "reason": ""
+        },
+        {
+          "id": "gge20",
+          "ref": "H3",
+          "pin": "3",
+          "net": "GND",
+          "page": "P1",
+          "pad": "e14e13",
+          "reason": ""
+        },
+        {
+          "id": "gge21",
+          "ref": "H4",
+          "pin": "1",
+          "net": "3V3",
+          "page": "P1",
+          "pad": "e15e11",
+          "reason": ""
+        },
+        {
+          "id": "gge21",
+          "ref": "H4",
+          "pin": "2",
+          "net": "$1N3005",
+          "page": "P1",
+          "pad": "e15e12",
+          "reason": ""
+        },
+        {
+          "id": "gge21",
+          "ref": "H4",
+          "pin": "3",
+          "net": "GND",
+          "page": "P1",
+          "pad": "e15e13",
+          "reason": ""
+        },
+        {
+          "id": "gge22",
+          "ref": "C6",
+          "pin": "1",
+          "net": "GND",
+          "page": "P1",
+          "pad": "e5e17",
+          "reason": ""
+        },
+        {
+          "id": "gge22",
+          "ref": "C6",
+          "pin": "2",
+          "net": "3V3",
+          "page": "P1",
+          "pad": "e5e16",
+          "reason": ""
+        },
+        {
+          "id": "gge23",
+          "ref": "C7",
+          "pin": "1",
+          "net": "GND",
+          "page": "P1",
+          "pad": "e6e17",
+          "reason": ""
+        },
+        {
+          "id": "gge23",
+          "ref": "C7",
+          "pin": "2",
+          "net": "3V3",
+          "page": "P1",
+          "pad": "e6e16",
+          "reason": ""
+        },
+        {
+          "id": "gge24",
+          "ref": "C8",
+          "pin": "1",
+          "net": "GND",
+          "page": "P1",
+          "pad": "e7e17",
+          "reason": ""
+        },
+        {
+          "id": "gge24",
+          "ref": "C8",
+          "pin": "2",
+          "net": "3V3",
+          "page": "P1",
+          "pad": "e7e16",
+          "reason": ""
+        },
+        {
+          "id": "gge25",
+          "ref": "C9",
+          "pin": "1",
+          "net": "GND",
+          "page": "P1",
+          "pad": "e8e17",
+          "reason": ""
+        },
+        {
+          "id": "gge25",
+          "ref": "C9",
+          "pin": "2",
+          "net": "3V3",
+          "page": "P1",
+          "pad": "e8e16",
+          "reason": ""
+        },
+        {
+          "id": "gge26",
+          "ref": "C10",
+          "pin": "1",
+          "net": "GND",
+          "page": "P1",
+          "pad": "e9e17",
+          "reason": ""
+        },
+        {
+          "id": "gge26",
+          "ref": "C10",
+          "pin": "2",
+          "net": "3V3",
+          "page": "P1",
+          "pad": "e9e16",
+          "reason": ""
+        },
+        {
+          "id": "gge27",
+          "ref": "H5",
+          "pin": "1",
+          "net": "GND",
+          "page": "P1",
+          "pad": "e16e23",
+          "reason": ""
+        },
+        {
+          "id": "gge27",
+          "ref": "H5",
+          "pin": "2",
+          "net": "PA14/SWCLK",
+          "page": "P1",
+          "pad": "e16e22",
+          "reason": ""
+        },
+        {
+          "id": "gge27",
+          "ref": "H5",
+          "pin": "3",
+          "net": "PA13/SWDIO",
+          "page": "P1",
+          "pad": "e16e21",
+          "reason": ""
+        },
+        {
+          "id": "gge27",
+          "ref": "H5",
+          "pin": "4",
+          "net": "3V3",
+          "page": "P1",
+          "pad": "e16e20",
+          "reason": ""
+        },
+        {
+          "id": "gge28",
+          "ref": "U1",
+          "pin": "1",
+          "net": "VBAT",
+          "page": "P1",
+          "pad": "e32e106",
+          "reason": ""
+        },
+        {
+          "id": "gge28",
+          "ref": "U1",
+          "pin": "10",
+          "net": "PA0",
+          "page": "P1",
+          "pad": "e32e115",
+          "reason": ""
+        },
+        {
+          "id": "gge28",
+          "ref": "U1",
+          "pin": "11",
+          "net": "PA1",
+          "page": "P1",
+          "pad": "e32e116",
+          "reason": ""
+        },
+        {
+          "id": "gge28",
+          "ref": "U1",
+          "pin": "12",
+          "net": "PA2",
+          "page": "P1",
+          "pad": "e32e117",
+          "reason": ""
+        },
+        {
+          "id": "gge28",
+          "ref": "U1",
+          "pin": "13",
+          "net": "PA3",
+          "page": "P1",
+          "pad": "e32e118",
+          "reason": ""
+        },
+        {
+          "id": "gge28",
+          "ref": "U1",
+          "pin": "14",
+          "net": "PA4",
+          "page": "P1",
+          "pad": "e32e119",
+          "reason": ""
+        },
+        {
+          "id": "gge28",
+          "ref": "U1",
+          "pin": "15",
+          "net": "PA5",
+          "page": "P1",
+          "pad": "e32e120",
+          "reason": ""
+        },
+        {
+          "id": "gge28",
+          "ref": "U1",
+          "pin": "16",
+          "net": "PA6",
+          "page": "P1",
+          "pad": "e32e121",
+          "reason": ""
+        },
+        {
+          "id": "gge28",
+          "ref": "U1",
+          "pin": "17",
+          "net": "PA7",
+          "page": "P1",
+          "pad": "e32e122",
+          "reason": ""
+        },
+        {
+          "id": "gge28",
+          "ref": "U1",
+          "pin": "18",
+          "net": "PB0",
+          "page": "P1",
+          "pad": "e32e123",
+          "reason": ""
+        },
+        {
+          "id": "gge28",
+          "ref": "U1",
+          "pin": "19",
+          "net": "PB1",
+          "page": "P1",
+          "pad": "e32e124",
+          "reason": ""
+        },
+        {
+          "id": "gge28",
+          "ref": "U1",
+          "pin": "2",
+          "net": "PC13",
+          "page": "P1",
+          "pad": "e32e107",
+          "reason": ""
+        },
+        {
+          "id": "gge28",
+          "ref": "U1",
+          "pin": "20",
+          "net": "BOOT1",
+          "page": "P1",
+          "pad": "e32e125",
+          "reason": ""
+        },
+        {
+          "id": "gge28",
+          "ref": "U1",
+          "pin": "21",
+          "net": "PB10",
+          "page": "P1",
+          "pad": "e32e126",
+          "reason": ""
+        },
+        {
+          "id": "gge28",
+          "ref": "U1",
+          "pin": "22",
+          "net": "PB11",
+          "page": "P1",
+          "pad": "e32e127",
+          "reason": ""
+        },
+        {
+          "id": "gge28",
+          "ref": "U1",
+          "pin": "23",
+          "net": "GND",
+          "page": "P1",
+          "pad": "e32e128",
+          "reason": ""
+        },
+        {
+          "id": "gge28",
+          "ref": "U1",
+          "pin": "24",
+          "net": "3V3",
+          "page": "P1",
+          "pad": "e32e129",
+          "reason": ""
+        },
+        {
+          "id": "gge28",
+          "ref": "U1",
+          "pin": "25",
+          "net": "PB12",
+          "page": "P1",
+          "pad": "e32e130",
+          "reason": ""
+        },
+        {
+          "id": "gge28",
+          "ref": "U1",
+          "pin": "26",
+          "net": "PB13",
+          "page": "P1",
+          "pad": "e32e131",
+          "reason": ""
+        },
+        {
+          "id": "gge28",
+          "ref": "U1",
+          "pin": "27",
+          "net": "PB14",
+          "page": "P1",
+          "pad": "e32e132",
+          "reason": ""
+        },
+        {
+          "id": "gge28",
+          "ref": "U1",
+          "pin": "28",
+          "net": "PB15",
+          "page": "P1",
+          "pad": "e32e133",
+          "reason": ""
+        },
+        {
+          "id": "gge28",
+          "ref": "U1",
+          "pin": "29",
+          "net": "PA8",
+          "page": "P1",
+          "pad": "e32e134",
+          "reason": ""
+        },
+        {
+          "id": "gge28",
+          "ref": "U1",
+          "pin": "3",
+          "net": "OSC32_IN",
+          "page": "P1",
+          "pad": "e32e108",
+          "reason": ""
+        },
+        {
+          "id": "gge28",
+          "ref": "U1",
+          "pin": "30",
+          "net": "PA9/USART1_TX",
+          "page": "P1",
+          "pad": "e32e135",
+          "reason": ""
+        },
+        {
+          "id": "gge28",
+          "ref": "U1",
+          "pin": "31",
+          "net": "PA10/USART1_RX",
+          "page": "P1",
+          "pad": "e32e136",
+          "reason": ""
+        },
+        {
+          "id": "gge28",
+          "ref": "U1",
+          "pin": "32",
+          "net": "USB_D-_PA11",
+          "page": "P1",
+          "pad": "e32e137",
+          "reason": ""
+        },
+        {
+          "id": "gge28",
+          "ref": "U1",
+          "pin": "33",
+          "net": "USB_D+_PA12",
+          "page": "P1",
+          "pad": "e32e138",
+          "reason": ""
+        },
+        {
+          "id": "gge28",
+          "ref": "U1",
+          "pin": "34",
+          "net": "PA13/SWDIO",
+          "page": "P1",
+          "pad": "e32e139",
+          "reason": ""
+        },
+        {
+          "id": "gge28",
+          "ref": "U1",
+          "pin": "35",
+          "net": "GND",
+          "page": "P1",
+          "pad": "e32e140",
+          "reason": ""
+        },
+        {
+          "id": "gge28",
+          "ref": "U1",
+          "pin": "36",
+          "net": "3V3",
+          "page": "P1",
+          "pad": "e32e141",
+          "reason": ""
+        },
+        {
+          "id": "gge28",
+          "ref": "U1",
+          "pin": "37",
+          "net": "PA14/SWCLK",
+          "page": "P1",
+          "pad": "e32e142",
+          "reason": ""
+        },
+        {
+          "id": "gge28",
+          "ref": "U1",
+          "pin": "38",
+          "net": "PA15",
+          "page": "P1",
+          "pad": "e32e143",
+          "reason": ""
+        },
+        {
+          "id": "gge28",
+          "ref": "U1",
+          "pin": "39",
+          "net": "PB3",
+          "page": "P1",
+          "pad": "e32e144",
+          "reason": ""
+        },
+        {
+          "id": "gge28",
+          "ref": "U1",
+          "pin": "4",
+          "net": "OSC32_OUT",
+          "page": "P1",
+          "pad": "e32e109",
+          "reason": ""
+        },
+        {
+          "id": "gge28",
+          "ref": "U1",
+          "pin": "40",
+          "net": "PB4",
+          "page": "P1",
+          "pad": "e32e145",
+          "reason": ""
+        },
+        {
+          "id": "gge28",
+          "ref": "U1",
+          "pin": "41",
+          "net": "PB5",
+          "page": "P1",
+          "pad": "e32e146",
+          "reason": ""
+        },
+        {
+          "id": "gge28",
+          "ref": "U1",
+          "pin": "42",
+          "net": "PB6",
+          "page": "P1",
+          "pad": "e32e147",
+          "reason": ""
+        },
+        {
+          "id": "gge28",
+          "ref": "U1",
+          "pin": "43",
+          "net": "PB7",
+          "page": "P1",
+          "pad": "e32e148",
+          "reason": ""
+        },
+        {
+          "id": "gge28",
+          "ref": "U1",
+          "pin": "44",
+          "net": "BOOT0",
+          "page": "P1",
+          "pad": "e32e149",
+          "reason": ""
+        },
+        {
+          "id": "gge28",
+          "ref": "U1",
+          "pin": "45",
+          "net": "PB8",
+          "page": "P1",
+          "pad": "e32e150",
+          "reason": ""
+        },
+        {
+          "id": "gge28",
+          "ref": "U1",
+          "pin": "46",
+          "net": "PB9",
+          "page": "P1",
+          "pad": "e32e151",
+          "reason": ""
+        },
+        {
+          "id": "gge28",
+          "ref": "U1",
+          "pin": "47",
+          "net": "GND",
+          "page": "P1",
+          "pad": "e32e152",
+          "reason": ""
+        },
+        {
+          "id": "gge28",
+          "ref": "U1",
+          "pin": "48",
+          "net": "3V3",
+          "page": "P1",
+          "pad": "e32e153",
+          "reason": ""
+        },
+        {
+          "id": "gge28",
+          "ref": "U1",
+          "pin": "5",
+          "net": "OSC_IN",
+          "page": "P1",
+          "pad": "e32e110",
+          "reason": ""
+        },
+        {
+          "id": "gge28",
+          "ref": "U1",
+          "pin": "6",
+          "net": "OSC_OUT",
+          "page": "P1",
+          "pad": "e32e111",
+          "reason": ""
+        },
+        {
+          "id": "gge28",
+          "ref": "U1",
+          "pin": "7",
+          "net": "NRST",
+          "page": "P1",
+          "pad": "e32e112",
+          "reason": ""
+        },
+        {
+          "id": "gge28",
+          "ref": "U1",
+          "pin": "8",
+          "net": "GND",
+          "page": "P1",
+          "pad": "e32e113",
+          "reason": ""
+        },
+        {
+          "id": "gge28",
+          "ref": "U1",
+          "pin": "9",
+          "net": "3V3",
+          "page": "P1",
+          "pad": "e32e114",
+          "reason": ""
+        },
+        {
+          "id": "gge29",
+          "ref": "J1",
+          "pin": "1",
+          "net": "GND",
+          "page": "P1",
+          "pad": "e17e47",
+          "reason": ""
+        },
+        {
+          "id": "gge29",
+          "ref": "J1",
+          "pin": "10",
+          "net": "PA6",
+          "page": "P1",
+          "pad": "e17e38",
+          "reason": ""
+        },
+        {
+          "id": "gge29",
+          "ref": "J1",
+          "pin": "11",
+          "net": "PA5",
+          "page": "P1",
+          "pad": "e17e37",
+          "reason": ""
+        },
+        {
+          "id": "gge29",
+          "ref": "J1",
+          "pin": "12",
+          "net": "PA4",
+          "page": "P1",
+          "pad": "e17e36",
+          "reason": ""
+        },
+        {
+          "id": "gge29",
+          "ref": "J1",
+          "pin": "13",
+          "net": "PA3",
+          "page": "P1",
+          "pad": "e17e35",
+          "reason": ""
+        },
+        {
+          "id": "gge29",
+          "ref": "J1",
+          "pin": "14",
+          "net": "PA2",
+          "page": "P1",
+          "pad": "e17e34",
+          "reason": ""
+        },
+        {
+          "id": "gge29",
+          "ref": "J1",
+          "pin": "15",
+          "net": "PA1",
+          "page": "P1",
+          "pad": "e17e33",
+          "reason": ""
+        },
+        {
+          "id": "gge29",
+          "ref": "J1",
+          "pin": "16",
+          "net": "PA0",
+          "page": "P1",
+          "pad": "e17e32",
+          "reason": ""
+        },
+        {
+          "id": "gge29",
+          "ref": "J1",
+          "pin": "17",
+          "net": "OSC32_OUT",
+          "page": "P1",
+          "pad": "e17e31",
+          "reason": ""
+        },
+        {
+          "id": "gge29",
+          "ref": "J1",
+          "pin": "18",
+          "net": "OSC32_IN",
+          "page": "P1",
+          "pad": "e17e30",
+          "reason": ""
+        },
+        {
+          "id": "gge29",
+          "ref": "J1",
+          "pin": "19",
+          "net": "PC13",
+          "page": "P1",
+          "pad": "e17e29",
+          "reason": ""
+        },
+        {
+          "id": "gge29",
+          "ref": "J1",
+          "pin": "2",
+          "net": "GND",
+          "page": "P1",
+          "pad": "e17e46",
+          "reason": ""
+        },
+        {
+          "id": "gge29",
+          "ref": "J1",
+          "pin": "20",
+          "net": "VBAT",
+          "page": "P1",
+          "pad": "e17e28",
+          "reason": ""
+        },
+        {
+          "id": "gge29",
+          "ref": "J1",
+          "pin": "3",
+          "net": "3V3",
+          "page": "P1",
+          "pad": "e17e45",
+          "reason": ""
+        },
+        {
+          "id": "gge29",
+          "ref": "J1",
+          "pin": "4",
+          "net": "NRST",
+          "page": "P1",
+          "pad": "e17e44",
+          "reason": ""
+        },
+        {
+          "id": "gge29",
+          "ref": "J1",
+          "pin": "5",
+          "net": "PB11",
+          "page": "P1",
+          "pad": "e17e43",
+          "reason": ""
+        },
+        {
+          "id": "gge29",
+          "ref": "J1",
+          "pin": "6",
+          "net": "PB10",
+          "page": "P1",
+          "pad": "e17e42",
+          "reason": ""
+        },
+        {
+          "id": "gge29",
+          "ref": "J1",
+          "pin": "7",
+          "net": "PB1",
+          "page": "P1",
+          "pad": "e17e41",
+          "reason": ""
+        },
+        {
+          "id": "gge29",
+          "ref": "J1",
+          "pin": "8",
+          "net": "PB0",
+          "page": "P1",
+          "pad": "e17e40",
+          "reason": ""
+        },
+        {
+          "id": "gge29",
+          "ref": "J1",
+          "pin": "9",
+          "net": "PA7",
+          "page": "P1",
+          "pad": "e17e39",
+          "reason": ""
+        },
+        {
+          "id": "gge3",
+          "ref": "R10",
+          "pin": "1",
+          "net": "$1N493",
+          "page": "P1",
+          "pad": "e23e13",
+          "reason": ""
+        },
+        {
+          "id": "gge3",
+          "ref": "R10",
+          "pin": "2",
+          "net": "GND",
+          "page": "P1",
+          "pad": "e23e12",
+          "reason": ""
+        },
+        {
+          "id": "gge30",
+          "ref": "J2",
+          "pin": "1",
+          "net": "3V3",
+          "page": "P1",
+          "pad": "e18e47",
+          "reason": ""
+        },
+        {
+          "id": "gge30",
+          "ref": "J2",
+          "pin": "10",
+          "net": "PB3",
+          "page": "P1",
+          "pad": "e18e38",
+          "reason": ""
+        },
+        {
+          "id": "gge30",
+          "ref": "J2",
+          "pin": "11",
+          "net": "PA15",
+          "page": "P1",
+          "pad": "e18e37",
+          "reason": ""
+        },
+        {
+          "id": "gge30",
+          "ref": "J2",
+          "pin": "12",
+          "net": "USB_D+_PA12",
+          "page": "P1",
+          "pad": "e18e36",
+          "reason": ""
+        },
+        {
+          "id": "gge30",
+          "ref": "J2",
+          "pin": "13",
+          "net": "USB_D-_PA11",
+          "page": "P1",
+          "pad": "e18e35",
+          "reason": ""
+        },
+        {
+          "id": "gge30",
+          "ref": "J2",
+          "pin": "14",
+          "net": "PA10/USART1_RX",
+          "page": "P1",
+          "pad": "e18e34",
+          "reason": ""
+        },
+        {
+          "id": "gge30",
+          "ref": "J2",
+          "pin": "15",
+          "net": "PA9/USART1_TX",
+          "page": "P1",
+          "pad": "e18e33",
+          "reason": ""
+        },
+        {
+          "id": "gge30",
+          "ref": "J2",
+          "pin": "16",
+          "net": "PA8",
+          "page": "P1",
+          "pad": "e18e32",
+          "reason": ""
+        },
+        {
+          "id": "gge30",
+          "ref": "J2",
+          "pin": "17",
+          "net": "PB15",
+          "page": "P1",
+          "pad": "e18e31",
+          "reason": ""
+        },
+        {
+          "id": "gge30",
+          "ref": "J2",
+          "pin": "18",
+          "net": "PB14",
+          "page": "P1",
+          "pad": "e18e30",
+          "reason": ""
+        },
+        {
+          "id": "gge30",
+          "ref": "J2",
+          "pin": "19",
+          "net": "PB13",
+          "page": "P1",
+          "pad": "e18e29",
+          "reason": ""
+        },
+        {
+          "id": "gge30",
+          "ref": "J2",
+          "pin": "2",
+          "net": "GND",
+          "page": "P1",
+          "pad": "e18e46",
+          "reason": ""
+        },
+        {
+          "id": "gge30",
+          "ref": "J2",
+          "pin": "20",
+          "net": "PB12",
+          "page": "P1",
+          "pad": "e18e28",
+          "reason": ""
+        },
+        {
+          "id": "gge30",
+          "ref": "J2",
+          "pin": "3",
+          "net": "+5V",
+          "page": "P1",
+          "pad": "e18e45",
+          "reason": ""
+        },
+        {
+          "id": "gge30",
+          "ref": "J2",
+          "pin": "4",
+          "net": "PB9",
+          "page": "P1",
+          "pad": "e18e44",
+          "reason": ""
+        },
+        {
+          "id": "gge30",
+          "ref": "J2",
+          "pin": "5",
+          "net": "PB8",
+          "page": "P1",
+          "pad": "e18e43",
+          "reason": ""
+        },
+        {
+          "id": "gge30",
+          "ref": "J2",
+          "pin": "6",
+          "net": "PB7",
+          "page": "P1",
+          "pad": "e18e42",
+          "reason": ""
+        },
+        {
+          "id": "gge30",
+          "ref": "J2",
+          "pin": "7",
+          "net": "PB6",
+          "page": "P1",
+          "pad": "e18e41",
+          "reason": ""
+        },
+        {
+          "id": "gge30",
+          "ref": "J2",
+          "pin": "8",
+          "net": "PB5",
+          "page": "P1",
+          "pad": "e18e40",
+          "reason": ""
+        },
+        {
+          "id": "gge30",
+          "ref": "J2",
+          "pin": "9",
+          "net": "PB4",
+          "page": "P1",
+          "pad": "e18e39",
+          "reason": ""
+        },
+        {
+          "id": "gge31",
+          "ref": "C11",
+          "pin": "1",
+          "net": "OSC_IN",
+          "page": "P1",
+          "pad": "e10e17",
+          "reason": ""
+        },
+        {
+          "id": "gge31",
+          "ref": "C11",
+          "pin": "2",
+          "net": "GND",
+          "page": "P1",
+          "pad": "e10e16",
+          "reason": ""
+        },
+        {
+          "id": "gge32",
+          "ref": "C12",
+          "pin": "1",
+          "net": "GND",
+          "page": "P1",
+          "pad": "e11e17",
+          "reason": ""
+        },
+        {
+          "id": "gge32",
+          "ref": "C12",
+          "pin": "2",
+          "net": "OSC_OUT",
+          "page": "P1",
+          "pad": "e11e16",
+          "reason": ""
+        },
+        {
+          "id": "gge33",
+          "ref": "C13",
+          "pin": "1",
+          "net": "GND",
+          "page": "P1",
+          "pad": "e12e17",
+          "reason": ""
+        },
+        {
+          "id": "gge33",
+          "ref": "C13",
+          "pin": "2",
+          "net": "OSC32_IN",
+          "page": "P1",
+          "pad": "e12e16",
+          "reason": ""
+        },
+        {
+          "id": "gge34",
+          "ref": "C14",
+          "pin": "1",
+          "net": "GND",
+          "page": "P1",
+          "pad": "e13e17",
+          "reason": ""
+        },
+        {
+          "id": "gge34",
+          "ref": "C14",
+          "pin": "2",
+          "net": "OSC32_OUT",
+          "page": "P1",
+          "pad": "e13e16",
+          "reason": ""
+        },
+        {
+          "id": "gge35",
+          "ref": "X1",
+          "pin": "1",
+          "net": "OSC_IN",
+          "page": "P1",
+          "pad": "e34e9",
+          "reason": ""
+        },
+        {
+          "id": "gge35",
+          "ref": "X1",
+          "pin": "2",
+          "net": "GND",
+          "page": "P1",
+          "pad": "e34e10",
+          "reason": ""
+        },
+        {
+          "id": "gge35",
+          "ref": "X1",
+          "pin": "3",
+          "net": "OSC_OUT",
+          "page": "P1",
+          "pad": "e34e11",
+          "reason": ""
+        },
+        {
+          "id": "gge35",
+          "ref": "X1",
+          "pin": "4",
+          "net": "GND",
+          "page": "P1",
+          "pad": "e34e12",
+          "reason": ""
+        },
+        {
+          "id": "gge36",
+          "ref": "X2",
+          "pin": "1",
+          "net": "OSC32_IN",
+          "page": "P1",
+          "pad": "e35e5",
+          "reason": ""
+        },
+        {
+          "id": "gge36",
+          "ref": "X2",
+          "pin": "2",
+          "net": "OSC32_OUT",
+          "page": "P1",
+          "pad": "e35e6",
+          "reason": ""
+        },
+        {
+          "id": "gge4",
+          "ref": "R11",
+          "pin": "1",
+          "net": "USB_D+_PA12",
+          "page": "P1",
+          "pad": "e24e13",
+          "reason": ""
+        },
+        {
+          "id": "gge4",
+          "ref": "R11",
+          "pin": "2",
+          "net": "3.3V",
+          "page": "P1",
+          "pad": "e24e12",
+          "reason": ""
+        },
+        {
+          "id": "gge5",
+          "ref": "LDO1",
+          "pin": "1",
+          "net": "+5V",
+          "page": "P1",
+          "pad": "e19e4",
+          "reason": ""
+        },
+        {
+          "id": "gge5",
+          "ref": "LDO1",
+          "pin": "2",
+          "net": "GND",
+          "page": "P1",
+          "pad": "e19e5",
+          "reason": ""
+        },
+        {
+          "id": "gge5",
+          "ref": "LDO1",
+          "pin": "3",
+          "net": "$1N1175",
+          "page": "P1",
+          "pad": "e19e6",
+          "reason": ""
+        },
+        {
+          "id": "gge5",
+          "ref": "LDO1",
+          "pin": "5",
+          "net": "3.3V",
+          "page": "P1",
+          "pad": "e19e8",
+          "reason": ""
+        },
+        {
+          "id": "gge6",
+          "ref": "R12",
+          "pin": "1",
+          "net": "+5V",
+          "page": "P1",
+          "pad": "e25e8",
+          "reason": ""
+        },
+        {
+          "id": "gge6",
+          "ref": "R12",
+          "pin": "2",
+          "net": "$1N1175",
+          "page": "P1",
+          "pad": "e25e7",
+          "reason": ""
+        },
+        {
+          "id": "gge7",
+          "ref": "C1",
+          "pin": "1",
+          "net": "GND",
+          "page": "P1",
+          "pad": "e0e17",
+          "reason": ""
+        },
+        {
+          "id": "gge7",
+          "ref": "C1",
+          "pin": "2",
+          "net": "+5V",
+          "page": "P1",
+          "pad": "e0e16",
+          "reason": ""
+        },
+        {
+          "id": "gge8",
+          "ref": "C2",
+          "pin": "1",
+          "net": "GND",
+          "page": "P1",
+          "pad": "e1e17",
+          "reason": ""
+        },
+        {
+          "id": "gge8",
+          "ref": "C2",
+          "pin": "2",
+          "net": "3.3V",
+          "page": "P1",
+          "pad": "e1e16",
+          "reason": ""
+        },
+        {
+          "id": "gge9",
+          "ref": "C3",
+          "pin": "1",
+          "net": "+5V",
+          "page": "P1",
+          "pad": "e2e17",
+          "reason": ""
+        },
+        {
+          "id": "gge9",
+          "ref": "C3",
+          "pin": "2",
+          "net": "GND",
+          "page": "P1",
+          "pad": "e2e16",
+          "reason": ""
+        }
+      ],
+      "change": {
+        "target": {
+          "id": "gge11",
+          "ref": "R13",
+          "pin": "2",
+          "net": "3V3",
+          "page": "P1",
+          "pad": "e26e12",
+          "reason": ""
+        },
+        "to": "PC13",
+        "unchanged": [
+          "1"
+        ],
+        "lostNetPeers": [
+          "C10.2",
+          "C6.2",
+          "C7.2",
+          "C8.2",
+          "C9.2",
+          "H3.1",
+          "H4.1",
+          "H5.4",
+          "J1.3",
+          "J2.1",
+          "R15.2",
+          "U1.24",
+          "U1.36",
+          "U1.48",
+          "U1.9"
+        ],
+        "newNetPeers": [
+          "J1.19",
+          "R14.2",
+          "U1.2"
+        ],
+        "removePins": [
+          "1",
+          "2"
+        ]
+      }
+    },
+    "uno": {
+      "rows": [
+        {
+          "id": "AD",
+          "ref": "AD",
+          "pin": "1",
+          "net": "AD0",
+          "page": "Sheet 1",
+          "pad": "pad:AD:1",
+          "reason": ""
+        },
+        {
+          "id": "AD",
+          "ref": "AD",
+          "pin": "2",
+          "net": "AD1",
+          "page": "Sheet 1",
+          "pad": "pad:AD:2",
+          "reason": ""
+        },
+        {
+          "id": "AD",
+          "ref": "AD",
+          "pin": "3",
+          "net": "AD2",
+          "page": "Sheet 1",
+          "pad": "pad:AD:3",
+          "reason": ""
+        },
+        {
+          "id": "AD",
+          "ref": "AD",
+          "pin": "4",
+          "net": "AD3",
+          "page": "Sheet 1",
+          "pad": "pad:AD:4",
+          "reason": ""
+        },
+        {
+          "id": "AD",
+          "ref": "AD",
+          "pin": "5",
+          "net": "AD4/SDA",
+          "page": "Sheet 1",
+          "pad": "pad:AD:5",
+          "reason": ""
+        },
+        {
+          "id": "AD",
+          "ref": "AD",
+          "pin": "6",
+          "net": "AD5/SCL",
+          "page": "Sheet 1",
+          "pad": "pad:AD:6",
+          "reason": ""
+        },
+        {
+          "id": "C1",
+          "ref": "C1",
+          "pin": "1",
+          "net": "GND",
+          "page": "Sheet 1",
+          "pad": "pad:C1:1",
+          "reason": ""
+        },
+        {
+          "id": "C1",
+          "ref": "C1",
+          "pin": "2",
+          "net": "+5V",
+          "page": "Sheet 1",
+          "pad": "pad:C1:2",
+          "reason": ""
+        },
+        {
+          "id": "C10",
+          "ref": "C10",
+          "pin": "1",
+          "net": "GND",
+          "page": "Sheet 1",
+          "pad": "pad:C10:1",
+          "reason": ""
+        },
+        {
+          "id": "C10",
+          "ref": "C10",
+          "pin": "2",
+          "net": "AVCC",
+          "page": "Sheet 1",
+          "pad": "pad:C10:2",
+          "reason": ""
+        },
+        {
+          "id": "C11",
+          "ref": "C11",
+          "pin": "1",
+          "net": "XT2",
+          "page": "Sheet 1",
+          "pad": "pad:C11:1",
+          "reason": ""
+        },
+        {
+          "id": "C11",
+          "ref": "C11",
+          "pin": "2",
+          "net": "GND",
+          "page": "Sheet 1",
+          "pad": "pad:C11:2",
+          "reason": ""
+        },
+        {
+          "id": "C2",
+          "ref": "C2",
+          "pin": "1",
+          "net": "GND",
+          "page": "Sheet 1",
+          "pad": "pad:C2:1",
+          "reason": ""
+        },
+        {
+          "id": "C2",
+          "ref": "C2",
+          "pin": "2",
+          "net": "+5V",
+          "page": "Sheet 1",
+          "pad": "pad:C2:2",
+          "reason": ""
+        },
+        {
+          "id": "C3",
+          "ref": "C3",
+          "pin": "1",
+          "net": "GND",
+          "page": "Sheet 1",
+          "pad": "pad:C3:1",
+          "reason": ""
+        },
+        {
+          "id": "C3",
+          "ref": "C3",
+          "pin": "2",
+          "net": "+3V3",
+          "page": "Sheet 1",
+          "pad": "pad:C3:2",
+          "reason": ""
+        },
+        {
+          "id": "C4",
+          "ref": "C4",
+          "pin": "1",
+          "net": "GND",
+          "page": "Sheet 1",
+          "pad": "pad:C4:1",
+          "reason": ""
+        },
+        {
+          "id": "C4",
+          "ref": "C4",
+          "pin": "2",
+          "net": "AREF",
+          "page": "Sheet 1",
+          "pad": "pad:C4:2",
+          "reason": ""
+        },
+        {
+          "id": "C5",
+          "ref": "C5",
+          "pin": "1",
+          "net": "DTR",
+          "page": "Sheet 1",
+          "pad": "pad:C5:1",
+          "reason": ""
+        },
+        {
+          "id": "C5",
+          "ref": "C5",
+          "pin": "2",
+          "net": "RESET",
+          "page": "Sheet 1",
+          "pad": "pad:C5:2",
+          "reason": ""
+        },
+        {
+          "id": "C6",
+          "ref": "C6",
+          "pin": "1",
+          "net": "GND",
+          "page": "Sheet 1",
+          "pad": "pad:C6:1",
+          "reason": ""
+        },
+        {
+          "id": "C6",
+          "ref": "C6",
+          "pin": "2",
+          "net": "+5V",
+          "page": "Sheet 1",
+          "pad": "pad:C6:2",
+          "reason": ""
+        },
+        {
+          "id": "C7",
+          "ref": "C7",
+          "pin": "1",
+          "net": "+5V",
+          "page": "Sheet 1",
+          "pad": "pad:C7:1",
+          "reason": ""
+        },
+        {
+          "id": "C7",
+          "ref": "C7",
+          "pin": "2",
+          "net": "GND",
+          "page": "Sheet 1",
+          "pad": "pad:C7:2",
+          "reason": ""
+        },
+        {
+          "id": "C8",
+          "ref": "C8",
+          "pin": "1",
+          "net": "TP_VUCAP",
+          "page": "Sheet 1",
+          "pad": "pad:C8:1",
+          "reason": ""
+        },
+        {
+          "id": "C8",
+          "ref": "C8",
+          "pin": "2",
+          "net": "UGND",
+          "page": "Sheet 1",
+          "pad": "pad:C8:2",
+          "reason": ""
+        },
+        {
+          "id": "C9",
+          "ref": "C9",
+          "pin": "1",
+          "net": "XT1",
+          "page": "Sheet 1",
+          "pad": "pad:C9:1",
+          "reason": ""
+        },
+        {
+          "id": "C9",
+          "ref": "C9",
+          "pin": "2",
+          "net": "GND",
+          "page": "Sheet 1",
+          "pad": "pad:C9:2",
+          "reason": ""
+        },
+        {
+          "id": "D1",
+          "ref": "D1",
+          "pin": "A",
+          "net": "PWRIN",
+          "page": "Sheet 1",
+          "pad": "pad:D1:A",
+          "reason": ""
+        },
+        {
+          "id": "D1",
+          "ref": "D1",
+          "pin": "C",
+          "net": "VIN",
+          "page": "Sheet 1",
+          "pad": "pad:D1:C",
+          "reason": ""
+        },
+        {
+          "id": "D2",
+          "ref": "D2",
+          "pin": "A",
+          "net": "RESET",
+          "page": "Sheet 1",
+          "pad": "pad:D2:A",
+          "reason": ""
+        },
+        {
+          "id": "D2",
+          "ref": "D2",
+          "pin": "C",
+          "net": "+5V",
+          "page": "Sheet 1",
+          "pad": "pad:D2:C",
+          "reason": ""
+        },
+        {
+          "id": "D3",
+          "ref": "D3",
+          "pin": "A",
+          "net": "RESET2",
+          "page": "Sheet 1",
+          "pad": "pad:D3:A",
+          "reason": ""
+        },
+        {
+          "id": "D3",
+          "ref": "D3",
+          "pin": "C",
+          "net": "+5V",
+          "page": "Sheet 1",
+          "pad": "pad:D3:C",
+          "reason": ""
+        },
+        {
+          "id": "F1",
+          "ref": "F1",
+          "pin": "1",
+          "net": "USBVCC",
+          "page": "Sheet 1",
+          "pad": "pad:F1:1",
+          "reason": ""
+        },
+        {
+          "id": "F1",
+          "ref": "F1",
+          "pin": "2",
+          "net": "XUSB",
+          "page": "Sheet 1",
+          "pad": "pad:F1:2",
+          "reason": ""
+        },
+        {
+          "id": "GND_TP",
+          "ref": "GND_TP",
+          "pin": "X",
+          "net": "GND",
+          "page": "Sheet 1",
+          "pad": "pad:GND_TP:X",
+          "reason": ""
+        },
+        {
+          "id": "GND_TP1",
+          "ref": "GND_TP1",
+          "pin": "X",
+          "net": "GND",
+          "page": "Sheet 1",
+          "pad": "pad:GND_TP1:X",
+          "reason": ""
+        },
+        {
+          "id": "GROUND",
+          "ref": "GROUND",
+          "pin": "1",
+          "net": "GND",
+          "page": "Sheet 1",
+          "pad": "pad:GROUND:1",
+          "reason": ""
+        },
+        {
+          "id": "GROUND",
+          "ref": "GROUND",
+          "pin": "2",
+          "net": "UGND",
+          "page": "Sheet 1",
+          "pad": "pad:GROUND:2",
+          "reason": ""
+        },
+        {
+          "id": "ICSP",
+          "ref": "ICSP",
+          "pin": "1",
+          "net": "MISO",
+          "page": "Sheet 1",
+          "pad": "pad:ICSP:1",
+          "reason": ""
+        },
+        {
+          "id": "ICSP",
+          "ref": "ICSP",
+          "pin": "2",
+          "net": "+5V",
+          "page": "Sheet 1",
+          "pad": "pad:ICSP:2",
+          "reason": ""
+        },
+        {
+          "id": "ICSP",
+          "ref": "ICSP",
+          "pin": "3",
+          "net": "SCK",
+          "page": "Sheet 1",
+          "pad": "pad:ICSP:3",
+          "reason": ""
+        },
+        {
+          "id": "ICSP",
+          "ref": "ICSP",
+          "pin": "4",
+          "net": "MOSI",
+          "page": "Sheet 1",
+          "pad": "pad:ICSP:4",
+          "reason": ""
+        },
+        {
+          "id": "ICSP",
+          "ref": "ICSP",
+          "pin": "5",
+          "net": "RESET",
+          "page": "Sheet 1",
+          "pad": "pad:ICSP:5",
+          "reason": ""
+        },
+        {
+          "id": "ICSP",
+          "ref": "ICSP",
+          "pin": "6",
+          "net": "GND",
+          "page": "Sheet 1",
+          "pad": "pad:ICSP:6",
+          "reason": ""
+        },
+        {
+          "id": "ICSP1",
+          "ref": "ICSP1",
+          "pin": "1",
+          "net": "MISO2",
+          "page": "Sheet 1",
+          "pad": "pad:ICSP1:1",
+          "reason": ""
+        },
+        {
+          "id": "ICSP1",
+          "ref": "ICSP1",
+          "pin": "2",
+          "net": "+5V",
+          "page": "Sheet 1",
+          "pad": "pad:ICSP1:2",
+          "reason": ""
+        },
+        {
+          "id": "ICSP1",
+          "ref": "ICSP1",
+          "pin": "3",
+          "net": "SCK2",
+          "page": "Sheet 1",
+          "pad": "pad:ICSP1:3",
+          "reason": ""
+        },
+        {
+          "id": "ICSP1",
+          "ref": "ICSP1",
+          "pin": "4",
+          "net": "MOSI2",
+          "page": "Sheet 1",
+          "pad": "pad:ICSP1:4",
+          "reason": ""
+        },
+        {
+          "id": "ICSP1",
+          "ref": "ICSP1",
+          "pin": "5",
+          "net": "RESET2",
+          "page": "Sheet 1",
+          "pad": "pad:ICSP1:5",
+          "reason": ""
+        },
+        {
+          "id": "ICSP1",
+          "ref": "ICSP1",
+          "pin": "6",
+          "net": "GND",
+          "page": "Sheet 1",
+          "pad": "pad:ICSP1:6",
+          "reason": ""
+        },
+        {
+          "id": "IOH",
+          "ref": "IOH",
+          "pin": "1",
+          "net": "IO8",
+          "page": "Sheet 1",
+          "pad": "pad:IOH:1",
+          "reason": ""
+        },
+        {
+          "id": "IOH",
+          "ref": "IOH",
+          "pin": "10",
+          "net": "AD5/SCL",
+          "page": "Sheet 1",
+          "pad": "pad:IOH:10",
+          "reason": ""
+        },
+        {
+          "id": "IOH",
+          "ref": "IOH",
+          "pin": "2",
+          "net": "IO9",
+          "page": "Sheet 1",
+          "pad": "pad:IOH:2",
+          "reason": ""
+        },
+        {
+          "id": "IOH",
+          "ref": "IOH",
+          "pin": "3",
+          "net": "SS",
+          "page": "Sheet 1",
+          "pad": "pad:IOH:3",
+          "reason": ""
+        },
+        {
+          "id": "IOH",
+          "ref": "IOH",
+          "pin": "4",
+          "net": "MOSI",
+          "page": "Sheet 1",
+          "pad": "pad:IOH:4",
+          "reason": ""
+        },
+        {
+          "id": "IOH",
+          "ref": "IOH",
+          "pin": "5",
+          "net": "MISO",
+          "page": "Sheet 1",
+          "pad": "pad:IOH:5",
+          "reason": ""
+        },
+        {
+          "id": "IOH",
+          "ref": "IOH",
+          "pin": "6",
+          "net": "SCK",
+          "page": "Sheet 1",
+          "pad": "pad:IOH:6",
+          "reason": ""
+        },
+        {
+          "id": "IOH",
+          "ref": "IOH",
+          "pin": "7",
+          "net": "GND",
+          "page": "Sheet 1",
+          "pad": "pad:IOH:7",
+          "reason": ""
+        },
+        {
+          "id": "IOH",
+          "ref": "IOH",
+          "pin": "8",
+          "net": "AREF",
+          "page": "Sheet 1",
+          "pad": "pad:IOH:8",
+          "reason": ""
+        },
+        {
+          "id": "IOH",
+          "ref": "IOH",
+          "pin": "9",
+          "net": "AD4/SDA",
+          "page": "Sheet 1",
+          "pad": "pad:IOH:9",
+          "reason": ""
+        },
+        {
+          "id": "IOL",
+          "ref": "IOL",
+          "pin": "1",
+          "net": "IO0",
+          "page": "Sheet 1",
+          "pad": "pad:IOL:1",
+          "reason": ""
+        },
+        {
+          "id": "IOL",
+          "ref": "IOL",
+          "pin": "2",
+          "net": "IO1",
+          "page": "Sheet 1",
+          "pad": "pad:IOL:2",
+          "reason": ""
+        },
+        {
+          "id": "IOL",
+          "ref": "IOL",
+          "pin": "3",
+          "net": "IO2",
+          "page": "Sheet 1",
+          "pad": "pad:IOL:3",
+          "reason": ""
+        },
+        {
+          "id": "IOL",
+          "ref": "IOL",
+          "pin": "4",
+          "net": "IO3",
+          "page": "Sheet 1",
+          "pad": "pad:IOL:4",
+          "reason": ""
+        },
+        {
+          "id": "IOL",
+          "ref": "IOL",
+          "pin": "5",
+          "net": "IO4",
+          "page": "Sheet 1",
+          "pad": "pad:IOL:5",
+          "reason": ""
+        },
+        {
+          "id": "IOL",
+          "ref": "IOL",
+          "pin": "6",
+          "net": "IO5",
+          "page": "Sheet 1",
+          "pad": "pad:IOL:6",
+          "reason": ""
+        },
+        {
+          "id": "IOL",
+          "ref": "IOL",
+          "pin": "7",
+          "net": "IO6",
+          "page": "Sheet 1",
+          "pad": "pad:IOL:7",
+          "reason": ""
+        },
+        {
+          "id": "IOL",
+          "ref": "IOL",
+          "pin": "8",
+          "net": "IO7",
+          "page": "Sheet 1",
+          "pad": "pad:IOL:8",
+          "reason": ""
+        },
+        {
+          "id": "JP2",
+          "ref": "JP2",
+          "pin": "1",
+          "net": "PB4",
+          "page": "Sheet 1",
+          "pad": "pad:JP2:1",
+          "reason": ""
+        },
+        {
+          "id": "JP2",
+          "ref": "JP2",
+          "pin": "2",
+          "net": "PB6",
+          "page": "Sheet 1",
+          "pad": "pad:JP2:2",
+          "reason": ""
+        },
+        {
+          "id": "JP2",
+          "ref": "JP2",
+          "pin": "3",
+          "net": "PB5",
+          "page": "Sheet 1",
+          "pad": "pad:JP2:3",
+          "reason": ""
+        },
+        {
+          "id": "JP2",
+          "ref": "JP2",
+          "pin": "4",
+          "net": "PB7",
+          "page": "Sheet 1",
+          "pad": "pad:JP2:4",
+          "reason": ""
+        },
+        {
+          "id": "L",
+          "ref": "L",
+          "pin": "A",
+          "net": "N$1",
+          "page": "Sheet 1",
+          "pad": "pad:L:A",
+          "reason": ""
+        },
+        {
+          "id": "L",
+          "ref": "L",
+          "pin": "C",
+          "net": "GND",
+          "page": "Sheet 1",
+          "pad": "pad:L:C",
+          "reason": ""
+        },
+        {
+          "id": "L1",
+          "ref": "L1",
+          "pin": "1",
+          "net": "UGND",
+          "page": "Sheet 1",
+          "pad": "pad:L1:1",
+          "reason": ""
+        },
+        {
+          "id": "L1",
+          "ref": "L1",
+          "pin": "2",
+          "net": "USHIELD",
+          "page": "Sheet 1",
+          "pad": "pad:L1:2",
+          "reason": ""
+        },
+        {
+          "id": "L2",
+          "ref": "L2",
+          "pin": "1",
+          "net": "+5V",
+          "page": "Sheet 1",
+          "pad": "pad:L2:1",
+          "reason": ""
+        },
+        {
+          "id": "L2",
+          "ref": "L2",
+          "pin": "2",
+          "net": "AVCC",
+          "page": "Sheet 1",
+          "pad": "pad:L2:2",
+          "reason": ""
+        },
+        {
+          "id": "ON",
+          "ref": "ON",
+          "pin": "A",
+          "net": "N$3",
+          "page": "Sheet 1",
+          "pad": "pad:ON:A",
+          "reason": ""
+        },
+        {
+          "id": "ON",
+          "ref": "ON",
+          "pin": "C",
+          "net": "GND",
+          "page": "Sheet 1",
+          "pad": "pad:ON:C",
+          "reason": ""
+        },
+        {
+          "id": "PC1",
+          "ref": "PC1",
+          "pin": "+",
+          "net": "VIN",
+          "page": "Sheet 1",
+          "pad": "pad:PC1:+",
+          "reason": ""
+        },
+        {
+          "id": "PC1",
+          "ref": "PC1",
+          "pin": "-",
+          "net": "GND",
+          "page": "Sheet 1",
+          "pad": "pad:PC1:-",
+          "reason": ""
+        },
+        {
+          "id": "PC2",
+          "ref": "PC2",
+          "pin": "+",
+          "net": "+5V",
+          "page": "Sheet 1",
+          "pad": "pad:PC2:+",
+          "reason": ""
+        },
+        {
+          "id": "PC2",
+          "ref": "PC2",
+          "pin": "-",
+          "net": "GND",
+          "page": "Sheet 1",
+          "pad": "pad:PC2:-",
+          "reason": ""
+        },
+        {
+          "id": "POWER",
+          "ref": "POWER",
+          "pin": "2",
+          "net": "+5V",
+          "page": "Sheet 1",
+          "pad": "pad:POWER:2",
+          "reason": ""
+        },
+        {
+          "id": "POWER",
+          "ref": "POWER",
+          "pin": "3",
+          "net": "RESET",
+          "page": "Sheet 1",
+          "pad": "pad:POWER:3",
+          "reason": ""
+        },
+        {
+          "id": "POWER",
+          "ref": "POWER",
+          "pin": "4",
+          "net": "+3V3",
+          "page": "Sheet 1",
+          "pad": "pad:POWER:4",
+          "reason": ""
+        },
+        {
+          "id": "POWER",
+          "ref": "POWER",
+          "pin": "5",
+          "net": "+5V",
+          "page": "Sheet 1",
+          "pad": "pad:POWER:5",
+          "reason": ""
+        },
+        {
+          "id": "POWER",
+          "ref": "POWER",
+          "pin": "6",
+          "net": "GND",
+          "page": "Sheet 1",
+          "pad": "pad:POWER:6",
+          "reason": ""
+        },
+        {
+          "id": "POWER",
+          "ref": "POWER",
+          "pin": "7",
+          "net": "GND",
+          "page": "Sheet 1",
+          "pad": "pad:POWER:7",
+          "reason": ""
+        },
+        {
+          "id": "POWER",
+          "ref": "POWER",
+          "pin": "8",
+          "net": "VIN",
+          "page": "Sheet 1",
+          "pad": "pad:POWER:8",
+          "reason": ""
+        },
+        {
+          "id": "R1",
+          "ref": "R1",
+          "pin": "1",
+          "net": "XT1",
+          "page": "Sheet 1",
+          "pad": "pad:R1:1",
+          "reason": ""
+        },
+        {
+          "id": "R1",
+          "ref": "R1",
+          "pin": "2",
+          "net": "XT2",
+          "page": "Sheet 1",
+          "pad": "pad:R1:2",
+          "reason": ""
+        },
+        {
+          "id": "R2",
+          "ref": "R2",
+          "pin": "1",
+          "net": "XTAL1",
+          "page": "Sheet 1",
+          "pad": "pad:R2:1",
+          "reason": ""
+        },
+        {
+          "id": "R2",
+          "ref": "R2",
+          "pin": "2",
+          "net": "XTAL2",
+          "page": "Sheet 1",
+          "pad": "pad:R2:2",
+          "reason": ""
+        },
+        {
+          "id": "RESET",
+          "ref": "RESET",
+          "pin": "1",
+          "net": "GND",
+          "page": "Sheet 1",
+          "pad": "pad:RESET:1",
+          "reason": ""
+        },
+        {
+          "id": "RESET",
+          "ref": "RESET",
+          "pin": "2",
+          "net": "GND",
+          "page": "Sheet 1",
+          "pad": "pad:RESET:2",
+          "reason": ""
+        },
+        {
+          "id": "RESET",
+          "ref": "RESET",
+          "pin": "3",
+          "net": "RESET",
+          "page": "Sheet 1",
+          "pad": "pad:RESET:3",
+          "reason": ""
+        },
+        {
+          "id": "RESET",
+          "ref": "RESET",
+          "pin": "4",
+          "net": "RESET",
+          "page": "Sheet 1",
+          "pad": "pad:RESET:4",
+          "reason": ""
+        },
+        {
+          "id": "RESET-EN",
+          "ref": "RESET-EN",
+          "pin": "1",
+          "net": "RESET",
+          "page": "Sheet 1",
+          "pad": "pad:RESET-EN:1",
+          "reason": ""
+        },
+        {
+          "id": "RESET-EN",
+          "ref": "RESET-EN",
+          "pin": "2",
+          "net": "RESET",
+          "page": "Sheet 1",
+          "pad": "pad:RESET-EN:2",
+          "reason": ""
+        },
+        {
+          "id": "RN1",
+          "ref": "RN1",
+          "pin": "1",
+          "net": "CMP",
+          "page": "Sheet 1",
+          "pad": "pad:RN1:1",
+          "reason": ""
+        },
+        {
+          "id": "RN1",
+          "ref": "RN1",
+          "pin": "2",
+          "net": "CMP",
+          "page": "Sheet 1",
+          "pad": "pad:RN1:2",
+          "reason": ""
+        },
+        {
+          "id": "RN1",
+          "ref": "RN1",
+          "pin": "3",
+          "net": "+5V",
+          "page": "Sheet 1",
+          "pad": "pad:RN1:3",
+          "reason": ""
+        },
+        {
+          "id": "RN1",
+          "ref": "RN1",
+          "pin": "4",
+          "net": "RESET",
+          "page": "Sheet 1",
+          "pad": "pad:RN1:4",
+          "reason": ""
+        },
+        {
+          "id": "RN1",
+          "ref": "RN1",
+          "pin": "5",
+          "net": "+5V",
+          "page": "Sheet 1",
+          "pad": "pad:RN1:5",
+          "reason": ""
+        },
+        {
+          "id": "RN1",
+          "ref": "RN1",
+          "pin": "6",
+          "net": "RESET2",
+          "page": "Sheet 1",
+          "pad": "pad:RN1:6",
+          "reason": ""
+        },
+        {
+          "id": "RN1",
+          "ref": "RN1",
+          "pin": "7",
+          "net": "GND",
+          "page": "Sheet 1",
+          "pad": "pad:RN1:7",
+          "reason": ""
+        },
+        {
+          "id": "RN1",
+          "ref": "RN1",
+          "pin": "8",
+          "net": "VIN",
+          "page": "Sheet 1",
+          "pad": "pad:RN1:8",
+          "reason": ""
+        },
+        {
+          "id": "RN2",
+          "ref": "RN2",
+          "pin": "1",
+          "net": "N$1",
+          "page": "Sheet 1",
+          "pad": "pad:RN2:1",
+          "reason": ""
+        },
+        {
+          "id": "RN2",
+          "ref": "RN2",
+          "pin": "2",
+          "net": "+5V",
+          "page": "Sheet 1",
+          "pad": "pad:RN2:2",
+          "reason": ""
+        },
+        {
+          "id": "RN2",
+          "ref": "RN2",
+          "pin": "3",
+          "net": "+5V",
+          "page": "Sheet 1",
+          "pad": "pad:RN2:3",
+          "reason": ""
+        },
+        {
+          "id": "RN2",
+          "ref": "RN2",
+          "pin": "4",
+          "net": "DTR",
+          "page": "Sheet 1",
+          "pad": "pad:RN2:4",
+          "reason": ""
+        },
+        {
+          "id": "RN2",
+          "ref": "RN2",
+          "pin": "5",
+          "net": "GND",
+          "page": "Sheet 1",
+          "pad": "pad:RN2:5",
+          "reason": ""
+        },
+        {
+          "id": "RN2",
+          "ref": "RN2",
+          "pin": "6",
+          "net": "N$36",
+          "page": "Sheet 1",
+          "pad": "pad:RN2:6",
+          "reason": ""
+        },
+        {
+          "id": "RN2",
+          "ref": "RN2",
+          "pin": "7",
+          "net": "N$35",
+          "page": "Sheet 1",
+          "pad": "pad:RN2:7",
+          "reason": ""
+        },
+        {
+          "id": "RN2",
+          "ref": "RN2",
+          "pin": "8",
+          "net": "L13",
+          "page": "Sheet 1",
+          "pad": "pad:RN2:8",
+          "reason": ""
+        },
+        {
+          "id": "RN3",
+          "ref": "RN3",
+          "pin": "1",
+          "net": "RD-",
+          "page": "Sheet 1",
+          "pad": "pad:RN3:1",
+          "reason": ""
+        },
+        {
+          "id": "RN3",
+          "ref": "RN3",
+          "pin": "4",
+          "net": "RD+",
+          "page": "Sheet 1",
+          "pad": "pad:RN3:4",
+          "reason": ""
+        },
+        {
+          "id": "RN3",
+          "ref": "RN3",
+          "pin": "5",
+          "net": "D+",
+          "page": "Sheet 1",
+          "pad": "pad:RN3:5",
+          "reason": ""
+        },
+        {
+          "id": "RN3",
+          "ref": "RN3",
+          "pin": "8",
+          "net": "D-",
+          "page": "Sheet 1",
+          "pad": "pad:RN3:8",
+          "reason": ""
+        },
+        {
+          "id": "RN4",
+          "ref": "RN4",
+          "pin": "1",
+          "net": "IO1",
+          "page": "Sheet 1",
+          "pad": "pad:RN4:1",
+          "reason": ""
+        },
+        {
+          "id": "RN4",
+          "ref": "RN4",
+          "pin": "2",
+          "net": "IO0",
+          "page": "Sheet 1",
+          "pad": "pad:RN4:2",
+          "reason": ""
+        },
+        {
+          "id": "RN4",
+          "ref": "RN4",
+          "pin": "3",
+          "net": "+5V",
+          "page": "Sheet 1",
+          "pad": "pad:RN4:3",
+          "reason": ""
+        },
+        {
+          "id": "RN4",
+          "ref": "RN4",
+          "pin": "4",
+          "net": "+5V",
+          "page": "Sheet 1",
+          "pad": "pad:RN4:4",
+          "reason": ""
+        },
+        {
+          "id": "RN4",
+          "ref": "RN4",
+          "pin": "5",
+          "net": "N$3",
+          "page": "Sheet 1",
+          "pad": "pad:RN4:5",
+          "reason": ""
+        },
+        {
+          "id": "RN4",
+          "ref": "RN4",
+          "pin": "6",
+          "net": "N$3",
+          "page": "Sheet 1",
+          "pad": "pad:RN4:6",
+          "reason": ""
+        },
+        {
+          "id": "RN4",
+          "ref": "RN4",
+          "pin": "7",
+          "net": "M8RXD",
+          "page": "Sheet 1",
+          "pad": "pad:RN4:7",
+          "reason": ""
+        },
+        {
+          "id": "RN4",
+          "ref": "RN4",
+          "pin": "8",
+          "net": "M8TXD",
+          "page": "Sheet 1",
+          "pad": "pad:RN4:8",
+          "reason": ""
+        },
+        {
+          "id": "RX",
+          "ref": "RX",
+          "pin": "A",
+          "net": "N$35",
+          "page": "Sheet 1",
+          "pad": "pad:RX:A",
+          "reason": ""
+        },
+        {
+          "id": "RX",
+          "ref": "RX",
+          "pin": "C",
+          "net": "RXLED",
+          "page": "Sheet 1",
+          "pad": "pad:RX:C",
+          "reason": ""
+        },
+        {
+          "id": "T1",
+          "ref": "T1",
+          "pin": "1",
+          "net": "USBVCC",
+          "page": "Sheet 1",
+          "pad": "pad:T1:1",
+          "reason": ""
+        },
+        {
+          "id": "T1",
+          "ref": "T1",
+          "pin": "2",
+          "net": "+5V",
+          "page": "Sheet 1",
+          "pad": "pad:T1:2",
+          "reason": ""
+        },
+        {
+          "id": "T1",
+          "ref": "T1",
+          "pin": "3",
+          "net": "GATE_CMD",
+          "page": "Sheet 1",
+          "pad": "pad:T1:3",
+          "reason": ""
+        },
+        {
+          "id": "TP_0",
+          "ref": "TP_0",
+          "pin": "X",
+          "net": "IO0",
+          "page": "Sheet 1",
+          "pad": "pad:TP_0:X",
+          "reason": ""
+        },
+        {
+          "id": "TP_1",
+          "ref": "TP_1",
+          "pin": "X",
+          "net": "IO1",
+          "page": "Sheet 1",
+          "pad": "pad:TP_1:X",
+          "reason": ""
+        },
+        {
+          "id": "TP_10",
+          "ref": "TP_10",
+          "pin": "X",
+          "net": "SS",
+          "page": "Sheet 1",
+          "pad": "pad:TP_10:X",
+          "reason": ""
+        },
+        {
+          "id": "TP_11",
+          "ref": "TP_11",
+          "pin": "X",
+          "net": "MOSI",
+          "page": "Sheet 1",
+          "pad": "pad:TP_11:X",
+          "reason": ""
+        },
+        {
+          "id": "TP_12",
+          "ref": "TP_12",
+          "pin": "X",
+          "net": "MISO",
+          "page": "Sheet 1",
+          "pad": "pad:TP_12:X",
+          "reason": ""
+        },
+        {
+          "id": "TP_13",
+          "ref": "TP_13",
+          "pin": "X",
+          "net": "SCK",
+          "page": "Sheet 1",
+          "pad": "pad:TP_13:X",
+          "reason": ""
+        },
+        {
+          "id": "TP_2",
+          "ref": "TP_2",
+          "pin": "X",
+          "net": "IO2",
+          "page": "Sheet 1",
+          "pad": "pad:TP_2:X",
+          "reason": ""
+        },
+        {
+          "id": "TP_3",
+          "ref": "TP_3",
+          "pin": "X",
+          "net": "IO3",
+          "page": "Sheet 1",
+          "pad": "pad:TP_3:X",
+          "reason": ""
+        },
+        {
+          "id": "TP_3V3",
+          "ref": "TP_3V3",
+          "pin": "X",
+          "net": "+3V3",
+          "page": "Sheet 1",
+          "pad": "pad:TP_3V3:X",
+          "reason": ""
+        },
+        {
+          "id": "TP_4",
+          "ref": "TP_4",
+          "pin": "X",
+          "net": "IO4",
+          "page": "Sheet 1",
+          "pad": "pad:TP_4:X",
+          "reason": ""
+        },
+        {
+          "id": "TP_5",
+          "ref": "TP_5",
+          "pin": "X",
+          "net": "IO5",
+          "page": "Sheet 1",
+          "pad": "pad:TP_5:X",
+          "reason": ""
+        },
+        {
+          "id": "TP_5V",
+          "ref": "TP_5V",
+          "pin": "X",
+          "net": "+5V",
+          "page": "Sheet 1",
+          "pad": "pad:TP_5V:X",
+          "reason": ""
+        },
+        {
+          "id": "TP_5V1",
+          "ref": "TP_5V1",
+          "pin": "X",
+          "net": "+5V",
+          "page": "Sheet 1",
+          "pad": "pad:TP_5V1:X",
+          "reason": ""
+        },
+        {
+          "id": "TP_6",
+          "ref": "TP_6",
+          "pin": "X",
+          "net": "IO6",
+          "page": "Sheet 1",
+          "pad": "pad:TP_6:X",
+          "reason": ""
+        },
+        {
+          "id": "TP_7",
+          "ref": "TP_7",
+          "pin": "X",
+          "net": "IO7",
+          "page": "Sheet 1",
+          "pad": "pad:TP_7:X",
+          "reason": ""
+        },
+        {
+          "id": "TP_8",
+          "ref": "TP_8",
+          "pin": "X",
+          "net": "IO8",
+          "page": "Sheet 1",
+          "pad": "pad:TP_8:X",
+          "reason": ""
+        },
+        {
+          "id": "TP_9",
+          "ref": "TP_9",
+          "pin": "X",
+          "net": "IO9",
+          "page": "Sheet 1",
+          "pad": "pad:TP_9:X",
+          "reason": ""
+        },
+        {
+          "id": "TP_A0",
+          "ref": "TP_A0",
+          "pin": "X",
+          "net": "AD0",
+          "page": "Sheet 1",
+          "pad": "pad:TP_A0:X",
+          "reason": ""
+        },
+        {
+          "id": "TP_A1",
+          "ref": "TP_A1",
+          "pin": "X",
+          "net": "AD1",
+          "page": "Sheet 1",
+          "pad": "pad:TP_A1:X",
+          "reason": ""
+        },
+        {
+          "id": "TP_A2",
+          "ref": "TP_A2",
+          "pin": "X",
+          "net": "AD2",
+          "page": "Sheet 1",
+          "pad": "pad:TP_A2:X",
+          "reason": ""
+        },
+        {
+          "id": "TP_A3",
+          "ref": "TP_A3",
+          "pin": "X",
+          "net": "AD3",
+          "page": "Sheet 1",
+          "pad": "pad:TP_A3:X",
+          "reason": ""
+        },
+        {
+          "id": "TP_A4",
+          "ref": "TP_A4",
+          "pin": "X",
+          "net": "AD4/SDA",
+          "page": "Sheet 1",
+          "pad": "pad:TP_A4:X",
+          "reason": ""
+        },
+        {
+          "id": "TP_A5",
+          "ref": "TP_A5",
+          "pin": "X",
+          "net": "AD5/SCL",
+          "page": "Sheet 1",
+          "pad": "pad:TP_A5:X",
+          "reason": ""
+        },
+        {
+          "id": "TP_AREF",
+          "ref": "TP_AREF",
+          "pin": "X",
+          "net": "AREF",
+          "page": "Sheet 1",
+          "pad": "pad:TP_AREF:X",
+          "reason": ""
+        },
+        {
+          "id": "TP_CMP",
+          "ref": "TP_CMP",
+          "pin": "X",
+          "net": "CMP",
+          "page": "Sheet 1",
+          "pad": "pad:TP_CMP:X",
+          "reason": ""
+        },
+        {
+          "id": "TP_D+",
+          "ref": "TP_D+",
+          "pin": "X",
+          "net": "D+",
+          "page": "Sheet 1",
+          "pad": "pad:TP_D+:X",
+          "reason": ""
+        },
+        {
+          "id": "TP_D-",
+          "ref": "TP_D-",
+          "pin": "X",
+          "net": "D-",
+          "page": "Sheet 1",
+          "pad": "pad:TP_D-:X",
+          "reason": ""
+        },
+        {
+          "id": "TP_DTR",
+          "ref": "TP_DTR",
+          "pin": "X",
+          "net": "DTR",
+          "page": "Sheet 1",
+          "pad": "pad:TP_DTR:X",
+          "reason": ""
+        },
+        {
+          "id": "TP_GATE",
+          "ref": "TP_GATE",
+          "pin": "X",
+          "net": "GATE_CMD",
+          "page": "Sheet 1",
+          "pad": "pad:TP_GATE:X",
+          "reason": ""
+        },
+        {
+          "id": "TP_LCMD",
+          "ref": "TP_LCMD",
+          "pin": "X",
+          "net": "L13",
+          "page": "Sheet 1",
+          "pad": "pad:TP_LCMD:X",
+          "reason": ""
+        },
+        {
+          "id": "TP_LL",
+          "ref": "TP_LL",
+          "pin": "X",
+          "net": "N$1",
+          "page": "Sheet 1",
+          "pad": "pad:TP_LL:X",
+          "reason": ""
+        },
+        {
+          "id": "TP_MISO2",
+          "ref": "TP_MISO2",
+          "pin": "X",
+          "net": "MISO2",
+          "page": "Sheet 1",
+          "pad": "pad:TP_MISO2:X",
+          "reason": ""
+        },
+        {
+          "id": "TP_MOSI2",
+          "ref": "TP_MOSI2",
+          "pin": "X",
+          "net": "MOSI2",
+          "page": "Sheet 1",
+          "pad": "pad:TP_MOSI2:X",
+          "reason": ""
+        },
+        {
+          "id": "TP_ONL",
+          "ref": "TP_ONL",
+          "pin": "X",
+          "net": "N$3",
+          "page": "Sheet 1",
+          "pad": "pad:TP_ONL:X",
+          "reason": ""
+        },
+        {
+          "id": "TP_PB4",
+          "ref": "TP_PB4",
+          "pin": "X",
+          "net": "PB4",
+          "page": "Sheet 1",
+          "pad": "pad:TP_PB4:X",
+          "reason": ""
+        },
+        {
+          "id": "TP_PB5",
+          "ref": "TP_PB5",
+          "pin": "X",
+          "net": "PB5",
+          "page": "Sheet 1",
+          "pad": "pad:TP_PB5:X",
+          "reason": ""
+        },
+        {
+          "id": "TP_PB6",
+          "ref": "TP_PB6",
+          "pin": "X",
+          "net": "PB6",
+          "page": "Sheet 1",
+          "pad": "pad:TP_PB6:X",
+          "reason": ""
+        },
+        {
+          "id": "TP_PB7",
+          "ref": "TP_PB7",
+          "pin": "X",
+          "net": "PB7",
+          "page": "Sheet 1",
+          "pad": "pad:TP_PB7:X",
+          "reason": ""
+        },
+        {
+          "id": "TP_PWRIN",
+          "ref": "TP_PWRIN",
+          "pin": "X",
+          "net": "PWRIN",
+          "page": "Sheet 1",
+          "pad": "pad:TP_PWRIN:X",
+          "reason": ""
+        },
+        {
+          "id": "TP_RESET",
+          "ref": "TP_RESET",
+          "pin": "X",
+          "net": "RESET",
+          "page": "Sheet 1",
+          "pad": "pad:TP_RESET:X",
+          "reason": ""
+        },
+        {
+          "id": "TP_RESET2",
+          "ref": "TP_RESET2",
+          "pin": "X",
+          "net": "RESET2",
+          "page": "Sheet 1",
+          "pad": "pad:TP_RESET2:X",
+          "reason": ""
+        },
+        {
+          "id": "TP_RX",
+          "ref": "TP_RX",
+          "pin": "X",
+          "net": "M8RXD",
+          "page": "Sheet 1",
+          "pad": "pad:TP_RX:X",
+          "reason": ""
+        },
+        {
+          "id": "TP_RXL",
+          "ref": "TP_RXL",
+          "pin": "X",
+          "net": "N$35",
+          "page": "Sheet 1",
+          "pad": "pad:TP_RXL:X",
+          "reason": ""
+        },
+        {
+          "id": "TP_SCK2",
+          "ref": "TP_SCK2",
+          "pin": "X",
+          "net": "SCK2",
+          "page": "Sheet 1",
+          "pad": "pad:TP_SCK2:X",
+          "reason": ""
+        },
+        {
+          "id": "TP_SCL",
+          "ref": "TP_SCL",
+          "pin": "X",
+          "net": "AD5/SCL",
+          "page": "Sheet 1",
+          "pad": "pad:TP_SCL:X",
+          "reason": ""
+        },
+        {
+          "id": "TP_SDA",
+          "ref": "TP_SDA",
+          "pin": "X",
+          "net": "AD4/SDA",
+          "page": "Sheet 1",
+          "pad": "pad:TP_SDA:X",
+          "reason": ""
+        },
+        {
+          "id": "TP_TX",
+          "ref": "TP_TX",
+          "pin": "X",
+          "net": "M8TXD",
+          "page": "Sheet 1",
+          "pad": "pad:TP_TX:X",
+          "reason": ""
+        },
+        {
+          "id": "TP_TXL",
+          "ref": "TP_TXL",
+          "pin": "X",
+          "net": "N$36",
+          "page": "Sheet 1",
+          "pad": "pad:TP_TXL:X",
+          "reason": ""
+        },
+        {
+          "id": "TP_UGND",
+          "ref": "TP_UGND",
+          "pin": "X",
+          "net": "UGND",
+          "page": "Sheet 1",
+          "pad": "pad:TP_UGND:X",
+          "reason": ""
+        },
+        {
+          "id": "TP_USBVCC",
+          "ref": "TP_USBVCC",
+          "pin": "X",
+          "net": "USBVCC",
+          "page": "Sheet 1",
+          "pad": "pad:TP_USBVCC:X",
+          "reason": ""
+        },
+        {
+          "id": "TP_USH",
+          "ref": "TP_USH",
+          "pin": "X",
+          "net": "USHIELD",
+          "page": "Sheet 1",
+          "pad": "pad:TP_USH:X",
+          "reason": ""
+        },
+        {
+          "id": "TP_VIN",
+          "ref": "TP_VIN",
+          "pin": "X",
+          "net": "VIN",
+          "page": "Sheet 1",
+          "pad": "pad:TP_VIN:X",
+          "reason": ""
+        },
+        {
+          "id": "TP_VUCAP",
+          "ref": "TP_VUCAP",
+          "pin": "X",
+          "net": "TP_VUCAP",
+          "page": "Sheet 1",
+          "pad": "pad:TP_VUCAP:X",
+          "reason": ""
+        },
+        {
+          "id": "TP_XT1",
+          "ref": "TP_XT1",
+          "pin": "X",
+          "net": "XTAL1",
+          "page": "Sheet 1",
+          "pad": "pad:TP_XT1:X",
+          "reason": ""
+        },
+        {
+          "id": "TP_XT2",
+          "ref": "TP_XT2",
+          "pin": "X",
+          "net": "XTAL2",
+          "page": "Sheet 1",
+          "pad": "pad:TP_XT2:X",
+          "reason": ""
+        },
+        {
+          "id": "TP_XT3",
+          "ref": "TP_XT3",
+          "pin": "X",
+          "net": "XT1",
+          "page": "Sheet 1",
+          "pad": "pad:TP_XT3:X",
+          "reason": ""
+        },
+        {
+          "id": "TP_XT4",
+          "ref": "TP_XT4",
+          "pin": "X",
+          "net": "XT2",
+          "page": "Sheet 1",
+          "pad": "pad:TP_XT4:X",
+          "reason": ""
+        },
+        {
+          "id": "TP_XUSB",
+          "ref": "TP_XUSB",
+          "pin": "X",
+          "net": "XUSB",
+          "page": "Sheet 1",
+          "pad": "pad:TP_XUSB:X",
+          "reason": ""
+        },
+        {
+          "id": "TX",
+          "ref": "TX",
+          "pin": "A",
+          "net": "N$36",
+          "page": "Sheet 1",
+          "pad": "pad:TX:A",
+          "reason": ""
+        },
+        {
+          "id": "TX",
+          "ref": "TX",
+          "pin": "C",
+          "net": "TXLED",
+          "page": "Sheet 1",
+          "pad": "pad:TX:C",
+          "reason": ""
+        },
+        {
+          "id": "U1",
+          "ref": "U1",
+          "pin": "1",
+          "net": "GND",
+          "page": "Sheet 1",
+          "pad": "pad:U1:1",
+          "reason": ""
+        },
+        {
+          "id": "U1",
+          "ref": "U1",
+          "pin": "2",
+          "net": "+5V",
+          "page": "Sheet 1",
+          "pad": "pad:U1:2",
+          "reason": ""
+        },
+        {
+          "id": "U1",
+          "ref": "U1",
+          "pin": "3",
+          "net": "VIN",
+          "page": "Sheet 1",
+          "pad": "pad:U1:3",
+          "reason": ""
+        },
+        {
+          "id": "U1",
+          "ref": "U1",
+          "pin": "4",
+          "net": "+5V",
+          "page": "Sheet 1",
+          "pad": "pad:U1:4",
+          "reason": ""
+        },
+        {
+          "id": "U2",
+          "ref": "U2",
+          "pin": "1",
+          "net": "+5V",
+          "page": "Sheet 1",
+          "pad": "pad:U2:1",
+          "reason": ""
+        },
+        {
+          "id": "U2",
+          "ref": "U2",
+          "pin": "2",
+          "net": "GND",
+          "page": "Sheet 1",
+          "pad": "pad:U2:2",
+          "reason": ""
+        },
+        {
+          "id": "U2",
+          "ref": "U2",
+          "pin": "3",
+          "net": "+5V",
+          "page": "Sheet 1",
+          "pad": "pad:U2:3",
+          "reason": ""
+        },
+        {
+          "id": "U2",
+          "ref": "U2",
+          "pin": "5",
+          "net": "+3V3",
+          "page": "Sheet 1",
+          "pad": "pad:U2:5",
+          "reason": ""
+        },
+        {
+          "id": "U3",
+          "ref": "U3",
+          "pin": "1",
+          "net": "XT1",
+          "page": "Sheet 1",
+          "pad": "pad:U3:1",
+          "reason": ""
+        },
+        {
+          "id": "U3",
+          "ref": "U3",
+          "pin": "10",
+          "net": "RXLED",
+          "page": "Sheet 1",
+          "pad": "pad:U3:10",
+          "reason": ""
+        },
+        {
+          "id": "U3",
+          "ref": "U3",
+          "pin": "11",
+          "net": "TXLED",
+          "page": "Sheet 1",
+          "pad": "pad:U3:11",
+          "reason": ""
+        },
+        {
+          "id": "U3",
+          "ref": "U3",
+          "pin": "13",
+          "net": "DTR",
+          "page": "Sheet 1",
+          "pad": "pad:U3:13",
+          "reason": ""
+        },
+        {
+          "id": "U3",
+          "ref": "U3",
+          "pin": "15",
+          "net": "SCK2",
+          "page": "Sheet 1",
+          "pad": "pad:U3:15",
+          "reason": ""
+        },
+        {
+          "id": "U3",
+          "ref": "U3",
+          "pin": "16",
+          "net": "MOSI2",
+          "page": "Sheet 1",
+          "pad": "pad:U3:16",
+          "reason": ""
+        },
+        {
+          "id": "U3",
+          "ref": "U3",
+          "pin": "17",
+          "net": "MISO2",
+          "page": "Sheet 1",
+          "pad": "pad:U3:17",
+          "reason": ""
+        },
+        {
+          "id": "U3",
+          "ref": "U3",
+          "pin": "18",
+          "net": "PB4",
+          "page": "Sheet 1",
+          "pad": "pad:U3:18",
+          "reason": ""
+        },
+        {
+          "id": "U3",
+          "ref": "U3",
+          "pin": "19",
+          "net": "PB5",
+          "page": "Sheet 1",
+          "pad": "pad:U3:19",
+          "reason": ""
+        },
+        {
+          "id": "U3",
+          "ref": "U3",
+          "pin": "2",
+          "net": "XT2",
+          "page": "Sheet 1",
+          "pad": "pad:U3:2",
+          "reason": ""
+        },
+        {
+          "id": "U3",
+          "ref": "U3",
+          "pin": "20",
+          "net": "PB6",
+          "page": "Sheet 1",
+          "pad": "pad:U3:20",
+          "reason": ""
+        },
+        {
+          "id": "U3",
+          "ref": "U3",
+          "pin": "21",
+          "net": "PB7",
+          "page": "Sheet 1",
+          "pad": "pad:U3:21",
+          "reason": ""
+        },
+        {
+          "id": "U3",
+          "ref": "U3",
+          "pin": "24",
+          "net": "RESET2",
+          "page": "Sheet 1",
+          "pad": "pad:U3:24",
+          "reason": ""
+        },
+        {
+          "id": "U3",
+          "ref": "U3",
+          "pin": "27",
+          "net": "TP_VUCAP",
+          "page": "Sheet 1",
+          "pad": "pad:U3:27",
+          "reason": ""
+        },
+        {
+          "id": "U3",
+          "ref": "U3",
+          "pin": "28",
+          "net": "UGND",
+          "page": "Sheet 1",
+          "pad": "pad:U3:28",
+          "reason": ""
+        },
+        {
+          "id": "U3",
+          "ref": "U3",
+          "pin": "29",
+          "net": "RD+",
+          "page": "Sheet 1",
+          "pad": "pad:U3:29",
+          "reason": ""
+        },
+        {
+          "id": "U3",
+          "ref": "U3",
+          "pin": "3",
+          "net": "GND",
+          "page": "Sheet 1",
+          "pad": "pad:U3:3",
+          "reason": ""
+        },
+        {
+          "id": "U3",
+          "ref": "U3",
+          "pin": "30",
+          "net": "RD-",
+          "page": "Sheet 1",
+          "pad": "pad:U3:30",
+          "reason": ""
+        },
+        {
+          "id": "U3",
+          "ref": "U3",
+          "pin": "31",
+          "net": "USBVCC",
+          "page": "Sheet 1",
+          "pad": "pad:U3:31",
+          "reason": ""
+        },
+        {
+          "id": "U3",
+          "ref": "U3",
+          "pin": "32",
+          "net": "+5V",
+          "page": "Sheet 1",
+          "pad": "pad:U3:32",
+          "reason": ""
+        },
+        {
+          "id": "U3",
+          "ref": "U3",
+          "pin": "33",
+          "net": "GND",
+          "page": "Sheet 1",
+          "pad": "pad:U3:33",
+          "reason": ""
+        },
+        {
+          "id": "U3",
+          "ref": "U3",
+          "pin": "4",
+          "net": "+5V",
+          "page": "Sheet 1",
+          "pad": "pad:U3:4",
+          "reason": ""
+        },
+        {
+          "id": "U3",
+          "ref": "U3",
+          "pin": "8",
+          "net": "M8TXD",
+          "page": "Sheet 1",
+          "pad": "pad:U3:8",
+          "reason": ""
+        },
+        {
+          "id": "U3",
+          "ref": "U3",
+          "pin": "9",
+          "net": "M8RXD",
+          "page": "Sheet 1",
+          "pad": "pad:U3:9",
+          "reason": ""
+        },
+        {
+          "id": "U5",
+          "ref": "U5",
+          "pin": "1",
+          "net": "GATE_CMD",
+          "page": "Sheet 1",
+          "pad": "pad:U5:1",
+          "reason": ""
+        },
+        {
+          "id": "U5",
+          "ref": "U5",
+          "pin": "2",
+          "net": "+3V3",
+          "page": "Sheet 1",
+          "pad": "pad:U5:2",
+          "reason": ""
+        },
+        {
+          "id": "U5",
+          "ref": "U5",
+          "pin": "3",
+          "net": "CMP",
+          "page": "Sheet 1",
+          "pad": "pad:U5:3",
+          "reason": ""
+        },
+        {
+          "id": "U5",
+          "ref": "U5",
+          "pin": "4",
+          "net": "GND",
+          "page": "Sheet 1",
+          "pad": "pad:U5:4",
+          "reason": ""
+        },
+        {
+          "id": "U5",
+          "ref": "U5",
+          "pin": "5",
+          "net": "SCK",
+          "page": "Sheet 1",
+          "pad": "pad:U5:5",
+          "reason": ""
+        },
+        {
+          "id": "U5",
+          "ref": "U5",
+          "pin": "6",
+          "net": "L13",
+          "page": "Sheet 1",
+          "pad": "pad:U5:6",
+          "reason": ""
+        },
+        {
+          "id": "U5",
+          "ref": "U5",
+          "pin": "7",
+          "net": "L13",
+          "page": "Sheet 1",
+          "pad": "pad:U5:7",
+          "reason": ""
+        },
+        {
+          "id": "U5",
+          "ref": "U5",
+          "pin": "8",
+          "net": "+5V",
+          "page": "Sheet 1",
+          "pad": "pad:U5:8",
+          "reason": ""
+        },
+        {
+          "id": "X1",
+          "ref": "X1",
+          "pin": "1",
+          "net": "GND",
+          "page": "Sheet 1",
+          "pad": "pad:X1:1",
+          "reason": ""
+        },
+        {
+          "id": "X1",
+          "ref": "X1",
+          "pin": "2",
+          "net": "PWRIN",
+          "page": "Sheet 1",
+          "pad": "pad:X1:2",
+          "reason": ""
+        },
+        {
+          "id": "X1",
+          "ref": "X1",
+          "pin": "3",
+          "net": "GND",
+          "page": "Sheet 1",
+          "pad": "pad:X1:3",
+          "reason": ""
+        },
+        {
+          "id": "X2",
+          "ref": "X2",
+          "pin": "1",
+          "net": "XUSB",
+          "page": "Sheet 1",
+          "pad": "pad:X2:1",
+          "reason": ""
+        },
+        {
+          "id": "X2",
+          "ref": "X2",
+          "pin": "2",
+          "net": "D-",
+          "page": "Sheet 1",
+          "pad": "pad:X2:2",
+          "reason": ""
+        },
+        {
+          "id": "X2",
+          "ref": "X2",
+          "pin": "3",
+          "net": "D+",
+          "page": "Sheet 1",
+          "pad": "pad:X2:3",
+          "reason": ""
+        },
+        {
+          "id": "X2",
+          "ref": "X2",
+          "pin": "4",
+          "net": "UGND",
+          "page": "Sheet 1",
+          "pad": "pad:X2:4",
+          "reason": ""
+        },
+        {
+          "id": "X2",
+          "ref": "X2",
+          "pin": "P$1",
+          "net": "USHIELD",
+          "page": "Sheet 1",
+          "pad": "pad:X2:P$1",
+          "reason": ""
+        },
+        {
+          "id": "X2",
+          "ref": "X2",
+          "pin": "P$2",
+          "net": "USHIELD",
+          "page": "Sheet 1",
+          "pad": "pad:X2:P$2",
+          "reason": ""
+        },
+        {
+          "id": "Y1",
+          "ref": "Y1",
+          "pin": "1",
+          "net": "XT2",
+          "page": "Sheet 1",
+          "pad": "pad:Y1:1",
+          "reason": ""
+        },
+        {
+          "id": "Y1",
+          "ref": "Y1",
+          "pin": "2",
+          "net": "XT1",
+          "page": "Sheet 1",
+          "pad": "pad:Y1:2",
+          "reason": ""
+        },
+        {
+          "id": "Y2",
+          "ref": "Y2",
+          "pin": "1",
+          "net": "XTAL2",
+          "page": "Sheet 1",
+          "pad": "pad:Y2:1",
+          "reason": ""
+        },
+        {
+          "id": "Y2",
+          "ref": "Y2",
+          "pin": "2",
+          "net": "GND",
+          "page": "Sheet 1",
+          "pad": "pad:Y2:2",
+          "reason": ""
+        },
+        {
+          "id": "Y2",
+          "ref": "Y2",
+          "pin": "3",
+          "net": "XTAL1",
+          "page": "Sheet 1",
+          "pad": "pad:Y2:3",
+          "reason": ""
+        },
+        {
+          "id": "Z1",
+          "ref": "Z1",
+          "pin": "1",
+          "net": "D+",
+          "page": "Sheet 1",
+          "pad": "pad:Z1:1",
+          "reason": ""
+        },
+        {
+          "id": "Z1",
+          "ref": "Z1",
+          "pin": "2",
+          "net": "USHIELD",
+          "page": "Sheet 1",
+          "pad": "pad:Z1:2",
+          "reason": ""
+        },
+        {
+          "id": "Z2",
+          "ref": "Z2",
+          "pin": "1",
+          "net": "D-",
+          "page": "Sheet 1",
+          "pad": "pad:Z2:1",
+          "reason": ""
+        },
+        {
+          "id": "Z2",
+          "ref": "Z2",
+          "pin": "2",
+          "net": "USHIELD",
+          "page": "Sheet 1",
+          "pad": "pad:Z2:2",
+          "reason": ""
+        },
+        {
+          "id": "ZU4",
+          "ref": "ZU4",
+          "pin": "1",
+          "net": "RESET",
+          "page": "Sheet 1",
+          "pad": "pad:ZU4:1",
+          "reason": ""
+        },
+        {
+          "id": "ZU4",
+          "ref": "ZU4",
+          "pin": "10",
+          "net": "XTAL2",
+          "page": "Sheet 1",
+          "pad": "pad:ZU4:10",
+          "reason": ""
+        },
+        {
+          "id": "ZU4",
+          "ref": "ZU4",
+          "pin": "11",
+          "net": "IO5",
+          "page": "Sheet 1",
+          "pad": "pad:ZU4:11",
+          "reason": ""
+        },
+        {
+          "id": "ZU4",
+          "ref": "ZU4",
+          "pin": "12",
+          "net": "IO6",
+          "page": "Sheet 1",
+          "pad": "pad:ZU4:12",
+          "reason": ""
+        },
+        {
+          "id": "ZU4",
+          "ref": "ZU4",
+          "pin": "13",
+          "net": "IO7",
+          "page": "Sheet 1",
+          "pad": "pad:ZU4:13",
+          "reason": ""
+        },
+        {
+          "id": "ZU4",
+          "ref": "ZU4",
+          "pin": "14",
+          "net": "IO8",
+          "page": "Sheet 1",
+          "pad": "pad:ZU4:14",
+          "reason": ""
+        },
+        {
+          "id": "ZU4",
+          "ref": "ZU4",
+          "pin": "15",
+          "net": "IO9",
+          "page": "Sheet 1",
+          "pad": "pad:ZU4:15",
+          "reason": ""
+        },
+        {
+          "id": "ZU4",
+          "ref": "ZU4",
+          "pin": "16",
+          "net": "SS",
+          "page": "Sheet 1",
+          "pad": "pad:ZU4:16",
+          "reason": ""
+        },
+        {
+          "id": "ZU4",
+          "ref": "ZU4",
+          "pin": "17",
+          "net": "MOSI",
+          "page": "Sheet 1",
+          "pad": "pad:ZU4:17",
+          "reason": ""
+        },
+        {
+          "id": "ZU4",
+          "ref": "ZU4",
+          "pin": "18",
+          "net": "MISO",
+          "page": "Sheet 1",
+          "pad": "pad:ZU4:18",
+          "reason": ""
+        },
+        {
+          "id": "ZU4",
+          "ref": "ZU4",
+          "pin": "19",
+          "net": "SCK",
+          "page": "Sheet 1",
+          "pad": "pad:ZU4:19",
+          "reason": ""
+        },
+        {
+          "id": "ZU4",
+          "ref": "ZU4",
+          "pin": "2",
+          "net": "IO0",
+          "page": "Sheet 1",
+          "pad": "pad:ZU4:2",
+          "reason": ""
+        },
+        {
+          "id": "ZU4",
+          "ref": "ZU4",
+          "pin": "20",
+          "net": "AVCC",
+          "page": "Sheet 1",
+          "pad": "pad:ZU4:20",
+          "reason": ""
+        },
+        {
+          "id": "ZU4",
+          "ref": "ZU4",
+          "pin": "21",
+          "net": "AREF",
+          "page": "Sheet 1",
+          "pad": "pad:ZU4:21",
+          "reason": ""
+        },
+        {
+          "id": "ZU4",
+          "ref": "ZU4",
+          "pin": "22",
+          "net": "GND",
+          "page": "Sheet 1",
+          "pad": "pad:ZU4:22",
+          "reason": ""
+        },
+        {
+          "id": "ZU4",
+          "ref": "ZU4",
+          "pin": "23",
+          "net": "AD0",
+          "page": "Sheet 1",
+          "pad": "pad:ZU4:23",
+          "reason": ""
+        },
+        {
+          "id": "ZU4",
+          "ref": "ZU4",
+          "pin": "24",
+          "net": "AD1",
+          "page": "Sheet 1",
+          "pad": "pad:ZU4:24",
+          "reason": ""
+        },
+        {
+          "id": "ZU4",
+          "ref": "ZU4",
+          "pin": "25",
+          "net": "AD2",
+          "page": "Sheet 1",
+          "pad": "pad:ZU4:25",
+          "reason": ""
+        },
+        {
+          "id": "ZU4",
+          "ref": "ZU4",
+          "pin": "26",
+          "net": "AD3",
+          "page": "Sheet 1",
+          "pad": "pad:ZU4:26",
+          "reason": ""
+        },
+        {
+          "id": "ZU4",
+          "ref": "ZU4",
+          "pin": "27",
+          "net": "AD4/SDA",
+          "page": "Sheet 1",
+          "pad": "pad:ZU4:27",
+          "reason": ""
+        },
+        {
+          "id": "ZU4",
+          "ref": "ZU4",
+          "pin": "28",
+          "net": "AD5/SCL",
+          "page": "Sheet 1",
+          "pad": "pad:ZU4:28",
+          "reason": ""
+        },
+        {
+          "id": "ZU4",
+          "ref": "ZU4",
+          "pin": "3",
+          "net": "IO1",
+          "page": "Sheet 1",
+          "pad": "pad:ZU4:3",
+          "reason": ""
+        },
+        {
+          "id": "ZU4",
+          "ref": "ZU4",
+          "pin": "4",
+          "net": "IO2",
+          "page": "Sheet 1",
+          "pad": "pad:ZU4:4",
+          "reason": ""
+        },
+        {
+          "id": "ZU4",
+          "ref": "ZU4",
+          "pin": "5",
+          "net": "IO3",
+          "page": "Sheet 1",
+          "pad": "pad:ZU4:5",
+          "reason": ""
+        },
+        {
+          "id": "ZU4",
+          "ref": "ZU4",
+          "pin": "6",
+          "net": "IO4",
+          "page": "Sheet 1",
+          "pad": "pad:ZU4:6",
+          "reason": ""
+        },
+        {
+          "id": "ZU4",
+          "ref": "ZU4",
+          "pin": "7",
+          "net": "+5V",
+          "page": "Sheet 1",
+          "pad": "pad:ZU4:7",
+          "reason": ""
+        },
+        {
+          "id": "ZU4",
+          "ref": "ZU4",
+          "pin": "8",
+          "net": "GND",
+          "page": "Sheet 1",
+          "pad": "pad:ZU4:8",
+          "reason": ""
+        },
+        {
+          "id": "ZU4",
+          "ref": "ZU4",
+          "pin": "9",
+          "net": "XTAL1",
+          "page": "Sheet 1",
+          "pad": "pad:ZU4:9",
+          "reason": ""
+        }
+      ],
+      "change": {
+        "target": {
+          "id": "ON",
+          "ref": "ON",
+          "pin": "C",
+          "net": "GND",
+          "page": "Sheet 1",
+          "pad": "pad:ON:C",
+          "reason": ""
+        },
+        "to": "IO0",
+        "unchanged": [
+          "A"
+        ],
+        "lostNetPeers": [
+          "C1.1",
+          "C10.1",
+          "C11.2",
+          "C2.1",
+          "C3.1",
+          "C4.1",
+          "C6.1",
+          "C7.2",
+          "C9.2",
+          "GND_TP.X",
+          "GND_TP1.X",
+          "GROUND.1",
+          "ICSP.6",
+          "ICSP1.6",
+          "IOH.7",
+          "L.C",
+          "PC1.-",
+          "PC2.-",
+          "POWER.6",
+          "POWER.7",
+          "RESET.1",
+          "RESET.2",
+          "RN1.7",
+          "RN2.5",
+          "U1.1",
+          "U2.2",
+          "U3.3",
+          "U3.33",
+          "U5.4",
+          "X1.1",
+          "X1.3",
+          "Y2.2",
+          "ZU4.22",
+          "ZU4.8"
+        ],
+        "newNetPeers": [
+          "IOL.1",
+          "RN4.2",
+          "TP_0.X",
+          "ZU4.2"
+        ],
+        "removePins": [
+          "A",
+          "C"
+        ]
+      }
+    },
+    "buzzer": {
+      "rows": [
+        {
+          "id": "C1",
+          "ref": "C1",
+          "pin": "1",
+          "net": "3.3V",
+          "page": "Sheet 1",
+          "pad": "pad:C1:1",
+          "reason": ""
+        },
+        {
+          "id": "C1",
+          "ref": "C1",
+          "pin": "2",
+          "net": "GND",
+          "page": "Sheet 1",
+          "pad": "pad:C1:2",
+          "reason": ""
+        },
+        {
+          "id": "C2",
+          "ref": "C2",
+          "pin": "1",
+          "net": "3.3V",
+          "page": "Sheet 1",
+          "pad": "pad:C2:1",
+          "reason": ""
+        },
+        {
+          "id": "C2",
+          "ref": "C2",
+          "pin": "2",
+          "net": "GND",
+          "page": "Sheet 1",
+          "pad": "pad:C2:2",
+          "reason": ""
+        },
+        {
+          "id": "D1",
+          "ref": "D1",
+          "pin": "A",
+          "net": "N$4",
+          "page": "Sheet 1",
+          "pad": "pad:D1:A",
+          "reason": ""
+        },
+        {
+          "id": "D1",
+          "ref": "D1",
+          "pin": "C",
+          "net": "N$6",
+          "page": "Sheet 1",
+          "pad": "pad:D1:C",
+          "reason": ""
+        },
+        {
+          "id": "I2C",
+          "ref": "I2C",
+          "pin": "1",
+          "net": "SCL_PU1",
+          "page": "Sheet 1",
+          "pad": "pad:I2C:1",
+          "reason": ""
+        },
+        {
+          "id": "I2C",
+          "ref": "I2C",
+          "pin": "2",
+          "net": "3.3V",
+          "page": "Sheet 1",
+          "pad": "pad:I2C:2",
+          "reason": ""
+        },
+        {
+          "id": "I2C",
+          "ref": "I2C",
+          "pin": "3",
+          "net": "SDA_PU1",
+          "page": "Sheet 1",
+          "pad": "pad:I2C:3",
+          "reason": ""
+        },
+        {
+          "id": "J1",
+          "ref": "J1",
+          "pin": "1",
+          "net": "SCL",
+          "page": "Sheet 1",
+          "pad": "pad:J1:1",
+          "reason": ""
+        },
+        {
+          "id": "J1",
+          "ref": "J1",
+          "pin": "2",
+          "net": "SDA",
+          "page": "Sheet 1",
+          "pad": "pad:J1:2",
+          "reason": ""
+        },
+        {
+          "id": "J1",
+          "ref": "J1",
+          "pin": "3",
+          "net": "3.3V",
+          "page": "Sheet 1",
+          "pad": "pad:J1:3",
+          "reason": ""
+        },
+        {
+          "id": "J1",
+          "ref": "J1",
+          "pin": "4",
+          "net": "GND",
+          "page": "Sheet 1",
+          "pad": "pad:J1:4",
+          "reason": ""
+        },
+        {
+          "id": "J2",
+          "ref": "J2",
+          "pin": "1",
+          "net": "GND",
+          "page": "Sheet 1",
+          "pad": "pad:J2:1",
+          "reason": ""
+        },
+        {
+          "id": "J2",
+          "ref": "J2",
+          "pin": "2",
+          "net": "3.3V",
+          "page": "Sheet 1",
+          "pad": "pad:J2:2",
+          "reason": ""
+        },
+        {
+          "id": "J2",
+          "ref": "J2",
+          "pin": "3",
+          "net": "SDA",
+          "page": "Sheet 1",
+          "pad": "pad:J2:3",
+          "reason": ""
+        },
+        {
+          "id": "J2",
+          "ref": "J2",
+          "pin": "4",
+          "net": "SCL",
+          "page": "Sheet 1",
+          "pad": "pad:J2:4",
+          "reason": ""
+        },
+        {
+          "id": "J3",
+          "ref": "J3",
+          "pin": "1",
+          "net": "GND",
+          "page": "Sheet 1",
+          "pad": "pad:J3:1",
+          "reason": ""
+        },
+        {
+          "id": "J3",
+          "ref": "J3",
+          "pin": "2",
+          "net": "3.3V",
+          "page": "Sheet 1",
+          "pad": "pad:J3:2",
+          "reason": ""
+        },
+        {
+          "id": "J3",
+          "ref": "J3",
+          "pin": "3",
+          "net": "SDA",
+          "page": "Sheet 1",
+          "pad": "pad:J3:3",
+          "reason": ""
+        },
+        {
+          "id": "J3",
+          "ref": "J3",
+          "pin": "4",
+          "net": "SCL",
+          "page": "Sheet 1",
+          "pad": "pad:J3:4",
+          "reason": ""
+        },
+        {
+          "id": "J6",
+          "ref": "J6",
+          "pin": "1",
+          "net": "!RST",
+          "page": "Sheet 1",
+          "pad": "pad:J6:1",
+          "reason": ""
+        },
+        {
+          "id": "J6",
+          "ref": "J6",
+          "pin": "2",
+          "net": "!TRIGGER!",
+          "page": "Sheet 1",
+          "pad": "pad:J6:2",
+          "reason": ""
+        },
+        {
+          "id": "J6",
+          "ref": "J6",
+          "pin": "3",
+          "net": "GND",
+          "page": "Sheet 1",
+          "pad": "pad:J6:3",
+          "reason": ""
+        },
+        {
+          "id": "JP1",
+          "ref": "JP1",
+          "pin": "1",
+          "net": "N$16",
+          "page": "Sheet 1",
+          "pad": "pad:JP1:1",
+          "reason": ""
+        },
+        {
+          "id": "JP1",
+          "ref": "JP1",
+          "pin": "2",
+          "net": "N$4",
+          "page": "Sheet 1",
+          "pad": "pad:JP1:2",
+          "reason": ""
+        },
+        {
+          "id": "LS1",
+          "ref": "LS1",
+          "pin": "+",
+          "net": "N$6",
+          "page": "Sheet 1",
+          "pad": "pad:LS1:+",
+          "reason": ""
+        },
+        {
+          "id": "LS1",
+          "ref": "LS1",
+          "pin": "-",
+          "net": "N$4",
+          "page": "Sheet 1",
+          "pad": "pad:LS1:-",
+          "reason": ""
+        },
+        {
+          "id": "POWER",
+          "ref": "POWER",
+          "pin": "A",
+          "net": "N$3",
+          "page": "Sheet 1",
+          "pad": "pad:POWER:A",
+          "reason": ""
+        },
+        {
+          "id": "POWER",
+          "ref": "POWER",
+          "pin": "C",
+          "net": "GND",
+          "page": "Sheet 1",
+          "pad": "pad:POWER:C",
+          "reason": ""
+        },
+        {
+          "id": "PWR_LED",
+          "ref": "PWR_LED",
+          "pin": "1",
+          "net": "N$1",
+          "page": "Sheet 1",
+          "pad": "pad:PWR_LED:1",
+          "reason": ""
+        },
+        {
+          "id": "PWR_LED",
+          "ref": "PWR_LED",
+          "pin": "2",
+          "net": "3.3V",
+          "page": "Sheet 1",
+          "pad": "pad:PWR_LED:2",
+          "reason": ""
+        },
+        {
+          "id": "Q1",
+          "ref": "Q1",
+          "pin": "1",
+          "net": "GND",
+          "page": "Sheet 1",
+          "pad": "pad:Q1:1",
+          "reason": ""
+        },
+        {
+          "id": "Q1",
+          "ref": "Q1",
+          "pin": "2",
+          "net": "N$10",
+          "page": "Sheet 1",
+          "pad": "pad:Q1:2",
+          "reason": ""
+        },
+        {
+          "id": "Q1",
+          "ref": "Q1",
+          "pin": "3",
+          "net": "N$14",
+          "page": "Sheet 1",
+          "pad": "pad:Q1:3",
+          "reason": ""
+        },
+        {
+          "id": "Q1",
+          "ref": "Q1",
+          "pin": "4",
+          "net": "GND",
+          "page": "Sheet 1",
+          "pad": "pad:Q1:4",
+          "reason": ""
+        },
+        {
+          "id": "Q1",
+          "ref": "Q1",
+          "pin": "5",
+          "net": "N$11",
+          "page": "Sheet 1",
+          "pad": "pad:Q1:5",
+          "reason": ""
+        },
+        {
+          "id": "Q1",
+          "ref": "Q1",
+          "pin": "6",
+          "net": "N$15",
+          "page": "Sheet 1",
+          "pad": "pad:Q1:6",
+          "reason": ""
+        },
+        {
+          "id": "Q2",
+          "ref": "Q2",
+          "pin": "1",
+          "net": "GND",
+          "page": "Sheet 1",
+          "pad": "pad:Q2:1",
+          "reason": ""
+        },
+        {
+          "id": "Q2",
+          "ref": "Q2",
+          "pin": "2",
+          "net": "N$12",
+          "page": "Sheet 1",
+          "pad": "pad:Q2:2",
+          "reason": ""
+        },
+        {
+          "id": "Q2",
+          "ref": "Q2",
+          "pin": "3",
+          "net": "N$4",
+          "page": "Sheet 1",
+          "pad": "pad:Q2:3",
+          "reason": ""
+        },
+        {
+          "id": "Q2",
+          "ref": "Q2",
+          "pin": "4",
+          "net": "GND",
+          "page": "Sheet 1",
+          "pad": "pad:Q2:4",
+          "reason": ""
+        },
+        {
+          "id": "Q2",
+          "ref": "Q2",
+          "pin": "5",
+          "net": "N$2",
+          "page": "Sheet 1",
+          "pad": "pad:Q2:5",
+          "reason": ""
+        },
+        {
+          "id": "Q2",
+          "ref": "Q2",
+          "pin": "6",
+          "net": "N$13",
+          "page": "Sheet 1",
+          "pad": "pad:Q2:6",
+          "reason": ""
+        },
+        {
+          "id": "Q3",
+          "ref": "Q3",
+          "pin": "1",
+          "net": "N$5",
+          "page": "Sheet 1",
+          "pad": "pad:Q3:1",
+          "reason": ""
+        },
+        {
+          "id": "Q3",
+          "ref": "Q3",
+          "pin": "2",
+          "net": "3.3V",
+          "page": "Sheet 1",
+          "pad": "pad:Q3:2",
+          "reason": ""
+        },
+        {
+          "id": "Q3",
+          "ref": "Q3",
+          "pin": "3",
+          "net": "N$6",
+          "page": "Sheet 1",
+          "pad": "pad:Q3:3",
+          "reason": ""
+        },
+        {
+          "id": "R1",
+          "ref": "R1",
+          "pin": "1",
+          "net": "SDA",
+          "page": "Sheet 1",
+          "pad": "pad:R1:1",
+          "reason": ""
+        },
+        {
+          "id": "R1",
+          "ref": "R1",
+          "pin": "2",
+          "net": "SDA_PU1",
+          "page": "Sheet 1",
+          "pad": "pad:R1:2",
+          "reason": ""
+        },
+        {
+          "id": "R12",
+          "ref": "R12",
+          "pin": "1",
+          "net": "VOL_2",
+          "page": "Sheet 1",
+          "pad": "pad:R12:1",
+          "reason": ""
+        },
+        {
+          "id": "R12",
+          "ref": "R12",
+          "pin": "2",
+          "net": "N$11",
+          "page": "Sheet 1",
+          "pad": "pad:R12:2",
+          "reason": ""
+        },
+        {
+          "id": "R13",
+          "ref": "R13",
+          "pin": "1",
+          "net": "VOL_3",
+          "page": "Sheet 1",
+          "pad": "pad:R13:1",
+          "reason": ""
+        },
+        {
+          "id": "R13",
+          "ref": "R13",
+          "pin": "2",
+          "net": "N$10",
+          "page": "Sheet 1",
+          "pad": "pad:R13:2",
+          "reason": ""
+        },
+        {
+          "id": "R14",
+          "ref": "R14",
+          "pin": "1",
+          "net": "N$14",
+          "page": "Sheet 1",
+          "pad": "pad:R14:1",
+          "reason": ""
+        },
+        {
+          "id": "R14",
+          "ref": "R14",
+          "pin": "2",
+          "net": "N$4",
+          "page": "Sheet 1",
+          "pad": "pad:R14:2",
+          "reason": ""
+        },
+        {
+          "id": "R15",
+          "ref": "R15",
+          "pin": "1",
+          "net": "N$15",
+          "page": "Sheet 1",
+          "pad": "pad:R15:1",
+          "reason": ""
+        },
+        {
+          "id": "R15",
+          "ref": "R15",
+          "pin": "2",
+          "net": "N$16",
+          "page": "Sheet 1",
+          "pad": "pad:R15:2",
+          "reason": ""
+        },
+        {
+          "id": "R17",
+          "ref": "R17",
+          "pin": "1",
+          "net": "N$13",
+          "page": "Sheet 1",
+          "pad": "pad:R17:1",
+          "reason": ""
+        },
+        {
+          "id": "R17",
+          "ref": "R17",
+          "pin": "2",
+          "net": "N$4",
+          "page": "Sheet 1",
+          "pad": "pad:R17:2",
+          "reason": ""
+        },
+        {
+          "id": "R2",
+          "ref": "R2",
+          "pin": "1",
+          "net": "SCL",
+          "page": "Sheet 1",
+          "pad": "pad:R2:1",
+          "reason": ""
+        },
+        {
+          "id": "R2",
+          "ref": "R2",
+          "pin": "2",
+          "net": "SCL_PU1",
+          "page": "Sheet 1",
+          "pad": "pad:R2:2",
+          "reason": ""
+        },
+        {
+          "id": "R3",
+          "ref": "R3",
+          "pin": "1",
+          "net": "!RST",
+          "page": "Sheet 1",
+          "pad": "pad:R3:1",
+          "reason": ""
+        },
+        {
+          "id": "R3",
+          "ref": "R3",
+          "pin": "2",
+          "net": "3.3V",
+          "page": "Sheet 1",
+          "pad": "pad:R3:2",
+          "reason": ""
+        },
+        {
+          "id": "R4",
+          "ref": "R4",
+          "pin": "1",
+          "net": "N$3",
+          "page": "Sheet 1",
+          "pad": "pad:R4:1",
+          "reason": ""
+        },
+        {
+          "id": "R4",
+          "ref": "R4",
+          "pin": "2",
+          "net": "N$1",
+          "page": "Sheet 1",
+          "pad": "pad:R4:2",
+          "reason": ""
+        },
+        {
+          "id": "R5",
+          "ref": "R5",
+          "pin": "1",
+          "net": "VOL_0",
+          "page": "Sheet 1",
+          "pad": "pad:R5:1",
+          "reason": ""
+        },
+        {
+          "id": "R5",
+          "ref": "R5",
+          "pin": "2",
+          "net": "N$2",
+          "page": "Sheet 1",
+          "pad": "pad:R5:2",
+          "reason": ""
+        },
+        {
+          "id": "R6",
+          "ref": "R6",
+          "pin": "1",
+          "net": "N$8",
+          "page": "Sheet 1",
+          "pad": "pad:R6:1",
+          "reason": ""
+        },
+        {
+          "id": "R6",
+          "ref": "R6",
+          "pin": "2",
+          "net": "N$7",
+          "page": "Sheet 1",
+          "pad": "pad:R6:2",
+          "reason": ""
+        },
+        {
+          "id": "R7",
+          "ref": "R7",
+          "pin": "1",
+          "net": "BUZZER",
+          "page": "Sheet 1",
+          "pad": "pad:R7:1",
+          "reason": ""
+        },
+        {
+          "id": "R7",
+          "ref": "R7",
+          "pin": "2",
+          "net": "N$5",
+          "page": "Sheet 1",
+          "pad": "pad:R7:2",
+          "reason": ""
+        },
+        {
+          "id": "R8",
+          "ref": "R8",
+          "pin": "1",
+          "net": "VOL_1",
+          "page": "Sheet 1",
+          "pad": "pad:R8:1",
+          "reason": ""
+        },
+        {
+          "id": "R8",
+          "ref": "R8",
+          "pin": "2",
+          "net": "N$12",
+          "page": "Sheet 1",
+          "pad": "pad:R8:2",
+          "reason": ""
+        },
+        {
+          "id": "R9",
+          "ref": "R9",
+          "pin": "P$1",
+          "net": "N$15",
+          "page": "Sheet 1",
+          "pad": "pad:R9:P$1",
+          "reason": ""
+        },
+        {
+          "id": "R9",
+          "ref": "R9",
+          "pin": "P$2",
+          "net": "N$4",
+          "page": "Sheet 1",
+          "pad": "pad:R9:P$2",
+          "reason": ""
+        },
+        {
+          "id": "STAT",
+          "ref": "STAT",
+          "pin": "1",
+          "net": "GND",
+          "page": "Sheet 1",
+          "pad": "pad:STAT:1",
+          "reason": ""
+        },
+        {
+          "id": "STAT",
+          "ref": "STAT",
+          "pin": "2",
+          "net": "N$8",
+          "page": "Sheet 1",
+          "pad": "pad:STAT:2",
+          "reason": ""
+        },
+        {
+          "id": "STATUS",
+          "ref": "STATUS",
+          "pin": "A",
+          "net": "STAT",
+          "page": "Sheet 1",
+          "pad": "pad:STATUS:A",
+          "reason": ""
+        },
+        {
+          "id": "STATUS",
+          "ref": "STATUS",
+          "pin": "C",
+          "net": "N$7",
+          "page": "Sheet 1",
+          "pad": "pad:STATUS:C",
+          "reason": ""
+        },
+        {
+          "id": "U4",
+          "ref": "U4",
+          "pin": "1",
+          "net": "3.3V",
+          "page": "Sheet 1",
+          "pad": "pad:U4:1",
+          "reason": ""
+        },
+        {
+          "id": "U4",
+          "ref": "U4",
+          "pin": "11",
+          "net": "VOL_3",
+          "page": "Sheet 1",
+          "pad": "pad:U4:11",
+          "reason": ""
+        },
+        {
+          "id": "U4",
+          "ref": "U4",
+          "pin": "12",
+          "net": "VOL_2",
+          "page": "Sheet 1",
+          "pad": "pad:U4:12",
+          "reason": ""
+        },
+        {
+          "id": "U4",
+          "ref": "U4",
+          "pin": "13",
+          "net": "STAT",
+          "page": "Sheet 1",
+          "pad": "pad:U4:13",
+          "reason": ""
+        },
+        {
+          "id": "U4",
+          "ref": "U4",
+          "pin": "14",
+          "net": "GND",
+          "page": "Sheet 1",
+          "pad": "pad:U4:14",
+          "reason": ""
+        },
+        {
+          "id": "U4",
+          "ref": "U4",
+          "pin": "2",
+          "net": "VOL_1",
+          "page": "Sheet 1",
+          "pad": "pad:U4:2",
+          "reason": ""
+        },
+        {
+          "id": "U4",
+          "ref": "U4",
+          "pin": "3",
+          "net": "VOL_0",
+          "page": "Sheet 1",
+          "pad": "pad:U4:3",
+          "reason": ""
+        },
+        {
+          "id": "U4",
+          "ref": "U4",
+          "pin": "4",
+          "net": "!RST",
+          "page": "Sheet 1",
+          "pad": "pad:U4:4",
+          "reason": ""
+        },
+        {
+          "id": "U4",
+          "ref": "U4",
+          "pin": "6",
+          "net": "BUZZER",
+          "page": "Sheet 1",
+          "pad": "pad:U4:6",
+          "reason": ""
+        },
+        {
+          "id": "U4",
+          "ref": "U4",
+          "pin": "7",
+          "net": "SDA",
+          "page": "Sheet 1",
+          "pad": "pad:U4:7",
+          "reason": ""
+        },
+        {
+          "id": "U4",
+          "ref": "U4",
+          "pin": "8",
+          "net": "!TRIGGER!",
+          "page": "Sheet 1",
+          "pad": "pad:U4:8",
+          "reason": ""
+        },
+        {
+          "id": "U4",
+          "ref": "U4",
+          "pin": "9",
+          "net": "SCL",
+          "page": "Sheet 1",
+          "pad": "pad:U4:9",
+          "reason": ""
+        }
+      ],
+      "change": {
+        "target": {
+          "id": "R1",
+          "ref": "R1",
+          "pin": "1",
+          "net": "SDA",
+          "page": "Sheet 1",
+          "pad": "pad:R1:1",
+          "reason": ""
+        },
+        "to": "!RST",
+        "unchanged": [
+          "2"
+        ],
+        "lostNetPeers": [
+          "J1.2",
+          "J2.3",
+          "J3.3",
+          "U4.7"
+        ],
+        "newNetPeers": [
+          "J6.1",
+          "R3.1",
+          "U4.4"
+        ],
+        "removePins": [
+          "1",
+          "2"
+        ]
+      }
+    },
+    "oled09": {
+      "rows": [
+        {
+          "id": "C1",
+          "ref": "C1",
+          "pin": "1",
+          "net": "N$2",
+          "page": "Sheet 1",
+          "pad": "pad:C1:1",
+          "reason": ""
+        },
+        {
+          "id": "C1",
+          "ref": "C1",
+          "pin": "2",
+          "net": "N$4",
+          "page": "Sheet 1",
+          "pad": "pad:C1:2",
+          "reason": ""
+        },
+        {
+          "id": "C2",
+          "ref": "C2",
+          "pin": "1",
+          "net": "N$17",
+          "page": "Sheet 1",
+          "pad": "pad:C2:1",
+          "reason": ""
+        },
+        {
+          "id": "C2",
+          "ref": "C2",
+          "pin": "2",
+          "net": "N$1",
+          "page": "Sheet 1",
+          "pad": "pad:C2:2",
+          "reason": ""
+        },
+        {
+          "id": "C4",
+          "ref": "C4",
+          "pin": "1",
+          "net": "3.3V",
+          "page": "Sheet 1",
+          "pad": "pad:C4:1",
+          "reason": ""
+        },
+        {
+          "id": "C4",
+          "ref": "C4",
+          "pin": "2",
+          "net": "GND",
+          "page": "Sheet 1",
+          "pad": "pad:C4:2",
+          "reason": ""
+        },
+        {
+          "id": "C5",
+          "ref": "C5",
+          "pin": "1",
+          "net": "N$6",
+          "page": "Sheet 1",
+          "pad": "pad:C5:1",
+          "reason": ""
+        },
+        {
+          "id": "C5",
+          "ref": "C5",
+          "pin": "2",
+          "net": "GND",
+          "page": "Sheet 1",
+          "pad": "pad:C5:2",
+          "reason": ""
+        },
+        {
+          "id": "C7",
+          "ref": "C7",
+          "pin": "1",
+          "net": "GND",
+          "page": "Sheet 1",
+          "pad": "pad:C7:1",
+          "reason": ""
+        },
+        {
+          "id": "C7",
+          "ref": "C7",
+          "pin": "2",
+          "net": "N$7",
+          "page": "Sheet 1",
+          "pad": "pad:C7:2",
+          "reason": ""
+        },
+        {
+          "id": "C8",
+          "ref": "C8",
+          "pin": "1",
+          "net": "GND",
+          "page": "Sheet 1",
+          "pad": "pad:C8:1",
+          "reason": ""
+        },
+        {
+          "id": "C8",
+          "ref": "C8",
+          "pin": "2",
+          "net": "3.3V",
+          "page": "Sheet 1",
+          "pad": "pad:C8:2",
+          "reason": ""
+        },
+        {
+          "id": "I2C",
+          "ref": "I2C",
+          "pin": "1",
+          "net": "N$8",
+          "page": "Sheet 1",
+          "pad": "pad:I2C:1",
+          "reason": ""
+        },
+        {
+          "id": "I2C",
+          "ref": "I2C",
+          "pin": "2",
+          "net": "3.3V",
+          "page": "Sheet 1",
+          "pad": "pad:I2C:2",
+          "reason": ""
+        },
+        {
+          "id": "I2C",
+          "ref": "I2C",
+          "pin": "3",
+          "net": "N$5",
+          "page": "Sheet 1",
+          "pad": "pad:I2C:3",
+          "reason": ""
+        },
+        {
+          "id": "J1",
+          "ref": "J1",
+          "pin": "1",
+          "net": "GND",
+          "page": "Sheet 1",
+          "pad": "pad:J1:1",
+          "reason": ""
+        },
+        {
+          "id": "J1",
+          "ref": "J1",
+          "pin": "2",
+          "net": "3.3V",
+          "page": "Sheet 1",
+          "pad": "pad:J1:2",
+          "reason": ""
+        },
+        {
+          "id": "J1",
+          "ref": "J1",
+          "pin": "3",
+          "net": "SDA",
+          "page": "Sheet 1",
+          "pad": "pad:J1:3",
+          "reason": ""
+        },
+        {
+          "id": "J1",
+          "ref": "J1",
+          "pin": "4",
+          "net": "SCL",
+          "page": "Sheet 1",
+          "pad": "pad:J1:4",
+          "reason": ""
+        },
+        {
+          "id": "J3",
+          "ref": "J3",
+          "pin": "1",
+          "net": "GND",
+          "page": "Sheet 1",
+          "pad": "pad:J3:1",
+          "reason": ""
+        },
+        {
+          "id": "J3",
+          "ref": "J3",
+          "pin": "2",
+          "net": "3.3V",
+          "page": "Sheet 1",
+          "pad": "pad:J3:2",
+          "reason": ""
+        },
+        {
+          "id": "J3",
+          "ref": "J3",
+          "pin": "3",
+          "net": "SDA",
+          "page": "Sheet 1",
+          "pad": "pad:J3:3",
+          "reason": ""
+        },
+        {
+          "id": "J3",
+          "ref": "J3",
+          "pin": "4",
+          "net": "SCL",
+          "page": "Sheet 1",
+          "pad": "pad:J3:4",
+          "reason": ""
+        },
+        {
+          "id": "R1",
+          "ref": "R1",
+          "pin": "1",
+          "net": "SCL",
+          "page": "Sheet 1",
+          "pad": "pad:R1:1",
+          "reason": ""
+        },
+        {
+          "id": "R1",
+          "ref": "R1",
+          "pin": "2",
+          "net": "N$5",
+          "page": "Sheet 1",
+          "pad": "pad:R1:2",
+          "reason": ""
+        },
+        {
+          "id": "R2",
+          "ref": "R2",
+          "pin": "1",
+          "net": "SDA",
+          "page": "Sheet 1",
+          "pad": "pad:R2:1",
+          "reason": ""
+        },
+        {
+          "id": "R2",
+          "ref": "R2",
+          "pin": "2",
+          "net": "N$8",
+          "page": "Sheet 1",
+          "pad": "pad:R2:2",
+          "reason": ""
+        },
+        {
+          "id": "R3",
+          "ref": "R3",
+          "pin": "1",
+          "net": "GND",
+          "page": "Sheet 1",
+          "pad": "pad:R3:1",
+          "reason": ""
+        },
+        {
+          "id": "R3",
+          "ref": "R3",
+          "pin": "2",
+          "net": "N$9",
+          "page": "Sheet 1",
+          "pad": "pad:R3:2",
+          "reason": ""
+        },
+        {
+          "id": "R4",
+          "ref": "R4",
+          "pin": "1",
+          "net": "!RST!",
+          "page": "Sheet 1",
+          "pad": "pad:R4:1",
+          "reason": ""
+        },
+        {
+          "id": "R4",
+          "ref": "R4",
+          "pin": "2",
+          "net": "3.3V",
+          "page": "Sheet 1",
+          "pad": "pad:R4:2",
+          "reason": ""
+        },
+        {
+          "id": "TP1",
+          "ref": "TP1",
+          "pin": "1",
+          "net": "SCL",
+          "page": "Sheet 1",
+          "pad": "pad:TP1:1",
+          "reason": ""
+        },
+        {
+          "id": "TP2",
+          "ref": "TP2",
+          "pin": "1",
+          "net": "SDA",
+          "page": "Sheet 1",
+          "pad": "pad:TP2:1",
+          "reason": ""
+        },
+        {
+          "id": "TP3",
+          "ref": "TP3",
+          "pin": "1",
+          "net": "3.3V",
+          "page": "Sheet 1",
+          "pad": "pad:TP3:1",
+          "reason": ""
+        },
+        {
+          "id": "TP4",
+          "ref": "TP4",
+          "pin": "1",
+          "net": "GND",
+          "page": "Sheet 1",
+          "pad": "pad:TP4:1",
+          "reason": ""
+        },
+        {
+          "id": "U2",
+          "ref": "U2",
+          "pin": "1",
+          "net": "GND",
+          "page": "Sheet 1",
+          "pad": "pad:U2:1",
+          "reason": ""
+        },
+        {
+          "id": "U2",
+          "ref": "U2",
+          "pin": "2",
+          "net": "!RST!",
+          "page": "Sheet 1",
+          "pad": "pad:U2:2",
+          "reason": ""
+        },
+        {
+          "id": "U2",
+          "ref": "U2",
+          "pin": "3",
+          "net": "3.3V",
+          "page": "Sheet 1",
+          "pad": "pad:U2:3",
+          "reason": ""
+        },
+        {
+          "id": "U3",
+          "ref": "U3",
+          "pin": "1",
+          "net": "N$1",
+          "page": "Sheet 1",
+          "pad": "pad:U3:1",
+          "reason": ""
+        },
+        {
+          "id": "U3",
+          "ref": "U3",
+          "pin": "10",
+          "net": "SCL",
+          "page": "Sheet 1",
+          "pad": "pad:U3:10",
+          "reason": ""
+        },
+        {
+          "id": "U3",
+          "ref": "U3",
+          "pin": "11",
+          "net": "SDA",
+          "page": "Sheet 1",
+          "pad": "pad:U3:11",
+          "reason": ""
+        },
+        {
+          "id": "U3",
+          "ref": "U3",
+          "pin": "12",
+          "net": "N$9",
+          "page": "Sheet 1",
+          "pad": "pad:U3:12",
+          "reason": ""
+        },
+        {
+          "id": "U3",
+          "ref": "U3",
+          "pin": "13",
+          "net": "N$6",
+          "page": "Sheet 1",
+          "pad": "pad:U3:13",
+          "reason": ""
+        },
+        {
+          "id": "U3",
+          "ref": "U3",
+          "pin": "14",
+          "net": "N$7",
+          "page": "Sheet 1",
+          "pad": "pad:U3:14",
+          "reason": ""
+        },
+        {
+          "id": "U3",
+          "ref": "U3",
+          "pin": "2",
+          "net": "N$17",
+          "page": "Sheet 1",
+          "pad": "pad:U3:2",
+          "reason": ""
+        },
+        {
+          "id": "U3",
+          "ref": "U3",
+          "pin": "3",
+          "net": "N$4",
+          "page": "Sheet 1",
+          "pad": "pad:U3:3",
+          "reason": ""
+        },
+        {
+          "id": "U3",
+          "ref": "U3",
+          "pin": "4",
+          "net": "N$2",
+          "page": "Sheet 1",
+          "pad": "pad:U3:4",
+          "reason": ""
+        },
+        {
+          "id": "U3",
+          "ref": "U3",
+          "pin": "5",
+          "net": "3.3V",
+          "page": "Sheet 1",
+          "pad": "pad:U3:5",
+          "reason": ""
+        },
+        {
+          "id": "U3",
+          "ref": "U3",
+          "pin": "7",
+          "net": "GND",
+          "page": "Sheet 1",
+          "pad": "pad:U3:7",
+          "reason": ""
+        },
+        {
+          "id": "U3",
+          "ref": "U3",
+          "pin": "8",
+          "net": "3.3V",
+          "page": "Sheet 1",
+          "pad": "pad:U3:8",
+          "reason": ""
+        },
+        {
+          "id": "U3",
+          "ref": "U3",
+          "pin": "9",
+          "net": "!RST!",
+          "page": "Sheet 1",
+          "pad": "pad:U3:9",
+          "reason": ""
+        }
+      ],
+      "change": {
+        "target": {
+          "id": "R1",
+          "ref": "R1",
+          "pin": "1",
+          "net": "SCL",
+          "page": "Sheet 1",
+          "pad": "pad:R1:1",
+          "reason": ""
+        },
+        "to": "!RST!",
+        "unchanged": [
+          "2"
+        ],
+        "lostNetPeers": [
+          "J1.4",
+          "J3.4",
+          "TP1.1",
+          "U3.10"
+        ],
+        "newNetPeers": [
+          "R4.1",
+          "U2.2",
+          "U3.9"
+        ],
+        "removePins": [
+          "1",
+          "2"
+        ]
+      }
+    },
+    "oled13": {
+      "rows": [
+        {
+          "id": "ADDR",
+          "ref": "ADDR",
+          "pin": "1",
+          "net": "GND",
+          "page": "Sheet 1",
+          "pad": "pad:ADDR:1",
+          "reason": ""
+        },
+        {
+          "id": "ADDR",
+          "ref": "ADDR",
+          "pin": "2",
+          "net": "D/!C!",
+          "page": "Sheet 1",
+          "pad": "pad:ADDR:2",
+          "reason": ""
+        },
+        {
+          "id": "C1",
+          "ref": "C1",
+          "pin": "1",
+          "net": "VCC",
+          "page": "Sheet 1",
+          "pad": "pad:C1:1",
+          "reason": ""
+        },
+        {
+          "id": "C1",
+          "ref": "C1",
+          "pin": "2",
+          "net": "GND",
+          "page": "Sheet 1",
+          "pad": "pad:C1:2",
+          "reason": ""
+        },
+        {
+          "id": "C2",
+          "ref": "C2",
+          "pin": "1",
+          "net": "C1P",
+          "page": "Sheet 1",
+          "pad": "pad:C2:1",
+          "reason": ""
+        },
+        {
+          "id": "C2",
+          "ref": "C2",
+          "pin": "2",
+          "net": "C1N",
+          "page": "Sheet 1",
+          "pad": "pad:C2:2",
+          "reason": ""
+        },
+        {
+          "id": "C3",
+          "ref": "C3",
+          "pin": "1",
+          "net": "C2P",
+          "page": "Sheet 1",
+          "pad": "pad:C3:1",
+          "reason": ""
+        },
+        {
+          "id": "C3",
+          "ref": "C3",
+          "pin": "2",
+          "net": "C2N",
+          "page": "Sheet 1",
+          "pad": "pad:C3:2",
+          "reason": ""
+        },
+        {
+          "id": "C4",
+          "ref": "C4",
+          "pin": "1",
+          "net": "VDD",
+          "page": "Sheet 1",
+          "pad": "pad:C4:1",
+          "reason": ""
+        },
+        {
+          "id": "C4",
+          "ref": "C4",
+          "pin": "2",
+          "net": "GND",
+          "page": "Sheet 1",
+          "pad": "pad:C4:2",
+          "reason": ""
+        },
+        {
+          "id": "C5",
+          "ref": "C5",
+          "pin": "1",
+          "net": "VCOMH",
+          "page": "Sheet 1",
+          "pad": "pad:C5:1",
+          "reason": ""
+        },
+        {
+          "id": "C5",
+          "ref": "C5",
+          "pin": "2",
+          "net": "GND",
+          "page": "Sheet 1",
+          "pad": "pad:C5:2",
+          "reason": ""
+        },
+        {
+          "id": "C6",
+          "ref": "C6",
+          "pin": "1",
+          "net": "VDD",
+          "page": "Sheet 1",
+          "pad": "pad:C6:1",
+          "reason": ""
+        },
+        {
+          "id": "C6",
+          "ref": "C6",
+          "pin": "2",
+          "net": "GND",
+          "page": "Sheet 1",
+          "pad": "pad:C6:2",
+          "reason": ""
+        },
+        {
+          "id": "C7",
+          "ref": "C7",
+          "pin": "1",
+          "net": "!RESET!",
+          "page": "Sheet 1",
+          "pad": "pad:C7:1",
+          "reason": ""
+        },
+        {
+          "id": "C7",
+          "ref": "C7",
+          "pin": "2",
+          "net": "GND",
+          "page": "Sheet 1",
+          "pad": "pad:C7:2",
+          "reason": ""
+        },
+        {
+          "id": "I2C",
+          "ref": "I2C",
+          "pin": "1",
+          "net": "N$5",
+          "page": "Sheet 1",
+          "pad": "pad:I2C:1",
+          "reason": ""
+        },
+        {
+          "id": "I2C",
+          "ref": "I2C",
+          "pin": "2",
+          "net": "VDD",
+          "page": "Sheet 1",
+          "pad": "pad:I2C:2",
+          "reason": ""
+        },
+        {
+          "id": "I2C",
+          "ref": "I2C",
+          "pin": "3",
+          "net": "N$4",
+          "page": "Sheet 1",
+          "pad": "pad:I2C:3",
+          "reason": ""
+        },
+        {
+          "id": "J1",
+          "ref": "J1",
+          "pin": "1",
+          "net": "GND",
+          "page": "Sheet 1",
+          "pad": "pad:J1:1",
+          "reason": ""
+        },
+        {
+          "id": "J1",
+          "ref": "J1",
+          "pin": "2",
+          "net": "VDD",
+          "page": "Sheet 1",
+          "pad": "pad:J1:2",
+          "reason": ""
+        },
+        {
+          "id": "J1",
+          "ref": "J1",
+          "pin": "3",
+          "net": "SDA",
+          "page": "Sheet 1",
+          "pad": "pad:J1:3",
+          "reason": ""
+        },
+        {
+          "id": "J1",
+          "ref": "J1",
+          "pin": "4",
+          "net": "SCL",
+          "page": "Sheet 1",
+          "pad": "pad:J1:4",
+          "reason": ""
+        },
+        {
+          "id": "J2",
+          "ref": "J2",
+          "pin": "1",
+          "net": "GND",
+          "page": "Sheet 1",
+          "pad": "pad:J2:1",
+          "reason": ""
+        },
+        {
+          "id": "J2",
+          "ref": "J2",
+          "pin": "2",
+          "net": "VDD",
+          "page": "Sheet 1",
+          "pad": "pad:J2:2",
+          "reason": ""
+        },
+        {
+          "id": "J2",
+          "ref": "J2",
+          "pin": "3",
+          "net": "SDA",
+          "page": "Sheet 1",
+          "pad": "pad:J2:3",
+          "reason": ""
+        },
+        {
+          "id": "J2",
+          "ref": "J2",
+          "pin": "4",
+          "net": "SCL",
+          "page": "Sheet 1",
+          "pad": "pad:J2:4",
+          "reason": ""
+        },
+        {
+          "id": "J3",
+          "ref": "J3",
+          "pin": "1",
+          "net": "GND",
+          "page": "Sheet 1",
+          "pad": "pad:J3:1",
+          "reason": ""
+        },
+        {
+          "id": "J3",
+          "ref": "J3",
+          "pin": "2",
+          "net": "VDD",
+          "page": "Sheet 1",
+          "pad": "pad:J3:2",
+          "reason": ""
+        },
+        {
+          "id": "J3",
+          "ref": "J3",
+          "pin": "3",
+          "net": "SDA",
+          "page": "Sheet 1",
+          "pad": "pad:J3:3",
+          "reason": ""
+        },
+        {
+          "id": "J3",
+          "ref": "J3",
+          "pin": "4",
+          "net": "SCL",
+          "page": "Sheet 1",
+          "pad": "pad:J3:4",
+          "reason": ""
+        },
+        {
+          "id": "OLED",
+          "ref": "OLED",
+          "pin": "1",
+          "net": "GND",
+          "page": "Sheet 1",
+          "pad": "pad:OLED:1",
+          "reason": ""
+        },
+        {
+          "id": "OLED",
+          "ref": "OLED",
+          "pin": "10",
+          "net": "GND",
+          "page": "Sheet 1",
+          "pad": "pad:OLED:10",
+          "reason": ""
+        },
+        {
+          "id": "OLED",
+          "ref": "OLED",
+          "pin": "11",
+          "net": "VDD",
+          "page": "Sheet 1",
+          "pad": "pad:OLED:11",
+          "reason": ""
+        },
+        {
+          "id": "OLED",
+          "ref": "OLED",
+          "pin": "12",
+          "net": "GND",
+          "page": "Sheet 1",
+          "pad": "pad:OLED:12",
+          "reason": ""
+        },
+        {
+          "id": "OLED",
+          "ref": "OLED",
+          "pin": "13",
+          "net": "GND",
+          "page": "Sheet 1",
+          "pad": "pad:OLED:13",
+          "reason": ""
+        },
+        {
+          "id": "OLED",
+          "ref": "OLED",
+          "pin": "14",
+          "net": "!RESET!",
+          "page": "Sheet 1",
+          "pad": "pad:OLED:14",
+          "reason": ""
+        },
+        {
+          "id": "OLED",
+          "ref": "OLED",
+          "pin": "15",
+          "net": "D/!C!",
+          "page": "Sheet 1",
+          "pad": "pad:OLED:15",
+          "reason": ""
+        },
+        {
+          "id": "OLED",
+          "ref": "OLED",
+          "pin": "16",
+          "net": "GND",
+          "page": "Sheet 1",
+          "pad": "pad:OLED:16",
+          "reason": ""
+        },
+        {
+          "id": "OLED",
+          "ref": "OLED",
+          "pin": "17",
+          "net": "GND",
+          "page": "Sheet 1",
+          "pad": "pad:OLED:17",
+          "reason": ""
+        },
+        {
+          "id": "OLED",
+          "ref": "OLED",
+          "pin": "18",
+          "net": "SCL",
+          "page": "Sheet 1",
+          "pad": "pad:OLED:18",
+          "reason": ""
+        },
+        {
+          "id": "OLED",
+          "ref": "OLED",
+          "pin": "19",
+          "net": "SDA",
+          "page": "Sheet 1",
+          "pad": "pad:OLED:19",
+          "reason": ""
+        },
+        {
+          "id": "OLED",
+          "ref": "OLED",
+          "pin": "2",
+          "net": "C2P",
+          "page": "Sheet 1",
+          "pad": "pad:OLED:2",
+          "reason": ""
+        },
+        {
+          "id": "OLED",
+          "ref": "OLED",
+          "pin": "20",
+          "net": "SDA",
+          "page": "Sheet 1",
+          "pad": "pad:OLED:20",
+          "reason": ""
+        },
+        {
+          "id": "OLED",
+          "ref": "OLED",
+          "pin": "21",
+          "net": "GND",
+          "page": "Sheet 1",
+          "pad": "pad:OLED:21",
+          "reason": ""
+        },
+        {
+          "id": "OLED",
+          "ref": "OLED",
+          "pin": "22",
+          "net": "GND",
+          "page": "Sheet 1",
+          "pad": "pad:OLED:22",
+          "reason": ""
+        },
+        {
+          "id": "OLED",
+          "ref": "OLED",
+          "pin": "23",
+          "net": "GND",
+          "page": "Sheet 1",
+          "pad": "pad:OLED:23",
+          "reason": ""
+        },
+        {
+          "id": "OLED",
+          "ref": "OLED",
+          "pin": "24",
+          "net": "GND",
+          "page": "Sheet 1",
+          "pad": "pad:OLED:24",
+          "reason": ""
+        },
+        {
+          "id": "OLED",
+          "ref": "OLED",
+          "pin": "25",
+          "net": "GND",
+          "page": "Sheet 1",
+          "pad": "pad:OLED:25",
+          "reason": ""
+        },
+        {
+          "id": "OLED",
+          "ref": "OLED",
+          "pin": "26",
+          "net": "IREF",
+          "page": "Sheet 1",
+          "pad": "pad:OLED:26",
+          "reason": ""
+        },
+        {
+          "id": "OLED",
+          "ref": "OLED",
+          "pin": "27",
+          "net": "VCOMH",
+          "page": "Sheet 1",
+          "pad": "pad:OLED:27",
+          "reason": ""
+        },
+        {
+          "id": "OLED",
+          "ref": "OLED",
+          "pin": "28",
+          "net": "VCC",
+          "page": "Sheet 1",
+          "pad": "pad:OLED:28",
+          "reason": ""
+        },
+        {
+          "id": "OLED",
+          "ref": "OLED",
+          "pin": "29",
+          "net": "GND",
+          "page": "Sheet 1",
+          "pad": "pad:OLED:29",
+          "reason": ""
+        },
+        {
+          "id": "OLED",
+          "ref": "OLED",
+          "pin": "3",
+          "net": "C2N",
+          "page": "Sheet 1",
+          "pad": "pad:OLED:3",
+          "reason": ""
+        },
+        {
+          "id": "OLED",
+          "ref": "OLED",
+          "pin": "30",
+          "net": "GND",
+          "page": "Sheet 1",
+          "pad": "pad:OLED:30",
+          "reason": ""
+        },
+        {
+          "id": "OLED",
+          "ref": "OLED",
+          "pin": "4",
+          "net": "C1P",
+          "page": "Sheet 1",
+          "pad": "pad:OLED:4",
+          "reason": ""
+        },
+        {
+          "id": "OLED",
+          "ref": "OLED",
+          "pin": "5",
+          "net": "C1N",
+          "page": "Sheet 1",
+          "pad": "pad:OLED:5",
+          "reason": ""
+        },
+        {
+          "id": "OLED",
+          "ref": "OLED",
+          "pin": "6",
+          "net": "VDD",
+          "page": "Sheet 1",
+          "pad": "pad:OLED:6",
+          "reason": ""
+        },
+        {
+          "id": "OLED",
+          "ref": "OLED",
+          "pin": "8",
+          "net": "GND",
+          "page": "Sheet 1",
+          "pad": "pad:OLED:8",
+          "reason": ""
+        },
+        {
+          "id": "OLED",
+          "ref": "OLED",
+          "pin": "9",
+          "net": "VDD",
+          "page": "Sheet 1",
+          "pad": "pad:OLED:9",
+          "reason": ""
+        },
+        {
+          "id": "R1",
+          "ref": "R1",
+          "pin": "1",
+          "net": "GND",
+          "page": "Sheet 1",
+          "pad": "pad:R1:1",
+          "reason": ""
+        },
+        {
+          "id": "R1",
+          "ref": "R1",
+          "pin": "2",
+          "net": "IREF",
+          "page": "Sheet 1",
+          "pad": "pad:R1:2",
+          "reason": ""
+        },
+        {
+          "id": "R13",
+          "ref": "R13",
+          "pin": "1",
+          "net": "SDA",
+          "page": "Sheet 1",
+          "pad": "pad:R13:1",
+          "reason": ""
+        },
+        {
+          "id": "R13",
+          "ref": "R13",
+          "pin": "2",
+          "net": "N$4",
+          "page": "Sheet 1",
+          "pad": "pad:R13:2",
+          "reason": ""
+        },
+        {
+          "id": "R14",
+          "ref": "R14",
+          "pin": "1",
+          "net": "SCL",
+          "page": "Sheet 1",
+          "pad": "pad:R14:1",
+          "reason": ""
+        },
+        {
+          "id": "R14",
+          "ref": "R14",
+          "pin": "2",
+          "net": "N$5",
+          "page": "Sheet 1",
+          "pad": "pad:R14:2",
+          "reason": ""
+        },
+        {
+          "id": "R2",
+          "ref": "R2",
+          "pin": "1",
+          "net": "VDD",
+          "page": "Sheet 1",
+          "pad": "pad:R2:1",
+          "reason": ""
+        },
+        {
+          "id": "R2",
+          "ref": "R2",
+          "pin": "2",
+          "net": "!RESET!",
+          "page": "Sheet 1",
+          "pad": "pad:R2:2",
+          "reason": ""
+        },
+        {
+          "id": "R3",
+          "ref": "R3",
+          "pin": "1",
+          "net": "D/!C!",
+          "page": "Sheet 1",
+          "pad": "pad:R3:1",
+          "reason": ""
+        },
+        {
+          "id": "R3",
+          "ref": "R3",
+          "pin": "2",
+          "net": "VDD",
+          "page": "Sheet 1",
+          "pad": "pad:R3:2",
+          "reason": ""
+        }
+      ],
+      "change": {
+        "target": {
+          "id": "R1",
+          "ref": "R1",
+          "pin": "1",
+          "net": "GND",
+          "page": "Sheet 1",
+          "pad": "pad:R1:1",
+          "reason": ""
+        },
+        "to": "!RESET!",
+        "unchanged": [
+          "2"
+        ],
+        "lostNetPeers": [
+          "ADDR.1",
+          "C1.2",
+          "C4.2",
+          "C5.2",
+          "C6.2",
+          "C7.2",
+          "J1.1",
+          "J2.1",
+          "J3.1",
+          "OLED.1",
+          "OLED.10",
+          "OLED.12",
+          "OLED.13",
+          "OLED.16",
+          "OLED.17",
+          "OLED.21",
+          "OLED.22",
+          "OLED.23",
+          "OLED.24",
+          "OLED.25",
+          "OLED.29",
+          "OLED.30",
+          "OLED.8"
+        ],
+        "newNetPeers": [
+          "C7.1",
+          "OLED.14",
+          "R2.2"
+        ],
+        "removePins": [
+          "1",
+          "2"
+        ]
+      }
+    }
+  }
+}

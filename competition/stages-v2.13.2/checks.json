@@ -1,0 +1,246 @@
+{
+  "date": "2026-12-17",
+  "version": "2.13.2",
+  "description": "离线自动化评测。首次和复测分别保存，无真人计时或本轮新增云模型实测。",
+  "files": {
+    "schematic-reader_v2.13.2.eext": "42cdcf242b8e80c34e48d59ca02a2809eeeebf8ca3e04dd764cd506e9f3106d0",
+    "jianwei-pcb_v0.5.0.eext": "d25397790268969849c3cc15821d50f4c065351e3ebf96f6b84e9c088f489bff",
+    "jianwei-stages.html": "8667731a8473e07995031335d2ab6c9aa8d4639800eabc7f1bde82b1ee4ba906",
+    "jianwei-stages.mp4": "f6360abbcf6f5a6cc183926b8d2304a2e5f95d4c14bef5462ad5be07805a67d3",
+    "jianwei-stages.srt": "38af239c7afc47733e95310a39828f5cedb4974cb6c91ec8cad6e009839e02d9",
+    "jianwei-verification.html": "5e2fcfd55eba6c0c41fdde716b7ab54d082c1957cda0ba721b8d882462d1957e",
+    "jianwei-review-lab.html": "57b729dbc0d32384c0c0f3a485258440f2b095ed85d4845b71b03f6fbf94c875",
+    "jianwei-uno-demo.html": "6c998fc0d86ba30780a618ccc198ce4aee9df3a5e7c8620d81501d46281bdbf4",
+    "jianwei-field-demo.html": "3d3d0768c20df0c69a410ca25f529d25e26c86285526d7536070269d23643ab0"
+  },
+  "host": {
+    "editor": "4.1.128",
+    "extensionSha256": "42cdcf242b8e80c34e48d59ca02a2809eeeebf8ca3e04dd764cd506e9f3106d0",
+    "entrySha256": "618be76afcb4b88d974284a37adc270beebeab970e0dac8716df9c2c9d1235f5",
+    "method": "在已导入的 UNO 原生工程副本运行安装包入口。实际读取网表与图元，选中对象和面板消息由测试程序传递。",
+    "componentCount": 116,
+    "netCount": 62,
+    "nativeDocumentReady": true,
+    "extensionNetworkRequests": 0,
+    "selected": [
+      {
+        "ref": "U5",
+        "title": "U5 LMV358IDGKR",
+        "beginner": "这颗芯片里有两路电路。一路比较外部电源分压和 +3V3 的电压，控制电源开关 T1，另一路让输出电压跟着 SCK 变化，经 RN2A 驱动 L 指示灯。少装整颗会同时失去电源开关的控制和信号缓冲，不能为省一盏灯去掉整颗芯片。",
+        "engineer": "A 路 U5.3 接 CMP，由 VIN 经 RN1A（1 ↔ 8，10K）、RN1B（2 ↔ 7，10K） 分压。U5.2 接 +3V3，U5.1 经 GATE_CMD 接 T1.3 栅极。忽略输入电流与误差，两端等压时 VIN ≈ 3.3 × (10000 + 10000) / 10000 = 6.6 V。B 路 U5.5 接 SCK，U5.7 输出与 U5.6 反相输入同接 L13，经 RN2A 驱动 L 指示灯。线性范围内为电压跟随器，Vout ≈ Vin。两路共用同一封装。",
+        "endpoints": [
+          "U5 · 1/OUT → GATE_CMD",
+          "U5 · 2/-IN → +3V3",
+          "U5 · 3/+IN → CMP",
+          "U5 · 4/V- → GND",
+          "U5 · 5/+IN → SCK",
+          "U5 · 6/-IN → L13",
+          "U5 · 7/OUT → L13",
+          "U5 · 8/V+ → +5V"
+        ]
+      },
+      {
+        "ref": "T1",
+        "title": "T1 zetex_PMOSSOT23_",
+        "beginner": "T1 接在 USBVCC 和 +5V 之间。U5 的 A 路比较分压和 +3V3，用 GATE_CMD 控制它。栅极比源极低得足够多时，开关才可能导通。",
+        "engineer": "T1.3 为栅极，接 U5.1。源极接 +5V，漏极接 USBVCC。A 路 U5.3 接 CMP，由 VIN 经 RN1A（1 ↔ 8，10K）、RN1B（2 ↔ 7，10K） 分压。U5.2 接 +3V3，U5.1 经 GATE_CMD 接 T1.3 栅极。忽略输入电流与误差，两端等压时 VIN ≈ 3.3 × (10000 + 10000) / 10000 = 6.6 V。",
+        "endpoints": [
+          "T1 · 1/D → USBVCC",
+          "T1 · 2/S → +5V",
+          "T1 · 3/G → GATE_CMD"
+        ]
+      },
+      {
+        "ref": "RN4",
+        "title": "RN4 1K",
+        "beginner": "图上分开画的 4 个电阻装在同一颗 RN4 里。A、B 通道连接串口信号。需要这些串口通路时应保留整个 RN4。",
+        "engineer": "RN4 含 4 节独立电阻，图中有 4 节的两端分别接到不同网络。A、B 通道连接串口信号。需要这些串口通路时应保留整个 RN4。",
+        "endpoints": [
+          "RN4 · 1 → IO1",
+          "RN4 · 2/1 → IO0",
+          "RN4 · 3/1 → +5V",
+          "RN4 · 4/1 → +5V",
+          "RN4 · 5/2 → N$3",
+          "RN4 · 6/2 → N$3",
+          "RN4 · 7/2 → M8RXD",
+          "RN4 · 8/2 → M8TXD"
+        ]
+      },
+      {
+        "ref": "ON",
+        "title": "ON led_LED_CHIP-LED0805",
+        "beginner": "电源电压足够时，这盏灯会一直亮。只留空 ON，这盏灯就不会亮，RN4 的其他通道仍然接通。若使用、调试和验收都用不到这个提示，可以只省这盏灯。",
+        "engineer": "RN4 的 C、D 通道并联。按每节 1000 Ω 算，等效 500 Ω。+5V 经这些电阻连到 ON.A，另一脚接 GND。电源电压足够时，这盏灯会一直亮。A、B 通道连接串口信号。需要这些串口通路时应保留整个 RN4。",
+        "endpoints": [
+          "ON · A → N$3",
+          "ON · C → GND"
+        ]
+      }
+    ]
+  },
+  "first": [
+    {
+      "version": "2.13.0",
+      "sha": "1f800d18351212ab88acf83e2f47965f188899f6e6c2dbc42f494b322867d1b1",
+      "summary": {
+        "total": 50,
+        "first": 44,
+        "parts": 1440,
+        "grounded": 50,
+        "extraCount": 39,
+        "extraPass": 12,
+        "stageBoards": 13,
+        "stageCards": 35,
+        "pending": 224,
+        "consistent": 300,
+        "permutations": 300,
+        "active": 0
+      }
+    },
+    {
+      "version": "2.13.1",
+      "sha": "7abe69b9191c370adb115fb0fab6f3ae61e7642511fe481ff6e166223199fad8",
+      "summary": {
+        "total": 50,
+        "first": 42,
+        "parts": 1247,
+        "grounded": 49,
+        "extraCount": 35,
+        "extraPass": 24,
+        "stageBoards": 34,
+        "stageCards": 88,
+        "pending": 210,
+        "consistent": 300,
+        "permutations": 300,
+        "active": 0
+      }
+    },
+    {
+      "version": "2.13.2",
+      "sha": "dbb04ee170961a2d7711709e741c4bad16eb873a1192942619ebed58eeecb719",
+      "summary": {
+        "total": 40,
+        "first": 35,
+        "parts": 1079,
+        "grounded": 40,
+        "extraCount": 29,
+        "extraPass": 25,
+        "stageBoards": 27,
+        "stageCards": 56,
+        "pending": 167,
+        "consistent": 240,
+        "permutations": 240,
+        "active": 0
+      }
+    }
+  ],
+  "replays": [
+    {
+      "id": "2.13.0-retested-v2.13.1",
+      "summary": {
+        "total": 50,
+        "first": 50,
+        "parts": 1440,
+        "grounded": 50,
+        "extraCount": 39,
+        "extraPass": 34,
+        "stageBoards": 40,
+        "stageCards": 85,
+        "pending": 220,
+        "consistent": 300,
+        "permutations": 300,
+        "active": 0
+      }
+    },
+    {
+      "id": "2.13.1-retested-v2.13.2",
+      "summary": {
+        "total": 50,
+        "first": 49,
+        "parts": 1247,
+        "grounded": 49,
+        "extraCount": 35,
+        "extraPass": 32,
+        "stageBoards": 34,
+        "stageCards": 94,
+        "pending": 205,
+        "consistent": 300,
+        "permutations": 300,
+        "active": 0
+      }
+    }
+  ],
+  "regression": {
+    "schematic": {
+      "tests": 312,
+      "pass": 312,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "pcb": {
+      "tests": 19,
+      "pass": 19,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "replay": {
+      "boards": 50,
+      "parts": 1140,
+      "previousPending": 221,
+      "pending": 109,
+      "lessons": 290,
+      "boardsWithLessons": 49,
+      "previousTargets": 46,
+      "targets": 50,
+      "lostTargets": 0,
+      "stable": 300,
+      "permutations": 300,
+      "candidateChanges": 0,
+      "active": 0,
+      "boardsWithSection": [
+        50,
+        50,
+        46,
+        49
+      ]
+    }
+  },
+  "browser": {
+    "scope": "离线 Edge，面板消息由测试程序传递。",
+    "checks": [
+      "I²C 电平转换、双向拉低、配对信号及上拉追踪通过",
+      "UNO 双通道、反查、低于、接近和高于等压点通过",
+      "离线导读、信号链、图上点选、跨模式追线、两种增益、两种开关、预演与复位通过",
+      "已检查安装包内面板，390 和 320 像素模拟 EDA 消息、搜索脚号及引脚名、空结果和键盘操作通过"
+    ]
+  },
+  "film": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1920,
+        "height": 1080,
+        "r_frame_rate": "30/1",
+        "duration": "97.000000",
+        "nb_frames": "2910"
+      },
+      {
+        "codec_name": "aac",
+        "sample_rate": "48000",
+        "r_frame_rate": "0/0",
+        "duration": "97.000000",
+        "nb_frames": "4548"
+      }
+    ],
+    "format": {
+      "duration": "97.000000",
+      "size": "9222669"
+    }
+  }
+}

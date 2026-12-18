@@ -12,6 +12,7 @@ export interface ProjectPage {
   wireIds?: Record<string, string>;
 }
 export interface SchematicData {
+  joint?:import('../pcb/src/pair').Joint;
   id: string;
   name: string;
   components: Component[];

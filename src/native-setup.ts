@@ -30,7 +30,8 @@ export function installNativeSetup(form:HTMLFormElement, events:Events) {
   <div class="native-manage"><span></span><button type="button" name="apiChange">更换连接</button>
     <button type="button" name="apiRestore">重新连接</button><button type="button" name="apiForget">清除本机密钥</button></div>
   <small class="native-save-status" role="status"></small>`;
-  form.prepend(box);
+  const offline=form.querySelector('.jw-offline-open');
+  if(offline)offline.after(box);else form.prepend(box);
   const input=(name:string)=>box.querySelector<HTMLInputElement>('input[name='+name+']')!;
   const button=(name:string)=>box.querySelector<HTMLButtonElement>('button[name='+name+']')!;
   const direct=button('apiDirect'),helper=button('apiHelper'),start=button('apiConnect');

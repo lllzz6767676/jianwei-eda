@@ -1,3 +1,5 @@
+import {firstRoutes} from './board-guide';
+import {capturePair} from '../pcb/src/live';
 import { CircuitIndex, type Net } from './circuit';
 import { PriceBook } from './pricing';
 import { pathImpact } from './path-impact';
@@ -45,14 +47,17 @@ let messages: ISYS_MessageBusTask | undefined;
 let active = false;
 let opening = false;
 let revision = 0;
+let readingPair=false;
+let pendingReview=false;
 let selectedProduct: ProductIdentity | undefined;
 let priceOptions: { online?: boolean } = {};
 
 export function activate(): void {
-  view = { mode: readMode(eda.sys_Storage.getExtensionUserConfig(MODE_KEY)), hint: instruction };
+  view = { mode: readMode(eda.sys_Storage.getExtensionUserConfig(MODE_KEY) ?? 'beginner'), hint: instruction };
 }
 
 function publish(update: Partial<View> = {}): void {
+  if ('card' in update && !update.overview) view.overview=undefined;
   if ('card' in update && update.card?.kind!=='component') view.impact=undefined;
   view = { ...view, ...update };
   eda.sys_MessageBus.publish(VIEW_TOPIC, view);
@@ -93,6 +98,10 @@ async function matchNet(index: CircuitIndex, choice: Extract<Selection, { kind: 
 
 async function refreshSelection(): Promise<void> {
   const ticket = ++revision;
+  if(pendingReview){
+    pendingReview=false;
+    eda.sys_MessageBus.publish(VIEW_TOPIC,{mode:view.mode,invalidateReview:true});
+  }
   selectedProduct = undefined;
   assemblySelection = undefined;
   view.assemblyReview = undefined;
@@ -141,7 +150,7 @@ async function refreshSelection(): Promise<void> {
     const boardManuals = boardHandbooks(index);
     const pages=boardPages(index,board);
     if (!choice) {
-      publish({ card: undefined, analysis: { board, boardManuals,pages }, hint: instruction });
+      publish({ card: undefined, overview:firstRoutes(index), analysis: { board, boardManuals,pages }, hint: instruction });
       return;
     }
     if (choice.kind === 'net') {
@@ -183,6 +192,42 @@ async function onRequest(message: Request & { online?: boolean }): Promise<void>
     priceOptions = { online: message.online };
     publish();
     if (selectedProduct) await refreshPrice(revision, selectedProduct);
+  } else if(message.action==='pair'){
+    if(readingPair){publish({notice:'图板读取中，请稍候。'});return;}
+    readingPair=true;
+    const ticket=revision;
+    const valid=()=>active&&revision===ticket;
+    try{
+      const page=await eda.dmt_Schematic.getCurrentSchematicPageInfo();
+      const sch=await eda.dmt_Schematic.getCurrentSchematicInfo();
+      if(!page||!sch||page.parentSchematicUuid!==sch.uuid)throw Error('请先打开原理图。');
+      const selected=message.selectionKey&&JSON.parse(message.selectionKey);
+      if(selected&&(selected[0]!==page.uuid||message.selectionKey!==view.selectionKey||!view.card))
+        throw Error('选区已更新，请重新选中目标。');
+      const index=await readSchematicNetlist();
+      const key=selected?selected[1]+':'+selected[2]:undefined;
+      if(!valid()||(await eda.dmt_Schematic.getCurrentSchematicPageInfo())?.uuid!==page.uuid||
+          selected&&!(selected[1]==='net'?index.nets:index.components).has(selected[2]))
+        throw Error('图页或对象已变更，请重读。');
+      const data:NonNullable<View['pairData']>={components:[...index.components.values()],nets:[...index.nets.values()],key,
+        page:page.name,title:sch.name,details:message.details,
+        choices:assemblyChoices.collect(assemblyScope(sch.parentProjectUuid,sch.uuid),index)};
+      try{data.joint=await capturePair({components:data.components,nets:data.nets},valid,message.expected);}
+      catch(e){
+        if(message.expected)throw e;
+        data.error=e instanceof Error?e.message:'板图不可用。请核对对应工程。';
+      }
+      if(!valid())throw Error('操作期间选区变化，已取消旧定位。');
+      if(message.expected){
+        publish({notice:'已定位到对应焊盘。在 PCB 点读中选择焊盘并返回原理图。'});
+      }else{
+        if((await eda.dmt_Schematic.getCurrentSchematicPageInfo())?.uuid!==page.uuid||!valid())throw Error('图页已切换，请重新打开。');
+        pendingReview=!!data.joint;
+        eda.sys_MessageBus.publish(VIEW_TOPIC,{mode:view.mode,pairData:data});
+      }
+    }catch(error){
+      if(active)publish({notice:error instanceof Error?error.message:'无法读取图板。'});
+    }finally{readingPair=false;}
   } else if(message.action==='guide'){
     try{
       const page=await eda.dmt_Schematic.getCurrentSchematicPageInfo();

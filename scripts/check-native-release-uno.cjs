@@ -140,7 +140,7 @@ async function main({ eda, out, packagePath, expectedSha }) {
       const harness = await fs.readFile(path.join(__dirname, 'check-native-release-entry.js'), 'utf8');
       const probe = path.join(directory, 'probe-uno-release.js');
       await fs.writeFile(probe, harness
-        .replace('__NATIVE_FIXTURE__', () => JSON.stringify({ projectId, pageId }))
+        .replace('__NATIVE_FIXTURE__', () => JSON.stringify({ projectId, pageId, verifyStages:process.argv.includes('--stages') }))
         .replace('__NATIVE_VIEWER__', 'null')
         .replace('__NATIVE_PHASE__', '"uno"')
         .replace('__NATIVE_PACKAGE_ENTRY__', () => entry));
@@ -186,6 +186,6 @@ async function main({ eda, out, packagePath, expectedSha }) {
   }
 }
 
-const { values } = parseArgs({ options:{qwiic:{type:'boolean'},...Object.fromEntries(['eda', 'out', 'package', 'sha256'].map(name => [name, { type: 'string' }]))} });
+const { values } = parseArgs({ options:{stages:{type:'boolean'},qwiic:{type:'boolean'},...Object.fromEntries(['eda', 'out', 'package', 'sha256'].map(name => [name, { type: 'string' }]))} });
 main({ eda: values.eda, out: path.resolve(values.out || 'build/host/native-release'), packagePath: values.package, expectedSha: values.sha256 })
   .catch(error => { console.error(error.message); process.exitCode = 1; });

@@ -64,6 +64,21 @@ async function main(){
       return info;
     },{components,nets});
     assert.deepEqual(guide,[['guide'],true,false,true]);
+    const live=require('./pair-fixtures.cjs').paired('stm32',Date.now()).j;
+    const checkPair=await b.evaluate(({components,nets,joint})=>{
+      document.querySelector('#pair-open').click();
+      const first=requests.at(-1).action;
+      const send=()=>view({mode:'both',pairData:{title:'P',page:'P1',components,nets,joint,key:'component:gge11'}});
+      send();
+      const el=document.querySelector('dialog.jw-trial[open]');
+      const narrow=el.scrollWidth<=el.clientWidth+1;
+      el.querySelector('#trial-jump').click();
+      const expected=requests.at(-1).expected;
+      send();view({mode:'both',invalidateReview:true});
+      return [first,narrow,expected.target.pin,expected.target.id,expected.revision===joint.revision,
+        !document.querySelector('dialog.jw-trial[open]')];
+    },{components,nets,joint:{...live,origin:'live'}});
+    assert.deepEqual(checkPair,['pair',true,'1','gge11',true,true]);
     const check=async(editable,action)=>b.evaluate(({components,nets,editable,action})=>{
       document.querySelector('#board-open').click();
       const scanned=requests.at(-1).action;

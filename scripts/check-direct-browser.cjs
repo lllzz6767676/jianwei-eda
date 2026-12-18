@@ -71,13 +71,14 @@ async function main(){
           if(window.stub==='slow')await new Promise(r=>window.releaseList=r);
           if(method==='GET')return Response.json({data:[{id:'deepseek-pro'},{id:'deepseek-flash'},{id:'disabled',available:false},
             {id:'foo-embedding'},{id:'deepseek-pro'},{id:testKey}]});
+          if(window.limitAfterFirst&&calls.length===3)return Response.json({error:'limit'},{status:429});
           if(window.stub==='late-limit'){
             await new Promise(r=>window.releaseLimit=r);
             return Response.json({error:'limit'},{status:429});
           }
           if(window.stub==='echo')return Response.json({choices:[{message:{content:testKey}}]});
           if(window.stub==='long')await new Promise(r=>window.releaseAnswer=r);
-          const answer='C7 接在电源与地之间，为芯片提供短时电流，建议保留。';
+          const answer=window.fixtureAnswer||'C7 接在电源与地之间，为芯片提供短时电流，建议保留。';
           return Response.json({model:JSON.parse(body).model,choices:[{finish_reason:'stop',
             message:{content:JSON.stringify({answer,citations:['N1','N2']})}}]});
         }},
@@ -182,6 +183,64 @@ async function main(){
     await select('second','deepseek-pro');
     await ev(()=>document.querySelector('.reader-start form').requestSubmit());
     await until(()=>ev(()=>calls.length===3 && document.querySelector('.reader-indicator')?.dataset.state==='done'),'two temporary replies');
+    await open();
+    // Test what a user can actually see, not just the text inside closed disclosures.
+    const overview='整图回放：主控由 3V3 供电，旁路电容接在 3V3 和 GND 之间。';
+    const startBoard=async(compare=false)=>{
+      await paste();await click('apiConnect');await waitStatus('ok');
+      if(compare)await select('second','deepseek-pro');
+      await select('scope','board');
+      await ev(text=>{window.fixtureAnswer=text;document.querySelector('.reader-start form').requestSubmit();},overview);
+    };
+    await startBoard();
+    await until(()=>ev(text=>document.querySelector('.board-result').textContent.includes(text),overview),'board received');
+    await snap('board');
+    const screen=await ev(text=>{
+      const report=document.querySelector('.board-review');
+      const p=report.querySelector('.board-answer article p');
+      const box=p?.getBoundingClientRect();
+      return {outer:report.open,inner:report.querySelector('.board-answer')?.open,
+        visible:document.body.innerText.includes(text)&&box?.height>0&&box.top<innerHeight,
+        state:document.querySelector('#selection .reader-indicator')?.textContent,
+        card:document.querySelector('#selection').innerText.includes(text),calls:calls.length};
+    },overview);
+    console.log('整图初次显示',screen);
+    assert(screen.visible && !screen.card && screen.calls===2,'整图收到回答后应直接显示正文，不能冒充所选元件分析或多发请求');
+    assert.equal(screen.state,'本机讲解');
+    await ev(v=>view({...v,mode:'engineer'}),view);
+    assert(await ev(text=>document.body.innerText.includes(text)&&calls.length===2,overview));
+    await ev(()=>{window.fixtureAnswer='';document.querySelector('.ask-selected').click();});
+    await until(()=>ev(()=>document.querySelector('.reader-indicator').dataset.state==='done'),'separate C7 answer');
+    await ev(()=>document.querySelector('.reader-show-answer').click());
+    assert(await ev(text=>document.querySelector('#selection').innerText.includes('短时电流')&&
+      !document.body.innerText.includes(text)&&calls.length===3,overview));
+    // With nothing selected there is no component badge to carry the answer.
+    const board=view.analysis.board;
+    const pages=[1,2].map(n=>({...board,target:'整图分段 '+n+'/2'}));
+    const empty={mode:'both',hint:'请点选元件',analysis:{board,pages}};
+    await open();await ev(v=>view(v),empty);
+    await startBoard(true);
+    await until(()=>ev(()=>document.querySelectorAll('.board-answer').length===4),'two models on two segments');
+    assert(await ev(text=>document.body.innerText.includes(text)&&!document.querySelector('.reading')&&
+      document.querySelectorAll('.board-answer[open]').length===1&&calls.length===5,overview));
+    await ev(()=>document.querySelector('.board-answer summary').click());
+    await ev(v=>view(v),empty);
+    assert(await ev(()=>!document.querySelector('.board-answer[open]')&&calls.length===5));
+    // A diagram change must invalidate the old DOM. Returning to the first
+    // circuit may use its exact cached data but must still reveal the answer.
+    await ev(v=>{window.fixtureAnswer='第二张图的供电支路连接到主控电源脚。';view(v);},{mode:'both',analysis:{board}});
+    await until(()=>ev(()=>document.body.innerText.includes('第二张图')&&calls.length===7),'new board visible');
+    assert(await ev(text=>!document.body.innerText.includes(text),overview));
+    await ev(v=>view(v),empty);
+    await until(()=>ev(text=>document.body.innerText.includes(text)&&!document.body.innerText.includes('第二张图')&&
+      document.querySelector('.board-review').dataset.state==='cache'&&calls.length===7,overview),'board cache visible');
+    await open();
+    await ev(v=>{window.limitAfterFirst=true;view(v);},empty);
+    await startBoard(true);
+    await until(()=>ev(()=>document.querySelector('.board-review').dataset.state==='partial'),'partial board response');
+    assert(await ev(text=>document.body.innerText.includes(text)&&document.body.innerText.includes('429')&&
+      document.body.innerText.includes('1/4')&&calls.length===3,overview));
+    await snap('board-partial');
     await open();
     // A newly saved credential must not inherit a previous credential's
     // second model or board scope, even if closed before pressing Start.

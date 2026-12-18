@@ -1,3 +1,4 @@
+import {stageReading,frequency,type Stage} from './stage-analysis';
 import type {CircuitIndex,Component} from './circuit';
 import {connections,kind,ledPolarity} from './explanations';
 import {passiveValue} from './calculations';
@@ -6,7 +7,7 @@ import {Trace,type Pin,distinct,ground,high,net,id,label,logic,resistance as isR
 export interface Step {key:string;label:string}
 export interface Divider {top:string;bottom:string;rTop:number;rBottom:number}
 export interface Lesson {
-  title:string;path:Step[];check:string;divider?:Divider;
+  title:string;path:Step[];check:string;divider?:Divider;stage?:Stage;
 }
 export const partStep=(c:Component,caption=c.ref):Step=>({key:'component:'+c.id,label:caption});
 export const wireStep=(p:Pin):Step=>({key:'net:'+p.net.id,label:net(p)});
@@ -211,6 +212,9 @@ function series(t:Trace,x:Pin,y:Pin){
       '沿 '+net(x)+' 和 '+net(y)+' 核对两端引脚、器件摆放和接口推荐阻值。');
   }
 }
+function uniquePair(t:Trace,c:Component){
+  return pair(t,c)&&t.pinsOf(c).every(p=>p.endpoint.pin);
+}
 function lowPass(t:Trace){
   for(const mid of t.pins){
     if(!signal(mid)||mid.net.endpoints.length!==3)continue;
@@ -220,15 +224,24 @@ function lowPass(t:Trace){
     const sink=ps.find(p=>logic(t.owner(p))&&/^(?:AIN|ADC|AN|ADC_IN)\d*$/.test(label(p)));
     if(!a||!b||!sink)continue;
     const x=t.far(a),g=t.far(b),r=t.owner(a),c=t.owner(b);
-    if(!x||!signal(x)||!g||!ground(g)||!alive(t,x)||!alive(t,g))continue;
+    if(!x||!(signal(x)||/^VOUT$/i.test(net(x)))||!g||!ground(g)||!alive(t,x)||!alive(t,g))continue;
     const rv=ohms(r),cv=passiveValue(c.value||c.model,'C');
     if(!rv||!cv)continue;
+    if(!uniquePair(t,r)||!uniquePair(t,c)||!Number.isFinite(1/(rv*cv))||!Number.isFinite(rv*cv*1e6))continue;
     const who=describe(t,sink);
-    return teach(t,'采样前的 RC 低通',[wireStep(x),partStep(r),wireStep(mid),at(t,sink),partStep(c),wireStep(g)],[a,b,x,g,sink],
+    const facts='低源阻抗和高输入阻抗近似下，截止频率 1/(2πRC) 约 '+frequency(rv,cv)+'。';
+    const item=teach(t,'采样前的 RC 低通',[wireStep(x),partStep(r),wireStep(mid),at(t,sink),partStep(c),wireStep(g)],[a,b,x,g,sink],
       (t.part===r?r.ref+' 限制给 '+c.ref+' 充放电的电流。':c.ref+' 能暂时存住电荷，电压来不及突然变化。')+
       '两颗配合，'+net(x)+' 上很短的尖峰到 '+who+' 时会变小。代价是真实变化也要等一会儿才能读准。',
-      net(x)+' 经 '+r.ref+' 到 '+who+'，'+c.ref+' 从这里接地。忽略源阻抗和采样负载，时间常数 R×C 约 '+Number((rv*cv*1e6).toPrecision(3))+' µs。',
+      net(x)+' 经 '+r.ref+' 到 '+who+'，'+c.ref+' 从这里接地。忽略源阻抗和采样负载，时间常数 R×C 约 '+Number((rv*cv*1e6).toPrecision(3))+' µs。'+facts,
       '确认 '+who+' 配置为模拟输入，结合信号源阻抗、采样周期和输入电容复核建立时间。');
+    item.lesson.stage={key:JSON.stringify(['filter',r.id,c.id,sink.endpoint.componentId,sink.endpoint.pin]),
+      focus:partStep(r).key,name:who+' · 采样滤波',role:t.part===r?'采样串联电阻':'对地滤波电容',facts,
+      loss:t.part===r?'不装会切断这一路采样输入。':'不装会失去这条滤除快速干扰的通路。',
+      filter:{ohms:rv,farads:cv,ref:r.ref},
+      routes:[{name:'采样信号',steps:[wireStep(x),partStep(r),wireStep(mid),at(t,sink)]},
+        {name:'高频旁路',steps:[wireStep(mid),partStep(c),wireStep(g)]}]};
+    return item;
   }
 }
 function interfaces(t:Trace){
@@ -258,6 +271,8 @@ function interfaces(t:Trace){
 }
 export function circuitLesson(index:CircuitIndex,c:Component){
   if(c.excluded||c.resistorSections)return;
+  const stage=stageReading(index,c);
+  if(stage)return stage;
   const t=new Trace(index,c,connections(index,c));
   if((resistance(c)||cap(c))&&pair(t,c)){
     const shared=divider(t)??lowPass(t);

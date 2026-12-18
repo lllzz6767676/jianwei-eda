@@ -9,7 +9,8 @@ const single=<T>(rows:T[])=>rows.length===1?rows[0]:undefined;
 function actual(index:CircuitIndex,net:Net){
   return net.endpoints.filter(e=>{
     const c=index.components.get(e.componentId);
-    return !c||!((c.bareTestPad||/^TP[_-]/i.test(c.ref)&&/^TP[_-]|^TESTPOINT/i.test(c.model))&&connections(index,c).length===1);
+    const probe=c?.model==='SmartPrj_TP_SP_'&&c.description==='测试点'&&e.pin==='X'&&label(e)==='TESTP';
+    return !c||!((c.bareTestPad||/^TP[_-]/i.test(c.ref)&&(probe||/^TP[_-]|^TESTPOINT/i.test(c.model)))&&connections(index,c).length===1);
   });
 }
 
@@ -111,6 +112,11 @@ export function sensingDivider(index:CircuitIndex,part:Component):Explanation|un
 // TI LMV358, DGK package, datasheet table 5-1. Require all labelled physical
 // pins to agree. A shared net name or a part's location on the page is not proof.
 export function dualChannel(index:CircuitIndex,c:Component):Explanation|undefined{
+  return dualProof(index,c)?.explanation;
+}
+// Keep the same physical-pin proof for prose, clickable routes and reverse
+// lookup from the controlled device. Never parse labels out of prose.
+export function dualProof(index:CircuitIndex,c:Component){
   if(c.excluded||![c.model,c.value].some(v=>/^LMV358IDGK[RT]?$/i.test(v?.trim()||'')))return;
   const pads=connections(index,c);
   if(pads.length!==8)return;
@@ -122,6 +128,8 @@ export function dualChannel(index:CircuitIndex,c:Component):Explanation|undefine
   if(!groundName.test(gnd.net.name)||!supplyName.test(vcc.net.name)||out.net===drive.net)return;
   const facts:string[]=[],plain:string[]=[],effects:string[]=[];
   const d=divider(index,plus.net,plus.endpoint),ref=railVoltage(minus.net.name);
+  let control:{threshold:number;fet:Component;source:Tap;drain:Tap;gate:Endpoint;divider:NonNullable<typeof d>}|undefined;
+  let indicator:{series:Edge;lamp:Component}|undefined;
   const gate=single(actual(index,out.net).filter(p=>p.componentId!==c.id));
   const fet=gate&&index.components.get(gate.componentId);
   const fp=fet&&connections(index,fet);
@@ -130,6 +138,10 @@ export function dualChannel(index:CircuitIndex,c:Component):Explanation|undefine
     !supplyName.test(out.net.name)&&!groundName.test(out.net.name)&&fp.every(p=>!groundName.test(p.net.name))&&
     new Set([out.net,minus.net,plus.net,d.high.net,gnd.net]).size===5&&actual(index,out.net).length===2){
     const threshold=ref*(d.high.sum+d.low.sum)/d.low.sum;
+    if(Number.isFinite(threshold)&&threshold>0&&new Set(fp.map(p=>p.endpoint.pin)).size===3){
+      control={threshold,fet,source:fp.find(p=>label(p.endpoint)==='S')!,
+        drain:fp.find(p=>label(p.endpoint)==='D')!,gate,divider:d};
+    }
     facts.push('A 路 '+c.ref+'.3 接 '+plus.net.name+'，由 '+d.high.net.name+' 经 '+d.chain.map(r=>r.proof).join('、')+' 分压。'+c.ref+'.2 接 '+minus.net.name+'，'+c.ref+'.1 经 '+out.net.name+' 接 '+pin(fet,gate)+' 栅极。忽略输入电流与误差，两端等压时 '+d.high.net.name+' ≈ '+ref+' × ('+d.high.sum+' + '+d.low.sum+') / '+d.low.sum+' = '+rounded(threshold)+' V。');
     plain.push('一路比较外部电源分压和 '+minus.net.name+' 的电压，控制电源开关 '+fet.ref);
     effects.push('电源开关的控制');
@@ -145,6 +157,7 @@ export function dualChannel(index:CircuitIndex,c:Component):Explanation|undefine
       const ends=led&&connections(index,led);
       if(lamp&&led&&!led.excluded&&kind(led)==='led'&&ends?.length===2&&ledPolarity(lamp)==='A'&&actual(index,r.other.net).length===2&&
           ends.some(p=>ledPolarity(p.endpoint)==='K'&&groundName.test(p.net.name))){
+        indicator={series:r,lamp:led};
         load='，经 '+r.name+' 驱动 '+led.ref+' 指示灯';
       }
     }
@@ -153,8 +166,9 @@ export function dualChannel(index:CircuitIndex,c:Component):Explanation|undefine
     effects.push('信号缓冲');
   }else facts.push('B 路同相输入 '+signal.net.name+'，反相输入 '+feedback.net.name+'，输出 '+drive.net.name+'。不能确认电压跟随。');
   const loss=effects.length===2?'少装整颗会同时失去'+effects.join('和')+'，不能为省一盏灯去掉整颗芯片。':'少装整颗会同时移除两路电路。需要分别核对用途。';
-  return {functional:true,feature:effects.length===2?'电源切换控制与信号缓冲':'双路运放的接线复核',
+  const explanation:Explanation={functional:true,feature:effects.length===2?'电源切换控制与信号缓冲':'双路运放的接线复核',
     beginner:'这颗芯片里有两路电路。'+(plain.length?plain.join('，')+'。':'')+loss,loss,
     engineer:facts.join('')+'两路共用同一封装。',verify:'复核供电、输入共模范围和输出摆幅。等压估算不能代替实际开关阈值测试。',
     evidence:[...facts,'引脚定义来自 TI LMV358 手册表 5-1，DGK 封装。电阻和网名取自当前网表。']};
+  return {explanation,control,indicator,out,plus,minus,feedback,drive,signal,gnd,vcc};
 }

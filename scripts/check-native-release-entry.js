@@ -140,6 +140,12 @@ try {
   const summary = () => ({ phase, handlers, selected, guide:state.guide, nativeDocumentReady: true,
     extensionNetworkRequests: state.networkCalls, frames: state.frames, messages: state.dialogs });
   if (phase === 'uno') {
+    if(fixture.verifyStages){
+      const u=(await select('U5')).view.card;
+      insist(u.lesson?.stage?.compare?.threshold===6.6&&/RN1A.*RN1B.*6\.6 V.*SCK.*RN2A/.test(u.engineer),'双路运放证据不完整 '+u.engineer);
+      const sw=(await select('T1')).view.card;
+      insist(sw.lesson?.stage?.key===u.lesson.stage.key&&/USBVCC.*\+5V.*U5.*GATE_CMD/.test(sw.beginner),'开关管未追溯到比较输出 '+sw.beginner);
+    }
     const pack = await select('RN4');
     insist(/A、B 通道连接串口.*保留整个 RN4/.test(pack.view.card.engineer), '实际原生入口未认出整颗排阻串口通道');
     const lamp = await select('ON');

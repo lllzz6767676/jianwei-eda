@@ -229,7 +229,7 @@ export function connectedReading(t:Trace) {
     const wires=bus.every((p):p is Pin=>!!p)?bus:pairs;
     const v=pins.find(p=>/^(?:VCC|VDD|VREF1)$/.test(label(p))&&rail(p));
     if (v&&wires.length>=2&&distinct(v,...wires,g))return t.make('信号电平转换',wires.map(p=>t.near(p)[0]),
-      '它连接两侧的信号线，让不同电平的电路交换信号。',
+      '它给两侧的信号做电平转换，让使用不同电压的电路能够传递信号。',
       '元件库标为电平转换器。'+wires.map(p=>t.endpoint(p)+' 接 '+net(p)).join('，')+'。接线不能证明通道已使能。',
       '留空会失去经这颗芯片的信号通路。','核对两侧电压、使能与信号方向。');
   }

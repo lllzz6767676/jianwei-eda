@@ -45,7 +45,9 @@ async function main(){
     if(!list&&!chat){res.writeHead(404);return res.end();}
     calls.push({method:req.method,body:!!body,mentionsPart:body.includes('C7'),leaked:(body+req.url).includes(canary)});
     res.setHeader('Content-Type','application/json');
-    const content=JSON.stringify({answer:'C7 在供电与地之间，给电源提供短时电流。',citations:['N1','N2']});
+    const content=JSON.stringify({answer:body.includes('整张原理图')
+      ?'整图回放中，主控的电源连接到 3V3，多颗旁路电容连接到 GND。'
+      :'C7 在供电与地之间，给电源提供短时电流。',citations:['N1','N2']});
     res.end(JSON.stringify(list?{data:[{id:'test-chat'},{id:'test-embedding'}]}:{
       model:'test-chat',choices:[{finish_reason:'stop',message:{content}}]}));
   });
@@ -115,14 +117,29 @@ async function main(){
       await until(()=>evaluate(()=>document.querySelector('.ask-connection')?.dataset.state==='ok'),'list parsed');
       assert.equal(calls.length,1);
       assert.deepEqual(await evaluate(()=>Array.from(document.querySelector('[name=primary]').options,o=>o.value)),['test-chat']);
-      await evaluate(()=>document.querySelector('#ask form').requestSubmit());
+      await evaluate(()=>{
+        const form=document.querySelector('#ask form');
+        form.elements.scope.value='board';
+        form.elements.scope.dispatchEvent(new Event('change'));
+        form.requestSubmit();
+      });
+      await forward('POST','/chat/completions');
+      await until(()=>evaluate(()=>document.body.innerText.includes('整图回放中')&&
+        document.querySelector('.board-answer article p')?.getBoundingClientRect().height>0),'visible board reply');
+      assert.equal(calls.length,2);
+      assert(await evaluate(()=>!document.querySelector('#selection').innerText.includes('整图回放中')));
+      await evaluate(()=>document.querySelector('.ask-selected').click());
       await forward('POST','/chat/completions');
       await until(()=>evaluate(()=>document.querySelector('.ask-answer').textContent.includes('给电源提供短时电流')),'direct reply');
+      await evaluate(()=>document.querySelector('.reader-show-answer').click());
+      assert(await evaluate(()=>document.body.innerText.includes('给电源提供短时电流')&&
+        !document.body.innerText.includes('整图回放中')));
       assert.deepEqual(errors,[]);
       assert(await evaluate(key=>!document.body.innerHTML.includes(key),canary));
       console.log('EEXT 面板与 EDA '+version+' SDK 回环测试通过',JSON.stringify(calls));
     }finally{await close();}
-    assert.deepEqual(calls,[{method:'GET',body:false,mentionsPart:false,leaked:false},{method:'POST',body:true,mentionsPart:true,leaked:false}]);
+    assert.deepEqual(calls,[{method:'GET',body:false,mentionsPart:false,leaked:false},
+      {method:'POST',body:true,mentionsPart:true,leaked:false},{method:'POST',body:true,mentionsPart:true,leaked:false}]);
 
   } finally {
     server.close();

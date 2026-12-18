@@ -7,7 +7,9 @@ const {inspect}=require('./bench-260.cjs');
 const {digest}=require('./round-270.cjs');
 const api=Object.assign({},...['reader','circuit','board-plan','analysis','path-impact','native-netlist','board-guide'].map(f=>require('../build/test/src/'+f)));
 const {rows:prior}=require('../competition/blind-v2.8.2-first.json');
-const dest='competition/learning-v2.9.0-replay.json';
+// Keep release-specific development snapshots. New lessons legitimately change
+// the trace, while the frozen v2.8.2 answers and all invariants remain fixed.
+const dest='competition/learning-v'+require('../extension.json').version+'-replay.json';
 function permute(ix,seed){
   function order(items){
     const copy=Array.from(items);
@@ -63,7 +65,7 @@ async function main(){
   assert.equal(summary.stable,summary.permutations);
   assert.equal(summary.candidateChanges,0);assert.equal(summary.active,0);
   assert(summary.pending<summary.previousPending);assert.equal(summary.lostTargets,0);
-  if(process.argv.includes('--record'))fs.writeFileSync(dest,body);
+  if(process.argv.includes('--record'))fs.writeFileSync(dest,body,{flag:'wx'});
   else assert.equal(digest(fs.readFileSync(dest,'utf8').replaceAll('\r\n','\n')),digest(body),'开发复测与留档不一致');
 }
 main().catch(e=>{console.error(e);process.exitCode=1;});

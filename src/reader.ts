@@ -1,3 +1,5 @@
+import {conditionalReading} from './network-lessons';
+import {stageLimit} from './stage-analysis';
 import { circuitLesson, type Lesson } from './circuit-lesson';
 import { CircuitIndex, Component, Endpoint, Net } from './circuit';
 import { explainComponent, explainNet } from './explanations';
@@ -22,7 +24,9 @@ export function readMode(value: unknown): Mode {
   return modes.find(mode => mode === value) ?? 'both';
 }
 
+export type Jump={source:import('../pcb/src/pair').Identity;revision:string;target:import('../pcb/src/pair').TargetPin;time:number};
 export type Request =
+  | { action:'pair'; selectionKey?:string;expected?:Jump; details?:boolean }
   | { action: 'guide'; key?: string }
   | { action: 'plan-scan' }
   | { action: 'plan-save'|'plan-delete'; token:string; choices:import('./board-plan').ChoiceInput[] }
@@ -37,6 +41,7 @@ export type Request =
 
 export interface Card {
   lesson?: Lesson;
+  needsCheck?: string;
   kind: 'component' | 'net';
   title: string;
   detail?: string;
@@ -55,6 +60,10 @@ export interface Card {
 }
 
 export interface View {
+  overview?:{key:string;label:string}[];
+  invalidateReview?:boolean;
+  pairData?:{components:Component[];nets:Net[];key?:string;page:string;title:string;joint?:import('../pcb/src/pair').Joint;
+    choices?:import('./assembly').SavedAssembly[];error?:string;details?:boolean};
   guideData?: { components:Component[]; nets:Net[]; key?:string };
   impact?: import('./path-impact').PathImpact;
   planning?: import('./board-plan').BoardInput;
@@ -145,18 +154,25 @@ export function componentCard(index: CircuitIndex, component: Component): Card {
   // Education is read-only. Never use a teaching example to decide whether
   // a part may be omitted or to override an existing circuit warning.
   const branch = !assembly.designIssue && !array && !shunt ? circuitLesson(index,component) : undefined;
-  if(branch && !explanation.functional && ('matched' in branch || explanation.needsModelSummary)){
+  if(branch && (branch.lesson.stage || !explanation.functional) && ('matched' in branch || explanation.needsModelSummary)){
     const nominal=branch.lesson.title==='输出反馈调节'&&chip?.info&&chip.info.basis!=='引脚组合推测'?chip.info.title:'';
     explanation.beginner=nominal?branch.beginner.replace('负责稳压','用于'+nominal):branch.beginner;
     explanation.engineer=(nominal?nominal+'。':'')+branch.engineer;
     explanation.evidence=[...new Set([...branch.evidence,...explanation.evidence])];
     delete explanation.needsModelSummary;
   }
+  const partial = !branch && !assembly.designIssue && !array && !shunt ? conditionalReading(index,component) : undefined;
+  if(partial){
+    explanation.beginner=partial.beginner;
+    explanation.engineer=partial.engineer;
+    explanation.evidence=[...new Set([...partial.evidence,...explanation.evidence])];
+    // A qualified observation never clears an unresolved classification.
+  }
   return {
-    ...(branch ? {lesson:branch.lesson} : {}),
+    ...(branch ? {lesson:branch.lesson} : {needsCheck:partial?.check??stageLimit(index,component)}),
     kind: 'component', ...(chip?.info ? {chip:chip.info} : {}),
     title: detail ? `${component.ref} ${detail}` : component.ref,
-    detail: component.model && detail !== component.model ? component.model : undefined,
+    detail: component.model && !/^[RCL]$/i.test(component.model) && detail !== component.model ? component.model : undefined,
     ...explanation,
     handbook: handbookFor(index,{part:component}), identity: product(component),
     calculation: calculateFor(index, { part: component }),

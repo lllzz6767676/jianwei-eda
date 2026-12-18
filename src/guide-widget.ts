@@ -1,3 +1,4 @@
+import {roleLine,stageWidget,chainWidget} from './stage-widget';
 import type {CircuitIndex} from './circuit';
 import {boardGuide} from './board-guide';
 import {componentCard,netCard,type Mode,type Card} from './reader';
@@ -51,7 +52,8 @@ function experiment(d:Divider){
   update();
   return box;
 }
-export function lessonWidget(l:Lesson,open:Open){
+export function lessonWidget(l:Lesson,open:Open,mode:Mode){
+  if(l.stage)return stageWidget(l.stage,l.check,mode,rows=>trail(rows,open));
   const box=el('div','','jw-lesson');
   box.append(el('strong',l.title),el('small','点元件或网络查看接线'),trail(l.path,open));
   if(l.divider)box.append(experiment(l.divider));
@@ -59,14 +61,16 @@ export function lessonWidget(l:Lesson,open:Open){
   return box;
 }
 
-export function openGuide(ix:CircuitIndex,initial:Mode,key?:string,locate?:Open){
+export function openGuide(ix:CircuitIndex,initial:Mode,key?:string,locate?:Open,showAnalysis?:()=>void){
   document.querySelector<HTMLDialogElement>('dialog.jw-guide')?.close();
   const dialog=el('dialog','','jw-guide');
   dialog.setAttribute('aria-label','整图导读');
   dialog.onclose=()=>dialog.remove();
-  const data=boardGuide(ix),sections=data.filter(s=>s.routes.length);
+  const roles=new Map<string,string>();
+  const data=boardGuide(ix,roles),sections=data.filter(s=>s.routes.length);
   const bar=el('div','','jw-gbar'),tabs=el('div','','jw-tabs'),caption=el('div');
   caption.append(el('b','整图导读'),el('small',ix.components.size+' 个元件 · '+ix.nets.size+' 条网络 · 本地只读快照'));
+  if(showAnalysis)caption.append(button('查看整图模型分析',()=>{dialog.close();showAnalysis();},'jw-open-report'));
   const mode=el('select');
   mode.setAttribute('aria-label','导读讲解深度');
   mode.append(new Option('入门','beginner'),new Option('工程师','engineer'),new Option('双版','both'));
@@ -81,13 +85,20 @@ export function openGuide(ix:CircuitIndex,initial:Mode,key?:string,locate?:Open)
   const prompt=el('div','','jw-prompt'),nav=el('div','','jw-nav'),choice=el('select');
   choice.setAttribute('aria-label','选择导读路径');
   const search=el('input','','jw-filter');
-  search.type='search';search.placeholder='搜位号、网名或功能';search.setAttribute('aria-label',search.placeholder);
+  search.type='search';search.placeholder='查位号、引脚、网名或功能，如 U1.2';search.setAttribute('aria-label',search.placeholder);
   const list=el('div','','jw-list');
-  side.append(search,list);content.append(side,detail);
+  const status=el('small','','jw-matches');status.setAttribute('role','status');
+  side.append(search,status,list);content.append(side,detail);
   const all=sections.flatMap((s,group)=>s.routes.map((r,i)=>({r,i,group})));
   let screen=0,focus='',history:string[]=[];
   let expanded=window.innerWidth>700;
-  const matches=key?all.findIndex(({r})=>r.focus===key||r.steps.some(s=>s.key===key)):-1;
+  const match=(target:string)=>{
+    const direct=all.findIndex(({r})=>r.focus===target);
+    if(direct!==-1)return direct;
+    const local=all.findIndex(({r,group})=>sections[group]===data[3]&&r.steps.some(s=>s.key===target));
+    return local>=0?local:all.findIndex(({r})=>r.steps.some(s=>s.key===target));
+  };
+  const matches=key?match(key):-1;
   const prev=button('上一步',()=>show(screen-1)),next=button('下一步',()=>show(screen+1));
   nav.append(prev,choice,next);
   const note=el('small','按步骤阅读，点元件或网络继续追线。图上连接无法确认工作状态，缺少证据的路径可能未列出。','jw-foot');
@@ -129,19 +140,22 @@ export function openGuide(ix:CircuitIndex,initial:Mode,key?:string,locate?:Open)
     const n=target.startsWith('net:')?ix.nets.get(target.substring(4)):undefined;
     const card:Card|undefined=c?componentCard(ix,c):n?netCard(ix,n):undefined;
     const route=el('div','','jw-route');
-    route.append(el('b',r.title),el('p',r.summary),trail(r.steps,browse,focus));
-    detail.replaceChildren();drawTree();detail.append(route);
+    route.append(el('b',r.title),el('p',mode.value==='beginner'&&r.plain?r.plain:r.summary),trail(r.steps,browse,focus));
+    if(r.chain)route.append(chainWidget(r.chain,mode.value as Mode));
+    detail.replaceChildren();
+    if(target===r.focus||r.steps.some(s=>s.key===target)){drawTree();detail.append(route);}
+    else detail.append(el('small','正在单独查看接线。用上方路径菜单回到导读。'));
     if(!card){detail.append(el('p','这条接线已变化，请重新点选。'));return;}
     const hero=el('div','','jw-object');
     if(history.length)hero.append(button('返回上一处',()=>inspect(history.pop()!)));
     hero.append(el('b',card.title));
     if(locate)hero.append(button('定位到图纸',()=>{dialog.close();locate(target);},'jw-locate'));
-    detail.append(hero);
+    detail.append(hero,roleLine(card));
     if(card.assembly?.designIssue)detail.append(el('p',card.assembly.feature+'。'+card.assembly.omissionReview,'jw-warn'));
     if(card.needsModelSummary)detail.append(el('small','当前只能确认部分连接，具体用途待核对。','jw-warn'));
     if(mode.value!=='engineer')detail.append(el('h3','在这里做什么'),el('p',card.beginner));
     if(mode.value!=='beginner')detail.append(el('h3','接线与判断'),el('p',card.engineer));
-    if(card.lesson)detail.append(lessonWidget(card.lesson,browse));
+    if(card.lesson)detail.append(lessonWidget(card.lesson,browse,mode.value as Mode));
     const pins=el('details','','jw-evidence');
     pins.append(el('summary','接线证据 · '+card.endpoints.length+' 个引脚'));
     for(const text of [...new Set([...card.evidence,...card.endpoints])])pins.append(el('p',text));
@@ -159,17 +173,56 @@ export function openGuide(ix:CircuitIndex,initial:Mode,key?:string,locate?:Open)
   function routes(){
     list.replaceChildren();
     const q=search.value.trim().toLowerCase();
+    side.classList.toggle('has-query',!!q);
+    status.hidden=!q;
+    let hits=0;
+    function result(name:string,action:()=>void,exact=false){
+      if(++hits>50)return;
+      const hit=button(name,()=>{
+        search.value='';action();detail.tabIndex=-1;detail.focus({preventScroll:true});
+      });
+      if(exact)hit.dataset.exact='true';
+      list.append(hit);
+    }
+    if(q){
+      const jump=(target:string)=>{
+        const i=match(target);
+        show(i<0?screen:i,target);
+      };
+      const lower=(s:string)=>s.toLowerCase();
+      const parts=[...ix.components.values()];
+      for(const c of parts){
+        const prefix=lower(c.ref)+'.';
+        if(!q.startsWith(prefix))continue;
+        for(const n of ix.netsFor(c.id)){
+          for(const e of n.endpoints){
+            if(e.componentId!==c.id||![e.pin,e.pinName].some(x=>x&&lower(x)===q.slice(prefix.length)))continue;
+            const pin=e.pinName&&e.pinName!==e.pin?' ('+e.pinName+')':'';
+            result(c.ref+'.'+e.pin+pin+'　→　'+(n.name||n.id)+(c.sheetId?' · '+c.sheetId:''),()=>jump('net:'+n.id),true);
+          }
+        }
+      }
+      const objects=[...parts.map(c=>({key:'component:'+c.id,title:c.ref,extra:[roles.get(c.id),c.value,c.model,c.sheetId].filter(Boolean).join('　')})),
+        ...[...ix.nets.values()].map(n=>({key:'net:'+n.id,title:n.name||n.id,extra:'网络 · '+n.endpoints.length+' 脚'}))];
+      for(const exact of [true,false])for(const item of objects){
+        if((lower(item.title)===q)!==exact||!lower(item.title+' '+item.extra).includes(q))continue;
+        result(item.title+'　'+item.extra,()=>jump(item.key),exact);
+      }
+    }
     for(const [idx,{r,group,i}] of all.entries()){
       if(q?![r.title,...r.steps.map(s=>s.label),r.summary].join(' ').toLowerCase().includes(q):group!==all[screen].group)continue;
-      const b=button((q?sections[group].title+' · ':String(i+1).padStart(2,'0')+'　')+r.title,()=>show(idx));
+      if(q){result(sections[group].title+' · '+r.title,()=>show(idx));continue;}
+      const b=button(String(i+1).padStart(2,'0')+'　'+r.title,()=>show(idx));
       b.setAttribute('aria-pressed',String(idx===screen));
       list.append(b);
     }
+    status.textContent=q?hits+' 个匹配项'+(hits>50?'，显示前 50 项，请细化关键词':''):'';
+    list.scrollTop=0;
     if(!list.childElementCount)list.append(el('p','没有匹配路径，换个位号或网名试试。'));
   }
   function show(idx:number,into?:string){
     if(idx<0||idx>=all.length)return;
-    screen=idx;
+    screen=idx;search.value="";
     const {group,i,r}=all[idx],section=sections[group];
     prompt.textContent=section.question;
     buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(group===j)));
@@ -182,6 +235,22 @@ export function openGuide(ix:CircuitIndex,initial:Mode,key?:string,locate?:Open)
     if(chosen)list.scrollTop=chosen.offsetTop-36;
   }
   search.oninput=routes;
+  search.onkeydown=e=>{
+    if(e.isComposing)return;
+    if(e.key==='Enter'&&search.value.trim()){
+      const exact=list.querySelectorAll<HTMLButtonElement>('button[data-exact]');
+      const hits=exact.length?exact:list.querySelectorAll('button');
+      if(hits.length===1){e.preventDefault();hits[0].click();}
+    }
+    if(e.key==='Escape'&&search.value){e.preventDefault();search.value='';routes();}
+  };
+  dialog.onkeydown=e=>{
+    if(e.isComposing||e.ctrlKey||e.altKey||e.metaKey||e.target===search)return;
+    if(e.key==='/'&&!(e.target instanceof HTMLInputElement)){
+      e.preventDefault();search.focus();search.select();
+    }
+  };
+  search.title='按 / 搜索，回车打开唯一匹配，Esc 清空搜索';
   mode.onchange=()=>inspect(focus);
   choice.onchange=()=>show(Number(choice.value));
   document.body.append(dialog);dialog.showModal();
