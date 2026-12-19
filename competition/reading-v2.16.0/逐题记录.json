@@ -1,7 +1,7 @@
 {
   "version": "2.16.0",
   "provider": "SiliconFlow",
-  "shipped": "08cc8514dac831cf0973b3c4716e9ed170127af201a6f5d7a4fbe105b178eb0f",
+  "shipped": "ff8b2b039b8b86c01e972ad8d1471a4e6378c9180b07ab59a88301c3355b7ab4",
   "locks": {
     "blind": "e8e63a4f2f6d9628f09d7bc1d39b04e355b5372248c2e6566f613dde74af87aa",
     "regression": "e8e63a4f2f6d9628f09d7bc1d39b04e355b5372248c2e6566f613dde74af87aa",
@@ -6361,7 +6361,7 @@
     }
   ],
   "verified": {
-    "eextSHA256": "e55f86a2d8df50fabbec6b97f4acff4c1f11f866901fe08fbc9285b27489e583",
+    "eextSHA256": "8c0141bc5c826c675e5aaa0e0cc7af04c99c20fbf803131ae09c0a187a673cbc",
     "checks": [
       {
         "id": "motor",
@@ -6370,6 +6370,7 @@
         "components": 15,
         "networks": 17,
         "ref": "U1",
+        "editorReadback": true,
         "changedWireWithdrawn": true,
         "excludedPeerWithdrawn": true,
         "beginner": "JP5 上的控制线给 U1 发指令，电机接在 JP2。电机需要的电流从 J1 经开关管 Q1 送到芯片。芯片按指令切换内部开关，改变电机两端的电压。控制线只需要传指令。JP5 还接有电源脚，别把它和控制脚混在一起。",
@@ -6392,6 +6393,7 @@
         "components": 27,
         "networks": 20,
         "ref": "X1",
+        "editorReadback": true,
         "changedWireWithdrawn": true,
         "excludedPeerWithdrawn": true,
         "beginner": "数字音乐从 JP2 送进 X1。它把一个个数字变成随声音起伏的电压。沿左声道看，这个电压经过电阻 R4 送到 JP2.6。电容 C7 从输出线接到地，和电阻一起减弱变化很快的干扰。",
@@ -6415,6 +6417,7 @@
         "components": 16,
         "networks": 15,
         "ref": "U1",
+        "editorReadback": true,
         "changedWireWithdrawn": true,
         "excludedPeerWithdrawn": true,
         "beginner": "旋钮 VR1 的两端接电源和地。转动它，中间脚的电压就会改变。电压通过跳线 JP4 送到 U1 的 A3 输入。芯片把测到的电压变成数字，主控读取这一通道时就能看到变化。图上默认由铜线接通，实物要核对是否割断。",
