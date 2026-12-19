@@ -1,0 +1,586 @@
+[
+  {
+    "repo": "sparkfun/SHT15_Breakout",
+    "sha256": "5f4106d3611ecdfef780b946e902ff5420f8bfa9d351b99d01a2aecd8a3d66c8",
+    "required": [
+      {
+        "ref": "U1",
+        "target": "main",
+        "suggestion": false,
+        "explained": true,
+        "guard": true,
+        "explanation": "U1 用于数字温湿度检测，接到 GND、DATA、SCK、VCC。移除 U1 会失去这里的数字温湿度检测，不能由接线推断板外存在替代。 数字温湿度检测。U1.1 → GND，U1.2 → DATA，U1.3 → SCK，U1.4 → VCC。移除 U1 会失去这里的数字温湿度检测，不能由接线推断板外存在替代。核对供电、通信对象和外接条件。 数字温湿度检测 移除 U1 会失去这里的数字温湿度检测，不能由接线推断板外存在替代。 U1 有多只已接引脚，尚未证明可以独立移除。移除 U1 会失去这里的数字温湿度检测，不能由接线推断板外存在替代。"
+      }
+    ],
+    "lamps": []
+  },
+  {
+    "repo": "adafruit/Pixie-3W-Smart-LED-PCB",
+    "sha256": "7627f319a9b49c199442f938c6358fcfa9292c58240e960e429f6706de2abe96",
+    "required": [
+      {
+        "ref": "IC1",
+        "target": "main",
+        "suggestion": false,
+        "explained": true,
+        "guard": true,
+        "explanation": "IC1 用于微控制器的输入输出，接到 N$13、DIN、DOUT、N$10、B。移除 IC1 会失去这里的微控制器的输入输出，不能由接线推断板外存在替代。 微控制器的输入输出。IC1.1 → N$13，IC1.2 → DIN，IC1.3 → DOUT，IC1.4 → N$10，IC1.5 → B，IC1.6 → G，IC1.7 → R，IC1.8 → DGND。移除 IC1 会失去这里的微控制器的输入输出，不能由接线推断板外存在替代。核对供电、通信对象和外接条件。 微控制器的输入输出 移除 IC1 会失去这里的微控制器的输入输出，不能由接线推断板外存在替代。 IC1 有多只已接引脚，尚未证明可以独立移除。移除 IC1 会失去这里的微控制器的输入输出，不能由接线推断板外存在替代。"
+      }
+    ],
+    "lamps": []
+  },
+  {
+    "repo": "adafruit/Adafruit-Standalone-Capacitive-Sensor-PCB",
+    "sha256": "6cd402529867a548062c5cf7dce449301a5ce20802f65547882e7e76c7b06e8e",
+    "required": [
+      {
+        "ref": "U1",
+        "target": "main",
+        "suggestion": false,
+        "explained": true,
+        "guard": true,
+        "explanation": "按元件库描述，这个器件用于电容触摸检测。典型作用是检测电极附近的电容变化，让程序知道哪里被触碰。留空会断开它与周边器件的连接。 U1 的标称用途为电容触摸检测。U1.1 (OUT) → OUT → JP1.3，U1.3 (SNS_K) → N$4 → C1.1。图上能确认接线，不能确认当前工作状态。核对感应电极、通道启用和灵敏度设置。 U1 的装配用途 留空后，U1 不再接入 N$3。 U1 有多只已接引脚，尚未证明可以独立移除。留空后，U1 不再接入 N$3。"
+      }
+    ],
+    "lamps": []
+  },
+  {
+    "repo": "adafruit/Adafruit-Si7021-PCB",
+    "sha256": "043555c587b0cb1de6a70f2ac8c7a5d0794e853ed7f6d682181964921ba89b1f",
+    "required": [
+      {
+        "ref": "U2",
+        "target": "main",
+        "suggestion": false,
+        "explained": true,
+        "guard": true,
+        "explanation": "按KiCad 符号库，这个器件用于温湿度检测。这颗传感器用于测量空气湿度和温度，测量数据可通过接口读取。留空会失去这一路测量。 标称用途为温湿度检测。湿度与温度检测传感器。U2.1 (SDA) 接 SDA_3.3V，U2.6 (SCL) 接 SCL_3.3V，U2.5 (VDD) 接 +3V3，U2.2 (GND) 接 GND。采样配置和复用模式需要结合程序确认。留空会失去这一路测量。 湿度与温度检测传感器 留空会失去这一路测量。 U2 有多只已接引脚，尚未证明可以独立移除。留空会失去这一路测量。"
+      }
+    ],
+    "lamps": []
+  },
+  {
+    "repo": "adafruit/Adafruit_MSA311_PCB",
+    "sha256": "a943622f26ee7c0a357afbf6f768e7659bf9363ef2ba76d91c0e013625a9ada5",
+    "required": [
+      {
+        "ref": "IC1",
+        "target": "main",
+        "suggestion": false,
+        "explained": true,
+        "guard": true,
+        "explanation": "按图纸型号族，这个器件用于加速度与运动检测。芯片通过 SDA_3V 传数据，靠 SCL_3V 确定读写节拍。去掉它就失去了这颗芯片的功能，其他设备是否受影响还要看各自的接线。 标称用途为加速度与运动检测。SDA_3V　IC1.2 (SDA) ↔ Q2.4 (S) ↔ R3.5 (2)。SCL_3V　IC1.12 (SCL) ↔ Q2.1 (S) ↔ R3.7 (2)。GND　IC1.9 (GND) ↔ C1.2 ↔ C2.2。不装将失去该芯片参与的总线功能。检查芯片用途、地址设定、上拉和其他总线设备。 IC1 的 I²C 通信 不装将失去该芯片参与的总线功能。 IC1 有多只已接引脚，尚未证明可以独立移除。不装将失去该芯片参与的总线功能。"
+      },
+      {
+        "ref": "R3",
+        "target": "package",
+        "suggestion": false,
+        "explained": true,
+        "guard": true,
+        "explanation": "几个电阻装在同一颗 R3 里。其中有的让通信线在被放开后回到高电压。两边接的电源不同，要分开看。拆掉整颗会一并失去这些电阻，可能导致通信失败。 R3 有 4 节。G$1 将 SCL 上拉到 VCC，G$2 将 SCL_3V 上拉到 3.3V，G$3 将 SDA 上拉到 VCC，G$4 将 SDA_3V 上拉到 3.3V。上拉分属不同电源网，不能直接按并联计算。拆掉整颗会一并失去这些电阻，可能导致通信失败。 排阻的总线上拉 拆掉整颗会一并失去这些电阻，可能导致通信失败。 R3 的 4 个通道共用一个封装。拆掉整颗会一并失去这些电阻，可能导致通信失败。"
+      }
+    ],
+    "lamps": [
+      {
+        "ref": "D1",
+        "pin": "C",
+        "old": "N$2",
+        "to": "SCL_3V",
+        "candidate": true,
+        "after": "待确认",
+        "review": "blocked",
+        "stale": false,
+        "reason": "原来的器件组合或支路已改变，需重新核对功能。"
+      }
+    ]
+  },
+  {
+    "repo": "adafruit/Adafruit-3.5in-TFT-Featherwing-PCB",
+    "sha256": "50ce5e09544564a9ff9c2bbc8ca770f081cf0d9af21d83bfbcf2718fdd5454a2",
+    "required": [
+      {
+        "ref": "IC2",
+        "target": "main",
+        "suggestion": false,
+        "explained": true,
+        "guard": true,
+        "explanation": "按原厂产品资料，这个器件用于电阻触摸屏控制器。芯片通过 SDA 传数据，靠 SCL 确定读写节拍。去掉它就失去了这颗芯片的功能，其他设备是否受影响还要看各自的接线。 标称用途为电阻触摸屏控制器。SDA　IC2.11 (SDA) ↔ CONN1.3 (SDA) ↔ MS2.17 (GPIOSDA)。SCL　IC2.12 (SCL) ↔ CONN1.4 (SCL) ↔ MS2.18 (GPIOSCL)。GND　IC2.6 (GND) ↔ C1.2 ↔ C16.2。不装将失去该芯片参与的总线功能。检查芯片用途、地址设定、上拉和其他总线设备。 IC2 的 I²C 通信 不装将失去该芯片参与的总线功能。 IC2 有多只已接引脚，尚未证明可以独立移除。不装将失去该芯片参与的总线功能。"
+      }
+    ],
+    "lamps": []
+  },
+  {
+    "repo": "adafruit/Adafruit-Feather-M0-Bluefruit-LE-PCB",
+    "sha256": "f856443d4f60315f031a2b9c609471b9624082f977dc6b73aa005a4cb871b3a5",
+    "required": [
+      {
+        "ref": "U$4",
+        "target": "main",
+        "suggestion": false,
+        "explained": true,
+        "guard": true,
+        "explanation": "按图纸型号族，这个器件用于主控微控制器。这颗微控制器执行程序，通过多根引脚读取或控制板上电路。少装后这颗芯片负责的控制逻辑无法运行。 标称用途为主控微控制器。运行程序的主控芯片。U$4.6 (VDDA) 接 +3V3，U$4.5 (GNDA) 接 GND，U$4.40 (/RESET) 接 !RESET，U$4.1 (PA00/EINT0/SERCOM1.0) 接 N$5，U$4.2 (PA01/EINT1/SERCOM1.1) 接 N$7，U$4.3 (PA02/EINT2/AIN0/Y0/VOUT) 接 A0。仅按已连接的复位与接口脚判断，不能确认程序、启动方式或引脚复用。少装后这颗芯片负责的控制逻辑无法运行。 运行程序的主控芯片 少装后这颗芯片负责的控制逻辑无法运行。 U$4 有多只已接引脚，尚未证明可以独立移除。少装后这颗芯片负责的控制逻辑无法运行。"
+      }
+    ],
+    "lamps": [
+      {
+        "ref": "L",
+        "pin": "A",
+        "old": "N$2",
+        "to": "SCK",
+        "candidate": false,
+        "after": "待确认",
+        "review": null,
+        "stale": null,
+        "reason": "复核极性、支路限流和驱动条件。"
+      }
+    ]
+  },
+  {
+    "repo": "adafruit/Adafruit-1.44-TFT-Breakout-PCB",
+    "sha256": "919cc37b330f55ced7ed2ddfebb7795723c4d06e1dbac9a624fdfed19a0b5c47",
+    "required": [
+      {
+        "ref": "U2",
+        "target": "main",
+        "suggestion": false,
+        "explained": true,
+        "guard": true,
+        "explanation": "它给两侧的信号做电平转换，让使用不同电压的电路能够传递信号。留空会失去经这颗芯片的信号通路。 元件库标为电平转换器。U2.3 (1A) 接 SCK，U2.2 (1Y) 接 SCK_3V，U2.5 (2A) 接 MOSI，U2.4 (2Y) 接 MOSI_3V，U2.7 (3A) 接 TFTCS，U2.6 (3Y) 接 TFTCS_3V，U2.9 (4A) 接 CARDCS，U2.10 (4Y) 接 CARDCS_3V，U2.11 (5A) 接 TFTDC，U2.12 (5Y) 接 TFTDC_3V，U2.14 (6A) 接 TFTRST，U2.15 (6Y) 接 RST_3V。接线不能证明通道已使能。留空会失去经这颗芯片的信号通路。 接线为 +3V3 ↔ U2.1 (VCC)，SCK_3V ↔ U2.2 (1Y)，SCK ↔ U2.3 (1A)，MOSI_3V ↔ U2.4 (2Y)。 信号电平转换 留空会失去经这颗芯片的信号通路。 U2 有多只已接引脚，尚未证明可以独立移除。留空会失去经这颗芯片的信号通路。"
+      }
+    ],
+    "lamps": []
+  },
+  {
+    "repo": "adafruit/Adafruit-PiTFT-2.4-Inch-HAT-PCB",
+    "sha256": "b5f481c1e87ed07fc307169da2fc682b94e230c5d679940d9b6cefa9f28f6d5f",
+    "required": [
+      {
+        "ref": "U$2",
+        "target": "main",
+        "suggestion": false,
+        "explained": true,
+        "guard": true,
+        "explanation": "按图纸型号族，这个器件用于屏幕显示。典型作用是把送来的文字或图像显示在屏幕上。留空会断开它与周边器件的连接。 U$2 的标称用途为屏幕显示。U$2.33 (SDO) → MISO → JP2.21，U$2.34 (SDI) → MOSI → R11.2。图上能确认接线，不能确认当前工作状态。按实装型号核对引脚表、工作模式和供电条件。 U$2 的装配用途 留空后，U$2 不再接入 N$5。 U$2 有多只已接引脚，尚未证明可以独立移除。留空后，U$2 不再接入 N$5。"
+      }
+    ],
+    "lamps": []
+  },
+  {
+    "repo": "adafruit/Adafruit-RP2040-CAN-Bus-Feather-PCB",
+    "sha256": "ccd4509c59ddcd2319ea6e7ca7d6906562c12120e8ebba28a63496640de6304d",
+    "required": [
+      {
+        "ref": "IC1",
+        "target": "main",
+        "suggestion": false,
+        "explained": true,
+        "guard": true,
+        "explanation": "按图纸型号族，这个器件用于主控微控制器。板上的程序就在这颗微控制器里运行。少了它，即使接上电，板子也做不了程序安排的事，所以必须装。焊之前，看清芯片上哪个角是第 1 脚，对准电路板上的标记。 标称用途为主控微控制器。这颗微控制器运行固件，控制板上的输入输出。图上可确认 SWDIO（调试数据）、 SWCLK（调试时钟）。应用逻辑需查阅固件。 IC1 的装配用途 留空后，IC1 不再接入 TX。 IC1 有多只已接引脚，尚未证明可以独立移除。留空后，IC1 不再接入 TX。"
+      }
+    ],
+    "lamps": [
+      {
+        "ref": "L",
+        "pin": "A",
+        "old": "N$2",
+        "to": "SCK",
+        "candidate": false,
+        "after": "待确认",
+        "review": null,
+        "stale": null,
+        "reason": "确认调试和生产验收是否用这盏灯观察运行状态。 同一根控制线还接到 JP3.4，需核对外接用途。"
+      }
+    ]
+  },
+  {
+    "repo": "adafruit/Adafruit-Circuit-Playground-PCB",
+    "sha256": "a4dd3b57504e299c8bacfa7de0909709b8fe6b11c21b14fbc118507175c4d4d8",
+    "required": [
+      {
+        "ref": "IC1",
+        "target": "main",
+        "suggestion": false,
+        "explained": true,
+        "guard": true,
+        "explanation": "按图纸型号族，这个器件用于主控微控制器。它接到了两根通信线。一根传数据，另一根给出读写节奏。这些线要靠它收发数据时就要装。 标称用途为主控微控制器。IC1.19 (PD1(INT1/SDA)) 接 D2_SDA，IC1.18 (PD0(INT0/OC0B/SCL)) 接 D3_SCL。引脚支持多种用途。要核对固件和其他总线设备。这些线要靠它收发数据时就要装。 IC1 的程序执行和接口控制 不装这颗控制器，它负责的程序和接口控制将无法运行。 IC1 涉及IC1 的程序执行和接口控制。不装这颗控制器，它负责的程序和接口控制将无法运行。"
+      },
+      {
+        "ref": "R22",
+        "target": "package",
+        "suggestion": false,
+        "explained": true,
+        "guard": true,
+        "explanation": "图上分开画的 4 个电阻装在同一颗 R22 里。拆下 R22 会同时断开其各节电阻。省料要按整颗封装计算。 R22 含 4 节独立电阻，图中有 4 节的两端分别接到不同网络。拆下 R22 会同时断开其各节电阻。省料要按整颗封装计算。 R22 的整颗排阻 拆下 R22 会同时断开其各节电阻。省料要按整颗封装计算。 R22 的 4 个通道共用一个封装。拆下 R22 会同时断开其各节电阻。省料要按整颗封装计算。"
+      },
+      {
+        "ref": "R15",
+        "target": "package",
+        "suggestion": false,
+        "explained": true,
+        "guard": true,
+        "explanation": "图上分开画的 4 个电阻装在同一颗 R15 里。拆下 R15 会同时断开其各节电阻。省料要按整颗封装计算。 R15 含 4 节独立电阻，图中有 4 节的两端分别接到不同网络。拆下 R15 会同时断开其各节电阻。省料要按整颗封装计算。 R15 的整颗排阻 拆下 R15 会同时断开其各节电阻。省料要按整颗封装计算。 R15 的 4 个通道共用一个封装。拆下 R15 会同时断开其各节电阻。省料要按整颗封装计算。"
+      }
+    ],
+    "lamps": [
+      {
+        "ref": "PWR",
+        "pin": "A",
+        "old": "N$1",
+        "to": "SCK",
+        "candidate": true,
+        "after": "待确认",
+        "review": "blocked",
+        "stale": false,
+        "reason": "原来的器件组合或支路已改变，需重新核对功能。"
+      },
+      {
+        "ref": "L",
+        "pin": "A",
+        "old": "N$10",
+        "to": "SCK",
+        "candidate": true,
+        "after": "待确认",
+        "review": "blocked",
+        "stale": false,
+        "reason": "原来的器件组合或支路已改变，需重新核对功能。"
+      }
+    ]
+  },
+  {
+    "repo": "adafruit/Adafruit-Proto-Screwshield-PCB",
+    "sha256": "e01c947f0c4bf3120a5ee2d0f5d52451af5b12894e1d6763850f916ceaecc2b9",
+    "required": [
+      {
+        "ref": "U$1",
+        "target": "main",
+        "suggestion": false,
+        "explained": true,
+        "guard": true,
+        "explanation": "U$1 的 A0 脚与接口 JP2 的 6 脚 直接相连。留空后，U$1 不再接入 N$22。还需确认这个脚在 ARDUINO 上负责输入、输出还是供电，才能判断JP2 的哪项功能会受影响。 U$1 的 A0 脚与接口 JP2 的 6 脚 直接相连。留空后，U$1 不再接入 N$22。还需确认这个脚在 ARDUINO 上负责输入、输出还是供电，才能判断JP2 的哪项功能会受影响。 U$1 的装配用途 留空后，U$1 不再接入 N$22。 U$1 有多只已接引脚，尚未证明可以独立移除。留空后，U$1 不再接入 N$22。"
+      }
+    ],
+    "lamps": []
+  },
+  {
+    "repo": "adafruit/Adafruit-LSM6DS33-PCB",
+    "sha256": "f4a655fcf3c2987f1397ee05d09039edb27cd135b12a9f15f0dba174256d904c",
+    "required": [
+      {
+        "ref": "IC2",
+        "target": "main",
+        "suggestion": false,
+        "explained": true,
+        "guard": true,
+        "explanation": "按图纸型号族，这个器件用于加速度与运动检测。这颗传感器用于检测加速度和转动，测量数据可通过接口读取。留空会失去这一路测量。 标称用途为加速度与运动检测。加速度和角速度检测传感器。IC2.3 (SDA) 接 SDA_3V，IC2.2 (SCL) 接 SCL_3V，IC2.16 (VDD) 接 3.3V，IC2.8 (GND) 接 GND，IC2.1 (VDDIO) 接 3.3V。采样配置和复用模式需要结合程序确认。留空会失去这一路测量。 加速度和角速度检测传感器 留空会失去这一路测量。 IC2 有多只已接引脚，尚未证明可以独立移除。留空会失去这一路测量。"
+      },
+      {
+        "ref": "R3",
+        "target": "package",
+        "suggestion": false,
+        "explained": true,
+        "guard": true,
+        "explanation": "几个电阻装在同一颗 R3 里。其中有的让通信线在被放开后回到高电压。两边接的电源不同，要分开看。拆掉整颗会一并失去这些电阻，可能导致通信失败。 R3 有 4 节。G$1 将 SCL 上拉到 VCC，G$2 将 SCL_3V 上拉到 3.3V，G$3 将 SDA 上拉到 VCC，G$4 将 SDA_3V 上拉到 3.3V。上拉分属不同电源网，不能直接按并联计算。拆掉整颗会一并失去这些电阻，可能导致通信失败。 排阻的总线上拉 拆掉整颗会一并失去这些电阻，可能导致通信失败。 R3 的 4 个通道共用一个封装。拆掉整颗会一并失去这些电阻，可能导致通信失败。"
+      },
+      {
+        "ref": "R2",
+        "target": "package",
+        "suggestion": false,
+        "explained": true,
+        "guard": true,
+        "explanation": "图上分开画的 4 个电阻装在同一颗 R2 里。拆下 R2 会同时断开其各节电阻。省料要按整颗封装计算。 R2 含 4 节独立电阻，图中有 3 节的两端分别接到不同网络。拆下 R2 会同时断开其各节电阻。省料要按整颗封装计算。 R2 的整颗排阻 拆下 R2 会同时断开其各节电阻。省料要按整颗封装计算。 R2 的 4 个通道共用一个封装。拆下 R2 会同时断开其各节电阻。省料要按整颗封装计算。"
+      }
+    ],
+    "lamps": [
+      {
+        "ref": "D1",
+        "pin": "A",
+        "old": "N$1",
+        "to": "SCL_3V",
+        "candidate": true,
+        "after": "待确认",
+        "review": "blocked",
+        "stale": false,
+        "reason": "复核极性、支路限流和驱动条件。"
+      }
+    ]
+  },
+  {
+    "repo": "adafruit/Adafruit-1.54-inch-240x240-TFT-PCB",
+    "sha256": "879d0b93ea66a6b6b704901ee9eddcbf4206eca5360a4ffe0f651037c9cab29f",
+    "required": [
+      {
+        "ref": "U1",
+        "target": "main",
+        "suggestion": false,
+        "explained": true,
+        "guard": true,
+        "explanation": "它给两侧的信号做电平转换，让使用不同电压的电路能够传递信号。留空会失去经这颗芯片的信号通路。 元件库标为电平转换器。U1.3 (1A) 接 TFTCS，U1.2 (1Y) 接 TFTCS_3V，U1.5 (2A) 接 SCK，U1.4 (2Y) 接 SCK_3V，U1.7 (3A) 接 TFTDC，U1.6 (3Y) 接 TFTDC_3V，U1.9 (4A) 接 CARDCS，U1.10 (4Y) 接 CARDCS_3V，U1.11 (5A) 接 MOSI，U1.12 (5Y) 接 MOSI_3V，U1.14 (6A) 接 TFTRST，U1.15 (6Y) 接 TFTRST_3V。接线不能证明通道已使能。留空会失去经这颗芯片的信号通路。 接线为 +3V3 ↔ U1.1 (VCC)，TFTCS_3V ↔ U1.2 (1Y)，TFTCS ↔ U1.3 (1A)，SCK_3V ↔ U1.4 (2Y)。 信号电平转换 留空会失去经这颗芯片的信号通路。 U1 有多只已接引脚，尚未证明可以独立移除。留空会失去经这颗芯片的信号通路。"
+      }
+    ],
+    "lamps": []
+  },
+  {
+    "repo": "adafruit/Adafruit-BeagleBone-ProtoBoard-PCB",
+    "sha256": "a82faf23d6ec113b5f10a933de49a7d13e3bf74d08a3dec86652928f139ee2ce",
+    "required": [
+      {
+        "ref": "U$2",
+        "target": "main",
+        "suggestion": false,
+        "explained": true,
+        "guard": true,
+        "explanation": "U$2 用于扩展板引脚接口，接到 GND、N$47、N$50、N$48、N$68。移除 U$2 会失去这里的扩展板引脚接口，不能由接线推断板外存在替代。 扩展板引脚接口。U$2.1 → GND，U$2.2 → GND，U$2.47 → GND，U$2.48 → GND，U$2.89 → GND，U$2.90 → GND，U$2.91 → GND，U$2.92 → GND。移除 U$2 会失去这里的扩展板引脚接口，不能由接线推断板外存在替代。核对供电、通信对象和外接条件。 扩展板引脚接口 移除 U$2 会失去这里的扩展板引脚接口，不能由接线推断板外存在替代。 U$2 有多只已接引脚，尚未证明可以独立移除。移除 U$2 会失去这里的扩展板引脚接口，不能由接线推断板外存在替代。"
+      }
+    ],
+    "lamps": []
+  },
+  {
+    "repo": "adafruit/Adafruit-Perma-Proto-HAT-PCB",
+    "sha256": "222dfdb6439f7842070c0a4e041f413a9e73bdaa01ab2676a6a43b7322eba5b5",
+    "required": [
+      {
+        "ref": "U1",
+        "target": "main",
+        "suggestion": false,
+        "explained": true,
+        "guard": true,
+        "explanation": "按图纸型号族，这个器件用于非易失存储器。芯片通过 EEDATA 传数据，靠 EECLK 确定读写节拍。去掉它就失去了这颗芯片的功能，其他设备是否受影响还要看各自的接线。 标称用途为非易失存储器。EEDATA　U1.5 (SDA) ↔ R1.1 ↔ RPI1.27 (EEDATA)。EECLK　U1.6 (SCL) ↔ R2.1 ↔ RPI1.28 (EECLK)。GND　U1.4 (GND) ↔ RPI1.6 (GND) ↔ RPI1.9 (GND@4)。不装将失去该芯片参与的总线功能。检查芯片用途、地址设定、上拉和其他总线设备。 U1 的 I²C 通信 不装将失去该芯片参与的总线功能。 U1 有多只已接引脚，尚未证明可以独立移除。不装将失去该芯片参与的总线功能。"
+      }
+    ],
+    "lamps": []
+  },
+  {
+    "repo": "adafruit/Adafruit-FONA-SIMCOM-3G-Breakout-PCB",
+    "sha256": "c74400abb83b81355c8add0d3402cfdb489612ac27dd181998f1bac6b3fee853",
+    "required": [
+      {
+        "ref": "U1",
+        "target": "main",
+        "suggestion": false,
+        "explained": true,
+        "guard": true,
+        "explanation": "按图纸型号族，这个器件用于蜂窝移动通信。典型作用是让设备通过蜂窝网络交换数据。留空会断开它与周边器件的连接。 U1 的标称用途为蜂窝移动通信。U1.49 (GPIO40) → PWRSTAT → IC1.2，U1.51 (GPIO1) → NETSTAT → IC1.5。图上能确认接线，不能确认当前工作状态。按实装型号核对引脚表、工作模式和供电条件。 U1 的装配用途 留空后，U1 不再接入 RESET_5V。 U1 有多只已接引脚，尚未证明可以独立移除。留空后，U1 不再接入 RESET_5V。"
+      },
+      {
+        "ref": "C14",
+        "target": "package",
+        "suggestion": false,
+        "explained": true,
+        "guard": true,
+        "explanation": "C14 用于电容阵列，接到 MIC+、MIC-、GND。各节共用一个封装。删除整颗会同时移除这些网络上的电容，不能当成单只旁路电容。 电容阵列。C14.1 → MIC+，C14.2 → MIC+，C14.3 → MIC-，C14.4 → MIC-，C14.6 → MIC-，C14.7 → MIC-，C14.5 → GND，C14.8 → GND。各节共用一个封装。删除整颗会同时移除这些网络上的电容，不能当成单只旁路电容。逐节查器件资料。没有通道表时不推断引脚配对。 电容阵列 各节共用一个封装。删除整颗会同时移除这些网络上的电容，不能当成单只旁路电容。 C14 有多只已接引脚，尚未证明可以独立移除。各节共用一个封装。删除整颗会同时移除这些网络上的电容，不能当成单只旁路电容。"
+      },
+      {
+        "ref": "C15",
+        "target": "package",
+        "suggestion": false,
+        "explained": true,
+        "guard": true,
+        "explanation": "C15 用于电容阵列，接到 MIC+、MIC-、GND。各节共用一个封装。删除整颗会同时移除这些网络上的电容，不能当成单只旁路电容。 电容阵列。C15.1 → MIC+，C15.2 → MIC+，C15.3 → MIC-，C15.5 → MIC-，C15.6 → MIC-，C15.7 → MIC-，C15.4 → GND，C15.8 → GND。各节共用一个封装。删除整颗会同时移除这些网络上的电容，不能当成单只旁路电容。逐节查器件资料。没有通道表时不推断引脚配对。 电容阵列 各节共用一个封装。删除整颗会同时移除这些网络上的电容，不能当成单只旁路电容。 C15 有多只已接引脚，尚未证明可以独立移除。各节共用一个封装。删除整颗会同时移除这些网络上的电容，不能当成单只旁路电容。"
+      },
+      {
+        "ref": "C16",
+        "target": "package",
+        "suggestion": false,
+        "explained": true,
+        "guard": true,
+        "explanation": "C16 用于电容阵列，接到 SPEAKER+、SPEAKER-、GND。各节共用一个封装。删除整颗会同时移除这些网络上的电容，不能当成单只旁路电容。 电容阵列。C16.1 → SPEAKER+，C16.2 → SPEAKER+，C16.3 → SPEAKER-，C16.4 → SPEAKER-，C16.6 → SPEAKER-，C16.7 → SPEAKER-，C16.5 → GND，C16.8 → GND。各节共用一个封装。删除整颗会同时移除这些网络上的电容，不能当成单只旁路电容。逐节查器件资料。没有通道表时不推断引脚配对。 电容阵列 各节共用一个封装。删除整颗会同时移除这些网络上的电容，不能当成单只旁路电容。 C16 有多只已接引脚，尚未证明可以独立移除。各节共用一个封装。删除整颗会同时移除这些网络上的电容，不能当成单只旁路电容。"
+      },
+      {
+        "ref": "C17",
+        "target": "package",
+        "suggestion": false,
+        "explained": true,
+        "guard": true,
+        "explanation": "C17 用于电容阵列，接到 SPEAKER+、SPEAKER-、GND。各节共用一个封装。删除整颗会同时移除这些网络上的电容，不能当成单只旁路电容。 电容阵列。C17.1 → SPEAKER+，C17.2 → SPEAKER+，C17.3 → SPEAKER-，C17.5 → SPEAKER-，C17.6 → SPEAKER-，C17.7 → SPEAKER-，C17.4 → GND，C17.8 → GND。各节共用一个封装。删除整颗会同时移除这些网络上的电容，不能当成单只旁路电容。逐节查器件资料。没有通道表时不推断引脚配对。 电容阵列 各节共用一个封装。删除整颗会同时移除这些网络上的电容，不能当成单只旁路电容。 C17 有多只已接引脚，尚未证明可以独立移除。各节共用一个封装。删除整颗会同时移除这些网络上的电容，不能当成单只旁路电容。"
+      }
+    ],
+    "lamps": []
+  },
+  {
+    "repo": "adafruit/Adafruit-pIRKey-PCB",
+    "sha256": "d5d837bf87dee2c7e09df09149646ca4a0ea96e4d6acf766451439a3ea1e9808",
+    "required": [
+      {
+        "ref": "IC3",
+        "target": "main",
+        "suggestion": false,
+        "explained": true,
+        "guard": true,
+        "explanation": "按图纸型号族，这个器件用于主控微控制器。这颗微控制器执行程序，通过多根引脚读取或控制板上电路。少装后这颗芯片负责的控制逻辑无法运行。 标称用途为主控微控制器。运行程序的主控芯片。IC3.9 (VDDA) 接 3.3V，IC3.10 (GND) 接 GND，IC3.26 (/RESET) 接 !RESET，IC3.1 (PA00/EINT0/SERCOM1.0) 接 A3，IC3.2 (PA01/EINT1/SERCOM1.1) 接 N$9，IC3.23 (PA24/I12/SERCOM3+5.2/D-) 接 D-。仅按已连接的复位与接口脚判断，不能确认程序、启动方式或引脚复用。少装后这颗芯片负责的控制逻辑无法运行。 运行程序的主控芯片 少装后这颗芯片负责的控制逻辑无法运行。 IC3 有多只已接引脚，尚未证明可以独立移除。少装后这颗芯片负责的控制逻辑无法运行。"
+      }
+    ],
+    "lamps": []
+  },
+  {
+    "repo": "adafruit/Adafruit-NeoPixel-FeatherWing-PCB",
+    "sha256": "a897ffd691da16fb5fae95383348369bb9d36e61eb41d5b78c0421de4394a371",
+    "required": [
+      {
+        "ref": "IC2",
+        "target": "main",
+        "suggestion": false,
+        "explained": true,
+        "guard": true,
+        "explanation": "按图纸型号族，这个器件用于三态逻辑缓冲器。典型作用是使能时传递逻辑信号，关闭输出时可释放共用的数据线。留空会断开它与周边器件的连接。 IC2 的标称用途为三态逻辑缓冲器。IC2.1 (OE) → GND → C1.2，IC2.2 (I) → DIN → JP1.1。图上能确认接线，不能确认当前工作状态。核对使能极性及共用线路上的其他输出，留意两端同时驱动。 IC2 的装配用途 留空后，IC2 不再接入 N$22。 IC2 有多只已接引脚，尚未证明可以独立移除。留空后，IC2 不再接入 N$22。"
+      }
+    ],
+    "lamps": []
+  },
+  {
+    "repo": "adafruit/Adafruit-SPI-Flash-SD-Card-PCB",
+    "sha256": "fb719a2fcc44f305d706a6e65499503d382a7957bf5ba3e0c3d281e04cb2bd78",
+    "required": [
+      {
+        "ref": "U3",
+        "target": "main",
+        "suggestion": false,
+        "explained": true,
+        "guard": true,
+        "explanation": "它给两侧的信号做电平转换，让使用不同电压的电路能够传递信号。留空会失去经这颗芯片的信号通路。 元件库标为电平转换器。U3.3 (1A) 接 MOSI，U3.2 (1Y) 接 MOSI_3.3V，U3.5 (2A) 接 SCK，U3.4 (2Y) 接 SCK_3.3V，U3.9 (4A) 接 SS，U3.10 (4Y) 接 SSEL_3.3V。接线不能证明通道已使能。留空会失去经这颗芯片的信号通路。 接线为 3.3V ↔ U3.1 (VCC)，MOSI_3.3V ↔ U3.2 (1Y)，MOSI ↔ U3.3 (1A)，SCK_3.3V ↔ U3.4 (2Y)。 信号电平转换 留空会失去经这颗芯片的信号通路。 U3 有多只已接引脚，尚未证明可以独立移除。留空会失去经这颗芯片的信号通路。"
+      }
+    ],
+    "lamps": []
+  },
+  {
+    "repo": "adafruit/Adafruit-LED-Backpack-FeatherWing-PCB",
+    "sha256": "f2af63106c33f959f99c4e46b765dda723b57e21f311c9292afb27078a0bedcb",
+    "required": [
+      {
+        "ref": "U2",
+        "target": "main",
+        "suggestion": false,
+        "explained": true,
+        "guard": true,
+        "explanation": "按图纸型号族，这个器件用于LED 亮度驱动。芯片通过 SDA 传数据，靠 SCL 确定读写节拍。去掉它就失去了这颗芯片的功能，其他设备是否受影响还要看各自的接线。 标称用途为LED 亮度驱动。SDA　U2.P$27 (SDA) ↔ MS1.17 (GPIOSDA) ↔ R2.2。SCL　U2.P$26 (SCL) ↔ MS1.18 (GPIOSCL) ↔ R1.2。GND　U2.P$1 (VSS) ↔ C1.2 ↔ C2.2。不装将失去该芯片参与的总线功能。检查芯片用途、地址设定、上拉和其他总线设备。 U2 的 I²C 通信 不装将失去该芯片参与的总线功能。 U2 有多只已接引脚，尚未证明可以独立移除。不装将失去该芯片参与的总线功能。"
+      }
+    ],
+    "lamps": []
+  },
+  {
+    "repo": "adafruit/Adafruit-TXB0108-PCB",
+    "sha256": "3b23ae04cd324ef1fef2ac0998a2fcd65d25a6ecac4b0cf0f1ec0f8066888065",
+    "required": [
+      {
+        "ref": "U1",
+        "target": "main",
+        "suggestion": false,
+        "explained": true,
+        "guard": true,
+        "explanation": "按图纸型号族，这个器件用于电平转换。典型作用是在不同电压域之间传递逻辑信号。留空会断开它与周边器件的连接。 U1 的标称用途为电平转换。U1.1 (A1) → N$12 → JP2.9，U1.3 (A2) → N$13 → JP2.8。图上能确认接线，不能确认当前工作状态。按实装型号核对引脚表、工作模式和供电条件。 U1 的装配用途 留空后，U1 不再接入 N$12。 U1 有多只已接引脚，尚未证明可以独立移除。留空后，U1 不再接入 N$12。"
+      }
+    ],
+    "lamps": []
+  },
+  {
+    "repo": "adafruit/Adafruit-ICM20948-PCB",
+    "sha256": "59146c3d73edf98c8f815363595062be0d6af5a414275fe33ec121afac54b0e7",
+    "required": [
+      {
+        "ref": "U$21",
+        "target": "main",
+        "suggestion": false,
+        "explained": true,
+        "guard": true,
+        "explanation": "按KiCad 符号库，这个器件用于加速度与运动检测。典型作用是测量运动引起的加速度变化。留空会断开它与周边器件的连接。 U$21 的标称用途为加速度与运动检测。U$21.12 (INT) → INT_1.8V → Q2.1，U$21.23 (SCL/SCLK) → SCK/SCL_1.8V → Q3.4。图上能确认接线，不能确认当前工作状态。按实装型号核对引脚表、工作模式和供电条件。 U$21 的装配用途 留空后，U$21 不再接入 AUX_SCL。 U$21 有多只已接引脚，尚未证明可以独立移除。留空后，U$21 不再接入 AUX_SCL。"
+      },
+      {
+        "ref": "R2",
+        "target": "package",
+        "suggestion": false,
+        "explained": true,
+        "guard": true,
+        "explanation": "图上分开画的 4 个电阻装在同一颗 R2 里。拆下 R2 会同时断开其各节电阻。省料要按整颗封装计算。 R2 含 4 节独立电阻，图中有 4 节的两端分别接到不同网络。拆下 R2 会同时断开其各节电阻。省料要按整颗封装计算。 R2 的整颗排阻 拆下 R2 会同时断开其各节电阻。省料要按整颗封装计算。 R2 的 4 个通道共用一个封装。拆下 R2 会同时断开其各节电阻。省料要按整颗封装计算。"
+      },
+      {
+        "ref": "R3",
+        "target": "package",
+        "suggestion": false,
+        "explained": true,
+        "guard": true,
+        "explanation": "图上分开画的 4 个电阻装在同一颗 R3 里。拆下 R3 会同时断开其各节电阻。省料要按整颗封装计算。 R3 含 4 节独立电阻，图中有 4 节的两端分别接到不同网络。拆下 R3 会同时断开其各节电阻。省料要按整颗封装计算。 R3 的整颗排阻 拆下 R3 会同时断开其各节电阻。省料要按整颗封装计算。 R3 的 4 个通道共用一个封装。拆下 R3 会同时断开其各节电阻。省料要按整颗封装计算。"
+      }
+    ],
+    "lamps": [
+      {
+        "ref": "D1",
+        "pin": "A",
+        "old": "N$1",
+        "to": "SCK/SCL_1.8V",
+        "candidate": true,
+        "after": "待确认",
+        "review": "blocked",
+        "stale": false,
+        "reason": "原来的器件组合或支路已改变，需重新核对功能。"
+      }
+    ]
+  },
+  {
+    "repo": "adafruit/Adafruit-LIS3DH-Breakout-PCB",
+    "sha256": "522a6391561a20f38cedd977849c89b51fd99c9d22e9fdb67f4334807668d4a7",
+    "required": [
+      {
+        "ref": "U1",
+        "target": "main",
+        "suggestion": false,
+        "explained": true,
+        "guard": true,
+        "explanation": "按图纸型号族，这个器件用于加速度与运动检测。这颗传感器用于测量运动时的加速度，测量数据可通过接口读取。留空会失去这一路测量。 标称用途为加速度与运动检测。加速度检测传感器。U1.6 (SDA) 接 SDA_3.3V，U1.4 (SCL) 接 SCL_3.3V，U1.14 (VDD) 接 3.3V，U1.5 (GND@1) 接 GND，U1.1 (VDDIO) 接 3.3V。采样配置和复用模式需要结合程序确认。留空会失去这一路测量。 加速度检测传感器 留空会失去这一路测量。 U1 有多只已接引脚，尚未证明可以独立移除。留空会失去这一路测量。"
+      }
+    ],
+    "lamps": []
+  },
+  {
+    "repo": "adafruit/Adafruit-1.14-inch-240x135-TFT-PCB",
+    "sha256": "a448e3d2989a73c6984c96688447290e3bb2f51e6807e116c924617b3425c1b1",
+    "required": [
+      {
+        "ref": "U3",
+        "target": "main",
+        "suggestion": false,
+        "explained": true,
+        "guard": true,
+        "explanation": "它给两侧的信号做电平转换，让使用不同电压的电路能够传递信号。留空会失去经这颗芯片的信号通路。 元件库标为电平转换器。U3.3 (1A) 接 TFTCS，U3.2 (1Y) 接 TFTCS_3V，U3.5 (2A) 接 SCK，U3.4 (2Y) 接 SCK_3V，U3.7 (3A) 接 MOSI，U3.6 (3Y) 接 MOSI_3V，U3.9 (4A) 接 SDCS，U3.10 (4Y) 接 SDCS_3V，U3.11 (5A) 接 !TFTRST，U3.12 (5Y) 接 !TFTRST_3V，U3.14 (6A) 接 DC，U3.15 (6Y) 接 DC_3V。接线不能证明通道已使能。留空会失去经这颗芯片的信号通路。 接线为 3.3V ↔ U3.1 (VCC)，TFTCS_3V ↔ U3.2 (1Y)，TFTCS ↔ U3.3 (1A)，SCK_3V ↔ U3.4 (2Y)。 信号电平转换 留空会失去经这颗芯片的信号通路。 U3 有多只已接引脚，尚未证明可以独立移除。留空会失去经这颗芯片的信号通路。"
+      }
+    ],
+    "lamps": []
+  },
+  {
+    "repo": "adafruit/Adafruit_ADXL343_PCB",
+    "sha256": "8914b549208865182257a379bb148d10218440743f5c21a4919c52c02c5c5be2",
+    "required": [
+      {
+        "ref": "U1",
+        "target": "main",
+        "suggestion": false,
+        "explained": true,
+        "guard": true,
+        "explanation": "按原厂产品资料，这个器件用于加速度与运动检测。这颗传感器用于测量运动时的加速度，测量数据可通过接口读取。留空会失去这一路测量。 标称用途为加速度与运动检测。加速度检测传感器。U1.13 (SDA) 接 SDA/SDIO_3V，U1.14 (SCL) 接 SCL_3V，U1.6 (VIN) 接 3.3V，U1.2 (GND@1) 接 GND。采样配置和复用模式需要结合程序确认。留空会失去这一路测量。 加速度检测传感器 留空会失去这一路测量。 U1 有多只已接引脚，尚未证明可以独立移除。留空会失去这一路测量。"
+      },
+      {
+        "ref": "R8",
+        "target": "package",
+        "suggestion": false,
+        "explained": true,
+        "guard": true,
+        "explanation": "几个电阻装在同一颗 R8 里。其中有的让通信线在被放开后回到高电压。拆掉整颗会一并失去这些电阻，可能导致通信失败。 R8 有 4 节。G$2 将 SCL_3V 上拉到 3.3V。拆掉整颗会一并失去这些电阻，可能导致通信失败。 排阻的总线上拉 拆掉整颗会一并失去这些电阻，可能导致通信失败。 R8 的 4 个通道共用一个封装。拆掉整颗会一并失去这些电阻，可能导致通信失败。"
+      }
+    ],
+    "lamps": []
+  },
+  {
+    "repo": "sparkfun/MPU-6050_Breakout",
+    "sha256": "d30d6e84a9caee081f5a2daa22d13a784fca4bbd40762131c59a98d61be72091",
+    "required": [
+      {
+        "ref": "U1",
+        "target": "main",
+        "suggestion": false,
+        "explained": true,
+        "guard": true,
+        "explanation": "按KiCad 符号库，这个器件用于加速度与运动检测。芯片通过 SDA 传数据，靠 SCL 确定读写节拍。去掉它就失去了这颗芯片的功能，其他设备是否受影响还要看各自的接线。 标称用途为加速度与运动检测。SDA　U1.24 (SDA) ↔ JP6.5 ↔ R2.1。SCL　U1.23 (SCL) ↔ JP6.6 ↔ R1.1。GND　U1.18 (GND) ↔ C1.2 ↔ C2.2。不装将失去该芯片参与的总线功能。检查芯片用途、地址设定、上拉和其他总线设备。 U1 的 I²C 通信 不装将失去该芯片参与的总线功能。 U1 有多只已接引脚，尚未证明可以独立移除。不装将失去该芯片参与的总线功能。"
+      }
+    ],
+    "lamps": []
+  }
+]

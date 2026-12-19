@@ -1,0 +1,54 @@
+{
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+  "version": "2.14.1",
+  "package": "0bde69dae064f640562f9ecfd91a8b0d2b1ccaf6b8f757e79dc5044c83e7f743",
+  "taskHash": "17107c74e7cc3bb0ccaf914c219390564d695f2081a9d816fd81fdc055c88bdb",
+  "inputHash": "fa087d635f74a0e5c58b56c27afea5eb59f062fea07fc6cbc7332ae408013d0a",
+  "start": "2026-12-19T12:34:29.830Z",
+  "reply": "{\"answers\":[{\"id\":\"P1\",\"pins\":[\"U1.3\",\"U1.2\",\"U2.1\",\"U2.5\"],\"value\":null,\"reason\":\"VIN 经 U1 稳压到 +5V，再经 U2 稳压到 +3V3。\"},{\"id\":\"P2\",\"pins\":[\"U5.3\",\"U5.2\"],\"value\":6.6,\"reason\":\"同相端 CMP 由 VIN 经 RN1 两节 10kΩ 分压得 VIN/2，反相端为 +3V3，等压时 VIN=6.6V。\"},{\"id\":\"P3\",\"pins\":[\"T1.3\",\"U5.1\"],\"value\":null,\"reason\":\"T1 栅极 GATE_CMD 由 U5 A 路输出驱动，控制 PMOS 通断以切换 USBVCC 与 +5V。\"},{\"id\":\"P4\",\"pins\":[\"U5.7\",\"U5.6\"],\"value\":null,\"reason\":\"B 路输出直接反馈到反相输入，构成电压跟随器，缓冲 SCK 信号。\"},{\"id\":\"P5\",\"pins\":[\"ZU4.3\",\"RN4.1\",\"RN4.2\",\"U3.9\"],\"value\":null,\"reason\":\"主控 TX 经 RN4 一节 1kΩ 串联电阻送到 USB 桥 RX，信号由主控发往桥。\"},{\"id\":\"P6\",\"pins\":[\"RN4.3\",\"RN4.6\",\"RN4.4\",\"RN4.5\"],\"value\":2000,\"reason\":\"+5V 经 RN4 的 C、D 两节 1kΩ 串联到 ON.A，等效 2000Ω。\"}]}",
+  "status": 200,
+  "reported": "deepseek-ai/DeepSeek-V4.1-Flash",
+  "finish": "stop",
+  "tokens": [
+    906,
+    393
+  ],
+  "end": "2026-12-19T12:34:31.929Z",
+  "results": [
+    {
+      "id": "P1",
+      "pass": true,
+      "issues": []
+    },
+    {
+      "id": "P2",
+      "pass": true,
+      "issues": []
+    },
+    {
+      "id": "P3",
+      "pass": true,
+      "issues": []
+    },
+    {
+      "id": "P4",
+      "pass": true,
+      "issues": []
+    },
+    {
+      "id": "P5",
+      "pass": false,
+      "issues": [
+        "端点或顺序不符"
+      ]
+    },
+    {
+      "id": "P6",
+      "pass": false,
+      "issues": [
+        "数值字段不符",
+        "未说明关键影响"
+      ]
+    }
+  ]
+}

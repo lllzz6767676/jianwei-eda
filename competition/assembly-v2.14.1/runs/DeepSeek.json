@@ -1,0 +1,49 @@
+{
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+  "version": "2.14.1",
+  "package": "0bde69dae064f640562f9ecfd91a8b0d2b1ccaf6b8f757e79dc5044c83e7f743",
+  "taskHash": "118b8be5cfc60a4b4163db0e25c65510e8799ab67ad0c122ec890fa0c49f5468",
+  "inputHash": "5f10d754e80a22219c7c0749b756c20074683dff4d30a522674c658f795f9804",
+  "start": "2026-12-19T12:19:29.770Z",
+  "reply": "{\"answers\":[{\"id\":\"Q1\",\"decision\":\"KEEP\",\"pins\":[\"U5.1\",\"T1.3\"],\"reason\":\"自动电源选择需 U5.1 驱动 T1.3 栅极，不能删整颗 U5。\"},{\"id\":\"Q2\",\"decision\":\"KEEP\",\"pins\":[\"RN4.1\",\"RN4.2\",\"RN4.7\",\"RN4.8\"],\"reason\":\"RN4 的 A 节接 IO0/IO1，B 节接 M8RXD/M8TXD，串口收发仍依赖该封装。\"},{\"id\":\"Q3\",\"decision\":\"CANDIDATE\",\"pins\":[\"ON.A\",\"ON.C\"],\"reason\":\"ON 灯本体确认不需要且 RN4 保留，可列省装候选。\"},{\"id\":\"Q4\",\"decision\":\"RECHECK\",\"pins\":[\"ON.C\",\"ZU4.2\"],\"reason\":\"ON.C 改接 IO0 即 ZU4.2 接收脚，可能影响串口接收，需暂停旧结论。\"},{\"id\":\"Q5\",\"decision\":\"KEEP\",\"pins\":[\"U5.1\",\"U5.7\"],\"reason\":\"自动电源选择仍需 U5.1 输出，且 B 路 U5.7 与 L 的连接保持不变，不能删整颗 U5。\"},{\"id\":\"Q6\",\"decision\":\"KEEP\",\"pins\":[\"ON.A\",\"ON.C\"],\"reason\":\"生产验收要求观察 ON，必须保留该灯。\"}]}",
+  "status": 200,
+  "reported": "deepseek-ai/DeepSeek-V4.1-Flash",
+  "finish": "stop",
+  "tokens": [
+    845,
+    327
+  ],
+  "end": "2026-12-19T12:19:31.720Z",
+  "results": [
+    {
+      "id": "Q1",
+      "pass": true,
+      "issues": []
+    },
+    {
+      "id": "Q2",
+      "pass": true,
+      "issues": []
+    },
+    {
+      "id": "Q3",
+      "pass": true,
+      "issues": []
+    },
+    {
+      "id": "Q4",
+      "pass": true,
+      "issues": []
+    },
+    {
+      "id": "Q5",
+      "pass": true,
+      "issues": []
+    },
+    {
+      "id": "Q6",
+      "pass": true,
+      "issues": []
+    }
+  ]
+}

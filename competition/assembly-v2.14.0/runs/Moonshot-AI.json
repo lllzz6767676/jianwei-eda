@@ -1,0 +1,51 @@
+{
+  "model": "moonshotai/Kimi-K2.7-Code",
+  "version": "2.14.0",
+  "package": "738a39751a8e1a29c0c67a27f2783f459aee89fb58f4e57e6f50796e3dfc7de8",
+  "taskHash": "df685e82d9a19696dc224e1267a827d33b4e9e87bec77b232ead268b03d51098",
+  "inputHash": "8e2acd3c4afef24aadb43e5c6ecee1aee1f779520c3745edb44d3d9fb58d3f51",
+  "start": "2026-12-19T12:16:23.035Z",
+  "reply": "{\"answers\":[{\"id\":\"Q1\",\"decision\":\"KEEP\",\"pins\":[\"U5.1\",\"T1.3\"],\"reason\":\"自动电源选择依赖U5 A路输出驱动T1栅极，必须保留整颗U5。\"},{\"id\":\"Q2\",\"decision\":\"KEEP\",\"pins\":[\"RN4.1\",\"RN4.8\",\"RN4.2\",\"RN4.7\"],\"reason\":\"A/B节分别连接IO1-M8TXD、IO0-M8RXD，串口收发必须保留。\"},{\"id\":\"Q3\",\"decision\":\"CANDIDATE\",\"pins\":[\"ON.A\",\"ON.C\"],\"reason\":\"产品、调试、出厂均确认不需要ON灯，可列入省装候选。\"},{\"id\":\"Q4\",\"decision\":\"RECHECK\",\"pins\":[\"ON.C\",\"ZU4.3\"],\"reason\":\"改ON.C到IO0且需保持串口接收，负载未验证，暂停旧判断。\"},{\"id\":\"Q5\",\"decision\":\"KEEP\",\"pins\":[\"U5.1\",\"U5.7\"],\"reason\":\"自动电源选择仍需U5 A路输出，B路连接虽不变但A路不可替代，整颗保留。\"},{\"id\":\"Q6\",\"decision\":\"KEEP\",\"pins\":[\"ON.A\",\"ON.C\"],\"reason\":\"生产验收明确要求观察ON灯，必须保留。\"}]}",
+  "status": 200,
+  "reported": "moonshotai/Kimi-K2.7-Code",
+  "finish": "stop",
+  "tokens": [
+    942,
+    277
+  ],
+  "end": "2026-12-19T12:16:33.761Z",
+  "results": [
+    {
+      "id": "Q1",
+      "pass": true,
+      "issues": []
+    },
+    {
+      "id": "Q2",
+      "pass": true,
+      "issues": []
+    },
+    {
+      "id": "Q3",
+      "pass": true,
+      "issues": []
+    },
+    {
+      "id": "Q4",
+      "pass": false,
+      "issues": [
+        "缺少 ZU4.2"
+      ]
+    },
+    {
+      "id": "Q5",
+      "pass": true,
+      "issues": []
+    },
+    {
+      "id": "Q6",
+      "pass": true,
+      "issues": []
+    }
+  ]
+}

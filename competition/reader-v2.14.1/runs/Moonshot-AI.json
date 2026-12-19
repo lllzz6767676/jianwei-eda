@@ -1,0 +1,57 @@
+{
+  "model": "moonshotai/Kimi-K2.7-Code",
+  "version": "2.14.1",
+  "package": "0bde69dae064f640562f9ecfd91a8b0d2b1ccaf6b8f757e79dc5044c83e7f743",
+  "taskHash": "17107c74e7cc3bb0ccaf914c219390564d695f2081a9d816fd81fdc055c88bdb",
+  "inputHash": "fa087d635f74a0e5c58b56c27afea5eb59f062fea07fc6cbc7332ae408013d0a",
+  "start": "2026-12-19T12:35:42.800Z",
+  "reply": "{\"answers\":[{\"id\":\"P1\",\"pins\":[\"U1.3\",\"U1.2\",\"U2.1\",\"U2.5\"],\"value\":null,\"reason\":\"VIN经U1降压为+5V，再由U2稳压为+3V3。\"},{\"id\":\"P2\",\"pins\":[\"U5.3\",\"U5.2\"],\"value\":10,\"reason\":\"同相端CMP经RN1分压得VIN/2，反相端接+3V3；理想等压时VIN/2=3.3V，故VIN=6.6V。\"},{\"id\":\"P3\",\"pins\":[\"T1.3\",\"U5.1\"],\"value\":null,\"reason\":\"U5.A路输出GATE_CMD驱动T1栅极，控制USBVCC向+5V的MOSFET开关。\"},{\"id\":\"P4\",\"pins\":[\"U5.7\",\"U5.6\"],\"value\":null,\"reason\":\"U5.B路输出7脚直接反馈到反相输入6脚，构成电压跟随器，将SCK信号缓冲输出。\"},{\"id\":\"P5\",\"pins\":[\"ZU4.3\",\"RN4.1\",\"RN4.7\",\"U3.9\"],\"value\":null,\"reason\":\"主控TX经RN4.1-1节到M8TXD网络，再经RN4.7-8节到U3.9接收。\"},{\"id\":\"P6\",\"pins\":[\"RN4.3\",\"RN4.5\",\"RN4.4\",\"RN4.6\"],\"value\":2000,\"reason\":\"+5V经RN4的C节3-6和D节4-5两节1kΩ电阻串联到ON.A，等效2kΩ。\"}]}",
+  "status": 200,
+  "reported": "moonshotai/Kimi-K2.7-Code",
+  "finish": "stop",
+  "tokens": [
+    905,
+    373
+  ],
+  "end": "2026-12-19T12:35:56.779Z",
+  "results": [
+    {
+      "id": "P1",
+      "pass": true,
+      "issues": []
+    },
+    {
+      "id": "P2",
+      "pass": false,
+      "issues": [
+        "数值字段不符"
+      ]
+    },
+    {
+      "id": "P3",
+      "pass": true,
+      "issues": []
+    },
+    {
+      "id": "P4",
+      "pass": true,
+      "issues": []
+    },
+    {
+      "id": "P5",
+      "pass": false,
+      "issues": [
+        "端点或顺序不符"
+      ]
+    },
+    {
+      "id": "P6",
+      "pass": false,
+      "issues": [
+        "端点或顺序不符",
+        "数值字段不符",
+        "未说明关键影响"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "model": "zai-org/GLM-5.3-Flash",
+  "version": "2.14.0",
+  "package": "738a39751a8e1a29c0c67a27f2783f459aee89fb58f4e57e6f50796e3dfc7de8",
+  "taskHash": "df685e82d9a19696dc224e1267a827d33b4e9e87bec77b232ead268b03d51098",
+  "inputHash": "8e2acd3c4afef24aadb43e5c6ecee1aee1f779520c3745edb44d3d9fb58d3f51",
+  "start": "2026-12-19T12:14:23.018Z",
+  "reply": "",
+  "failure": "timeout",
+  "end": "2026-12-19T12:16:23.033Z",
+  "results": [
+    {
+      "id": "Q1",
+      "pass": false,
+      "issues": [
+        "缺少唯一答案",
+        "结论不符",
+        "缺少 U5.1、T1.3",
+        "未说明关键影响"
+      ]
+    },
+    {
+      "id": "Q2",
+      "pass": false,
+      "issues": [
+        "缺少唯一答案",
+        "结论不符",
+        "缺少 RN4.1、RN4.8、RN4.2、RN4.7",
+        "未说明关键影响"
+      ]
+    },
+    {
+      "id": "Q3",
+      "pass": false,
+      "issues": [
+        "缺少唯一答案",
+        "结论不符",
+        "缺少 ON.A、ON.C",
+        "未说明关键影响"
+      ]
+    },
+    {
+      "id": "Q4",
+      "pass": false,
+      "issues": [
+        "缺少唯一答案",
+        "结论不符",
+        "缺少 ON.C、ZU4.2",
+        "未说明关键影响"
+      ]
+    },
+    {
+      "id": "Q5",
+      "pass": false,
+      "issues": [
+        "缺少唯一答案",
+        "结论不符",
+        "缺少 U5.1、U5.7",
+        "未说明关键影响"
+      ]
+    },
+    {
+      "id": "Q6",
+      "pass": false,
+      "issues": [
+        "缺少唯一答案",
+        "结论不符",
+        "缺少 ON.A、ON.C",
+        "未说明关键影响"
+      ]
+    }
+  ]
+}

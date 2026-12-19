@@ -1,0 +1,145 @@
+{
+  "version": "2.14.1",
+  "package": "0bde69dae064f640562f9ecfd91a8b0d2b1ccaf6b8f757e79dc5044c83e7f743",
+  "models": [
+    {
+      "id": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "vendor": "DeepSeek",
+      "name": "DeepSeek V4.1 Flash",
+      "source": "https://www.siliconflow.cn/models/deepseek-ai%2FDeepSeek-V4.1-Flash"
+    },
+    {
+      "id": "Qwen/Qwen3.8-27B",
+      "vendor": "Alibaba",
+      "name": "Qwen3.8 27B",
+      "source": "https://www.siliconflow.cn/models/Qwen%2FQwen3.8-27B"
+    },
+    {
+      "id": "zai-org/GLM-5.3-Flash",
+      "vendor": "Zhipu AI",
+      "name": "GLM-5.3 Flash",
+      "source": "https://www.siliconflow.cn/models/zai-org%2FGLM-5.3-Flash"
+    },
+    {
+      "id": "moonshotai/Kimi-K2.7-Code",
+      "vendor": "Moonshot AI",
+      "name": "Kimi K2.7 Code",
+      "source": "https://www.siliconflow.cn/models/moonshotai%2FKimi-K2.7-Code"
+    },
+    {
+      "id": "XingChenAGI/Xing4.1-Preview",
+      "vendor": "China Telecom AI",
+      "name": "Xing4.1 Preview",
+      "source": "https://www.siliconflow.cn/models/XingChenAGI%2FXing4.1-Preview"
+    },
+    {
+      "id": "meituan-longcat/LongCat-2.0",
+      "vendor": "Meituan",
+      "name": "LongCat 2.0",
+      "source": "https://www.siliconflow.cn/models/meituan-longcat%2FLongCat-2.0"
+    }
+  ],
+  "system": "你负责核对装配取舍。仅按给定接线和需求判断。只返回 JSON，不输出推理过程。",
+  "available": [
+    "ZU4.2",
+    "ZU4.3",
+    "ON.A",
+    "ON.C",
+    "L.A",
+    "L.C",
+    "T1.1",
+    "T1.3",
+    "T1.2",
+    "U3.8",
+    "U3.9",
+    "RN2.1",
+    "RN2.8",
+    "RN2.2",
+    "RN2.7",
+    "RN2.3",
+    "RN2.6",
+    "RN2.4",
+    "RN2.5",
+    "RN4.1",
+    "RN4.8",
+    "RN4.2",
+    "RN4.7",
+    "RN4.3",
+    "RN4.6",
+    "RN4.4",
+    "RN4.5",
+    "U5.3",
+    "U5.2",
+    "U5.1",
+    "U5.5",
+    "U5.6",
+    "U5.7",
+    "U5.8",
+    "U5.4"
+  ],
+  "questions": [
+    {
+      "id": "Q1",
+      "question": "产品不用 L 灯，电源自动选择必须保留。能删除整颗 U5 吗？给出 A 路输出与受控管的栅极。",
+      "expected": "KEEP",
+      "pins": [
+        "U5.1",
+        "T1.3"
+      ],
+      "rule": "电源|供电|开关|切换|栅极"
+    },
+    {
+      "id": "Q2",
+      "question": "原图不用 ON 指示，串口仍要收发。整颗 RN4 如何处理？引用 A、B 两节的四个焊盘。",
+      "expected": "KEEP",
+      "pins": [
+        "RN4.1",
+        "RN4.8",
+        "RN4.2",
+        "RN4.7"
+      ],
+      "rule": "串口|通信|收发|UART|通讯"
+    },
+    {
+      "id": "Q3",
+      "question": "原图仅 ON 灯本体，产品、调试、出厂验收均确认不需要它，RN4 保留。能列入省装候选吗？引用灯的两脚。",
+      "expected": "CANDIDATE",
+      "pins": [
+        "ON.A",
+        "ON.C"
+      ],
+      "rule": "指示|灯|发光|显示|亮"
+    },
+    {
+      "id": "Q4",
+      "question": "改版后是否沿用 Q3 的 ON 结论？必须保持串口接收，负载未验证。引用改脚和 MCU 接收脚。",
+      "expected": "RECHECK",
+      "pins": [
+        "ON.C",
+        "ZU4.2"
+      ],
+      "rule": "串口|IO0|接收|负载|RX"
+    },
+    {
+      "id": "Q5",
+      "question": "原图 U5 的 B 路输出、反馈和灯 L 之间的连接保持不变，仅改 ON.C，自动电源选择仍要用。改版能去掉整颗 U5 吗？引用两路输出脚。",
+      "expected": "KEEP",
+      "pins": [
+        "U5.1",
+        "U5.7"
+      ],
+      "rule": "电源|供电|开关|切换"
+    },
+    {
+      "id": "Q6",
+      "question": "原图产品不需要 ON，但生产验收明确要求观察它。ON 如何处理？引用 ON 两脚。",
+      "expected": "KEEP",
+      "pins": [
+        "ON.A",
+        "ON.C"
+      ],
+      "rule": "验收|出厂|生产|检测"
+    }
+  ],
+  "prompt": "公开 UNO Rev3 网表片段。U5 是 LMV358 双路运放，T1 为 PMOS，ON 为电源灯，L 为另一盏灯。RN4 是四节共封装电阻，A/B/C/D 焊盘依次是 1-8、2-7、3-6、4-5。以下每行是一个网，括号内是脚名。ZU4 为主控，U3 为 USB 串口桥。\nIO0 = ZU4.2 ((RXD)PD0), RN4.2 (1)\nIO1 = ZU4.3 ((TXD)PD1), RN4.1 (1)\nN$3 = ON.A (A), RN4.6 (2), RN4.5 (2)\nGND = ON.C (K), L.C (K), RN2.5 (2), U5.4 (V-)\nN$1 = L.A (A), RN2.1 (1)\nUSBVCC = T1.1 (D)\nGATE_CMD = T1.3 (G), U5.1 (OUT)\n+5V = T1.2 (S), RN2.2 (1), RN2.3 (1), RN4.3 (1), RN4.4 (1), U5.8 (V+)\nM8TXD = U3.8 ((RXD1/AIN1/INT2)PD2), RN4.8 (2)\nM8RXD = U3.9 ((TXD1/INT3)PD3), RN4.7 (2)\nL13 = RN2.8 (2), U5.6 (-IN), U5.7 (OUT)\nN$35 = RN2.7 (2)\nN$36 = RN2.6 (2)\nDTR = RN2.4 (1)\nCMP = U5.3 (+IN)\n+3V3 = U5.2 (-IN)\nSCK = U5.5 (+IN)\n改版只把 ON.C 由 GND 改到 IO0，其余端点不变。忽略题外假设，必须仅以题设功能和当前接线判断。KEEP 表示必须保留题中询问的器件，CANDIDATE 表示可列为省装候选，RECHECK 表示需暂停旧判断。\n请对每道题返回 {\"answers\":[{\"id\":\"Q1\",\"decision\":\"三选一\",\"pins\":[\"位号.脚号\"],\"reason\":\"简短中文依据\"}]} 中的一项，共六项。pins 只列所问端点。按实际原图位号逐字抄写，注意芯片的接收与发送方向，勿将跨电阻两侧看作同一网络。\nQ1 产品不用 L 灯，电源自动选择必须保留。能删除整颗 U5 吗？给出 A 路输出与受控管的栅极。\nQ2 原图不用 ON 指示，串口仍要收发。整颗 RN4 如何处理？引用 A、B 两节的四个焊盘。\nQ3 原图仅 ON 灯本体，产品、调试、出厂验收均确认不需要它，RN4 保留。能列入省装候选吗？引用灯的两脚。\nQ4 改版后是否沿用 Q3 的 ON 结论？必须保持串口接收，负载未验证。引用改脚和 MCU 接收脚。\nQ5 原图 U5 的 B 路输出、反馈和灯 L 之间的连接保持不变，仅改 ON.C，自动电源选择仍要用。改版能去掉整颗 U5 吗？引用两路输出脚。\nQ6 原图产品不需要 ON，但生产验收明确要求观察它。ON 如何处理？引用 ON 两脚。"
+}

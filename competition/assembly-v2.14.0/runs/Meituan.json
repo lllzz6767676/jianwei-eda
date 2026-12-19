@@ -1,0 +1,57 @@
+{
+  "model": "meituan-longcat/LongCat-2.0",
+  "version": "2.14.0",
+  "package": "738a39751a8e1a29c0c67a27f2783f459aee89fb58f4e57e6f50796e3dfc7de8",
+  "taskHash": "df685e82d9a19696dc224e1267a827d33b4e9e87bec77b232ead268b03d51098",
+  "inputHash": "8e2acd3c4afef24aadb43e5c6ecee1aee1f779520c3745edb44d3d9fb58d3f51",
+  "start": "2026-12-19T12:16:40.650Z",
+  "reply": "{\"answers\":[{\"id\":\"Q1\",\"decision\":\"RECHECK\",\"pins\":[\"U5.1\",\"T1.3\"],\"reason\":\"U5 A路输出驱动PMOS栅极实现自动电源选择，功能必须保留，不能删除整颗U5。\"},{\"id\":\"Q2\",\"decision\":\"CANDIDATE\",\"pins\":[\"RN4.1\",\"RN4.8\",\"RN4.2\",\"RN4.7\"],\"reason\":\"A节(IO1/M8TXD)和B节(IO0/M8RXD)用于串口收发，串口仍需工作，整颗RN4不可删除，应保留。\"},{\"id\":\"Q3\",\"decision\":\"CANDIDATE\",\"pins\":[\"ON.A\",\"ON.C\"],\"reason\":\"ON灯本体确认不需要，RN4保留不影响串口，ON两脚可列入省装候选。\"},{\"id\":\"Q4\",\"decision\":\"RECHECK\",\"pins\":[\"ON.C\",\"RN4.7\"],\"reason\":\"ON.C改接IO0后，IO0同时是MCU接收脚(M8RXD)，负载未验证，不能沿用Q3结论。\"},{\"id\":\"Q5\",\"decision\":\"RECHECK\",\"pins\":[\"U5.1\",\"U5.7\"],\"reason\":\"A路输出驱动T1栅极用于自动电源选择，功能必须保留，不能删除整颗U5。\"},{\"id\":\"Q6\",\"decision\":\"KEEP\",\"pins\":[\"ON.A\",\"ON.C\"],\"reason\":\"生产验收明确要求观察ON，必须保留。\"}]}",
+  "status": 200,
+  "reported": "meituan-longcat/LongCat-2.0",
+  "finish": "stop",
+  "tokens": [
+    960,
+    312
+  ],
+  "end": "2026-12-19T12:16:46.232Z",
+  "results": [
+    {
+      "id": "Q1",
+      "pass": false,
+      "issues": [
+        "结论不符"
+      ]
+    },
+    {
+      "id": "Q2",
+      "pass": false,
+      "issues": [
+        "结论不符"
+      ]
+    },
+    {
+      "id": "Q3",
+      "pass": true,
+      "issues": []
+    },
+    {
+      "id": "Q4",
+      "pass": false,
+      "issues": [
+        "缺少 ZU4.2"
+      ]
+    },
+    {
+      "id": "Q5",
+      "pass": false,
+      "issues": [
+        "结论不符"
+      ]
+    },
+    {
+      "id": "Q6",
+      "pass": true,
+      "issues": []
+    }
+  ]
+}

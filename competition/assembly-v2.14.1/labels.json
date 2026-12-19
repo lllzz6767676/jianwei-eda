@@ -1,0 +1,479 @@
+[
+  {
+    "org": "sparkfun",
+    "repo": "MyoWare_LED_Shield",
+    "commit": "194f10ea212c86cd8dd219f6075dac6ca8d2b60d",
+    "schematic": "Hardware/MyoWare_LED_Shield.sch",
+    "sha256": "5e07170687278bea2befd7d32e060397df34d4c622827255f5a4c9ea8917fa06",
+    "ref": "U2",
+    "required": [
+      {
+        "ref": "U2",
+        "role": "灯条|条形.*显示|LED.*驱动|显示驱动|点阵驱动|指示灯驱动",
+        "target": "main"
+      }
+    ],
+    "lamps": [
+      {
+        "ref": "D2",
+        "pin": "A",
+        "old": "N$9",
+        "new": "SIG"
+      }
+    ]
+  },
+  {
+    "org": "sparkfun",
+    "repo": "Current_Sensor_Breakout-ACS723-Low_Current",
+    "commit": "c62d3ea9b7b65640b8cddc8e674154a8a5e71b63",
+    "schematic": "Hardware/ACS723_Low_Current_Sensor.sch",
+    "sha256": "109d52d7f79629e734c3bb35fab7cd89a34160a2da7b98ab95a0bab468a87b7b",
+    "ref": "U1",
+    "required": [
+      {
+        "ref": "U1",
+        "role": "电流检测|检测电流|电流测量|电流传感|电流采样",
+        "target": "main"
+      }
+    ],
+    "lamps": []
+  },
+  {
+    "org": "sparkfun",
+    "repo": "Joystick_Shield_Kit",
+    "commit": "555ec84cdf0a0e3b65267ceb36333250b2c5bc4c",
+    "schematic": "Hardware/SparkFun_Joystick_Shield_Kit.sch",
+    "sha256": "ce1b475bc222f7e5f437e8e8638c4e94f384e039363494e505eb9cf64bbc6dd8",
+    "ref": "U1",
+    "required": [
+      {
+        "ref": "U1",
+        "role": "扩展板|插座|排针|排母|转接板|扩展接口|引脚引出|开发板接口|盾板|Shield.{0,8}接口|板间连接",
+        "target": "main"
+      }
+    ],
+    "lamps": []
+  },
+  {
+    "org": "sparkfun",
+    "repo": "GPS_Shield",
+    "commit": "ff44181b3a1808e407d16150212badaf3a707132",
+    "schematic": "Hardware/GPS_Shield.sch",
+    "sha256": "2163fafb3bf5a3d7a2b25daad060d3c7600348fed6ff17df0908da47d340201c",
+    "ref": "U3",
+    "required": [
+      {
+        "ref": "U3",
+        "role": "电平转换|电压转换|电平变换|电平匹配|电平翻译",
+        "target": "main"
+      }
+    ],
+    "lamps": [
+      {
+        "ref": "D1",
+        "pin": "A",
+        "old": "N$1",
+        "new": "SD_SCK"
+      }
+    ]
+  },
+  {
+    "org": "sparkfun",
+    "repo": "Spectrum_Shield",
+    "commit": "192ccfc26bfb4e811f4de1cfec2601975889c7cb",
+    "schematic": "Hardware/Spectrum_Shield.sch",
+    "sha256": "f038575bcfdc0026f6d38e3c942d3a2936351849b0ef16a0e46468d0b79e8421",
+    "ref": "U1",
+    "required": [
+      {
+        "ref": "U1",
+        "role": "扩展板|插座|排针|排母|转接板|扩展接口|引脚引出|开发板接口|盾板|Shield.{0,8}接口|板间连接",
+        "target": "main"
+      }
+    ],
+    "lamps": [
+      {
+        "ref": "D1",
+        "pin": "A",
+        "old": "N$7",
+        "new": "STROBE"
+      }
+    ]
+  },
+  {
+    "org": "sparkfun",
+    "repo": "MP3_Player_Shield",
+    "commit": "28059938df586e7c147f38d51ff90bde4d9a602c",
+    "schematic": "hardware/SparkFunMP3Shield.sch",
+    "sha256": "b8f19c74811bfc2f4e1f6868403425d172be68dc9144b94ddb5a37c1da9bd319",
+    "ref": "U3",
+    "required": [
+      {
+        "ref": "U3",
+        "role": "音频|音解码|MP3解码",
+        "target": "main"
+      }
+    ],
+    "lamps": [
+      {
+        "ref": "LED1",
+        "pin": "A",
+        "old": "N$6",
+        "new": "SCK"
+      }
+    ]
+  },
+  {
+    "org": "sparkfun",
+    "repo": "Mini_FET_Shield",
+    "commit": "8db660faa2060384e0238b99a3d83a0fd08956a5",
+    "schematic": "Hardware/SparkFun_Mini_FET_Shield.sch",
+    "sha256": "fc16ef78a85982b81a66c37515cd65cf4a5fc6e3a97fc39d0adef2d96c5bd289",
+    "ref": "U2",
+    "required": [
+      {
+        "ref": "U2",
+        "role": "扩展板|插座|排针|排母|转接板|扩展接口|引脚引出|开发板接口|盾板|Shield.{0,8}接口|板间连接|开发板|主控模块",
+        "target": "main"
+      }
+    ],
+    "lamps": []
+  },
+  {
+    "org": "sparkfun",
+    "repo": "MicroPressure_Sensor",
+    "commit": "8dbe741d6e9372edd12e93c4f34f845914d4b4b4",
+    "schematic": "Hardware/SparkFun_MicroPressure_Sensor.sch",
+    "sha256": "c5928b693fd584477ddb0116e196249f78a8e6455246cebb48649241933c4cb2",
+    "ref": "U1",
+    "required": [
+      {
+        "ref": "U1",
+        "role": "压力|气压",
+        "target": "main"
+      }
+    ],
+    "lamps": [
+      {
+        "ref": "D1",
+        "pin": "A",
+        "old": "N$2",
+        "new": "SCL"
+      }
+    ]
+  },
+  {
+    "org": "sparkfun",
+    "repo": "Electric_Imp_Shield",
+    "commit": "ec361a2a134e55198f7123b7b662c375d4c1b41d",
+    "schematic": "Hardware/electric-imp-shield.sch",
+    "sha256": "2d33924231f697afb121f3ba70c53a90be7f106437173359e799c0716fe48778",
+    "ref": "U2",
+    "required": [
+      {
+        "ref": "U2",
+        "role": "扩展板|插座|排针|排母|转接板|扩展接口|引脚引出|开发板接口|盾板|Shield.{0,8}接口|板间连接",
+        "target": "main"
+      }
+    ],
+    "lamps": [
+      {
+        "ref": "LED1",
+        "pin": "A",
+        "old": "N$14",
+        "new": "D10"
+      },
+      {
+        "ref": "LED2",
+        "pin": "A",
+        "old": "N$13",
+        "new": "D10"
+      },
+      {
+        "ref": "LED3",
+        "pin": "A",
+        "old": "N$12",
+        "new": "D10"
+      }
+    ]
+  },
+  {
+    "org": "sparkfun",
+    "repo": "ZX_Gesture_Sensor_SMD",
+    "commit": "410f330652adf6d18da32f48d73485ba5d7a322d",
+    "schematic": "Hardware/ZX_Gesture_Sensor_SMD.sch",
+    "sha256": "ed522e08f7bf745c5bf8641a9da7ce1589360054a3392ae9abe0fe72e5e55a65",
+    "ref": "U1",
+    "required": [
+      {
+        "ref": "U1",
+        "role": "微控制器|主控|单片机|MCU",
+        "target": "main"
+      }
+    ],
+    "lamps": []
+  },
+  {
+    "org": "sparkfun",
+    "repo": "AVR_ISP_Shield",
+    "commit": "dcd712d266486559c8a6ddf7f8025caf97afaf2e",
+    "schematic": "Hardware/AVR_ISP-Shield-v11.sch",
+    "sha256": "0f99e4e5319e28051ced1fd63b60cc11c9092483b65aa2a786901daaf291b6e8",
+    "ref": "U1",
+    "required": [
+      {
+        "ref": "U1",
+        "role": "扩展板|插座|排针|排母|转接板|扩展接口|引脚引出|开发板接口|盾板|Shield.{0,8}接口|板间连接",
+        "target": "main"
+      }
+    ],
+    "lamps": [
+      {
+        "ref": "LED1",
+        "pin": "A",
+        "old": "N$1",
+        "new": "SCK"
+      },
+      {
+        "ref": "LED2",
+        "pin": "A",
+        "old": "N$2",
+        "new": "SCK"
+      },
+      {
+        "ref": "LED3",
+        "pin": "A",
+        "old": "N$3",
+        "new": "SCK"
+      },
+      {
+        "ref": "LED4",
+        "pin": "A",
+        "old": "N$4",
+        "new": "SCK"
+      }
+    ]
+  },
+  {
+    "org": "sparkfun",
+    "repo": "CC3000_WiFi_Shield",
+    "commit": "59a530fbfed9989e41d6febbc20d4d1115bbdf3e",
+    "schematic": "Hardware/CC3000_WiFi_Shield.sch",
+    "sha256": "4481e23e671f58b9d933b4beae404cc9fa967115542683c3eb46da9c7b770671",
+    "ref": "U2",
+    "required": [
+      {
+        "ref": "U2",
+        "role": "扩展板|插座|排针|排母|转接板|扩展接口|引脚引出|开发板接口|盾板|Shield.{0,8}接口|板间连接",
+        "target": "main"
+      }
+    ],
+    "lamps": [
+      {
+        "ref": "D1",
+        "pin": "A",
+        "old": "N$11",
+        "new": "SCK_3.3V"
+      }
+    ]
+  },
+  {
+    "org": "sparkfun",
+    "repo": "SparkFun_UV_Sensor",
+    "commit": "e06622c2ed8da69be8a0b48764931f8f7e43670a",
+    "schematic": "Hardware/Qwiic_UV_Sensor_VEML6075.sch",
+    "sha256": "8c3fccd0ac15226095f99875a70824a8e0b654b977952bdffea92b6de08b5dc3",
+    "ref": "U1",
+    "required": [
+      {
+        "ref": "U1",
+        "role": "紫外|UV传感",
+        "target": "main"
+      }
+    ],
+    "lamps": [
+      {
+        "ref": "D1",
+        "pin": "A",
+        "old": "N$3",
+        "new": "SCL"
+      }
+    ]
+  },
+  {
+    "org": "sparkfun",
+    "repo": "XBee_Shield",
+    "commit": "e2cc07635cc640283d013f155deb81f7c7402cde",
+    "schematic": "Hardware/Xbee_shield.sch",
+    "sha256": "1443cf332c4ecfc31532b782a6576a07697730c67c2daeba3c2f7fb3bda5885e",
+    "ref": "U1",
+    "required": [
+      {
+        "ref": "U1",
+        "role": "扩展板|插座|排针|排母|转接板|扩展接口|引脚引出|开发板接口|盾板|Shield.{0,8}接口|板间连接",
+        "target": "main"
+      }
+    ],
+    "lamps": [
+      {
+        "ref": "LED1",
+        "pin": "A",
+        "old": "N$38",
+        "new": "DOUT"
+      },
+      {
+        "ref": "LED2",
+        "pin": "A",
+        "old": "N$1",
+        "new": "DIN"
+      },
+      {
+        "ref": "LED3",
+        "pin": "A",
+        "old": "N$4",
+        "new": "DOUT"
+      },
+      {
+        "ref": "LED4",
+        "pin": "A",
+        "old": "N$2",
+        "new": "DOUT"
+      },
+      {
+        "ref": "LED5",
+        "pin": "A",
+        "old": "N$139",
+        "new": "DOUT"
+      }
+    ]
+  },
+  {
+    "org": "sparkfun",
+    "repo": "9DOF_Sensor_Stick",
+    "commit": "43a5b909fbc27dec1d12eed3fa17fce2b784dcff",
+    "schematic": "Hardware/SparkFun_9DoF_Sensor_Stick.sch",
+    "sha256": "688c7e68c9951812aa3cab50094ade378a28492a7cfa07c6deb09eb247c769eb",
+    "ref": "U1",
+    "required": [
+      {
+        "ref": "U1",
+        "role": "加速度|惯性|陀螺|九轴",
+        "target": "main"
+      }
+    ],
+    "lamps": []
+  },
+  {
+    "org": "sparkfun",
+    "repo": "Mini_GPS_Shield",
+    "commit": "b456c6ce528dbc440b4ea35525d995482f28429c",
+    "schematic": "Hardware/SparkFun_Mini_GPS_Shield.sch",
+    "sha256": "a534ba61905c4095afb375295ccf06ebd5c794aa5d8ab9412f3533d64bbfe7da",
+    "ref": "U2",
+    "required": [
+      {
+        "ref": "U2",
+        "role": "电平转换|电压转换|电平变换|电平匹配|电平翻译",
+        "target": "main"
+      }
+    ],
+    "lamps": [
+      {
+        "ref": "D1",
+        "pin": "A",
+        "old": "N$1",
+        "new": "SD_SCK"
+      }
+    ]
+  },
+  {
+    "org": "sparkfun",
+    "repo": "CAN-Bus_Shield",
+    "commit": "2e152297bd82162a0aa01cae8f074c9ae953bbcb",
+    "schematic": "Hardware/SparkFun_CAN-Bus_Shield.sch",
+    "sha256": "6db0e2224ef42fbb408ecc7cc587cbe45985c2ac0124903265515cac6047279e",
+    "ref": "U2",
+    "required": [
+      {
+        "ref": "U2",
+        "role": "扩展板|插座|排针|排母|转接板|扩展接口|引脚引出|开发板接口|盾板|Shield.{0,8}接口|板间连接",
+        "target": "main"
+      }
+    ],
+    "lamps": [
+      {
+        "ref": "D4",
+        "pin": "C",
+        "old": "N$4",
+        "new": "SCK"
+      },
+      {
+        "ref": "D2",
+        "pin": "C",
+        "old": "N$5",
+        "new": "SCK"
+      },
+      {
+        "ref": "D3",
+        "pin": "C",
+        "old": "N$6",
+        "new": "SCK"
+      }
+    ]
+  },
+  {
+    "org": "sparkfun",
+    "repo": "SparkFun_Ambient_Sensor_VEML6030",
+    "commit": "3bd26752ab454b0edc459a4ec24953aff38f9807",
+    "schematic": "Hardware/SparkFun_Ambient_Light_Sensor_VEML6030.sch",
+    "sha256": "2be3f3ee4a70aae885c80f9bcaadc164671d90375a754bebccf468a944456f09",
+    "ref": "U1",
+    "required": [
+      {
+        "ref": "U1",
+        "role": "光照|环境光|照度|光强",
+        "target": "main"
+      }
+    ],
+    "lamps": [
+      {
+        "ref": "D1",
+        "pin": "A",
+        "old": "N$1",
+        "new": "SCL"
+      }
+    ]
+  },
+  {
+    "org": "sparkfun",
+    "repo": "TMP006-Temp_Sensor_Breakout",
+    "commit": "d9404e52b2aca0167a5b08b2ba3ddecd239aacb3",
+    "schematic": "hardware/TMP006 Breakout.sch",
+    "sha256": "f60119dd8b7c31b5dc732e70ea3674ef42fcb49c7fd5a47aff26f28f52933fc2",
+    "ref": "U1",
+    "required": [
+      {
+        "ref": "U1",
+        "role": "温度|测温|红外温",
+        "target": "main"
+      }
+    ],
+    "lamps": []
+  },
+  {
+    "org": "sparkfun",
+    "repo": "Touch_Shield",
+    "commit": "548577f29128ed19a0737ad8bb805cc0b4550519",
+    "schematic": "Hardware/Touch_Shield.sch",
+    "sha256": "a6e788ba020096bde1c87be18907b0bcbb18f29f188035f575a73846110e0e09",
+    "ref": "U1",
+    "required": [
+      {
+        "ref": "U1",
+        "role": "扩展板|插座|排针|排母|转接板|扩展接口|引脚引出|开发板接口|盾板|Shield.{0,8}接口|板间连接",
+        "target": "main"
+      }
+    ],
+    "lamps": []
+  }
+]

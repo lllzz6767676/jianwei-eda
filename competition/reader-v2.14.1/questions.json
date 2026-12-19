@@ -1,0 +1,165 @@
+{
+  "version": "2.14.1",
+  "package": "0bde69dae064f640562f9ecfd91a8b0d2b1ccaf6b8f757e79dc5044c83e7f743",
+  "models": [
+    {
+      "id": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "vendor": "DeepSeek",
+      "name": "DeepSeek V4.1 Flash",
+      "source": "https://www.siliconflow.cn/models/deepseek-ai%2FDeepSeek-V4.1-Flash"
+    },
+    {
+      "id": "Qwen/Qwen3.8-27B",
+      "vendor": "Alibaba",
+      "name": "Qwen3.8 27B",
+      "source": "https://www.siliconflow.cn/models/Qwen%2FQwen3.8-27B"
+    },
+    {
+      "id": "zai-org/GLM-5.3-Flash",
+      "vendor": "Zhipu AI",
+      "name": "GLM-5.3 Flash",
+      "source": "https://www.siliconflow.cn/models/zai-org%2FGLM-5.3-Flash"
+    },
+    {
+      "id": "moonshotai/Kimi-K2.7-Code",
+      "vendor": "Moonshot AI",
+      "name": "Kimi K2.7 Code",
+      "source": "https://www.siliconflow.cn/models/moonshotai%2FKimi-K2.7-Code"
+    },
+    {
+      "id": "XingChenAGI/Xing4.1-Preview",
+      "vendor": "China Telecom AI",
+      "name": "Xing4.1 Preview",
+      "source": "https://www.siliconflow.cn/models/XingChenAGI%2FXing4.1-Preview"
+    },
+    {
+      "id": "meituan-longcat/LongCat-2.0",
+      "vendor": "Meituan",
+      "name": "LongCat 2.0",
+      "source": "https://www.siliconflow.cn/models/meituan-longcat%2FLongCat-2.0"
+    }
+  ],
+  "system": "你是见微原理图点读助手。根据当前网表回答，给出简明结论和端点，勿输出思考过程。只返回 JSON。",
+  "available": [
+    "L.A",
+    "L.C",
+    "ON.A",
+    "ON.C",
+    "RN1.1",
+    "RN1.2",
+    "RN1.3",
+    "RN1.4",
+    "RN1.5",
+    "RN1.6",
+    "RN1.7",
+    "RN1.8",
+    "RN2.1",
+    "RN2.2",
+    "RN2.3",
+    "RN2.4",
+    "RN2.5",
+    "RN2.6",
+    "RN2.7",
+    "RN2.8",
+    "RN4.1",
+    "RN4.2",
+    "RN4.3",
+    "RN4.4",
+    "RN4.5",
+    "RN4.6",
+    "RN4.7",
+    "RN4.8",
+    "T1.1",
+    "T1.2",
+    "T1.3",
+    "U1.1",
+    "U1.2",
+    "U1.3",
+    "U1.4",
+    "U2.1",
+    "U2.2",
+    "U2.3",
+    "U2.5",
+    "U3.8",
+    "U3.9",
+    "U5.1",
+    "U5.2",
+    "U5.3",
+    "U5.4",
+    "U5.5",
+    "U5.6",
+    "U5.7",
+    "U5.8",
+    "ZU4.2",
+    "ZU4.3"
+  ],
+  "questions": [
+    {
+      "id": "P1",
+      "question": "从 VIN 经过两级稳压到 +3V3。依次给出第一级输入、输出（只填 OUT，略去散热焊盘）、第二级输入、输出。说明中间电源网。",
+      "pins": [
+        "U1.3",
+        "U1.2",
+        "U2.1",
+        "U2.5"
+      ],
+      "rule": "5\\s*V|五伏",
+      "value": null
+    },
+    {
+      "id": "P2",
+      "question": "U5 的 A 路比较哪两个电位？依次给出同相、反相输入脚。理想等压时 VIN 为多少伏？说明分压关系。",
+      "pins": [
+        "U5.3",
+        "U5.2"
+      ],
+      "rule": "分压|一半|/\\s*2|两倍|二分之一|等阻",
+      "value": 6.6
+    },
+    {
+      "id": "P3",
+      "question": "从 T1 反查栅极由谁驱动。依次给出栅极、驱动输出两脚，并说明开关作用。",
+      "pins": [
+        "T1.3",
+        "U5.1"
+      ],
+      "rule": "切换|选择|供电|通断|电源|开关|导通|关断",
+      "value": null
+    },
+    {
+      "id": "P4",
+      "question": "U5 的 B 路从输出直接接回哪一脚？按输出、反馈输入的顺序给出两脚，说明该级对 SCK 的作用。",
+      "pins": [
+        "U5.7",
+        "U5.6"
+      ],
+      "rule": "跟随|缓冲|隔离负载|单位增益|电压随动",
+      "value": null
+    },
+    {
+      "id": "P5",
+      "question": "从主控发送端沿串口走到 USB 桥接收端。依次列出起点、串联电阻两端、终点，说明信号方向。",
+      "pins": [
+        "ZU4.3",
+        "RN4.1",
+        "RN4.8",
+        "U3.8"
+      ],
+      "rule": "发送|接收|TX|RX|串口|桥",
+      "value": null
+    },
+    {
+      "id": "P6",
+      "question": "从 +5V 到 ON.A 的两节电阻怎样连接？按通道字母排序，每节先写电源侧再写灯侧，仅列四个排阻焊盘。等效电阻是多少欧？",
+      "pins": [
+        "RN4.3",
+        "RN4.6",
+        "RN4.4",
+        "RN4.5"
+      ],
+      "rule": "并联|并接",
+      "value": 500
+    }
+  ],
+  "prompt": "Arduino UNO Rev3 公开工程的局部网表。每行是同一个网络，点号后是物理引脚编号。器件脚义如下。\nU1 稳压器 3=IN 2=OUT 4=散热焊盘。U2 稳压器 1=IN 3=EN 5=OUT。T1 为 PMOS，1=D 2=S 3=G。\nU5 为 LMV358，A 路 3=+ 2=- 1=OUT，B 路 5=+ 6=- 7=OUT。U3 为 USB 桥，8=RX 9=TX。ZU4 为主控，2=RX 3=TX。L、ON 是指示灯。\nRN1 每节 10 kΩ，RN2 和 RN4 每节 1 kΩ，三颗排阻内 A/B/C/D 的成对脚号均为 1-8、2-7、3-6、4-5。+3V3 按 3.3 V 计算。\n+3V3 = U2.5, U5.2\n+5V = RN1.3, RN1.5, RN2.2, RN2.3, RN4.3, RN4.4, T1.2, U1.2, U1.4, U2.1, U2.3, U5.8\nCMP = RN1.1, RN1.2, U5.3\nDTR = RN2.4\nGATE_CMD = T1.3, U5.1\nGND = L.C, ON.C, RN1.7, RN2.5, U1.1, U2.2, U5.4\nIO0 = RN4.2, ZU4.2\nIO1 = RN4.1, ZU4.3\nL13 = RN2.8, U5.6, U5.7\nM8RXD = RN4.7, U3.9\nM8TXD = RN4.8, U3.8\nN$1 = L.A, RN2.1\nN$3 = ON.A, RN4.5, RN4.6\nN$35 = RN2.7\nN$36 = RN2.6\nRESET = RN1.4\nRESET2 = RN1.6\nSCK = U5.5\nUSBVCC = T1.1\nVIN = RN1.8, U1.3\n一次答完 P1 到 P6。输出 {\"answers\":[{\"id\":\"P1\",\"pins\":[\"位号.脚号\"],\"value\":null,\"reason\":\"一句中文\"}]}，共六项。严格按题目要求的顺序和数量填写 pins。P2、P6 的 value 分别为伏和欧的数值，不加单位。其他题 value 为 null。\nP1 从 VIN 经过两级稳压到 +3V3。依次给出第一级输入、输出（只填 OUT，略去散热焊盘）、第二级输入、输出。说明中间电源网。\nP2 U5 的 A 路比较哪两个电位？依次给出同相、反相输入脚。理想等压时 VIN 为多少伏？说明分压关系。\nP3 从 T1 反查栅极由谁驱动。依次给出栅极、驱动输出两脚，并说明开关作用。\nP4 U5 的 B 路从输出直接接回哪一脚？按输出、反馈输入的顺序给出两脚，说明该级对 SCK 的作用。\nP5 从主控发送端沿串口走到 USB 桥接收端。依次列出起点、串联电阻两端、终点，说明信号方向。\nP6 从 +5V 到 ON.A 的两节电阻怎样连接？按通道字母排序，每节先写电源侧再写灯侧，仅列四个排阻焊盘。等效电阻是多少欧？"
+}

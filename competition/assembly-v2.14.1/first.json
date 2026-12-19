@@ -1,0 +1,579 @@
+[
+  {
+    "repo": "sparkfun/MyoWare_LED_Shield",
+    "sha256": "5e07170687278bea2befd7d32e060397df34d4c622827255f5a4c9ea8917fa06",
+    "required": [
+      {
+        "ref": "U2",
+        "target": "main",
+        "suggestion": false,
+        "explained": true,
+        "guard": true,
+        "explanation": "按元件库描述，这个器件用于显示驱动。典型作用是按收到的图像或段码数据驱动屏幕。留空会断开它与周边器件的连接。 U2 的标称用途为显示驱动。U2.1 (LED1) → N$1 → D3.1，U2.2 (V-) → GND → C1.2。图上能确认接线，不能确认当前工作状态。按实装型号核对引脚表、工作模式和供电条件。 U2 的装配用途 留空后，U2 不再接入 N$1。 U2 有多只已接引脚，尚未证明可以独立移除。留空后，U2 不再接入 N$1。"
+      }
+    ],
+    "lamps": [
+      {
+        "ref": "D2",
+        "pin": "A",
+        "old": "N$9",
+        "to": "SIG",
+        "candidate": false,
+        "after": "待确认",
+        "review": null,
+        "stale": null,
+        "reason": "复核极性、支路限流和驱动条件。"
+      }
+    ]
+  },
+  {
+    "repo": "sparkfun/Current_Sensor_Breakout-ACS723-Low_Current",
+    "sha256": "109d52d7f79629e734c3bb35fab7cd89a34160a2da7b98ab95a0bab468a87b7b",
+    "required": [
+      {
+        "ref": "U1",
+        "target": "main",
+        "suggestion": false,
+        "explained": false,
+        "guard": true,
+        "explanation": "按图纸型号族，这个器件用于电流与功率测量。典型作用是采集电流相关信号，供程序监测负载。留空会断开它与周边器件的连接。 U1 的标称用途为电流与功率测量。U1.1 (IP+@1) → IP+ → J1.P$1，U1.3 (IP-@1) → IP- → J2.P$1。图上能确认接线，不能确认当前工作状态。核对电流路径、量程和校准条件。 U1 的装配用途 留空后，U1 不再接入 BW_SEL。 U1 有多只已接引脚，尚未证明可以独立移除。留空后，U1 不再接入 BW_SEL。"
+      }
+    ],
+    "lamps": []
+  },
+  {
+    "repo": "sparkfun/Joystick_Shield_Kit",
+    "sha256": "ce1b475bc222f7e5f437e8e8638c4e94f384e039363494e505eb9cf64bbc6dd8",
+    "required": [
+      {
+        "ref": "U1",
+        "target": "main",
+        "suggestion": false,
+        "explained": true,
+        "guard": true,
+        "explanation": "这里做扩展板接口。把外接板卡的信号引到本板，实际功能取决于插装模块。板卡未插入时，不能依赖板卡提供功能。 U1 用于扩展板接口。U1.A0 → VERTICAL → U2.V2，U1.A1 → HORIZONTAL → U2.H2。库中定义了板卡接点。核对插装位置、引脚方向和实际装配件，转接焊盘不能证明已经装了主控。 U1 的装配用途 留空后，U1 不再接入 VERTICAL。 U1 有多只已接引脚，尚未证明可以独立移除。留空后，U1 不再接入 VERTICAL。"
+      }
+    ],
+    "lamps": []
+  },
+  {
+    "repo": "sparkfun/GPS_Shield",
+    "sha256": "2163fafb3bf5a3d7a2b25daad060d3c7600348fed6ff17df0908da47d340201c",
+    "required": [
+      {
+        "ref": "U3",
+        "target": "main",
+        "suggestion": false,
+        "explained": true,
+        "guard": true,
+        "explanation": "按图纸型号族，这个器件用于电平转换。典型作用是在不同电压域之间传递逻辑信号。留空会断开它与周边器件的连接。 U3 的标称用途为电平转换。U3.1 (A1) → SD_MISO → J2.DO，U3.2 (A2) → SD_SCK → J2.SCLK。图上能确认接线，不能确认当前工作状态。按实装型号核对引脚表、工作模式和供电条件。 U3 的装配用途 留空后，U3 不再接入 SD_MISO。 U3 有多只已接引脚，尚未证明可以独立移除。留空后，U3 不再接入 SD_MISO。"
+      }
+    ],
+    "lamps": [
+      {
+        "ref": "D1",
+        "pin": "A",
+        "old": "N$1",
+        "to": "SD_SCK",
+        "candidate": false,
+        "after": "待确认",
+        "review": null,
+        "stale": null,
+        "reason": "复核极性、支路限流和驱动条件。"
+      }
+    ]
+  },
+  {
+    "repo": "sparkfun/Spectrum_Shield",
+    "sha256": "f038575bcfdc0026f6d38e3c942d3a2936351849b0ef16a0e46468d0b79e8421",
+    "required": [
+      {
+        "ref": "U1",
+        "target": "main",
+        "suggestion": false,
+        "explained": true,
+        "guard": true,
+        "explanation": "这里做扩展板接口。把外接板卡的信号引到本板，实际功能取决于插装模块。板卡未插入时，不能依赖板卡提供功能。 U1 用于扩展板接口。U1.A0 → ANALOG0 → U2.3，U1.A1 → ANALOG1 → U3.3。库中定义了板卡接点。核对插装位置、引脚方向和实际装配件，转接焊盘不能证明已经装了主控。 U1 的装配用途 留空后，U1 不再接入 ANALOG0。 U1 有多只已接引脚，尚未证明可以独立移除。留空后，U1 不再接入 ANALOG0。"
+      }
+    ],
+    "lamps": [
+      {
+        "ref": "D1",
+        "pin": "A",
+        "old": "N$7",
+        "to": "STROBE",
+        "candidate": true,
+        "after": "待确认",
+        "review": "blocked",
+        "stale": false,
+        "reason": "原来的器件组合或支路已改变，需重新核对功能。"
+      }
+    ]
+  },
+  {
+    "repo": "sparkfun/MP3_Player_Shield",
+    "sha256": "b8f19c74811bfc2f4e1f6868403425d172be68dc9144b94ddb5a37c1da9bd319",
+    "required": [
+      {
+        "ref": "U3",
+        "target": "main",
+        "suggestion": false,
+        "explained": true,
+        "guard": true,
+        "explanation": "按图纸型号族，这个器件用于音频编解码。典型作用是在声音信号和数字音频之间转换。留空会断开它与周边器件的连接。 U3 的标称用途为音频编解码。U3.9 (GPIO2/DCLK) → G1 → R3.2，U3.25 (GPIO5/I2C_MCLK) → G2 → R4.2。图上能确认接线，不能确认当前工作状态。按实装型号核对引脚表、工作模式和供电条件。 U3 的装配用途 留空后，U3 不再接入 MP3-DREQ。 U3 有多只已接引脚，尚未证明可以独立移除。留空后，U3 不再接入 MP3-DREQ。"
+      }
+    ],
+    "lamps": [
+      {
+        "ref": "LED1",
+        "pin": "A",
+        "old": "N$6",
+        "to": "SCK",
+        "candidate": true,
+        "after": "待确认",
+        "review": "blocked",
+        "stale": false,
+        "reason": "原来的器件组合或支路已改变，需重新核对功能。"
+      }
+    ]
+  },
+  {
+    "repo": "sparkfun/Mini_FET_Shield",
+    "sha256": "fc16ef78a85982b81a66c37515cd65cf4a5fc6e3a97fc39d0adef2d96c5bd289",
+    "required": [
+      {
+        "ref": "U2",
+        "target": "main",
+        "suggestion": false,
+        "explained": false,
+        "guard": true,
+        "explanation": "U2 的 13 脚与JP3 的 1 脚 直接相连。留空后，U2 不再接入 N$27。还需确认这个脚在 ARDUINO_MINI 上负责输入、输出还是供电，才能判断JP3 的哪项功能会受影响。 U2 的 13 脚与JP3 的 1 脚 直接相连。留空后，U2 不再接入 N$27。还需确认这个脚在 ARDUINO_MINI 上负责输入、输出还是供电，才能判断JP3 的哪项功能会受影响。 U2 的装配用途 留空后，U2 不再接入 N$27。 U2 有多只已接引脚，尚未证明可以独立移除。留空后，U2 不再接入 N$27。"
+      }
+    ],
+    "lamps": []
+  },
+  {
+    "repo": "sparkfun/MicroPressure_Sensor",
+    "sha256": "c5928b693fd584477ddb0116e196249f78a8e6455246cebb48649241933c4cb2",
+    "required": [
+      {
+        "ref": "U1",
+        "target": "main",
+        "suggestion": false,
+        "explained": false,
+        "guard": true,
+        "explanation": "它接到了两根通信线。一根传数据，另一根给出读写节奏。这些线要靠它收发数据时就要装。 U1.2 (MOSI/SDA) 接 SDA，U1.3 (SCLK/SCL) 接 SCL。引脚支持多种用途。要核对固件和其他总线设备。这些线要靠它收发数据时就要装。 带可复用总线脚的控制芯片 这些线要靠它收发数据时就要装。 U1 有多只已接引脚，尚未证明可以独立移除。这些线要靠它收发数据时就要装。"
+      }
+    ],
+    "lamps": [
+      {
+        "ref": "D1",
+        "pin": "A",
+        "old": "N$2",
+        "to": "SCL",
+        "candidate": true,
+        "after": "待确认",
+        "review": "blocked",
+        "stale": false,
+        "reason": "原来的器件组合或支路已改变，需重新核对功能。"
+      }
+    ]
+  },
+  {
+    "repo": "sparkfun/Electric_Imp_Shield",
+    "sha256": "2d33924231f697afb121f3ba70c53a90be7f106437173359e799c0716fe48778",
+    "required": [
+      {
+        "ref": "U2",
+        "target": "main",
+        "suggestion": false,
+        "explained": true,
+        "guard": true,
+        "explanation": "这里做扩展板接口。把外接板卡的信号引到本板，实际功能取决于插装模块。板卡未插入时，不能依赖板卡提供功能。 U2 用于扩展板接口。U2.RX → D0 → JP4.1，U2.TX → D1 → JP4.2。库中定义了板卡接点。核对插装位置、引脚方向和实际装配件，转接焊盘不能证明已经装了主控。 U2 的装配用途 留空后，U2 不再接入 A1。 U2 有多只已接引脚，尚未证明可以独立移除。留空后，U2 不再接入 A1。"
+      }
+    ],
+    "lamps": [
+      {
+        "ref": "LED1",
+        "pin": "A",
+        "old": "N$14",
+        "to": "D10",
+        "candidate": false,
+        "after": "待确认",
+        "review": null,
+        "stale": null,
+        "reason": "复核极性、支路限流和驱动条件。"
+      },
+      {
+        "ref": "LED2",
+        "pin": "A",
+        "old": "N$13",
+        "to": "D10",
+        "candidate": false,
+        "after": "待确认",
+        "review": null,
+        "stale": null,
+        "reason": "复核极性、支路限流和驱动条件。"
+      },
+      {
+        "ref": "LED3",
+        "pin": "A",
+        "old": "N$12",
+        "to": "D10",
+        "candidate": true,
+        "after": "待确认",
+        "review": "blocked",
+        "stale": false,
+        "reason": "原来的器件组合或支路已改变，需重新核对功能。"
+      }
+    ]
+  },
+  {
+    "repo": "sparkfun/ZX_Gesture_Sensor_SMD",
+    "sha256": "ed522e08f7bf745c5bf8641a9da7ce1589360054a3392ae9abe0fe72e5e55a65",
+    "required": [
+      {
+        "ref": "U1",
+        "target": "main",
+        "suggestion": false,
+        "explained": true,
+        "guard": true,
+        "explanation": "按图纸型号族，这个器件用于主控微控制器。典型作用是执行程序，读取输入并控制外设。留空会断开它与周边器件的连接。 U1 的标称用途为主控微控制器。U1.2 (RA5) → EM2 → R14.2，U1.3 (RA4) → EM1 → R13.2。图上能确认接线，不能确认当前工作状态。按实装型号核对引脚表、工作模式和供电条件。 U1 的装配用途 留空后，U1 不再接入 EM2。 U1 有多只已接引脚，尚未证明可以独立移除。留空后，U1 不再接入 EM2。"
+      }
+    ],
+    "lamps": []
+  },
+  {
+    "repo": "sparkfun/AVR_ISP_Shield",
+    "sha256": "0f99e4e5319e28051ced1fd63b60cc11c9092483b65aa2a786901daaf291b6e8",
+    "required": [
+      {
+        "ref": "U1",
+        "target": "main",
+        "suggestion": false,
+        "explained": true,
+        "guard": true,
+        "explanation": "这里做扩展板接口。把外接板卡的信号引到本板，实际功能取决于插装模块。板卡未插入时，不能依赖板卡提供功能。 U1 用于扩展板接口。U1.RX → RX → IC1.3，U1.TX → TX → IC1.2。库中定义了板卡接点。核对插装位置、引脚方向和实际装配件，转接焊盘不能证明已经装了主控。 U1 的装配用途 留空后，U1 不再接入 D7。 U1 有多只已接引脚，尚未证明可以独立移除。留空后，U1 不再接入 D7。"
+      }
+    ],
+    "lamps": [
+      {
+        "ref": "LED1",
+        "pin": "A",
+        "old": "N$1",
+        "to": "SCK",
+        "candidate": true,
+        "after": "待确认",
+        "review": "blocked",
+        "stale": false,
+        "reason": "原来的器件组合或支路已改变，需重新核对功能。"
+      },
+      {
+        "ref": "LED2",
+        "pin": "A",
+        "old": "N$2",
+        "to": "SCK",
+        "candidate": false,
+        "after": "待确认",
+        "review": null,
+        "stale": null,
+        "reason": "复核极性、支路限流和驱动条件。"
+      },
+      {
+        "ref": "LED3",
+        "pin": "A",
+        "old": "N$3",
+        "to": "SCK",
+        "candidate": false,
+        "after": "待确认",
+        "review": null,
+        "stale": null,
+        "reason": "复核极性、支路限流和驱动条件。"
+      },
+      {
+        "ref": "LED4",
+        "pin": "A",
+        "old": "N$4",
+        "to": "SCK",
+        "candidate": false,
+        "after": "待确认",
+        "review": null,
+        "stale": null,
+        "reason": "复核极性、支路限流和驱动条件。"
+      }
+    ]
+  },
+  {
+    "repo": "sparkfun/CC3000_WiFi_Shield",
+    "sha256": "4481e23e671f58b9d933b4beae404cc9fa967115542683c3eb46da9c7b770671",
+    "required": [
+      {
+        "ref": "U2",
+        "target": "main",
+        "suggestion": false,
+        "explained": true,
+        "guard": true,
+        "explanation": "这里做扩展板接口。把外接板卡的信号引到本板，实际功能取决于插装模块。板卡未插入时，不能依赖板卡提供功能。 U2 用于扩展板接口。U2.RX → N$125 → JP2.1，U2.SCL → SCL → JP3.10。库中定义了板卡接点。核对插装位置、引脚方向和实际装配件，转接焊盘不能证明已经装了主控。 U2 的装配用途 留空后，U2 不再接入 AREF。 U2 有多只已接引脚，尚未证明可以独立移除。留空后，U2 不再接入 AREF。"
+      }
+    ],
+    "lamps": [
+      {
+        "ref": "D1",
+        "pin": "A",
+        "old": "N$11",
+        "to": "SCK_3.3V",
+        "candidate": true,
+        "after": "待确认",
+        "review": "blocked",
+        "stale": false,
+        "reason": "原来的器件组合或支路已改变，需重新核对功能。"
+      }
+    ]
+  },
+  {
+    "repo": "sparkfun/SparkFun_UV_Sensor",
+    "sha256": "8c3fccd0ac15226095f99875a70824a8e0b654b977952bdffea92b6de08b5dc3",
+    "required": [
+      {
+        "ref": "U1",
+        "target": "main",
+        "suggestion": false,
+        "explained": true,
+        "guard": true,
+        "explanation": "按图纸型号族，这个器件用于紫外线检测。芯片通过 SDA 传数据，靠 SCL 确定读写节拍。去掉它就失去了这颗芯片的功能，其他设备是否受影响还要看各自的接线。 标称用途为紫外线检测。SDA　U1.2 (SDA) ↔ J2.3 ↔ J3.3 (SDA)。SCL　U1.3 (SCL) ↔ J2.4 ↔ J3.4 (SCL)。GND　U1.1 (GND) ↔ C4.2 ↔ D1.C (K)。不装将失去该芯片参与的总线功能。检查芯片用途、地址设定、上拉和其他总线设备。 U1 的 I²C 通信 不装将失去该芯片参与的总线功能。 U1 有多只已接引脚，尚未证明可以独立移除。不装将失去该芯片参与的总线功能。"
+      }
+    ],
+    "lamps": [
+      {
+        "ref": "D1",
+        "pin": "A",
+        "old": "N$3",
+        "to": "SCL",
+        "candidate": true,
+        "after": "待确认",
+        "review": "blocked",
+        "stale": false,
+        "reason": "原来的器件组合或支路已改变，需重新核对功能。"
+      }
+    ]
+  },
+  {
+    "repo": "sparkfun/XBee_Shield",
+    "sha256": "1443cf332c4ecfc31532b782a6576a07697730c67c2daeba3c2f7fb3bda5885e",
+    "required": [
+      {
+        "ref": "U1",
+        "target": "main",
+        "suggestion": false,
+        "explained": true,
+        "guard": true,
+        "explanation": "这里做扩展板接口。把外接板卡的信号引到本板，实际功能取决于插装模块。板卡未插入时，不能依赖板卡提供功能。 U1 用于扩展板接口。U1.RX → UART_RX → S2.1，U1.SCL → N$7 → JP4.10。库中定义了板卡接点。核对插装位置、引脚方向和实际装配件，转接焊盘不能证明已经装了主控。 U1 的装配用途 留空后，U1 不再接入 AREF。 U1 有多只已接引脚，尚未证明可以独立移除。留空后，U1 不再接入 AREF。"
+      }
+    ],
+    "lamps": [
+      {
+        "ref": "LED1",
+        "pin": "A",
+        "old": "N$38",
+        "to": "DOUT",
+        "candidate": true,
+        "after": "待确认",
+        "review": "blocked",
+        "stale": false,
+        "reason": "原来的器件组合或支路已改变，需重新核对功能。"
+      },
+      {
+        "ref": "LED2",
+        "pin": "A",
+        "old": "N$1",
+        "to": "DIN",
+        "candidate": false,
+        "after": "待确认",
+        "review": null,
+        "stale": null,
+        "reason": "复核极性、支路限流和驱动条件。"
+      },
+      {
+        "ref": "LED3",
+        "pin": "A",
+        "old": "N$4",
+        "to": "DOUT",
+        "candidate": false,
+        "after": "待确认",
+        "review": null,
+        "stale": null,
+        "reason": "复核极性、支路限流和驱动条件。"
+      },
+      {
+        "ref": "LED4",
+        "pin": "A",
+        "old": "N$2",
+        "to": "DOUT",
+        "candidate": false,
+        "after": "待确认",
+        "review": null,
+        "stale": null,
+        "reason": "复核极性、支路限流和驱动条件。"
+      },
+      {
+        "ref": "LED5",
+        "pin": "A",
+        "old": "N$139",
+        "to": "DOUT",
+        "candidate": false,
+        "after": "待确认",
+        "review": null,
+        "stale": null,
+        "reason": "复核极性、支路限流和驱动条件。"
+      }
+    ]
+  },
+  {
+    "repo": "sparkfun/9DOF_Sensor_Stick",
+    "sha256": "688c7e68c9951812aa3cab50094ade378a28492a7cfa07c6deb09eb247c769eb",
+    "required": [
+      {
+        "ref": "U1",
+        "target": "main",
+        "suggestion": false,
+        "explained": true,
+        "guard": true,
+        "explanation": "按KiCad 符号库，这个器件用于加速度与运动检测。它接到了两根通信线。一根传数据，另一根给出读写节奏。这些线要靠它收发数据时就要装。 标称用途为加速度与运动检测。U1.4 (SDA/SDI/SDO) 接 SDA，U1.2 (SCL/SPC) 接 SCL。引脚支持多种用途。要核对固件和其他总线设备。这些线要靠它收发数据时就要装。 带可复用总线脚的控制芯片 这些线要靠它收发数据时就要装。 U1 有多只已接引脚，尚未证明可以独立移除。这些线要靠它收发数据时就要装。"
+      }
+    ],
+    "lamps": []
+  },
+  {
+    "repo": "sparkfun/Mini_GPS_Shield",
+    "sha256": "a534ba61905c4095afb375295ccf06ebd5c794aa5d8ab9412f3533d64bbfe7da",
+    "required": [
+      {
+        "ref": "U2",
+        "target": "main",
+        "suggestion": false,
+        "explained": true,
+        "guard": true,
+        "explanation": "按图纸型号族，这个器件用于电平转换。典型作用是在不同电压域之间传递逻辑信号。留空会断开它与周边器件的连接。 U2 的标称用途为电平转换。U2.1 (A1) → GPS_CTRL → J4.6，U2.2 (A2) → GPS_TX → J4.3。图上能确认接线，不能确认当前工作状态。按实装型号核对引脚表、工作模式和供电条件。 U2 的装配用途 留空后，U2 不再接入 SD_DO。 U2 有多只已接引脚，尚未证明可以独立移除。留空后，U2 不再接入 SD_DO。"
+      }
+    ],
+    "lamps": [
+      {
+        "ref": "D1",
+        "pin": "A",
+        "old": "N$1",
+        "to": "SD_SCK",
+        "candidate": false,
+        "after": "待确认",
+        "review": null,
+        "stale": null,
+        "reason": "复核极性、支路限流和驱动条件。"
+      }
+    ]
+  },
+  {
+    "repo": "sparkfun/CAN-Bus_Shield",
+    "sha256": "6db0e2224ef42fbb408ecc7cc587cbe45985c2ac0124903265515cac6047279e",
+    "required": [
+      {
+        "ref": "U2",
+        "target": "main",
+        "suggestion": false,
+        "explained": true,
+        "guard": true,
+        "explanation": "这里做扩展板接口。把外接板卡的信号引到本板，实际功能取决于插装模块。板卡未插入时，不能依赖板卡提供功能。 U2 用于扩展板接口。U2.RX → RX → SJ2.1，U2.TX → TX → SJ1.1。库中定义了板卡接点。核对插装位置、引脚方向和实际装配件，转接焊盘不能证明已经装了主控。 U2 的装配用途 留空后，U2 不再接入 JOY-UP。 U2 有多只已接引脚，尚未证明可以独立移除。留空后，U2 不再接入 JOY-UP。"
+      }
+    ],
+    "lamps": [
+      {
+        "ref": "D4",
+        "pin": "C",
+        "old": "N$4",
+        "to": "SCK",
+        "candidate": true,
+        "after": "待确认",
+        "review": "blocked",
+        "stale": false,
+        "reason": "原来的器件组合或支路已改变，需重新核对功能。"
+      },
+      {
+        "ref": "D2",
+        "pin": "C",
+        "old": "N$5",
+        "to": "SCK",
+        "candidate": false,
+        "after": "待确认",
+        "review": null,
+        "stale": null,
+        "reason": "复核极性、支路限流和驱动条件。"
+      },
+      {
+        "ref": "D3",
+        "pin": "C",
+        "old": "N$6",
+        "to": "SCK",
+        "candidate": false,
+        "after": "待确认",
+        "review": null,
+        "stale": null,
+        "reason": "复核极性、支路限流和驱动条件。"
+      }
+    ]
+  },
+  {
+    "repo": "sparkfun/SparkFun_Ambient_Sensor_VEML6030",
+    "sha256": "2be3f3ee4a70aae885c80f9bcaadc164671d90375a754bebccf468a944456f09",
+    "required": [
+      {
+        "ref": "U1",
+        "target": "main",
+        "suggestion": false,
+        "explained": true,
+        "guard": true,
+        "explanation": "按元件库说明，这颗芯片用于光照检测。图上引出了数据和时钟两根线，可供外部设备与它通信。不装将失去这颗芯片提供的功能。 元件库标注的用途为光照检测。U1.P6 (VCC) 接 3.3V，U1.P1 (GND) 接 GND。U1.P2 (SDA) 接 SDA，U1.P5 (SCL) 接 SCL。仅凭这些接线无法确认通信模式和固件配置。不装将失去这颗芯片提供的功能。 接线为 GND ↔ U1.P1 (GND)，SDA ↔ U1.P2 (SDA)，!INT ↔ U1.P3 (!INT)，ADDR ↔ U1.P4 (ADDR)。 光照检测与通信接口 不装将失去这颗芯片提供的功能。 U1 有多只已接引脚，尚未证明可以独立移除。不装将失去这颗芯片提供的功能。"
+      }
+    ],
+    "lamps": [
+      {
+        "ref": "D1",
+        "pin": "A",
+        "old": "N$1",
+        "to": "SCL",
+        "candidate": true,
+        "after": "待确认",
+        "review": "blocked",
+        "stale": false,
+        "reason": "原来的器件组合或支路已改变，需重新核对功能。"
+      }
+    ]
+  },
+  {
+    "repo": "sparkfun/TMP006-Temp_Sensor_Breakout",
+    "sha256": "f60119dd8b7c31b5dc732e70ea3674ef42fcb49c7fd5a47aff26f28f52933fc2",
+    "required": [
+      {
+        "ref": "U1",
+        "target": "main",
+        "suggestion": false,
+        "explained": true,
+        "guard": true,
+        "explanation": "按图纸型号族，这个器件用于红外温度测量。芯片通过 SDA 传数据，靠 SCL 确定读写节拍。去掉它就失去了这颗芯片的功能，其他设备是否受影响还要看各自的接线。 标称用途为红外温度测量。SDA　U1.C3 (SDA) ↔ JP1.3 ↔ R2.1。SCL　U1.B3 (SCL) ↔ JP1.2 ↔ R1.1。GND　U1.A2 (AGND) ↔ C1.2 ↔ JP1.7。不装将失去该芯片参与的总线功能。检查芯片用途、地址设定、上拉和其他总线设备。 U1 的 I²C 通信 不装将失去该芯片参与的总线功能。 U1 有多只已接引脚，尚未证明可以独立移除。不装将失去该芯片参与的总线功能。"
+      }
+    ],
+    "lamps": []
+  },
+  {
+    "repo": "sparkfun/Touch_Shield",
+    "sha256": "a6e788ba020096bde1c87be18907b0bcbb18f29f188035f575a73846110e0e09",
+    "required": [
+      {
+        "ref": "U1",
+        "target": "main",
+        "suggestion": false,
+        "explained": true,
+        "guard": true,
+        "explanation": "这里做扩展板接口。把外接板卡的信号引到本板，实际功能取决于插装模块。板卡未插入时，不能依赖板卡提供功能。 U1 用于扩展板接口。U1.3.3V → 3.3V → C2.1，U1.A4 → SDA_H → Q1.3。库中定义了板卡接点。核对插装位置、引脚方向和实际装配件，转接焊盘不能证明已经装了主控。 U1 的装配用途 留空后，U1 不再接入 *IRQ。 U1 有多只已接引脚，尚未证明可以独立移除。留空后，U1 不再接入 *IRQ。"
+      }
+    ],
+    "lamps": []
+  }
+]

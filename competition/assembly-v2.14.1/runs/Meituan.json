@@ -1,0 +1,49 @@
+{
+  "model": "meituan-longcat/LongCat-2.0",
+  "version": "2.14.1",
+  "package": "0bde69dae064f640562f9ecfd91a8b0d2b1ccaf6b8f757e79dc5044c83e7f743",
+  "taskHash": "118b8be5cfc60a4b4163db0e25c65510e8799ab67ad0c122ec890fa0c49f5468",
+  "inputHash": "5f10d754e80a22219c7c0749b756c20074683dff4d30a522674c658f795f9804",
+  "start": "2026-12-19T12:22:40.039Z",
+  "reply": "{\"answers\":[{\"id\":\"Q1\",\"decision\":\"KEEP\",\"pins\":[\"U5.1\",\"T1.3\"],\"reason\":\"U5 A路输出GATE_CMD直接驱动PMOS栅极，是电源自动选择的核心通路，删除后栅极失去控制。\"},{\"id\":\"Q2\",\"decision\":\"KEEP\",\"pins\":[\"RN4.1\",\"RN4.2\",\"RN4.7\",\"RN4.8\"],\"reason\":\"RN4 A节连接IO0/IO1，B节连接M8RXD/M8TXD，是USB串口收发信号通路，必须保留。\"},{\"id\":\"Q3\",\"decision\":\"CANDIDATE\",\"pins\":[\"ON.A\",\"ON.C\"],\"reason\":\"ON仅作指示用途，产品、调试、验收均不需要，可省装。\"},{\"id\":\"Q4\",\"decision\":\"RECHECK\",\"pins\":[\"ON.C\",\"ZU4.2\"],\"reason\":\"ON.C改接IO0即MCU RXD，与串口接收信号冲突，负载未验证，需重新评估。\"},{\"id\":\"Q5\",\"decision\":\"KEEP\",\"pins\":[\"U5.1\",\"U5.7\"],\"reason\":\"U5.1驱动T1栅极用于电源自动选择，U5.7输出L13供B路反馈，两路均有功能依赖。\"},{\"id\":\"Q6\",\"decision\":\"KEEP\",\"pins\":[\"ON.A\",\"ON.C\"],\"reason\":\"生产验收明确要求观察ON，必须保留。\"}]}",
+  "status": 200,
+  "reported": "meituan-longcat/LongCat-2.0",
+  "finish": "stop",
+  "tokens": [
+    850,
+    310
+  ],
+  "end": "2026-12-19T12:22:46.539Z",
+  "results": [
+    {
+      "id": "Q1",
+      "pass": true,
+      "issues": []
+    },
+    {
+      "id": "Q2",
+      "pass": true,
+      "issues": []
+    },
+    {
+      "id": "Q3",
+      "pass": true,
+      "issues": []
+    },
+    {
+      "id": "Q4",
+      "pass": true,
+      "issues": []
+    },
+    {
+      "id": "Q5",
+      "pass": true,
+      "issues": []
+    },
+    {
+      "id": "Q6",
+      "pass": true,
+      "issues": []
+    }
+  ]
+}

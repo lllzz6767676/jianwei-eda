@@ -1,0 +1,542 @@
+[
+  {
+    "org": "sparkfun",
+    "repo": "SHT15_Breakout",
+    "commit": "e39a3acef12c2493de55797c5a9021b53a6320e2",
+    "schematic": "Hardware/SHT1x-Breakout.sch",
+    "sha256": "5f4106d3611ecdfef780b946e902ff5420f8bfa9d351b99d01a2aecd8a3d66c8",
+    "ref": "U1",
+    "required": [
+      {
+        "ref": "U1",
+        "role": "温湿度|温度.*湿度|湿度.*温度",
+        "target": "main"
+      }
+    ],
+    "lamps": []
+  },
+  {
+    "org": "adafruit",
+    "repo": "Pixie-3W-Smart-LED-PCB",
+    "commit": "68dae8b61938339e1cd423abbddee3cfc6715022",
+    "schematic": "Pixie.sch",
+    "sha256": "7627f319a9b49c199442f938c6358fcfa9292c58240e960e429f6706de2abe96",
+    "ref": "IC1",
+    "required": [
+      {
+        "ref": "IC1",
+        "role": "单片机|微控制器|主控|MCU",
+        "target": "main"
+      }
+    ],
+    "lamps": []
+  },
+  {
+    "org": "adafruit",
+    "repo": "Adafruit-Standalone-Capacitive-Sensor-PCB",
+    "commit": "efe89824b3574463ebca864a2494f7c86fb5c82b",
+    "schematic": "Adafruit AT42QT1010 Breakout.sch",
+    "sha256": "6cd402529867a548062c5cf7dce449301a5ce20802f65547882e7e76c7b06e8e",
+    "ref": "U1",
+    "required": [
+      {
+        "ref": "U1",
+        "role": "触摸|触控|电容感应",
+        "target": "main"
+      }
+    ],
+    "lamps": []
+  },
+  {
+    "org": "adafruit",
+    "repo": "Adafruit-Si7021-PCB",
+    "commit": "6ab3474d07ba277c08b10f2d322f0f59968b0b9d",
+    "schematic": "Adafruit Si7021 Original.sch",
+    "sha256": "043555c587b0cb1de6a70f2ac8c7a5d0794e853ed7f6d682181964921ba89b1f",
+    "ref": "U2",
+    "required": [
+      {
+        "ref": "U2",
+        "role": "温湿度|湿度",
+        "target": "main"
+      }
+    ],
+    "lamps": []
+  },
+  {
+    "org": "adafruit",
+    "repo": "Adafruit_MSA311_PCB",
+    "commit": "a4a29e76941999057e062a5255594cabc4eba0ca",
+    "schematic": "Adafruit MSA311.sch",
+    "sha256": "a943622f26ee7c0a357afbf6f768e7659bf9363ef2ba76d91c0e013625a9ada5",
+    "ref": "IC1",
+    "required": [
+      {
+        "ref": "IC1",
+        "role": "加速度",
+        "target": "main"
+      },
+      {
+        "ref": "R3",
+        "role": "排阻|排容|电阻阵列|电容阵列|共用.{0,6}封装|多通道|电阻装在同一|独立电阻|电容装在同一",
+        "target": "package"
+      }
+    ],
+    "lamps": [
+      {
+        "ref": "D1",
+        "pin": "C",
+        "old": "N$2",
+        "new": "SCL_3V"
+      }
+    ]
+  },
+  {
+    "org": "adafruit",
+    "repo": "Adafruit-3.5in-TFT-Featherwing-PCB",
+    "commit": "824a68056b2b102a71621405b9bd683ddf38796b",
+    "schematic": "Adafruit 3.5in 480x320 FeatherWing Rev B.sch",
+    "sha256": "50ce5e09544564a9ff9c2bbc8ca770f081cf0d9af21d83bfbcf2718fdd5454a2",
+    "ref": "IC2",
+    "required": [
+      {
+        "ref": "IC2",
+        "role": "触摸|触控",
+        "target": "main"
+      }
+    ],
+    "lamps": []
+  },
+  {
+    "org": "adafruit",
+    "repo": "Adafruit-Feather-M0-Bluefruit-LE-PCB",
+    "commit": "b2e0b3f2930568da3471d6c42cb4919d573d3481",
+    "schematic": "Adafruit Feather Zero BLE rev A.sch",
+    "sha256": "f856443d4f60315f031a2b9c609471b9624082f977dc6b73aa005a4cb871b3a5",
+    "ref": "U$4",
+    "required": [
+      {
+        "ref": "U$4",
+        "role": "单片机|微控制器|主控|MCU",
+        "target": "main"
+      }
+    ],
+    "lamps": [
+      {
+        "ref": "L",
+        "pin": "A",
+        "old": "N$2",
+        "new": "SCK"
+      }
+    ]
+  },
+  {
+    "org": "adafruit",
+    "repo": "Adafruit-1.44-TFT-Breakout-PCB",
+    "commit": "ceaa444157175651785903b73bb0001e45b7ea88",
+    "schematic": "Adafruit EYESPI 1.44 inch TFT Breakout.sch",
+    "sha256": "919cc37b330f55ced7ed2ddfebb7795723c4d06e1dbac9a624fdfed19a0b5c47",
+    "ref": "U2",
+    "required": [
+      {
+        "ref": "U2",
+        "role": "电平转换|缓冲|移位",
+        "target": "main"
+      }
+    ],
+    "lamps": []
+  },
+  {
+    "org": "adafruit",
+    "repo": "Adafruit-PiTFT-2.4-Inch-HAT-PCB",
+    "commit": "971a39b8e052325ed28be4cbfae0e141c344dc48",
+    "schematic": "Adafruit PiTFT 2.4in HAT.sch",
+    "sha256": "b5f481c1e87ed07fc307169da2fc682b94e230c5d679940d9b6cefa9f28f6d5f",
+    "ref": "U$2",
+    "required": [
+      {
+        "ref": "U$2",
+        "role": "屏幕|液晶|显示屏",
+        "target": "main"
+      }
+    ],
+    "lamps": []
+  },
+  {
+    "org": "adafruit",
+    "repo": "Adafruit-RP2040-CAN-Bus-Feather-PCB",
+    "commit": "499de161e9d106e530be5ba1aa09a756c38a31ba",
+    "schematic": "Adafruit RP2040 CAN Bus Feather.sch",
+    "sha256": "ccd4509c59ddcd2319ea6e7ca7d6906562c12120e8ebba28a63496640de6304d",
+    "ref": "IC1",
+    "required": [
+      {
+        "ref": "IC1",
+        "role": "单片机|微控制器|主控|MCU",
+        "target": "main"
+      }
+    ],
+    "lamps": [
+      {
+        "ref": "L",
+        "pin": "A",
+        "old": "N$2",
+        "new": "SCK"
+      }
+    ]
+  },
+  {
+    "org": "adafruit",
+    "repo": "Adafruit-Circuit-Playground-PCB",
+    "commit": "123fc8ded8a6c41de64b6e2ac4d6405f95199b43",
+    "schematic": "Adafruit Circuit Playground.sch",
+    "sha256": "a4dd3b57504e299c8bacfa7de0909709b8fe6b11c21b14fbc118507175c4d4d8",
+    "ref": "IC1",
+    "required": [
+      {
+        "ref": "IC1",
+        "role": "单片机|微控制器|主控|MCU",
+        "target": "main"
+      },
+      {
+        "ref": "R22",
+        "role": "排阻|排容|电阻阵列|电容阵列|共用.{0,6}封装|多通道|电阻装在同一|独立电阻|电容装在同一",
+        "target": "package"
+      },
+      {
+        "ref": "R15",
+        "role": "排阻|排容|电阻阵列|电容阵列|共用.{0,6}封装|多通道|电阻装在同一|独立电阻|电容装在同一",
+        "target": "package"
+      }
+    ],
+    "lamps": [
+      {
+        "ref": "PWR",
+        "pin": "A",
+        "old": "N$1",
+        "new": "SCK"
+      },
+      {
+        "ref": "L",
+        "pin": "A",
+        "old": "N$10",
+        "new": "SCK"
+      }
+    ]
+  },
+  {
+    "org": "adafruit",
+    "repo": "Adafruit-Proto-Screwshield-PCB",
+    "commit": "ce439b0d2063337f03171edbf927aae6552befa0",
+    "schematic": "wings20.sch",
+    "sha256": "e01c947f0c4bf3120a5ee2d0f5d52451af5b12894e1d6763850f916ceaecc2b9",
+    "ref": "U$1",
+    "required": [
+      {
+        "ref": "U$1",
+        "role": "扩展|接口|排针|引出|转接",
+        "target": "main"
+      }
+    ],
+    "lamps": []
+  },
+  {
+    "org": "adafruit",
+    "repo": "Adafruit-LSM6DS33-PCB",
+    "commit": "c5b2d72517fd7a82d49b426c440742131aa8cbae",
+    "schematic": "Adfruit LSM6DS33.sch",
+    "sha256": "f4a655fcf3c2987f1397ee05d09039edb27cd135b12a9f15f0dba174256d904c",
+    "ref": "IC2",
+    "required": [
+      {
+        "ref": "IC2",
+        "role": "惯性|加速度|陀螺",
+        "target": "main"
+      },
+      {
+        "ref": "R3",
+        "role": "排阻|排容|电阻阵列|电容阵列|共用.{0,6}封装|多通道|电阻装在同一|独立电阻|电容装在同一",
+        "target": "package"
+      },
+      {
+        "ref": "R2",
+        "role": "排阻|排容|电阻阵列|电容阵列|共用.{0,6}封装|多通道|电阻装在同一|独立电阻|电容装在同一",
+        "target": "package"
+      }
+    ],
+    "lamps": [
+      {
+        "ref": "D1",
+        "pin": "A",
+        "old": "N$1",
+        "new": "SCL_3V"
+      }
+    ]
+  },
+  {
+    "org": "adafruit",
+    "repo": "Adafruit-1.54-inch-240x240-TFT-PCB",
+    "commit": "3f46e828b8404212ac402a82e02ab37381af1eb9",
+    "schematic": "Adafruit 1.54in 240x240 TFT EYESPI.sch",
+    "sha256": "879d0b93ea66a6b6b704901ee9eddcbf4206eca5360a4ffe0f651037c9cab29f",
+    "ref": "U1",
+    "required": [
+      {
+        "ref": "U1",
+        "role": "电平转换|缓冲|移位",
+        "target": "main"
+      }
+    ],
+    "lamps": []
+  },
+  {
+    "org": "adafruit",
+    "repo": "Adafruit-BeagleBone-ProtoBoard-PCB",
+    "commit": "b6d6ea8721c3660aef0ca6197d914ceea1fce065",
+    "schematic": "Adafruit-BeagleBone-ProtoBoard-v0.1.sch",
+    "sha256": "a82faf23d6ec113b5f10a933de49a7d13e3bf74d08a3dec86652928f139ee2ce",
+    "ref": "U$2",
+    "required": [
+      {
+        "ref": "U$2",
+        "role": "扩展|接口|排针|引出|转接",
+        "target": "main"
+      }
+    ],
+    "lamps": []
+  },
+  {
+    "org": "adafruit",
+    "repo": "Adafruit-Perma-Proto-HAT-PCB",
+    "commit": "fdee45a5dee903ecfbd9f010ca250b968f43a1f5",
+    "schematic": "Adafruit HaD Proto HAT rev A.sch",
+    "sha256": "222dfdb6439f7842070c0a4e041f413a9e73bdaa01ab2676a6a43b7322eba5b5",
+    "ref": "U1",
+    "required": [
+      {
+        "ref": "U1",
+        "role": "EEPROM|非易失|存储",
+        "target": "main"
+      }
+    ],
+    "lamps": []
+  },
+  {
+    "org": "adafruit",
+    "repo": "Adafruit-FONA-SIMCOM-3G-Breakout-PCB",
+    "commit": "cb5f0e3d89c9b20db55984077ba5f2eba29c8d69",
+    "schematic": "Adafruit FONA SIM5320 3G Breakout.sch",
+    "sha256": "c74400abb83b81355c8add0d3402cfdb489612ac27dd181998f1bac6b3fee853",
+    "ref": "U1",
+    "required": [
+      {
+        "ref": "U1",
+        "role": "蜂窝|移动通信|3G|移动网络|GSM",
+        "target": "main"
+      },
+      {
+        "ref": "C14",
+        "role": "排阻|排容|电阻阵列|电容阵列|共用.{0,6}封装|多通道|电阻装在同一|独立电阻|电容装在同一",
+        "target": "package"
+      },
+      {
+        "ref": "C15",
+        "role": "排阻|排容|电阻阵列|电容阵列|共用.{0,6}封装|多通道|电阻装在同一|独立电阻|电容装在同一",
+        "target": "package"
+      },
+      {
+        "ref": "C16",
+        "role": "排阻|排容|电阻阵列|电容阵列|共用.{0,6}封装|多通道|电阻装在同一|独立电阻|电容装在同一",
+        "target": "package"
+      },
+      {
+        "ref": "C17",
+        "role": "排阻|排容|电阻阵列|电容阵列|共用.{0,6}封装|多通道|电阻装在同一|独立电阻|电容装在同一",
+        "target": "package"
+      }
+    ],
+    "lamps": []
+  },
+  {
+    "org": "adafruit",
+    "repo": "Adafruit-pIRKey-PCB",
+    "commit": "6f962ffc77d781d85bb019384fd80bceb0dc80a4",
+    "schematic": "Adafruit pIRkeyboard.sch",
+    "sha256": "d5d837bf87dee2c7e09df09149646ca4a0ea96e4d6acf766451439a3ea1e9808",
+    "ref": "IC3",
+    "required": [
+      {
+        "ref": "IC3",
+        "role": "单片机|微控制器|主控|MCU",
+        "target": "main"
+      }
+    ],
+    "lamps": []
+  },
+  {
+    "org": "adafruit",
+    "repo": "Adafruit-NeoPixel-FeatherWing-PCB",
+    "commit": "3b80152edf1808446eab953d2f7a7b06b433c199",
+    "schematic": "Adafruit NeoPixel FeatherWing.sch",
+    "sha256": "a897ffd691da16fb5fae95383348369bb9d36e61eb41d5b78c0421de4394a371",
+    "ref": "IC2",
+    "required": [
+      {
+        "ref": "IC2",
+        "role": "缓冲|电平转换|三态",
+        "target": "main"
+      }
+    ],
+    "lamps": []
+  },
+  {
+    "org": "adafruit",
+    "repo": "Adafruit-SPI-Flash-SD-Card-PCB",
+    "commit": "8d985bd12f2732e94b4727e24874646f5911cd75",
+    "schematic": "Adafruit SPI Flash SD Card.sch",
+    "sha256": "fb719a2fcc44f305d706a6e65499503d382a7957bf5ba3e0c3d281e04cb2bd78",
+    "ref": "U3",
+    "required": [
+      {
+        "ref": "U3",
+        "role": "电平转换|缓冲|移位",
+        "target": "main"
+      }
+    ],
+    "lamps": []
+  },
+  {
+    "org": "adafruit",
+    "repo": "Adafruit-LED-Backpack-FeatherWing-PCB",
+    "commit": "50dc43b6c03adafa21683995f62efb6e825bba12",
+    "schematic": "16x8 mono LED FeatherWing rev A.sch",
+    "sha256": "f2af63106c33f959f99c4e46b765dda723b57e21f311c9292afb27078a0bedcb",
+    "ref": "U2",
+    "required": [
+      {
+        "ref": "U2",
+        "role": "显示驱动|LED.*驱动|点阵",
+        "target": "main"
+      }
+    ],
+    "lamps": []
+  },
+  {
+    "org": "adafruit",
+    "repo": "Adafruit-TXB0108-PCB",
+    "commit": "5c679fd745850ba429f5e903bb6589dcab2835ae",
+    "schematic": "Adafruit TXB0108.sch",
+    "sha256": "3b23ae04cd324ef1fef2ac0998a2fcd65d25a6ecac4b0cf0f1ec0f8066888065",
+    "ref": "U1",
+    "required": [
+      {
+        "ref": "U1",
+        "role": "电平转换|电平移位",
+        "target": "main"
+      }
+    ],
+    "lamps": []
+  },
+  {
+    "org": "adafruit",
+    "repo": "Adafruit-ICM20948-PCB",
+    "commit": "de820cb677414d3e05c9b1a9fd5cef539fc06165",
+    "schematic": "Adafruit ICM20948.sch",
+    "sha256": "59146c3d73edf98c8f815363595062be0d6af5a414275fe33ec121afac54b0e7",
+    "ref": "U$21",
+    "required": [
+      {
+        "ref": "U$21",
+        "role": "惯性|加速度|陀螺",
+        "target": "main"
+      },
+      {
+        "ref": "R2",
+        "role": "排阻|排容|电阻阵列|电容阵列|共用.{0,6}封装|多通道|电阻装在同一|独立电阻|电容装在同一",
+        "target": "package"
+      },
+      {
+        "ref": "R3",
+        "role": "排阻|排容|电阻阵列|电容阵列|共用.{0,6}封装|多通道|电阻装在同一|独立电阻|电容装在同一",
+        "target": "package"
+      }
+    ],
+    "lamps": [
+      {
+        "ref": "D1",
+        "pin": "A",
+        "old": "N$1",
+        "new": "SCK/SCL_1.8V"
+      }
+    ]
+  },
+  {
+    "org": "adafruit",
+    "repo": "Adafruit-LIS3DH-Breakout-PCB",
+    "commit": "f5f3e1b33fec19a56b2c14c69bb1b97c1c4f2861",
+    "schematic": "Adafruit LIS3DH Original.sch",
+    "sha256": "522a6391561a20f38cedd977849c89b51fd99c9d22e9fdb67f4334807668d4a7",
+    "ref": "U1",
+    "required": [
+      {
+        "ref": "U1",
+        "role": "加速度",
+        "target": "main"
+      }
+    ],
+    "lamps": []
+  },
+  {
+    "org": "adafruit",
+    "repo": "Adafruit-1.14-inch-240x135-TFT-PCB",
+    "commit": "e87c63d29caea5604ad987077b2ca9eb61a4284f",
+    "schematic": "Adafruit 1.14-inch 240x135 Color TFT.sch",
+    "sha256": "a448e3d2989a73c6984c96688447290e3bb2f51e6807e116c924617b3425c1b1",
+    "ref": "U3",
+    "required": [
+      {
+        "ref": "U3",
+        "role": "电平转换|缓冲|移位",
+        "target": "main"
+      }
+    ],
+    "lamps": []
+  },
+  {
+    "org": "adafruit",
+    "repo": "Adafruit_ADXL343_PCB",
+    "commit": "13dce5a5963041d7d7f60492da459e00a96f4344",
+    "schematic": "ADXL343 Rev B.sch",
+    "sha256": "8914b549208865182257a379bb148d10218440743f5c21a4919c52c02c5c5be2",
+    "ref": "U1",
+    "required": [
+      {
+        "ref": "U1",
+        "role": "加速度",
+        "target": "main"
+      },
+      {
+        "ref": "R8",
+        "role": "排阻|排容|电阻阵列|电容阵列|共用.{0,6}封装|多通道|电阻装在同一|独立电阻|电容装在同一",
+        "target": "package"
+      }
+    ],
+    "lamps": []
+  },
+  {
+    "org": "sparkfun",
+    "repo": "MPU-6050_Breakout",
+    "commit": "969bc827e21e1dafac3bdbef77d19107fbd93bcf",
+    "schematic": "Hardware/Triple_Axis_Accelerometer_-_Gyro_Breakout_-_MPU-6050.sch",
+    "sha256": "d30d6e84a9caee081f5a2daa22d13a784fca4bbd40762131c59a98d61be72091",
+    "ref": "U1",
+    "required": [
+      {
+        "ref": "U1",
+        "role": "惯性|加速度|陀螺",
+        "target": "main"
+      }
+    ],
+    "lamps": []
+  }
+]

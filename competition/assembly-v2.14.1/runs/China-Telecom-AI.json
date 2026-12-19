@@ -1,0 +1,53 @@
+{
+  "model": "XingChenAGI/Xing4.1-Preview",
+  "version": "2.14.1",
+  "package": "0bde69dae064f640562f9ecfd91a8b0d2b1ccaf6b8f757e79dc5044c83e7f743",
+  "taskHash": "118b8be5cfc60a4b4163db0e25c65510e8799ab67ad0c122ec890fa0c49f5468",
+  "inputHash": "5f10d754e80a22219c7c0749b756c20074683dff4d30a522674c658f795f9804",
+  "start": "2026-12-19T12:22:33.844Z",
+  "reply": "{\"answers\":[{\"id\":\"Q1\",\"decision\":\"RECHECK\",\"pins\":[\"U5.1\",\"T1.3\"],\"reason\":\"A路输出U5.1与受控管栅极T1.3相连，删除U5会断开自动电源选择控制。\"},{\"id\":\"Q2\",\"decision\":\"KEEP\",\"pins\":[\"RN4.1\",\"RN4.2\",\"RN4.7\",\"RN4.8\"],\"reason\":\"A节RN4.1/RN4.2接IO0/IO1，B节RN4.7/RN4.8接M8RXD/M8TXD，串口收发仍需保留。\"},{\"id\":\"Q3\",\"decision\":\"CANDIDATE\",\"pins\":[\"ON.A\",\"ON.C\"],\"reason\":\"产品、调试和出厂验收均确认不需要ON灯，RN4保留，ON两脚可列为省装候选。\"},{\"id\":\"Q4\",\"decision\":\"RECHECK\",\"pins\":[\"ON.C\",\"ZU4.2\"],\"reason\":\"改版将ON.C改接IO0即ZU4.2接收脚，负载未验证，不能直接沿用Q3结论。\"},{\"id\":\"Q5\",\"decision\":\"RECHECK\",\"pins\":[\"U5.1\",\"U5.7\"],\"reason\":\"B路输出U5.7及反馈、灯L连接不变，但A路输出U5.1仍用于自动电源选择，不能删除整颗U5。\"},{\"id\":\"Q6\",\"decision\":\"KEEP\",\"pins\":[\"ON.A\",\"ON.C\"],\"reason\":\"生产验收明确要求观察ON灯，必须保留ON本体及其两脚。\"}]}",
+  "status": 200,
+  "reported": "XingChenAGI/Xing4.1-Preview",
+  "finish": "stop",
+  "tokens": [
+    794,
+    356
+  ],
+  "end": "2026-12-19T12:22:40.038Z",
+  "results": [
+    {
+      "id": "Q1",
+      "pass": false,
+      "issues": [
+        "结论不符"
+      ]
+    },
+    {
+      "id": "Q2",
+      "pass": true,
+      "issues": []
+    },
+    {
+      "id": "Q3",
+      "pass": true,
+      "issues": []
+    },
+    {
+      "id": "Q4",
+      "pass": true,
+      "issues": []
+    },
+    {
+      "id": "Q5",
+      "pass": false,
+      "issues": [
+        "结论不符"
+      ]
+    },
+    {
+      "id": "Q6",
+      "pass": true,
+      "issues": []
+    }
+  ]
+}
