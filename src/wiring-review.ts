@@ -2,6 +2,41 @@ import type { AnalysisContext } from './analysis';
 
 type Row = { id: string; name: string };
 
+// A voltage spelling is useful for spotting ambiguous hand-offs, never for
+// joining nets. Match claims against the actual rows in this answer segment.
+export function railConflicts(ctx: AnalysisContext, text: string): string[] {
+  const rows = new Map<string,Row|null>();
+  for(const {id,line} of ctx.nets){
+    const name=line.split(' = ')[0].replace(/ \[[^\]]*\]$/,'');
+    if(!/^[+-]?(?:\d+(?:\.\d+)?V|\d+V\d+)$/i.test(name))continue;
+    const key=name.toUpperCase();
+    rows.set(key,rows.has(key)?null:{id,name});
+  }
+  if(rows.size<2)return [];
+  const volts=(name:string)=>Number(name.toUpperCase().replace(/V$/,'').replace('V','.'));
+  const warnings=new Set<string>();
+  for(const clause of text.split(/[。；;！？\n]/)){
+    const hits=[...clause.matchAll(/(?<![\w.+-])[+-]?\d+(?:\.\d+V|V\d*)(?![\w.])(?:\s*[（(]N\d+[）)])?/gi)];
+    for(let i=1;i<hits.length;i++){
+      const a=hits[i-1],b=hits[i],row=(m:RegExpMatchArray)=>rows.get(m[0].split(/[\s(（]/)[0].toUpperCase());
+      const left=row(a),right=row(b);
+      if(!left||!right||left.id===right.id)continue;
+      const before=clause.slice(Math.max(0,a.index!-32),a.index!);
+      const between=clause.slice(a.index!+a[0].length,b.index!).replace(/\s/g,'');
+      const after=clause.slice(b.index!+b[0].length,b.index!+b[0].length+40);
+      if(/(?:假如|若|如果|假设|不能|不可|并非|未必|不应|没有证据|无法|误以为|切勿|是否|不能认定|不能说)[^。；]{0,28}$/.test(before)
+        ||/^[^。；]{0,22}(?:是否|不一定|不能确认|尚未确认|不代表|不等于)/.test(after))continue;
+      const direct=/^(?:与|和|、|跟|及)$/.test(between)&&/^\s*(?:(?:是|为|属于)(?:同一(?:个|条|张)?网|同一电源网)|直接相连|直连|短接在一起)/.test(after)
+        ||/^(?:直接(?:连接|连|接)|直连|短接|等同于)(?:到|至|在)?$/.test(between);
+      const handoff=volts(left.name)===volts(right.name)&&/(?:输出|稳压|降压)(?:端)?(?:为|成|至|到|接|接到)?\s*$/.test(before)
+        &&/^[，,]?(?:再|然后|并)(?:由|通过|经)$/.test(between)&&/^\s*(?:给|为|向|供电)/.test(after);
+      if(direct||handoff)warnings.add(left.name+'（'+left.id+'）和 '+right.name+'（'+right.id+'）在网表中是两条不同的网络。请核对中间器件或外部连线，不能据此认定直连。');
+      if(warnings.size===2)return [...warnings];
+    }
+  }
+  return [...warnings];
+}
+
 // Do not treat a list of existing pin and net names as evidence that the model
 // paired them correctly. Only check explicit direct connections in this excerpt.
 export function wiringConflicts(ctx: AnalysisContext, text: string): string[] {
@@ -29,7 +64,7 @@ export function wiringConflicts(ctx: AnalysisContext, text: string): string[] {
       if (match[3]) addPin(match[1]+'.'+match[3],{id,name});
     }
   }
-  const warnings = new Set<string>();
+  const warnings = new Set<string>(railConflicts(ctx, text));
   const netLike = /^(?:GND|AGND|DGND|VSS|VCC|VDD|VBUS|[+-]?\d+(?:\.\d+)?V\d*|P[A-Z]\d+|GPIO\d+|IO\d+|N\$\d+)$/i;
   const hypothetical = /(?:如果|假设|假如|若|例如把|将来|原先|原来|改线前|此前|不要|并非|并不是|不能说|不是说|误以为|不再是|错误地认为|假定|是否|设想)[^，,；;。]{0,32}$/;
   const statement = /(?:^|[^\w$.-])([a-z_$][\w$-]{0,40}\.[\w$-]{1,24})\s*(?:[（(][^()（）,，。；;\n]{1,36}[）)]\s*)?(?:脚|引脚)?\s*(?:直接|实际|仍然|仍|已)?\s*(连接|接|连|直连|接入|→|->)(?:到|至|在|着|上|于)?\s*(?:网络|电源网|电源|地线)?\s*([+\-]?[\w$][\w$+./-]{0,74}|地)(?:\s*[（(\[]([+\-]?[\w$][\w$+./-]{0,74})[）)\]])?/gi;

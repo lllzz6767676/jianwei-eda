@@ -30,6 +30,7 @@ export async function identity(side:'sch'|'pcb'){
 async function openDoc(id:string){
   const tab=await eda.dmt_EditorControl.openDocument(id);
   if(!tab||!await eda.dmt_EditorControl.waitForDocumentReady(tab))throw Error('目标图页未就绪，请手动打开后重试。');
+  return tab;
 }
 async function ensure(side:'sch'|'pcb',key:Identity){
   if(!identical((await identity(side)).key,key))throw Error('工程或板组已切换，已停止本次定位。');
@@ -65,12 +66,44 @@ export function witness(d:Drawing,b:Board){
   }
   return (a>>>0).toString(16)+'-'+(b2>>>0).toString(16);
 }
+// Acknowledgement and the selection snapshot can arrive in different editor
+// ticks. Never reissue a selection while waiting for the host to catch up.
+export async function focusPad(pad:Pad,tab:string,key:Identity,valid:()=>boolean){
+  async function guard(){
+    if(!valid())throw Error('选区已切换，已停止定位。');
+    await ensure('pcb',key);
+    if(!valid())throw Error('选区已切换，已停止定位。');
+  }
+  await guard();
+  await eda.pcb_SelectControl.clearSelected();
+  await guard();
+  if(!await eda.pcb_SelectControl.doSelectPrimitives([pad.id]))throw Error('焊盘未能选中。');
+  for(const delay of [0,30,60,100,150,220,300]){
+    if(delay)await new Promise(resolve=>setTimeout(resolve,delay));
+    await guard();
+    const ids=await eda.pcb_SelectControl.getAllSelectedPrimitives_PrimitiveId();
+    if(ids.length!==1||ids[0]!==pad.id)continue;
+    await guard();
+    // Desktop 4.1.128 accepts zoomToRegion but can fit the entire board.
+    // Its zoomTo uses the PCB centre in mils and a scale of 1 for 100%.
+    const scale=Math.max(3,Math.min(36,850/Math.max(pad.w,pad.h,1)));
+    const {x,y}=pad,editor=eda.dmt_EditorControl;
+    if(typeof editor.zoomTo==='function'&&[x,y,scale].every(Number.isFinite)){
+      if(await editor.zoomTo(x,y,scale,tab))return;
+      await guard();
+    }
+    if(!await editor.zoomToSelectedPrimitives(tab))throw Error('焊盘已选中，请在 PCB 页手动查看。');
+    return;
+  }
+  throw Error('未确认唯一的目标焊盘。请在 PCB 页核对选区，或返回原理图重试。');
+}
+
 export async function capturePair(d:Drawing,valid:()=>boolean,expected?:{source:Identity;revision:string;target:TargetPin;time:number}){
   const start=await eda.dmt_Schematic.getCurrentSchematicPageInfo(),{key,title}=await identity('sch');
   if(!start||start.parentSchematicUuid!==key.sch||!valid())throw Error('选区变化，请重读。');
   if(expected&&(!identical(expected.source,key)||Date.now()-expected.time>120000))throw Error('工程或快照已变化，请重新读取。');
-  await openDoc(key.pcb);
-  let located=false;
+  const tab=await openDoc(key.pcb);
+  let restorePage=true;
   try{
     const board=await boardRead(key);
     const joint:Joint={board,source:key,target:(await identity('pcb')).key,revision:witness(d,board),title,origin:'live',time:Date.now()};
@@ -81,16 +114,12 @@ export async function capturePair(d:Drawing,valid:()=>boolean,expected?:{source:
       if(!link.pad)throw Error(link.reason);
       await ensure('pcb',key);
       if(!valid())throw Error('已取消过期操作。');
-      await eda.pcb_SelectControl.clearSelected();
-      if(!await eda.pcb_SelectControl.doSelectPrimitives([link.pad.id]))throw Error('焊盘未能选中。');
-      const ids=await eda.pcb_SelectControl.getAllSelectedPrimitives_PrimitiveId();
-      if(ids.length!==1||ids[0]!==link.pad.id)throw Error('选中结果不确定。');
-      await eda.dmt_EditorControl.zoomToSelectedPrimitives();
-      located=true;
+      restorePage=false;
+      await focusPad(link.pad,tab,key,valid);
     }
     return joint;
   }finally{
-    if(!located&&valid()&&(await eda.dmt_Pcb.getCurrentPcbInfo())?.uuid===key.pcb){
+    if(restorePage&&valid()&&(await eda.dmt_Pcb.getCurrentPcbInfo())?.uuid===key.pcb){
       await openDoc(start.uuid);await ensure('sch',key);
     }
   }
