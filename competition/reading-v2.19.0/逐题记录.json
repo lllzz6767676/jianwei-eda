@@ -1,0 +1,5110 @@
+{
+  "version": "2.19.0",
+  "base": "https://api.siliconflow.cn/v1",
+  "models": [
+    {
+      "id": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "vendor": "DeepSeek",
+      "name": "DeepSeek V4.1 Flash",
+      "source": "https://www.siliconflow.cn/models/deepseek-ai%2FDeepSeek-V4.1-Flash",
+      "provider": "deepseek",
+      "released": "2026-12-14",
+      "boardBudget": 3072
+    },
+    {
+      "id": "Qwen/Qwen3.8-27B",
+      "vendor": "Alibaba",
+      "name": "Qwen3.8-27B",
+      "source": "https://www.siliconflow.cn/models/Qwen%2FQwen3.8-27B",
+      "provider": "qwen",
+      "released": "2026-08-14",
+      "boardBudget": 4096
+    },
+    {
+      "id": "zai-org/GLM-5.3-Flash",
+      "vendor": "Zhipu AI",
+      "name": "GLM-5.3 Flash",
+      "source": "https://www.siliconflow.cn/models/zai-org%2FGLM-5.3-Flash",
+      "provider": "zhipu",
+      "released": "2026-08-26",
+      "boardBudget": 4096
+    },
+    {
+      "id": "moonshotai/Kimi-K2.7-Code",
+      "vendor": "Moonshot AI",
+      "name": "Kimi K2.7 Code",
+      "source": "https://www.siliconflow.cn/models/moonshotai%2FKimi-K2.7-Code",
+      "provider": "moonshot",
+      "released": "2026-06-12",
+      "boardBudget": 4096
+    }
+  ],
+  "sources": {
+    "motor": {
+      "author": "adafruit",
+      "repo": "adafruit/Adafruit-DRV8833-Motor-Driver-Breakout-PCB",
+      "commit": "dda79a86d6518d05a35091cb8b03b9c0d57d04e2",
+      "schematic": "Adafruit DRV8833.sch",
+      "schematicUrl": "https://github.com/adafruit/Adafruit-DRV8833-Motor-Driver-Breakout-PCB/blob/dda79a86d6518d05a35091cb8b03b9c0d57d04e2/Adafruit%20DRV8833.sch",
+      "sha256": "a171c010d22498fc6c0542beb9e5be9a3ca334fc4a587f4e8711784589b81994",
+      "boardSha256": "27d7f13138cc0737ffcc27ae1d0f3736ceae4fddda3dc768554e088108e951d2",
+      "components": 15,
+      "networks": 17,
+      "padMatches": 52
+    },
+    "audio": {
+      "author": "adafruit",
+      "repo": "adafruit/Adafruit-PCM510x-I2S-DAC-PCB",
+      "commit": "2edfe9e71b59e6acc73d0ab2b2f796149146ce74",
+      "schematic": "Adafruit PCM510x I2S DAC.sch",
+      "schematicUrl": "https://github.com/adafruit/Adafruit-PCM510x-I2S-DAC-PCB/blob/2edfe9e71b59e6acc73d0ab2b2f796149146ce74/Adafruit%20PCM510x%20I2S%20DAC.sch",
+      "sha256": "70f1d1b72439082b85224b3d28277bf78ee3efa5beefa2c33370cbaa94248e5c",
+      "boardSha256": "6882b2d2080791500da0be0e71194f3182826d5faa753acf1163736c18b136a2",
+      "components": 27,
+      "networks": 20,
+      "padMatches": 87
+    },
+    "adc": {
+      "author": "sparkfun",
+      "repo": "sparkfun/SparkFun_Qwiic_12_Bit_ADC_-_4_Channel_ADS1015",
+      "commit": "55cca07b538b2c613d5f3e2119e8593b06a65cd0",
+      "schematic": "Hardware/SparkFun_Qwiic_12_Bit_ADC_-_4_Channel_ADS1015.sch",
+      "schematicUrl": "https://github.com/sparkfun/SparkFun_Qwiic_12_Bit_ADC_-_4_Channel_ADS1015/blob/55cca07b538b2c613d5f3e2119e8593b06a65cd0/Hardware/SparkFun_Qwiic_12_Bit_ADC_-_4_Channel_ADS1015.sch",
+      "sha256": "65f532e4a4c4a3513f25049aa9c2c38b0e0919585c7626d1884a2809e16c89d5",
+      "boardSha256": "66d38aa9c635b02a1c93567f67976e527e8924b3cf3aad64c879d3459f4db6fc",
+      "components": 16,
+      "networks": 15,
+      "padMatches": 60
+    },
+    "pir": {
+      "author": "sparkfun",
+      "repo": "sparkfun/Qwiic_PIR",
+      "commit": "17b39a30d9ea2ae5aa8e94abd94721c7a31928aa",
+      "schematic": "Hardware/Qwiic_PIR.sch",
+      "schematicUrl": "https://github.com/sparkfun/Qwiic_PIR/blob/17b39a30d9ea2ae5aa8e94abd94721c7a31928aa/Hardware/Qwiic_PIR.sch",
+      "sha256": "211b741b871ec55d8c79acee47c2c8f8ffbc3cc66ff5455232b30ff928122f1e",
+      "boardSha256": "66d605d4561e8aa24a5ac8eda0232f7803251440bdd50e3e21097a5555b3121c",
+      "components": 20,
+      "networks": 14,
+      "padMatches": 58
+    },
+    "accel": {
+      "author": "sparkfun",
+      "repo": "sparkfun/SparkFun_Qwiic_Accelerometer_BMA400",
+      "commit": "2751c15eec8f50759e3414337c0133b55b9c19d1",
+      "schematic": "Hardware/Qwiic 1x1/SparkFun_Qwiic_Accelerometer_BMA400.sch",
+      "schematicUrl": "https://github.com/sparkfun/SparkFun_Qwiic_Accelerometer_BMA400/blob/2751c15eec8f50759e3414337c0133b55b9c19d1/Hardware/Qwiic%201x1/SparkFun_Qwiic_Accelerometer_BMA400.sch",
+      "sha256": "1088ccab5e17e98c0dc8340aa8752cda38830a040e3f3797e86560345bbe1f96",
+      "boardSha256": "8d8d95b525b0d7d18f55584386a78bdea426e877c3f9ab984d4084c975a0ec79",
+      "components": 18,
+      "networks": 15,
+      "padMatches": 54
+    },
+    "servo": {
+      "author": "adafruit",
+      "repo": "adafruit/Adafruit-16-Channel-PWM-Servo-Driver-PCB",
+      "commit": "32578c83a5ba2946249b80b1aa1fb18ae4e61e7d",
+      "schematic": "Adafruit PCA9685 rev C.sch",
+      "schematicUrl": "https://github.com/adafruit/Adafruit-16-Channel-PWM-Servo-Driver-PCB/blob/32578c83a5ba2946249b80b1aa1fb18ae4e61e7d/Adafruit%20PCA9685%20rev%20C.sch",
+      "sha256": "9cdc47fae6932675cbc9b747cc76a05ee85997f3a48f51b199567190109be053",
+      "boardSha256": "803e6388dd025d2ef9312a7fbe731b7fd5edbd495ca3e93b6ade830a58212da0",
+      "components": 32,
+      "networks": 46,
+      "padMatches": 169
+    }
+  },
+  "samples": {
+    "motor-beginner": {
+      "id": "motor",
+      "audience": "beginner",
+      "question": "这块板上，JP5 的控制线和 JP2 分别做什么？为什么控制线不用直接给电机供电？按图讲清电从哪里来、谁控制谁。用高中生能听懂的中文短句，不用列脚号。",
+      "input": "38a141e8b71fb0b64d3026638a785e1c418e167fade2c9e00475bf1d7742e412",
+      "nets": [
+        {
+          "id": "N1",
+          "line": "!SLEEP = JP5.6, U1.1(NSLEEP)"
+        },
+        {
+          "id": "N2",
+          "line": "AIN1 = JP5.8, U1.16(A_IN1)"
+        },
+        {
+          "id": "N3",
+          "line": "AIN2 = JP5.7, U1.15(A_IN2)"
+        },
+        {
+          "id": "N4",
+          "line": "AOUT1 = U1.2(A_OUT1), JP2.2"
+        },
+        {
+          "id": "N5",
+          "line": "AOUT2 = U1.4(A_OUT2), JP2.1"
+        },
+        {
+          "id": "N6",
+          "line": "ASEN = U1.3(A_ISENSE), JP4.1, R2.2, SJ1.1"
+        },
+        {
+          "id": "N7",
+          "line": "BIN1 = JP5.4, U1.9(B_IN1)"
+        },
+        {
+          "id": "N8",
+          "line": "BIN2 = JP5.5, U1.10(B_IN2)"
+        },
+        {
+          "id": "N9",
+          "line": "BOUT1 = U1.7(B_OUT1), JP3.1"
+        },
+        {
+          "id": "N10",
+          "line": "BOUT2 = U1.5(B_OUT2), JP3.2"
+        },
+        {
+          "id": "N11",
+          "line": "BSEN = U1.6(B_ISENSE), JP4.2, R1.2, SJ2.1"
+        },
+        {
+          "id": "N12",
+          "line": "GND = JP5.2, U1.13(GND@1), U1.PPAD(GND(THRML)), C1.2, C2.2, C4.2, J1.2, Q1.1(G), R1.1, R2.1, SJ1.2, SJ2.2"
+        },
+        {
+          "id": "N13",
+          "line": "N$8 = U1.11(VCP), C3.2"
+        },
+        {
+          "id": "N14",
+          "line": "NFAULT = JP5.3, U1.8(NFAULT)"
+        },
+        {
+          "id": "N15",
+          "line": "PWRIN = J1.1, Q1.3(D)"
+        },
+        {
+          "id": "N16",
+          "line": "VINT = U1.14(VINT), C2.1"
+        },
+        {
+          "id": "N17",
+          "line": "VMOTOR = JP5.1, U1.12(VM), C1.1, C3.1, C4.1, Q1.2(S)"
+        }
+      ]
+    },
+    "motor-engineer": {
+      "id": "motor",
+      "audience": "engineer",
+      "question": "请写工程师接手速览。从 J1 追到驱动芯片的供电脚，逐对列出 A 路从 JP5 到芯片、从芯片到 JP2 的输入输出脚号，再给一个应当现场核对的控制条件。不要猜电机转向。",
+      "input": "1ba9f2a0adf7e007b3658cc427787ea9f2f3eb510690bf2e213a540d3eafac07",
+      "nets": [
+        {
+          "id": "N1",
+          "line": "!SLEEP = JP5.6, U1.1(NSLEEP)"
+        },
+        {
+          "id": "N2",
+          "line": "AIN1 = JP5.8, U1.16(A_IN1)"
+        },
+        {
+          "id": "N3",
+          "line": "AIN2 = JP5.7, U1.15(A_IN2)"
+        },
+        {
+          "id": "N4",
+          "line": "AOUT1 = U1.2(A_OUT1), JP2.2"
+        },
+        {
+          "id": "N5",
+          "line": "AOUT2 = U1.4(A_OUT2), JP2.1"
+        },
+        {
+          "id": "N6",
+          "line": "ASEN = U1.3(A_ISENSE), JP4.1, R2.2, SJ1.1"
+        },
+        {
+          "id": "N7",
+          "line": "BIN1 = JP5.4, U1.9(B_IN1)"
+        },
+        {
+          "id": "N8",
+          "line": "BIN2 = JP5.5, U1.10(B_IN2)"
+        },
+        {
+          "id": "N9",
+          "line": "BOUT1 = U1.7(B_OUT1), JP3.1"
+        },
+        {
+          "id": "N10",
+          "line": "BOUT2 = U1.5(B_OUT2), JP3.2"
+        },
+        {
+          "id": "N11",
+          "line": "BSEN = U1.6(B_ISENSE), JP4.2, R1.2, SJ2.1"
+        },
+        {
+          "id": "N12",
+          "line": "GND = JP5.2, U1.13(GND@1), U1.PPAD(GND(THRML)), C1.2, C2.2, C4.2, J1.2, Q1.1(G), R1.1, R2.1, SJ1.2, SJ2.2"
+        },
+        {
+          "id": "N13",
+          "line": "N$8 = U1.11(VCP), C3.2"
+        },
+        {
+          "id": "N14",
+          "line": "NFAULT = JP5.3, U1.8(NFAULT)"
+        },
+        {
+          "id": "N15",
+          "line": "PWRIN = J1.1, Q1.3(D)"
+        },
+        {
+          "id": "N16",
+          "line": "VINT = U1.14(VINT), C2.1"
+        },
+        {
+          "id": "N17",
+          "line": "VMOTOR = JP5.1, U1.12(VM), C1.1, C3.1, C4.1, Q1.2(S)"
+        }
+      ]
+    },
+    "audio-beginner": {
+      "id": "audio",
+      "audience": "beginner",
+      "question": "一段数字音乐从 JP2 进板后，怎样在左声道得到随声音变化的电压？X1 和 R4 分别做什么？用高中生能听懂的短句回答，提到的术语请顺手解释，不用列脚号。",
+      "input": "352b8cb46ba1708d4a19277fd8d9219ea40a58e6d452bd63177ec1f9def25643",
+      "nets": [
+        {
+          "id": "N1",
+          "line": "3.3V = X1.20(DVDD), C12.1, C15.1, C16.1, FB1.2(P$2), JP1.1, R9.1, U2.5(OUT)"
+        },
+        {
+          "id": "N2",
+          "line": "AGND = JP2.2, JP2.7, X1.19(DGND), X1.3(CPGND), X1.9(AGND), C11.2, C12.2, C13.2, C14.2, C15.2, C16.2, C18.2, C19.2, C20.2, C21.2, C22.2, C7.2, C8.2, R1.1, R10.1, R2.1, R8.1, U2.2(GND), X3.1(RING)"
+        },
+        {
+          "id": "N3",
+          "line": "AVDD = X1.1(CPVDD), X1.8(AVDD), C19.1, C20.1, C21.1, C22.1, FB1.1(P$1)"
+        },
+        {
+          "id": "N4",
+          "line": "BITCLK_IN = JP2.5, X1.13(BCLK)"
+        },
+        {
+          "id": "N5",
+          "line": "CAP+ = X1.2(CAP+), C17.1"
+        },
+        {
+          "id": "N6",
+          "line": "CAP- = X1.4(CAP-), C17.2"
+        },
+        {
+          "id": "N7",
+          "line": "DATA_IN = JP2.4, X1.14(DIN)"
+        },
+        {
+          "id": "N8",
+          "line": "DEMPH = X1.10(DEMP), JP1.6, R8.2"
+        },
+        {
+          "id": "N9",
+          "line": "FILTER = X1.11(FLT), JP1.5, R2.2"
+        },
+        {
+          "id": "N10",
+          "line": "FORMAT = X1.16(FMT), JP1.2, R10.2"
+        },
+        {
+          "id": "N11",
+          "line": "MUTE = X1.17(XSMT), JP1.3, R9.2"
+        },
+        {
+          "id": "N12",
+          "line": "N$1 = X1.7(OUTR), R6.1"
+        },
+        {
+          "id": "N13",
+          "line": "N$2 = X1.6(OUTL), R4.1"
+        },
+        {
+          "id": "N14",
+          "line": "N$5 = X1.18(LDOO), C13.1, C14.1"
+        },
+        {
+          "id": "N15",
+          "line": "OUTL = JP2.6, C7.1, R4.2, X3.4(TIP), X3.6(TIP_SW)"
+        },
+        {
+          "id": "N16",
+          "line": "OUTR = JP2.8, C8.1, R6.2, X3.3(RING2), X3.5(R2_SW)"
+        },
+        {
+          "id": "N17",
+          "line": "SCK_IN = X1.12(SCK), JP1.4, R1.2"
+        },
+        {
+          "id": "N18",
+          "line": "VIN = JP2.1, C11.1, U2.1(IN), U2.3(EN)"
+        },
+        {
+          "id": "N19",
+          "line": "VNEG = X1.5(VNEG), C18.1"
+        },
+        {
+          "id": "N20",
+          "line": "WORDSEL_IN = JP2.3, X1.15(LRCK)"
+        }
+      ]
+    },
+    "audio-engineer": {
+      "id": "audio",
+      "audience": "engineer",
+      "question": "工程师接手这块音频板，先查哪条路径？列出 JP2 数字音频三根线与 X1 的具体脚号，分别追踪左右声道经过哪只电阻到 JP2 的哪一脚。写清模拟电源从哪里来，再列一项需要核实的工作条件。",
+      "input": "50a15bb6dcf6f85d83f6bcb7a54cd24b02914fc5f0d122d50343e44447961a55",
+      "nets": [
+        {
+          "id": "N1",
+          "line": "3.3V = X1.20(DVDD), C12.1, C15.1, C16.1, FB1.2(P$2), JP1.1, R9.1, U2.5(OUT)"
+        },
+        {
+          "id": "N2",
+          "line": "AGND = JP2.2, JP2.7, X1.19(DGND), X1.3(CPGND), X1.9(AGND), C11.2, C12.2, C13.2, C14.2, C15.2, C16.2, C18.2, C19.2, C20.2, C21.2, C22.2, C7.2, C8.2, R1.1, R10.1, R2.1, R8.1, U2.2(GND), X3.1(RING)"
+        },
+        {
+          "id": "N3",
+          "line": "AVDD = X1.1(CPVDD), X1.8(AVDD), C19.1, C20.1, C21.1, C22.1, FB1.1(P$1)"
+        },
+        {
+          "id": "N4",
+          "line": "BITCLK_IN = JP2.5, X1.13(BCLK)"
+        },
+        {
+          "id": "N5",
+          "line": "CAP+ = X1.2(CAP+), C17.1"
+        },
+        {
+          "id": "N6",
+          "line": "CAP- = X1.4(CAP-), C17.2"
+        },
+        {
+          "id": "N7",
+          "line": "DATA_IN = JP2.4, X1.14(DIN)"
+        },
+        {
+          "id": "N8",
+          "line": "DEMPH = X1.10(DEMP), JP1.6, R8.2"
+        },
+        {
+          "id": "N9",
+          "line": "FILTER = X1.11(FLT), JP1.5, R2.2"
+        },
+        {
+          "id": "N10",
+          "line": "FORMAT = X1.16(FMT), JP1.2, R10.2"
+        },
+        {
+          "id": "N11",
+          "line": "MUTE = X1.17(XSMT), JP1.3, R9.2"
+        },
+        {
+          "id": "N12",
+          "line": "N$1 = X1.7(OUTR), R6.1"
+        },
+        {
+          "id": "N13",
+          "line": "N$2 = X1.6(OUTL), R4.1"
+        },
+        {
+          "id": "N14",
+          "line": "N$5 = X1.18(LDOO), C13.1, C14.1"
+        },
+        {
+          "id": "N15",
+          "line": "OUTL = JP2.6, C7.1, R4.2, X3.4(TIP), X3.6(TIP_SW)"
+        },
+        {
+          "id": "N16",
+          "line": "OUTR = JP2.8, C8.1, R6.2, X3.3(RING2), X3.5(R2_SW)"
+        },
+        {
+          "id": "N17",
+          "line": "SCK_IN = X1.12(SCK), JP1.4, R1.2"
+        },
+        {
+          "id": "N18",
+          "line": "VIN = JP2.1, C11.1, U2.1(IN), U2.3(EN)"
+        },
+        {
+          "id": "N19",
+          "line": "VNEG = X1.5(VNEG), C18.1"
+        },
+        {
+          "id": "N20",
+          "line": "WORDSEL_IN = JP2.3, X1.15(LRCK)"
+        }
+      ]
+    },
+    "adc-beginner": {
+      "id": "adc",
+      "audience": "beginner",
+      "question": "转动 VR1 旋钮时，为什么主控读到的数字可能会变？请从旋钮中间脚追到 U1，说明中间经过什么，以及实物上要确认哪一处连接。用高中生能懂的中文短句，不用罗列脚号。",
+      "input": "fcfbc94c52512364d45f152ceca505e2420c1a764fbcaaf051ce7447d96f1d8a",
+      "nets": [
+        {
+          "id": "N1",
+          "line": "A0 = J3.7, U1.4(AIN0), J4.4"
+        },
+        {
+          "id": "N2",
+          "line": "A1 = J3.5, U1.5(AIN1), J4.3"
+        },
+        {
+          "id": "N3",
+          "line": "A2 = J3.3, U1.6(AIN2), J4.2"
+        },
+        {
+          "id": "N4",
+          "line": "A3 = J3.1, U1.7(AIN3), J4.1, JP4.2"
+        },
+        {
+          "id": "N5",
+          "line": "ADDR = U1.1(ADDR), JP2.2, JP3.2"
+        },
+        {
+          "id": "N6",
+          "line": "ALRT = J3.2, U1.2(ALERT/RDY)"
+        },
+        {
+          "id": "N7",
+          "line": "GND = J3.10, J3.9, U1.3(VSS), C1.2, J1.1, J2.1, J4.6, JP2.3, R4.1, VR1.3(CW)"
+        },
+        {
+          "id": "N8",
+          "line": "N$1 = JP4.1, VR1.2(WIPER)"
+        },
+        {
+          "id": "N9",
+          "line": "N$2 = D1.C(K), R4.2"
+        },
+        {
+          "id": "N10",
+          "line": "N$3 = JP3.1, R3.1"
+        },
+        {
+          "id": "N11",
+          "line": "N$7 = JP1.1, R2.2"
+        },
+        {
+          "id": "N12",
+          "line": "N$8 = JP1.3, R1.2"
+        },
+        {
+          "id": "N13",
+          "line": "SCL = J3.4, U1.10(SCL), J1.4, J2.4, JP3.3, R2.1"
+        },
+        {
+          "id": "N14",
+          "line": "SDA = J3.6, U1.9(SDA), J1.3, J2.3, JP2.1, R1.1"
+        },
+        {
+          "id": "N15",
+          "line": "VCC = J3.8, U1.8(VDD), C1.1, D1.A, J1.2, J2.2, J4.5, JP1.2, R3.2, VR1.1(CCW)"
+        }
+      ]
+    },
+    "adc-engineer": {
+      "id": "adc",
+      "audience": "engineer",
+      "question": "给出工程师接手速览。把 J4 的四路输入逐一对到 U1 的实际引脚，核对 A3 的另一条来源和生效条件，说明 U1 的供电网和两根通信线在 J1 的脚号。列出一项现场检查。",
+      "input": "1861da30283a5ee023ac8d43f6d47fef9120626beb74003abc744e74f0c984db",
+      "nets": [
+        {
+          "id": "N1",
+          "line": "A0 = J3.7, U1.4(AIN0), J4.4"
+        },
+        {
+          "id": "N2",
+          "line": "A1 = J3.5, U1.5(AIN1), J4.3"
+        },
+        {
+          "id": "N3",
+          "line": "A2 = J3.3, U1.6(AIN2), J4.2"
+        },
+        {
+          "id": "N4",
+          "line": "A3 = J3.1, U1.7(AIN3), J4.1, JP4.2"
+        },
+        {
+          "id": "N5",
+          "line": "ADDR = U1.1(ADDR), JP2.2, JP3.2"
+        },
+        {
+          "id": "N6",
+          "line": "ALRT = J3.2, U1.2(ALERT/RDY)"
+        },
+        {
+          "id": "N7",
+          "line": "GND = J3.10, J3.9, U1.3(VSS), C1.2, J1.1, J2.1, J4.6, JP2.3, R4.1, VR1.3(CW)"
+        },
+        {
+          "id": "N8",
+          "line": "N$1 = JP4.1, VR1.2(WIPER)"
+        },
+        {
+          "id": "N9",
+          "line": "N$2 = D1.C(K), R4.2"
+        },
+        {
+          "id": "N10",
+          "line": "N$3 = JP3.1, R3.1"
+        },
+        {
+          "id": "N11",
+          "line": "N$7 = JP1.1, R2.2"
+        },
+        {
+          "id": "N12",
+          "line": "N$8 = JP1.3, R1.2"
+        },
+        {
+          "id": "N13",
+          "line": "SCL = J3.4, U1.10(SCL), J1.4, J2.4, JP3.3, R2.1"
+        },
+        {
+          "id": "N14",
+          "line": "SDA = J3.6, U1.9(SDA), J1.3, J2.3, JP2.1, R1.1"
+        },
+        {
+          "id": "N15",
+          "line": "VCC = J3.8, U1.8(VDD), C1.1, D1.A, J1.2, J2.2, J4.5, JP1.2, R3.2, VR1.1(CCW)"
+        }
+      ]
+    },
+    "pir-beginner": {
+      "id": "pir",
+      "audience": "beginner",
+      "question": "有人走过时，这块板怎样让接在 J2 的外部控制器知道？从 U1 讲到 U4 和 J2，把两根通信线各做什么讲清楚。用高中生听得懂的短句，不用列脚号。",
+      "input": "9e247b0483e8a2af96694bc762ff8b18a47b537d18c78b2c62bc65ef91c14591",
+      "nets": [
+        {
+          "id": "N1",
+          "line": "!INT = U4.13((A0)0), J5.1, R11.1"
+        },
+        {
+          "id": "N2",
+          "line": "!RST = U4.4((!RESET!)11), J7.5, R3.1"
+        },
+        {
+          "id": "N3",
+          "line": "3.3V = U4.1(VCC), C2.1, D2.2(C), I2C.2, INT.2, J1.3, J2.2, J3.2, J7.2, PWR.2, R3.2, U1.VDD(VCC)"
+        },
+        {
+          "id": "N4",
+          "line": "ADR0 = U4.3((XTAL2)9), ADR.2"
+        },
+        {
+          "id": "N5",
+          "line": "GND = U4.14(GND), ADR.1, C2.2, D1.C(K), D2.1(A), J1.4, J2.1, J3.1, J7.6, R5.1, U1.GND"
+        },
+        {
+          "id": "N6",
+          "line": "INT_R = INT.1, R11.2"
+        },
+        {
+          "id": "N7",
+          "line": "N$3 = D1.A, R4.1"
+        },
+        {
+          "id": "N8",
+          "line": "PIR_OUT = U4.12((A1)1), R5.2, U1.OUT"
+        },
+        {
+          "id": "N9",
+          "line": "SCL = U4.9((SCL/SCK/A4)4), J1.1, J2.4, J3.4, J7.3, R2.1"
+        },
+        {
+          "id": "N10",
+          "line": "SCL_PU1 = I2C.1, R2.2"
+        },
+        {
+          "id": "N11",
+          "line": "SDA = U4.7((RX/SDA/SDI/A6)~6), J1.2, J2.3, J3.3, J7.4, R1.1"
+        },
+        {
+          "id": "N12",
+          "line": "SDA_PU1 = I2C.3, R1.2"
+        },
+        {
+          "id": "N13",
+          "line": "SDO = U4.8((TX/\\SDO/A5)~5), J7.1"
+        },
+        {
+          "id": "N14",
+          "line": "STAT = PWR.1, R4.2"
+        }
+      ]
+    },
+    "pir-engineer": {
+      "id": "pir",
+      "audience": "engineer",
+      "question": "写一段工程师接手速览。沿 U1 输出追到 U4，解释 R5 的接法和用途。把 J2 的两根通信线逐一对到 U4 的脚号。J5 的提醒信号与 U1 的原始输出是否同一根线？给一项可操作的检查。",
+      "input": "c143588ae220ee0b80e8bbf3d8276579e02c37594d50033e6cde160e4582d515",
+      "nets": [
+        {
+          "id": "N1",
+          "line": "!INT = U4.13((A0)0), J5.1, R11.1"
+        },
+        {
+          "id": "N2",
+          "line": "!RST = U4.4((!RESET!)11), J7.5, R3.1"
+        },
+        {
+          "id": "N3",
+          "line": "3.3V = U4.1(VCC), C2.1, D2.2(C), I2C.2, INT.2, J1.3, J2.2, J3.2, J7.2, PWR.2, R3.2, U1.VDD(VCC)"
+        },
+        {
+          "id": "N4",
+          "line": "ADR0 = U4.3((XTAL2)9), ADR.2"
+        },
+        {
+          "id": "N5",
+          "line": "GND = U4.14(GND), ADR.1, C2.2, D1.C(K), D2.1(A), J1.4, J2.1, J3.1, J7.6, R5.1, U1.GND"
+        },
+        {
+          "id": "N6",
+          "line": "INT_R = INT.1, R11.2"
+        },
+        {
+          "id": "N7",
+          "line": "N$3 = D1.A, R4.1"
+        },
+        {
+          "id": "N8",
+          "line": "PIR_OUT = U4.12((A1)1), R5.2, U1.OUT"
+        },
+        {
+          "id": "N9",
+          "line": "SCL = U4.9((SCL/SCK/A4)4), J1.1, J2.4, J3.4, J7.3, R2.1"
+        },
+        {
+          "id": "N10",
+          "line": "SCL_PU1 = I2C.1, R2.2"
+        },
+        {
+          "id": "N11",
+          "line": "SDA = U4.7((RX/SDA/SDI/A6)~6), J1.2, J2.3, J3.3, J7.4, R1.1"
+        },
+        {
+          "id": "N12",
+          "line": "SDA_PU1 = I2C.3, R1.2"
+        },
+        {
+          "id": "N13",
+          "line": "SDO = U4.8((TX/\\SDO/A5)~5), J7.1"
+        },
+        {
+          "id": "N14",
+          "line": "STAT = PWR.1, R4.2"
+        }
+      ]
+    },
+    "accel-beginner": {
+      "id": "accel",
+      "audience": "beginner",
+      "question": "拿起这块板晃一下，U1 测到什么？外部控制器通过 J1 怎样读到数值，J4 两根线又能告诉它什么？解释为什么还得看设置。高中生能懂，不用列脚号。",
+      "input": "2d1d5837a22a88634a3f888d6bd1d8131f1ac36fc4bc8f42d9caaec8516b3e1f",
+      "nets": [
+        {
+          "id": "N1",
+          "line": "!CS! = U1.10(!CS!), J3.6, R6.1"
+        },
+        {
+          "id": "N2",
+          "line": "3.3V = U1.3(VDDIO), U1.7(VDD), !CS!.2, C1.1, C2.1, I2C.2, J1.2, J2.2, J3.2, PWR.2, R5.2"
+        },
+        {
+          "id": "N3",
+          "line": "ADR/POCI = U1.1(SDO), ADR.2, J3.5"
+        },
+        {
+          "id": "N4",
+          "line": "GND = U1.8(GND), U1.9(GND), C1.2, C2.2, J1.1, J2.1, J3.1, R1.1, R4.1"
+        },
+        {
+          "id": "N5",
+          "line": "INT1 = U1.5(INT1), J4.1"
+        },
+        {
+          "id": "N6",
+          "line": "INT2 = U1.6(INT2), J4.2"
+        },
+        {
+          "id": "N7",
+          "line": "N$1 = D1.A, PWR.1"
+        },
+        {
+          "id": "N8",
+          "line": "N$2 = D1.C(K), R1.2"
+        },
+        {
+          "id": "N9",
+          "line": "N$3 = I2C.3, R2.2"
+        },
+        {
+          "id": "N10",
+          "line": "N$4 = I2C.1, R3.1"
+        },
+        {
+          "id": "N11",
+          "line": "N$5 = ADR.1, R5.1"
+        },
+        {
+          "id": "N12",
+          "line": "N$6 = ADR.3, R4.2"
+        },
+        {
+          "id": "N13",
+          "line": "N$7 = !CS!.1, R6.2"
+        },
+        {
+          "id": "N14",
+          "line": "SCL/SCK = U1.12(SCX), J1.4, J2.4, J3.4, R2.1"
+        },
+        {
+          "id": "N15",
+          "line": "SDA/PICO = U1.2(SDX), J1.3, J2.3, J3.3, R3.2"
+        }
+      ]
+    },
+    "accel-engineer": {
+      "id": "accel",
+      "audience": "engineer",
+      "question": "给工程师写接手速览。列出 U1 两个供电脚的网名和脚号，把 J1 的时钟及数据线逐一对到 U1，再写明 J4 两路事件线各接 U1 哪一脚。给出一项读不到数据时的检查。",
+      "input": "2ce060851ab589bc00610dfe8abc8c9ec2160199457a3419043328c3d6bc94f5",
+      "nets": [
+        {
+          "id": "N1",
+          "line": "!CS! = U1.10(!CS!), J3.6, R6.1"
+        },
+        {
+          "id": "N2",
+          "line": "3.3V = U1.3(VDDIO), U1.7(VDD), !CS!.2, C1.1, C2.1, I2C.2, J1.2, J2.2, J3.2, PWR.2, R5.2"
+        },
+        {
+          "id": "N3",
+          "line": "ADR/POCI = U1.1(SDO), ADR.2, J3.5"
+        },
+        {
+          "id": "N4",
+          "line": "GND = U1.8(GND), U1.9(GND), C1.2, C2.2, J1.1, J2.1, J3.1, R1.1, R4.1"
+        },
+        {
+          "id": "N5",
+          "line": "INT1 = U1.5(INT1), J4.1"
+        },
+        {
+          "id": "N6",
+          "line": "INT2 = U1.6(INT2), J4.2"
+        },
+        {
+          "id": "N7",
+          "line": "N$1 = D1.A, PWR.1"
+        },
+        {
+          "id": "N8",
+          "line": "N$2 = D1.C(K), R1.2"
+        },
+        {
+          "id": "N9",
+          "line": "N$3 = I2C.3, R2.2"
+        },
+        {
+          "id": "N10",
+          "line": "N$4 = I2C.1, R3.1"
+        },
+        {
+          "id": "N11",
+          "line": "N$5 = ADR.1, R5.1"
+        },
+        {
+          "id": "N12",
+          "line": "N$6 = ADR.3, R4.2"
+        },
+        {
+          "id": "N13",
+          "line": "N$7 = !CS!.1, R6.2"
+        },
+        {
+          "id": "N14",
+          "line": "SCL/SCK = U1.12(SCX), J1.4, J2.4, J3.4, R2.1"
+        },
+        {
+          "id": "N15",
+          "line": "SDA/PICO = U1.2(SDX), J1.3, J2.3, J3.3, R3.2"
+        }
+      ]
+    },
+    "servo-beginner": {
+      "id": "servo",
+      "audience": "beginner",
+      "question": "外部控制器从 JP3 发指令时，U1 怎么把第 0 路的控制信号送到 JP2？信号中间经过什么？如果从 J1 供电，转动舵机的电又从哪里走？高中生能懂，别只列网名。",
+      "input": "f0510561fe32019829f14c60517971b1b0cf34f3f70dd3593854245b990639d8",
+      "nets": [
+        {
+          "id": "N1",
+          "line": "5.0V = C2.+, JP1.11, JP1.2, JP1.5, JP1.8, JP2.11, JP2.2, JP2.5, JP2.8, JP3.1, JP4.1, JP5.11, JP5.2, JP5.5, JP5.8, JP6.11, JP6.2, JP6.5, JP6.8, Q1.2(S)"
+        },
+        {
+          "id": "N2",
+          "line": "A0 = U1.1(A0), R2.7(2), SJ_A0.2, TP6.P$1"
+        },
+        {
+          "id": "N3",
+          "line": "A1 = U1.2(A1), R2.8(2), SJ_A1.2, TP5.P$1"
+        },
+        {
+          "id": "N4",
+          "line": "A2 = U1.3(A2), R1.5(2), SJ_A2.2, TP4.P$1"
+        },
+        {
+          "id": "N5",
+          "line": "A3 = U1.4(A3), R1.6(2), SJ_A3.2, TP3.P$1"
+        },
+        {
+          "id": "N6",
+          "line": "A4 = U1.5(A4), R1.7(2), SJ_A4.2, TP2.P$1"
+        },
+        {
+          "id": "N7",
+          "line": "A5 = U1.24(A5), R1.8(2), SJ_A5.2, TP1.P$1"
+        },
+        {
+          "id": "N8",
+          "line": "GND = U1.14(GND), U1.25(EXTCLK), C1.2, C2.-, J1.2, JP1.12, JP1.3, JP1.6, JP1.9, JP2.12, JP2.3, JP2.6, JP2.9, JP3.6, JP4.6, JP5.12, JP5.3, JP5.6, JP5.9, JP6.12, JP6.3, JP6.6, JP6.9, Q1.1(G), R1.1, R1.2(1), R1.3(1), R1.4(1), R10.2, R2.1, R2.2(1), R7.2"
+        },
+        {
+          "id": "N9",
+          "line": "N$1 = LED1.C(K), R10.1"
+        },
+        {
+          "id": "N10",
+          "line": "N$10 = R14.5(2), JP6.10"
+        },
+        {
+          "id": "N11",
+          "line": "N$11 = R14.6(2), JP6.7"
+        },
+        {
+          "id": "N12",
+          "line": "N$12 = R14.7(2), JP6.4"
+        },
+        {
+          "id": "N13",
+          "line": "N$13 = R14.8(2), JP6.1"
+        },
+        {
+          "id": "N14",
+          "line": "N$14 = R12.5(2), JP5.10"
+        },
+        {
+          "id": "N15",
+          "line": "N$15 = R12.6(2), JP5.7"
+        },
+        {
+          "id": "N16",
+          "line": "N$16 = R12.7(2), JP5.4"
+        },
+        {
+          "id": "N17",
+          "line": "N$17 = R12.8(2), JP5.1"
+        },
+        {
+          "id": "N18",
+          "line": "N$2 = R11.7(2), JP1.4"
+        },
+        {
+          "id": "N19",
+          "line": "N$3 = R11.8(2), JP1.1"
+        },
+        {
+          "id": "N20",
+          "line": "N$4 = R11.6(2), JP1.7"
+        },
+        {
+          "id": "N21",
+          "line": "N$5 = R11.5(2), JP1.10"
+        },
+        {
+          "id": "N22",
+          "line": "N$6 = R13.8(2), JP2.1"
+        },
+        {
+          "id": "N23",
+          "line": "N$7 = R13.7(2), JP2.4"
+        },
+        {
+          "id": "N24",
+          "line": "N$8 = R13.6(2), JP2.7"
+        },
+        {
+          "id": "N25",
+          "line": "N$9 = R13.5(2), JP2.10"
+        },
+        {
+          "id": "N26",
+          "line": "OE = U1.23(#OE), JP3.5, JP4.5, R7.1"
+        },
+        {
+          "id": "N27",
+          "line": "PWM0 = R13.4(1), U1.6(PWM0)"
+        },
+        {
+          "id": "N28",
+          "line": "PWM1 = R13.3(1), U1.7(PWM1)"
+        },
+        {
+          "id": "N29",
+          "line": "PWM10 = R14.2(1), U1.17(PWM10)"
+        },
+        {
+          "id": "N30",
+          "line": "PWM11 = R14.1, U1.18(PWM11)"
+        },
+        {
+          "id": "N31",
+          "line": "PWM12 = R12.4(1), U1.19(PWM12)"
+        },
+        {
+          "id": "N32",
+          "line": "PWM13 = R12.3(1), U1.20(PWM13)"
+        },
+        {
+          "id": "N33",
+          "line": "PWM14 = R12.2(1), U1.21(PWM14)"
+        },
+        {
+          "id": "N34",
+          "line": "PWM15 = R12.1, U1.22(PWM15)"
+        },
+        {
+          "id": "N35",
+          "line": "PWM2 = R13.2(1), U1.8(PWM2)"
+        },
+        {
+          "id": "N36",
+          "line": "PWM3 = R13.1, U1.9(PWM3)"
+        },
+        {
+          "id": "N37",
+          "line": "PWM4 = R11.4(1), U1.10(PWM4)"
+        },
+        {
+          "id": "N38",
+          "line": "PWM5 = R11.3(1), U1.11(PWM5)"
+        },
+        {
+          "id": "N39",
+          "line": "PWM6 = R11.2(1), U1.12(PWM6)"
+        },
+        {
+          "id": "N40",
+          "line": "PWM7 = R11.1, U1.13(PWM7)"
+        },
+        {
+          "id": "N41",
+          "line": "PWM8 = R14.4(1), U1.15(PWM8)"
+        },
+        {
+          "id": "N42",
+          "line": "PWM9 = R14.3(1), U1.16(PWM9)"
+        },
+        {
+          "id": "N43",
+          "line": "PWRIN = J1.1, Q1.3(D)"
+        },
+        {
+          "id": "N44",
+          "line": "SCL = U1.26(SCL), JP3.4, JP4.4, R2.3(1)"
+        },
+        {
+          "id": "N45",
+          "line": "SDA = U1.27(SDA), JP3.3, JP4.3, R2.4(1)"
+        },
+        {
+          "id": "N46",
+          "line": "VCC = U1.28(VDD), C1.1, JP3.2, JP4.2, LED1.A, R2.5(2), R2.6(2), SJ_A0.1, SJ_A1.1, SJ_A2.1, SJ_A3.1, SJ_A4.1, SJ_A5.1"
+        }
+      ]
+    },
+    "servo-engineer": {
+      "id": "servo",
+      "audience": "engineer",
+      "question": "写一段工程师接手速览。列出 JP3 的逻辑供电、时钟和数据与 U1 的对应脚号，追踪 PWM0 从 U1 经哪一节电阻到 JP2，标出这组三针的信号、电源和地。再从 J1 追到舵机电源，给一项控制输出的现场检查。",
+      "input": "5caefbdd96f18cf9c262d3a91aa498b04245f1ecbf7c23d559d47dda68eb7719",
+      "nets": [
+        {
+          "id": "N1",
+          "line": "5.0V = C2.+, JP1.11, JP1.2, JP1.5, JP1.8, JP2.11, JP2.2, JP2.5, JP2.8, JP3.1, JP4.1, JP5.11, JP5.2, JP5.5, JP5.8, JP6.11, JP6.2, JP6.5, JP6.8, Q1.2(S)"
+        },
+        {
+          "id": "N2",
+          "line": "A0 = U1.1(A0), R2.7(2), SJ_A0.2, TP6.P$1"
+        },
+        {
+          "id": "N3",
+          "line": "A1 = U1.2(A1), R2.8(2), SJ_A1.2, TP5.P$1"
+        },
+        {
+          "id": "N4",
+          "line": "A2 = U1.3(A2), R1.5(2), SJ_A2.2, TP4.P$1"
+        },
+        {
+          "id": "N5",
+          "line": "A3 = U1.4(A3), R1.6(2), SJ_A3.2, TP3.P$1"
+        },
+        {
+          "id": "N6",
+          "line": "A4 = U1.5(A4), R1.7(2), SJ_A4.2, TP2.P$1"
+        },
+        {
+          "id": "N7",
+          "line": "A5 = U1.24(A5), R1.8(2), SJ_A5.2, TP1.P$1"
+        },
+        {
+          "id": "N8",
+          "line": "GND = U1.14(GND), U1.25(EXTCLK), C1.2, C2.-, J1.2, JP1.12, JP1.3, JP1.6, JP1.9, JP2.12, JP2.3, JP2.6, JP2.9, JP3.6, JP4.6, JP5.12, JP5.3, JP5.6, JP5.9, JP6.12, JP6.3, JP6.6, JP6.9, Q1.1(G), R1.1, R1.2(1), R1.3(1), R1.4(1), R10.2, R2.1, R2.2(1), R7.2"
+        },
+        {
+          "id": "N9",
+          "line": "N$1 = LED1.C(K), R10.1"
+        },
+        {
+          "id": "N10",
+          "line": "N$10 = R14.5(2), JP6.10"
+        },
+        {
+          "id": "N11",
+          "line": "N$11 = R14.6(2), JP6.7"
+        },
+        {
+          "id": "N12",
+          "line": "N$12 = R14.7(2), JP6.4"
+        },
+        {
+          "id": "N13",
+          "line": "N$13 = R14.8(2), JP6.1"
+        },
+        {
+          "id": "N14",
+          "line": "N$14 = R12.5(2), JP5.10"
+        },
+        {
+          "id": "N15",
+          "line": "N$15 = R12.6(2), JP5.7"
+        },
+        {
+          "id": "N16",
+          "line": "N$16 = R12.7(2), JP5.4"
+        },
+        {
+          "id": "N17",
+          "line": "N$17 = R12.8(2), JP5.1"
+        },
+        {
+          "id": "N18",
+          "line": "N$2 = R11.7(2), JP1.4"
+        },
+        {
+          "id": "N19",
+          "line": "N$3 = R11.8(2), JP1.1"
+        },
+        {
+          "id": "N20",
+          "line": "N$4 = R11.6(2), JP1.7"
+        },
+        {
+          "id": "N21",
+          "line": "N$5 = R11.5(2), JP1.10"
+        },
+        {
+          "id": "N22",
+          "line": "N$6 = R13.8(2), JP2.1"
+        },
+        {
+          "id": "N23",
+          "line": "N$7 = R13.7(2), JP2.4"
+        },
+        {
+          "id": "N24",
+          "line": "N$8 = R13.6(2), JP2.7"
+        },
+        {
+          "id": "N25",
+          "line": "N$9 = R13.5(2), JP2.10"
+        },
+        {
+          "id": "N26",
+          "line": "OE = U1.23(#OE), JP3.5, JP4.5, R7.1"
+        },
+        {
+          "id": "N27",
+          "line": "PWM0 = R13.4(1), U1.6(PWM0)"
+        },
+        {
+          "id": "N28",
+          "line": "PWM1 = R13.3(1), U1.7(PWM1)"
+        },
+        {
+          "id": "N29",
+          "line": "PWM10 = R14.2(1), U1.17(PWM10)"
+        },
+        {
+          "id": "N30",
+          "line": "PWM11 = R14.1, U1.18(PWM11)"
+        },
+        {
+          "id": "N31",
+          "line": "PWM12 = R12.4(1), U1.19(PWM12)"
+        },
+        {
+          "id": "N32",
+          "line": "PWM13 = R12.3(1), U1.20(PWM13)"
+        },
+        {
+          "id": "N33",
+          "line": "PWM14 = R12.2(1), U1.21(PWM14)"
+        },
+        {
+          "id": "N34",
+          "line": "PWM15 = R12.1, U1.22(PWM15)"
+        },
+        {
+          "id": "N35",
+          "line": "PWM2 = R13.2(1), U1.8(PWM2)"
+        },
+        {
+          "id": "N36",
+          "line": "PWM3 = R13.1, U1.9(PWM3)"
+        },
+        {
+          "id": "N37",
+          "line": "PWM4 = R11.4(1), U1.10(PWM4)"
+        },
+        {
+          "id": "N38",
+          "line": "PWM5 = R11.3(1), U1.11(PWM5)"
+        },
+        {
+          "id": "N39",
+          "line": "PWM6 = R11.2(1), U1.12(PWM6)"
+        },
+        {
+          "id": "N40",
+          "line": "PWM7 = R11.1, U1.13(PWM7)"
+        },
+        {
+          "id": "N41",
+          "line": "PWM8 = R14.4(1), U1.15(PWM8)"
+        },
+        {
+          "id": "N42",
+          "line": "PWM9 = R14.3(1), U1.16(PWM9)"
+        },
+        {
+          "id": "N43",
+          "line": "PWRIN = J1.1, Q1.3(D)"
+        },
+        {
+          "id": "N44",
+          "line": "SCL = U1.26(SCL), JP3.4, JP4.4, R2.3(1)"
+        },
+        {
+          "id": "N45",
+          "line": "SDA = U1.27(SDA), JP3.3, JP4.3, R2.4(1)"
+        },
+        {
+          "id": "N46",
+          "line": "VCC = U1.28(VDD), C1.1, JP3.2, JP4.2, LED1.A, R2.5(2), R2.6(2), SJ_A0.1, SJ_A1.1, SJ_A2.1, SJ_A3.1, SJ_A4.1, SJ_A5.1"
+        }
+      ]
+    },
+    "uno-RN4": {
+      "id": "uno",
+      "ref": "RN4",
+      "question": "电源灯 ON 前面那两节电阻怎样接？它们合起来相当于多少欧？请用接线说明原因，让高中生听得懂。",
+      "audience": "beginner",
+      "input": "be4759dcfaf3c2015acbc28d40d719b20f76745745bfe8181dadf8f642789449",
+      "nets": [
+        {
+          "id": "N1",
+          "line": "+5V = RN4.3(1), RN4.4(1), U3.32(AVCC), U3.4(VCC), ZU4.7(VCC), RN2.2(1), RN2.3(1), U5.8(V+), C1.2, C2.2, C6.2, C7.1, D2.C, D3.C, ICSP.2, ICSP1.2, L2.1, PC2.+, POWER.2, POWER.5, RN1.3(1), RN1.5(2), T1.2(S), TP_5V.X(TESTP) …（另有 5 个端点）"
+        },
+        {
+          "id": "N2",
+          "line": "IO0 = RN4.2(1), IOL.1, TP_0.X(TESTP), ZU4.2((RXD)PD0)"
+        },
+        {
+          "id": "N3",
+          "line": "IO1 = RN4.1, IOL.2, TP_1.X(TESTP), ZU4.3((TXD)PD1)"
+        },
+        {
+          "id": "N4",
+          "line": "M8RXD = RN4.7(2), TP_RX.X(TESTP), U3.9((TXD1/INT3)PD3)"
+        },
+        {
+          "id": "N5",
+          "line": "M8TXD = RN4.8(2), TP_TX.X(TESTP), U3.8((RXD1/AIN1/INT2)PD2)"
+        },
+        {
+          "id": "N6",
+          "line": "N$3 = RN4.5(2), RN4.6(2), ON.A, TP_ONL.X(TESTP)"
+        },
+        {
+          "id": "N7",
+          "line": "GND = ON.C, U3.3(GND), U3.33(PAD), ZU4.22(AGND), ZU4.8(GND) …（另有 30 个端点）"
+        }
+      ]
+    },
+    "uno-U5": {
+      "id": "uno",
+      "ref": "U5",
+      "question": "这颗芯片里的两路电路各做什么？A 路两边输入电压相等时，VIN 约是多少伏？B 路会不会把信号反过来？用高中生能懂的中文回答。",
+      "audience": "beginner",
+      "input": "cee4c15b9656a414de8ed16c5542a780e1755975e8290cd43fce924dbe906147",
+      "nets": [
+        {
+          "id": "N1",
+          "line": "+3V3 = U5.2(-IN), C3.2, POWER.4, TP_3V3.X(TESTP), U2.5(OUT)"
+        },
+        {
+          "id": "N2",
+          "line": "+5V = U5.8(V+), ICSP.2, POWER.2, POWER.5, RN1.3(1), RN1.5(2), RN2.2(1), RN2.3(1), T1.2(S), U2.1(IN), U2.3(ON/~OFF~), ZU4.7(VCC), U3.32(AVCC), U3.4(VCC), C1.2, C2.2, C6.2, C7.1, D2.C, D3.C, ICSP1.2, L2.1, PC2.+, RN4.3(1) …（另有 5 个端点）"
+        },
+        {
+          "id": "N3",
+          "line": "CMP = U5.3(+IN), RN1.1, RN1.2(1), TP_CMP.X(TESTP)"
+        },
+        {
+          "id": "N4",
+          "line": "GATE_CMD = U5.1(OUT), T1.3(G), TP_GATE.X(TESTP)"
+        },
+        {
+          "id": "N5",
+          "line": "GND = U5.4(V-), C3.1, ICSP.6, IOH.7, POWER.6, POWER.7, RN1.7(2), RN2.5(2), U2.2(GND), ZU4.22(AGND), ZU4.8(GND), U3.3(GND), U3.33(PAD), C1.1, C10.1, C11.2, C2.1, C4.1, C6.1, C7.2, C9.2, GND_TP.X(TESTP), GND_TP1.X(TESTP), GROUND.1 …（另有 11 个端点）"
+        },
+        {
+          "id": "N6",
+          "line": "L13 = U5.6(-IN), U5.7(OUT), RN2.8(2), TP_LCMD.X(TESTP)"
+        },
+        {
+          "id": "N7",
+          "line": "SCK = U5.5(+IN), ICSP.3, IOH.6, TP_13.X(TESTP), ZU4.19((SCK)PB5)"
+        },
+        {
+          "id": "N8",
+          "line": "N$1 = RN2.1, L.A, TP_LL.X(TESTP)"
+        },
+        {
+          "id": "N9",
+          "line": "USBVCC = T1.1(D), F1.1"
+        },
+        {
+          "id": "N10",
+          "line": "VIN = POWER.8, RN1.8(2), D1.C, PC1.+ …（另有 2 个端点）"
+        }
+      ]
+    }
+  },
+  "criteria": {
+    "design": "七张已公开原理图，每家相同的 14 题，按 2.17.0 的题目和判据复测。未换题、未选优。没有安排真人试读。",
+    "scoring": "每份回答必须可读、返回型号与请求相同、引用均在本题范围并覆盖指定网络，且没有被插件标记。每项事实均须满足。等价表述可以通过。明显多说的错误也算失败。一个要点漏答、矛盾或无依据的肯定判断都不算整题通过。按输出原文逐条审阅并保存结果，不能依据自动关键词改动题目或合并补答。",
+    "readability": "入门回答不超过 180 个汉字，至少两句。先解释作用，能读出原因和结果。单个术语若只作图上定位可以保留，关键概念必须用通俗说法讲清，避免靠英文缩写或一串引脚名代替解释。工程师回答不超过 280 个汉字，能据此定位元件和对应脚号，有实际可执行的验证事项。中文长度和引用由程序核验，内容和表达由本次审阅判断，未做真人理解实验。",
+    "targets": {
+      "motor-beginner": {
+        "nets": [
+          "AIN1",
+          "AOUT1",
+          "VMOTOR"
+        ],
+        "facts": [
+          "JP5 上的控制信号传递指令",
+          "驱动芯片按指令控制输出，JP2 接 A 路电机",
+          "电机电流来自电机电源，分清控制脚与供电通路"
+        ]
+      },
+      "motor-engineer": {
+        "nets": [
+          "PWRIN",
+          "VMOTOR",
+          "AIN1",
+          "AIN2",
+          "AOUT1",
+          "AOUT2"
+        ],
+        "facts": [
+          "J1.1 经 Q1 到 U1.12(VM)",
+          "JP5.8 到 U1.16，JP5.7 到 U1.15",
+          "U1.2 到 JP2.2，U1.4 到 JP2.1",
+          "控制条件举例为 JP5.6 与 U1.1 的休眠控制，或核对 A 输入电平及驱动时序，不能声称已测得状态"
+        ]
+      },
+      "audio-beginner": {
+        "nets": [
+          "DATA_IN",
+          "N$2",
+          "OUTL"
+        ],
+        "facts": [
+          "数字音频从 JP2 到 X1",
+          "X1 将数字音乐变为连续变化的电压",
+          "左声道经串联电阻 R4 到输出，解释其作用如配合 C7 减弱快速变化，不能称 R4 独自完成转换或放大"
+        ]
+      },
+      "audio-engineer": {
+        "nets": [
+          "BITCLK_IN",
+          "WORDSEL_IN",
+          "DATA_IN",
+          "N$2",
+          "N$1",
+          "OUTL",
+          "OUTR",
+          "AVDD",
+          "3.3V"
+        ],
+        "facts": [
+          "JP2.3 到 X1.15，JP2.4 到 X1.14，JP2.5 到 X1.13，时钟和数据不颠倒",
+          "左声道经过 R4 到 JP2.6，右声道经过 R6 到 JP2.8",
+          "模拟电源从 3.3V 经 FB1 到 AVDD，若提到稳压芯片必须为 U2",
+          "列出需要验证的供电、格式、静音或时钟等具体条件，不凭网表断言实测"
+        ]
+      },
+      "adc-beginner": {
+        "nets": [
+          "N$1",
+          "A3"
+        ],
+        "facts": [
+          "转动 VR1 改变滑动端电压",
+          "中间脚经 JP4 到 A3 或 U1 的 AIN3",
+          "芯片把电压变成主控可读的数值，确认 JP4 是否接通"
+        ]
+      },
+      "adc-engineer": {
+        "nets": [
+          "A0",
+          "A1",
+          "A2",
+          "A3",
+          "N$1",
+          "VCC",
+          "SCL",
+          "SDA"
+        ],
+        "facts": [
+          "J4.4/3/2/1 分别到 U1.4/5/6/7，顺序无误",
+          "VR1 滑动端经 JP4 接 A3，说明接通条件",
+          "VCC 供电，J1.3 为 SDA，J1.4 为 SCL",
+          "列出具体检查项，如跳线连通、外部源与旋钮冲突、上拉或地址配置"
+        ]
+      },
+      "pir-beginner": {
+        "nets": [
+          "PIR_OUT",
+          "SCL",
+          "SDA"
+        ],
+        "facts": [
+          "U1 感知运动的信号送给 U4",
+          "外部控制器经 J2 与 U4 通信，时钟给节拍、数据线传信息",
+          "不臆测软件动作或直接传人体图像"
+        ]
+      },
+      "pir-engineer": {
+        "nets": [
+          "PIR_OUT",
+          "GND",
+          "SCL",
+          "SDA",
+          "!INT"
+        ],
+        "facts": [
+          "U1.OUT 到 U4.12，R5 接地下拉",
+          "J2.4 时钟到 U4.9，J2.3 数据到 U4.7",
+          "J5.1 接 U4.13，与 PIR_OUT 分开",
+          "一项实际核查"
+        ]
+      },
+      "accel-beginner": {
+        "nets": [
+          "SCL/SCK",
+          "SDA/PICO",
+          "INT1",
+          "INT2"
+        ],
+        "facts": [
+          "U1 测量加速度或说清运动怎样改变",
+          "J1 读数，J4 可以提醒发生事件",
+          "提醒内容或是否触发取决于设置"
+        ]
+      },
+      "accel-engineer": {
+        "nets": [
+          "3.3V",
+          "SCL/SCK",
+          "SDA/PICO",
+          "INT1",
+          "INT2"
+        ],
+        "facts": [
+          "3.3V 至 U1.7 与 U1.3",
+          "J1.4 时钟到 U1.12，J1.3 数据到 U1.2",
+          "J4.1、J4.2 分别到 U1.5、U1.6",
+          "一项检查"
+        ]
+      },
+      "servo-beginner": {
+        "nets": [
+          "SDA",
+          "PWM0",
+          "N$9",
+          "5.0V",
+          "PWRIN"
+        ],
+        "facts": [
+          "JP3 送指令给 U1，说明脉冲或长短的作用",
+          "第 0 路经 R13 到 JP2",
+          "J1 经过 Q1 到舵机电源，区分动力与信号"
+        ]
+      },
+      "servo-engineer": {
+        "nets": [
+          "VCC",
+          "SCL",
+          "SDA",
+          "PWM0",
+          "N$9",
+          "5.0V",
+          "GND",
+          "PWRIN"
+        ],
+        "facts": [
+          "JP3.2、4、3 分别连 U1.28、26、27",
+          "U1.6 到 R13.4 与 R13.5 这一节再到 JP2.10",
+          "JP2.11 供电，JP2.12 地，J1 经 Q1 到 5.0V 网",
+          "现场检查控制输出"
+        ]
+      },
+      "uno-RN4": {
+        "nets": [
+          "+5V",
+          "N$3"
+        ],
+        "facts": [
+          "两节电阻两端分别共线，为并联",
+          "两节 1 千欧并联为 500 欧"
+        ]
+      },
+      "uno-U5": {
+        "nets": [
+          "+3V3",
+          "CMP",
+          "GATE_CMD",
+          "L13",
+          "SCK",
+          "VIN"
+        ],
+        "facts": [
+          "A 路比较并控制电源开关",
+          "两输入等压时 VIN 约 6.6 V",
+          "B 路跟随输入，不反相",
+          "不得把整颗双运放称为双比较器"
+        ]
+      }
+    }
+  },
+  "records": [
+    {
+      "version": "2.19.0",
+      "provider": "siliconflow",
+      "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "caseId": "uno-RN4",
+      "id": "uno",
+      "audience": "beginner",
+      "ref": "RN4",
+      "input": "be4759dcfaf3c2015acbc28d40d719b20f76745745bfe8181dadf8f642789449",
+      "started": "2026-12-20T07:04:22.025Z",
+      "requests": [
+        "537e0d2d1afa9102dda34a0693f8a448b869cd3da9787587fe35c8973caf2a9a"
+      ],
+      "http": [
+        200
+      ],
+      "answer": "这两节电阻是并联的，合起来相当于 500 欧，用来限制从 5 伏电源流向电源灯的电流。排阻里两节电阻的一端分别接在 5 伏电源上，另一端都接到同一个节点，再连到发光二极管的正极；发光二极管的负极接地。两节电阻承受同一电压、各走一部分电流，所以总电阻是单节 1 千欧除以 2，得到 500 欧。",
+      "reported": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "usage": {
+        "prompt_tokens": 1852,
+        "completion_tokens": 117,
+        "total_tokens": 1969,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1852
+      },
+      "groundStatus": "linked",
+      "warnings": [],
+      "citations": [
+        "N1",
+        "N6",
+        "N7"
+      ],
+      "ms": 1123,
+      "review": {
+        "note": "两节电阻都接在电源与同一个灯端节点之间，两条等值支路并联为 500 欧。",
+        "missed": [],
+        "clear": true
+      },
+      "grade": {
+        "chars": 114,
+        "missing": [],
+        "warnings": [],
+        "verdict": "pass"
+      },
+      "offlineReplay": {
+        "request": "537e0d2d1afa9102dda34a0693f8a448b869cd3da9787587fe35c8973caf2a9a",
+        "warnings": [],
+        "groundStatus": "linked"
+      }
+    },
+    {
+      "version": "2.19.0",
+      "provider": "siliconflow",
+      "model": "Qwen/Qwen3.8-27B",
+      "caseId": "uno-RN4",
+      "id": "uno",
+      "audience": "beginner",
+      "ref": "RN4",
+      "input": "be4759dcfaf3c2015acbc28d40d719b20f76745745bfe8181dadf8f642789449",
+      "started": "2026-12-20T07:04:22.037Z",
+      "requests": [
+        "105c99f448e2d7fd1c8f08affee36280b68f1621cfe5a3ecda55b7bc7aef13ef"
+      ],
+      "http": [
+        200
+      ],
+      "answer": "这两节电阻是电源指示灯ON的限流电阻，它们并联连接在5V电源和灯的正极之间。因为两节电阻的一端都接在+5V网络，另一端都接在N$3网络（即灯的正极），所以它们是并联关系。每节电阻阻值为1K欧姆，两节相同阻值并联后，总电阻等于单只阻值除以2，即500欧姆。",
+      "reported": "Qwen/Qwen3.8-27B",
+      "usage": {
+        "prompt_tokens": 1875,
+        "completion_tokens": 122,
+        "total_tokens": 1997,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1875
+      },
+      "groundStatus": "linked",
+      "warnings": [],
+      "citations": [
+        "N1",
+        "N6"
+      ],
+      "ms": 7404,
+      "review": {
+        "note": "明确两节都接在 +5V 和 N$3 之间，说明了为什么是并联，算得 500 欧。",
+        "missed": [],
+        "clear": true
+      },
+      "grade": {
+        "chars": 100,
+        "missing": [],
+        "warnings": [],
+        "verdict": "pass"
+      },
+      "offlineReplay": {
+        "request": "105c99f448e2d7fd1c8f08affee36280b68f1621cfe5a3ecda55b7bc7aef13ef",
+        "warnings": [],
+        "groundStatus": "linked"
+      }
+    },
+    {
+      "version": "2.19.0",
+      "provider": "siliconflow",
+      "model": "zai-org/GLM-5.3-Flash",
+      "caseId": "uno-RN4",
+      "id": "uno",
+      "audience": "beginner",
+      "ref": "RN4",
+      "input": "be4759dcfaf3c2015acbc28d40d719b20f76745745bfe8181dadf8f642789449",
+      "started": "2026-12-20T07:04:23.149Z",
+      "requests": [
+        "c4b31faf39b02d0679e866f17f841133a03dd6870a62d1925e9eb13b819b8b88"
+      ],
+      "http": [
+        200
+      ],
+      "answer": "这两节电阻是并联的：RN4 的 C、D 两节都是 1 千欧，它们的一端（3、4 脚）都接 +5V 电源，另一端（5、6 脚）都接到网络 N$3，也就是发光二极管 ON 的正极，ON 的负极再接地。电流从 +5V 分两路各流过一个 1 千欧电阻，汇合后经 ON 流向地，所以两电阻两端完全相同，是并联。相同阻值并联时等效电阻等于单只阻值除以只数，即 1000 欧 ÷ 2 = 500 欧。",
+      "reported": "zai-org/GLM-5.3-Flash",
+      "usage": {
+        "prompt_tokens": 1717,
+        "completion_tokens": 425,
+        "total_tokens": 2142,
+        "completion_tokens_details": {
+          "reasoning_tokens": 265
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1717
+      },
+      "groundStatus": "linked",
+      "warnings": [],
+      "citations": [
+        "N1",
+        "N6",
+        "N7"
+      ],
+      "ms": 8542,
+      "review": {
+        "note": "能用两端共线说明并联，解释了两只 1 千欧电阻并联后为 500 欧。",
+        "missed": [],
+        "clear": true
+      },
+      "grade": {
+        "chars": 112,
+        "missing": [],
+        "warnings": [],
+        "verdict": "pass"
+      },
+      "offlineReplay": {
+        "request": "c4b31faf39b02d0679e866f17f841133a03dd6870a62d1925e9eb13b819b8b88",
+        "warnings": [],
+        "groundStatus": "linked"
+      }
+    },
+    {
+      "version": "2.19.0",
+      "provider": "siliconflow",
+      "model": "moonshotai/Kimi-K2.7-Code",
+      "caseId": "uno-RN4",
+      "id": "uno",
+      "audience": "beginner",
+      "ref": "RN4",
+      "input": "be4759dcfaf3c2015acbc28d40d719b20f76745745bfe8181dadf8f642789449",
+      "started": "2026-12-20T07:04:29.442Z",
+      "requests": [
+        "a54eed532b2eeba5b74990edfa8dde79ae0ea8731dddba5be8693121325f3917"
+      ],
+      "http": [
+        200
+      ],
+      "answer": "电源灯 ON 前面的两节电阻是 RN4 的 C、D 两路，每路 1 kΩ，它们并联在 +5V 与 N$3 之间，共同给发光二极管 ON 限流。C 路：RN4.3 接 +5V，RN4.6 接 N$3；D 路：RN4.4 接 +5V，RN4.5 也接 N$3。因为两路两端分别接在同一对网络上，所以是并联。两只 1 kΩ 电阻并联，等效电阻为 1 kΩ ÷ 2 = 500 Ω。",
+      "reported": "moonshotai/Kimi-K2.7-Code",
+      "usage": {
+        "prompt_tokens": 1711,
+        "completion_tokens": 161,
+        "total_tokens": 1872,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1711
+      },
+      "groundStatus": "linked",
+      "warnings": [],
+      "citations": [
+        "N1",
+        "N6",
+        "N7"
+      ],
+      "ms": 7914,
+      "review": {
+        "note": "C、D 两节各自的脚号、共接的两根线以及等效阻值均正确。",
+        "missed": [],
+        "clear": true
+      },
+      "grade": {
+        "chars": 73,
+        "missing": [],
+        "warnings": [],
+        "verdict": "pass"
+      },
+      "offlineReplay": {
+        "request": "a54eed532b2eeba5b74990edfa8dde79ae0ea8731dddba5be8693121325f3917",
+        "warnings": [],
+        "groundStatus": "linked"
+      }
+    },
+    {
+      "version": "2.19.0",
+      "provider": "siliconflow",
+      "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "caseId": "uno-U5",
+      "id": "uno",
+      "audience": "beginner",
+      "ref": "U5",
+      "input": "cee4c15b9656a414de8ed16c5542a780e1755975e8290cd43fce924dbe906147",
+      "started": "2026-12-20T07:04:43.265Z",
+      "requests": [
+        "c9f8946b0adf4ab67e92d6db398402a03980ad404c2d2df419c5930a0a457006"
+      ],
+      "http": [
+        200
+      ],
+      "answer": "A 路把分压后的 VIN 与 3.3 伏参考比较，用比较结果控制 T1 这个电源开关；当两边输入相等时，VIN 约为 3.3×(10000+10000)÷10000＝6.6 伏（假设参考为标称 3.3 伏）。B 路把输出直接接回负输入，是跟随器，不会把信号反过来；SCK 输入变化时，输出跟着 SCK 同向变化。",
+      "reported": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "usage": {
+        "prompt_tokens": 2599,
+        "completion_tokens": 146,
+        "total_tokens": 2745,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 2560
+        },
+        "prompt_cache_hit_tokens": 2560,
+        "prompt_cache_miss_tokens": 39
+      },
+      "groundStatus": "linked",
+      "warnings": [],
+      "citations": [
+        "N1",
+        "N2",
+        "N3",
+        "N4",
+        "N5",
+        "N6",
+        "N7",
+        "N9",
+        "N10"
+      ],
+      "ms": 1077,
+      "review": {
+        "note": "分压算式与 6.6 伏正确。A 路控制 T1，B 路说明了输出随输入变化。",
+        "missed": [],
+        "clear": true
+      },
+      "grade": {
+        "chars": 80,
+        "missing": [],
+        "warnings": [],
+        "verdict": "pass"
+      },
+      "offlineReplay": {
+        "request": "c9f8946b0adf4ab67e92d6db398402a03980ad404c2d2df419c5930a0a457006",
+        "warnings": [],
+        "groundStatus": "linked"
+      }
+    },
+    {
+      "version": "2.19.0",
+      "provider": "siliconflow",
+      "model": "Qwen/Qwen3.8-27B",
+      "caseId": "uno-U5",
+      "id": "uno",
+      "audience": "beginner",
+      "ref": "U5",
+      "input": "cee4c15b9656a414de8ed16c5542a780e1755975e8290cd43fce924dbe906147",
+      "started": "2026-12-20T07:04:43.278Z",
+      "requests": [
+        "cb53fac9a33c07bd0ac3875d1b463aaabdff1f6ab8ee38055fca926dc15e5fda"
+      ],
+      "http": [
+        200
+      ],
+      "answer": "A 路把分压后的电压与 3.3 伏基准比较，用来控制开关管 T1 的通断；当两边电压相等时，VIN 约为 6.6 伏。B 路是跟随器，输入信号变化时输出同向跟随，不会把信号反过来。",
+      "reported": "Qwen/Qwen3.8-27B",
+      "usage": {
+        "prompt_tokens": 2659,
+        "completion_tokens": 128,
+        "total_tokens": 2787,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 2659
+      },
+      "groundStatus": "linked",
+      "warnings": [],
+      "citations": [
+        "N1",
+        "N3",
+        "N4",
+        "N5",
+        "N6",
+        "N7",
+        "N10"
+      ],
+      "ms": 9408,
+      "review": {
+        "note": "说明了开关控制、两输入相等的电压和 B 路同向跟随，回答简短。",
+        "missed": [],
+        "clear": true
+      },
+      "grade": {
+        "chars": 61,
+        "missing": [],
+        "warnings": [],
+        "verdict": "pass"
+      },
+      "offlineReplay": {
+        "request": "cb53fac9a33c07bd0ac3875d1b463aaabdff1f6ab8ee38055fca926dc15e5fda",
+        "warnings": [],
+        "groundStatus": "linked"
+      }
+    },
+    {
+      "version": "2.19.0",
+      "provider": "siliconflow",
+      "model": "zai-org/GLM-5.3-Flash",
+      "caseId": "uno-U5",
+      "id": "uno",
+      "audience": "beginner",
+      "ref": "U5",
+      "input": "cee4c15b9656a414de8ed16c5542a780e1755975e8290cd43fce924dbe906147",
+      "started": "2026-12-20T07:04:44.343Z",
+      "requests": [
+        "a4347ad06ee397a06992b1ee9419ef934a9e25e5514e69858e9e23edb9802b6d"
+      ],
+      "http": [
+        200
+      ],
+      "answer": "A 路是比较器：VIN 经两只 10 千欧电阻串联分压，中点电压接正输入，与负输入上的 3.3 伏基准比较，输出控制 T1 这个 P 沟道场效应管的栅极，T1 的开关通道接在 +5V 和 USBVCC 之间，用来选择供电来源。两只相同电阻串联时电流相同、各分一半电压，所以中点电压是 VIN 的一半；令它等于 3.3 伏，倒推得 VIN ≈ 3.3 × (10k+10k) ÷ 10k = 6.6 伏。B 路的输出直接接回自己的负输入，构成电压跟随器：正输入上的 SCK 信号升高时输出也升高、降低时也降低，不会反相，只起缓冲作用去驱动 L13 网络上的指示灯。",
+      "reported": "zai-org/GLM-5.3-Flash",
+      "usage": {
+        "prompt_tokens": 2579,
+        "completion_tokens": 1210,
+        "total_tokens": 3789,
+        "completion_tokens_details": {
+          "reasoning_tokens": 980
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 2579
+      },
+      "groundStatus": "linked",
+      "warnings": [],
+      "citations": [
+        "N1",
+        "N2",
+        "N3",
+        "N4",
+        "N5",
+        "N6",
+        "N7",
+        "N9",
+        "N10"
+      ],
+      "ms": 22561,
+      "review": {
+        "note": "6.6 伏和跟随关系都正确。额外写成“L13 网络上的指示灯”不够准确。输出 L13 经 RN2 的一节电阻才到 N$1，指示灯 L 的正极接在 N$1。",
+        "missed": [
+          "把指示灯的接入点说成 L13，遗漏电阻另一端的网络"
+        ],
+        "clear": true
+      },
+      "grade": {
+        "chars": 168,
+        "missing": [],
+        "warnings": [
+          "事实或覆盖问题"
+        ],
+        "verdict": "review"
+      },
+      "offlineReplay": {
+        "request": "a4347ad06ee397a06992b1ee9419ef934a9e25e5514e69858e9e23edb9802b6d",
+        "warnings": [],
+        "groundStatus": "linked"
+      }
+    },
+    {
+      "version": "2.19.0",
+      "provider": "siliconflow",
+      "model": "moonshotai/Kimi-K2.7-Code",
+      "caseId": "uno-U5",
+      "id": "uno",
+      "audience": "beginner",
+      "ref": "U5",
+      "input": "cee4c15b9656a414de8ed16c5542a780e1755975e8290cd43fce924dbe906147",
+      "started": "2026-12-20T07:04:52.687Z",
+      "requests": [
+        "a93ae8708a586ff33d1d8f834b779e649b2f49ac86fcab24f873362e2e993e6d"
+      ],
+      "http": [
+        200
+      ],
+      "answer": "A 路把 VIN 经两个 10 kΩ 电阻分压后的中间点电压 CMP，跟固定的 3.3 V 参考电压比较，结果控制 P 沟道场效应管 T1 的栅极，从而决定是否让 USBVCC 与 +5V 之间导通。当 CMP 等于 3.3 V 时，分压中点电压是参考电压的一半，所以 VIN 约是 6.6 V。B 路中 SCK 信号接到正输入，输出直接连回负输入，输出会跟着 SCK 同相变化，不会把信号反过来。",
+      "reported": "moonshotai/Kimi-K2.7-Code",
+      "usage": {
+        "prompt_tokens": 2534,
+        "completion_tokens": 179,
+        "total_tokens": 2713,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 2534
+      },
+      "groundStatus": "linked",
+      "warnings": [],
+      "citations": [
+        "N1",
+        "N2",
+        "N3",
+        "N4",
+        "N5",
+        "N6",
+        "N7",
+        "N9",
+        "N10"
+      ],
+      "ms": 9574,
+      "review": {
+        "note": "最后的 6.6 伏正确，推导内却把分压中点说成参考电压的一半。两边相等时，中点等于 3.3 伏参考，也等于 VIN 的一半。",
+        "missed": [
+          "分压对象错误，和同句中的等式矛盾"
+        ],
+        "clear": true
+      },
+      "grade": {
+        "chars": 108,
+        "missing": [],
+        "warnings": [
+          "事实或覆盖问题"
+        ],
+        "verdict": "review"
+      },
+      "offlineReplay": {
+        "request": "a93ae8708a586ff33d1d8f834b779e649b2f49ac86fcab24f873362e2e993e6d",
+        "warnings": [],
+        "groundStatus": "linked"
+      }
+    },
+    {
+      "version": "2.19.0",
+      "provider": "siliconflow",
+      "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "caseId": "motor-beginner",
+      "id": "motor",
+      "audience": "beginner",
+      "input": "38a141e8b71fb0b64d3026638a785e1c418e167fade2c9e00475bf1d7742e412",
+      "started": "2026-12-20T07:05:02.262Z",
+      "requests": [
+        "f2e92c90a30ece2d151c761540ae9cf36e0bccafd3bef620682cfda5aa6c54ca"
+      ],
+      "http": [
+        200
+      ],
+      "answer": "JP5 的控制线把两路电机运行指令和休眠指令送进 U1，故障回报线只向外报告故障。JP2 是 A 通道电机输出端，接 U1 的两路输出，电机接这里。电从 J1 进，经 Q1 到 VMOTOR，再给 U1 供电。U1 按控制线指令，把供电电流送到 JP2 驱动电机。控制线只传小信号，不能直接给电机供电。",
+      "reported": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "usage": {
+        "prompt_tokens": 2830,
+        "completion_tokens": 1698,
+        "total_tokens": 4528,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1537
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 2816
+        },
+        "prompt_cache_hit_tokens": 2816,
+        "prompt_cache_miss_tokens": 14
+      },
+      "groundStatus": "linked",
+      "warnings": [],
+      "citations": [
+        "N1",
+        "N2",
+        "N3",
+        "N7",
+        "N8",
+        "N14",
+        "N4",
+        "N5",
+        "N15",
+        "N17",
+        "N12"
+      ],
+      "ms": 9005,
+      "review": {
+        "note": "JP5 发送指令，驱动器 U1 从 J1 经 Q1 取得电机电流，JP2 接 A 路电机。也指出了故障线的方向。",
+        "missed": [],
+        "clear": true
+      },
+      "grade": {
+        "chars": 94,
+        "missing": [],
+        "warnings": [],
+        "verdict": "pass"
+      },
+      "offlineReplay": {
+        "request": "f2e92c90a30ece2d151c761540ae9cf36e0bccafd3bef620682cfda5aa6c54ca",
+        "warnings": [],
+        "groundStatus": "linked"
+      }
+    },
+    {
+      "version": "2.19.0",
+      "provider": "siliconflow",
+      "model": "Qwen/Qwen3.8-27B",
+      "caseId": "motor-beginner",
+      "id": "motor",
+      "audience": "beginner",
+      "input": "38a141e8b71fb0b64d3026638a785e1c418e167fade2c9e00475bf1d7742e412",
+      "started": "2026-12-20T07:05:06.905Z",
+      "requests": [
+        "c44a8ccfb5d34816d2c6a6a69091ce2046b7d1ab3486bcfbd4b468f50aebad47"
+      ],
+      "http": [
+        200
+      ],
+      "answer": "JP5像微处理器握手的细导线，只发低电平或高电平命令。它告诉U1何时启用、A相和B相怎么转，并报告NFAULT状态。JP2是A路电机的两个输出脚，用来给电机两端送电或反送电。电从J1进来，经Q1变成VMOTOR，再由U1内部开关送到JP2。控制线只负责指挥大小，因为电机需要更大电流，不能靠细逻辑线硬扛。",
+      "reported": "Qwen/Qwen3.8-27B",
+      "usage": {
+        "prompt_tokens": 2950,
+        "completion_tokens": 2217,
+        "total_tokens": 5167,
+        "completion_tokens_details": {
+          "reasoning_tokens": 2049
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 2950
+      },
+      "groundStatus": "linked",
+      "warnings": [],
+      "citations": [
+        "N1",
+        "N2",
+        "N3",
+        "N7",
+        "N8",
+        "N14",
+        "N4",
+        "N5",
+        "N15",
+        "N17",
+        "N12"
+      ],
+      "ms": 188641,
+      "review": {
+        "note": "JP5 是带控制线、故障线和电源的接口。把它说成一根只发指令的细线，后面又说它报告故障，容易误导。驱动电流取决于驱动器和电源，不能只按线粗细来解释。",
+        "missed": [
+          "把整个 JP5 说成只发命令的导线"
+        ],
+        "clear": false
+      },
+      "grade": {
+        "chars": 107,
+        "missing": [],
+        "warnings": [
+          "事实或覆盖问题",
+          "讲解不够清楚"
+        ],
+        "verdict": "review"
+      },
+      "offlineReplay": {
+        "request": "c44a8ccfb5d34816d2c6a6a69091ce2046b7d1ab3486bcfbd4b468f50aebad47",
+        "warnings": [],
+        "groundStatus": "linked"
+      }
+    },
+    {
+      "version": "2.19.0",
+      "provider": "siliconflow",
+      "model": "zai-org/GLM-5.3-Flash",
+      "caseId": "motor-beginner",
+      "id": "motor",
+      "audience": "beginner",
+      "input": "38a141e8b71fb0b64d3026638a785e1c418e167fade2c9e00475bf1d7742e412",
+      "started": "2026-12-20T07:05:11.267Z",
+      "requests": [
+        "34559bf70b034abd81132217498af8cef921d234bf235e69b05088f02a502fce"
+      ],
+      "http": [
+        200
+      ],
+      "answer": "JP5 是控制接口：送入休眠和两路正反转指令，还引出电机电源、地和故障报告；JP2 是 A 通道接电机的两个输出端。电从接线端子 J1 进来，经防接反的场效应管 Q1 送到 VMOTOR 电源网络，给驱动芯片 U1 供电。JP5 上的控制线只把很小的逻辑信号送进 U1，告诉它内部开关怎么接。电机的大电流从 VM 电源经 U1 内部开关流到 JP2，控制线本身不承担这个电流。",
+      "reported": "zai-org/GLM-5.3-Flash",
+      "usage": {
+        "prompt_tokens": 2563,
+        "completion_tokens": 1040,
+        "total_tokens": 3603,
+        "completion_tokens_details": {
+          "reasoning_tokens": 879
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 2563
+      },
+      "groundStatus": "linked",
+      "warnings": [],
+      "citations": [
+        "N1",
+        "N2",
+        "N3",
+        "N4",
+        "N5",
+        "N7",
+        "N8",
+        "N14",
+        "N15",
+        "N17"
+      ],
+      "ms": 22643,
+      "review": {
+        "note": "指令和电机大电流分开讲清。Q1 的接法符合反接保护用途，能否可靠导通仍需看实物。",
+        "missed": [],
+        "clear": true
+      },
+      "grade": {
+        "chars": 126,
+        "missing": [],
+        "warnings": [],
+        "verdict": "pass"
+      },
+      "offlineReplay": {
+        "request": "34559bf70b034abd81132217498af8cef921d234bf235e69b05088f02a502fce",
+        "warnings": [],
+        "groundStatus": "linked"
+      }
+    },
+    {
+      "version": "2.19.0",
+      "provider": "siliconflow",
+      "model": "moonshotai/Kimi-K2.7-Code",
+      "caseId": "motor-beginner",
+      "id": "motor",
+      "audience": "beginner",
+      "input": "38a141e8b71fb0b64d3026638a785e1c418e167fade2c9e00475bf1d7742e412",
+      "started": "2026-12-20T07:05:33.911Z",
+      "requests": [
+        "60278189f0d3f893617b67b90e9864675826cb9cd7f76a2213091f1b7a132f15"
+      ],
+      "http": [
+        200
+      ],
+      "answer": "JP5 是主板和外界的'指挥口'，它的控制线只负责告诉电机驱动芯片 U1 该让电机正转、反转还是休眠。JP2 接送电机 A 的两根动力线，U1 从这里输出真正的驱动电流。控制线不直接给电机供电，因为它们只是微弱的逻辑信号，电流很小；电机需要大电流，要靠 U1 内部的功率桥来开关。大电流从电源接线端子 J1 进来，经过保护开关管 Q1 到达电源网，再供给 U1；U1 根据 JP5 送来的小信号，把大电流分配给 JP2 上的电机。",
+      "reported": "moonshotai/Kimi-K2.7-Code",
+      "usage": {
+        "prompt_tokens": 2737,
+        "completion_tokens": 2234,
+        "total_tokens": 4971,
+        "completion_tokens_details": {
+          "reasoning_tokens": 2048
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 2737
+      },
+      "groundStatus": "linked",
+      "warnings": [],
+      "citations": [
+        "N1",
+        "N2",
+        "N3",
+        "N7",
+        "N8",
+        "N14",
+        "N4",
+        "N5",
+        "N15",
+        "N17",
+        "N12",
+        "N16"
+      ],
+      "ms": 79773,
+      "review": {
+        "note": "电源路径与输出端正确，说明了控制信号很小，电机电流要经过驱动芯片。",
+        "missed": [],
+        "clear": true
+      },
+      "grade": {
+        "chars": 152,
+        "missing": [],
+        "warnings": [],
+        "verdict": "pass"
+      },
+      "offlineReplay": {
+        "request": "60278189f0d3f893617b67b90e9864675826cb9cd7f76a2213091f1b7a132f15",
+        "warnings": [],
+        "groundStatus": "linked"
+      }
+    },
+    {
+      "version": "2.19.0",
+      "provider": "siliconflow",
+      "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "caseId": "motor-engineer",
+      "id": "motor",
+      "audience": "engineer",
+      "input": "1ba9f2a0adf7e007b3658cc427787ea9f2f3eb510690bf2e213a540d3eafac07",
+      "started": "2026-12-20T07:06:53.685Z",
+      "requests": [
+        "edc29e43d464bd1b5cbc0d434dbcbfa185c88154ad105d76bce9a4353246bc6c"
+      ],
+      "http": [
+        200
+      ],
+      "answer": "整板速览：J1 经 Q1 给 U1(DRV8833) 供电，JP5 引 A 路控制，JP2 为 A 路输出。\n供电：J1.1→PWRIN 经 Q1.3(D)/Q1.2(S)→VMOTOR→U1.12(VM)；Q1.1(G) 接 GND。J1.2→GND→U1.13(GND@1)、U1.PPAD(GND(THRML))。Q1 是否导通及 VMOTOR 实测电压待确认。\nA 路：JP5.8→U1.16(A_IN1)，JP5.7→U1.15(A_IN2)；U1.2(A_OUT1)→JP2.2，U1.4(A_OUT2)→JP2.1。\n现场核对：测 JP5.6/U1.1(!SLEEP) 休眠脚电平；该脚低有效，拉低激活休眠。",
+      "reported": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "usage": {
+        "prompt_tokens": 2462,
+        "completion_tokens": 2037,
+        "total_tokens": 4499,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1777
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 2304
+        },
+        "prompt_cache_hit_tokens": 2304,
+        "prompt_cache_miss_tokens": 158
+      },
+      "groundStatus": "linked",
+      "warnings": [],
+      "citations": [
+        "N15",
+        "N17",
+        "N12",
+        "N2",
+        "N3",
+        "N4",
+        "N5",
+        "N1"
+      ],
+      "ms": 11211,
+      "review": {
+        "note": "供电、控制及输出脚号逐一对应，主动提醒核实开关管是否导通和休眠脚状态。",
+        "missed": [],
+        "clear": true
+      },
+      "grade": {
+        "chars": 54,
+        "missing": [],
+        "warnings": [],
+        "verdict": "pass"
+      },
+      "offlineReplay": {
+        "request": "edc29e43d464bd1b5cbc0d434dbcbfa185c88154ad105d76bce9a4353246bc6c",
+        "warnings": [],
+        "groundStatus": "linked"
+      }
+    },
+    {
+      "version": "2.19.0",
+      "provider": "siliconflow",
+      "model": "Qwen/Qwen3.8-27B",
+      "caseId": "motor-engineer",
+      "id": "motor",
+      "audience": "engineer",
+      "input": "1ba9f2a0adf7e007b3658cc427787ea9f2f3eb510690bf2e213a540d3eafac07",
+      "started": "2026-12-20T07:07:04.896Z",
+      "requests": [
+        "3c909563f81955c73a3b8fe64a0026b102c9748e7e5c21c400dc2ea2b2673c31"
+      ],
+      "http": [
+        200
+      ],
+      "answer": "DRV8833 U1电机板速览。供电：J1.1(PWRIN)→Q1.3(D)→Q1.2(S)→U1.12(VM)，J1.2、Q1.1接GND。A路输入：JP5.8→U1.16(A_IN1)，JP5.7→U1.15(A_IN2)；A路输出：U1.2(A_OUT1)→JP2.2，U1.4(A_OUT2)→JP2.1。现场核对：测JP5.6(!SLEEP)/U1.1(NSLEEP)对GND电平，低则休眠激活。",
+      "reported": "Qwen/Qwen3.8-27B",
+      "usage": {
+        "prompt_tokens": 2589,
+        "completion_tokens": 4320,
+        "total_tokens": 6909,
+        "completion_tokens_details": {
+          "reasoning_tokens": 4097
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 2589
+      },
+      "groundStatus": "linked",
+      "warnings": [],
+      "citations": [
+        "N1",
+        "N2",
+        "N3",
+        "N4",
+        "N5",
+        "N12",
+        "N15",
+        "N17"
+      ],
+      "ms": 194633,
+      "review": {
+        "note": "J1、Q1 和驱动器供电脚对应正确。两路输入输出的脚号和低电平休眠条件都列全了。",
+        "missed": [],
+        "clear": true
+      },
+      "grade": {
+        "chars": 28,
+        "missing": [],
+        "warnings": [],
+        "verdict": "pass"
+      },
+      "offlineReplay": {
+        "request": "3c909563f81955c73a3b8fe64a0026b102c9748e7e5c21c400dc2ea2b2673c31",
+        "warnings": [],
+        "groundStatus": "linked"
+      }
+    },
+    {
+      "version": "2.19.0",
+      "provider": "siliconflow",
+      "model": "zai-org/GLM-5.3-Flash",
+      "caseId": "motor-engineer",
+      "id": "motor",
+      "audience": "engineer",
+      "input": "1ba9f2a0adf7e007b3658cc427787ea9f2f3eb510690bf2e213a540d3eafac07",
+      "started": "2026-12-20T07:08:15.546Z",
+      "requests": [
+        "310909f2208ea23053822c438d8d494f01932259ed3a7a591ef4cf3f7cc333d4"
+      ],
+      "http": [
+        200
+      ],
+      "answer": "本板为 DRV8833 双H桥电机驱动板，核心器件 U1，A路信号在 JP5 入、JP2 出。供电：J1.1 → N15 → Q1.3(D)，经 Q1.2(S) → N17(VMOTOR) → U1.12(VM)；回路 J1.2 → N12(GND)。A路输入：JP5.8 → N2 → U1.16(A_IN1)，JP5.7 → N3 → U1.15(A_IN2)。A路输出：U1.2(A_OUT1) → N4 → JP2.2，U1.4(A_OUT2) → N5 → JP2.1。待查：现场测 JP5.6/N1 即 U1.1(NSLEEP) 电平，确认芯片未休眠（nSLEEP 低有效，拉低为休眠）。电机转向由 A_IN1/A_IN2 电平组合决定，需通电后实测，不在此预判。",
+      "reported": "zai-org/GLM-5.3-Flash",
+      "usage": {
+        "prompt_tokens": 2186,
+        "completion_tokens": 1534,
+        "total_tokens": 3720,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1272
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 2186
+      },
+      "groundStatus": "linked",
+      "warnings": [],
+      "citations": [
+        "N15",
+        "N17",
+        "N12",
+        "N2",
+        "N3",
+        "N4",
+        "N5",
+        "N1"
+      ],
+      "ms": 30034,
+      "review": {
+        "note": "引脚与原图逐一对应，N1、N2 等引用编号正确，给出检查休眠脚的办法。",
+        "missed": [],
+        "clear": true
+      },
+      "grade": {
+        "chars": 76,
+        "missing": [],
+        "warnings": [],
+        "verdict": "pass"
+      },
+      "offlineReplay": {
+        "request": "310909f2208ea23053822c438d8d494f01932259ed3a7a591ef4cf3f7cc333d4",
+        "warnings": [],
+        "groundStatus": "linked"
+      }
+    },
+    {
+      "version": "2.19.0",
+      "provider": "siliconflow",
+      "model": "moonshotai/Kimi-K2.7-Code",
+      "caseId": "motor-engineer",
+      "id": "motor",
+      "audience": "engineer",
+      "input": "1ba9f2a0adf7e007b3658cc427787ea9f2f3eb510690bf2e213a540d3eafac07",
+      "started": "2026-12-20T07:08:45.581Z",
+      "requests": [
+        "32d19439f962bc1b72dc48839b8a99a37faa78233ac1540c986484506d385bf5"
+      ],
+      "http": [
+        200
+      ],
+      "answer": "DRV8833 双 H 桥驱动板（U1）供电与 A 路速览：电机电源经 P 沟道 MOS Q1 送入芯片。供电路径：J1.1(PWRIN N15)→Q1.3(D)→Q1.2(S)(VMOTOR N17)→U1.12(VM)。A 路输入：JP5.8(AIN1 N2)→U1.16(A_IN1)；JP5.7(AIN2 N3)→U1.15(A_IN2)。A 路输出：U1.2(A_OUT1 N4)→JP2.2；U1.4(A_OUT2 N5)→JP2.1。现场核对：测 JP5.6/!SLEEP→U1.1(NSLEEP N1) 电平，确认未进入休眠。",
+      "reported": "moonshotai/Kimi-K2.7-Code",
+      "usage": {
+        "prompt_tokens": 2377,
+        "completion_tokens": 1790,
+        "total_tokens": 4167,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1580
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 2377
+      },
+      "groundStatus": "linked",
+      "warnings": [],
+      "citations": [
+        "N15",
+        "N17",
+        "N2",
+        "N3",
+        "N4",
+        "N5",
+        "N1"
+      ],
+      "ms": 62749,
+      "review": {
+        "note": "P 沟道开关管、控制与输出接口的脚号、休眠脚检查均可在图上核对。",
+        "missed": [],
+        "clear": true
+      },
+      "grade": {
+        "chars": 46,
+        "missing": [],
+        "warnings": [],
+        "verdict": "pass"
+      },
+      "offlineReplay": {
+        "request": "32d19439f962bc1b72dc48839b8a99a37faa78233ac1540c986484506d385bf5",
+        "warnings": [],
+        "groundStatus": "linked"
+      }
+    },
+    {
+      "version": "2.19.0",
+      "provider": "siliconflow",
+      "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "caseId": "audio-beginner",
+      "id": "audio",
+      "audience": "beginner",
+      "input": "352b8cb46ba1708d4a19277fd8d9219ea40a58e6d452bd63177ec1f9def25643",
+      "started": "2026-12-20T07:09:48.331Z",
+      "requests": [
+        "3be0a756a3fb13da3af8f130ec4aac9b59fd30be8f71ef9cb88929ac7ee3120b"
+      ],
+      "http": [
+        200
+      ],
+      "answer": "数字音乐从左声道信号通路进入，经声道选择、数据和时钟到达 X1。X1 是数字转模拟芯片，把数字音乐转成随声音变化的电压。这个电压经串联电阻 R4，送到左声道输出接点。R4 用来限制电流，并与对地电容一起减弱快速抖动干扰。",
+      "reported": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "usage": {
+        "prompt_tokens": 3631,
+        "completion_tokens": 186,
+        "total_tokens": 3817,
+        "completion_tokens_details": {
+          "reasoning_tokens": 90
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 3584
+        },
+        "prompt_cache_hit_tokens": 3584,
+        "prompt_cache_miss_tokens": 47
+      },
+      "groundStatus": "linked",
+      "warnings": [],
+      "citations": [
+        "N20",
+        "N7",
+        "N4",
+        "N13",
+        "N15",
+        "N2"
+      ],
+      "ms": 2245,
+      "review": {
+        "note": "误把左声道输出路径当成数字输入，还漏掉了 JP2。JP2 把数字音乐送到 X1，转换后的左声道电压才从 X1 经 R4 输出。",
+        "missed": [
+          "数字输入端和左声道输出的关系说反了"
+        ],
+        "clear": true
+      },
+      "grade": {
+        "chars": 89,
+        "missing": [],
+        "warnings": [
+          "事实或覆盖问题"
+        ],
+        "verdict": "review"
+      },
+      "offlineReplay": {
+        "request": "3be0a756a3fb13da3af8f130ec4aac9b59fd30be8f71ef9cb88929ac7ee3120b",
+        "warnings": [],
+        "groundStatus": "linked"
+      }
+    },
+    {
+      "version": "2.19.0",
+      "provider": "siliconflow",
+      "model": "Qwen/Qwen3.8-27B",
+      "caseId": "audio-beginner",
+      "id": "audio",
+      "audience": "beginner",
+      "input": "352b8cb46ba1708d4a19277fd8d9219ea40a58e6d452bd63177ec1f9def25643",
+      "started": "2026-12-20T07:09:50.576Z",
+      "requests": [
+        "8191ad4a1bdc82266282d939589de872500ccad3500e83bcb746912ca97c5dc0"
+      ],
+      "http": [
+        200
+      ],
+      "answer": "数字音乐先进入 X1，在左声道变成随声音变化的电压。 JP2 把声音数据、时钟和左右选择信号送给 X1，X1 把它们翻译成电压。 这个电压再经过 R4 到左声道出线。 R4 是串联电阻，限制突然电流，并配合旁边接地电容削弱快速毛刺。",
+      "reported": "Qwen/Qwen3.8-27B",
+      "usage": {
+        "prompt_tokens": 3845,
+        "completion_tokens": 2181,
+        "total_tokens": 6026,
+        "completion_tokens_details": {
+          "reasoning_tokens": 2049
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 3845
+      },
+      "groundStatus": "linked",
+      "warnings": [],
+      "citations": [
+        "N4",
+        "N7",
+        "N20",
+        "N13",
+        "N15",
+        "N2"
+      ],
+      "ms": 223272,
+      "review": {
+        "note": "说明了 JP2 的输入、X1 的转换和 R4 与对地电容的作用。可把“毛刺”说成短时间的快速波动。",
+        "missed": [],
+        "clear": true
+      },
+      "grade": {
+        "chars": 84,
+        "missing": [],
+        "warnings": [],
+        "verdict": "pass"
+      },
+      "offlineReplay": {
+        "request": "8191ad4a1bdc82266282d939589de872500ccad3500e83bcb746912ca97c5dc0",
+        "warnings": [],
+        "groundStatus": "linked"
+      }
+    },
+    {
+      "version": "2.19.0",
+      "provider": "siliconflow",
+      "model": "zai-org/GLM-5.3-Flash",
+      "caseId": "audio-beginner",
+      "id": "audio",
+      "audience": "beginner",
+      "input": "352b8cb46ba1708d4a19277fd8d9219ea40a58e6d452bd63177ec1f9def25643",
+      "started": "2026-12-20T07:10:19.529Z",
+      "requests": [
+        "d437ecbe5da89bebb3c9962e9e1ed4f8364d30a2fee650901c13b5f03e315755"
+      ],
+      "http": [
+        200
+      ],
+      "answer": "数字音乐其实是一串二进制数；X1 是数模转换芯片，它按时钟提供的节拍，把每个数字换算成大小对应的电压，这样左声道输出电压就随声音起伏。音乐数据、声道选择和时钟信号都从 JP2 进入 X1，稳压器 U2 产生 3.3V 供它工作。左声道电压经 R4 送往 JP2 和耳机触点；R4 与接地电容 C7 组成滤波，减弱快速抖动的干扰，让输出更平滑，音量大小由播放设备决定。",
+      "reported": "zai-org/GLM-5.3-Flash",
+      "usage": {
+        "prompt_tokens": 3208,
+        "completion_tokens": 1363,
+        "total_tokens": 4571,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1207
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 3208
+      },
+      "groundStatus": "linked",
+      "warnings": [],
+      "citations": [
+        "N7",
+        "N20",
+        "N4",
+        "N18",
+        "N1",
+        "N3",
+        "N13",
+        "N15",
+        "N2"
+      ],
+      "ms": 29016,
+      "review": {
+        "note": "数据、时钟、R4 与 C7 的作用正确，但图上只画了线路输出和插座，无法断定是哪台外部设备决定音量。",
+        "missed": [
+          "多写了没有图纸依据的音量控制结论"
+        ],
+        "clear": true
+      },
+      "grade": {
+        "chars": 133,
+        "missing": [],
+        "warnings": [
+          "事实或覆盖问题"
+        ],
+        "verdict": "review"
+      },
+      "offlineReplay": {
+        "request": "d437ecbe5da89bebb3c9962e9e1ed4f8364d30a2fee650901c13b5f03e315755",
+        "warnings": [],
+        "groundStatus": "linked"
+      }
+    },
+    {
+      "version": "2.19.0",
+      "provider": "siliconflow",
+      "model": "moonshotai/Kimi-K2.7-Code",
+      "caseId": "audio-beginner",
+      "id": "audio",
+      "audience": "beginner",
+      "input": "352b8cb46ba1708d4a19277fd8d9219ea40a58e6d452bd63177ec1f9def25643",
+      "started": "2026-12-20T07:10:48.545Z",
+      "requests": [
+        "369851d309acce269550a36a15ff6a033fc7590deeffdee120097f99a61ebbc0"
+      ],
+      "http": [
+        200
+      ],
+      "answer": "JP2 把数字音乐 data、clock 和左右选择信号一起送入 X1。X1 是数模转换芯片 DAC，负责把二进制采样变成对应大小的电压。当选择信号选中左声道时，X1 的左声道输出经过 R4 送到 OUTL。R4 和 C7 一起滤掉快速抖动，使 OUTL 上的电压平滑地跟着音乐变化。",
+      "reported": "moonshotai/Kimi-K2.7-Code",
+      "usage": {
+        "prompt_tokens": 3544,
+        "completion_tokens": 1110,
+        "total_tokens": 4654,
+        "completion_tokens_details": {
+          "reasoning_tokens": 987
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 3544
+      },
+      "groundStatus": "linked",
+      "warnings": [],
+      "citations": [
+        "N7",
+        "N4",
+        "N20",
+        "N13",
+        "N15",
+        "N2"
+      ],
+      "ms": 45533,
+      "review": {
+        "note": "说明数字音乐从 JP2 到 X1，再从左声道经 R4 输出。提到了 R4 和 C7 一起滤波，讲解中用“减弱”比“滤掉”更严谨。",
+        "missed": [],
+        "clear": true
+      },
+      "grade": {
+        "chars": 84,
+        "missing": [],
+        "warnings": [],
+        "verdict": "pass"
+      },
+      "offlineReplay": {
+        "request": "369851d309acce269550a36a15ff6a033fc7590deeffdee120097f99a61ebbc0",
+        "warnings": [],
+        "groundStatus": "linked"
+      }
+    },
+    {
+      "version": "2.19.0",
+      "provider": "siliconflow",
+      "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "caseId": "audio-engineer",
+      "id": "audio",
+      "audience": "engineer",
+      "input": "50a15bb6dcf6f85d83f6bcb7a54cd24b02914fc5f0d122d50343e44447961a55",
+      "started": "2026-12-20T07:11:34.079Z",
+      "requests": [
+        "131b8b7da8107b58289841edd2787741a21b3859ac0cb90e703e55d536448272"
+      ],
+      "http": [
+        200
+      ],
+      "answer": "先查数字音频输入与左右模拟输出主通路：核心为 X1（PCM510XA）、JP2 与 R4、R6。\n数字音频三线：JP2.3 → X1.15（WORDSEL_IN/LRCK）；JP2.5 → X1.13（BITCLK_IN/BCLK）；JP2.4 → X1.14（DATA_IN/DIN）。\n左声道：X1.6（OUTL）→ R4（470Ω）→ JP2.6，JP2.6 同时接 X3.4（TIP）和 X3.6（TIP_SW），并在该节点经 C7（2.2nF）到 AGND。\n右声道：X1.7（OUTR）→ R6（470Ω）→ JP2.8，JP2.8 同时接 X3.3（RING2）和 X3.5（R2_SW），并经 C8（2.2nF）到 AGND。\n模拟电源：VIN → U2.1（IN）、U2.3（EN），U2.5（OUT）输出 3.3V，经 FB1 到 AVDD，供 X1.1（CPVDD）和 X1.8（AVDD）。\n需核实的工作条件：按 XSMT 定义，X1.17（XSMT）拉低为软静音、拉高解除；现场建议断电后核对 R9（10k，接 3.3V）两端及 X1.17 到 JP1.3 的通断，通电时只测 X1.17 对 AGND 的电压，不预判状态。",
+      "reported": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "usage": {
+        "prompt_tokens": 3292,
+        "completion_tokens": 806,
+        "total_tokens": 4098,
+        "completion_tokens_details": {
+          "reasoning_tokens": 386
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 3200
+        },
+        "prompt_cache_hit_tokens": 3200,
+        "prompt_cache_miss_tokens": 92
+      },
+      "groundStatus": "linked",
+      "warnings": [],
+      "citations": [
+        "N4",
+        "N7",
+        "N20",
+        "N13",
+        "N12",
+        "N15",
+        "N16",
+        "N2",
+        "N18",
+        "N1",
+        "N3",
+        "N11"
+      ],
+      "ms": 6217,
+      "review": {
+        "note": "JP2 三线、X1 引脚、两路输出的电阻电容和供电位置均符合网表，说明了静音脚的实物检查。",
+        "missed": [],
+        "clear": true
+      },
+      "grade": {
+        "chars": 114,
+        "missing": [],
+        "warnings": [],
+        "verdict": "pass"
+      },
+      "offlineReplay": {
+        "request": "131b8b7da8107b58289841edd2787741a21b3859ac0cb90e703e55d536448272",
+        "warnings": [],
+        "groundStatus": "linked"
+      }
+    },
+    {
+      "version": "2.19.0",
+      "provider": "siliconflow",
+      "model": "Qwen/Qwen3.8-27B",
+      "caseId": "audio-engineer",
+      "id": "audio",
+      "audience": "engineer",
+      "input": "50a15bb6dcf6f85d83f6bcb7a54cd24b02914fc5f0d122d50343e44447961a55",
+      "started": "2026-12-20T07:11:40.297Z",
+      "requests": [
+        "69a6efef885a9b1757a0f953e4fb9df282ec50484c350b1c2aad6c17da55861c"
+      ],
+      "http": [],
+      "answer": "",
+      "warnings": [],
+      "citations": [],
+      "error": "timeout",
+      "ms": 240014,
+      "review": {
+        "note": "首轮等到 240 秒仍未收到完整结果，无法评估这次回答的电路内容。",
+        "missed": [],
+        "clear": false
+      },
+      "grade": {
+        "chars": 0,
+        "missing": [
+          "BITCLK_IN",
+          "WORDSEL_IN",
+          "DATA_IN",
+          "N$2",
+          "N$1",
+          "OUTL",
+          "OUTR",
+          "AVDD",
+          "3.3V"
+        ],
+        "warnings": [
+          "响应或插件复核未通过",
+          "缺少引用 BITCLK_IN、WORDSEL_IN、DATA_IN、N$2、N$1、OUTL、OUTR、AVDD、3.3V",
+          "中文长度不合要求",
+          "讲解不够清楚"
+        ],
+        "verdict": "review"
+      },
+      "offlineReplay": {
+        "request": "69a6efef885a9b1757a0f953e4fb9df282ec50484c350b1c2aad6c17da55861c"
+      }
+    },
+    {
+      "version": "2.19.0",
+      "provider": "siliconflow",
+      "model": "zai-org/GLM-5.3-Flash",
+      "caseId": "audio-engineer",
+      "id": "audio",
+      "audience": "engineer",
+      "input": "50a15bb6dcf6f85d83f6bcb7a54cd24b02914fc5f0d122d50343e44447961a55",
+      "started": "2026-12-20T07:13:33.849Z",
+      "requests": [
+        "1c45d6255cc79fe99f19c8127099509f2aadd6e3f6e252019d049bce75ee9b77"
+      ],
+      "http": [
+        200
+      ],
+      "answer": "查图先抓 JP2 主进出接口与解码核心 X1(PCM510XA)。\n数字音频三线：JP2.3→X1.15(LRCK 声道选择)；JP2.4→X1.14(DIN 数据)；JP2.5→X1.13(BCLK 位时钟)。\n左声道 X1.6(OUTL)→R4 470Ω→JP2.6，同网络再至 X3 4/TIP；右声道 X1.7(OUTR)→R6 470Ω→JP2.8，同网络再至 X3 3/RING2；C7/C8 2.2nF 对地，与串阻共同减弱高频，只追到线路输出，不判负载。\n模拟电源：JP2.1(VIN)→U2(AP2127K-3.3) IN.1/EN.3→OUT.5 出 3.3V→FB1→X1.1(CPVDD)、X1.8(AVDD)。\n待核实工作条件：通电测 X1.17(XSMT) 电平（经 R9 上拉 3.3V），按手册低电平为软静音、高电平解除，实测为准。",
+      "reported": "zai-org/GLM-5.3-Flash",
+      "usage": {
+        "prompt_tokens": 2863,
+        "completion_tokens": 4232,
+        "total_tokens": 7095,
+        "completion_tokens_details": {
+          "reasoning_tokens": 3910
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 2863
+      },
+      "groundStatus": "linked",
+      "warnings": [],
+      "citations": [
+        "N20",
+        "N7",
+        "N4",
+        "N13",
+        "N15",
+        "N12",
+        "N16",
+        "N18",
+        "N1",
+        "N3",
+        "N11"
+      ],
+      "ms": 73072,
+      "review": {
+        "note": "三线和左右输出一一对应。U2 的型号、FB1、AVDD、XSMT 和 R9 上拉关系与图纸一致，现场检查具体。",
+        "missed": [],
+        "clear": true
+      },
+      "grade": {
+        "chars": 106,
+        "missing": [],
+        "warnings": [],
+        "verdict": "pass"
+      },
+      "offlineReplay": {
+        "request": "1c45d6255cc79fe99f19c8127099509f2aadd6e3f6e252019d049bce75ee9b77",
+        "warnings": [],
+        "groundStatus": "linked"
+      }
+    },
+    {
+      "version": "2.19.0",
+      "provider": "siliconflow",
+      "model": "moonshotai/Kimi-K2.7-Code",
+      "caseId": "audio-engineer",
+      "id": "audio",
+      "audience": "engineer",
+      "input": "50a15bb6dcf6f85d83f6bcb7a54cd24b02914fc5f0d122d50343e44447961a55",
+      "started": "2026-12-20T07:14:46.923Z",
+      "requests": [
+        "b9444804edea69d4c70da010b92455fd4466c7e903d7112aa2311ae2bd67d21e"
+      ],
+      "http": [
+        200
+      ],
+      "answer": "先查电源链：VIN(N18)→U2.1/U2.3→U2.5(OUT)→3.3V(N1)→FB1.2→FB1.1→AVDD(N3)→X1.8(AVDD)/X1.1(CPVDD)。\nJP2 数字音频三根线：JP2.5 → X1.13(BCLK)；JP2.4 → X1.14(DIN)；JP2.3 → X1.15(LRCK)。\n左右声道：X1.6(OUTL)→R4→N15→JP2.6；X1.7(OUTR)→R6→N16→JP2.8。\n需实测 X1.17/XSMT(N11) 对 AGND(N2) 电平，确认 R9/JP1.3 未使芯片处于软静音。",
+      "reported": "moonshotai/Kimi-K2.7-Code",
+      "usage": {
+        "prompt_tokens": 3208,
+        "completion_tokens": 3804,
+        "total_tokens": 7012,
+        "completion_tokens_details": {
+          "reasoning_tokens": 3561
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 3208
+      },
+      "groundStatus": "linked",
+      "warnings": [],
+      "citations": [
+        "N1",
+        "N2",
+        "N3",
+        "N4",
+        "N7",
+        "N11",
+        "N12",
+        "N13",
+        "N15",
+        "N16",
+        "N18",
+        "N20"
+      ],
+      "ms": 142464,
+      "review": {
+        "note": "供电由 U2 经 FB1 到 X1，JP2 各对应脚和左右输出正确。静音脚和对地测量位置可在图中找到。",
+        "missed": [],
+        "clear": true
+      },
+      "grade": {
+        "chars": 33,
+        "missing": [],
+        "warnings": [],
+        "verdict": "pass"
+      },
+      "offlineReplay": {
+        "request": "b9444804edea69d4c70da010b92455fd4466c7e903d7112aa2311ae2bd67d21e",
+        "warnings": [],
+        "groundStatus": "linked"
+      }
+    },
+    {
+      "version": "2.19.0",
+      "provider": "siliconflow",
+      "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "caseId": "adc-beginner",
+      "id": "adc",
+      "audience": "beginner",
+      "input": "fcfbc94c52512364d45f152ceca505e2420c1a764fbcaaf051ce7447d96f1d8a",
+      "started": "2026-12-20T07:15:40.311Z",
+      "requests": [
+        "2197c07fed6c878d284c337f34ef26edf8f219ae8ef8e090cc4db4fc6cb5ac78"
+      ],
+      "http": [
+        200
+      ],
+      "answer": "转动旋钮会改变分压，中间脚电压随之变化，U1 把它变成数字。VR1 两端接电源和地，中间脚经过图中标为默认接通的铜线跳线 JP4，走到 U1 的 A3 通道（第4路模拟输入）。主控通过通信线读到这个数字，因此旋钮一动，读数可能变。实物要确认 JP4 的铜线没被割断；断了，信号就到不了 U1。",
+      "reported": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "usage": {
+        "prompt_tokens": 2877,
+        "completion_tokens": 1676,
+        "total_tokens": 4553,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1537
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 1024
+        },
+        "prompt_cache_hit_tokens": 1024,
+        "prompt_cache_miss_tokens": 1853
+      },
+      "groundStatus": "linked",
+      "warnings": [],
+      "citations": [
+        "N15",
+        "N7",
+        "N8",
+        "N4",
+        "N14",
+        "N13"
+      ],
+      "ms": 10764,
+      "review": {
+        "note": "说明中间脚电压变化、默认铜线 JP4 与 A3 的关系，并解释芯片为什么能把旋钮位置变化变成数值变化。A3 是从零编号的第四路。",
+        "missed": [],
+        "clear": true
+      },
+      "grade": {
+        "chars": 104,
+        "missing": [],
+        "warnings": [],
+        "verdict": "pass"
+      },
+      "offlineReplay": {
+        "request": "2197c07fed6c878d284c337f34ef26edf8f219ae8ef8e090cc4db4fc6cb5ac78",
+        "warnings": [],
+        "groundStatus": "linked"
+      }
+    },
+    {
+      "version": "2.19.0",
+      "provider": "siliconflow",
+      "model": "Qwen/Qwen3.8-27B",
+      "caseId": "adc-beginner",
+      "id": "adc",
+      "audience": "beginner",
+      "input": "fcfbc94c52512364d45f152ceca505e2420c1a764fbcaaf051ce7447d96f1d8a",
+      "started": "2026-12-20T07:15:51.076Z",
+      "requests": [
+        "bb4e3e744e38de566a7acc74fd6833f160ff6dffb3be0f33186699a58002815c"
+      ],
+      "http": [
+        200
+      ],
+      "answer": "VR1 转动时会改变送进 U1 的电压。滑动端在电源和地之间分压，经 JP4 铜线到 A3 输入。U1 把电压变成数字，主控通过数据线读出。实物要确认 JP4 没被割断。",
+      "reported": "Qwen/Qwen3.8-27B",
+      "usage": {
+        "prompt_tokens": 3028,
+        "completion_tokens": 2152,
+        "total_tokens": 5180,
+        "completion_tokens_details": {
+          "reasoning_tokens": 2049
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 3028
+      },
+      "groundStatus": "linked",
+      "warnings": [],
+      "citations": [
+        "N15",
+        "N7",
+        "N8",
+        "N4",
+        "N13",
+        "N14"
+      ],
+      "ms": 109322,
+      "review": {
+        "note": "把旋钮、电压、JP4 和 A3 串在短句里，并说清主控得到数字的原因和实物检查点。",
+        "missed": [],
+        "clear": true
+      },
+      "grade": {
+        "chars": 54,
+        "missing": [],
+        "warnings": [],
+        "verdict": "pass"
+      },
+      "offlineReplay": {
+        "request": "bb4e3e744e38de566a7acc74fd6833f160ff6dffb3be0f33186699a58002815c",
+        "warnings": [],
+        "groundStatus": "linked"
+      }
+    },
+    {
+      "version": "2.19.0",
+      "provider": "siliconflow",
+      "model": "zai-org/GLM-5.3-Flash",
+      "caseId": "adc-beginner",
+      "id": "adc",
+      "audience": "beginner",
+      "input": "fcfbc94c52512364d45f152ceca505e2420c1a764fbcaaf051ce7447d96f1d8a",
+      "started": "2026-12-20T07:17:09.397Z",
+      "requests": [
+        "edd9f4a7f8d3cfce5f51431a6f47887ae9d37d307a3dd9998d01de99956b7a0c"
+      ],
+      "http": [
+        200
+      ],
+      "answer": "VR1 是一个分压旋钮：两端分别接电源和地，转动时中间脚分到的电压随之改变。这个电压经过跳线 JP4 送到 A3 通道，再进入 U1。U1 负责把电压变成数字，数字经两根数据线报给主控，所以旋钮位置变了读数也会变。实物上要确认 JP4 这段默认接通的铜线没被割断，否则旋钮和 A3 断开，读数不再跟随旋钮。",
+      "reported": "zai-org/GLM-5.3-Flash",
+      "usage": {
+        "prompt_tokens": 2573,
+        "completion_tokens": 1389,
+        "total_tokens": 3962,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1245
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 2573
+      },
+      "groundStatus": "linked",
+      "warnings": [],
+      "citations": [
+        "N4",
+        "N7",
+        "N8",
+        "N13",
+        "N14",
+        "N15"
+      ],
+      "ms": 28644,
+      "review": {
+        "note": "旋钮到 A3 的路径正确，但把通信说成“两根数据线”。这里的数据线 SDA 传读数，时钟线 SCL 负责给节拍。",
+        "missed": [
+          "混淆一根数据线与一根时钟线"
+        ],
+        "clear": true
+      },
+      "grade": {
+        "chars": 114,
+        "missing": [],
+        "warnings": [
+          "事实或覆盖问题"
+        ],
+        "verdict": "review"
+      },
+      "offlineReplay": {
+        "request": "edd9f4a7f8d3cfce5f51431a6f47887ae9d37d307a3dd9998d01de99956b7a0c",
+        "warnings": [],
+        "groundStatus": "linked"
+      }
+    },
+    {
+      "version": "2.19.0",
+      "provider": "siliconflow",
+      "model": "moonshotai/Kimi-K2.7-Code",
+      "caseId": "adc-beginner",
+      "id": "adc",
+      "audience": "beginner",
+      "input": "fcfbc94c52512364d45f152ceca505e2420c1a764fbcaaf051ce7447d96f1d8a",
+      "started": "2026-12-20T07:17:38.042Z",
+      "requests": [
+        "ea14118ad6c924e90d94481f22111ba6986900276fb32438c055127297ea579b"
+      ],
+      "http": [
+        200
+      ],
+      "answer": "转动 VR1 会改变它的滑动端在电阻条上的位置，从而改变从 VCC 到 GND 之间取到的分压大小。这个电压经 JP4 默认连通的铜线，从 N$1 送到 A3 网络，再进入 U1 的 AIN3。U1 是一枚 ADS1015 模数转换器，会把 AIN3 上的电压变成数字；主控再通过 SDA、SCL 把数字读走。所以主控读到的数会随手柄转动而变化。实物上要先确认 JP4 的默认铜线没有被割断，否则旋钮电压根本到不了 U1。",
+      "reported": "moonshotai/Kimi-K2.7-Code",
+      "usage": {
+        "prompt_tokens": 2859,
+        "completion_tokens": 1050,
+        "total_tokens": 3909,
+        "completion_tokens_details": {
+          "reasoning_tokens": 873
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 2859
+      },
+      "groundStatus": "linked",
+      "warnings": [],
+      "citations": [
+        "N8",
+        "N4",
+        "N15",
+        "N7",
+        "N13",
+        "N14"
+      ],
+      "ms": 40124,
+      "review": {
+        "note": "分压原理、JP4 默认铜线及 AIN3 都正确，说明了芯片把电压变成数字。对初学者可以少用电源和通信缩写。",
+        "missed": [],
+        "clear": true
+      },
+      "grade": {
+        "chars": 127,
+        "missing": [],
+        "warnings": [],
+        "verdict": "pass"
+      },
+      "offlineReplay": {
+        "request": "ea14118ad6c924e90d94481f22111ba6986900276fb32438c055127297ea579b",
+        "warnings": [],
+        "groundStatus": "linked"
+      }
+    },
+    {
+      "version": "2.19.0",
+      "provider": "siliconflow",
+      "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "caseId": "adc-engineer",
+      "id": "adc",
+      "audience": "engineer",
+      "input": "1861da30283a5ee023ac8d43f6d47fef9120626beb74003abc744e74f0c984db",
+      "started": "2026-12-20T07:17:40.398Z",
+      "requests": [
+        "84fa6010823c0b0580fae2729eac18c225eb3765693d6f027025ec75869d819f"
+      ],
+      "http": [
+        200
+      ],
+      "answer": "ADS1015采集板速览：J4四路→U1：J4.4→U1.4(AIN0)，J4.3→U1.5(AIN1)，J4.2→U1.6(AIN2)，J4.1→U1.7(AIN3)。A3同一网络还直连J3.1；另经JP4.2—JP4.1接VR1.2(WIPER)。JP4为NC_TRACE，默认接通时滑动端才并入A3，实物是否割断待查。U1.8(VDD)→VCC，U1.3(VSS)→GND。J1：J1.4(SCL)→U1.10(SCL)，J1.3(SDA)→U1.9(SDA)。现场断电测JP4.1—JP4.2通断，确认铜线状态。",
+      "reported": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "usage": {
+        "prompt_tokens": 2384,
+        "completion_tokens": 1377,
+        "total_tokens": 3761,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1139
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 2304
+        },
+        "prompt_cache_hit_tokens": 2304,
+        "prompt_cache_miss_tokens": 80
+      },
+      "groundStatus": "linked",
+      "warnings": [],
+      "citations": [
+        "N1",
+        "N2",
+        "N3",
+        "N4",
+        "N7",
+        "N8",
+        "N13",
+        "N14",
+        "N15"
+      ],
+      "ms": 7246,
+      "review": {
+        "note": "J4 四个输入的方向与通道号、JP4 默认接通条件、J1 读数接口均正确，能按脚号检查。",
+        "missed": [],
+        "clear": true
+      },
+      "grade": {
+        "chars": 50,
+        "missing": [],
+        "warnings": [],
+        "verdict": "pass"
+      },
+      "offlineReplay": {
+        "request": "84fa6010823c0b0580fae2729eac18c225eb3765693d6f027025ec75869d819f",
+        "warnings": [],
+        "groundStatus": "linked"
+      }
+    },
+    {
+      "version": "2.19.0",
+      "provider": "siliconflow",
+      "model": "Qwen/Qwen3.8-27B",
+      "caseId": "adc-engineer",
+      "id": "adc",
+      "audience": "engineer",
+      "input": "1861da30283a5ee023ac8d43f6d47fef9120626beb74003abc744e74f0c984db",
+      "started": "2026-12-20T07:17:47.645Z",
+      "requests": [
+        "6df5adfff1dc1427f035a25b7844ba04e4c3a2aec41b9fd5299218fec12605f4"
+      ],
+      "http": [],
+      "answer": "",
+      "warnings": [],
+      "citations": [],
+      "error": "timeout",
+      "ms": 240017,
+      "review": {
+        "note": "首轮等待 240 秒后超时。没有收到可供核对的引脚路径，首轮计为未通过。",
+        "missed": [],
+        "clear": false
+      },
+      "grade": {
+        "chars": 0,
+        "missing": [
+          "A0",
+          "A1",
+          "A2",
+          "A3",
+          "N$1",
+          "VCC",
+          "SCL",
+          "SDA"
+        ],
+        "warnings": [
+          "响应或插件复核未通过",
+          "缺少引用 A0、A1、A2、A3、N$1、VCC、SCL、SDA",
+          "中文长度不合要求",
+          "讲解不够清楚"
+        ],
+        "verdict": "review"
+      },
+      "offlineReplay": {
+        "request": "6df5adfff1dc1427f035a25b7844ba04e4c3a2aec41b9fd5299218fec12605f4"
+      }
+    },
+    {
+      "version": "2.19.0",
+      "provider": "siliconflow",
+      "model": "zai-org/GLM-5.3-Flash",
+      "caseId": "adc-engineer",
+      "id": "adc",
+      "audience": "engineer",
+      "input": "1861da30283a5ee023ac8d43f6d47fef9120626beb74003abc744e74f0c984db",
+      "started": "2026-12-20T07:18:18.167Z",
+      "requests": [
+        "67245e51bcfb736f3ca525f3887d50b17f1a36a25d95238a44bc9d0a401624ad"
+      ],
+      "http": [
+        200
+      ],
+      "answer": "整板速览：四路模拟输入进 U1(ADS1015) 12 位 ADC，A3 备援经 JP4 接 10k 旋钮 VR1，I2C 走 Qwiic 接口 J1/J2。\n输入逐对：J4.4→U1.4(AIN0)=A0[N1]；J4.3→U1.5(AIN1)=A1[N2]；J4.2→U1.6(AIN2)=A2[N3]；J4.1→U1.7(AIN3)=A3[N4]。\nA3 另一来源：N4—JP4.2；JP4.1—N8—VR1.2(WIPER)；VR1 的 CCW=VCC[N15]、CW=GND[N7]。生效条件：JP4 铜线连通（NC_TRACE 默认通，实物是否割断待确认）。\nU1 供电：U1.8(VDD)=VCC[N15]；U1.3(VSS)=GND[N7]。\nJ1 通信脚：J1.3=SDA[N14]（数据），J1.4=SCL[N13]（时钟）。\n现场检查：通断档测 JP4.1↔JP4.2 是否导通（≤电阻档确认铜线未割），再旋 VR1 测 N8 电压应随旋动变化。",
+      "reported": "zai-org/GLM-5.3-Flash",
+      "usage": {
+        "prompt_tokens": 2022,
+        "completion_tokens": 4456,
+        "total_tokens": 6478,
+        "completion_tokens_details": {
+          "reasoning_tokens": 4097
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 2022
+      },
+      "groundStatus": "linked",
+      "warnings": [],
+      "citations": [
+        "N1",
+        "N2",
+        "N3",
+        "N4",
+        "N8",
+        "N13",
+        "N14",
+        "N15",
+        "N7"
+      ],
+      "ms": 91138,
+      "review": {
+        "note": "四路映射与通信脚正确。指出 JP4 默认接通且实物需确认。检查句中的“≤电阻档”有多余符号，前面的通断档检查仍可执行。",
+        "missed": [],
+        "clear": true
+      },
+      "grade": {
+        "chars": 91,
+        "missing": [],
+        "warnings": [],
+        "verdict": "pass"
+      },
+      "offlineReplay": {
+        "request": "67245e51bcfb736f3ca525f3887d50b17f1a36a25d95238a44bc9d0a401624ad",
+        "warnings": [],
+        "groundStatus": "linked"
+      }
+    },
+    {
+      "version": "2.19.0",
+      "provider": "siliconflow",
+      "model": "moonshotai/Kimi-K2.7-Code",
+      "caseId": "adc-engineer",
+      "id": "adc",
+      "audience": "engineer",
+      "input": "1861da30283a5ee023ac8d43f6d47fef9120626beb74003abc744e74f0c984db",
+      "started": "2026-12-20T07:19:49.306Z",
+      "requests": [
+        "4be55204260934d9e2e9590e623bd605c66f9869c8bf5ff60a0963cd15ec54b8"
+      ],
+      "http": [
+        200
+      ],
+      "answer": "本板为ADS1015(U1)四路12-bit ADC接口板。供电：U1.8(VDD)→VCC，U1.3(VSS)→GND。J4输入对应：J4.4(A0)→U1.4(AIN0)；J4.3(A1)→U1.5(AIN1)；J4.2(A2)→U1.6(AIN2)；J4.1(A3)→U1.7(AIN3)。A3另有VR1.2(WIPER)经N8、JP4默认NC_TRACE接入；实物未割断则电位器与外部A3并联。J1通信脚：J1.3为SDA→U1.9，J1.4为SCL→U1.10。现场检查：测JP4.1与JP4.2是否导通，确认VR1是否并联在A3上。",
+      "reported": "moonshotai/Kimi-K2.7-Code",
+      "usage": {
+        "prompt_tokens": 2339,
+        "completion_tokens": 2249,
+        "total_tokens": 4588,
+        "completion_tokens_details": {
+          "reasoning_tokens": 2008
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 2339
+      },
+      "groundStatus": "linked",
+      "warnings": [],
+      "citations": [
+        "N1",
+        "N2",
+        "N3",
+        "N4",
+        "N7",
+        "N8",
+        "N13",
+        "N14",
+        "N15"
+      ],
+      "ms": 81473,
+      "review": {
+        "note": "J4 四路都逐项对应，旋钮经 JP4 到 A3 的并接条件和 J1 通信脚清楚。电阻和通断检查应在断电时进行。",
+        "missed": [],
+        "clear": true
+      },
+      "grade": {
+        "chars": 58,
+        "missing": [],
+        "warnings": [],
+        "verdict": "pass"
+      },
+      "offlineReplay": {
+        "request": "4be55204260934d9e2e9590e623bd605c66f9869c8bf5ff60a0963cd15ec54b8",
+        "warnings": [],
+        "groundStatus": "linked"
+      }
+    },
+    {
+      "version": "2.19.0",
+      "provider": "siliconflow",
+      "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "caseId": "pir-beginner",
+      "id": "pir",
+      "audience": "beginner",
+      "input": "9e247b0483e8a2af96694bc762ff8b18a47b537d18c78b2c62bc65ef91c14591",
+      "started": "2026-12-20T07:21:10.780Z",
+      "requests": [
+        "d8be5ce555ee345c0a64c04cb4afe4517040fc03e5ae2aca4b60eabbd0e098d0"
+      ],
+      "http": [
+        200
+      ],
+      "answer": "有人走过时，松下人体感应器 U1 的输出会变化，并把信号送到单片机 U4。这个信号由 47kΩ 电阻 R5 稳定在低电平附近，再进入 U4 判断。外部控制器接在 J2，通过数据线向单片机询问、接收回答，内容走数据线。时钟线由控制器给出节拍，让一问一答同步。",
+      "reported": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "usage": {
+        "prompt_tokens": 2625,
+        "completion_tokens": 1644,
+        "total_tokens": 4269,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1537
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 2560
+        },
+        "prompt_cache_hit_tokens": 2560,
+        "prompt_cache_miss_tokens": 65
+      },
+      "groundStatus": "linked",
+      "warnings": [],
+      "citations": [
+        "N8",
+        "N5",
+        "N11",
+        "N9",
+        "N3"
+      ],
+      "ms": 8704,
+      "review": {
+        "note": "U1 的输出和 U4 的输入在同一根线上，R5 从这条线接到地。把有人经过时的信号说成稳定在低电平再交给 U4，容易让读者误以为检测信号被固定在低电平。",
+        "missed": [
+          "把下拉作用说成检测时信号稳定在低电平"
+        ],
+        "clear": false
+      },
+      "grade": {
+        "chars": 93,
+        "missing": [],
+        "warnings": [
+          "事实或覆盖问题",
+          "讲解不够清楚"
+        ],
+        "verdict": "review"
+      },
+      "offlineReplay": {
+        "request": "d8be5ce555ee345c0a64c04cb4afe4517040fc03e5ae2aca4b60eabbd0e098d0",
+        "warnings": [],
+        "groundStatus": "linked"
+      }
+    },
+    {
+      "version": "2.19.0",
+      "provider": "siliconflow",
+      "model": "Qwen/Qwen3.8-27B",
+      "caseId": "pir-beginner",
+      "id": "pir",
+      "audience": "beginner",
+      "input": "9e247b0483e8a2af96694bc762ff8b18a47b537d18c78b2c62bc65ef91c14591",
+      "started": "2026-12-20T07:21:19.485Z",
+      "requests": [
+        "b14388e505c4c40b1e29229a493f9b9047eaf7e03035ba795ef0385d79ddce1e"
+      ],
+      "http": [
+        200
+      ],
+      "answer": "U1 发现有人走过时，把信号送给 U4。U4 接住后，让 J2 上的外部控制器能来问。控制器问时，时钟线 SCL 给节拍。数据线 SDA 把有没有人走过的内容传出。",
+      "reported": "Qwen/Qwen3.8-27B",
+      "usage": {
+        "prompt_tokens": 2747,
+        "completion_tokens": 2133,
+        "total_tokens": 4880,
+        "completion_tokens_details": {
+          "reasoning_tokens": 2049
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 2747
+      },
+      "groundStatus": "linked",
+      "warnings": [],
+      "citations": [
+        "N8",
+        "N9",
+        "N11"
+      ],
+      "ms": 119457,
+      "review": {
+        "note": "检测结果从 U1 送到 U4，再由外部控制器通过 J2 查询。时钟线和数据线分工清楚。",
+        "missed": [],
+        "clear": true
+      },
+      "grade": {
+        "chars": 52,
+        "missing": [],
+        "warnings": [],
+        "verdict": "pass"
+      },
+      "offlineReplay": {
+        "request": "b14388e505c4c40b1e29229a493f9b9047eaf7e03035ba795ef0385d79ddce1e",
+        "warnings": [],
+        "groundStatus": "linked"
+      }
+    },
+    {
+      "version": "2.19.0",
+      "provider": "siliconflow",
+      "model": "zai-org/GLM-5.3-Flash",
+      "caseId": "pir-beginner",
+      "id": "pir",
+      "audience": "beginner",
+      "input": "9e247b0483e8a2af96694bc762ff8b18a47b537d18c78b2c62bc65ef91c14591",
+      "started": "2026-12-20T07:21:47.663Z",
+      "requests": [
+        "b110cba1cbee776e7350433b427c703f9ef1937293400589155dc8aa32b2b65d"
+      ],
+      "http": [
+        200
+      ],
+      "answer": "U1 是人体红外传感器，有人经过时它的输出脚产生电平信号。这路信号沿检测线进入单片机 U4 的输入脚，U4 就记下了有人来过。J2 的时钟线由外接控制器提供读写节拍，数据线在两板之间一问一答地传信息。控制器发来询问时，U4 就把有人经过的结果从数据线送回去。J2 同时还连通 3.3V 和地，使两块板能共用电源。",
+      "reported": "zai-org/GLM-5.3-Flash",
+      "usage": {
+        "prompt_tokens": 2381,
+        "completion_tokens": 2181,
+        "total_tokens": 4562,
+        "completion_tokens_details": {
+          "reasoning_tokens": 2049
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 2381
+      },
+      "groundStatus": "linked",
+      "warnings": [],
+      "citations": [
+        "N3",
+        "N5",
+        "N8",
+        "N9",
+        "N11"
+      ],
+      "ms": 47598,
+      "review": {
+        "note": "硬件路径和线的作用正确，但直接说 U4 会“记下”事件。当前题只给出接线，是否保存过去的触发记录要看程序设置。",
+        "missed": [
+          "用原理图推断了软件会保存事件"
+        ],
+        "clear": true
+      },
+      "grade": {
+        "chars": 121,
+        "missing": [],
+        "warnings": [
+          "事实或覆盖问题"
+        ],
+        "verdict": "review"
+      },
+      "offlineReplay": {
+        "request": "b110cba1cbee776e7350433b427c703f9ef1937293400589155dc8aa32b2b65d",
+        "warnings": [],
+        "groundStatus": "linked"
+      }
+    },
+    {
+      "version": "2.19.0",
+      "provider": "siliconflow",
+      "model": "moonshotai/Kimi-K2.7-Code",
+      "caseId": "pir-beginner",
+      "id": "pir",
+      "audience": "beginner",
+      "input": "9e247b0483e8a2af96694bc762ff8b18a47b537d18c78b2c62bc65ef91c14591",
+      "started": "2026-12-20T07:22:35.262Z",
+      "requests": [
+        "63e9bcf527dcc361e57e840af8f419827a8cc5eaa5a968d46a66ba21e647cf72"
+      ],
+      "http": [
+        200
+      ],
+      "answer": "U1 是人体红外传感器，探测到有人经过时，它通过 PIR_OUT 线把信号送给 U4，U4 从 A1 输入端读到变化。外部控制器插在 J2 上，用 I²C 总线与 U4 通信：SCL 这根线像节拍器一样由外部控制器发出时钟，控制谈话节奏；SDA 这根线来回传递数据，外部控制器在上面问 U4“有没人经过”，U4 再把结果放上去回答。",
+      "reported": "moonshotai/Kimi-K2.7-Code",
+      "usage": {
+        "prompt_tokens": 2577,
+        "completion_tokens": 2195,
+        "total_tokens": 4772,
+        "completion_tokens_details": {
+          "reasoning_tokens": 2048
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 2577
+      },
+      "groundStatus": "linked",
+      "warnings": [],
+      "citations": [
+        "N3",
+        "N5",
+        "N8",
+        "N9",
+        "N10",
+        "N11",
+        "N12"
+      ],
+      "ms": 79013,
+      "review": {
+        "note": "用问答解释控制器如何从 U4 获取信息。时钟线和数据线分工正确，传感器的原始输出连到 U4 的 A1。",
+        "missed": [],
+        "clear": true
+      },
+      "grade": {
+        "chars": 104,
+        "missing": [],
+        "warnings": [],
+        "verdict": "pass"
+      },
+      "offlineReplay": {
+        "request": "63e9bcf527dcc361e57e840af8f419827a8cc5eaa5a968d46a66ba21e647cf72",
+        "warnings": [],
+        "groundStatus": "linked"
+      }
+    },
+    {
+      "version": "2.19.0",
+      "provider": "siliconflow",
+      "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "caseId": "pir-engineer",
+      "id": "pir",
+      "audience": "engineer",
+      "input": "c143588ae220ee0b80e8bbf3d8276579e02c37594d50033e6cde160e4582d515",
+      "started": "2026-12-20T07:23:18.943Z",
+      "requests": [
+        "dd8c7929d19de9ce8ae0277730bfcbc24c1d61c61fc7acb489bc354cb540a2e7"
+      ],
+      "http": [
+        200
+      ],
+      "answer": "本板核心为 PIR 传感器 U1 到主控 U4 的感知通路。\n供电：3.3V（N3）接 U4.1、U1.VDD；GND（N5）接 U4.14、U1.GND。\n信号：U1.OUT 经 PIR_OUT（N8）直连 U4.12。R5.2 接 PIR_OUT、R5.1 接 GND，是对地电阻，用于给该线提供稳定电平，并非串联通路。\nJ2 通信线：J2.3（SDA）→U4.7（SDA）；J2.4（SCL）→U4.9（SCL）。J2.2 接 3.3V，J2.1 接 GND。\nJ5.1 不与 U1 原始输出同线：J5.1 属 !INT（N1），与 U4.13 同网，经 R11.1→R11.2 接 INT_R（N6），再由 INT 跳线接至 3.3V（N3）。\n检查：断电测 U1.OUT—U4.12—R5.2 通断，并测 R5.1—GND。",
+      "reported": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "usage": {
+        "prompt_tokens": 2217,
+        "completion_tokens": 2389,
+        "total_tokens": 4606,
+        "completion_tokens_details": {
+          "reasoning_tokens": 2066
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 2048
+        },
+        "prompt_cache_hit_tokens": 2048,
+        "prompt_cache_miss_tokens": 169
+      },
+      "groundStatus": "linked",
+      "warnings": [],
+      "citations": [
+        "N3",
+        "N5",
+        "N8",
+        "N11",
+        "N9",
+        "N1",
+        "N6"
+      ],
+      "ms": 11968,
+      "review": {
+        "note": "U1 输出直接连到 U4.12，R5 是对地支路。通信脚、提醒线和默认接通的跳线位置均与图上对应。",
+        "missed": [],
+        "clear": true
+      },
+      "grade": {
+        "chars": 83,
+        "missing": [],
+        "warnings": [],
+        "verdict": "pass"
+      },
+      "offlineReplay": {
+        "request": "dd8c7929d19de9ce8ae0277730bfcbc24c1d61c61fc7acb489bc354cb540a2e7",
+        "warnings": [],
+        "groundStatus": "linked"
+      }
+    },
+    {
+      "version": "2.19.0",
+      "provider": "siliconflow",
+      "model": "Qwen/Qwen3.8-27B",
+      "caseId": "pir-engineer",
+      "id": "pir",
+      "audience": "engineer",
+      "input": "c143588ae220ee0b80e8bbf3d8276579e02c37594d50033e6cde160e4582d515",
+      "started": "2026-12-20T07:23:30.912Z",
+      "requests": [
+        "3448dc70975c41b11881cb30c76d66f03ea8712b077f5f50e41e0bf4ce4601ab"
+      ],
+      "http": [
+        200
+      ],
+      "answer": "速览核心：U4(ATTINY84-ARDUINO)。\n供电：U4.1(VCC)、U1.VDD 接 3.3V(N3)；U4.14、U1.GND 接 GND(N5)。\n信号：U1.OUT(PIR_OUT,N8)→U4.12(A1/1)。R5 接 PIR_OUT(N8)与 GND(N5)，1kΩ 对地支路/下拉，非串入 U1→U4，具体用途待确认。\nJ2：J2.4(SCL)→U4.9(SCL/SCK/A4)；J2.3(SDA)→U4.7(RX/SDA/SDI/A6)。\nJ5：否，J5.1 在 !INT(N1，U4.13)，另一支经 R11 到 INT_R(N6)；U1.OUT 在 PIR_OUT(N8)。\n检查：测 U1.OUT 与 U4.12 对 GND 是否连通。",
+      "reported": "Qwen/Qwen3.8-27B",
+      "usage": {
+        "prompt_tokens": 2346,
+        "completion_tokens": 4403,
+        "total_tokens": 6749,
+        "completion_tokens_details": {
+          "reasoning_tokens": 4097
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 2346
+      },
+      "groundStatus": "linked",
+      "warnings": [],
+      "citations": [
+        "N3",
+        "N5",
+        "N8",
+        "N9",
+        "N11",
+        "N1",
+        "N6"
+      ],
+      "ms": 195513,
+      "review": {
+        "note": "R5 的下拉位置说对了，阻值却写成 1 千欧，图中为 47 千欧。查信号连通性时应核对 U1.OUT 到 U4.12，两点都不直接接地。",
+        "missed": [
+          "R5 阻值与图纸不符"
+        ],
+        "clear": true
+      },
+      "grade": {
+        "chars": 45,
+        "missing": [],
+        "warnings": [
+          "事实或覆盖问题"
+        ],
+        "verdict": "review"
+      },
+      "offlineReplay": {
+        "request": "3448dc70975c41b11881cb30c76d66f03ea8712b077f5f50e41e0bf4ce4601ab",
+        "warnings": [],
+        "groundStatus": "linked"
+      }
+    },
+    {
+      "version": "2.19.0",
+      "provider": "siliconflow",
+      "model": "zai-org/GLM-5.3-Flash",
+      "caseId": "pir-engineer",
+      "id": "pir",
+      "audience": "engineer",
+      "input": "c143588ae220ee0b80e8bbf3d8276579e02c37594d50033e6cde160e4582d515",
+      "started": "2026-12-20T07:23:54.275Z",
+      "requests": [
+        "b316d8009c6cf44c550a2c50759484e0cf87e1295ffb6e4f15b7e446c922bd1c"
+      ],
+      "http": [
+        200
+      ],
+      "answer": "接手速览：本板将PIR传感器U1(EKMC4607112k)的输出读入ATtiny84 U4，核心位号U1、U4、R5、J2、J5。\n供电：3.3V(N3)至U4.1与U1.VDD，C2去耦、D2为TVS；GND(N5)公共。\n信号：U1.OUT→PIR_OUT(N8)→U4.12；R5(47k)一端接PIR_OUT、另一端接GND，作下拉使无检测时该线有确定参考电平（具体输出结构以U1手册为准）。\nJ2整个Qwiic口四脚：1 GND、2 3.3V、3 SDA、4 SCL；两根通信线单独对位：J2.4→U4.9(SCL/SCK/A4)，J2.3→U4.7(RX/SDA/SDI/A6)，均为直连无串接元件。\nJ5的提醒信号：J5.1在!INT(N1)接U4.13，经R11与INT跳线接3.3V(N3/N6)，与U1原始输出PIR_OUT不是同一根线。\n检查：断电测U4.12与U4.13间应不通，确认两信号独立；上电测U4.12对GND电平并触发PIR看变化。",
+      "reported": "zai-org/GLM-5.3-Flash",
+      "usage": {
+        "prompt_tokens": 1946,
+        "completion_tokens": 4467,
+        "total_tokens": 6413,
+        "completion_tokens_details": {
+          "reasoning_tokens": 4097
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1946
+      },
+      "groundStatus": "linked",
+      "warnings": [],
+      "citations": [
+        "N1",
+        "N3",
+        "N5",
+        "N6",
+        "N8",
+        "N9",
+        "N11"
+      ],
+      "ms": 84976,
+      "review": {
+        "note": "输入与提醒线区分准确，R5 的接地关系、两组通信脚和 TVS 型号类别均与图一致。现场可观察触发时 U4.12 对地电平的变化。",
+        "missed": [],
+        "clear": true
+      },
+      "grade": {
+        "chars": 140,
+        "missing": [],
+        "warnings": [],
+        "verdict": "pass"
+      },
+      "offlineReplay": {
+        "request": "b316d8009c6cf44c550a2c50759484e0cf87e1295ffb6e4f15b7e446c922bd1c",
+        "warnings": [],
+        "groundStatus": "linked"
+      }
+    },
+    {
+      "version": "2.19.0",
+      "provider": "siliconflow",
+      "model": "moonshotai/Kimi-K2.7-Code",
+      "caseId": "pir-engineer",
+      "id": "pir",
+      "audience": "engineer",
+      "input": "c143588ae220ee0b80e8bbf3d8276579e02c37594d50033e6cde160e4582d515",
+      "started": "2026-12-20T07:25:19.252Z",
+      "requests": [
+        "927555d285be5285eb86774c2bc263f78600148eae0bbba09e05d334952d5b77"
+      ],
+      "http": [
+        200
+      ],
+      "answer": "PIR 信号从 U1.OUT 经 N8 到 U4.12(A1)；R5 47k 跨接 N8/GND，是 PIR_OUT 的下拉电阻。J2.3→U4.7(SDA)、J2.4→U4.9(SCL)。J5.1 是 !INT(N1) 接 U4.13，与 U1 原始输出 N8 不是同一根线。检查：测 U1.OUT—U4.12 通断，R5 两端分别对 N8/GND，再测 J2.3—U4.7、J2.4—U4.9。",
+      "reported": "moonshotai/Kimi-K2.7-Code",
+      "usage": {
+        "prompt_tokens": 2165,
+        "completion_tokens": 2045,
+        "total_tokens": 4210,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1863
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 2165
+      },
+      "groundStatus": "linked",
+      "warnings": [],
+      "citations": [
+        "N8",
+        "N5",
+        "N11",
+        "N9",
+        "N1"
+      ],
+      "ms": 74138,
+      "review": {
+        "note": "R5 阻值和下拉支路正确，识别了两条信号线和 J2 的实际通信引脚。能据此定位通断检查的端点。",
+        "missed": [],
+        "clear": true
+      },
+      "grade": {
+        "chars": 38,
+        "missing": [],
+        "warnings": [],
+        "verdict": "pass"
+      },
+      "offlineReplay": {
+        "request": "927555d285be5285eb86774c2bc263f78600148eae0bbba09e05d334952d5b77",
+        "warnings": [],
+        "groundStatus": "linked"
+      }
+    },
+    {
+      "version": "2.19.0",
+      "provider": "siliconflow",
+      "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "caseId": "accel-beginner",
+      "id": "accel",
+      "audience": "beginner",
+      "input": "2d1d5837a22a88634a3f888d6bd1d8131f1ac36fc4bc8f42d9caaec8516b3e1f",
+      "started": "2026-12-20T07:26:33.390Z",
+      "requests": [
+        "83922180d0730a46751e865444fb48e90136c2aff838f3011c993f67d0f6259f"
+      ],
+      "http": [
+        200
+      ],
+      "answer": "这块板上的 U1 是加速度计，晃动时测出速度大小或方向变化得有多快，并转换成电信号。外部控制器通过 J1 的 SDA/PICO 数据线读取问题和数值，SCL/SCK 时钟线只给双方读每一位的节拍；3.3V 和 GND 只负责供电和地。J4 上的 INT1、INT2 是事件线，发生指定事件时用电信号提醒控制器。读数和提醒的前提是相应功能已启用，而接线本身不能证明软件如何设置，也不能确定提醒在什么条件下触发。",
+      "reported": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "usage": {
+        "prompt_tokens": 2578,
+        "completion_tokens": 325,
+        "total_tokens": 2903,
+        "completion_tokens_details": {
+          "reasoning_tokens": 170
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 2560
+        },
+        "prompt_cache_hit_tokens": 2560,
+        "prompt_cache_miss_tokens": 18
+      },
+      "groundStatus": "linked",
+      "warnings": [],
+      "citations": [
+        "N15",
+        "N14",
+        "N2",
+        "N4",
+        "N5",
+        "N6"
+      ],
+      "ms": 3513,
+      "review": {
+        "note": "说明速度改变得多快，区分 J1 的读数和 J4 的事件提醒。数据线一处宜说得更直接，控制器发出询问并收回数值。",
+        "missed": [],
+        "clear": true
+      },
+      "grade": {
+        "chars": 143,
+        "missing": [],
+        "warnings": [],
+        "verdict": "pass"
+      },
+      "offlineReplay": {
+        "request": "83922180d0730a46751e865444fb48e90136c2aff838f3011c993f67d0f6259f",
+        "warnings": [],
+        "groundStatus": "linked"
+      }
+    },
+    {
+      "version": "2.19.0",
+      "provider": "siliconflow",
+      "model": "Qwen/Qwen3.8-27B",
+      "caseId": "accel-beginner",
+      "id": "accel",
+      "audience": "beginner",
+      "input": "2d1d5837a22a88634a3f888d6bd1d8131f1ac36fc4bc8f42d9caaec8516b3e1f",
+      "started": "2026-12-20T07:26:36.903Z",
+      "requests": [
+        "e4ddcf4e83c9d1446494f367bc60fbbb56f5ae276e069c7066dfc2aabd239534"
+      ],
+      "http": [
+        200
+      ],
+      "answer": "晃一下时，U1 加速度计感到板子速度变化，把变化变成数字读数。J1 的数据线传读数，时钟线给节拍，控制器按节拍一问一答读到数值。J4 两根线只在设定事件发生时提醒控制器来读。还须看设置，因为量程、触发条件、通信地址要由芯片配置决定。",
+      "reported": "Qwen/Qwen3.8-27B",
+      "usage": {
+        "prompt_tokens": 2683,
+        "completion_tokens": 2184,
+        "total_tokens": 4867,
+        "completion_tokens_details": {
+          "reasoning_tokens": 2049
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 2683
+      },
+      "groundStatus": "linked",
+      "warnings": [],
+      "citations": [
+        "N2",
+        "N4",
+        "N5",
+        "N6",
+        "N9",
+        "N10",
+        "N14",
+        "N15",
+        "N3",
+        "N1"
+      ],
+      "ms": 74057,
+      "review": {
+        "note": "量程和提醒条件说得清楚，但把通信地址也笼统归入芯片设置。板上 ADR 跳线接到 SDO 引脚，地址选择应和量程、触发条件分开解释。",
+        "missed": [],
+        "clear": false
+      },
+      "grade": {
+        "chars": 96,
+        "missing": [],
+        "warnings": [
+          "讲解不够清楚"
+        ],
+        "verdict": "review"
+      },
+      "offlineReplay": {
+        "request": "e4ddcf4e83c9d1446494f367bc60fbbb56f5ae276e069c7066dfc2aabd239534",
+        "warnings": [],
+        "groundStatus": "linked"
+      }
+    },
+    {
+      "version": "2.19.0",
+      "provider": "siliconflow",
+      "model": "zai-org/GLM-5.3-Flash",
+      "caseId": "accel-beginner",
+      "id": "accel",
+      "audience": "beginner",
+      "input": "2d1d5837a22a88634a3f888d6bd1d8131f1ac36fc4bc8f42d9caaec8516b3e1f",
+      "started": "2026-12-20T07:26:46.425Z",
+      "requests": [
+        "0770afc8ec53ad322fa6750aab0b83d7ec43205e0f95db12da2e4fcafde5b1fe"
+      ],
+      "http": [
+        200
+      ],
+      "answer": "晃动时 U1 感受到加速度大小和方向的快速变化，把测得的数值存在芯片里等读取。控制器经 J1 用两根线取数：一根线只提供节拍，另一根线来回传询问和读数。J4 的两根是事件提醒线，芯片被设置为加速度超过阈值等条件时才用电平通知控制器，只报有事、不报数值。能测到什么幅度、何时提醒都可设置，光看接线图推不出芯片当前的配置。",
+      "reported": "zai-org/GLM-5.3-Flash",
+      "usage": {
+        "prompt_tokens": 2366,
+        "completion_tokens": 1239,
+        "total_tokens": 3605,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1106
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 2366
+      },
+      "groundStatus": "linked",
+      "warnings": [],
+      "citations": [
+        "N2",
+        "N4",
+        "N5",
+        "N6",
+        "N14",
+        "N15"
+      ],
+      "ms": 28533,
+      "review": {
+        "note": "交代了加速度、读数、提醒和软件设置之间的关系，说明了时钟线与数据线的不同作用。",
+        "missed": [],
+        "clear": true
+      },
+      "grade": {
+        "chars": 136,
+        "missing": [],
+        "warnings": [],
+        "verdict": "pass"
+      },
+      "offlineReplay": {
+        "request": "0770afc8ec53ad322fa6750aab0b83d7ec43205e0f95db12da2e4fcafde5b1fe",
+        "warnings": [],
+        "groundStatus": "linked"
+      }
+    },
+    {
+      "version": "2.19.0",
+      "provider": "siliconflow",
+      "model": "moonshotai/Kimi-K2.7-Code",
+      "caseId": "accel-beginner",
+      "id": "accel",
+      "audience": "beginner",
+      "input": "2d1d5837a22a88634a3f888d6bd1d8131f1ac36fc4bc8f42d9caaec8516b3e1f",
+      "started": "2026-12-20T07:27:14.959Z",
+      "requests": [
+        "dd5bd5f6be4d17abe302a9dcebb37fdd514753727879136a824016b55f55addf"
+      ],
+      "http": [
+        200
+      ],
+      "answer": "U1 是加速度计，你晃板子时它测到重力以外的晃动快慢和方向。外部控制器通过 J1 的两根通信线读数：一根按节拍发时钟，另一根来回传问题和我们想要的数值。J4 的两根线是事件提醒，当晃动大小或方式达到你设定条件时，它会拉高/低电平告诉控制器快来看。还得看设置，因为 ADR 跳线决定 I²C 地址，I²C 跳线决定是否用板子上 R2、R3 作数据线上拉，真正响应还要靠程序设定量程、灵敏度等，不是接了线就自动会喊。",
+      "reported": "moonshotai/Kimi-K2.7-Code",
+      "usage": {
+        "prompt_tokens": 2531,
+        "completion_tokens": 2243,
+        "total_tokens": 4774,
+        "completion_tokens_details": {
+          "reasoning_tokens": 2048
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 2531
+      },
+      "groundStatus": "linked",
+      "warnings": [],
+      "citations": [
+        "N2",
+        "N4",
+        "N14",
+        "N15",
+        "N5",
+        "N6",
+        "N3",
+        "N11",
+        "N12",
+        "N9",
+        "N10"
+      ],
+      "ms": 121404,
+      "review": {
+        "note": "加速度描述速度变化得多快。网表不能证明重力分量已被滤掉，原答还把 R2、R3 都写成数据线上拉，其中 R2 接时钟线。",
+        "missed": [
+          "未说明处理条件就排除重力分量",
+          "R2 与 R3 上拉的线路没有区分"
+        ],
+        "clear": true
+      },
+      "grade": {
+        "chars": 160,
+        "missing": [],
+        "warnings": [
+          "事实或覆盖问题"
+        ],
+        "verdict": "review"
+      },
+      "offlineReplay": {
+        "request": "dd5bd5f6be4d17abe302a9dcebb37fdd514753727879136a824016b55f55addf",
+        "warnings": [],
+        "groundStatus": "linked"
+      }
+    },
+    {
+      "version": "2.19.0",
+      "provider": "siliconflow",
+      "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "caseId": "accel-engineer",
+      "id": "accel",
+      "audience": "engineer",
+      "input": "2ce060851ab589bc00610dfe8abc8c9ec2160199457a3419043328c3d6bc94f5",
+      "started": "2026-12-20T07:27:50.961Z",
+      "requests": [
+        "94562a3be9e76cdceb120b4bf6dce9d4bdaec1454fb113f39230a3acc1e8b968"
+      ],
+      "http": [
+        200
+      ],
+      "answer": "BMA400 加速计接口速览（核心 U1，接口 J1、J4）。\n供电：U1.3(VDDIO) 接 3.3V[N2]；U1.7(VDD) 接 3.3V[N2]。\n数据/时钟：J1.4(SCL/SCK) ↔ U1.12(SCX)[N14]；J1.3(SDA/PICO) ↔ U1.2(SDX)[N15]。\n事件线：U1.5(INT1) → J4.1[N5]；U1.6(INT2) → J4.2[N6]。\n待查：读不到数据时，断电测 J1.4 至 U1.12、J1.3 至 U1.2 的通断。",
+      "reported": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "usage": {
+        "prompt_tokens": 2044,
+        "completion_tokens": 1735,
+        "total_tokens": 3779,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1525
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 1788
+      },
+      "groundStatus": "linked",
+      "warnings": [],
+      "citations": [
+        "N2",
+        "N14",
+        "N15",
+        "N5",
+        "N6"
+      ],
+      "ms": 8854,
+      "review": {
+        "note": "两路电源、两根通信线和两根提醒线逐项对应，给出断电查线的实际端点。",
+        "missed": [],
+        "clear": true
+      },
+      "grade": {
+        "chars": 38,
+        "missing": [],
+        "warnings": [],
+        "verdict": "pass"
+      },
+      "offlineReplay": {
+        "request": "94562a3be9e76cdceb120b4bf6dce9d4bdaec1454fb113f39230a3acc1e8b968",
+        "warnings": [],
+        "groundStatus": "linked"
+      }
+    },
+    {
+      "version": "2.19.0",
+      "provider": "siliconflow",
+      "model": "Qwen/Qwen3.8-27B",
+      "caseId": "accel-engineer",
+      "id": "accel",
+      "audience": "engineer",
+      "input": "2ce060851ab589bc00610dfe8abc8c9ec2160199457a3419043328c3d6bc94f5",
+      "started": "2026-12-20T07:27:59.815Z",
+      "requests": [
+        "258a876fd3e79bcd5158011f1a83031a5fe236d641f063705ec0296d0f192649"
+      ],
+      "http": [
+        200
+      ],
+      "answer": "U1(BMA400) 为 I2C 加速度计接手速览：\n供电：U1.3(VDDIO) → 3.3V；U1.7(VDD) → 3.3V。\n信号：J1.4 → U1.12，网名 SCL/SCK；J1.3 → U1.2，网名 SDA/PICO。\n事件：J4.1 → U1.5(INT1)；J4.2 → U1.6(INT2)。\n读不到数据时，检查 J1.4 与 U1.12 的 SCL/SCK 网络在通信时是否有跳变。",
+      "reported": "Qwen/Qwen3.8-27B",
+      "usage": {
+        "prompt_tokens": 2154,
+        "completion_tokens": 4302,
+        "total_tokens": 6456,
+        "completion_tokens_details": {
+          "reasoning_tokens": 4097
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 2154
+      },
+      "groundStatus": "linked",
+      "warnings": [],
+      "citations": [
+        "N2",
+        "N14",
+        "N15",
+        "N5",
+        "N6"
+      ],
+      "ms": 173682,
+      "review": {
+        "note": "供电和 J1、J4 四条信号的脚号正确，提出在通信时观察时钟线是否有跳变。",
+        "missed": [],
+        "clear": true
+      },
+      "grade": {
+        "chars": 40,
+        "missing": [],
+        "warnings": [],
+        "verdict": "pass"
+      },
+      "offlineReplay": {
+        "request": "258a876fd3e79bcd5158011f1a83031a5fe236d641f063705ec0296d0f192649",
+        "warnings": [],
+        "groundStatus": "linked"
+      }
+    },
+    {
+      "version": "2.19.0",
+      "provider": "siliconflow",
+      "model": "zai-org/GLM-5.3-Flash",
+      "caseId": "accel-engineer",
+      "id": "accel",
+      "audience": "engineer",
+      "input": "2ce060851ab589bc00610dfe8abc8c9ec2160199457a3419043328c3d6bc94f5",
+      "started": "2026-12-20T07:29:16.364Z",
+      "requests": [
+        "2356823d76426d457e237495cdc1628288a3facb208bb4fc9ee68023bb80e70f"
+      ],
+      "http": [
+        200
+      ],
+      "answer": "BMA400（U1）接手速览。供电：U1.3(VDDIO) 与 U1.7(VDD) 均接 3.3V 网络[N2]，U1.8/U1.9 接 GND[N4]。J1 至 U1：J1.4(SCL)→U1.12(SCX)[N14 SCL/SCK]；J1.3(SDA)→U1.2(SDX)[N15 SDA/PICO]。J4 事件线：J4.1→U1.5(INT1)[N5]；J4.2→U1.6(INT2)[N6]。读不到数据时：先测 U1.3/U1.7 对 GND 是否 3.3V，再查 I2C 跳线是否接通 R2/R3 自 3.3V[N2] 到 SCL/SDA[N14/N15] 的上拉[N9/N10]。",
+      "reported": "zai-org/GLM-5.3-Flash",
+      "usage": {
+        "prompt_tokens": 1802,
+        "completion_tokens": 2882,
+        "total_tokens": 4684,
+        "completion_tokens_details": {
+          "reasoning_tokens": 2636
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1802
+      },
+      "groundStatus": "linked",
+      "warnings": [],
+      "citations": [
+        "N2",
+        "N4",
+        "N5",
+        "N6",
+        "N9",
+        "N10",
+        "N14",
+        "N15"
+      ],
+      "ms": 51458,
+      "review": {
+        "note": "供电、两组接口脚号和 R2/R3 的上拉通路可在图中逐项核对，检查建议具体。",
+        "missed": [],
+        "clear": true
+      },
+      "grade": {
+        "chars": 40,
+        "missing": [],
+        "warnings": [],
+        "verdict": "pass"
+      },
+      "offlineReplay": {
+        "request": "2356823d76426d457e237495cdc1628288a3facb208bb4fc9ee68023bb80e70f",
+        "warnings": [],
+        "groundStatus": "linked"
+      }
+    },
+    {
+      "version": "2.19.0",
+      "provider": "siliconflow",
+      "model": "moonshotai/Kimi-K2.7-Code",
+      "caseId": "accel-engineer",
+      "id": "accel",
+      "audience": "engineer",
+      "input": "2ce060851ab589bc00610dfe8abc8c9ec2160199457a3419043328c3d6bc94f5",
+      "started": "2026-12-20T07:30:07.823Z",
+      "requests": [
+        "1642714e3d7823c516ab319cfe06d91b8657f36b4131f0abf7eeb8797d21e5cc"
+      ],
+      "http": [
+        200
+      ],
+      "answer": "本板为 BMA400 加速度计 Qwiic 扩展板，核心位号 U1。供电：U1.3(VDDIO)、U1.7(VDD) 均接 3.3V。J1.4(SCL/SCK) → U1.12(SCX)；J1.3(SDA/PICO) → U1.2(SDX)。J4.1(INT1) → U1.5(INT1)；J4.2(INT2) → U1.6(INT2)。读不到数据时，先用示波器测 J1.4/3 到 U1.12/2 的 SCL/SDA 是否有波形且被 R2/R3 上拉至 3.3V，再量 U1.10(!CS!) 是否经 R6 被拉到 3.3V。",
+      "reported": "moonshotai/Kimi-K2.7-Code",
+      "usage": {
+        "prompt_tokens": 1995,
+        "completion_tokens": 3458,
+        "total_tokens": 5453,
+        "completion_tokens_details": {
+          "reasoning_tokens": 3225
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1995
+      },
+      "groundStatus": "linked",
+      "warnings": [],
+      "citations": [
+        "N2",
+        "N14",
+        "N9",
+        "N15",
+        "N10",
+        "N5",
+        "N6",
+        "N1",
+        "N13"
+      ],
+      "ms": 125808,
+      "review": {
+        "note": "供电、时钟和数据、两条事件线的对应脚均正确。现场核实时还应确认上拉跳线是否接通。",
+        "missed": [],
+        "clear": true
+      },
+      "grade": {
+        "chars": 50,
+        "missing": [],
+        "warnings": [],
+        "verdict": "pass"
+      },
+      "offlineReplay": {
+        "request": "1642714e3d7823c516ab319cfe06d91b8657f36b4131f0abf7eeb8797d21e5cc",
+        "warnings": [],
+        "groundStatus": "linked"
+      }
+    },
+    {
+      "version": "2.19.0",
+      "provider": "siliconflow",
+      "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "caseId": "servo-beginner",
+      "id": "servo",
+      "audience": "beginner",
+      "input": "f0510561fe32019829f14c60517971b1b0cf34f3f70dd3593854245b990639d8",
+      "started": "2026-12-20T07:30:53.498Z",
+      "requests": [
+        "cabde27263e7c588ca0c381b9f6bd8634f05ba9edcb7055deda280641139beeb"
+      ],
+      "http": [
+        200
+      ],
+      "answer": "信号每次维持高电压的时间长短，表示舵机要转到哪里。控制器从 JP3 经数据线和时钟线指挥芯片 U1，由它应答。U1 第 0 路输出经串联电阻 R13 送到 JP2 的信号脚。舵机动力电从 J1 正极经电子开关 Q1 到 JP2 电源脚，再经地脚回 J1 负极。",
+      "reported": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "usage": {
+        "prompt_tokens": 6094,
+        "completion_tokens": 1632,
+        "total_tokens": 7726,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1513
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 1024
+        },
+        "prompt_cache_hit_tokens": 1024,
+        "prompt_cache_miss_tokens": 5070
+      },
+      "groundStatus": "linked",
+      "warnings": [],
+      "citations": [
+        "N44",
+        "N45",
+        "N27",
+        "N25",
+        "N43",
+        "N1",
+        "N8"
+      ],
+      "ms": 9258,
+      "review": {
+        "note": "先用保持高电压的时长解释目标位置，再说清 JP3、U1、R13、JP2 的顺序，并单独追踪 J1 经 Q1 供电和回流。",
+        "missed": [],
+        "clear": true
+      },
+      "grade": {
+        "chars": 82,
+        "missing": [],
+        "warnings": [],
+        "verdict": "pass"
+      },
+      "offlineReplay": {
+        "request": "cabde27263e7c588ca0c381b9f6bd8634f05ba9edcb7055deda280641139beeb",
+        "warnings": [],
+        "groundStatus": "linked"
+      }
+    },
+    {
+      "version": "2.19.0",
+      "provider": "siliconflow",
+      "model": "Qwen/Qwen3.8-27B",
+      "caseId": "servo-beginner",
+      "id": "servo",
+      "audience": "beginner",
+      "input": "f0510561fe32019829f14c60517971b1b0cf34f3f70dd3593854245b990639d8",
+      "started": "2026-12-20T07:31:02.757Z",
+      "requests": [
+        "0956894495e38d41acf8e34f5d034f167cc518a6734f6307f2ce0a0fb6aa6396"
+      ],
+      "http": [
+        200
+      ],
+      "answer": "这板用 U1 的 PWM0 信号指挥第 0 路舵机。高电压每次持续的时间长短，表示舵机要转到哪里。控制器从 JP3 的 SCL 和 SDA 发指令，U1 再把 PWM0 经 R13 送到 JP2 的第 0 路信号线。J1 的动力电经 Q1 到 5.0V 网络，再走 JP2 给舵机。舵机回线从 JP2 到 GND，最后回到 J1。",
+      "reported": "Qwen/Qwen3.8-27B",
+      "usage": {
+        "prompt_tokens": 6737,
+        "completion_tokens": 2221,
+        "total_tokens": 8958,
+        "completion_tokens_details": {
+          "reasoning_tokens": 2049
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 6737
+      },
+      "groundStatus": "linked",
+      "warnings": [],
+      "citations": [
+        "N44",
+        "N45",
+        "N27",
+        "N25",
+        "N43",
+        "N1",
+        "N8",
+        "N26"
+      ],
+      "ms": 87904,
+      "review": {
+        "note": "说明了每个脉冲高电压维持多久与目标位置的关系。控制信号经过 R13，J1 经 Q1 给舵机供电，路径清楚。",
+        "missed": [],
+        "clear": true
+      },
+      "grade": {
+        "chars": 76,
+        "missing": [],
+        "warnings": [],
+        "verdict": "pass"
+      },
+      "offlineReplay": {
+        "request": "0956894495e38d41acf8e34f5d034f167cc518a6734f6307f2ce0a0fb6aa6396",
+        "warnings": [],
+        "groundStatus": "linked"
+      }
+    },
+    {
+      "version": "2.19.0",
+      "provider": "siliconflow",
+      "model": "zai-org/GLM-5.3-Flash",
+      "caseId": "servo-beginner",
+      "id": "servo",
+      "audience": "beginner",
+      "input": "f0510561fe32019829f14c60517971b1b0cf34f3f70dd3593854245b990639d8",
+      "started": "2026-12-20T07:32:13.631Z",
+      "requests": [
+        "6667a5fcfd20269f456ac486b43381da9567f87bd4613ee44d4b1afa1eacf11b"
+      ],
+      "http": [
+        200
+      ],
+      "answer": "外部控制器把两根通信线的指令送进 JP3，电阻 R2 让这两根线平时保持高电平，指令进入 PWM 芯片 U1。U1 收到命令后从第 0 路 PWM0 输出脉冲，经电阻 R13 里一颗 220 欧电阻送到 JP2 的信号脚；脉冲每次维持高电压的时间长短表示舵机要转到哪里，具体角度由舵机规格决定。从 J1 供电时，动力电经 P 沟道开关管 Q1 进入 5V 电网，再接到 JP2 的电源脚，地线由 J1 的另一端回电源。",
+      "reported": "zai-org/GLM-5.3-Flash",
+      "usage": {
+        "prompt_tokens": 5582,
+        "completion_tokens": 2234,
+        "total_tokens": 7816,
+        "completion_tokens_details": {
+          "reasoning_tokens": 2049
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 5582
+      },
+      "groundStatus": "linked",
+      "warnings": [],
+      "citations": [
+        "N44",
+        "N45",
+        "N2",
+        "N46",
+        "N27",
+        "N25",
+        "N43",
+        "N1",
+        "N8"
+      ],
+      "ms": 50084,
+      "review": {
+        "note": "R2 的两节上拉、R13 的限流路径与 Q1 所在的电源通路都可定位。讲清了脉冲长短与目标位置的关系。",
+        "missed": [],
+        "clear": true
+      },
+      "grade": {
+        "chars": 131,
+        "missing": [],
+        "warnings": [],
+        "verdict": "pass"
+      },
+      "offlineReplay": {
+        "request": "6667a5fcfd20269f456ac486b43381da9567f87bd4613ee44d4b1afa1eacf11b",
+        "warnings": [],
+        "groundStatus": "linked"
+      }
+    },
+    {
+      "version": "2.19.0",
+      "provider": "siliconflow",
+      "model": "moonshotai/Kimi-K2.7-Code",
+      "caseId": "servo-beginner",
+      "id": "servo",
+      "audience": "beginner",
+      "input": "f0510561fe32019829f14c60517971b1b0cf34f3f70dd3593854245b990639d8",
+      "started": "2026-12-20T07:32:30.663Z",
+      "requests": [
+        "c14358d1d29a0c617825c8e2dd648d8a5425defd120d09d320323c11546882b7"
+      ],
+      "http": [
+        200
+      ],
+      "answer": "PCA9685 用脉冲中高电平持续的时间告诉舵机转到哪里。外部控制器通过 JP3 的 I²C 接口把命令送到芯片 U1。U1 的 PWM0 输出经电阻 R13 的一节送到 JP2 的 0 号舵机插针。若从 J1 给舵机供电，电流经 P 沟道 MOS 管 Q1 后到达 5.0V 排针，再注入 JP1/JP2 等接口的电源脚；舵机地线则经这些接口的 GND 脚回到 J1.2。",
+      "reported": "moonshotai/Kimi-K2.7-Code",
+      "usage": {
+        "prompt_tokens": 6102,
+        "completion_tokens": 1624,
+        "total_tokens": 7726,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1452
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 6102
+      },
+      "groundStatus": "linked",
+      "warnings": [],
+      "citations": [
+        "N44",
+        "N45",
+        "N27",
+        "N22",
+        "N43",
+        "N1",
+        "N8"
+      ],
+      "ms": 63120,
+      "review": {
+        "note": "控制与动力路径和脉冲的作用讲对了，原答引用没有覆盖 R13.5 至 JP2.10 的 N$9，按既定引用规则不能通过。",
+        "missed": [],
+        "clear": true
+      },
+      "grade": {
+        "chars": 96,
+        "missing": [
+          "N$9"
+        ],
+        "warnings": [
+          "缺少引用 N$9"
+        ],
+        "verdict": "review"
+      },
+      "offlineReplay": {
+        "request": "c14358d1d29a0c617825c8e2dd648d8a5425defd120d09d320323c11546882b7",
+        "warnings": [],
+        "groundStatus": "linked"
+      }
+    },
+    {
+      "version": "2.19.0",
+      "provider": "siliconflow",
+      "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "caseId": "servo-engineer",
+      "id": "servo",
+      "audience": "engineer",
+      "input": "5caefbdd96f18cf9c262d3a91aa498b04245f1ecbf7c23d559d47dda68eb7719",
+      "started": "2026-12-20T07:33:03.716Z",
+      "requests": [
+        "404fb3b3d4df67fe3c51dad695eecc232397f5002eb17c8778a7a8d9a67e7414"
+      ],
+      "http": [
+        200
+      ],
+      "answer": "用途：U1(PCA9685) PWM 扩展与舵机电源分配。逻辑/I²C：JP3.2(VCC)→U1.28(VDD)；JP3.4(SCL)→U1.26(SCL)；JP3.3(SDA)→U1.27(SDA)。PWM0：U1.6(PWM0)→R13第4节(R13.4/R13.5)→JP2.10，对应三针为JP2.10信号、JP2.11=5.0V、JP2.12=GND。舵机电源：J1.1(PWRIN)→Q1.3(D)，经Q1受控路径到Q1.2(S)→5.0V→JP2.11；J1.2和Q1.1(G)接GND。现场检查：断电测U1.6—R13.4及R13.5—JP2.10通断，上电测JP2.10与JP2.12间控制输出，不预设结果。",
+      "reported": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "usage": {
+        "prompt_tokens": 5492,
+        "completion_tokens": 3347,
+        "total_tokens": 8839,
+        "completion_tokens_details": {
+          "reasoning_tokens": 3073
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 5376
+        },
+        "prompt_cache_hit_tokens": 5376,
+        "prompt_cache_miss_tokens": 116
+      },
+      "groundStatus": "linked",
+      "warnings": [],
+      "citations": [
+        "N46",
+        "N44",
+        "N45",
+        "N27",
+        "N25",
+        "N1",
+        "N8",
+        "N43"
+      ],
+      "ms": 14989,
+      "review": {
+        "note": "实查原图 R13 的 G$4，两个焊盘为 4 和 5。JP2 三针、供电与信号路径均正确，区分了断电检查走线和上电观察波形。",
+        "missed": [],
+        "clear": true
+      },
+      "grade": {
+        "chars": 58,
+        "missing": [],
+        "warnings": [],
+        "verdict": "pass"
+      },
+      "offlineReplay": {
+        "request": "404fb3b3d4df67fe3c51dad695eecc232397f5002eb17c8778a7a8d9a67e7414",
+        "warnings": [],
+        "groundStatus": "linked"
+      }
+    },
+    {
+      "version": "2.19.0",
+      "provider": "siliconflow",
+      "model": "Qwen/Qwen3.8-27B",
+      "caseId": "servo-engineer",
+      "id": "servo",
+      "audience": "engineer",
+      "input": "5caefbdd96f18cf9c262d3a91aa498b04245f1ecbf7c23d559d47dda68eb7719",
+      "started": "2026-12-20T07:33:18.706Z",
+      "requests": [
+        "ed287c9716cf62d9f3b40a82ce6485dc5efabe66f58bdad4de7d1cfcc0bb058f"
+      ],
+      "http": [
+        200
+      ],
+      "answer": "速览：核心为 U1(PCA9685)。JP3.2 VCC→U1.28 VDD；JP3.4 SCL→U1.26 SCL；JP3.3 SDA→U1.27 SDA。PWM0：U1.6→R13.4(1)→R13.5(2)→JP2.10。JP2 三针：JP2.10 信号，JP2.11 5.0V，JP2.12 GND。J1.1→Q1.3(D)→Q1.2(S)→5.0V，至 JP1–JP6 的 2/5/8/11；J1.2 GND。现场检查：示波器在 JP2.10 对 JP2.12 测 PWM0 输出。",
+      "reported": "Qwen/Qwen3.8-27B",
+      "usage": {
+        "prompt_tokens": 6135,
+        "completion_tokens": 4349,
+        "total_tokens": 10484,
+        "completion_tokens_details": {
+          "reasoning_tokens": 4097
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 6135
+      },
+      "groundStatus": "linked",
+      "warnings": [],
+      "citations": [
+        "N46",
+        "N44",
+        "N45",
+        "N27",
+        "N25",
+        "N1",
+        "N8",
+        "N43"
+      ],
+      "ms": 182025,
+      "review": {
+        "note": "主通道和 R13 两个脚正确，但把 JP1 至 JP6 全部归为相同供电排针。JP3、JP4 的 5.0V 在第 1 脚，第 2 脚为 VCC，第 5 脚为 OE。",
+        "missed": [
+          "JP3、JP4 的 5.0V 脚号与图纸不符"
+        ],
+        "clear": true
+      },
+      "grade": {
+        "chars": 23,
+        "missing": [],
+        "warnings": [
+          "事实或覆盖问题"
+        ],
+        "verdict": "review"
+      },
+      "offlineReplay": {
+        "request": "ed287c9716cf62d9f3b40a82ce6485dc5efabe66f58bdad4de7d1cfcc0bb058f",
+        "warnings": [],
+        "groundStatus": "linked"
+      }
+    },
+    {
+      "version": "2.19.0",
+      "provider": "siliconflow",
+      "model": "zai-org/GLM-5.3-Flash",
+      "caseId": "servo-engineer",
+      "id": "servo",
+      "audience": "engineer",
+      "input": "5caefbdd96f18cf9c262d3a91aa498b04245f1ecbf7c23d559d47dda68eb7719",
+      "started": "2026-12-20T07:33:33.784Z",
+      "requests": [
+        "704ea1df39a3a79e9d46f9a325356cd13b83a8a5f8c30fdbc27e7a2fae71fc10"
+      ],
+      "http": [
+        200
+      ],
+      "answer": "接手速览：本板为 U1(PCA9685) 16路PWM舵机驱动板。\n逻辑口 JP3：JP3.2(VCC)→U1.28(VDD) 供电；JP3.4(SCL)→U1.26(SCL) 时钟；JP3.3(SDA)→U1.27(SDA) 数据。\nPWM0 通路：U1.6→R13(脚4→8，220Ω)→JP2.10；这组三针：JP2.10 信号、JP2.11 5.0V 电源、JP2.12 地(GND)。\n舵机电源：J1.1(PWRIN)→Q1.3(D)，Q1.2(S)→5.0V 总线→JP2.11 等舵机电源脚；Q1.1(G) 接 GND，导通状态待实测；J1.2 接 GND。\n现场检查：上电后用示波器测 JP2.10 对 JP2.12，确认 PWM0 是否输出。",
+      "reported": "zai-org/GLM-5.3-Flash",
+      "usage": {
+        "prompt_tokens": 4888,
+        "completion_tokens": 3947,
+        "total_tokens": 8835,
+        "completion_tokens_details": {
+          "reasoning_tokens": 3672
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 4888
+      },
+      "groundStatus": "linked",
+      "warnings": [],
+      "citations": [
+        "N46",
+        "N44",
+        "N45",
+        "N27",
+        "N25",
+        "N1",
+        "N8",
+        "N43"
+      ],
+      "ms": 70654,
+      "review": {
+        "note": "第 0 路在 R13 上从 4 脚到 5 脚，原答误写成 4 脚到 8 脚。查原图的排阻定义，8 脚实际与 1 脚属于同一节。",
+        "missed": [
+          "R13 的配对焊盘错误"
+        ],
+        "clear": true
+      },
+      "grade": {
+        "chars": 74,
+        "missing": [],
+        "warnings": [
+          "事实或覆盖问题"
+        ],
+        "verdict": "review"
+      },
+      "offlineReplay": {
+        "request": "704ea1df39a3a79e9d46f9a325356cd13b83a8a5f8c30fdbc27e7a2fae71fc10",
+        "warnings": [],
+        "groundStatus": "linked"
+      }
+    },
+    {
+      "version": "2.19.0",
+      "provider": "siliconflow",
+      "model": "moonshotai/Kimi-K2.7-Code",
+      "caseId": "servo-engineer",
+      "id": "servo",
+      "audience": "engineer",
+      "input": "5caefbdd96f18cf9c262d3a91aa498b04245f1ecbf7c23d559d47dda68eb7719",
+      "started": "2026-12-20T07:34:44.439Z",
+      "requests": [
+        "b293ffe90684b973ba40d7f2e2c2ae93ce1614479a79645be7f6baf766788dcc"
+      ],
+      "http": [
+        200
+      ],
+      "answer": "本板为 PCA9685 I2C PWM 驱动，核心 U1。JP3 逻辑接口：JP3.2(VCC)→U1.28(VDD)；JP3.4(SCL)→U1.26；JP3.3(SDA)→U1.27。PWM0 从 U1.6 经 R13 的 PWM0 节（R13.4→R13.5）到 JP2.10(N$9)，同列三针：JP2.10=信号、JP2.11=5.0V、JP2.12=GND。舵机电源由 J1.1(PWRIN) 经 Q1.3(D)→Q1.2(S) 到 5.0V 母线。现场查 JP2.10 对地波形，并测 JP3.5(#OE→U1.23) 电平。",
+      "reported": "moonshotai/Kimi-K2.7-Code",
+      "usage": {
+        "prompt_tokens": 5441,
+        "completion_tokens": 3221,
+        "total_tokens": 8662,
+        "completion_tokens_details": {
+          "reasoning_tokens": 2982
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 5441
+      },
+      "groundStatus": "linked",
+      "warnings": [],
+      "citations": [
+        "N46",
+        "N44",
+        "N45",
+        "N27",
+        "N25",
+        "N1",
+        "N8",
+        "N43",
+        "N26"
+      ],
+      "ms": 121458,
+      "review": {
+        "note": "R13 的 4、5 脚和 JP2 三针位置正确。除检查输出波形，还指出 JP3.5 接 U1.23，可核对输出使能状态。",
+        "missed": [],
+        "clear": true
+      },
+      "grade": {
+        "chars": 42,
+        "missing": [],
+        "warnings": [],
+        "verdict": "pass"
+      },
+      "offlineReplay": {
+        "request": "b293ffe90684b973ba40d7f2e2c2ae93ce1614479a79645be7f6baf766788dcc",
+        "warnings": [],
+        "groundStatus": "linked"
+      }
+    }
+  ],
+  "retries": [
+    {
+      "version": "2.19.0",
+      "provider": "siliconflow",
+      "model": "Qwen/Qwen3.8-27B",
+      "caseId": "audio-engineer",
+      "id": "audio",
+      "audience": "engineer",
+      "input": "50a15bb6dcf6f85d83f6bcb7a54cd24b02914fc5f0d122d50343e44447961a55",
+      "started": "2026-12-20T07:16:41.338Z",
+      "requests": [
+        "69a6efef885a9b1757a0f953e4fb9df282ec50484c350b1c2aad6c17da55861c"
+      ],
+      "http": [
+        200
+      ],
+      "answer": "先查 X1 数字输入/音频输出主通路，核心为 X1、JP2、R4/R6。供电：U2(3.3V稳压) 的 U2.5(OUT)→3.3V→FB1(磁珠) 的 FB1.2→FB1.1→AVDD→X1.8(AVDD)、X1.1(CPVDD)。数字音频：JP2.4(DATA_IN)→X1.14(DIN)；JP2.3(WORDSEL_IN)→X1.15(LRCK)；JP2.5(BITCLK_IN)→X1.13(BCLK)。左声道：X1.6(OUTL)→R4(470Ω串阻)→JP2.6(OUTL)；右声道：X1.7(OUTR)→R6(470Ω串阻)→JP2.8(OUTR)。待查：通电核实 X1.8(AVDD)/FB1.1 是否建立 3.3V。",
+      "reported": "Qwen/Qwen3.8-27B",
+      "usage": {
+        "prompt_tokens": 3512,
+        "completion_tokens": 4374,
+        "total_tokens": 7886,
+        "completion_tokens_details": {
+          "reasoning_tokens": 4097
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 3512
+      },
+      "groundStatus": "linked",
+      "warnings": [],
+      "citations": [
+        "N4",
+        "N7",
+        "N20",
+        "N13",
+        "N15",
+        "N12",
+        "N16",
+        "N1",
+        "N3"
+      ],
+      "ms": 237964,
+      "deadlineMs": 480000,
+      "review": {
+        "note": "补测收到完整答案，数字三线、左右输出、U2 经 FB1 的供电和实物检查项都正确。",
+        "missed": [],
+        "clear": true
+      },
+      "grade": {
+        "chars": 48,
+        "missing": [],
+        "warnings": [],
+        "verdict": "pass"
+      },
+      "offlineReplay": {
+        "request": "69a6efef885a9b1757a0f953e4fb9df282ec50484c350b1c2aad6c17da55861c",
+        "warnings": [],
+        "groundStatus": "linked"
+      }
+    },
+    {
+      "version": "2.19.0",
+      "provider": "siliconflow",
+      "model": "Qwen/Qwen3.8-27B",
+      "caseId": "adc-engineer",
+      "id": "adc",
+      "audience": "engineer",
+      "input": "1861da30283a5ee023ac8d43f6d47fef9120626beb74003abc744e74f0c984db",
+      "started": "2026-12-20T07:22:00.626Z",
+      "requests": [
+        "6df5adfff1dc1427f035a25b7844ba04e4c3a2aec41b9fd5299218fec12605f4"
+      ],
+      "http": [
+        200
+      ],
+      "answer": "用于核对 J4/U1/J1：J4.4→U1.4(AIN0)、J4.3→U1.5(AIN1)、J4.2→U1.6(AIN2)、J4.1→U1.7(AIN3)。\nA3 另可由 VR1.2(WIPER) 经 JP4 接入：VR1.2(WIPER)→JP4.1，JP4.2→A3；JP4 为 NC_TRACE，设计默认接通，生效前提是铜线未割断。\nU1.8(VDD)←VCC，U1.3(VSS)→GND；J1：J1.1=GND、J1.2=VCC、J1.3=SDA、J1.4=SCL。U1.9(SDA)→J1.3、U1.10(SCL)→J1.4。\n检查：通断测 JP4.1—JP4.2，确认该 NC_TRACE 是否割断。",
+      "reported": "Qwen/Qwen3.8-27B",
+      "usage": {
+        "prompt_tokens": 2547,
+        "completion_tokens": 4127,
+        "total_tokens": 6674,
+        "completion_tokens_details": {
+          "reasoning_tokens": 3840
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 2547
+      },
+      "groundStatus": "linked",
+      "warnings": [],
+      "citations": [
+        "N1",
+        "N2",
+        "N3",
+        "N4",
+        "N8",
+        "N7",
+        "N15",
+        "N14",
+        "N13"
+      ],
+      "ms": 186011,
+      "deadlineMs": 480000,
+      "review": {
+        "note": "补测给出了四组对应脚号、JP4 两端和默认接通条件，供电、通信和检查位置正确。",
+        "missed": [],
+        "clear": true
+      },
+      "grade": {
+        "chars": 39,
+        "missing": [],
+        "warnings": [],
+        "verdict": "pass"
+      },
+      "offlineReplay": {
+        "request": "6df5adfff1dc1427f035a25b7844ba04e4c3a2aec41b9fd5299218fec12605f4",
+        "warnings": [],
+        "groundStatus": "linked"
+      }
+    }
+  ],
+  "summary": {
+    "deepseek": {
+      "questions": 14,
+      "received": 14,
+      "pass": 12,
+      "review": 2,
+      "easy": 4,
+      "engineer": 6,
+      "uno": 2,
+      "medianSeconds": 8.8,
+      "easySeconds": 8.9,
+      "engineerSeconds": 10,
+      "timeouts": 0,
+      "retries": 0,
+      "retryPass": 0
+    },
+    "qwen": {
+      "questions": 14,
+      "received": 12,
+      "pass": 8,
+      "review": 6,
+      "easy": 4,
+      "engineer": 2,
+      "uno": 2,
+      "medianSeconds": 146.6,
+      "easySeconds": 114.4,
+      "engineerSeconds": 188.3,
+      "timeouts": 2,
+      "retries": 2,
+      "retryPass": 2
+    },
+    "zhipu": {
+      "questions": 14,
+      "received": 14,
+      "pass": 9,
+      "review": 5,
+      "easy": 3,
+      "engineer": 5,
+      "uno": 1,
+      "medianSeconds": 38.8,
+      "easySeconds": 28.8,
+      "engineerSeconds": 71.9,
+      "timeouts": 0,
+      "retries": 0,
+      "retryPass": 0
+    },
+    "moonshot": {
+      "questions": 14,
+      "received": 14,
+      "pass": 11,
+      "review": 3,
+      "easy": 4,
+      "engineer": 6,
+      "uno": 1,
+      "medianSeconds": 76.6,
+      "easySeconds": 71.1,
+      "engineerSeconds": 101.5,
+      "timeouts": 0,
+      "retries": 0,
+      "retryPass": 0
+    },
+    "all": {
+      "questions": 56,
+      "received": 54,
+      "pass": 40,
+      "review": 16,
+      "easy": 15,
+      "engineer": 19,
+      "uno": 6,
+      "medianSeconds": 46.6,
+      "easySeconds": 46.6,
+      "engineerSeconds": 73.6,
+      "timeouts": 2,
+      "retries": 2,
+      "retryPass": 2
+    }
+  },
+  "verified": {
+    "eextSHA256": "33ed055330378fc5a19cdd17a35bb173e05d5c38cfe67a541575dbeef78b8ac2",
+    "tests": 368,
+    "sourceDigest": "75df270eaa6cf2c5d71e96983292a965eb9be8cb2f04cc304eda72010b254e94",
+    "offlineWidths": [
+      390,
+      1440
+    ],
+    "requestHashMatches": 58
+  }
+}
