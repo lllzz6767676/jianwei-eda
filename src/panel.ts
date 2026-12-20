@@ -1,3 +1,5 @@
+import {boardPaths} from './device-path';
+import { explainTerms } from './reading-terms';
 import {roleLine} from './stage-widget';
 import {openReview,reviewActions} from './review-space';
 import { lessonWidget, openGuide } from './guide-widget';
@@ -23,6 +25,11 @@ import { openBoard } from './board-widget';
 
 const selection = document.querySelector<HTMLElement>('#selection')!;
 const reviewPanel = questionWidget(document.querySelector<HTMLElement>('#ask')!,undefined,installNativeSetup);
+const aiOpen=document.querySelector<HTMLButtonElement>('#jw-ai-open');
+if(aiOpen){
+  aiOpen.onclick=reviewPanel.openSettings;
+  document.addEventListener('jw-leave-schematic',reviewPanel.suspend);
+}
 const modeButtons = [...document.querySelectorAll<HTMLButtonElement>('button[data-mode]')];
 const notice = document.querySelector<HTMLElement>('#notice')!;
 const form = document.querySelector<HTMLFormElement>('#quote-form')!;
@@ -88,6 +95,9 @@ function render(view: View): void {
     openGuide(index,view.mode,key,undefined,reviewPanel.boardAction(index));
     return;
   }
+  const guide=document.querySelector<HTMLButtonElement>('#guide-open')!;
+  guide.textContent=view.mode==='engineer'&&!aiOpen?'项目速览与整图导读':'整图导读';
+  guide.title=view.mode==='engineer'?'项目速览与整图导读':'整图导读，搜索引脚与网络';
   const overview=document.querySelector<HTMLElement>('#board-overview')!;
   overview.replaceChildren();
   for(const route of view.overview||[]){
@@ -124,7 +134,7 @@ function render(view: View): void {
   if (attention && !notice.hidden) notice.setAttribute('role','alert');
   else notice.setAttribute('role','status');
   const card = view.card;
-  reviewPanel.update(view.analysis,card?.needsModelSummary);
+  reviewPanel.update(view.analysis,card?.needsModelSummary,view.mode);
   if (!card) {
     calculationCache = undefined;
     assemblyCache = undefined;
@@ -157,6 +167,7 @@ function render(view: View): void {
     const section = element('div', undefined, 'reading');
     section.dataset.mode = reading.mode;
     section.append(element('h2', reading.title), element('p', card[reading.mode]));
+    if(reading.mode==='beginner')explainTerms(section,card.beginner);
     article.append(section);
   }
   if(card.lesson)article.append(lessonWidget(card.lesson,requestGuide,view.mode));
@@ -298,7 +309,7 @@ async function preview(): Promise<void> {
     view.card = kind === 'component' && component ? componentCard(index, component) : net ? netCard(index, net) : undefined;
     const plan = view.card?.assembly;
     view.assemblyReview = plan ? { token: plan.signature, intent: readIntent(previewIntents.get(plan.signature)) } : undefined;
-    view.analysis = { board, pages, boardManuals, selectedManuals: view.card?.handbook?.materials,
+    view.analysis = { board, panelPaths:boardPaths(index), pages, boardManuals, selectedManuals: view.card?.handbook?.materials,
       selected: makeAnalysisContext(index, kind === 'component' ? 'component' : 'net', id, { followConnectedDevices: true }) };
     render(view);
     if (kind === 'component' && component) {

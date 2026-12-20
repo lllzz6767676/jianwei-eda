@@ -53,6 +53,8 @@ async function run(){
       ].join('\n'));
       const run=cli('invoke','--session',sid,'--code-file',file,'--timeout','60000');
       assert.deepEqual(run.errors,[]);
+      assert.equal(run.located,'C5.2');
+      assert.equal(run.selected.length,1);
       const state=run.states.find(t=>t.count);
       assert.equal(state.count,36);assert.equal(state.pads,177);assert.equal(state.tracks,blank?0:752);
       console.log(blank?'未布线副本只读点选':'已布线副本点选元件及走线',state.count,state.pads,state.tracks,run.ms+' ms');

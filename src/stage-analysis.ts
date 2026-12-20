@@ -173,7 +173,7 @@ function amplifiers(t:Trace){
       results.push({...r,member:target.id});
     };
     results.push({...result,member:c.id});
-    forPart(rf,'负反馈电阻',loss,feedback+'它和 '+rg.ref+' 一起决定放大倍数。增大 '+rf.ref+'，低频信号的变化会被放得更大。');
+    forPart(rf,'负反馈电阻',loss,rf.ref+' 把输出的变化送回芯片，让芯片能据此调整输出。这叫负反馈。它和 '+rg.ref+' 一起决定放大倍数。增大 '+rf.ref+'，低频信号的变化会被放得更大。');
     forPart(rg,inv?'反相输入电阻':'反馈下臂电阻',inv?'不装后输入信号到不了反相端。':'不装后失去下臂，原来的放大倍数不再成立。',
       inv?rg.ref+' 让 '+net(input)+' 通过电阻把信号送到负输入。增大它，同样的输入变化引起的输出变化变小。':
       rg.ref+' 把负输入经电阻接到 '+net(ref)+'，和 '+rf.ref+' 一起把输出分出一部分送回来。增大它，放大倍数变小。');
@@ -280,8 +280,8 @@ function comparison(t:Trace,member:Component):Reading|undefined{
   const stage:Stage={key:JSON.stringify(['compare',u.id,fet.id]),name:u.ref+' → '+fet.ref+' · 供电选择',focus:part(u).key,
     role:isSwitch?'受比较输出控制的 P 沟道开关':explanation.feature!,facts,loss,routes,
     compare:{source:supply,ref,switch:fet.ref,control:net(out),threshold,sample:net(plus),chip:u.ref}};
-  const plain=isSwitch?fet.ref+' 接在 '+net(drain)+' 和 '+net(source)+' 之间。'+who+'比较分压和 '+ref+'，用 '+net(out)+
-    ' 控制它。栅极比源极低得足够多时，开关才可能导通。':explanation.beginner;
+  const plain=isSwitch?fet.ref+' 是一个电子开关，接在 '+net(drain)+' 和 '+net(source)+' 之间。'+who+'通过 '+net(out)+
+    ' 控制开关。控制脚叫栅极。它的电压比源极低得足够多时，开关才可能导通。':explanation.beginner;
   const result=reading(t,[out,minus,plus,{endpoint:gate,net:out.net},source,drain],stage,plain,
     isSwitch?detail+explanation.evidence[0]:explanation.engineer,check);
   result.evidence.push(...explanation.evidence);

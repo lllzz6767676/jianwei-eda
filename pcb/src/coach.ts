@@ -3,6 +3,14 @@ import { portOf } from './edge';
 import { Study, Net, Role, Signal, roles, st103, endName, pinName, lengthText } from './study';
 
 const placement:Record<Role,[string,string]> = {
+  test:['留出针床或探头接触空间，检查所在面和阻焊开窗。','测试点是测量位置，先查测试治具要求。'],
+  bead:['放在供电分区的入口，两端滤波元件靠近相关负载。','按工作电流核对直流压降和实际阻抗。'],
+  mic:['先对齐外壳声孔和密封圈，再核对声孔禁布区。','声道、板孔及装配方向会影响拾音。'],
+  switch:['紧凑排列输入、输出电容，预留开关和负载的载流路径。','先分清受控电源与上游母线。'],
+  translator:['放在两个电压域之间，旁路电容分别贴近供电脚。','核对信号方向、使能和上电次序。'],
+  rtc:['先安排低频晶振，再给备用供电和通信线留空间。','振荡引脚容易受到相邻快速信号干扰。'],
+  monitor:['取样电阻和定时电容靠近各自引脚，避免大电流路径。','先分清取样、定时与复位输出。'],
+  charger:['按输入、开关节点和电池端安排器件，给大电流回路及散热留空间。','充电电流设定脚与功率节点需要分别处理。'],
   hole:['先按外壳图纸固定孔位，给螺钉头、垫片和工具留空。','孔位决定可用面积，应先于电气布局确认。'],
   radio:['先按模组图纸确定板边方向和天线净空，再摆周边器件。','铜皮、金属和外壳会改变天线性能，净空按具体模组核对。'],
   port:['对齐外壳或底板，插口朝外，保留插拔空间。','先固定机械位置，再为相连芯片留出走线通道。'],
@@ -26,10 +34,12 @@ const placement:Record<Role,[string,string]> = {
   part:['沿实际接线靠近相关器件，给关键引脚让路。','暂未确定专门用途，请按手册与接线核对。']
 };
 const rules:Record<Signal,[string,string,string]>={
+  '自举':['让自举电容紧靠驱动芯片的自举端和开关端，缩短充放电回路。','按驱动芯片手册核对脉冲电流路径。','远离反馈、采样与晶振支路。'],
+  '射频':['沿馈线依次核对匹配元件和天线端，保持参考面连续。','用实际叠层和射频阻抗目标复核线宽与地间距。','减少支路和换层，避开电感及开关节点。'],
   '地':['优先使用连续地铜，检查狭窄连接和孤岛。','结合返回电流核对有效铜宽。','避免在快速信号下方横切地铜。'],
   '供电':['先找电源入口和负载，主干与支路分开算。','按电流、铜厚、温升与压降定宽。','避开采样回路，检查换层过孔和最窄处。'],
   '开关节点':['按手册缩短开关脚到电感的路径，控制铜面面积。','按峰值电流、散热和参考布局选择。','远离反馈、晶振、复位及模拟输入。'],
-  '反馈':['从指定输出采样点单独引回，分压中点短接反馈脚。','按芯片手册及项目规则核对。','避开电感、SW 铜皮和脉冲电流路径。'],
+  '反馈':['从指定输出采样点单独引回，缩短分压中点至反馈脚的走线。','按芯片手册及项目规则核对。','避开电感、SW 铜皮和脉冲电流路径。'],
   '晶振':['引脚到晶体尽量短，减少支路和换层，按手册处理地。','优先短直，避免无意义的等长绕线。','远离 SW、快速时钟和 PWM。'],
   '差分':['成对同层，保持间距与参考面连续，核对支路及换层。','用实际叠层和目标阻抗反算线宽及间距。','避开地缝、开关节点和其他快速信号。'],
   '模拟':['前端到采样脚短直，必要时成对取样。','核对输入阻抗、滤波器和地参考。','远离 PWM、时钟、开关电感和大电流回路。'],
@@ -78,6 +88,16 @@ export function partAdvice(s:Study,p:Part){
   return {where:where+action,why,path,focus,extra,avoid:avoid?'优先避开 '+avoid+'。':focus?routeAdvice(focus).avoid:'请先确认连接关系。'};
 }
 export const docs={
+  fc135:['EPSON Q13FC13500005 · 频率与料号','https://www.lcsc.com/product-detail/Crystals_Seiko-Epson-Q13FC13500005_C841881.html'],
+  tps54540:['TI · TPS54540 自举与反馈','https://www.ti.com/lit/ds/symlink/tps54540.pdf'],
+  tps61170:['TI · TPS61170 升压转换','https://www.ti.com/product/TPS61170'],
+  tja1044:['NXP · TJA1044 CAN 收发器','https://www.nxp.com/products/TJA1044'],
+  ch340:['沁恒 · CH340 USB 转串口','https://www.wch.cn/products/CH340.html'],
+  espS3:['乐鑫 · ESP32-S3 PCB 布局','https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/pcb-layout-design.html'],
+  txu:['TI · TXU0101 电平转换','https://www.ti.com/product/TXU0101'],
+  tps62825:['TI · TPS62825 降压转换','https://www.ti.com/product/TPS62825'],
+  tps2553:['TI · TPS2553-1 配电开关','https://www.ti.com/product/TPS2553-1'],
+  rtc:['NXP · PCF85063A 实时时钟','https://www.nxp.com/products/PCF85063A'],
   shouhan:['首韩 Type-C 16PIN 2MD (073) · 尺寸图，第 1 页','https://atta.szlcsc.com/upload/public/pdf/source/20250421/4251387FDD0B70FDBB4F5FD36EE975AA.pdf#page=1'],
   stm:['STM32F103x8/B 引脚与复位 · 图 8、31','https://www.st.com/resource/en/datasheet/stm32f103c8.pdf'],
   supply:['ST AN2586 · §6.4 去耦','https://www.st.com/resource/en/application_note/an2586-stm32-hardware-design-guidelines-stmicroelectronics.pdf#page=21'],
@@ -93,6 +113,17 @@ export function references(s:Study,p?:Part,n?:Net){
   const role=p&&s.role(p), kinds=n?[n.kind]:p?s.for(p).map(n=>n.kind):[];
   const stm=p&&st103(p)||p&&s.anchors(p).some(e=>st103(e.part))||n&&n.ends.some(e=>st103(e.part));
   const items:string[][]=[];
+  const attached=p?[p]:n?n.ends.map(e=>e.part):[];
+  if(attached.some(a=>/^Q13FC13500005$/i.test(a.model)))items.push(docs.fc135);
+  if(attached.some(a=>/^TPS54540/i.test(a.model)))items.push(docs.tps54540);
+  if(attached.some(a=>/^TPS61170/i.test(a.model)))items.push(docs.tps61170);
+  if(attached.some(a=>/^TJA1044/i.test(a.model)))items.push(docs.tja1044);
+  if(attached.some(a=>/^CH340/i.test(a.model)))items.push(docs.ch340);
+  if(attached.some(a=>/ESP32-S3/i.test(a.model)))items.push(docs.espS3);
+  if(attached.some(a=>/TXU0101/i.test(a.model)))items.push(docs.txu);
+  if(attached.some(a=>/TPS62825/i.test(a.model)))items.push(docs.tps62825);
+  if(attached.some(a=>/TPS2553.*-1/i.test(a.model)))items.push(docs.tps2553);
+  if(attached.some(a=>/PCF85063A/i.test(a.model)))items.push(docs.rtc);
   if(p&&portOf(p)?.kind==='usb'&&portOf(p)?.known)items.push(docs.shouhan);
   if(stm)items.push(docs.stm,docs.supply);
   if(kinds.includes('晶振')&&stm)items.push(docs.osc);
@@ -100,7 +131,7 @@ export function references(s:Study,p?:Part,n?:Net){
     if(/USB|^D[+-]/i.test(n?.name||p?.ref||''))items.push(docs.usb);
     items.push(docs.stack);
   }
-  if(role==='buck'||kinds.includes('反馈'))items.push(docs.buck);
+  if((role==='buck'||kinds.includes('反馈'))&&!attached.some(a=>/^TPS61170|^IP6559/i.test(a.model)))items.push(docs.buck);
   if(role==='esd')items.push(docs.esd);
   if(kinds.includes('供电'))items.push(docs.copper);
   return [...items,docs.return];

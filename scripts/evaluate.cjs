@@ -6,7 +6,7 @@ const { loadCore, analyze, ollamaIdentity, revision } = require('./model.cjs');
 const { config, profiles } = require('../model/providers.cjs');
 const grading = require('../model/cross-project-grading.cjs');
 const vendors = require('../model/vendors.json');
-const cloudModels = require('../model/cloud-models.json');
+const {targetFor} = require('../model/current-models.cjs');
 const release = require('../extension.json').version;
 
 const root = path.resolve(__dirname, '..');
@@ -230,9 +230,10 @@ async function evaluateMain(argv = process.argv.slice(2), { env = process.env, g
   })) {
     throw new Error('原报告目录已归档。新报告请存入 competition/cross-project-connectivity-runs。');
   }
-  const cfg = config(args, env);
+  const cfg = config({...args,currentOnly:true}, env);
   const local = cfg.protocol === 'ollama' ? vendors[cfg.model] : undefined;
-  const known = cfg.profile === 'siliconflow' ? cloudModels.find(entry => entry.id === cfg.model)
+  const target = targetFor(cfg.profile,cfg.model);
+  const known = target?.id === cfg.model ? target
     : local && { vendor: local[0], name: local[1], source: local[2] };
   const vendor = known?.vendor || args.vendor;
   if (!vendor) throw new Error('请用 --vendor 指定模型开发厂商。');

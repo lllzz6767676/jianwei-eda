@@ -58,6 +58,8 @@ summary{color:#216da8;font-size:14px;cursor:pointer}details{border-top:1px solid
 <option value="cohere">Cohere Chat v2</option><option value="ollama">Ollama</option>
 </select>
 </div>
+<div id="workspaceBox" hidden><label for="workspace">百炼北京工作空间 ID（可选）</label>
+<input id="workspace" type="text" maxlength="63" autocomplete="off" placeholder="留空使用北京公共地址"></div>
 <p id="dest"></p>
 <div id="keyArea">
 <div class="line"><label for="key">API 密钥</label><button type="button" id="show">显示</button></div>
@@ -80,7 +82,7 @@ summary{color:#216da8;font-size:14px;cursor:pointer}details{border-top:1px solid
 <h1 id="ok"></h1><small id="who"></small>
 <div class="tips"><strong>在 EDA 中点读</strong>
 <p id="paired" role="status"></p>
-<p>打开原理图，点「高级 → 见微 · 原理图点读 → 开启点读」。</p>
+<p>打开原理图，点「高级 → 见微 → 开启点读」，再点「AI 点读 → 配置助手」。</p>
 <p>选模型和分析方式，点「开始」，再点图上的元件。</p>
 <button type="button" id="retry">重新连接 EDA</button>
 </div>

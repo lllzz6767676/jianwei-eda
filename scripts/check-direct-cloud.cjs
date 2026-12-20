@@ -158,6 +158,7 @@ async function main(){
       await until(()=>ev(()=>!!window.showCircuit),'open panel');
       await ev((v,token)=>{
         showCircuit(v);
+        document.querySelector('#jw-ai-open').click();
         const set=(n,val,e)=>{const el=document.querySelector('[name="'+n+'"]');el.value=val;el.dispatchEvent(new Event(e,{bubbles:true}));};
         set('apiProvider','siliconflow','change');set('apiSecret',token,'input');
         document.querySelector('[name=apiConnect]').click();

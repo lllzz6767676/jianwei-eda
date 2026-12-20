@@ -1,3 +1,5 @@
+import {boardPaths} from './device-path';
+import { explainTerms } from './reading-terms';
 import {roleLine} from './stage-widget';
 import {firstRoutes} from './board-guide';
 import {openReview,reviewActions} from './review-space';
@@ -220,7 +222,9 @@ function renderCard(card: Card, references: ProjectReference[]) {
     if (mode !== 'both' && mode !== reading.mode) continue;
     const section = element('section', undefined, 'reading');
     section.dataset.mode = reading.mode;
-    section.append(element('h3', reading.title), element('p', card[reading.mode])); selection.append(section);
+    section.append(element('h3', reading.title), element('p', card[reading.mode]));
+    if(reading.mode==='beginner')explainTerms(section,card.beginner);
+    selection.append(section);
   }
   if(card.lesson)selection.append(lessonWidget(card.lesson,locateObject,mode));
   if (card.kind==='component') {
@@ -256,6 +260,7 @@ function renderCard(card: Card, references: ProjectReference[]) {
 let lastFocus = '';
 function select() {
   const key = picker.value;
+  get('guide-open').textContent=mode==='engineer'?'项目速览与整图导读':'整图导读';
   const focus = pagesMenu.value+'|'+key;
   const pane = selection.closest('aside');
   if(lastFocus!==focus && pane)pane.scrollTop=0;
@@ -266,8 +271,8 @@ function select() {
   const schematic = pages[Number(pagesMenu.value)].schematic;
   const card = part ? componentCard(index, part) : net ? netCard(index, net) : undefined;
   const custom = part && schematic.partReadings?.[part.id];
-  reviewPanel.update({ board, boardManuals, pages: segments, selectedManuals: card?.handbook?.materials,
-    selected: part || net ? makeAnalysisContext(index, part ? 'component' : 'net', id, { followConnectedDevices: true }) : undefined }, !custom && card?.needsModelSummary);
+  reviewPanel.update({ board, panelPaths:boardPaths(index), boardManuals, pages: segments, selectedManuals: card?.handbook?.materials,
+    selected: part || net ? makeAnalysisContext(index, part ? 'component' : 'net', id, { followConnectedDevices: true }) : undefined }, !custom && card?.needsModelSummary,mode);
   if (card) renderCard(custom ? { ...card, ...custom, needsModelSummary:undefined } : card, schematic.references ?? []);
   else {
     selection.replaceChildren(element('p', '这张图还没有可点读的网表对象。'));

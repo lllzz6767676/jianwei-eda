@@ -1,6 +1,8 @@
+import { explainTerms } from './reading-terms';
 import {roleLine,stageWidget,chainWidget} from './stage-widget';
 import type {CircuitIndex} from './circuit';
 import {boardGuide} from './board-guide';
+import {projectBrief} from './project-brief';
 import {componentCard,netCard,type Mode,type Card} from './reader';
 import {fraction,type Lesson,type Step,type Divider} from './circuit-lesson';
 
@@ -68,6 +70,8 @@ export function openGuide(ix:CircuitIndex,initial:Mode,key?:string,locate?:Open,
   dialog.onclose=()=>dialog.remove();
   const roles=new Map<string,string>();
   const data=boardGuide(ix,roles),sections=data.filter(s=>s.routes.length);
+  const brief=projectBrief(ix);
+  if(!sections.length&&brief.chips.length)sections.push({title:'器件',question:'先核对主要器件连接到哪些信号。',routes:brief.chips.map(s=>({title:s.label,focus:s.key,steps:[s],summary:'点网名核对接线。'}))});
   const bar=el('div','','jw-gbar'),tabs=el('div','','jw-tabs'),caption=el('div');
   caption.append(el('b','整图导读'),el('small',ix.components.size+' 个元件 · '+ix.nets.size+' 条网络 · 本地只读快照'));
   if(showAnalysis)caption.append(button('查看整图模型分析',()=>{dialog.close();showAnalysis();},'jw-open-report'));
@@ -109,6 +113,28 @@ export function openGuide(ix:CircuitIndex,initial:Mode,key?:string,locate?:Open,
     if(target===focus)return;
     history.push(focus);inspect(target);
   }
+  let briefOpen=mode.value!=='beginner';
+  function drawBrief(){
+    if(mode.value==='beginner'||!brief.chips.length)return;
+    const box=el('details','','jw-brief');
+    box.open=briefOpen;
+    box.ontoggle=()=>{if(box.isConnected)briefOpen=box.open;};
+    box.append(el('summary','项目速览 · 主要器件、供电和接口'));
+    const jump=(k:string)=>{
+      briefOpen=false;
+      if(k===focus){box.open=false;return;}
+      browse(k);
+    };
+    box.append(el('small','按已接引脚列出重点。点位号查器件，点网名查两端。这里的排列顺序不代表信号方向。'));
+    box.append(trail(brief.chips,jump,focus));
+    for(const row of [...brief.rails,...brief.controls,...brief.signals]){
+      const line=el('div','','jw-brief-line');
+      line.append(el('b',row.label),trail(row.items,jump,focus));
+      box.append(line);
+    }
+    box.append(el('small','接手时先查供电和使能，再核对接口。跳线是否焊通、固件配置及实测电压需另查。'));
+    detail.append(box);
+  }
   function drawTree(){
     const rows=sections[all[screen].group].tree;
     if(!rows?.length)return;
@@ -143,6 +169,7 @@ export function openGuide(ix:CircuitIndex,initial:Mode,key?:string,locate?:Open,
     route.append(el('b',r.title),el('p',mode.value==='beginner'&&r.plain?r.plain:r.summary),trail(r.steps,browse,focus));
     if(r.chain)route.append(chainWidget(r.chain,mode.value as Mode));
     detail.replaceChildren();
+    drawBrief();
     if(target===r.focus||r.steps.some(s=>s.key===target)){drawTree();detail.append(route);}
     else detail.append(el('small','正在单独查看接线。用上方路径菜单回到导读。'));
     if(!card){detail.append(el('p','这条接线已变化，请重新点选。'));return;}
@@ -153,7 +180,10 @@ export function openGuide(ix:CircuitIndex,initial:Mode,key?:string,locate?:Open,
     detail.append(hero,roleLine(card));
     if(card.assembly?.designIssue)detail.append(el('p',card.assembly.feature+'。'+card.assembly.omissionReview,'jw-warn'));
     if(card.needsModelSummary)detail.append(el('small','当前只能确认部分连接，具体用途待核对。','jw-warn'));
-    if(mode.value!=='engineer')detail.append(el('h3','在这里做什么'),el('p',card.beginner));
+    if(mode.value!=='engineer'){
+      detail.append(el('h3','在这里做什么'),el('p',card.beginner));
+      explainTerms(detail,card.beginner);
+    }
     if(mode.value!=='beginner')detail.append(el('h3','接线与判断'),el('p',card.engineer));
     if(card.lesson)detail.append(lessonWidget(card.lesson,browse,mode.value as Mode));
     const pins=el('details','','jw-evidence');
@@ -186,6 +216,7 @@ export function openGuide(ix:CircuitIndex,initial:Mode,key?:string,locate?:Open,
     }
     if(q){
       const jump=(target:string)=>{
+        briefOpen=false;
         const i=match(target);
         show(i<0?screen:i,target);
       };
@@ -251,7 +282,7 @@ export function openGuide(ix:CircuitIndex,initial:Mode,key?:string,locate?:Open,
     }
   };
   search.title='按 / 搜索，回车打开唯一匹配，Esc 清空搜索';
-  mode.onchange=()=>inspect(focus);
+  mode.onchange=()=>{briefOpen=mode.value!=='beginner';inspect(focus);};
   choice.onchange=()=>show(Number(choice.value));
   document.body.append(dialog);dialog.showModal();
   const known=key&&(key.startsWith('component:')?ix.components.has(key.substring(10)):key.startsWith('net:')&&ix.nets.has(key.substring(4)));

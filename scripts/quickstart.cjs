@@ -88,7 +88,7 @@ async function main(argv = process.argv.slice(2)) {
   const env = {SILICONFLOW_API_KEY:process.env.SILICONFLOW_API_KEY};
   delete process.env.SILICONFLOW_API_KEY;
   if (!env.SILICONFLOW_API_KEY) throw Error('没有收到硅基流动国内站密钥，请从一键配置命令启动。');
-  const cfg = config({provider:'siliconflow',base:'https://api.siliconflow.cn/v1',protocol:'chat'},env);
+  const cfg = config({provider:'siliconflow',currentOnly:true,base:'https://api.siliconflow.cn/v1',protocol:'chat'},env);
   const catalog = modelCatalog(cfg, {});
   const choices = values['check-only'] ? await catalog.list() : undefined;
   if (choices && (!choices.defaultModel || !choices.models.length)) throw Error('当前密钥没有可用的对话模型。');
@@ -123,7 +123,7 @@ async function serveReader(core, cfg, {catalog, eda, netlist, launchViewer = fal
         const exe = await executable();
         if (exe && await pairEda(exe, token)) {
           clearInterval(timer);
-          console.log('EDA 已连接。打开原理图，从「高级 → 见微 · 原理图点读 → 开启点读」进入。');
+          console.log('EDA 已连接。打开原理图，从「高级 → 见微 → 开启点读」进入，点「AI 点读 → 配置助手」。');
           return;
         }
         if (exe && !warned) {

@@ -1,4 +1,4 @@
-import { assemblyPlan } from './assembly';
+import { assemblyPlan, type AssemblyPlan } from './assembly';
 import { boardContact } from './mounting';
 import type { CircuitIndex } from './circuit';
 import { arrayCircuit, arrayObservations } from './resistor-arrays';
@@ -15,6 +15,7 @@ export interface RemovalPreview {
   loss: string;
   targets: { id: string; ref: string }[];
   expected: RemovalSnapshot;
+  blocked?: string;
 }
 
 export interface RemovalSnapshot {
@@ -89,6 +90,7 @@ export function removalPreview(
   primitives: LivePart[],
   chosen?: string[],
   selectedWiring?: string,
+  savedBlock?: (plan:AssemblyPlan)=>string|undefined,
 ): RemovalPreview {
   const part = index.components.get(selected);
   if (!part) throw new Error('当前原理图已经没有这个元件。');
@@ -111,6 +113,16 @@ export function removalPreview(
       return p;
     });
   }
+  const blocks = members.flatMap(p=>{
+    const check=p===part?plan:assemblyPlan(index,p);
+    const reason=check.removalBlock || savedBlock?.(check);
+    return reason ? [reason] : [];
+  });
+  // Multiple symbols may represent one physical part. Explain the specific
+  // package hazard before asking the editor to resolve individual symbols.
+  const blocked=[...new Set(blocks)].join(' ');
+  if(blocked && members.some(p=>primitives.filter(row=>row.ref===p.ref).length!==1))
+    throw Error('已拦截删除。'+blocked);
   const targets = members.map((p) => {
     if (p.sheetId && p.sheetId !== page) throw new Error('请回到 ' + p.ref + ' 所在图页。');
     if (p.bareTestPad) throw new Error(p.ref + ' 是无焊膏测试焊盘，没有独立装配件。请在 PCB 中复核测试需求。');
@@ -142,6 +154,7 @@ export function removalPreview(
     return [facts.engineer, ...facts.evidence];
   }).join(' ');
   return {
+    ...(blocked?{blocked}:{}),
     key: JSON.stringify([projectScope, page, selected, signature, scope, targets, wiring, packageLoss,
       primitives.filter(p => p.ref).map(p=>JSON.stringify([p.id,p.unique,p.ref])).sort()]),
     expected,
@@ -166,8 +179,10 @@ export async function confirmRemoval(
   beforeWrite?: (ids:string[])=>Promise<void>,
 ): Promise<string> {
   const preview = await read();
+  if (preview.blocked) return '已拦截删除，已取消整次操作。'+preview.blocked;
   if (!(await confirm(preview))) return '已取消删除。';
   const fresh = await read();
+  if (fresh.blocked) return '已拦截删除，已取消整次操作。'+fresh.blocked;
   if (fresh.key !== preview.key || differences(preview.expected, fresh.expected).length)
     throw new Error('确认期间图页、元件或接线发生变化，请重新选择。');
   const ids = fresh.targets.map((p) => p.id);

@@ -94,7 +94,7 @@ function uno(){
   const unit=(top,letter,a,b,c,caption)=>part('U5',box(350,top,178,128,'#eff8f5',ink)+
     t(439,top+31,'U5'+letter,23,ink,'middle',700)+t(361,top+54,a+'  +',18,teal)+t(361,top+103,b+'  −',18,teal)+
     t(518,top+71,'OUT '+c,17,teal,'end')+t(448,top+107,caption,19,ink,'middle',700));
-  const svg=frame(1,'UNO Rev3 的双运放','如果不用指示灯，能把整颗 U5 去掉吗？',
+  const svg=frame(1,'UNO Rev3 的双运放','同一颗 U5，为什么一半接电源，一半接灯？',
     tag(60,149,'VIN')+net('VIN','M29 166H114')+
     part('RN1',box(114,155,82,22,'#fff',ink,1)+t(155,141,'RN1A  10k',19,ink,'middle',700))+
     net('CMP','M196 166H350M249 166V197',rust)+tag(276,148,'CMP',rust)+dot(249,166,rust)+
@@ -151,5 +151,11 @@ const data={id:'stages-'+version,title:'见微 · 读懂这颗器件为什么在
   start:{schematic:'uno',page:'uno-detail',object:'component:U5',mode:'beginner'}};
 const out=path.resolve('build','dist','v'+version,'jianwei-stages.html');
 fs.mkdirSync(path.dirname(out),{recursive:true});
-fs.writeFileSync(out,projectHtml(fs.readFileSync('dist/project-template.html','utf8'),data));
+// Keep the lesson focused on reading. The optional assembly workspace is still available.
+const lesson=fs.readFileSync('dist/project-template.html','utf8')
+  .replace('<span>原理图点读与装配取舍</span>', '<span>原理图点读　·　沿接线理解电路</span>')
+  .replace('<section class="plan-sheet">','<details class="plan-sheet"><summary style="cursor:pointer">扩展练习　·　装配复核与方案保存</summary>')
+  .replace('<div id="assembly-list"></div></section>', '<div id="assembly-list"></div></details>');
+if(!lesson.includes('<details class="plan-sheet">')||!lesson.includes('id="assembly-list"></div></details>'))throw Error('教学页模板变化');
+fs.writeFileSync(out,projectHtml(lesson,data));
 console.log(out);

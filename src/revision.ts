@@ -265,11 +265,12 @@ export function compareRevisions(old:Revision,current:Revision):RevisionReview{
       continue;
     }
     const direct=parts.some(r=>touched.has(r)),adjacent=parts.some(r=>neighbors.has(r));
-    const changed=direct||adjacent||f?.plan.role!==g.plan.role||f.plan.verify!==g.plan.verify||
+    const shared=JSON.stringify(f?.plan.packageLinks)!==JSON.stringify(g.plan.packageLinks);
+    const changed=direct||adjacent||shared||f?.plan.role!==g.plan.role||f.plan.verify!==g.plan.verify||
       f.plan.designIssue!==g.plan.designIssue||JSON.stringify(f.plan.branch?.labels)!==JSON.stringify(g.plan.branch?.labels);
     opportunities.push({...common,status:!was?'added':changed?'changed':'stable',
       reason:!was?'本版新增可评估的功能。'+g.plan.verify:
-        changed?(direct?'器件信息或引脚接线有变化。':'相关信号或复核条件有变化。')+g.plan.verify:
+        changed?(shared?'共封装通道接线变化，暂停沿用旧决定。':direct?'器件信息或引脚接线有变化。':'相关信号或复核条件有变化。')+g.plan.verify:
         '已核对的支路和条件未变。仍须确认本批用途及装配要求。'});
   }
   const rank={blocked:0,changed:1,added:2,stable:3};

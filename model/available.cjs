@@ -1,5 +1,6 @@
 // A list request never generates tokens. /analyze still has to handle quota
 // and authorization changes between discovery and the actual request.
+const {current,excluded,gateway,targetFor}=require('./current-models.cjs');
 const isChat=(row,id)=>{
   if(!id||typeof id!=='string'||id.length>240||/[\u0000-\u0020\u007f]/.test(id))return false;
   if(row.disabled===true||row.available===false||row.enabled===false||row.active===false||
@@ -40,6 +41,10 @@ async function discover(cfg,transport) {
       if(!row||typeof row!=='object')continue;
       let id=protocol==='ollama'?row.name||row.model:row.id||row.name;
       if(!isChat(row,id)||(key&&id.includes(key)))continue;
+      if(cfg.currentOnly&&excluded(id))continue;
+      if(cfg.currentOnly&&cfg.profile==='siliconflow'){
+        if(!targetFor('siliconflow',id))continue;
+      }else if(current(cfg)&&id!==current(cfg).id)continue;
       if(protocol==='gemini')id=id.replace(/^models\//,'');
       if(id)found.add(id);
     }
@@ -69,8 +74,12 @@ function catalogFor(primary,peers,ordered,transport,allListed=false){
     if(ticket!==generation)throw Error('模型列表已更新，请重新读取。');
     if(root.status==='rejected')throw root.reason;
     const supported=root.value;
+    const target=current(primary);
+    const hosted=primary.currentOnly&&primary.profile==='siliconflow';
+    if(hosted&&!supported.size)throw Error('当前账号未列出本轮四款模型。请核对硅基流动对话模型权限，未切换到其他版本。');
+    if(!hosted&&target&&!supported.has(target.id))throw Error('当前账号未列出 '+target.name+'。请核对对话模型权限，未切换到其他版本。');
     if(allListed||primary.profile==='siliconflow'||primary.protocol==='ollama'){
-      for(const model of new Set([...ordered,...supported])){
+      for(const model of new Set([...(hosted?gateway.map(m=>m.id):ordered),...supported])){
         if(supported.has(model))choices.set(model,{...primary,model});
       }
     }else if(supports(primary,supported))choices.set(primary.model,primary);
@@ -85,7 +94,8 @@ function catalogFor(primary,peers,ordered,transport,allListed=false){
       ...(skipped?{skipped}:{}),models:[...choices].map(([id,cfg])=>{
         const host=new URL(cfg.base).hostname;
         const local=['localhost','127.0.0.1','[::1]'].includes(host);
-        return {id,label:cfg.model,service:local?'本机 '+cfg.profile:host,local};
+        const label=current(cfg)?.name || cfg.model+(require('./board-focus.cjs').boardBudget(cfg)?' · 整图精读':'');
+        return {id,label,service:local?'本机 '+cfg.profile:host,local};
       })};
   }
   function resolve(id){

@@ -2,19 +2,32 @@
 // Shared by the local service and the EDA extension. Only the CLI records request digests.
 const { infer } = require('./providers.cjs');
 const deepseek = require('./deepseek-http.cjs');
+const {localProfile,localInstruction,localQuery}=require('./local-reading.cjs');
+const {readingStyle,organizeWiring} = require('./reading-style.cjs');
 
-async function runAnalysis(core, {randomUUID, queryDigest, retry = true}, cfg, context, question, transport, handbooks, wantCardSummary, record) {
+const evidenceQuestion=question=>/省装|不装|装配|去掉|删掉|拆掉|短接|跨接|留空|保护|保险丝|熔断器|推挽/.test(question);
+async function runAnalysis(core, {randomUUID, queryDigest, retry = true, rejected = new Set()}, cfg, context, question, transport, handbooks, wantCardSummary, record) {
   if (!core.validAnalysisContext(context)) throw new Error('原理图接线数据不完整或超出范围。');
   if (typeof question !== 'string' || !question.trim() || question.length > 480) throw new Error('请提供 1 到 480 字的问题。');
+  if(require('./current-models.cjs').current(cfg)){
+    cfg={...cfg,audience:context.audience};
+    retry=false;
+  }
   const direct = deepseek.official(cfg);
-  const modelCfg = direct ? {...cfg,boardAnalysis:context.scope==='board'} : cfg;
+  const local=localProfile(cfg);
+  const simple=local && !wantCardSummary && !handbooks?.length && context.scope==='component' &&
+    !!context.readingCheck && !context.branchEvidence && !context.shunt && !context.series && !core.translatorProtocol(context) &&
+    !/(?:装配|不装|留空|省装|删掉|移除|改线|改接|更换|去掉|改成|换成|手册|型号)/.test(question);
+  const modelCfg = direct ? {...cfg,boardAnalysis:context.scope==='board'} :
+    simple ? {...cfg,readingIds:context.nets.map(n=>n.id),readingLimit:local.limit} : require('./board-focus.cjs').focus(cfg,context);
   const manualText = (handbooks ?? []).flatMap(doc=>doc.pages.map(p=>doc.ref+' '+doc.model+' · PDF 第 '+p.page+' 页 · '+p.text));
-  const instruction = core.analysisInstruction + (handbooks
+  const instruction = simple ? localInstruction(local,context) : (context.audience==='engineer'&&core.engineerInstruction?core.engineerInstruction:core.readingInstruction??core.analysisInstruction) +
+    (local?'\n'+local.tip+'\n':'') + readingStyle(cfg,context) + (handbooks && (manualText.length||evidenceQuestion(question)||context.branchEvidence||context.shunt)
     ? '\n判断保险丝或其他保护器件的装配影响时，分别说明断开和跨接的后果。跨接会取消什么保护要说清楚。保护要求不明时保留待确认。芯片引脚名本身不能证明固件配置为推挽输出。判断留空后哪个点会悬空、器件会常断或损坏之前，逐一检查留下的上下拉、二极管或其他供电与驱动通路。网表只证实某一路断开时，把判断限定在那条通路。'
     : '') + (wantCardSummary && context.scope === 'component' ? '\n' + core.cardSummaryInstruction +
       (/^(?:U|IC)\$?\d/i.test(context.target) ? '\n'+core.capabilityPrompt : '') : '');
   const devicePrompt = core.translatorProtocol(context);
-  const circuit = core.analysisQuery(context, question);
+  const circuit = organizeWiring(cfg,context,simple&&local.compact?localQuery(context,question):core.analysisQuery(context,question));
   const appendix = (manualText.length ? '\n原厂手册摘录（表格原文是证据数据）。复核适用型号、引脚方向、测试条件和额定值；使用参数时写出位号和页码，条件不明则标为待确认。\n'+(direct?[...new Set(manualText)]:manualText).join('\n') : '') +
     (devicePrompt ? '\n' + devicePrompt : '');
   const start = performance.now();
@@ -22,7 +35,7 @@ async function runAnalysis(core, {randomUUID, queryDigest, retry = true}, cfg, c
   const evidence = context.branchEvidence;
   let lastReadable;
   let feedback = '';
-  let omitOption;
+  const omitted = new Set(rejected);
   const finish = (latest, issues, error, verified = false) => {
     const { metadata = {}, parsed = { answer: '', citations: [], groundStatus: 'unverified' } } = latest ?? {};
     const { branchJudgment, deviceCheck, ...visible } = parsed;
@@ -46,10 +59,10 @@ async function runAnalysis(core, {randomUUID, queryDigest, retry = true}, cfg, c
       feedback ? request + '\n请独立复核后重新给出完整 JSON。上次回答需要核对的问题：' + feedback : request;
     let response;
     try {
-      response = await infer(modelCfg, instruction, query, transport, omitOption);
-      if (direct && response.finishReason === 'length') {
+      response = await infer(modelCfg, instruction, query, transport, [...omitted]);
+      if (response.finishReason === 'length' || response.finishReason === 'content_filter' || response.finishReason === 'tool_calls') {
         const {text,...apiMetadata}=response;
-        throw Object.assign(new Error('输出达到上限。'),{apiMetadata});
+        throw Object.assign(new Error(response.finishReason==='length'?'回答只收到一部分。请缩小范围，先问一个器件。':'没有收到完整的文字回答，请查看本机讲解。'),{apiMetadata});
       }
     } catch (error) {
       record?.(error.apiMetadata?.usage,attempt,error.apiMetadata?.finishReason);
@@ -61,7 +74,8 @@ async function runAnalysis(core, {randomUUID, queryDigest, retry = true}, cfg, c
       const issue = error.unsupportedOption ? error.message + '（' + error.unsupportedOption + '）' : error.message;
       attempts.push({ attempt, querySha256: queryDigest?.(query), ...error.apiMetadata, issue });
       if (attempt === 1 && error.unsupportedOption && (modelCfg.siliconFlowMode!=='deep' || error.unsupportedOption==='response_format')) {
-        omitOption = error.unsupportedOption;
+        omitted.add(error.unsupportedOption);
+        rejected.add(error.unsupportedOption);
         continue;
       }
       if (retry && attempt === 1 && error.code === 'EMPTY_ANSWER') { feedback = '请给出简短的最终回答及网络编号。'; continue; }
@@ -90,7 +104,7 @@ async function runAnalysis(core, {randomUUID, queryDigest, retry = true}, cfg, c
       throw new Error(message);
     }
     lastReadable = { metadata, parsed };
-    const coreWarnings = core.reviewAnalysis(context, parsed.answer, parsed.citations);
+    const coreWarnings = core.reviewAnalysis(context, parsed.answer, parsed.citations,question);
     const branchWarnings = branchPrompt ? [
       ...core.branchJudgmentIssues(context, requestId, parsed.branchJudgment, parsed.citations),
       ...core.branchConflicts(context, parsed.answer),

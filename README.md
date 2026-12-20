@@ -1,18 +1,28 @@
-# 见微｜原理图点读与装配取舍
+# 见微
 
-**工具生态赛道 · #嘉立创EDA AI生态热身赛**　[下载 v2.13.5](https://github.com/lllzz6767676/jianwei-eda/releases/tag/v2.13.5) · [扩展广场](https://jlc-ext.com/item/lllzz6767676/schematic-reader) · [安装图解](使用指南.md#安装到嘉立创-eda) · [本版验证](competition/v2.13.5.md)
+**[下载 v2.20.1 安装包](https://github.com/lllzz6767676/jianwei-eda/releases/download/v2.20.1/schematic-reader_v2.20.1.eext)**　·　[嘉立创 EDA 扩展广场](https://jlc-ext.com/item/lllzz6767676/schematic-reader)　·　[使用指南](使用指南.md)　·　[本版实测](competition/v2.20.1.md)
 
-**v2.13.5** 修复了从原理图定位焊盘时偶发的选区误报。选中引脚后，可以在 PCB 上看到对应焊盘和周边走线。模型把两条不同的电源网说成直连时，见微会提示核对网名和接线。
+点一下原理图上的电阻，看看它在电路里起什么作用。再跳到 PCB 上的同一只脚，查看它连到哪里、走线多长、跨了几层。
 
-[六页点读练习](https://github.com/lllzz6767676/jianwei-eda/releases/download/v2.13.5/jianwei-stages.html)　·　[图板复核与单脚改接](https://github.com/lllzz6767676/jianwei-eda/releases/download/v2.13.5/jianwei-review-lab.html)　·　[本版记录](competition/v2.13.5.md)
+**一个面板跟随两种图纸。** 在嘉立创 EDA 专业版选择 **高级 → 见微 → 开启点读**。切换原理图和 PCB 标签时，面板自动跟随。基础点读可离线使用。安装过独立「见微｜PCB 点读」的用户可以停用旧扩展，避免重复入口。
+
+1. 在原理图选中元件，打开 **图板复核**，选择引脚，点 **到 PCB 选中焊盘**。
+2. 点 PCB 上的元件查看布局建议。点焊盘或走线查看同网端点和布线建议。切到工程师版可以核对实际距离、线宽、走线长度和过孔。
+3. 点 **回到原理图** 核对接线。遇到多个候选时，先核对板组、封装、位号和引脚。
+
+![在 STM32 示例板上选中 R13 的 1 号焊盘，查看它与 LED2 的连接](docs/installation/v2201-pcb.png)
+
+v2.20.1 修复了快速切换标签后面板偶尔停在上一页的问题。[版本说明与文件校验](https://github.com/lllzz6767676/jianwei-eda/releases/tag/v2.20.1)　·　[六页点读练习](https://github.com/lllzz6767676/jianwei-eda/releases/download/v2.20.1/jianwei-stages.html)　·　[图板复核与单脚改接](https://github.com/lllzz6767676/jianwei-eda/releases/download/v2.20.1/jianwei-review-lab.html)
+
+## 原理图点读
 
 **接手一张陌生原理图，先用「整图导读」看电源树、功能模块和信号路径。点一颗零件，沿真实接线看它和谁配合、为什么放在这里、改变它会怎样。**
 
-同样是 10 kΩ，为什么 R6 能让复位脚保持默认电平，R7 却能让采样值少受尖峰干扰？在[离线教学简图](https://github.com/lllzz6767676/jianwei-eda/releases/download/v2.13.5/jianwei-learn.html)里点开两颗电阻，看看它们各自接到了谁。
+同样是 10 kΩ，为什么 R6 能让复位脚保持默认电平，R7 却能让采样值少受尖峰干扰？在[离线教学简图](https://github.com/lllzz6767676/jianwei-eda/releases/download/v2.20.1/jianwei-learn.html)里点开两颗电阻，看看它们各自接到了谁。
 
-**[下载插件 v2.13.5](https://github.com/lllzz6767676/jianwei-eda/releases/download/v2.13.5/schematic-reader_v2.13.5.eext)**　·　[看图安装](使用指南.md#安装到嘉立创-eda)　·　[免安装试用](https://github.com/lllzz6767676/jianwei-eda/releases/download/v2.13.5/jianwei-learn.html)
+**[下载插件 v2.20.1](https://github.com/lllzz6767676/jianwei-eda/releases/download/v2.20.1/schematic-reader_v2.20.1.eext)**　·　[看图安装](使用指南.md#安装到嘉立创-eda)　·　[免安装试用](https://github.com/lllzz6767676/jianwei-eda/releases/download/v2.20.1/jianwei-learn.html)
 
-**[粘贴一次 API Key 开启点读](使用指南.md#插件内直连模型)**　·　[Windows 配置助手（可选）](https://github.com/lllzz6767676/jianwei-eda/releases/download/v2.13.5/jianwei-2.13.5.zip)
+**[粘贴一次 API Key 开启点读](使用指南.md#插件内直连模型)**　·　[Windows 配置助手（可选）](https://github.com/lllzz6767676/jianwei-eda/releases/download/v2.20.1/jianwei-2.20.1.zip)
 
 > **在扩展配置中勾选「允许外部交互」**，开启点读，选 **API 直连** 和你使用的平台。粘贴密钥，个人电脑可勾选 **在本机加密记住**，点 **连接并读取模型**。选好模型后点 **开始**。无需另开服务或输入配对码。
 
@@ -30,7 +40,7 @@
 
 ## 一颗保险丝不装，哪条供电路径会消失？
 
-打开 [装配取舍示例](https://github.com/lllzz6767676/jianwei-eda/releases/download/v2.13.5/jianwei-assembly-demo.html)，选「仅离线点读」，点 **F1**，展开「留空 F1 会怎样？」，再点「高亮通路」。图上可以看到从 **J1** 经过 **F1** 到 **U1** 的供电路径。换成 **R8**，就能核对芯片和扩展口之间的信号连接。
+打开 [装配取舍示例](https://github.com/lllzz6767676/jianwei-eda/releases/download/v2.20.1/jianwei-assembly-demo.html)，选「仅离线点读」，点 **F1**，展开「留空 F1 会怎样？」，再点「高亮通路」。图上可以看到从 **J1** 经过 **F1** 到 **U1** 的供电路径。换成 **R8**，就能核对芯片和扩展口之间的信号连接。
 
 在「整板取舍 → 功能清单 → 按功能预演」里，填写去掉 F1、保留 U1。见微会在内存里排除所选元件，再按接线寻找其他路径。预演不会更改原图和装配选择。其他路径能否工作，还要核对供电、使能和外部条件。
 
@@ -42,12 +52,12 @@
 
 要在自己的原理图上点读，只需下载 **一个插件文件**。离线点读无需 API 密钥，也不用敲命令。
 
-1. **下载插件。** 保存 [schematic-reader_v2.13.5.eext](https://github.com/lllzz6767676/jianwei-eda/releases/download/v2.13.5/schematic-reader_v2.13.5.eext)，不用解压或双击。
+1. **下载插件。** 保存 [schematic-reader_v2.20.1.eext](https://github.com/lllzz6767676/jianwei-eda/releases/download/v2.20.1/schematic-reader_v2.20.1.eext)，不用解压或双击。
 2. **导入插件。** 打开嘉立创 EDA **专业版**，进入一张原理图。点顶部 **高级 → 扩展管理器 → 左下角「导入」**，选刚下载的文件。
 3. **确认启用。** 在 **已安装** 里选 **见微**。右侧显示 **已启用** 后，关闭扩展管理器。
-4. **开启点读。** 回到原理图，点 **高级 → 见微 · 原理图点读 → 开启点读**。在弹窗点 **仅离线点读**，或按[直连步骤](使用指南.md#插件内直连模型)启用 AI。
+4. **开启点读。** 在原理图或 PCB 页选择 **高级 → 见微 → 开启点读**。默认由本机讲解。需要 AI 时，可按[直连步骤](使用指南.md#插件内直连模型)配置模型。
 
-![在原理图的高级菜单里找到见微，再选开启点读](docs/installation/open.png)
+![原理图上的 R13 和见微面板](docs/installation/v2201-schematic.png)
 
 **怎么知道装好了？** 点图上的一颗电阻，再点另一颗。点读窗口里的位号跟着变，就装好了。[找不到菜单或导入按钮？看分步截图](使用指南.md#安装到嘉立创-eda)
 
@@ -84,7 +94,7 @@
 
 给同事发[这张离线复核单](https://github.com/lllzz6767676/jianwei-eda/releases/download/v2.10.0/jianwei-uno-review.html)就能看明白变化。检查自己的图纸时，打开「整板取舍 → 改版复核」，导入上版的基准、点读 HTML 或 JLCEDA 网表 JSON。对比在本机完成，不需要密钥。[操作与限制](使用指南.md#改版复核) · [五张板的验证结果](competition/v2.1.0.md)
 
-**取消一盏指示灯，做一块板能省多少钱？** 打开[采购示例](https://github.com/lllzz6767676/jianwei-eda/releases/download/v2.13.5/jianwei-handbook-demo.html)，选「仅离线点读 → 整板取舍」。在 R13、LED2 这组选择「接受失去」，确认调试和生产验收也用不到它。做 1 块时还要为另一盏灯买同款料，起购数量没变。切到 100 块，两项用料合计预计少付 **¥6.86**。这次快照中主控库存不够 100 块，所以只列 17 项可比小计。[看报价依据与复算过程](competition/v2.0.0.md)
+**取消一盏指示灯，做一块板能省多少钱？** 打开[采购示例](https://github.com/lllzz6767676/jianwei-eda/releases/download/v2.20.1/jianwei-handbook-demo.html)，选「仅离线点读 → 整板取舍」。在 R13、LED2 这组选择「接受失去」，确认调试和生产验收也用不到它。做 1 块时还要为另一盏灯买同款料，起购数量没变。切到 100 块，两项用料合计预计少付 **¥6.86**。这次快照中主控库存不够 100 块，所以只列 17 项可比小计。[看报价依据与复算过程](competition/v2.0.0.md)
 
 ![整板取舍中两种物料的原需求、方案用量和实际需买数量](docs/installation/board-cost-v231.png)
 
@@ -102,7 +112,7 @@
 
 **从旧版升级**　先退出旧助手，解压下面的同版配置助手，再把包内的插件导入 EDA。仓库 `windows/` 下的历史安装文件和旧版 PowerShell 命令仍对应 v1.8.9。
 
-**[下载 API 配置助手（含插件）](https://github.com/lllzz6767676/jianwei-eda/releases/download/v2.13.5/jianwei-2.13.5.zip)**　[跟着截图填](使用指南.md#手动配置-api)　[配置自建服务](使用指南.md#自定义接口地址)
+**[下载 API 配置助手（含插件）](https://github.com/lllzz6767676/jianwei-eda/releases/download/v2.20.1/jianwei-2.20.1.zip)**　[跟着截图填](使用指南.md#手动配置-api)　[配置自建服务](使用指南.md#自定义接口地址)
 
 1. **解压**整个 ZIP。在 EDA 的 **高级 → 扩展管理器 → 已安装 → 见微 → 配置** 勾选 **允许外部交互**。关掉之前的问答服务窗口。
 2. **双击** `双击配置API.cmd`。首次联网安装依赖，等浏览器自动打开。保留命令窗口。
@@ -144,7 +154,7 @@ $p="$env:TEMP\jianwei-setup.ps1"; curl.exe -fsSL https://github.com/lllzz6767676
 
 ## 示例与更多用法
 
-[下载 UNO 双模型示例](https://github.com/lllzz6767676/jianwei-eda/releases/download/v2.13.5/jianwei-uno-demo.html) · [观看操作实录](competition/见微-UNO装配复核.mp4) · [完整使用指南](使用指南.md) · [v2.13.5 发布文件](https://github.com/lllzz6767676/jianwei-eda/releases/tag/v2.13.5)
+[下载 UNO 双模型示例](https://github.com/lllzz6767676/jianwei-eda/releases/download/v2.13.5/jianwei-uno-demo.html) · [观看操作实录](competition/见微-UNO装配复核.mp4) · [完整使用指南](使用指南.md) · [v2.20.1 发布文件](https://github.com/lllzz6767676/jianwei-eda/releases/tag/v2.20.1)
 
 [目标验收表](competition/acceptance.md) · [模型实测记录](competition/compatibility.md)
 
@@ -171,7 +181,7 @@ $p="$env:TEMP\jianwei-setup.ps1"; curl.exe -fsSL https://github.com/lllzz6767676
 3. 点元件后，**入门**先讲它的作用和少装的影响，**工程师**先按位号、引脚和网名给出简要结论。两种模式都可展开 **详细复核** 查看本机网表、模型原文、手册页及接线依据。双版同显共用一份复核，切换元件时会收起。对本机只能解释部分作用的器件，主模型可补充短讲解。引脚和网名与当前选中项对上后，卡片会显示「模型简述」及模型名。
 4. 在器件卡的 **装配取舍** 中选择需求。点 **查看接线和少焊的后果** 可以对照引脚。对用途不明的器件，点 **列入待确认清单**，让熟悉产品的人接手。
 5. 要改设计，在原生 EDA 器件卡点 **不装配并删除…**。指示灯和串联电阻构成独占支路时，可选 **删除这项功能…** 一起移除。其他功能可在 **自选功能包含的元件** 中勾选同页位号。确认框列出要删的位号和影响，再次确认后才执行，并从原图重新检查实际移除的器件。清理余下的导线、调整网名和同步 PCB 由设计者另行处理。
-6. 选择 **高级 → 见微 · 原理图点读 → 导出工程点读 HTML**。收件人可以点图、看已查询的价格和调整装配方案，点击 **保存带方案的 HTML** 另存自己的版本。只有原生 EDA 能修改工程。实际节省金额取决于采购数量和相应的单价。
+6. 选择 **高级 → 见微 → 导出工程点读 HTML**。收件人可以点图、看已查询的价格和调整装配方案，点击 **保存带方案的 HTML** 另存自己的版本。只有原生 EDA 能修改工程。实际节省金额取决于采购数量和相应的单价。
 
 **工程师复核**　串联指示灯按实际 A/K 和两端接线区分电源、高电平驱动、低电平吸收电流。输入器件压降与带载电压后显示电流，可分别与灯和引脚的允许电流对照。单上拉、单电容的低有效复位支路可复算 `τ = RC`，给出供电和释放阈值后可算电压回升时间。每个输入均列单位和出处，手动值可填手册页码或测量条件。支路有额外负载、极性不明或缺少参数时会保留相应不确定性。
 
@@ -285,14 +295,14 @@ npm run matrix
 
 ## 开发与验证
 
-[v2.13.5 发布文件](https://github.com/lllzz6767676/jianwei-eda/releases/tag/v2.13.5)中的独立插件和配置助手 ZIP 内的插件，均与提交扩展广场的文件一致。若广场仍显示早期版本，可通过上面的独立插件安装。
+[v2.20.1 发布文件](https://github.com/lllzz6767676/jianwei-eda/releases/tag/v2.20.1)中的独立插件和配置助手 ZIP 内的插件，均与提交扩展广场的文件一致。若广场仍显示早期版本，可通过上面的独立插件安装。
 
 开发和测试需要 Node.js 22.13 或以上和 Git。重建样板测试数据另需 Python 3。
 
 从包含完整提交记录的仓库复跑。测试与云模型记录回放均可离线执行。
 
 ```powershell
-git clone --branch v2.13.5 https://github.com/lllzz6767676/jianwei-eda.git
+git clone --branch v2.20.1 https://github.com/lllzz6767676/jianwei-eda.git
 cd jianwei-eda
 npm ci
 npm run build

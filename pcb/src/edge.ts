@@ -71,7 +71,10 @@ export function portCheck(p:Part,port:Port,o:Outline,blocks:Block[]){
   if(!o.exact||o.polygon.length)issue='需在编辑器核对实际板边与开口';
   else if(diagonal)issue='插口需垂直朝向板外';
   else if(!fits(o,expand(envelope(p),3)))issue='焊盘超出板框或过于靠边';
-  else if(hits.length)issue=hits.map(t=>t.ref).slice(0,3).join('、')+' 挡住'+f.side+'侧插拔空间';
+  else if(hits.length){
+    const names=[...new Set(hits.map(t=>t.ref))].slice(0,3).join('、');
+    issue=names+' 与'+f.side+'侧插拔预留区重叠，核对外壳和安装间隙';
+  }
   else if(port.kind==='usb'&&port.known&&f.over<-.5)issue='插口缩在板内，核对'+f.side+'侧能否插线';
   else if(port.kind==='usb'&&port.known&&f.over>40)issue='插口伸出较多，核对面板开口';
   else if(!port.known&&Math.abs(f.gap-port.target)>10)issue='请将插口朝向板外并靠近板边';

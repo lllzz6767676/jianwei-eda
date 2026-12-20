@@ -13,14 +13,26 @@ async function cli(...args){
   if(!v.ok)throw Error(v.error?.message||args[0]);
   return v.value;
 }
-async function inCopy(check){
+async function inCopy(check,{folderProject=false}={}){
   fs.mkdirSync(parent,{recursive:true});
   const dir=fs.mkdtempSync(path.join(parent,'paired-')),folder=path.join(dir,'copy');
   fs.mkdirSync(folder);
   const mode=(await cli('mode','query')).mode;
   assert(['HALF_OFFLINE','OFFLINE'].includes(mode));
-  const before=await cli('session','list'),src=fs.readFileSync(original);
-  const {sessionId}=await cli('open','--headless','true');
+  const before=await cli('session','list');
+  // A second import of the same archive can require a visible conflict
+  // prompt. A private copy of the converted folder has no import step.
+  const esc=folderProject==='esc';
+  const sample=esc?'output/三相电调-点读副本':'sample/cli-converted/stm32';
+  const files=esc?['三相电调-点读副本.eprj3','sch/电调原理图/P1.esch2','pcb/电调PCB.epcb2']:
+    ['stm32.eprj3','sch/Schematic1_1/P1.esch2','pcb/PCB1_1.epcb2'];
+  const source=folderProject?sample:original;
+  const src=folderProject?undefined:fs.readFileSync(original);
+  const digest=()=>hash(folderProject?Buffer.concat(files.map(file=>fs.readFileSync(path.join(sample,file)))):fs.readFileSync(original));
+  const sourceHash=digest();
+  if(folderProject)fs.cpSync(sample,folder,{recursive:true});
+  const args=folderProject?['--path',path.join(folder,files[0])]:[];
+  const {sessionId}=await cli('open','--headless','true',...args);
   assert(sessionId&&!before.some(row=>row.sessionId===sessionId));
   const owned=async()=>{const s=(await cli('session','list')).find(row=>row.sessionId===sessionId);
     return s?.origin==='cli'&&s.headless&&(!s.path||path.resolve(s.path).startsWith(dir+path.sep));};
@@ -32,25 +44,30 @@ async function inCopy(check){
   }
   let result;
   try{
-    const boot=await invoke('open',[
+    const intro=folderProject?[
+      'let item;for(let i=0;i<120&&!item?.uuid;i++){await new Promise(r=>setTimeout(r,160));item=await eda.dmt_Project.getCurrentProjectInfo();}',
+      'if(!item?.uuid)throw Error("未读到测试副本");await eda.dmt_Project.waitForReady(item.uuid,14000);'
+    ]:[
       'if(await eda.dmt_Project.getCurrentProjectInfo())throw Error("会话不为空");',
       'const f=new File([Uint8Array.from(atob("'+src.toString('base64')+'"),c=>c.charCodeAt(0))],"PairReview.epro");',
       'const item=await eda.sys_FileManager.importProjectByProjectFile(f,"JLCEDA Pro",undefined,{operation:"Offline Client Local Path",folderPath:'+JSON.stringify(folder.replaceAll('\\','/'))+'});',
       'if(!item?.uuid||!await eda.dmt_Project.openProject(item.uuid))throw Error("本地导入失败");',
       'await eda.dmt_Project.waitForReady(item.uuid,14000);',
       'if((await eda.dmt_Project.getCurrentProjectInfo())?.uuid!==item.uuid)throw Error("副本未打开");',
+    ];
+    const boot=await invoke('open',[...intro,
       'const page=(await eda.dmt_Schematic.getAllSchematicPagesInfo()).find(p=>p.name==="P1");',
       'const pcbs=await eda.dmt_Pcb.getAllPcbsInfo();if(pcbs.length!==1)throw Error("请核对板数");',
       'const tab=await eda.dmt_EditorControl.openDocument(page.uuid);if(!await eda.dmt_EditorControl.waitForDocumentReady(tab))throw Error("P1 未打开");',
       'return {project:item.uuid,page:page.uuid,pcb:pcbs[0].uuid,version:eda.sys_Environment.getEditorCurrentVersion()};'
     ].join('\n'));
-    result={source:original,mode,version:boot.version,sha256:hash(src),...await check(invoke,boot,dir)};
+    result={source,mode,version:boot.version,sha256:sourceHash,...await check(invoke,boot,dir)};
   }finally{
     if(await owned())await cli('session','close','--session',sessionId,'--destroy');
     const alive=(await cli('session','list')).filter(s=>s.status==='alive');
     assert(!alive.some(s=>s.sessionId===sessionId));
     assert(before.filter(s=>s.status==='alive').every(s=>alive.some(item=>item.sessionId===s.sessionId)),'先前会话列表变化');
-    assert.equal(hash(src),hash(fs.readFileSync(original)));
+    assert.equal(digest(),sourceHash);
   }
   return {...result,priorSessionsPreserved:true,originalUnchanged:true};
 }

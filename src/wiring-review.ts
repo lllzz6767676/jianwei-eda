@@ -1,3 +1,5 @@
+import { boardConflicts } from './board-check';
+import { readingConflicts } from './reading-check';
 import type { AnalysisContext } from './analysis';
 
 type Row = { id: string; name: string };
@@ -64,7 +66,7 @@ export function wiringConflicts(ctx: AnalysisContext, text: string): string[] {
       if (match[3]) addPin(match[1]+'.'+match[3],{id,name});
     }
   }
-  const warnings = new Set<string>(railConflicts(ctx, text));
+  const warnings = new Set<string>([...railConflicts(ctx, text),...boardConflicts(ctx,text),...readingConflicts(ctx,text)]);
   const netLike = /^(?:GND|AGND|DGND|VSS|VCC|VDD|VBUS|[+-]?\d+(?:\.\d+)?V\d*|P[A-Z]\d+|GPIO\d+|IO\d+|N\$\d+)$/i;
   const hypothetical = /(?:如果|假设|假如|若|例如把|将来|原先|原来|改线前|此前|不要|并非|并不是|不能说|不是说|误以为|不再是|错误地认为|假定|是否|设想)[^，,；;。]{0,32}$/;
   const statement = /(?:^|[^\w$.-])([a-z_$][\w$-]{0,40}\.[\w$-]{1,24})\s*(?:[（(][^()（）,，。；;\n]{1,36}[）)]\s*)?(?:脚|引脚)?\s*(?:直接|实际|仍然|仍|已)?\s*(连接|接|连|直连|接入|→|->)(?:到|至|在|着|上|于)?\s*(?:网络|电源网|电源|地线)?\s*([+\-]?[\w$][\w$+./-]{0,74}|地)(?:\s*[（(\[]([+\-]?[\w$][\w$+./-]{0,74})[）)\]])?/gi;
@@ -87,13 +89,27 @@ export function wiringConflicts(ctx: AnalysisContext, text: string): string[] {
         const ids = names.get(upper(name));
         if (peer && !secondary) {
           // A path arrow can traverse the inside of a component.
-          if (/→|->/.test(verb) || peer.id===actual.id) return;
+          if(peer.id===actual.id)return;
+          if(/→|->/.test(verb)){
+            // A direct connector-to-chip pair should be on one row. Leave
+            // two pads inside the same device and longer paths alone.
+            const refs=[key,other].map(k=>upper(k.split('.')[0]));
+            if(ctx.scope!=='board'||ctx.truncated||!refs.some(k=>/^(?:JP?|CN)\d+$/.test(k))||
+              !refs.some(k=>/^(?:U|IC|X)\d+$/.test(k))||/路径示意|省略|简写/.test(clause))return;
+          }
         } else if (name==='地' || /^(?:GND|VSS|AGND|DGND)$/i.test(name) && !ids) {
           if (/^(?:GND|VSS|AGND|DGND|PGND|0V|地)$/i.test(actual.name)) return;
         } else if (ids ? ids.has(actual.id) : !netLike.test(name)) return;
         warnings.add(key+' 实际接 '+actual.name+'（'+actual.id+'），请复核回答里的 '+name+'。');
       };
-      check(other);
+      // "从 X 的 R.1 接到 Y 的 R.2" traverses the verified resistor.
+      // Only accept this when both named endpoints and the pad pairing agree.
+      const pack=ctx.readingCheck?.channels;
+      const nextPin=/^\s*的\s*([\w$-]+\.\d+)/.exec(clause.slice(match.index!+match[0].length))?.[1];
+      const via=pack && nextPin && pins.get(upper(nextPin))?.name===other &&
+        clause.slice(0,match.index).trimEnd().endsWith(actual.name+' 的') &&
+        pack.sections.some(s=>s.pins.some(p=>pack.pack+'.'+p===key)&&s.pins.some(p=>pack.pack+'.'+p===nextPin));
+      if(!via)check(other);
       if (alias && (/^N\d+$/i.test(other) || /^N\d+$/i.test(alias))) check(alias,true);
       if (/^N\d+$/i.test(other)) {
         const extra=/^\s*的\s*([+\-]?[\w$][\w$+./-]{0,74})/.exec(clause.slice(match.index!+match[0].length));

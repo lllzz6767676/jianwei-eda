@@ -1,5 +1,5 @@
 import type { CircuitIndex } from './circuit';
-import { assemblyPlan, savedAssembly, validAssembly, type AssemblyPlan, type AssemblyIntent, type SavedAssembly } from './assembly';
+import { assemblyPlan, assemblyVerdict, savedAssembly, validAssembly, type AssemblyPlan, type AssemblyIntent, type SavedAssembly } from './assembly';
 
 export function assemblyScope(project: string, schematic: string): string {
   return JSON.stringify([project, schematic]);
@@ -22,6 +22,17 @@ export class AssemblyStore {
   read(scope: string, plan: AssemblyPlan): SavedAssembly | undefined {
     const key = this.key(scope, plan.key);
     return validAssembly(plan, this.pending.has(key) ? this.pending.get(key) : this.storage.read(key));
+  }
+
+  block(scope:string,plan:AssemblyPlan):string|undefined {
+    const key=this.key(scope,plan.key);
+    const old=this.pending.has(key)?this.pending.get(key):this.storage.read(key);
+    const choice=validAssembly(plan,old);
+    if ((plan.role==='bus-pullup'||plan.role==='parallel-port')&&assemblyVerdict(plan,choice).status!=='省装候选')
+      return '请在装配取舍中确认替代上拉或保留接口，复核完成前暂停删除。';
+    if (!old || typeof old!=='object') return;
+    if (!choice) return '接线、规格或功能条件有变化，旧装配决定已暂停。请重新核对并保存。';
+    if (choice.goal==='keep'||choice.goal==='review') return plan.parts.map(p=>p.ref).join('、')+' 已标为保留或待复核。请先核对装配选择。';
   }
 
   put(scope: string, plan: AssemblyPlan, partId: string, intent: AssemblyIntent): Promise<boolean> {

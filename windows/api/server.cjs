@@ -73,7 +73,7 @@ async function start(options={}){
     }else{
       try{s=settings(input);}catch(e){return {error:e.message};}
     }
-    const {cfg,catalog}=connection(s,options.transport);
+    const {cfg,catalog}=connection(s,options.transport,true);
     let choices;
     try{choices=await catalog.list();}catch(e){return {error:discoveryError(e)};}
     if(!choices.models.length)return {error:'平台未返回可选的对话模型。请检查账号权限或先在本机安装模型。'};

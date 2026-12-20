@@ -1,5 +1,5 @@
-import {openDirect, profiles} from '../model/native-adapter.cjs';
-import {analysisInstruction, analysisQuery, readAnalysis, reviewAnalysis, validAnalysisContext} from './analysis';
+import {openDirect, profiles, qwenWorkspace} from '../model/native-adapter.cjs';
+import {analysisInstruction, readingInstruction, engineerInstruction, analysisQuery, readAnalysis, reviewAnalysis, validAnalysisContext} from './analysis';
 import {branchConflicts, branchJudgmentIssues, branchProtocol, presentBranchReview} from './answer-evidence';
 import {translatorCheckIssues, translatorProtocol} from './translator-reference';
 import {cardSummaryInstruction} from './card-summary';
@@ -7,13 +7,15 @@ import {capabilityPrompt} from './cross-review';
 import {shuntConclusion} from './passive-evidence';
 import type {Account} from './native-key';
 
-const core = {analysisInstruction,analysisQuery,readAnalysis,reviewAnalysis,validAnalysisContext,
+const core = {analysisInstruction,readingInstruction,engineerInstruction,analysisQuery,readAnalysis,reviewAnalysis,validAnalysisContext,
   branchConflicts,branchJudgmentIssues,branchProtocol,presentBranchReview,
   translatorCheckIssues,translatorProtocol,cardSummaryInstruction,capabilityPrompt,shuntConclusion};
 
 export const platforms = new Map([
-  ['deepseek','DeepSeek 官方'],['siliconflow','硅基流动'],['qwen','通义千问 · 百炼'],['moonshot','Kimi · 月之暗面'],
-  ['zhipu','智谱'],['doubao','豆包 · 火山方舟'],['openai','OpenAI · Responses'],['openai-chat','OpenAI · Chat'],
+  ['siliconflow','硅基流动 · DeepSeek、千问、智谱、Kimi'],
+  ['deepseek','DeepSeek 官方 · V4.1 Flash'],['qwen','阿里云百炼 · Qwen4 Max'],['zhipu','智谱 · GLM-5.4'],
+  ['moonshot','月之暗面 · Kimi K3.1 Pro'],
+  ['doubao','豆包 · 火山方舟'],['openai','OpenAI · Responses'],['openai-chat','OpenAI · Chat'],
   ['gemini','Google Gemini'],['anthropic','Anthropic Claude'],['mistral','Mistral'],['xai','xAI'],
   ['nvidia','NVIDIA'],['hunyuan','腾讯混元'],['cohere','Cohere'],['ollama','本机 Ollama'],
   ['lmstudio','本机 LM Studio'],['llamacpp','本机 llama.cpp'],['custom','自定义 · OpenAI 兼容'],
@@ -24,7 +26,8 @@ export function hostBase(provider:string) {
 }
 const local = (host:string)=>['localhost','127.0.0.1','[::1]'].includes(host);
 export function account(provider:string, address:string, raw:string):Account {
-  const normal=hostBase(provider);
+  const normal=provider==='qwen'&&address ? address : hostBase(provider);
+  if(provider==='qwen')qwenWorkspace(normal);
   const input=provider==='custom' ? address.trim().replace(/\/(?:chat\/completions|models)\/?$/,'') : normal;
   let url:URL;
   try {url=new URL(input);} catch {throw Error('请填入接口基础地址，例如 https://api.example.com/v1。');}
@@ -68,8 +71,10 @@ export function directClient(input:Account, pause:(reason:string)=>void) {
     const body=typeof options.body==='string'?options.body:undefined;
     if(input.key && (url.includes(input.key)||body?.includes(input.key)))throw Error('请勿将密钥写进问题或链接。');
     const work=eda.sys_ClientUrl.request(endpoint.href,method,body,{headers:options.headers as Record<string,string>});
-    const signal=reading||options.signal;
-    const response=await interruptible(signal?interruptible(work,signal):work,abort.signal);
+    // Model discovery has both a UI cancellation and a transport deadline.
+    // An unrelated list refresh must not cancel an in-flight analysis.
+    const timed=options.signal?interruptible(work,options.signal):work;
+    const response=await interruptible(method==='GET'&&reading?interruptible(timed,reading):timed,abort.signal);
     if(response.redirected || response.url && new URL(response.url).origin!==origin)throw Error('请直接填写最终接口地址。');
     // A billing or authorization failure belongs to this connection, even
     // after the selection has changed. A new list fetch supersedes old work.
@@ -93,6 +98,7 @@ export function directClient(input:Account, pause:(reason:string)=>void) {
       try {
         return await interruptible(api.list(),signal);
       } catch (cause) {
+        if(cause instanceof Error && cause.message.startsWith('当前账号未列出'))throw cause;
         if(cause instanceof Error && /^读取云端模型失败，(HTTP \d{3}|列表请求超时|接口没有返回有效列表)/.test(cause.message))throw cause;
         throw Error('请检查平台地址和网络，并在扩展配置勾选「允许外部交互」。平台限制跨域时，可改用配置助手。');
       } finally {if(reading===signal)reading=undefined;}

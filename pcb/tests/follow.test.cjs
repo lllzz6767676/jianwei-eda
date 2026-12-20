@@ -22,6 +22,30 @@ test('点元件读布局，点带网络的焊盘优先读走线，空脚退回�
   assert.deepEqual(routes.selected(read('empty')),{id:'c5'});
   assert.equal(routes.selected(read('other')),undefined);
 });
+test('4.1.128 实机坐标 · 点击 USB 走线覆盖的焊盘中心能区分同网 6、8 脚和相邻 7 脚',()=>{
+  const sample=require('../examples/stm32.json'),idx=new RouteIndex(sample);
+  for(const [id,y,pad] of [['e809',50,'e33e42'],['e559',10,'e33e44'],['e613',30,'e33e43']]){
+    assert.equal(idx.padAtTrack(read(id,'Track'),{x:1325,y}),pad);
+  }
+  const track=read('e809','Track');
+  assert.equal(idx.padAtTrack(track,{x:1310,y:50}),'e33e42');
+  assert.equal(idx.padAtTrack(track,{x:1325,y:40}),undefined);
+  assert.equal(idx.padAtTrack(track,{x:1325,y:10}),undefined);
+  assert.equal(idx.padAtTrack(track,{x:1300,y:50}),undefined);
+  assert.equal(idx.padAtTrack({...track,net:'GND'},{x:1325,y:50}),undefined);
+  assert.deepEqual(idx.selected(track),{net:'USB_D+_PA12'});
+});
+test('单击过线、背面走线或有歧义的焊盘保留整网，通孔允许跨面',()=>{
+  const p={id:'pin',x:0,y:0,w:15,h:24,net:'VBUS',angle:45,drill:0};
+  const t={id:'line',net:'VBUS',a:{x:0,y:0},b:{x:40,y:0},layer:1};
+  const match=(pins,track)=>new RouteIndex({parts:[{id:'part',pads:pins,layer:1}],tracks:[track],vias:[]})
+    .padAtTrack(read('line','Track'),{x:0,y:0});
+  assert.equal(match([p],{...t,a:{x:-20,y:0}}),undefined);
+  assert.equal(match([p],{...t,layer:2}),undefined);
+  assert.equal(match([{...p,drill:6}],{...t,layer:2}),'pin');
+  assert.equal(match([p,{...p,id:'alt'}],t),undefined);
+  assert.equal(match([{...p,net:'GND'}],t),undefined);
+});
 test('从焊盘吸附到拖线，不因经过别的焊盘或静止重复切换',async()=>{
   const cursor=new SnapCursor(routes);
   assert.equal(await cursor.sample(reset,hit('p'),0),'NRST');

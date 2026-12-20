@@ -1,6 +1,6 @@
 {
   "name": "schematic-reader",
-  "version": "2.13.5",
+  "version": "2.20.1",
   "private": true,
   "license": "MIT",
   "browser": {

@@ -43,6 +43,9 @@ export function matchPin(d:Drawing,j:Joint,t:TargetPin,now=Date.now()):Linked{
   const expected=wire.endpoints.map(e=>key(e.componentId,e.pin)).sort();
   const actual:string[]=[];
   for(const p of parts)for(const a of p.pads)if(a.net===wire.name){
+    // A native loose pad is a board primitive, not a schematic pin. Keep
+    // it in the routing view without making it an owner or reverse target.
+    if(p.standalone&&!p.uid&&!p.footprint&&p.pads.length===1&&p.id===a.id)continue;
     const owners=d.components.filter(q=>q.id===p.uid);
     if(!p.uid||owners.length!==1||owners[0].ref!==p.ref)return fail('同网对端身份冲突，请核对封装和位号。');
     actual.push(key(p.uid,a.num));

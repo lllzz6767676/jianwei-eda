@@ -27,6 +27,16 @@ export function assemblyWidget(plan: AssemblyPlan, previous: AssemblyIntent | un
   status.setAttribute('role', 'status');
   heading.append(node('h3', '装配取舍'), status);
   block.append(heading, node('p', plan.feature));
+  const recheck=node('p',plan.recheck);
+  if (plan.recheck) { recheck.className='assembly-recheck'; block.append(recheck); }
+  if (plan.packageLinks || plan.removalBlock) {
+    const guard=node('div');
+    guard.className='assembly-protection';
+    guard.append(node('strong',plan.removalBlock?'已保护 · 不执行删除':'只核对当前器件 · 保留共用封装'));
+    if(plan.removalBlock) guard.append(node('p',plan.removalBlock));
+    for(const line of plan.packageLinks??[]) guard.append(node('div',line));
+    block.append(guard);
+  }
   if (plan.branch) {
     const path = node('p', plan.branch.labels.join(' ─ '));
     path.className = 'assembly-path'; path.setAttribute('aria-label','实际串联接线 ' + plan.branch.labels.join('，'));
@@ -77,8 +87,10 @@ export function assemblyWidget(plan: AssemblyPlan, previous: AssemblyIntent | un
       button.addEventListener('click', () => edit.remove(scope));
       actions.append(button);
     };
-    add('不装配并删除 ' + edit.ref + '…', 'part');
-    if (plan.role === 'indicator' && plan.parts.length > 1) add('删除这项功能…', 'feature');
+    if (!plan.removalBlock) {
+      add('不装配并删除 ' + edit.ref + '…', 'part');
+      if (plan.role === 'indicator' && plan.parts.length > 1) add('删除这项功能…', 'feature');
+    }
     block.append(actions);
     if (edit.options?.length) {
       const custom=node('details'), list=node('div'), commit=node('button','删除勾选的功能组…');
@@ -108,7 +120,7 @@ export function assemblyWidget(plan: AssemblyPlan, previous: AssemblyIntent | un
     for (const input of checks.querySelectorAll('input')) input.checked = intent[input.name as keyof AssemblyIntent] === true;
   }
   function update(next: AssemblyIntent) {
-    intent = readIntent(next); display(); change(intent);
+    intent = readIntent(next); recheck.remove(); display(); change(intent);
   }
   display();
   return block;

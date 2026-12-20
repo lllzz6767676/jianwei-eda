@@ -4,7 +4,7 @@ const { mkdir, open, readFile, unlink } = require('node:fs/promises');
 const path = require('node:path');
 const { parseArgs } = require('node:util');
 const { loadCrossProjectConnectivity, loadFrozenEvidenceHelper } = require('./evaluate-history.cjs');
-const models = require('../model/cloud-models.json');
+const models = require('./cloud-216/gateway-history.json');
 
 const root = path.resolve(__dirname, '..');
 const targetFolder = path.join(root, 'competition', 'evidence-trial-runs');
@@ -85,6 +85,8 @@ function summarize(rows) {
 
 async function runTrial(model, trial, { env = process.env, transport = fetch, output } = {}) {
   if (!allowedModels.has(model)) throw new Error('请指定这次已登记的四款模型之一。');
+  if (transport === fetch && model !== require('../model/current-models.cjs').targetFor('siliconflow').id)
+    throw new Error('归档测试的旧型号已停用。当前测试请用 scripts/cloud-218/run.cjs。');
   const identity = models.find(entry => entry.id === model);
   const { config, infer, profiles, requestFor } = trial.providers;
   const [protocol, base] = profiles.siliconflow;

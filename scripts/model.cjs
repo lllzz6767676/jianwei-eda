@@ -75,7 +75,7 @@ function modelCatalog(primary, env = process.env, transport = fetch) {
   for (const entry of (env.READER_PEERS || '').split(',').map(s => s.trim()).filter(Boolean)) {
     const split = entry.indexOf('/');
     if (split < 1) throw new Error('READER_PEERS 每项请使用 接入配置/模型ID。');
-    peers.set(entry, config({ provider: entry.slice(0, split), model: entry.slice(split + 1) }, peerEnv));
+    peers.set(entry, config({ provider: entry.slice(0, split), model: entry.slice(split + 1), currentOnly:primary.currentOnly },  peerEnv));
   }
   return require('../model/available.cjs').catalogFor(primary, peers, cloudModels.map(m=>m.id), transport);
 }
@@ -110,7 +110,7 @@ async function main(argv = process.argv.slice(2)) {
   const { values: args, positionals } = parseArgs({ args: rest, options: opts, allowPositionals: command === 'examples' });
   const core = await loadCore();
   if (command === 'serve') {
-    const cfg = config(args);
+    const cfg = config({...args,currentOnly:true});
     return require('./quickstart.cjs').serveReader(core, cfg, {netlist:args.netlist});
   }
   if (!['examples', 'ask'].includes(command)) throw new Error(help);
@@ -121,7 +121,7 @@ async function main(argv = process.argv.slice(2)) {
     const scope = split < 0 ? selector : selector.slice(0, split);
     if (!['board', 'component', 'net'].includes(scope)) throw new Error('请指定 board、component:位号 或 net:网名。');
     const ctx = core.makeAnalysisContext(index, scope, split < 0 ? '' : selector.slice(split + 1));
-    const result = await analyze(config(args), ctx, args.question);
+    const result = await analyze(config({...args,currentOnly:true}), ctx, args.question);
     return console.log(JSON.stringify({ object: ctx.target, ...result, evidence: ctx.nets.filter(n => result.citations.includes(n.id)) }, null, 2));
   }
   const selected = cases.filter(s => !positionals.length || positionals.includes(s.id));

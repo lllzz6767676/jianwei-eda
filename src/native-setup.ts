@@ -1,3 +1,4 @@
+import {qwenBase,qwenWorkspace,targetFor} from '../model/native-adapter.cjs';
 import {account,directClient,hostBase,platforms,type DirectClient} from './direct-client';
 import {forgetAccount,hasAccount,recallAccount,rememberAccount,type Account} from './native-key';
 
@@ -21,6 +22,7 @@ export function installNativeSetup(form:HTMLFormElement, events:Events) {
   <div class="native-editor">
     <label>模型平台<select name="apiProvider"></select></label>
     <label hidden>接口基础地址<input name="apiBase" type="url" placeholder="https://api.example.com/v1" autocomplete="off" spellcheck="false"></label>
+    <label hidden>百炼北京工作空间 ID（可选）<input name="apiWorkspace" type="text" autocomplete="off" maxlength="63" spellcheck="false" placeholder="留空使用北京公共地址"></label>
     <label>API Key<input name="apiSecret" type="password" maxlength="4096" placeholder="粘贴这个平台的密钥" autocomplete="off" spellcheck="false" autocapitalize="off"></label>
     <small class="native-to"></small>
     <label class="native-save"><input name="apiRemember" type="checkbox">在本机加密记住，下次自动连接</label>
@@ -36,7 +38,7 @@ export function installNativeSetup(form:HTMLFormElement, events:Events) {
   const button=(name:string)=>box.querySelector<HTMLButtonElement>('button[name='+name+']')!;
   const direct=button('apiDirect'),helper=button('apiHelper'),start=button('apiConnect');
   const forget=button('apiForget'),restore=button('apiRestore'),change=button('apiChange');
-  const provider=box.querySelector('select')!,address=input('apiBase'),secret=input('apiSecret'),remember=input('apiRemember');
+  const provider=box.querySelector('select')!,address=input('apiBase'),workspace=input('apiWorkspace'),secret=input('apiSecret'),remember=input('apiRemember');
   const target=box.querySelector<HTMLElement>('.native-to')!, editor=box.querySelector<HTMLElement>('.native-editor')!;
   const manage=box.querySelector<HTMLElement>('.native-manage')!,name=manage.querySelector('span')!;
   const note=box.querySelector<HTMLElement>('.native-save-status')!;
@@ -47,10 +49,16 @@ export function installNativeSetup(form:HTMLFormElement, events:Events) {
     const custom=provider.value==='custom';
     address.parentElement!.hidden=!custom;
     address.disabled=!custom||usingHelper||busy||saving;
-    const base=custom?address.value.trim():hostBase(provider.value);
+    const qwen=provider.value==='qwen';
+    workspace.parentElement!.hidden=!qwen;
+    workspace.disabled=!qwen||usingHelper||busy||saving;
+    let base=custom?address.value.trim():hostBase(provider.value);
+    if(qwen)try{base=qwenBase(workspace.value);}catch{target.textContent='工作空间 ID 格式不正确，请检查。';return;}
     const local=/^http:\/\/(localhost|127\.0\.0\.1|\[::1\])(:|\/|$)/i.test(base);
     secret.placeholder=local?'本机服务没有密钥可留空':'粘贴这个平台的密钥';
-    target.textContent=custom?'仅填写你信任的 OpenAI 兼容地址，需支持列出模型。':'连接到 '+base;
+    const model=targetFor(provider.value);
+    target.textContent=custom?'仅填写你信任的 OpenAI 兼容地址，需支持列出模型。':'连接到 '+base+
+      (provider.value==='siliconflow'?'。读取四家可用型号。未开放的型号会跳过。':model?'。只用 '+model.id+'。请使用所选平台自己的密钥。':'');
   }
   function render() {
     const stored=hasAccount();
@@ -65,6 +73,7 @@ export function installNativeSetup(form:HTMLFormElement, events:Events) {
     // Hidden URL fields still participate in native form validation unless
     // explicitly disabled. An unfinished URL must not block the helper.
     address.disabled=editor.hidden||provider.value!=='custom'||busy||saving;
+    workspace.disabled=editor.hidden||provider.value!=='qwen'||busy||saving;
     for(const el of [forget,restore,change])el.disabled=busy||saving;
     direct.disabled=helper.disabled=saving;
   }
@@ -104,8 +113,9 @@ export function installNativeSetup(form:HTMLFormElement, events:Events) {
         if(value.preferenceId && /^[0-9a-f]{32}$/.test(value.preferenceId))input.preferenceId=value.preferenceId;
         provider.value=input.provider;
         address.value=input.provider==='custom'?input.base:'';
+        workspace.value=input.provider==='qwen'?qwenWorkspace(input.base):'';
         destination();
-      } else input=account(provider.value,address.value,secret.value);
+      } else input=account(provider.value,provider.value==='qwen'?qwenBase(workspace.value):address.value,secret.value);
       secret.value='';
       candidate=directClient(input,reason=>{
         if(token===serial)events.pause(reason);
@@ -135,8 +145,8 @@ export function installNativeSetup(form:HTMLFormElement, events:Events) {
   direct.onclick=()=>{if(usingHelper)mode(false);};
   helper.onclick=()=>mode(true);
   change.onclick=()=>{mode(false);remember.checked=false;secret.focus();};
-  provider.onchange=()=>{auto=false;remember.checked=false;address.value=secret.value='';destination();};
-  address.oninput=()=>{auto=false;secret.value='';destination();};
+  provider.onchange=()=>{auto=false;remember.checked=false;address.value=workspace.value=secret.value='';destination();};
+  workspace.oninput=address.oninput=()=>{auto=false;secret.value='';destination();};
   secret.oninput=()=>{auto=false;};
   secret.onkeydown=event=>{if(event.key==='Enter'){event.preventDefault();void activate(false);}};
   start.onclick=()=>void activate(false);

@@ -38,7 +38,7 @@ test('配置助手覆盖全部平台预设与六种协议，只选当前服务�
       const record=id=>p.protocol==='ollama'?{name:id}:p.protocol==='gemini'?{name:'models/'+id}:{id};
       const models=[record('A'),record('B'),record('B'),record('text-embedding-3'),...(p.local?[]:[record(fixture)]),{...record('off'),disabled:true}];
       return Response.json(p.protocol==='chat'?{data:models}:{models});
-    });
+    },false);
     const list=await catalog.list();
     assert.equal(calls,1);
     assert.deepEqual(list.models.map(m=>m.id),['A','B'],p.name);
@@ -81,18 +81,18 @@ test('配置后 EDA 与浏览器共用当次列表，换平台前断开旧服务
   const {request}=await client(t,{storage:{read:async()=>last,save:async data=>last=data,clear:async()=>last=null},
     editor:async()=>'fixture',pair:async(e,secret)=>{paired=secret;return true;},transport:async(url,options)=>{
       assert.equal(url,'https://api.deepseek.com/models');assert.equal(options.body,undefined);requests++;
-      return Response.json({data:[{id:'reader'},{id:'other'}]});
+      return Response.json({data:[{id:'deepseek-flash'},{id:'other'}]});
     }});
   const first=await request('connect',{provider:'deepseek',key:fixture,remember:true});
   assert.equal(requests,1);
-  assert.deepEqual(first.session.models,['reader','other']);
+  assert.deepEqual(first.session.models,['DeepSeek V4.1 Flash']);
   const pair=first.session.pair;
   assert.equal((await request('pair',{pair})).paired,true);
   assert.equal(paired,pair);
   const entry=new URL((await request('viewer',{pair})).url);
   assert(!entry.href.includes(fixture));
   const models=await fetch(entry.origin+'/models',{method:'POST',headers:{Authorization:'Bearer '+pair}});
-  assert.deepEqual((await models.json()).models.map(m=>m.id),first.session.models);
+  assert.deepEqual((await models.json()).models.map(m=>m.label),first.session.models);
   assert.equal(requests,2);
   assert((await request('disconnect',{pair})).ok);
   assert((await request('restore',{saved:{...first.saved,base:'https://bad.example'}})).error);
@@ -105,7 +105,7 @@ test('配置后 EDA 与浏览器共用当次列表，换平台前断开旧服务
 test('已有问答服务占用端口时不冒充配对成功',async t=>{
   const other=http.createServer();await new Promise(ok=>other.listen(0,'127.0.0.1',ok));
   t.after(()=>other.close());
-  const {request}=await client(t,{port:other.address().port,transport:async()=>Response.json({data:[{id:'A'}]})});
+  const {request}=await client(t,{port:other.address().port,transport:async()=>Response.json({data:[{id:'deepseek-flash'}]})});
   const result=await request('connect',{provider:'deepseek',key:fixture});
   assert.match(result.error,/已被占用/);assert.equal(result.session,undefined);
 });

@@ -29,7 +29,24 @@ check(pins.length===20&&pins.every(a=>a.w>70&&a.w<72&&a.w>a.drill),'排针焊盘
 const pad=p.pads.find(a=>a.net==='NRST');
 events.get('jianwei-pcb-coach-mouse')('selected',[{primitiveId:pad.id,primitiveType:'Pad',parentComponentPrimitiveId:p.id}]);
 await wait(()=>views.at(-1).target?.net==='NRST');
-check(views.at(-1).target?.net==='NRST','焊盘未跳转到复位网络');
+check(views.at(-1).target?.net==='NRST'&&views.at(-1).target?.pad===pad.id,'焊盘未跳转到复位网络');
+const resetPin=view.board.parts.find(p=>p.ref==='U1').pads.find(a=>a.net==='NRST');
+events.get('jianwei-pcb-coach-mouse')('selected',[{primitiveId:resetPin.id,primitiveType:'Pad'}]);
+await wait(()=>views.at(-1).target?.pad===resetPin.id);
+check(views.at(-1).target?.net==='NRST'&&views.at(-1).target?.pad===resetPin.id,'同网换脚未切换');
+const empty=view.board.parts.find(p=>p.ref==='USB1').pads.find(a=>!a.net);
+events.get('jianwei-pcb-coach-mouse')('selected',[{primitiveId:empty.id,primitiveType:'Pad'}]);
+await wait(()=>views.at(-1).target?.pad===empty.id);
+check(views.at(-1).target?.pad===empty.id&&!views.at(-1).target.net,'空脚套用了上一条网络');
+send({type:'locate',token:view.token,target:{id:p.id,pad:pad.id,net:pad.net}});
+let selected=[];
+for(let i=0;i<25;i++){
+  await new Promise(r=>setTimeout(r,70));
+  selected=await real.pcb_SelectControl.getAllSelectedPrimitives_PrimitiveId();
+  if(selected.length===1&&selected[0]===pad.id)break;
+}
+check(selected.length===1&&selected[0]===pad.id,'未唯一定位 C5.2');
+await new Promise(r=>setTimeout(r,300));
 events.get('jianwei-pcb-coach-net')('selected',[{net:'USB_D+_PA12'}]);
 await wait(()=>views.at(-1).target?.net==='USB_D+_PA12');
 check(views.at(-1).target?.net==='USB_D+_PA12','选中整网未跳转');
@@ -64,4 +81,4 @@ check(views.length===mark,'不应响应旧的编辑指令');
 check(await snapshot()===before,'点读改变了板图');
 await load.closePcb();
 check(!events.size&&!subs.size,'事件未释放');
-return {states:get(),errors,ms:Date.now()-start};
+return {states:get(),errors,selected,located:p.ref+'.'+pad.num,ms:Date.now()-start};

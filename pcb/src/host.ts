@@ -1,5 +1,5 @@
 import {component,backToSch} from './live';
-import { parseBoard, Board, Pad, Part, padWidth } from './model';
+import { parseBoard, Board, Part } from './model';
 import { Study } from './study';
 import { docs, report } from './coach';
 import { RouteIndex, SnapCursor, dimmedSilk, type Hit } from './follow';
@@ -11,6 +11,13 @@ const modeKey='pcb-expert';
 let active=false, opening=false, expert=false, epoch=0, tick=0, selectTick=0;
 let timer:ReturnType<typeof setTimeout>|undefined,watch:ReturnType<typeof setTimeout>|undefined;
 let subscription:{cancel():void}|undefined;
+interface Workspace {
+  expert:boolean;
+  setMode:(expert:boolean)=>Promise<void>;
+  navigate:(task:()=>Promise<string>)=>Promise<void>;
+  part?:{uid:string;ref:string};
+}
+let workspace:Workspace|undefined;
 type Snapshot={board:Board;token:string;project:string;routes:RouteIndex;cursor:SnapCursor};
 let current:Snapshot|undefined, baseline:Board|undefined;
 let added:Hit[]=[],lastSnap:string|undefined;
@@ -27,18 +34,16 @@ async function checkPage(snap:Snapshot){
   const info=await page();
   if(!active||info.uuid!==snap.board.key||info.parentProjectUuid!==snap.project)throw Error('板图已切换，需重新分析。');
 }
-async function capture():Promise<Snapshot>{
+async function capture(round:number):Promise<Snapshot>{
   const info=await page();
   const [source,all]=await Promise.all([eda.sys_FileManager.getDocumentSource(),eda.pcb_PrimitiveComponent.getAll()]);
   if(!source)throw Error('未读到板图，请切到 PCB 编辑页。');
   const parts:Part[]=[];
   for(let i=0;i<all.length;i+=12){
-    if(!active)throw Error('点读已关闭。');
+    if(!active||round!==epoch)throw Error('点读已关闭。');
     parts.push(...await Promise.all(all.slice(i,i+12).map(component)));
   }
   const board=parseBoard(source,info.name,parts,info.uuid);
-  if(source.split(/\r?\n/).filter(x=>x.startsWith('{"type":"COMPONENT"')).length!==parts.length)
-    throw Error('元件清单正在变化，请稍后重新分析。');
   const routes=new RouteIndex(board);
   const snap:Snapshot={board,project:info.parentProjectUuid,token:Date.now().toString(36)+'-'+(++tick),routes,
     cursor:new SnapCursor(routes,()=>checkAlignment(snap))};
@@ -57,6 +62,10 @@ function sync(s:Snapshot,first:boolean){
 let reading=false,again=false;
 export async function refreshPcb(){
   if(!active)return openPcb();
+  return refreshBoard();
+}
+export async function refreshBoard(){
+  if(!active)return;
   if(reading){again=true;return;}
   reading=true;
   const round=epoch;
@@ -64,11 +73,19 @@ export async function refreshPcb(){
     do{
       again=false;
       publish({type:'busy',text:'正在核对板框、焊盘与整板网络…'});
-      const s=await capture();
+      const s=await capture(round);
       if(active&&round===epoch&&!again){
         const first=!current||current.board.key!==s.board.key||current.project!==s.project;
         sync(s,first);
-        if(first)await readSelection(s);
+        if(first){
+          const from=workspace?.part;
+          if(workspace)workspace.part=undefined;
+          // A plain tab switch never moves the viewport or changes the editor selection.
+          const candidates=from?s.board.parts.filter(p=>p.uid===from.uid||p.ref===from.ref):[];
+          if(from&&candidates.length===1&&candidates[0].uid===from.uid&&candidates[0].ref===from.ref){
+            await focusTarget(s,{id:candidates[0].id});
+          }else await readSelection(s);
+        }
       }
     }while(active&&round===epoch&&again);
   }catch(e){
@@ -77,14 +94,16 @@ export async function refreshPcb(){
       publish({type:'stale',text:reason(e)});
     }
   }finally{
-    reading=false;
-    if(active&&again)debounce();
+    if(round===epoch){
+      reading=false;
+      if(active&&again)debounce();
+    }
   }
 }
 function debounce(){
   if(!active)return;
   if(reading)again=true;
-  clearTimeout(timer);timer=setTimeout(()=>void refreshPcb(),280);
+  clearTimeout(timer);timer=setTimeout(()=>void refreshBoard(),280);
 }
 function cancelFollow(keepCursor=false){
   selectTick++;added=[];lastSnap=undefined;
@@ -135,7 +154,7 @@ async function followCursor(s:Snapshot){
       const net='getState_Net' in hit&&typeof hit.getState_Net==='function'?hit.getState_Net():undefined;
       return {primitiveId:hit.getState_PrimitiveId(),net};
     },Date.now());
-    if(net&&active&&current===s&&seq===selectTick)await focusTarget(s,{net,snap:true});
+    if(net&&active&&current===s&&seq===selectTick)await focusTarget(s,{net,pad:s.cursor.originPad,snap:true});
   }catch{/* Older clients may lack live hit testing. Clicks and edits still work. */delay=600;}
   finally{if(active&&current===s)scheduleCursor(s,delay);}
 }
@@ -155,9 +174,11 @@ function tabChanged(){
 async function readSelection(snap:Snapshot){
   const seq=selectTick;
   try{
-    const list=await eda.pcb_SelectControl.getAllSelectedPrimitives();
-    if(current!==snap||selectTick!==seq||list?.length!==1)return;
-    await select({primitiveId:list[0].getState_PrimitiveId()});
+    const control=eda.pcb_SelectControl;
+    const ids=await control.getAllSelectedPrimitives_PrimitiveId?.()??
+      (await control.getAllSelectedPrimitives()).map(p=>p.getState_PrimitiveId());
+    if(current!==snap||selectTick!==seq||ids.length!==1)return;
+    await select({primitiveId:ids[0]});
   }catch{/* Some editor versions only expose selection through events. */}
 }
 async function focusTarget(snap:Snapshot,target:Target){
@@ -169,25 +190,65 @@ async function focusTarget(snap:Snapshot,target:Target){
   if(target.snap)lastSnap=target.net;
   publish({type:'focus',token:snap.token,target});
 }
-async function select(hit:Hit){
+async function select(hit:Hit,mouseClick=false){
   if(reversing)return;
   const snap=current,target=snap?.routes.selected(hit);
   if(snap&&target){
-    const pad=snap.board.parts.flatMap(p=>p.pads).find(p=>p.id===hit.primitiveId);
-    await focusTarget(snap,pad?{...target,pad:pad.id}:target);
+    let pad=snap.routes.padOf(hit);
+    // Resolve a pad under a selected track only for an actual mouse event.
+    // The cursor may be unrelated to the selection when reopening the panel.
+    if(mouseClick&&!pad&&(target.id||snap.routes.isTrack(hit))&&eda.pcb_SelectControl?.getCurrentMousePosition){
+      const seq=++selectTick;
+      try{
+        const pos=await eda.pcb_SelectControl.getCurrentMousePosition();
+        if(pos&&target.id){
+          const at=await eda.pcb_Document?.getPrimitiveAtPoint?.(pos.x,pos.y);
+          if(at)pad=snap.routes.padOf({primitiveId:at.getState_PrimitiveId(),parentComponentPrimitiveId:target.id});
+        }else if(pos)pad=snap.routes.padAtTrack(hit,pos);
+      }catch{/* Keep the original component or net selection. */}
+      if(seq!==selectTick||current!==snap)return;
+    }
+    const pin=pad&&snap.routes.selected({primitiveId:pad});
+    await focusTarget(snap,pin?{...pin,pad}:target);
   }
 }
 async function clearLight(){
-  for(const n of illuminated){try{await eda.pcb_Net.unhighlightNet(n);}catch{/* Page closed. */}}
+  const previous=[...illuminated];
   illuminated.clear();
+  for(const n of previous){try{await eda.pcb_Net.unhighlightNet(n);}catch{/* Page closed. */}}
 }
 async function locate(snap:Snapshot,target:Target,light:boolean){
   await checkPage(snap);
   if(current!==snap)return;
+  if(target.pad){
+    const p=snap.board.parts.find(item=>item.id===target.id);
+    const pin=p?.pads.find(a=>a.id===target.pad);
+    if(!pin||pin.net!==(target.net||'')){notify('焊盘已变更，请重新分析。');return;}
+    await eda.pcb_SelectControl.clearSelected();
+    await checkPage(snap);
+    if(current!==snap)return;
+    if(!await eda.pcb_SelectControl.doSelectPrimitives([pin.id])){notify('未能选中焊盘，请检查选择过滤器。');return;}
+    for(const delay of [0,50,100,200,300]){
+      if(delay)await new Promise(resolve=>setTimeout(resolve,delay));
+      await checkPage(snap);
+      if(current!==snap)return;
+      const ids=await eda.pcb_SelectControl.getAllSelectedPrimitives_PrimitiveId();
+      if(ids.length===1&&ids[0]===pin.id){
+        if(current===snap)await eda.pcb_Document.navigateToCoordinates(pin.x,pin.y);
+        return;
+      }
+    }
+    notify('没有确认唯一焊盘，请在 PCB 页核对选区。');
+    return;
+  }
   const p=snap.board.parts.find(item=>item.id===target.id);
   if(p){
     await eda.pcb_SelectControl.clearSelected();
+    await checkPage(snap);
+    if(current!==snap)return;
     await eda.pcb_SelectControl.doSelectPrimitives(p.id);
+    await checkPage(snap);
+    if(current!==snap)return;
     await eda.pcb_Document.navigateToCoordinates(p.x,p.y);
     return;
   }
@@ -195,24 +256,42 @@ async function locate(snap:Snapshot,target:Target,light:boolean){
   if(net&&new Study(snap.board).nets.has(net)){
     const already=illuminated.has(net);
     await clearLight();
+    if(current!==snap)return;
     if(!already||!light){
       if(await eda.pcb_Net.highlightNet(net))illuminated.add(net);
       else notify('编辑器未高亮该网，面板内仍可查看。');
     }
   }
 }
+// The desktop can dismiss the floating window without calling its close
+// callback. Don't acknowledge a show request for a destroyed window.
+async function showExisting(){
+  const ui=eda.sys_IFrame;
+  if(await ui.showIFrame(frame)!==false)return true;
+  if(ui.isIFrameAlreadyExist&&await ui.isIFrameAlreadyExist(frame))return true;
+  stop();
+  return false;
+}
 async function request(m:FromPanel){
   if(!active||!m)return;
-  if(m.type==='menu'){
-    eda.sys_MessageBus.publish(topic+'ack',m.id);
-    if(m.action==='close'){await closePcb();return;}
-    await eda.sys_IFrame.showIFrame(frame);
-    await refreshPcb();return;
+  if(m.type==='menu')return;
+  // The editor can finish capturing before the iframe has subscribed.
+  // Replay the snapshot *and* the selection, not a second board-only refresh.
+  if(m.type==='ready'&&workspace){
+    const snap=current;
+    if(snap){
+      publish({type:'sync',token:snap.token,board:snap.board,expert,first:true});
+      await readSelection(snap);
+    }else if(!reading)await refreshBoard();
+    return;
   }
-  if(m.type==='ready'||m.type==='refresh'){await refreshPcb();return;}
+  if(m.type==='ready'||m.type==='refresh'){await refreshBoard();return;}
   if(m.type==='manual'){cancelFollow();return;}
   if(m.type==='mode'){
-    expert=!!m.expert;await eda.sys_Storage.setExtensionUserConfig(modeKey,expert);return;
+    expert=!!m.expert;
+    if(workspace)await workspace.setMode(expert);
+    else await eda.sys_Storage.setExtensionUserConfig(modeKey,expert);
+    return;
   }
   if(m.type==='doc'){
     if(Object.values(docs).some(row=>row[1]===m.url))eda.sys_Window.open(m.url);
@@ -223,12 +302,21 @@ async function request(m:FromPanel){
   if(m.type==='reverse'&&!reversing){
     reversing=true;
     cancelFollow();clearTimeout(watch);
-    const seq=selectTick;
+    const seq=selectTick,round=epoch;
     try{
-      const r=await backToSch(s.board,m.pad,s.project,()=>active&&current===s&&seq===selectTick);
-      notify('原理图 '+r.page+' · '+r.ref+'.'+r.pin+' → '+r.net+'。已选中元件，在原理图开启见微查看支路。');
-    }catch(e){notify(reason(e));}
-    finally{reversing=false;}
+      const reverse=async()=>{
+        const r=await backToSch(s.board,m.pad,s.project,()=>active&&current===s&&seq===selectTick);
+        return r.page+' · '+r.ref+'.'+r.pin+' → '+r.net+'。已选中元件。';
+      };
+      if(workspace)await workspace.navigate(reverse);
+      else notify('原理图 '+await reverse()+'在原理图开启见微查看支路。');
+    }catch(e){if(current===s)notify(reason(e));}
+    finally{
+      if(round===epoch){
+        reversing=false;
+        if(active&&current===s)scheduleCursor(s);
+      }
+    }
     return;
   }
   if(m.type==='locate'||m.type==='highlight')await locate(s,m.target,m.type==='highlight');
@@ -238,8 +326,9 @@ async function request(m:FromPanel){
     await eda.sys_FileSystem.saveFile(new Blob(['\uFEFF',content],{type:'text/plain;charset=utf-8'}),'见微-PCB复核.txt');
   }
 }
-function stop(){
+export function stopBoard(){
   active=false;epoch++;cancelFollow();clearTimeout(timer);clearTimeout(watch);again=false;
+  workspace=undefined;reading=false;reversing=false;
   current=undefined;baseline=undefined;
   subscription?.cancel();subscription=undefined;
   for(const id of [mouse,changes,netEvents]){
@@ -247,6 +336,34 @@ function stop(){
   }
   try{if(eda.dmt_Event?.isEventListenerAlreadyExist(tabEvent))eda.dmt_Event.removeEventListener(tabEvent);}catch{/* Optional on older editors. */}
   void clearLight();
+}
+const stop=stopBoard;
+export function connectBoard(shared?:Workspace,menu?:(m:Extract<FromPanel,{type:'menu'}>)=>Promise<void>){
+  workspace=shared;
+  active=true;epoch++;
+  if(shared)expert=shared.expert;
+  else activate();
+  const round=epoch;
+  subscription=eda.sys_MessageBus.subscribe(topic+'request',(m:FromPanel)=>{
+    if(round!==epoch)return;
+    const pending=m?.type==='menu'?menu?.(m):request(m);
+    void pending?.catch(e=>{if(round===epoch)notify(reason(e));});
+  });
+  eda.pcb_Event.addMouseEventListener(mouse,'all',(event,items)=>{
+    if(round===epoch&&event==='selected'&&items?.length===1)void select(items[0],true);
+  });
+  try{eda.pcb_Event.addPrimitiveEventListener(changes,'all',(event,items)=>{
+    if(round===epoch)edited(event,items);
+  });}catch{/* Manual refresh remains available. */}
+  try{eda.pcb_Event.addNetEventListener(netEvents,'all',(event,items)=>{
+    if(round!==epoch)return;
+    if(event==='selected'){
+      if(current&&items?.length===1&&items[0].net)void focusTarget(current,{net:items[0].net});
+    }else debounce();
+  });}catch{/* Not all clients report net events. */}
+  if(!shared){
+    try{eda.dmt_Event?.addEditorTabEventListener(tabEvent,'all',event=>{if(event==='toggle')tabChanged();});}catch{/* Also verify the page on focus. */}
+  }
 }
 export function activate(){expert=eda.sys_Storage.getExtensionUserConfig(modeKey)===true;}
 // A new menu invocation can have its own module variables in EDA 4.1.
@@ -266,8 +383,7 @@ export async function openPcb():Promise<void>{
   if(opening)return;
   opening=true;
   try{
-    if(active){
-      await eda.sys_IFrame.showIFrame(frame);
+    if(active&&await showExisting()){
       await refreshPcb();
       return;
     }
@@ -276,19 +392,12 @@ export async function openPcb():Promise<void>{
     // destroyed by the host without invoking the close-button callback.
     stop();
     eda.sys_MessageBus.removePrivateMessageBus?.();
-    active=true;epoch++;
-    activate();
-    subscription=eda.sys_MessageBus.subscribe(topic+'request',m=>{void request(m).catch(e=>notify(reason(e)));});
-    eda.pcb_Event.addMouseEventListener(mouse,'all',(event,items)=>{
-      if(event==='selected'&&items?.length===1)void select(items[0]);
+    connectBoard(undefined,async m=>{
+      if(m.action==='show'&&!await showExisting())return;
+      eda.sys_MessageBus.publish(topic+'ack',m.id);
+      if(m.action==='close')await closePcb();
+      else await refreshBoard();
     });
-    try{eda.pcb_Event.addPrimitiveEventListener(changes,'all',edited);}catch{/* Manual refresh remains available. */}
-    try{eda.pcb_Event.addNetEventListener(netEvents,'all',(event,items)=>{
-      if(event==='selected'){
-        if(current&&items?.length===1&&items[0].net)void focusTarget(current,{net:items[0].net});
-      }else debounce();
-    });}catch{/* Not all clients report net events. */}
-    try{eda.dmt_Event?.addEditorTabEventListener(tabEvent,'all',event=>{if(event==='toggle')tabChanged();});}catch{/* Also verify the page on focus. */}
     let opened=false;
     try{
       opened=await eda.sys_IFrame.openIFrameToPanel(frame,'/iframe/index.html',ESYS_PanelPosition.RIGHT,ESYS_PanelTab.PCB_ATTR,
@@ -296,8 +405,8 @@ export async function openPcb():Promise<void>{
     }catch{/* Floating editor on older clients. */}
     if(!opened){
       const size=eda.sys_Window?.getViewportSize?.();
-      const width=Math.min(400,Math.max(320,(size?.width||1500)-32));
-      const height=Math.max(350,Math.min(514,(size?.height||860)-132));
+      const width=Math.min(396,Math.max(300,(size?.width||1500)-32));
+      const height=Math.max(350,Math.min(722,(size?.height||860)-132));
       opened=await eda.sys_IFrame.openIFrame('/iframe/index.html',width,height,frame,
         {title:'见微 · PCB 点读',x:size?Math.max(0,size.width-width-18):undefined,y:72,
           grayscaleMask:false,minimizeButton:true,buttonCallbackFn:b=>{if(b==='close')stop();}});

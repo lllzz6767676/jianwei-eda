@@ -7,27 +7,43 @@
 <title>见微 · PCB 点读</title>
 <link rel="stylesheet" href="panel.css">
 </head>
-<body>
-<main>
-  <header id="offline"><strong>见微 <span>PCB 点读</span></strong><button data-do="open">打开 .epcb2</button></header>
-  <div id="project" hidden></div>
+<body class="native">
+<!--BOARD-->
+<main id="inspector">
   <div class="status">
     <span id="summary">正在分析整板…</span>
+    <button type="button" id="planBtn" aria-controls="plan" aria-expanded="false" hidden>布局复核</button>
     <div class="toggle" aria-label="提示深度">
       <button data-mode="0" aria-pressed="true">入门</button><button data-mode="1" aria-pressed="false">工程师</button>
     </div>
   </div>
   <div id="message" role="status" hidden></div>
+  <section id="plan" aria-label="布局复核" hidden></section>
   <section id="work" hidden>
     <nav aria-label="点读对象">
-      <button data-tab="part">元件</button><button data-tab="net">走线</button>
+      <button data-tab="part">元件点读</button><button data-tab="net">焊盘布线</button>
     </nav>
     <div class="choose">
       <div id="object"></div>
       <select id="pick" aria-label="选择元件或网络"></select>
     </div>
-    <button id="reverse" type="button" hidden>回到原理图</button>
+    <div id="meta"></div>
     <article id="info" aria-live="polite"></article>
+    <div id="actions"></div>
+    <button id="reverse" type="button" hidden>回到原理图</button>
+    <details id="aiPanel">
+      <summary>AI 复核 <small>可选 · 仅发送下列摘要</small></summary>
+      <div id="aiMissing" hidden>接线依据不足，先核对原理图与封装。本次不调用模型。</div>
+      <div id="aiForm">
+        <div id="aiEvidence"></div>
+        <label>硅基流动模型<select id="aiModel"></select></label>
+        <label>本次密钥<input id="aiKey" type="password" autocomplete="off" spellcheck="false" placeholder="API Key · 关闭面板后清除"></label>
+        <small>手动请求可能计费。只发上方分类和接线特征，不发工程文件、位号、网名或坐标。EDA 直连需允许外部交互。</small>
+        <div class="buttons"><button type="button" id="aiAsk">复核当前对象</button><button id="aiStop" hidden>停止等待</button><button id="aiClear">清除密钥</button></div>
+      </div>
+      <div id="aiReply" role="status" hidden></div>
+    </details>
+    <section id="contacts" aria-label="焊盘与网络"></section>
     <div id="more"></div>
   </section>
   <aside id="tools"></aside>

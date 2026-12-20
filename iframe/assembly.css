@@ -3,6 +3,10 @@
 .assembly-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .assembly-heading h3 { margin: 0; color: var(--ink); font-size: 15px; }
 .assembly p { margin: 6px 0; overflow-wrap: anywhere; }
+.assembly-protection, .assembly-recheck { padding: 9px 11px; margin: 8px 0; border-left: 3px solid currentColor; background: var(--soft); color: var(--ink); border-radius: var(--radius); overflow-wrap: anywhere; font-size: 13px; line-height: 1.65; }
+.assembly-protection strong { color: var(--link); }
+.assembly-protection div { font: 600 12px/1.65 ui-monospace, Consolas, monospace; }
+.assembly .assembly-recheck { color: var(--warn); background: var(--warn-bg); }
 .assembly .assembly-path { padding: 4px 7px; border-radius:var(--radius); background: var(--soft); color: var(--ink); font: 600 12px/1.6 ui-monospace, Consolas, monospace; }
 .assembly-status { padding: 1px 8px; border-radius:var(--radius); font-size: 13px; background: var(--warn-bg); color: var(--warn); }
 .assembly-status[data-status="应保留"] { background: var(--accent); color: var(--paper); }

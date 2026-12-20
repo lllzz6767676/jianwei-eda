@@ -13,7 +13,6 @@ async function main(){
   const add=(name,source)=>files.set(name,fs.readFileSync(source));
   add('先读我.txt',notes+'/start.txt');
   add(ext,'build/dist/'+ext);
-  add('jianwei-pcb_v0.5.0.eext','pcb/dist/jianwei-pcb_v0.5.0.eext');
   for(const n of ['jianwei-stages.html','jianwei-stages.mp4','jianwei-stages.srt','jianwei-review-lab.html','jianwei-uno-demo.html','jianwei-field-demo.html','jianwei-verification.html'])
     add(n,dir+'/'+n);
   add('演示文案.md',notes+'/demo.md');

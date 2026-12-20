@@ -1,3 +1,4 @@
+import {devicePath} from './device-path';
 import {conditionalReading} from './network-lessons';
 import {stageLimit} from './stage-analysis';
 import { circuitLesson, type Lesson } from './circuit-lesson';
@@ -71,7 +72,7 @@ export interface View {
   mode: Mode;
   selectionKey?: string;
   card?: Card;
-  analysis?: { selected?: AnalysisContext; board: AnalysisContext; pages?:AnalysisContext[]; selectedManuals?: import('./handbook').ManualPart[]; boardManuals?: import('./handbook').ManualPart[] };
+  analysis?: { panelPaths?: ReturnType<typeof import('./device-path').boardPaths>; selected?: AnalysisContext; board: AnalysisContext; pages?:AnalysisContext[]; selectedManuals?: import('./handbook').ManualPart[]; boardManuals?: import('./handbook').ManualPart[] };
   assemblyReview?: { token: string; intent: AssemblyIntent; ref?: string; options?:{id:string;ref:string}[] };
   hint?: string;
   notice?: string;
@@ -167,6 +168,13 @@ export function componentCard(index: CircuitIndex, component: Component): Card {
     explanation.engineer=partial.engineer;
     explanation.evidence=[...new Set([...partial.evidence,...explanation.evidence])];
     // A qualified observation never clears an unresolved classification.
+  }
+  const path=!array&&!shunt&&!branch&&!partial&&!assembly.designIssue&&devicePath(index,component);
+  if(path){
+    explanation.beginner=path.beginner;
+    explanation.engineer=path.engineer;
+    explanation.evidence=[...new Set([...path.evidence,...explanation.evidence])];
+    delete explanation.needsModelSummary;
   }
   return {
     ...(branch ? {lesson:branch.lesson} : {needsCheck:partial?.check??stageLimit(index,component)}),

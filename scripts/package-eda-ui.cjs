@@ -24,22 +24,19 @@ async function addExtension(ext,folder) {
   assert.equal(manifest.uuid,ext.uuid);
   assert.equal(manifest.version,ext.version);
   assert(normalize(read('competition/checksums.txt')).split('\n').includes(sha(bytes)+'  '+file),file);
-  if (ext === sch) {
-    for (const css of ['theme','panel','questions','assembly']) {
-      const source = 'iframe/'+css+'.css';
-      assert.equal(normalize(await archive.file(source).async('string')),normalize(read(source)),source);
-    }
-    const viewer = normalize(await archive.file('viewer/project.html').async('string'));
-    for (const file of ['iframe/theme.css','project/project.css']) assert(viewer.includes(normalize(read(file))),file);
-  } else {
-    assert(normalize(await archive.file('iframe/index.html').async('string')).includes(normalize(read('pcb/panel.css'))));
+  assert(manifest.headerMenus.pcb?.length);
+  assert((await archive.file('iframe/index.html').async('string')).includes('jw-pcb-template'));
+  for (const css of ['theme','panel','questions','assembly']) {
+    const source = 'iframe/'+css+'.css';
+    assert.equal(normalize(await archive.file(source).async('string')),normalize(read(source)),source);
   }
+  const viewer = normalize(await archive.file('viewer/project.html').async('string'));
+  for (const file of ['iframe/theme.css','project/project.css']) assert(viewer.includes(normalize(read(file))),file);
   files.set(name,bytes);
 }
 
 async function main() {
   await addExtension(sch,'build/dist');
-  await addExtension(pcb,'pcb/dist');
   for (const name of ['jianwei-stages.html','jianwei-review-lab.html']) {
     const page = read(dist+'/'+name);
     assert(normalize(page).includes(normalize(read('iframe/theme.css'))),name);
@@ -55,7 +52,7 @@ async function main() {
   files.set('LICENSE',read('LICENSE'));
   files.set('THIRD-PARTY-NOTICES.txt',read('THIRD-PARTY-NOTICES.txt'));
   files.set('先读我.txt',Buffer.from([
-    '见微  |  原理图 v'+sch.version+'  ·  PCB v'+pcb.version,
+    '见微  |  原理图与 PCB 点读 v'+sch.version,
     '',
     '先体验',
     '解压后用 Edge 或 Chrome 打开 jianwei-stages.html，点「仅离线点读」。',
@@ -65,8 +62,8 @@ async function main() {
     '',
     '安装到嘉立创 EDA 专业版',
     '打开「高级 → 扩展管理器 → 导入」，选择 '+packageName(sch)+'，在「已安装」里确认启用。',
-    '进入原理图，点「高级 → 见微 · 原理图点读 → 开启点读」。',
-    '需要在 PCB 编辑器里点读时，再单独导入 '+packageName(pcb)+'。',
+    '在原理图或 PCB 页点「高级 → 见微 → 开启点读」。',
+    '切换文档时面板自动跟随。已安装独立 PCB 版时，可在扩展管理器停用旧版。',
     '如果旧面板仍然开着，请关闭后重新开启。无需解压 .eext 文件。',
     '',
     'Arduino UNO Rev3 局部功能图依据 Arduino 发布的原始电路重绘，沿用 CC BY-SA 4.0 许可。',

@@ -42,6 +42,9 @@ function update(){
   resetSecret();
   const item=presets.find(p=>p.id===el('provider').value);
   const custom=item.id==='custom';
+  el('workspaceBox').hidden=item.id!=='qwen';
+  el('workspace').disabled=item.id!=='qwen';
+  el('workspace').value='';
   el('custom').hidden=!custom;el('base').disabled=!custom;el('base').required=custom;
   el('toggle').textContent=custom?'返回常用平台':'用自己的接口地址';
   el('keyArea').hidden=item.local;el('key').required=!item.local&&!custom;
@@ -125,7 +128,7 @@ async function connected(value,warning=''){
   void pair();
 }
 async function connect(reuse){
-  const data=reuse?{saved}:{provider:el('provider').value,key:el('key').value,base:el('base').value,
+  const data=reuse?{saved}:{provider:el('provider').value,key:el('key').value,base:el('base').value,workspace:el('workspace').value,
     protocol:el('protocol').value,deepSeekMode:el('deepSeekMode').value,remember:el('remember').checked};
   status('正在读取平台模型列表，请稍候…');
   const result=await send(reuse?'restore':'connect',data);
@@ -134,9 +137,16 @@ async function connect(reuse){
 }
 el('form').onsubmit=e=>{e.preventDefault();void run(()=>connect(false));};
 el('provider').onchange=update;
+el('workspace').oninput=()=>{
+  resetSecret();
+  const id=el('workspace').value.trim().toLowerCase();
+  el('dest').textContent=!id?presets.find(p=>p.id==='qwen').base:
+    /^(?!sk-|pk-)[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(id)?
+    'https://'+id+'.cn-beijing.maas.aliyuncs.com/compatible-mode/v1':'请检查工作空间 ID。';
+};
 el('base').oninput=el('protocol').onchange=()=>{resetSecret();updateBudget();};
 el('toggle').onclick=()=>{
-  el('provider').value=el('provider').value==='custom'?'deepseek':'custom';update();
+  el('provider').value=el('provider').value==='custom'?'siliconflow':'custom';update();
   (el('custom').hidden?el('provider'):el('base')).focus();
 };
 el('show').onclick=()=>{

@@ -62,6 +62,20 @@ async function main(){
     }
     assert(loaded.projectId&&loaded.pageId&&loaded.pageId===boot.pageId,'未打开公开图页');
     console.log('UNO page ready');
+    if(process.argv.includes('--reader')){
+      const out=path.resolve('build/host/jw214/reader');
+      fs.mkdirSync(out,{recursive:true});
+      const capture=require('esbuild').buildSync({entryPoints:['src/capture-project.ts'],bundle:true,globalName:'readerExport',format:'iife',platform:'browser',minify:true,write:false}).outputFiles[0].text;
+      const data=await invoke('snapshot',capture+'\nconst current=await eda.dmt_Schematic.getCurrentSchematicPageInfo();'+
+        'const ix=await readerExport.readSchematicNetlist();const page=await readerExport.capturePage(current,ix);'+
+        'return {page,components:[...ix.components.values()],nets:[...ix.nets.values()]};');
+      assert.equal(data.components.length,116);assert.equal(data.nets.length,62);
+      assert(data.page.svg&&data.page.componentIds&&data.page.wireIds);
+      fs.writeFileSync(path.join(out,'snapshot.json'),JSON.stringify(data));
+      console.log('UNO editor snapshot',data.page.svg.length,Object.keys(data.page.componentIds).length,Object.keys(data.page.wireIds).length);
+      return;
+    }
+    if(process.argv.includes('--assembly'))boot.verifyAssembly=true;
     const harness=fs.readFileSync('scripts/check-native-release-entry.js','utf8')
       .replace('__NATIVE_FIXTURE__',()=>JSON.stringify(boot)).replace('__NATIVE_VIEWER__','null')
       .replace('__NATIVE_PHASE__','"uno"').replace('__NATIVE_PACKAGE_ENTRY__',()=>entry);
@@ -69,6 +83,14 @@ async function main(){
     assert.equal(result.extensionNetworkRequests,0);
     const proof={editor:boot.editor,plugin:manifest.version,sha256:hash(app),entrySha256:hash(entry),result};
     fs.writeFileSync(path.join(dir,'capture.json'),JSON.stringify(proof,null,2));
+    if(boot.verifyAssembly){
+      const out=path.resolve('build/host/jw214');
+      fs.mkdirSync(out,{recursive:true});
+      fs.writeFileSync(path.join(out,'host.json'),JSON.stringify(proof,null,2));
+      const svg=await invoke('drawing',"const f=await eda.sch_ManufactureData.getSvgFile('Jianwei');return await f.text();");
+      fs.writeFileSync(path.join(out,'uno.svg'),svg);
+      console.log('host guards',result.guard,svg.length);
+    }
     console.log(boot.editor,manifest.version,hash(app),'UNO U5 / T1 / RN4 / ON, extensionNetworkRequests',result.extensionNetworkRequests);
   }finally{
     if(await owned())await cli('session','close','--session',sessionId,'--destroy');

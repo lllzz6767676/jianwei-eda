@@ -19,6 +19,18 @@ test('主样板双向追线，选中唯一实物，未布线时不虚构通路',
   other.board.tracks=[f.tracks[0]];assert(!tracePad(ix,t,other).route);
   assert.match(tracePad(ix,{id:'gge1',pin:'13'},j).reason,/多个焊盘/);
 });
+test('同网独立焊盘不冒充原理图引脚，真实封装的对端仍须逐一相符',()=>{
+  const board=clone(j),pin=matchPin(d,board,t).pad;
+  const loose={id:'loose',ref:'测试点 1 #1',standalone:'test',footprint:'',pads:[{...pin,id:'loose'}]};
+  board.board.parts.push(loose);
+  assert.deepEqual(fromPad(d,board,pin.id).target,t);
+  assert(!fromPad(d,board,'loose').target);
+  delete loose.standalone;
+  assert.match(matchPin(d,board,t).reason,/对端身份/);
+  loose.standalone='pad';
+  board.board.parts.find(p=>p.ref==='LED2').pads=[];
+  assert.match(matchPin(d,board,t).reason,/端点集合/);
+});
 test('过期或跨工程、同网名异页、重标号和重用 ID 都不跳转',()=>{
   for(const mutate of [
     (a,b)=>b.target.project+='new',(a,b)=>b.target.sch+='new',(a,b)=>b.board.key+='other',

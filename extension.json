@@ -1,15 +1,15 @@
 {
   "name": "schematic-reader",
   "uuid": "bd507936888e443db324bd5c52dc9af1",
-  "displayName": "见微｜原理图点读与装配取舍",
-  "description": "从供电和信号链读懂陌生原理图，按引脚查找元件。沿真实接线解读运放反馈、采样滤波与 MOS 开关，试改阻值，对照图板，复核装配方案。",
-  "version": "2.13.5",
+  "displayName": "见微",
+  "description": "同一面板跟随原理图和 PCB。点元件读接线与布局，从引脚查到焊盘，沿走线看同网端点，再返回原理图。支持图板复核、装配取舍与工程导出。",
+  "version": "2.20.1",
   "publisher": "lllzz6767676",
   "engines": { "eda": "^4.1.0" },
   "license": "MIT",
   "repository": { "type": "extension-store", "url": "" },
   "categories": "Schematic",
-  "keywords": ["原理图", "点读", "BOM"],
+  "keywords": ["原理图", "PCB", "点读", "布线", "BOM"],
   "images": {},
   "homepage": "",
   "bugs": "",
@@ -19,11 +19,20 @@
   "headerMenus": {
     "sch": [{
       "id": "schematic-reader",
-      "title": "见微 · 原理图点读",
+      "title": "见微",
       "menuItems": [
         { "id": "reader-open", "title": "开启点读", "registerFn": "openReader" },
         { "id": "reader-export", "title": "导出工程点读 HTML", "registerFn": "exportProjectHtml" },
         { "id": "reader-close", "title": "关闭点读", "registerFn": "closeReader" }
+      ]
+    }],
+    "pcb": [{
+      "id": "reader-pcb",
+      "title": "见微",
+      "menuItems": [
+        { "id": "reader-pcb-open", "title": "开启点读", "registerFn": "openPcb" },
+        { "id": "reader-pcb-refresh", "title": "重新分析整板", "registerFn": "refreshPcb" },
+        { "id": "reader-pcb-close", "title": "关闭点读", "registerFn": "closePcb" }
       ]
     }]
   }

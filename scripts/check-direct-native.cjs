@@ -88,6 +88,7 @@ async function main(){
       await until(()=>evaluate(()=>!!window.renderView),'open EEXT panel');
       await evaluate((v,url,key)=>{
         window.renderView(v);
+        document.querySelector('#jw-ai-open').click();
         const set=(name,value,event)=>{
           const el=document.querySelector('[name="'+name+'"]');
           el.value=value;el.dispatchEvent(new Event(event,{bubbles:true}));

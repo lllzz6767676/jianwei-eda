@@ -4,7 +4,8 @@ const { createHash } = require('node:crypto');
 const { reviewFor, reviewSection } = require('./review.cjs');
 const { auditRun } = require('./evaluate.cjs');
 const { loadCrossProjectBaseline, loadCrossProjectConnectivity, loadHistoricalInputs } = require('./evaluate-history.cjs');
-const cloudModels = require('../model/cloud-models.json');
+const {targetFor} = require('../model/current-models.cjs');
+const history = require('./cloud-216/gateway-history.json');
 const vendors = require('../model/vendors.json');
 
 const competition = path.resolve(__dirname, '../competition');
@@ -55,7 +56,8 @@ function validateProvenance(run, folder) {
       throw new Error('云端目录需要远程 API 报告与可核对的别名说明');
     }
   }
-  const known = run.provider === 'siliconflow' ? cloudModels.find(model => model.id === run.model) : undefined;
+  const target = targetFor(run.provider,run.model);
+  const known = target?.id === run.model ? target : run.provider === 'siliconflow' ? history.find(model => model.id === run.model) : undefined;
   const cached = run.protocol === 'ollama' ? vendors[run.model] : undefined;
   if (known && (known.vendor !== run.vendor || known.source !== run.modelSource || known.name !== run.modelName)
     || cached && (cached[0] !== run.vendor || cached[1] !== run.modelName || cached[2] !== run.modelSource)) {

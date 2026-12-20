@@ -127,7 +127,11 @@ async function main(){
     }
     await b.cdp('Page.addScriptToEvaluateOnNewDocument',{source:'('+function(){
       window.sent=[];
-      window.eda={sys_MessageBus:{subscribe:(_,cb)=>{window.receive=cb;return {cancel(){}};},publish:(_,msg)=>window.sent.push(msg)},
+      window.eda={sys_MessageBus:{subscribe:(topic,cb)=>{
+        if(topic==='schematic-reader:view')window.receive=cb;
+        if(topic==='jianwei-workspace:view')window.workspace=cb;
+        return {cancel(){}};
+      },publish:(_,msg)=>window.sent.push(msg)},
         sys_Storage:{getExtensionUserConfig:k=>undefined,setExtensionUserConfig:async()=>true}};
     }.toString()+')()'});
     await viewport(390,650);
@@ -136,7 +140,9 @@ async function main(){
     const data=amp(),ix=new CircuitIndex(data.components,data.nets);
     const view={card:componentCard(ix,ix.components.get('r2')),mode:'beginner',overview:firstRoutes(ix),analysis:{
       selected:makeAnalysisContext(ix,'component','r2'),board:makeAnalysisContext(ix,'board')}};
-    await e(v=>window.receive(v),view);
+    await e(v=>{window.workspace({side:'sch',document:'p1',busy:false});window.receive(v);},view);
+    assert(await e(()=>!document.querySelector('dialog[open]')));
+    await click('#jw-ai-open');
     await shot('welcome');
     assert.equal(await style('.reader-start .questions > summary'),'rgb(85, 136, 255)');
     assert.equal(await style('.jw-offline-open button'),primary);

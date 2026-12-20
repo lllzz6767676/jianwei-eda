@@ -1,9 +1,11 @@
+import {boardPaths} from './device-path';
 import {firstRoutes} from './board-guide';
 import {capturePair} from '../pcb/src/live';
 import { CircuitIndex, type Net } from './circuit';
 import { PriceBook } from './pricing';
 import { pathImpact } from './path-impact';
-import { componentCard, MODE_KEY, netCard, product, readMode, READER_FRAME_ID as frameId, REQUEST_TOPIC, VIEW_TOPIC } from './reader';
+import { componentCard, MODE_KEY, netCard, product, readMode, REQUEST_TOPIC, VIEW_TOPIC } from './reader';
+import { createWorkspace } from './workspace';
 import type { Request, View } from './reader';
 import type { ProductIdentity } from './pricing';
 import { readSelection } from './selection';
@@ -45,7 +47,8 @@ const instruction = '单击原理图上的元件、位号或网络标签。';
 let view: View = { mode: 'both', hint: instruction };
 let messages: ISYS_MessageBusTask | undefined;
 let active = false;
-let opening = false;
+let session = 0;
+let selectedPart: {uid:string;ref:string}|undefined;
 let revision = 0;
 let readingPair=false;
 let pendingReview=false;
@@ -97,7 +100,9 @@ async function matchNet(index: CircuitIndex, choice: Extract<Selection, { kind: 
 }
 
 async function refreshSelection(): Promise<void> {
+  if(!active)return;
   const ticket = ++revision;
+  selectedPart=undefined;
   if(pendingReview){
     pendingReview=false;
     eda.sys_MessageBus.publish(VIEW_TOPIC,{mode:view.mode,invalidateReview:true});
@@ -148,27 +153,30 @@ async function refreshSelection(): Promise<void> {
       view.recovery=recoveryFor({scope:assemblyScope(schematic.parentProjectUuid,schematic.uuid),page:page.uuid});
     const board = makeAnalysisContext(index, 'board');
     const boardManuals = boardHandbooks(index);
+    const panelPaths=boardPaths(index);
     const pages=boardPages(index,board);
     if (!choice) {
-      publish({ card: undefined, overview:firstRoutes(index), analysis: { board, boardManuals,pages }, hint: instruction });
+      publish({ card: undefined, overview:firstRoutes(index), analysis: { board, panelPaths, boardManuals,pages }, hint: instruction });
       return;
     }
     if (choice.kind === 'net') {
       view.selectionKey = net && JSON.stringify([page.uuid, 'net', net.id]);
-      publish(net ? { card: netCard(index, net), analysis: { selected: makeAnalysisContext(index, 'net', net.id), board, boardManuals,pages,selectedManuals:handbookFor(index,{net}).materials }, hint: undefined }
-        : { card: undefined, analysis: { board, boardManuals,pages }, hint: `当前网表无法唯一定位「${choice.label.name}」的端点。` });
+      publish(net ? { card: netCard(index, net), analysis: { selected: makeAnalysisContext(index, 'net', net.id), board, panelPaths, boardManuals,pages,selectedManuals:handbookFor(index,{net}).materials }, hint: undefined }
+        : { card: undefined, analysis: { board, panelPaths, boardManuals,pages }, hint: `当前网表无法唯一定位「${choice.label.name}」的端点。` });
       return;
     }
     const component = index.componentFor(choice.id, choice.ref, page.uuid);
     if (!component) {
-      publish({ card: undefined, analysis: { board, boardManuals, pages }, hint: `当前网表未找到${choice.ref ? `「${choice.ref}」` : '选中器件'}。` });
+      publish({ card: undefined, analysis: { board, panelPaths, boardManuals, pages }, hint: `当前网表未找到${choice.ref ? `「${choice.ref}」` : '选中器件'}。` });
       return;
     }
     const identity = product(component);
+    if(component.id&&component.ref&&!component.excluded)selectedPart={uid:component.id,ref:component.ref};
     const card = componentCard(index, component);
     if (card.assembly && schematic?.parentProjectUuid && schematic.uuid === page.parentSchematicUuid) {
       const scope = assemblyScope(schematic.parentProjectUuid, schematic.uuid);
-      const token = JSON.stringify([scope, page.uuid, component.id, card.assembly.signature, card.assembly.wiring]);
+      card.assembly.recheck=assemblyChoices.block(scope,card.assembly);
+      const token = JSON.stringify([scope, page.uuid, component.id, card.assembly.signature, card.assembly.wiring,card.assembly.recheck]);
       assemblySelection = { scope, id: component.id, token, page: page.uuid };
       view.assemblyReview = { token, ref: component.ref, intent: readIntent(assemblyChoices.read(scope, card.assembly)),
         options:[...index.components.values()].filter(c=>!boardContact(index,c) && (!c.sheetId || c.sheetId===page.uuid)).map(c=>({id:c.id,ref:c.ref})) };
@@ -176,7 +184,7 @@ async function refreshSelection(): Promise<void> {
     selectedProduct = identity;
     publish({ card, impact: pathImpact(index,new Set([component.id])), selectionKey: JSON.stringify([page.uuid, 'component', component.id]),
       analysis: { selected: makeAnalysisContext(index, 'component', component.id, { followConnectedDevices: true }),
-      board, boardManuals, pages, selectedManuals: card.handbook?.materials }, hint: undefined });
+      board, panelPaths, boardManuals, pages, selectedManuals: card.handbook?.materials }, hint: undefined });
     await refreshPrice(ticket, identity);
   } catch (error) {
     if (active && ticket === revision) {
@@ -188,6 +196,8 @@ async function refreshSelection(): Promise<void> {
 
 async function onRequest(message: Request & { online?: boolean }): Promise<void> {
   if (!active || !message || typeof message !== 'object') return;
+  const round=session;
+  const present=()=>active&&round===session;
   if (message.action === 'ready') {
     priceOptions = { online: message.online };
     publish();
@@ -197,7 +207,7 @@ async function onRequest(message: Request & { online?: boolean }): Promise<void>
     readingPair=true;
     const ticket=revision;
     const valid=()=>active&&revision===ticket;
-    try{
+    try{await workspace.navigate(async()=>{
       const page=await eda.dmt_Schematic.getCurrentSchematicPageInfo();
       const sch=await eda.dmt_Schematic.getCurrentSchematicInfo();
       if(!page||!sch||page.parentSchematicUuid!==sch.uuid)throw Error('请先打开原理图。');
@@ -219,22 +229,20 @@ async function onRequest(message: Request & { online?: boolean }): Promise<void>
       }
       if(!valid())throw Error('操作期间选区变化，已取消旧定位。');
       if(message.expected){
-        publish({notice:'已定位到对应焊盘。在 PCB 点读中选择焊盘并返回原理图。'});
+        return '已定位到对应焊盘。';
       }else{
         if((await eda.dmt_Schematic.getCurrentSchematicPageInfo())?.uuid!==page.uuid||!valid())throw Error('图页已切换，请重新打开。');
         pendingReview=!!data.joint;
         eda.sys_MessageBus.publish(VIEW_TOPIC,{mode:view.mode,pairData:data});
       }
-    }catch(error){
-      if(active)publish({notice:error instanceof Error?error.message:'无法读取图板。'});
-    }finally{readingPair=false;}
+    });}finally{if(present())readingPair=false;}
   } else if(message.action==='guide'){
     try{
       const page=await eda.dmt_Schematic.getCurrentSchematicPageInfo();
-      if(!page){if(active)publish({notice:'请打开原理图后再查看整图导读。'});return;}
+      if(!page){if(present())publish({notice:'请打开原理图后再查看整图导读。'});return;}
       const index=await readSchematicNetlist();
       const current=await eda.dmt_Schematic.getCurrentSchematicPageInfo();
-      if(!active)return;
+      if(!present())return;
       if(current?.uuid!==page.uuid||current.parentSchematicUuid!==page.parentSchematicUuid){
         publish({notice:'已切换图纸，请在当前图页重新打开导读。'});return;
       }
@@ -242,12 +250,12 @@ async function onRequest(message: Request & { online?: boolean }): Promise<void>
         components:[...index.components.values()],nets:[...index.nets.values()],key:message.key
       }});
     }catch{
-      if(active)publish({notice:'导读无法读取当前接线，请确认原理图已打开后重试。'});
+      if(present())publish({notice:'导读无法读取当前接线，请确认原理图已打开后重试。'});
     }
   } else if (message.action === 'mode') {
     const mode = readMode(message.mode);
     publish({ mode });
-    if (!await eda.sys_Storage.setExtensionUserConfig(MODE_KEY, mode)) publish({ notice: '当前模式已切换。保存偏好失败。' });
+    if (!await eda.sys_Storage.setExtensionUserConfig(MODE_KEY, mode)&&present()) publish({ notice: '当前模式已切换。保存偏好失败。' });
   } else if (message.action === 'open-product') {
     const url = view.card?.price?.url;
     if (url) eda.sys_Window.open(url);
@@ -267,10 +275,10 @@ async function onRequest(message: Request & { online?: boolean }): Promise<void>
     if(confirmingRemoval)return;
     confirmingRemoval=true;
     try {
-      const notice=await edit(message);
-      if (active && notice) {publish({notice});await refreshSelection();}
+      const notice=await edit(message,present);
+      if (present() && notice) {publish({notice});await refreshSelection();}
     } catch(e){
-      if(active){publish({notice:e instanceof Error?e.message:'无法核对当前原理图，请重新打开图页。'});await refreshSelection();}
+      if(present()){publish({notice:e instanceof Error?e.message:'无法核对当前原理图，请重新打开图页。'});await refreshSelection();}
     } finally {confirmingRemoval=false;}
   } else if (message.action === 'import') {
     try {
@@ -278,19 +286,19 @@ async function onRequest(message: Request & { online?: boolean }): Promise<void>
         quotedAt: message.quotedAt,
         source: `立创商城报价单 · ${message.filename}`,
       });
-      if (!active) return;
+      if (!present()) return;
       publish({ notice: `已读取 ${count} 种商品的报价。` });
       if (selectedProduct) await refreshPrice(revision, selectedProduct);
     } catch (error) {
-      if (active) publish({ notice: error instanceof Error ? error.message : '报价单读取失败。' });
+      if (present()) publish({ notice: error instanceof Error ? error.message : '报价单读取失败。' });
     }
   }
 }
 
 let scan:{p:PageIdentity;token:string;witness:string;entries:SavedAssembly[];products:ProductIdentity[]}|undefined;
-async function edit(m:Extract<Request,{action:'remove'|'plan-scan'|'plan-save'|'plan-delete'|'restore'|'backup-file'}>){
+async function edit(m:Extract<Request,{action:'remove'|'plan-scan'|'plan-save'|'plan-delete'|'restore'|'backup-file'}>,present:()=>boolean){
   if(m.action==='plan-scan'){
-    const p=await pageIdentity(), host=guardedPage(p,()=>active);
+    const p=await pageIdentity(), host=guardedPage(p,present);
     const {index,parts}=await host.capture();
     const entries=assemblyChoices.collect(p.scope,index);
     const editable=parts.flatMap(row=>{
@@ -309,10 +317,11 @@ async function edit(m:Extract<Request,{action:'remove'|'plan-scan'|'plan-save'|'
   if(m.action==='remove'){
     const b=assemblySelection, plan=view.card?.assembly;
     if(!b||b.token!==m.token||!plan||!['part','feature','custom'].includes(m.scope))throw Error('请重新点选要操作的元件。');
-    return removeFromPage({scope:b.scope,page:b.page},()=>active,()=>assemblySelection?.token===m.token,
-      ({index,parts})=>removalPreview(index,b.page,b.scope,b.id,plan.signature,m.scope,parts,m.chosen,plan.wiring),m.scope==='part');
+    return removeFromPage({scope:b.scope,page:b.page},present,()=>assemblySelection?.token===m.token,
+      ({index,parts})=>removalPreview(index,b.page,b.scope,b.id,plan.signature,m.scope,parts,m.chosen,plan.wiring,
+        candidate=>assemblyChoices.block(b.scope,candidate)),m.scope==='part');
   }
-  if(m.action==='restore'||m.action==='backup-file')return recoverPage(m.action,m.token,()=>active);
+  if(m.action==='restore'||m.action==='backup-file')return recoverPage(m.action,m.token,present);
   if(m.action!=='plan-save'&&m.action!=='plan-delete')return;
   const current=scan;
   if(!current||current.token!==m.token)throw Error('请重新打开整板取舍，核对最新接线。');
@@ -325,14 +334,14 @@ async function edit(m:Extract<Request,{action:'remove'|'plan-scan'|'plan-save'|'
     return plan;
   };
   if(m.action==='plan-save'){
-    const {index}=await guardedPage(p,()=>active&&scan===current).capture();
+    const {index}=await guardedPage(p,()=>present()&&scan===current).capture();
     const plan=checked(index), ids=new Set(m.choices.map(c=>c.id));
     const writes=plan.features.filter(f=>ids.has(f.id)).map(f=>assemblyChoices.put(p.scope,f.plan,f.id,f.intent));
     const ok=(await Promise.all(writes)).every(Boolean);
     scan=undefined;
     return ok?'已保存整板方案。原理图和 PCB 均未改动。':'方案已在本次会话中保留。配置写入失败，可导出 HTML 保存。';
   }
-  return removeFromPage(p,()=>active,()=>current===scan,({index,parts})=>{
+  return removeFromPage(p,present,()=>current===scan,({index,parts})=>{
     const chosen=checked(index).selected();
     if(!chosen.length)throw Error('当前方案没有满足省装条件的功能。');
     const first=chosen[0];
@@ -343,6 +352,9 @@ async function edit(m:Extract<Request,{action:'remove'|'plan-scan'|'plan-save'|'
 
 function stopListening(): void {
   scan=undefined;
+  ++session;
+  readingPair=pendingReview=false;
+  selectedPart=undefined;
   active = false;
   ++revision;
   selectedProduct = undefined;
@@ -350,59 +362,41 @@ function stopListening(): void {
   messages?.cancel();
   messages = undefined;
   for (const id of [selectionListener, changeListener]) {
-    if (eda.sch_Event.isEventListenerAlreadyExist(id)) eda.sch_Event.removeEventListener(id);
+    try{if (eda.sch_Event.isEventListenerAlreadyExist(id)) eda.sch_Event.removeEventListener(id);}catch{/* Editor exiting. */}
   }
   view = { mode: view.mode, hint: instruction };
 }
 
-export async function openReader(): Promise<void> {
-  if (opening) return;
-  if (active) {
-    await eda.sys_IFrame.showIFrame(frameId);
-    return;
-  }
-  opening = true;
+function connectSchematic(){
+  const round=++session;
   active = true;
-  try {
-    activate();
-    messages = eda.sys_MessageBus.subscribe(REQUEST_TOPIC, request => {
-      void onRequest(request).catch(error => console.warn('[原理图点读] 面板操作失败', error));
-    });
-    eda.sch_Event.addMouseEventListener(selectionListener, 'all', refreshSelection);
-    try { eda.sch_Event.addPrimitiveEventListener(changeListener, 'all', refreshSelection); } catch { /* Each click reads fresh data. */ }
-
-    let opened = false;
-    if (typeof eda.sys_IFrame.openIFrameToPanel === 'function') {
-      try {
-        opened = await eda.sys_IFrame.openIFrameToPanel(frameId, '/iframe/index.html', ESYS_PanelPosition.RIGHT,
-          ESYS_PanelTab.SCH_ATTR, { title: '见微 · 原理图点读', closeButton: true, buttonCallbackFn: stopListening });
-      } catch { /* Use the nonmodal extension window on older hosts. */ }
-    }
-    if (!opened) {
-      opened = await eda.sys_IFrame.openIFrame('/iframe/index.html', 390, 620, frameId, {
-        title: '见微 · 原理图点读', grayscaleMask: false, minimizeButton: true,
-        buttonCallbackFn: button => { if (button === 'close') stopListening(); },
-      });
-    }
-    if (!opened) throw new Error('无法打开扩展面板。');
-    if (active) await refreshSelection();
-    else await eda.sys_IFrame.closeIFrame(frameId);
-  } catch (error) {
-    stopListening();
-    await eda.sys_IFrame.closeIFrame(frameId);
-    eda.sys_Dialog.showInformationMessage(error instanceof Error ? error.message : '点读启动失败。', '原理图点读');
-  } finally {
-    opening = false;
-  }
+  messages = eda.sys_MessageBus.subscribe(REQUEST_TOPIC, request => {
+    if(round===session)void onRequest(request).catch(error => console.warn('[原理图点读] 面板操作失败', error));
+  });
+  const refresh=()=>{if(round===session)return refreshSelection();};
+  eda.sch_Event.addMouseEventListener(selectionListener, 'all', refresh);
+  try { eda.sch_Event.addPrimitiveEventListener(changeListener, 'all', refresh); } catch { /* Each click reads fresh data. */ }
+  publish();
 }
 
-export async function closeReader(): Promise<void> {
-  stopListening();
-  await eda.sys_IFrame.closeIFrame(frameId);
-}
+const workspace=createWorkspace({
+  connect:connectSchematic,stop:stopListening,refresh:refreshSelection,exportHtml:saveProjectHtml,
+  part:()=>selectedPart,mode:()=>view.mode,
+  async setMode(mode){
+    view.mode=mode;
+    if(!await eda.sys_Storage.setExtensionUserConfig(MODE_KEY,mode))
+      throw Error('当前模式已切换。保存偏好失败。');
+  },
+});
+export async function openReader(){if(!active)activate();await workspace.open('sch');}
+export async function openPcb(){if(!active)activate();await workspace.open('pcb');}
+export async function refreshPcb(){await openPcb();}
+export async function closeReader(){await workspace.close();}
+export async function closePcb(){await workspace.close();}
+export async function exportProjectHtml(){await workspace.exportHtml();}
 
 let exporting = false;
-export async function exportProjectHtml(): Promise<void> {
+async function saveProjectHtml(): Promise<void> {
   if (exporting) return;
   exporting = true;
   try {

@@ -8,6 +8,7 @@ import { calculateFor } from './calculations';
 import { handbookFor } from './handbook';
 import { shuntConnections } from './passive-evidence';
 import { arrayCircuit, arrayObservations } from './resistor-arrays';
+import { dualProof } from './topology';
 import { mountingRule, type MountingRole, type MountingRule } from './mounting';
 
 export type AssemblyRole = MountingRole | 'parallel-port' | 'indicator' | 'resistor-array' | 'reset-button' | 'pullup' | 'bus-pullup' | 'termination' | 'decoupling' | 'timing' | 'fuse' | 'protection' | 'unknown';
@@ -25,6 +26,9 @@ export interface AssemblyPlan {
   verify: string;
   designIssue?: string;
   omissionReview?: string;
+  removalBlock?: string;
+  packageLinks?: string[];
+  recheck?: string;
   busReview?: 'conflict' | 'mux';
   excluded?: string;
   advice?: string;
@@ -66,7 +70,35 @@ function link(index: CircuitIndex, net: Net, pins: Endpoint[]) {
   return netName(net) + '　' + pins.map(p => pinLabel(index, p)).join(' ↔ ');
 }
 
+const protectedRoles = new Set<AssemblyRole>(['processor','regulation','enable-bias','boot-select','usb-cc',
+  'oscillator','crystal-load','decoupling','supply-cap','fuse','protection','termination','timing','pullup',
+  'reset-control','multiline-protection','reference-cap','resistor-array']);
+
 export function assemblyPlan(index: CircuitIndex, part: Component, explanation?: Explanation): AssemblyPlan {
+  const plan = evaluate(index,part,explanation);
+  const dual = dualProof(index,part);
+  if (dual) {
+    const {control,indicator,out,drive,signal} = dual;
+    plan.packageLinks = [
+      'A 路  '+part.ref+'.1 → '+netName(out.net)+(control?' → '+control.fet.ref+'.'+control.gate.pin+' 电源开关':'，负载待核对'),
+      'B 路  '+netName(signal.net)+' → '+part.ref+'.5，'+part.ref+'.7 → '+netName(drive.net)+(indicator?' → '+indicator.series.name+' → '+indicator.lamp.ref:'，负载待核对'),
+    ];
+    plan.removalBlock = part.ref+' 的两路共用一个封装。'+dual.explanation.loss;
+  } else if (part.resistorSections) {
+    plan.removalBlock=part.ref+' 的 '+part.resistorSections.length+' 个通道共用一个封装。'+plan.loss;
+  } else if (plan.excluded || plan.omissionReview || protectedRoles.has(plan.role)) {
+    plan.removalBlock=plan.excluded || plan.omissionReview || part.ref+' 涉及'+plan.feature+'。'+plan.loss;
+  }
+  // A multi-terminal package is not a two-pad option. An unidentified
+  // package is especially risky. Only the existing conditionally removable
+  // features (such as a duplicated connector) have their own separate path.
+  if (!plan.removalBlock && !canOmit(plan) && connections(index,part).length>=3) {
+    plan.removalBlock=part.ref+' 有多只已接引脚，尚未证明可以独立移除。'+plan.loss;
+  }
+  return plan;
+}
+
+function evaluate(index: CircuitIndex, part: Component, explanation?: Explanation): AssemblyPlan {
   const pins = connections(index, part);
   function ownLinks() {
     return pins.map(p => {
@@ -92,6 +124,29 @@ export function assemblyPlan(index: CircuitIndex, part: Component, explanation?:
       wiring, feature, parts: parts.map(c => ({ id: c.id, ref: c.ref })), evidence, loss, verify, short, branch,
       ...(parts.some(c=>c.excluded) ? {excluded:parts.filter(c=>c.excluded).map(c=>c.ref).join('、')+' 已标为不装配或不进 BOM。请先确认图纸版本及实际装配状态。'} : {}) };
   };
+  // Match the library family and its actual terminals, never a board name.
+  const labels=pins.map(p=>p.endpoint.pinName?.toUpperCase()||'');
+  const named=(name:string)=>labels.includes(name);
+  const family=[part.model,part.value].filter(Boolean).join(' ');
+  const pack=/\bCAP[_ -]?[2-8]PACK\b|电容阵列|排容/i.test(family);
+  const identified=pack&&pins.length>=4?'电容阵列':
+    /\bSHT1[X015]\b/i.test(family)&&['SCK','DATA','VDD','GND'].every(named)?'数字温湿度检测':
+    /\bPIC12(?:\(L\)|L)?F157[12X]\b/i.test(family)&&named('VDD')&&named('VSS')&&labels.filter(l=>/^RA\d/.test(l)).length>=2?'微控制器的输入输出':
+    /\bARDUINO_MINI\b/i.test(family)&&named('VCC')&&labels.some(l=>/^GND\d*$/.test(l))&&labels.filter(l=>/^\d+$/.test(l)).length>=5?'开发板接口':
+    part.boardFootprint&&pins.length>=12&&labels.some(l=>/^(?:AIN|GPIO|I2C|UART|SPI)/.test(l))?'扩展板引脚接口':'';
+  if(identified){
+    const used=[...new Set(pins.map(p=>netName(p.net)))];
+    const proof=ownLinks(), lines=pins.slice(0,8).map(p=>part.ref+'.'+p.endpoint.pin+' → '+netName(p.net));
+    const loss=pack?'各节共用一个封装。删除整颗会同时移除这些网络上的电容，不能当成单只旁路电容。':
+      '移除 '+part.ref+' 会失去这里的'+identified+'，不能由接线推断板外存在替代。';
+    const check=pack?'逐节查器件资料。没有通道表时不推断引脚配对。':'核对供电、通信对象和外接条件。';
+    const plan=finish('functional',[part],identified,proof,loss,check);
+    plan.summary={beginner:identified==='开发板接口'?part.ref+' 是用来接开发板的接口。板上的电源和信号从这里接到开发板。每个数字脚具体做什么，还要看程序。':part.ref+' 用于'+identified+'，接到 '+used.slice(0,5).join('、')+'。'+loss,
+      engineer:identified+'。'+lines.join('，')+'。'+loss+check};
+    plan.advice=loss;
+    if(pack)plan.packageLinks=lines;
+    return plan;
+  }
   const sense=sensePath(index,part);
   if(sense){
     const s=sense.reading;
@@ -120,6 +175,12 @@ export function assemblyPlan(index: CircuitIndex, part: Component, explanation?:
   if (array) {
     const facts = arrayObservations(index, array);
     const plan = finish(array.lamp ? 'indicator' : 'resistor-array', [part], facts.feature, facts.evidence, facts.loss, facts.verify);
+    // A lamp may still use the same two pads after a different channel of
+    // the pack has been repurposed. Retain that dependency across revisions.
+    plan.packageLinks = array.sections.map(s=>s.name+' 路  '+s.pins.map((pin,i)=>
+      array.pack.ref+'.'+pin+' '+(s.ends[i]?netName(s.ends[i]!.net):'未接')).join(' ↔ '));
+    plan.wiring=JSON.stringify([plan.wiring,array.pack.id,array.pack.ref,array.pack.value,array.pack.model,
+      array.pack.partNumber,array.pack.excluded,array.sections.map(s=>[s.name,s.pins,s.ends.map(e=>e&&[e.net.id,e.net.name,e.net.scope])])]);
     if (array.lamp) {
       const lamp = array.lamp;
       plan.branch = {labels: [netName(lamp.rail), array.pack.ref + ' (' + lamp.sections.map(s => s.name).join('、') + ')', part.ref, netName(lamp.outer.net)], junction: lamp.junction.net.id};
@@ -273,8 +334,8 @@ export function assemblyPlan(index: CircuitIndex, part: Component, explanation?:
         '跨接焊盘会把 ' + a + ' 与 ' + b + ' 直接相连，绕过 ' + part.ref + '。', { labels: [a, part.ref, b] });
     }
   }
-  const identified = classify();
-  if (identified) return identified;
+  const rulePlan = classify();
+  if (rulePlan) return rulePlan;
   if (reading.feature && reading.loss && reading.verify)
     return finish('unknown', [part], reading.feature, reading.evidence, reading.loss, reading.verify);
   const review = reviewConnections(index, part, pins);
@@ -324,7 +385,7 @@ export function savedAssembly(plan: AssemblyPlan, partId: string, intent: Partia
 }
 
 export function canOmit(plan: AssemblyPlan): boolean {
-  return !plan.excluded && !plan.omissionReview && (plan.role === 'indicator' || plan.role === 'reset-button' || plan.role === 'bus-pullup' || plan.role === 'parallel-port' && !!plan.keepPort);
+  return !plan.removalBlock && !plan.excluded && !plan.omissionReview && (plan.role === 'indicator' || plan.role === 'reset-button' || plan.role === 'bus-pullup' || plan.role === 'parallel-port' && !!plan.keepPort);
 }
 
 export function validAssembly(plan: AssemblyPlan, candidate: unknown): SavedAssembly | undefined {

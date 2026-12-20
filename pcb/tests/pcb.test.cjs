@@ -178,6 +178,12 @@ test('跨菜单上下文重复开启、重新分析和关闭始终由同一个�
   assert.equal(events.size,3);
   assert.equal(subs.size,1);
   assert.deepEqual(counts,{opens:1,shows:2,closes:0,reads:3});
+  eda.sys_IFrame.showIFrame=()=>false;
+  eda.sys_IFrame.isIFrameAlreadyExist=()=>false;
+  await menu().openPcb();
+  assert.equal(counts.opens,2);
+  assert.equal(events.size,3);
+  assert.equal(subs.size,1);
   await menu().closePcb();
   await new Promise(resolve=>setImmediate(resolve));
   assert.equal(counts.closes,1);

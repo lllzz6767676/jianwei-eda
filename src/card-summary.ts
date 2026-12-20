@@ -28,7 +28,7 @@ export function canonicalPins(raw:unknown,ctx:AnalysisContext) {
   })};
 }
 
-export const cardSummaryInstruction = '另外提供 cardSummary，专门解释当前所选器件。beginner 用两三句日常中文，直接讲什么信号或电流经过它、留空会失去哪条通路。不打比方，不堆网名。涉及整机、固件或用户操作的后果，只讲当前证据能支持的部分。数字脚号的功能以匹配型号和封装的手册引脚表为准。engineer 用两三句说明同一作用，原样写出支撑判断的网名和 位号.脚号。pins 列出对应的 {"pin":"脚号","net":"N编号"}，至少两条不同的实际网络（只有一条时列一条），都加入 citations。功能无法从数据判定时省略 cardSummary。装配建议须说明成立条件。';
+export const cardSummaryInstruction = '另外提供 cardSummary，专门解释当前所选器件。beginner 用两三句日常中文，先写作用，再讲信号或电流从哪里来、往哪里去。第一次提到专业词时用普通话解释含义。不打比方，不堆网名。涉及整机、固件或用户操作的后果，只讲当前证据能支持的部分。数字脚号的功能以匹配型号和封装的手册引脚表为准。engineer 用两三句说明同一作用，原样写出支撑判断的网名和 位号.脚号。pins 列出对应的 {"pin":"脚号","net":"N编号"}，至少两条不同的实际网络（只有一条时列一条），都加入 citations。功能无法从数据判定时省略 cardSummary。装配建议须说明成立条件。';
 
 function mentions(text: string, id: string) {
   let at = 0;

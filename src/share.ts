@@ -1,3 +1,5 @@
+import {boardPaths} from './device-path';
+import { explainTerms } from './reading-terms';
 import { CircuitIndex } from './circuit';
 import type { Component, Net } from './circuit';
 import { mallLink } from './pricing';
@@ -215,7 +217,7 @@ function render(): void {
   const entry = current && objects.get(current);
   if (!entry) return;
   const { card, code, href } = entry;
-  reviewPanel.update({ selected: board.analysis.objects[current!], board: board.analysis.board, boardManuals:boardManuals,selectedManuals:card.handbook?.materials },card.needsModelSummary);
+  reviewPanel.update({ selected: board.analysis.objects[current!], board: board.analysis.board, panelPaths:boardPaths(index), boardManuals:boardManuals,selectedManuals:card.handbook?.materials },card.needsModelSummary,mode);
   for (const button of modeButtons) button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
   const article = element('article');
   const head = element('div', undefined, 'part-head');
@@ -228,6 +230,7 @@ function render(): void {
     const section = element('section', undefined, 'reading');
     section.dataset.mode = reading.mode;
     section.append(element('h3', reading.title), element('p', card[reading.mode]));
+    if(reading.mode==='beginner')explainTerms(section,card.beginner);
     article.append(section);
   }
   const sources = reviewPanel.mount(article, JSON.stringify([current, mode]),card);

@@ -7,6 +7,16 @@ const root = path.resolve(__dirname, '..');
 const manifest = require('../extension.json');
 const common = { absWorkingDir: root, platform: 'browser', target: 'es2022', bundle: true, format: 'iife' };
 
+async function nativeFrame() {
+  const [reader,controls,board,css] = await Promise.all(
+    ['iframe/index.html','iframe/workspace.html','pcb/index.html','pcb/panel.css'].map(f=>readFile(path.join(root,f),'utf8')));
+  const panel = board.match(/<main id="inspector">[\s\S]*?<\/main>/)?.[0];
+  if(!panel||!reader.includes('<!--WORKSPACE-->'))throw Error('缺少图板点读面板。');
+  const header = controls.replace('/*BOARD_STYLE*/',()=>css.replace(':root',':host'))
+    .replace('<!--BOARD_PANEL-->',()=>panel+'<span id="sample" hidden></span>');
+  return reader.replace('<!--WORKSPACE-->',()=>header);
+}
+
 async function build() {
   if (!/^[0-9a-f]{32}$/.test(manifest.uuid)) throw new Error('扩展 UUID 必须为 32 位小写十六进制字符串。');
   await mkdir(path.join(root, 'dist'), { recursive: true });
@@ -14,6 +24,8 @@ async function build() {
     require('./project-template.cjs').template().then(html => writeFile(path.join(root, 'dist/project-template.html'), html)),
     esbuild.build({ ...common, minify: true, charset: 'utf8', entryPoints: ['src/index.ts'], outfile: 'dist/index.js', globalName: 'edaEsbuildExportName' }),
     esbuild.build({ ...common, entryPoints: ['src/panel.ts'], outfile: 'dist/panel.js' }),
+    esbuild.build({ ...common, minify:true, charset:'utf8', entryPoints:['src/native-panel.ts'], outfile:'dist/native-panel.js' }),
+    nativeFrame().then(html=>writeFile(path.join(root,'dist/native-panel.html'),html)),
   ]);
 
   // Native acceptance invokes the exact shipped entry and the compressed
@@ -28,13 +40,13 @@ async function build() {
     ['LICENSE', 'LICENSE'],
     ['THIRD-PARTY-NOTICES.txt', 'THIRD-PARTY-NOTICES.txt'],
     ['dist/index.js', 'dist/index.js'],
-    ['iframe/index.html', 'iframe/index.html'],
+    ['iframe/index.html', 'dist/native-panel.html'],
     ['iframe/theme.css', 'iframe/theme.css'],
     ['iframe/panel.css', 'iframe/panel.css'],
     ['iframe/assembly.css', 'iframe/assembly.css'],
     ['iframe/questions.css', 'iframe/questions.css'],
     ['viewer/project.html', 'dist/project-template.html'],
-    ['iframe/panel.js', 'dist/panel.js'],
+    ['iframe/panel.js', 'dist/native-panel.js'],
   ]);
   const zip = new JSZip();
   for (const [entry, source] of entries) {

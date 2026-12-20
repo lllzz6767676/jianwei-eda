@@ -1,0 +1,45 @@
+<header id="offline">
+  <div class="brand">
+    <svg width="27" height="26" viewBox="0 0 28 26" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><rect x="2" y="2" width="24" height="22" rx="3"/><path d="M7 18v-6l4-4h3M21 8v6l-4 4h-3"/><circle cx="7" cy="18" r="1.2"/><circle cx="14" cy="8" r="1.2"/><circle cx="14" cy="18" r="1.2"/><circle cx="21" cy="8" r="1.2"/></svg>
+    <strong>见微</strong><span>PCB 点读</span>
+  </div>
+  <div class="examples" aria-label="切换示例">
+    <button data-board="wired" aria-pressed="true">已布线样板</button><button data-board="blank" aria-pressed="false">从零布局</button>
+  </div>
+  <button data-do="open" class="open"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 15V4h6l2 2h7v3M2 16l2-7h15l-2 7z"/></svg>打开 .epcb2</button>
+</header>
+<aside id="catalog">
+  <div class="catalog-tabs"><button data-list="parts" aria-pressed="true">元件</button><button data-list="nets" aria-pressed="false">网络</button></div>
+  <label class="searchbox"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="m12 12 5.5 5.5"/></svg><input type="search" id="search" placeholder="位号、型号或网络" aria-label="搜索元件或网络"></label>
+  <div id="items"></div>
+  <div id="totals"></div>
+</aside>
+<section id="viewer" aria-label="交互板图">
+  <div class="bar">
+    <div class="filename"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 3h16v14H2zM5 13l3-3h4l3-3"/><circle cx="5" cy="7" r="1"/><circle cx="15" cy="13" r="1"/></svg><b id="project"></b></div>
+    <div class="zoom">
+      <button data-view="out" title="缩小" aria-label="缩小"><svg viewBox="0 0 20 20"><path d="M4 10h12"/></svg></button>
+      <output id="scale">100%</output>
+      <button data-view="in" title="放大" aria-label="放大"><svg viewBox="0 0 20 20"><path d="M4 10h12M10 4v12"/></svg></button>
+      <button data-view="fit" title="适应窗口 · 双击空白处"><svg viewBox="0 0 20 20"><path d="M2 8V3h5m6 0h5v5M2 12v5h5m6 0h5v-5"/><path d="M6 7h8v6H6z"/></svg>适应</button>
+      <button data-view="locate" title="放大到选中对象"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="6"/><path d="M10 1v5m0 8v5M1 10h5m8 0h5"/><circle cx="10" cy="10" r="1"/></svg>定位</button>
+    </div>
+  </div>
+  <div id="surface">
+    <canvas id="board" aria-label="PCB 顶视图。点元件看作用，点焊盘或走线看布线建议，也可以在列表中选择。"></canvas>
+    <div id="hover" hidden></div>
+  </div>
+  <div class="layers">
+    <button data-layer="1" aria-pressed="true"><i></i>顶层</button>
+    <button data-layer="2" aria-pressed="true"><i></i>底层</button>
+    <button data-layer="inner" aria-pressed="true" hidden><i></i>内层</button>
+    <button data-layer="labels" aria-pressed="true"><i></i>位号</button>
+    <button data-layer="nets" aria-pressed="true"><i></i>走线</button>
+    <span id="cursor">单位 mm</span>
+  </div>
+</section>
+<footer id="footer">
+  <span class="dot"></span><b>只读</b>
+  <span id="selected"></span>
+  <span class="hint">点元件看布局　点焊盘看布线　滚轮缩放　拖动平移</span>
+</footer>

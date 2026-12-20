@@ -16,6 +16,26 @@ button, summary { cursor: pointer; }
 .mode button:hover { background:var(--subtle); color:var(--link); }
 .mode button[aria-pressed="true"] { color:var(--link); background:var(--soft); box-shadow:inset 0 -2px var(--accent); font-weight:600; }
 .mode button:focus-visible { outline-offset:-3px; }
+#jw-workspace {
+  position:sticky; top:0; z-index:5; background:var(--paper); border-bottom:1px solid var(--line);
+}
+#jw-workspace nav { display:flex; padding:6px 8px; gap:4px; }
+#jw-workspace button {
+  flex:1; display:flex; justify-content:center; align-items:center; gap:6px;
+  border:0; border-radius:4px; color:var(--muted); background:var(--subtle); height:30px;
+}
+#jw-workspace button:hover:not(:disabled) { background:var(--soft); color:var(--link); }
+#jw-workspace button[aria-pressed=true] { font-weight:600; background:var(--soft); color:var(--link); box-shadow:inset 0 0 0 1px #91d5ff; }
+#jw-workspace button:disabled { cursor:default; }
+#jw-workspace svg { width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linejoin:round; }
+#jw-workspace[aria-busy=true]::after {
+  content:""; position:absolute; bottom:-1px; left:0; width:40%; height:2px; background:var(--accent);
+  animation:jw-progress 900ms ease-in-out infinite alternate;
+}
+@keyframes jw-progress { to { transform:translateX(150%); } }
+@media(prefers-reduced-motion:reduce){ #jw-workspace[aria-busy=true]::after{ animation:none; width:100%; } }
+#jw-status { margin:0; padding:6px 10px; color:var(--link); background:var(--soft); overflow-wrap:anywhere; }
+#jw-workspace:not([hidden]) ~ .reader .toolbar { top:43px; }
 .card, .empty, .import, #sample { background: var(--paper); border: 1px solid var(--line); border-radius:var(--radius); }
 .empty { padding: 28px 13px; color: var(--muted); margin: 0; }
 .card { overflow: hidden; }
@@ -51,12 +71,14 @@ small, #notice { color: var(--muted); }
 
 /* Keep the three commands and the four reading paths above the selected part. */
 .reader .jw-tools-main { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px; margin:0 0 8px; }
-.reader .jw-tools-main :is(#board-open,#pair-open,#guide-open) {
+.reader .jw-tools-main:has(#jw-ai-open) { grid-template-columns:1fr 1fr 1.2fr .9fr; }
+.reader .jw-tools-main :is(#board-open,#pair-open,#guide-open,#jw-ai-open) {
   background:var(--paper); border:1px solid var(--line); color:var(--ink); border-radius:var(--radius);
   font:13px/1.5 var(--ui-font); padding:5px 1px; width:100%; margin:0; cursor:pointer;
 }
 .reader .jw-tools-main #guide-open { background:var(--accent); border-color:var(--accent); color:white; font-weight:600; }
-.reader .jw-tools-main button:is(#board-open,#pair-open):hover { color:var(--link); border-color:var(--hover); }
+.reader .jw-tools-main button:is(#board-open,#pair-open,#jw-ai-open):hover { color:var(--link); border-color:var(--hover); }
+@media(max-width:340px){ .reader .jw-tools-main:has(#jw-ai-open) button { font-size:12px; } }
 .reader .jw-tools-main #guide-open:hover { background:var(--hover); border-color:var(--hover); }
 .reader .jw-tools-main #guide-open:active { background:var(--pressed); border-color:var(--pressed); }
 .reader .jw-entry:not([hidden]) {

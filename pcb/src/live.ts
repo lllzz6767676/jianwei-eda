@@ -1,4 +1,4 @@
-import {parseBoard,padWidth,type Pad,type Part,type Board} from './model';
+import {parseBoard,padWidth,polygonSize,assemblyState,clockRating,type Pad,type Part,type Board} from './model';
 import {type Identity,type Joint,type TargetPin,type Drawing,asDrawing,identical,matchPin} from './pair';
 
 export async function component(c:IPCB_PrimitiveComponent):Promise<Part>{
@@ -7,12 +7,22 @@ export async function component(c:IPCB_PrimitiveComponent):Promise<Part>{
   try{pins=await c.getAllPins();}catch{pins=await eda.pcb_PrimitiveComponent.getAllPinsByPrimitiveId(id);}
   const pads:Pad[]=(pins||[]).map(a=>{
     const shape=a.getState_Pad(),hole=a.getState_Hole();
-    const width=Number(shape?.[1])||12,h=Number(shape?.[2])||width,drill=Number(hole?.[1])||0;
-    return {id:a.getState_PrimitiveId(),num:a.getState_PadNumber(),x:a.getState_X(),y:a.getState_Y(),angle:a.getState_Rotation(),
-      net:a.getState_Net()||'',w:padWidth(shape?.[0]||'',width,h,drill),h,drill};
+    // On 4.1.128 even a single-layer polygon with hole:null in the
+    // footprint may report a synthetic ROUND hole. Check the pad's layer.
+    const layer=a.getState_Layer?.();
+    const drill=layer===1||layer===2?0:Number(hole?.[1])||0;
+    const poly=shape?.[0]==='POLYGON'?polygonSize(shape[1]):undefined;
+    const width=poly?.w||Number(shape?.[1])||12,h=poly?.h||Number(shape?.[2])||width;
+    const expansion=a.getState_SolderMaskAndPasteMaskExpansion?.();
+    const paste=c.getState_Layer()===2?expansion?.bottomPasteMask:expansion?.topPasteMask;
+    return {id:a.getState_PrimitiveId(),num:a.getState_PadNumber(),x:a.getState_X(),y:a.getState_Y(),angle:poly?0:a.getState_Rotation(),
+      net:a.getState_Net()||'',w:padWidth(shape?.[0]||'',width,h,drill),h,drill,rect:shape?.[0]==='RECT',
+      pasteDisabled:typeof paste==='number'&&paste<=-Math.min(width,h)/2};
   });
+  const model=c.getState_ManufacturerId()||c.getState_Component()?.name||'';
   return {id,uid:c.getState_UniqueId?.(),ref:c.getState_Designator()||id,layer:c.getState_Layer(),angle:c.getState_Rotation(),
-    x:c.getState_X(),y:c.getState_Y(),locked:c.getState_PrimitiveLock(),model:c.getState_ManufacturerId()||c.getState_Component()?.name||'',
+    assembly:assemblyState(props,c.getState_AddIntoBom?.()),
+    x:c.getState_X(),y:c.getState_Y(),locked:c.getState_PrimitiveLock(),model,ratedHz:clockRating(model,props['LCSC Part Name']),
     value:String(props.Value||props['LCSC Part Name']||''),footprint:c.getState_Footprint()?.name||'',pads};
 }
 
@@ -20,14 +30,24 @@ export async function identity(side:'sch'|'pcb'){
   const project=await eda.dmt_Project.getCurrentProjectInfo();
   const current=side==='sch'?await eda.dmt_Schematic.getCurrentSchematicInfo():await eda.dmt_Pcb.getCurrentPcbInfo();
   if(!project||!current||current.parentProjectUuid!==project.uuid)throw Error('当前工程未就绪。');
-  const rows=(await eda.dmt_Board.getAllBoardsInfo()).filter(b=>b.parentProjectUuid===project.uuid&&
-    (side==='sch'?b.schematic?.uuid:b.pcb?.uuid)===current.uuid&&b.schematic?.uuid&&b.pcb?.uuid);
+  const boards=(await eda.dmt_Board.getAllBoardsInfo()).filter(b=>b.parentProjectUuid===project.uuid);
+  // Some imported 4.1 folder projects list the sole schematic separately
+  // from its board. Never infer a pair from names or choose among documents.
+  const only=boards[0];
+  if(boards.length===1&&!only.schematic&&only.pcb?.uuid&&only.pcb.parentProjectUuid===project.uuid){
+    const [drawings,pcbs]=await Promise.all([eda.dmt_Schematic.getAllSchematicsInfo(),eda.dmt_Pcb.getAllPcbsInfo()]);
+    const s=drawings[0],p=pcbs[0];
+    if(drawings.length===1&&pcbs.length===1&&s.parentProjectUuid===project.uuid&&p.parentProjectUuid===project.uuid&&
+      p.uuid===only.pcb.uuid&&p.parentBoardName===only.name&&(!s.parentBoardName||s.parentBoardName===only.name))
+      boards[0]={...only,schematic:s};
+  }
+  const rows=boards.filter(b=>(side==='sch'?b.schematic?.uuid:b.pcb?.uuid)===current.uuid&&b.schematic?.uuid&&b.pcb?.uuid);
   if(rows.length!==1)throw Error('板组不唯一或缺少对应文档，请先在工程里核对板组。');
   const b=rows[0];
   return {key:{project:project.uuid,sch:b.schematic.uuid,pcb:b.pcb.uuid},title:(project.name||'当前工程')+' / '+b.name,
     pages:b.schematic.page};
 }
-async function openDoc(id:string){
+export async function openDoc(id:string){
   const tab=await eda.dmt_EditorControl.openDocument(id);
   if(!tab||!await eda.dmt_EditorControl.waitForDocumentReady(tab))throw Error('目标图页未就绪，请手动打开后重试。');
   return tab;
@@ -59,7 +79,7 @@ async function boardRead(key:Identity){
 export function witness(d:Drawing,b:Board){
   const order=(rows:unknown[])=>rows.map(x=>JSON.stringify(x)).sort();
   const text=JSON.stringify([order(d.components),order(d.nets.map(n=>[n.id,n.name,order(n.endpoints)])),
-    order(b.parts.map(p=>[p.id,p.uid,p.ref,p.x,p.y,p.angle,p.footprint,order(p.pads)])),order(b.tracks),order(b.vias)]);
+    order(b.parts.map(p=>[p.id,p.uid,p.ref,p.x,p.y,p.angle,p.footprint,order(p.pads)])),order(b.tracks),order(b.vias),order(b.layers),order(b.copperAreas||[])]);
   let a=2166136261,b2=5381;
   for(let i=0;i<text.length;i++){
     a=Math.imul(a^text.charCodeAt(i),16777619);b2=Math.imul(33,b2)^text.charCodeAt(i);
@@ -131,7 +151,7 @@ export async function backToSch(board:Board,padId:string,project:string,valid:()
   if(!part?.uid||!pad||!pad.net)throw Error('请点一个有网络和唯一标识的焊盘。');
   const empty={components:[],nets:[]},live=await boardRead(key);
   if(!valid()||witness(empty,board)!==witness(empty,live))throw Error('PCB 已变化，请重新分析并点焊盘。');
-  const found:{page:string;primitive:string}[]=[];
+  const found:{page:string;primitive:string;x:number;y:number}[]=[];
   let opened='',done=false;
   try{
     for(const page of pages){
@@ -140,7 +160,7 @@ export async function backToSch(board:Board,padId:string,project:string,valid:()
       await ensure('sch',key);
       for(const p of await eda.sch_PrimitiveComponent.getAll()){
         if(p.getState_UniqueId?.()!==part.uid||p.getState_Designator()!==part.ref)continue;
-        found.push({page:page.uuid,primitive:p.getState_PrimitiveId()});
+        found.push({page:page.uuid,primitive:p.getState_PrimitiveId(),x:p.getState_X?.(),y:p.getState_Y?.()});
       }
     }
     if(found.length!==1)throw Error('图页或共封装单元不唯一，请手动核对位号和脚号。');
@@ -153,13 +173,28 @@ export async function backToSch(board:Board,padId:string,project:string,valid:()
     const linked=matchPin(d,j,{id:part.uid,pin:pad.num});
     if(!linked.pad)throw Error(linked.reason);
     await ensure('sch',key);
-    if(!valid()||(await eda.dmt_Schematic.getCurrentSchematicPageInfo())?.uuid!==match.page)throw Error('选区变化，取消定位。');
+    const check=async()=>{
+      const current=await eda.dmt_Schematic.getCurrentSchematicPageInfo();
+      if(!valid()||current?.uuid!==match.page||current.parentSchematicUuid!==key.sch)throw Error('选区变化，取消定位。');
+    };
+    await check();
     await eda.sch_SelectControl.clearSelected();
+    await check();
     if(!await eda.sch_SelectControl.doSelectPrimitives([match.primitive]))throw Error('原理图元件未选中。');
-    await eda.dmt_EditorControl.zoomToSelectedPrimitives();
-    const selected=await eda.sch_SelectControl.getAllSelectedPrimitives_PrimitiveId();
-    if(!selected.includes(match.primitive))throw Error('原理图选区尚未确认。');
-    done=true;
+    for(const delay of [0,40,80,160,320]){
+      if(delay)await new Promise(resolve=>setTimeout(resolve,delay));
+      await check();
+      const selected=await eda.sch_SelectControl.getAllSelectedPrimitives_PrimitiveId();
+      if(selected.length===1&&selected[0]===match.primitive){done=true;break;}
+      if(selected.length)break;
+    }
+    if(!done)throw Error('原理图选区尚未确认。');
+    // On 4.1.128 fitting one 0402 can exceed 1600%. Keep its branch in view.
+    // Unlike the PCB canvas, schematic zoomTo takes a percentage.
+    const editor=eda.dmt_EditorControl;
+    await check();
+    if(![match.x,match.y].every(Number.isFinite)||!await editor.zoomTo?.(match.x,match.y,160))
+      await editor.zoomToSelectedPrimitives();
     return {ref:part.ref,pin:pad.num,net:pad.net,page:pages.find(p=>p.uuid===match.page)?.name||match.page,uid:part.uid};
   }finally{
     if(!done&&valid()&&opened&&(await eda.dmt_Schematic.getCurrentSchematicPageInfo())?.uuid===opened)await openDoc(key.pcb);

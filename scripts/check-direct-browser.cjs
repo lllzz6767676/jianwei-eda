@@ -27,6 +27,7 @@ async function main(){
   }};
   const {cdp,evaluate:ev,close,errors}=await startBrowser();
   const snap=async file=>{
+    if(!process.argv.includes('--screenshots'))return;
     const shot=await cdp('Page.captureScreenshot',{format:'png'});
     await fs.writeFile(path.join(sandbox,file+'.png'),Buffer.from(shot.data,'base64'));
   };
@@ -43,7 +44,8 @@ async function main(){
     const id=await ev(()=>window.loadId||'');
     await cdp('Page.navigate',{url:page});
     await until(()=>ev(id=>window.loadId!==id&&typeof window.view==='function',id),'panel ready');
-    await ev(v=>view(v),view);
+    assert(await ev(()=>!document.querySelector('dialog[open]')&&!calls.length),'本地点读启动时不调用模型');
+    await ev(v=>{view(v);document.querySelector('#jw-ai-open').click();},view);
   };
   try{
     await cdp('Network.enable');
@@ -69,8 +71,11 @@ async function main(){
           if(window.stub==='401'||typeof window.stub==='number')return Response.json({error:testKey},{status:Number(window.stub)});
           if(window.stub==='empty')return Response.json({data:[]});
           if(window.stub==='slow')await new Promise(r=>window.releaseList=r);
+          if(method==='GET'&&url.startsWith('https://test.example/'))return Response.json({data:[{id:'fixture-one'},{id:'fixture-two'}]});
           if(method==='GET')return Response.json({data:[{id:'deepseek-pro'},{id:'deepseek-flash'},{id:'disabled',available:false},
-            {id:'foo-embedding'},{id:'deepseek-pro'},{id:testKey}]});
+            {id:'foo-embedding'},{id:'deepseek-pro'},{id:testKey},{id:'qwen4-max'},{id:'glm-5.4'},{id:'kimi-k3.1-pro'},
+            {id:'Xing4.1-Preview'},{id:'LongCat-2.0'},{id:'deepseek-ai/DeepSeek-V4.1-Flash'},
+            {id:'Qwen/Qwen3.8-27B'},{id:'zai-org/GLM-5.3-Flash'},{id:'moonshotai/Kimi-K2.7-Code'}]});
           if(window.limitAfterFirst&&calls.length===3)return Response.json({error:'limit'},{status:429});
           if(window.stub==='late-limit'){
             await new Promise(r=>window.releaseLimit=r);
@@ -90,8 +95,10 @@ async function main(){
       const {left,top,width,height}=document.querySelector('dialog.reader-start').getBoundingClientRect();
       return {x:Math.floor(left),y:Math.floor(top),width:Math.ceil(width),height:Math.ceil(height),scale:1.25};
     });
+    if(process.argv.includes('--screenshots')){
     const sample=await cdp('Page.captureScreenshot',{format:'png',clip});
     await fs.writeFile(path.join(sandbox,'demo-api.png'),Buffer.from(sample.data,'base64'));
+    }
     assert(await ev(()=>!calls.length && document.querySelector('[name=apiSecret]').type==='password' &&
       !document.querySelector('[name=apiRemember]').checked && document.querySelector('#ask form [type=submit]').disabled));
     await paste();await select('apiProvider','custom');
@@ -99,6 +106,25 @@ async function main(){
     await ev(()=>document.querySelector('[name=apiBase]').value='http://invalid.example/v1');
     await paste();await click('apiConnect');await waitStatus('error');
     assert.equal(await ev(()=>calls.length),0);
+    for(const [provider,id,base] of [
+      ['qwen','qwen4-max','https://ws-demo.cn-beijing.maas.aliyuncs.com/compatible-mode/v1'],
+      ['zhipu','glm-5.4','https://open.bigmodel.cn/api/paas/v4'],
+      ['moonshot','kimi-k3.1-pro','https://api.moonshot.cn/v1'],
+      ['siliconflow','deepseek-ai/DeepSeek-V4.1-Flash','https://api.siliconflow.cn/v1']
+    ]){
+      await select('apiProvider',provider);
+      assert(await ev(()=>document.querySelector('[name=apiSecret]').value===''));
+      if(provider==='qwen')await ev(()=>{
+        const el=document.querySelector('[name=apiWorkspace]');el.value='ws-demo';el.dispatchEvent(new Event('input'));
+      });
+      await paste();await click('apiConnect');await waitStatus('ok');
+      const expected=provider==='siliconflow'?require('../model/siliconflow.json').map(m=>m.id):[id];
+      assert.deepEqual(await ev(()=>Array.from(document.querySelector('[name=primary]').options,v=>v.value)),expected);
+      await ev(()=>document.querySelector('.reader-start form').requestSubmit());
+      await until(()=>ev(()=>document.querySelector('.reader-indicator')?.dataset.state==='done'),'current model reply '+provider);
+      assert.deepEqual(await ev(()=>calls.map(q=>[q.url.split('?')[0],q.model||null])),[[base+'/models',null],[base+'/chat/completions',id]]);
+      await open();
+    }
     await select('apiProvider','deepseek');
     for(const failure of ['401','permission','empty']){
       await ev(s=>window.stub=s,failure);
@@ -110,23 +136,22 @@ async function main(){
     await until(()=>ev(()=>document.querySelector('.native-save-status').textContent.includes('已在本机记住')),'encrypted save');
     assert.deepEqual(await ev(()=>[calls.length,calls[0].url,calls[0].method,calls[0].hasInput,
       document.querySelector('[name=primary]').value,document.querySelector('[name=primary]').options.length,
-      document.querySelector('[name=apiSecret]').value.length]),[1,'https://api.deepseek.com/models','GET',false,'deepseek-flash',2,0]);
+      document.querySelector('[name=apiSecret]').value.length]),[1,'https://api.deepseek.com/models','GET',false,'deepseek-flash',1,0]);
     await snap('connected');
-    await select('second','deepseek-pro');
     await ev(()=>{window.stub='long';document.querySelector('.reader-start form').requestSubmit();});
     await until(()=>ev(()=>!!window.releaseAnswer && document.querySelector('.reader-indicator')?.dataset.state==='thinking'),'thinking');
     await ev(()=>{window.stub='';releaseAnswer();});
-    await until(()=>ev(()=>document.querySelector('.ask-answer').textContent.includes('短时电流')&&calls.length===3),'two replies');
+    await until(()=>ev(()=>document.querySelector('.ask-answer').textContent.includes('短时电流')&&calls.length===2),'one reply');
     assert(await ev(()=>calls.slice(1).every(q=>q.method==='POST'&&q.fast&&q.mentionsTarget)
       &&!JSON.stringify([outbox,document.body.innerHTML,localStorage]).includes(testKey)));
     await snap('analysis');
     await ev(()=>document.querySelector('#ask .review-settings').click());
     await ev(v=>view(v),{...view,analysis:{...view.analysis,selected:{...view.analysis.selected,target:'C8'}}});
     await new Promise(r=>setTimeout(r,650));
-    assert.equal(await ev(()=>calls.length),3);
+    assert.equal(await ev(()=>calls.length),2);
     await open();
     await waitStatus('ok');
-    assert(await ev(()=>calls.length===1&&calls[0].method==='GET'&&document.querySelector('[name=second]').value==='deepseek-pro'));
+    assert(await ev(()=>calls.length===1&&calls[0].method==='GET'&&document.querySelector('[name=second]').value===''));
     assert(await ev(async()=>{
       const db=await new Promise(r=>{const o=indexedDB.open('jianwei-bd507936-accounts');o.onsuccess=()=>r(o.result);});
       const a=await new Promise(r=>{const q=db.transaction('connections').objectStore('connections').getAll();q.onsuccess=()=>r(q.result);});
@@ -139,7 +164,7 @@ async function main(){
     await click('apiRemember');await paste();await click('apiConnect');await waitStatus('ok');
     await until(()=>ev(()=>document.querySelector('.native-save-status').textContent.includes('加密保存失败')),'replace denied');
     await open();await waitStatus('ok');
-    assert(await ev(()=>calls.length===1 && document.querySelector('[name=second]').value==='deepseek-pro'));
+    assert(await ev(()=>calls.length===1 && document.querySelector('[name=second]').value===''));
     await click('apiForget');await until(()=>ev(()=>!JSON.parse(localStorage.getItem('jianwei-direct-binding-v1'))),'forgot');
     assert.deepEqual(await ev(()=>JSON.parse(localStorage.getItem('jianwei-direct-models-v1'))),{});
     await open();
@@ -158,12 +183,16 @@ async function main(){
     assert(await ev(()=>!document.body.innerText.includes(testKey)&&calls.length===2));
     await open();
     assert(await ev(()=>calls.length===0&&!localStorage.getItem('jianwei-direct-binding-v1')?.includes(testKey)));
+    const dual=async()=>{
+      await select('apiProvider','custom');
+      await ev(()=>{const el=document.querySelector('[name=apiBase]');el.value='https://test.example/v1';el.dispatchEvent(new Event('input'));});
+    };
     // No storage permission must leave the live session usable. A revoked
     // provider credential must stop a second model and prevent auto-resubmits.
     await ev(()=>{window.noStore=true;});
-    await click('apiRemember');await paste();await click('apiConnect');await waitStatus('ok');
+    await dual();await click('apiRemember');await paste();await click('apiConnect');await waitStatus('ok');
     await until(()=>ev(()=>document.querySelector('.native-save-status').textContent.includes('加密保存失败')),'save failure');
-    await select('second','deepseek-pro');
+    await select('second','fixture-two');
     await ev(()=>{window.stub='401';document.querySelector('.reader-start form').requestSubmit();});
     await until(()=>ev(()=>document.querySelector('.reader-indicator')?.dataset.state==='failed'),'revoked key');
     assert(await ev(()=>calls.length===2 && document.querySelector('.ask-connection').textContent.includes('已暂停分析')
@@ -179,16 +208,16 @@ async function main(){
     observed.helperFormValid=await ev(()=>document.querySelector('#ask form').checkValidity());
     await open();
     // A session-only dual model choice on the same platform is temporary.
-    await paste();await click('apiConnect');await waitStatus('ok');
-    await select('second','deepseek-pro');
+    await dual();await paste();await click('apiConnect');await waitStatus('ok');
+    await select('second','fixture-two');
     await ev(()=>document.querySelector('.reader-start form').requestSubmit());
     await until(()=>ev(()=>calls.length===3 && document.querySelector('.reader-indicator')?.dataset.state==='done'),'two temporary replies');
     await open();
     // Test what a user can actually see, not just the text inside closed disclosures.
     const overview='整图回放：主控由 3V3 供电，旁路电容接在 3V3 和 GND 之间。';
     const startBoard=async(compare=false)=>{
-      await paste();await click('apiConnect');await waitStatus('ok');
-      if(compare)await select('second','deepseek-pro');
+      await dual();await paste();await click('apiConnect');await waitStatus('ok');
+      if(compare)await select('second','fixture-two');
       await select('scope','board');
       await ev(text=>{window.fixtureAnswer=text;document.querySelector('.reader-start form').requestSubmit();},overview);
     };
@@ -245,7 +274,7 @@ async function main(){
     // A newly saved credential must not inherit a previous credential's
     // second model or board scope, even if closed before pressing Start.
     await ev(()=>{window.testKey+='-second-account';});
-    await click('apiRemember');await paste();await click('apiConnect');await waitStatus('ok');
+    await dual();await click('apiRemember');await paste();await click('apiConnect');await waitStatus('ok');
     await until(()=>ev(()=>document.querySelector('.native-save-status').textContent.includes('已在本机记住')),'replacement save');
     await ev(()=>sessionStorage.setItem('test-other','1'));
     await open();
@@ -256,7 +285,7 @@ async function main(){
     await open();
     // A 429 belongs to the active connection even if the user moved on
     // while it was in flight. No further paid jobs until an explicit refresh.
-    await paste();await click('apiConnect');await waitStatus('ok');
+    await dual();await paste();await click('apiConnect');await waitStatus('ok');
     await ev(()=>{window.stub='late-limit';document.querySelector('.reader-start form').requestSubmit();});
     await until(()=>ev(()=>!!window.releaseLimit),'pending limit');
     const next=index.componentFor('','C8');
@@ -285,8 +314,8 @@ async function main(){
     for(const code of [402,403]){
       await open();
       await ev(v=>view({...v,analysis:{...v.analysis,pages:[v.analysis.board,v.analysis.board]}}),view);
-      await paste();await click('apiConnect');await waitStatus('ok');
-      await select('second','deepseek-pro');await select('scope','board');
+      await dual();await paste();await click('apiConnect');await waitStatus('ok');
+      await select('second','fixture-two');await select('scope','board');
       await ev(n=>{window.stub=n;document.querySelector('.reader-start form').requestSubmit();},code);
       await until(()=>ev(n=>document.querySelector('.ask-connection').textContent.includes('HTTP '+n),code),'billing or scope rejection');
       await pause(180);

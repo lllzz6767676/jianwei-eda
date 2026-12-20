@@ -29,8 +29,10 @@ async function build(){
     zip.file(file,data,{date:new Date(2026,0,1),createFolders:false});
   }
   const bytes=await zip.generateAsync({type:'nodebuffer',compression:'DEFLATE'});
-  const data=JSON.stringify(require('./blank.cjs')).replace(/</g,'\\u003c');
-  const demo=frame.replace('id="sample"></script>',()=>'id="sample">'+data+'</script>')
+  const data=JSON.stringify({wired:require('./examples/stm32.json'),blank:require('./blank.cjs')}).replace(/</g,'\\u003c');
+  const workspace=await read('offline.html');
+  const demo=frame.replace('class="native"','class="offline"').replace('<!--BOARD-->',()=>workspace)
+    .replace('id="sample"></script>',()=>'id="sample">'+data+'</script>')
     .replace('</body>',()=>'<!--\nBoard sample adapted from Kurisu-g/STM32F103-Minimal-System-PCB- a70700ad\n'+sampleLicense+'\n'+license+'\n-->\n</body>');
   if(demo.includes('src="panel.js"')||!demo.includes('kurisu-stm32'))throw Error('离线示例装配失败');
   const files={[name+'.eext']:bytes,'jianwei-pcb-demo.html':demo};

@@ -110,7 +110,7 @@ test('空答、引用未核准、手册缺失、警告、错误或缺少要求�
   }
 });
 
-test('配置助手经真实 HTTP 串起去重、身份隔离、计量、重试与重连，计量只读本机',async t=>{
+test('配置助手经真实 HTTP 验证去重、身份隔离、计量、旧版拦截与重连，格式错误不重复扣费',async t=>{
   const ctx=await context(),received=[];
   let entered,resume,hold=true;
   const ready=new Promise(resolve=>entered=resolve);
@@ -146,11 +146,16 @@ test('配置助手经真实 HTTP 串起去重、身份隔离、计量、重试�
   const stats=await read();assert.equal(stats.hitRate,16.6);assert.equal(stats.output,30646);
   assert.equal(stats.reused,1);assert.equal(stats.joined,1);assert.equal(stats.requests,1);
   assert(!JSON.stringify(stats).includes(key));
-  await ask('分析','deepseek-v4-pro');
+  assert(!(await ask('分析','deepseek-v4-pro')).ok);
+  assert.equal(received.length,1);
+  await ask('核对引脚');
+  assert.equal(received.length,2);
+  assert.equal((await read()).retries,0);
+  assert((await ask('再次核对引脚')).ok);
   const after=await read();
-  assert.equal(after.retries,1);assert.equal(after.requests,3);
+  assert.equal(after.retries,0);assert.equal(after.requests,3);
   assert.equal(after.output,61333);assert.equal(after.cacheReports,2);
-  assert.equal(received[2].model,'deepseek-v4-pro');
+  assert.equal(received[2].model,'deepseek-flash');
   assert.equal(received[0].thinking.type,'disabled');
   assert((await setup('usage',{pair:'bad'})).error);
   assert((await setup('disconnect',{pair})).ok);

@@ -27,10 +27,15 @@ async function main(){
     await b.cdp('Page.enable');
     await b.cdp('Page.addScriptToEvaluateOnNewDocument',{source:`
       window.requests=[];
+      window.listeners={};
       window.modelReads=[];
       window.settings={primary:'A',scope:'selected'};
       window.eda={
-        sys_MessageBus:{publish:(t,r)=>requests.push(r),subscribe:(t,cb)=>{window.view=cb;return {cancel(){}}}},
+        sys_MessageBus:{publish:(t,r)=>requests.push(r),subscribe:(t,cb)=>{
+          listeners[t]=cb;
+          if(t==='schematic-reader:view')window.view=cb;
+          return {cancel(){delete listeners[t];}};
+        }},
         sys_Storage:{getExtensionUserConfig:()=>settings},
         sys_ClientUrl:{request:async (url,method,body,{headers})=>{
           modelReads.push([new URL(url).pathname,method,body,headers.Authorization]);
@@ -40,7 +45,12 @@ async function main(){
       };`});
     await b.cdp('Page.navigate',{url:pathToFileURL(path.join(directory,'index.html')).href});
     await until(()=>b.evaluate(()=>typeof window.view==='function'),'正式包 iframe');
-    await b.evaluate(()=>view({mode:'both',hint:'请选择元件'}));
+    await b.evaluate(()=>{
+      listeners['jianwei-workspace:view']({side:'sch',document:'p1',busy:false});
+      view({mode:'both',hint:'请选择元件'});
+    });
+    assert(await b.evaluate(()=>!document.querySelector('dialog[open]')&&!modelReads.length));
+    await b.evaluate(()=>document.querySelector('#jw-ai-open').click());
     assert.deepEqual(await b.evaluate(()=>[!!document.querySelector('input[name=pair]'),modelReads.length,
       document.querySelector('#ask button[type=submit]').disabled]),[false,0,true]);
     await b.evaluate(()=>{settings.pair='expired';});
@@ -79,6 +89,30 @@ async function main(){
         !document.querySelector('dialog.jw-trial[open]')];
     },{components,nets,joint:{...live,origin:'live'}});
     assert.deepEqual(checkPair,['pair',true,'1','gge11',true,true]);
+    const swap=await b.evaluate(board=>{
+      const send=listeners['jianwei-workspace:view'],pcb=listeners['jianwei-pcb:view'];
+      const main=document.querySelector('main.reader'),host=document.querySelector('#jw-pcb');
+      const pad=board.parts.find(p=>p.ref==='R13').pads.find(p=>p.num==='1');
+      document.querySelector('[data-side=pcb]').click();
+      const request=requests.at(-1);
+      send({side:'sch',document:'p1',busy:true});
+      const blocked=main.inert&&document.querySelector('[data-side=pcb]').disabled;
+      send({side:'pcb',document:'board',busy:false});
+      pcb({type:'sync',token:'active',board,expert:true,first:true});
+      pcb({type:'focus',token:'active',target:{pad:pad.id,net:pad.net}});
+      const reverse=host.shadowRoot.querySelector('#reverse');
+      const ready=main.hidden&&!host.hidden&&!reverse.hidden&&reverse.textContent.includes('R13.1');
+      reverse.click();
+      const back=requests.at(-1);
+      send({side:'sch',document:'p1',busy:false});
+      document.querySelector('#jw-ai-open').click();
+      const active=!!document.querySelector('dialog.reader-start[open]');
+      send({side:'pcb',document:'board',busy:false});
+      const closed=!document.querySelector('dialog[open]');
+      send({side:'sch',document:'p1',busy:false});
+      return [request,blocked,ready,back.type,back.token,back.pad===pad.id,active,closed,host.hidden&&!main.hidden];
+    },live.board);
+    assert.deepEqual(swap,[{action:'switch',side:'pcb'},true,true,'reverse','active',true,true,true,true]);
     const check=async(editable,action)=>b.evaluate(({components,nets,editable,action})=>{
       document.querySelector('#board-open').click();
       const scanned=requests.at(-1).action;

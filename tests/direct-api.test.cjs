@@ -11,7 +11,7 @@ test('直连仅接受本次列表中的对话模型，平台切换不读取命�
   for (const [provider,[protocol,base]] of Object.entries(profiles)) {
     const url=base||'https://api.example.invalid/v1';
     let count=0;
-    const api=openDirect({provider,base:url,key},{},async (endpoint,options)=>{
+    const api=openDirect({provider,base:url,key,currentOnly:false},{},async (endpoint,options)=>{
       count++;
       assert.equal(new URL(endpoint).origin,new URL(url).origin);
       assert(!endpoint.includes(key));

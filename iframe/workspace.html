@@ -1,0 +1,20 @@
+<header id="jw-workspace" hidden>
+  <nav aria-label="切换同一板组的文档">
+    <button type="button" data-side="sch" title="回到同一板组的原理图">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1 5h4m10 0h4v10h-6m-6 0H1V5M5 2h10v6H5zM7 11v8m6-8v8"/></svg>
+      原理图
+    </button>
+    <button type="button" data-side="pcb" title="打开同一板组的 PCB">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="2" width="16" height="16" rx="2"/><circle cx="7" cy="7" r="1.6"/><circle cx="13" cy="13" r="1.6"/><path d="M7 9v4H2m11-2V7h5"/></svg>
+      PCB
+    </button>
+  </nav>
+</header>
+<p id="jw-status" role="status" hidden></p>
+<div id="jw-pcb" hidden></div>
+<template id="jw-pcb-template">
+  <style>/*BOARD_STYLE*/
+    #summary { text-wrap:balance; word-break:keep-all; }
+  </style>
+  <div class="native"><!--BOARD_PANEL--></div>
+</template>

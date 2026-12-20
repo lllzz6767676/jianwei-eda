@@ -1,3 +1,5 @@
+import { readingHints } from './reading-check';
+import { explainTerms } from './reading-terms';
 import type { DirectClient } from './direct-client';
 import type { installNativeSetup } from './native-setup';
 import { makeAnalysisContext, type AnalysisContext } from './analysis';
@@ -96,6 +98,7 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement, setup?:
   let reading: {parent: HTMLElement; card:Card} | undefined;
   let short: {summary:CardSummary; model:string} | undefined;
   let needsSummary = false;
+  let viewMode:'beginner'|'engineer'|'both'='beginner';
   type Phase='idle'|'waiting'|'thinking'|'done'|'failed'|'partial'|'cache'|'review';
   let phase:Phase='idle', phaseDetail='', currentModel='';
   let boardPhase:Phase='idle', boardNote='';
@@ -105,7 +108,7 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement, setup?:
     boardReport.dataset.state=next;
     boardReport.hidden=next==='idle';
     const title=next==='thinking'?' · 模型思考中':next==='waiting'?' · 等待模型':next==='done'||next==='cache'?' · 已完成':
-      next==='partial'?' · 部分失败':next==='failed'?' · 失败':'';
+      next==='partial'?' · 部分失败':next==='failed'?' · 失败':next==='review'?' · 需复核':'';
     boardReport.querySelector('summary')!.textContent='整图分析'+title;
     if(phase==='idle')paintReading();
   }
@@ -119,6 +122,7 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement, setup?:
     for (const section of sections) {
       const mode = section.dataset.mode === 'beginner' ? 'beginner' : 'engineer';
       section.querySelector('p')!.textContent = short?.summary[mode] ?? card[mode];
+      if(mode==='beginner')explainTerms(section,short?.summary[mode]??card[mode]);
       section.querySelectorAll('.summary-source,.reader-indicator,.reader-feedback,.reader-answer-action').forEach(el=>el.remove());
     }
     if(!sections.length)return;
@@ -300,12 +304,18 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement, setup?:
       '全图 '+ctx.componentCount+' 个元件、'+ctx.netCount+' 条网络。每个模型分 '+snapshot.pages.length+' 次分析，按段列出回答与引脚。';
     destination.textContent = where.length ? '点击后，问题和所选接线将发送至 ' + [...new Set(where)].join('、') + '。' :
       models.length ? '已选模型在本机读取这些接线。报价单和图纸文件不随请求发送。' : '';
+    if(models.length)scopeNote.textContent+=' 讲解深度跟随当前视图。只切换视图不会再次调用模型。';
+    if (models.some(m=>m.local && picked().includes(m.id))) {
+      destination.textContent += ' 小模型可能算错或看错脚号。先看图旁的本机讲解，再用图上的连线核对回答。';
+    }
     if (direct && where.length) destination.textContent += picked().length > 1
       ? ' 两款模型分别计费，整图分段会增加调用次数。' : ' 云端可能计费。';
+    if (scope.value==='board' && models.some(m=>picked().includes(m.id)&&!m.local))
+      destination.textContent += ' 整图分析可能需要额外推理，等待时间和费用可能增加。';
     submit.disabled = !validChoice() || (scope.value === 'board' && !ctx);
   }
-  function showFindings(ctx?: AnalysisContext) {
-    const findings = ctx ? assemblyReviewFindings(ctx) : [];
+  function showFindings(ctx?: AnalysisContext,question='') {
+    const findings = ctx ? [...readingHints(ctx,question),...assemblyReviewFindings(ctx)] : [];
     evidenceList.replaceChildren(...findings.map(finding => node('li', finding)));
     evidence.hidden = !findings.length;
   }
@@ -517,6 +527,7 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement, setup?:
     }
     const article = document.createElement('article');
     if (!isBoard) article.append(node('strong', reply.model));
+    if(ctx.audience)article.append(node('small',ctx.audience==='engineer'?'工程师讲解':ctx.audience==='both'?'双版讲解':'入门讲解'));
     const review = assemblyReading(ctx, reply);
     if (review.conclusion && review.status) {
       const labels = {verified:'模型的结构化引脚和支路判断已通过当前接线核对', reviewed:'本机核对的焊盘与芯片引脚',
@@ -536,6 +547,8 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement, setup?:
     }
     const failedAttempt = reply.attempts?.some(entry => entry.issue);
     if (!review.status && !warnings.length) article.append(node('p', reply.answer));
+    const visibleExplanation=review.status||warnings.length ? [review.conclusion,...warnings].join(' ') : reply.answer;
+    explainTerms(article,visibleExplanation);
     if (review.status || warnings.length || failedAttempt) {
       const raw = document.createElement('details');
       raw.className='model-original';
@@ -574,8 +587,8 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement, setup?:
       section.className = 'board-answer';
       // Show the first usable result as soon as it arrives. A later segment
       // must not undo a collapse made by the reader. Cache hits use this path too.
-      section.open = !parent.querySelector('.board-answer');
-      section.append(node('summary', ctx.target + ' · ' + reply.model), article);
+      section.open = !parent.querySelector('.board-answer')&&!warnings.length;
+      section.append(node('summary', ctx.target + ' · ' + reply.model+(warnings.length?' · 需复核':'')), article);
       parent.insertBefore(section,parent.querySelector(':scope > p'));
     } else parent.append(article);
   }
@@ -605,9 +618,14 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement, setup?:
       const summary = groundedCardSummary(reply.cardSummary,segment,reply.citations);
       if (summary) { short = {summary,model:reply.model}; paintReading(); }
     }
-    const asked = (target === entryScope() ? question.value.trim() : '') || (isBoard
+    const customQuestion=target===entryScope()?question.value.trim():'';
+    const audience=/高中|小白|入门/.test(customQuestion)?'beginner':/工程师/.test(customQuestion)?'engineer':viewMode;
+    const asked = customQuestion || (audience==='engineer'?(isBoard
+      ? '帮我接手这张图。按用途、核心芯片、供电路径、主要接口、控制条件和一个待查项组织答案。列出可以快速定位的位号和网名。'
+      : '我在核对这张图。简述当前器件或网络的作用，给出关键引脚、供电或信号的上下游和一个可以在图上核实的检查点。')
+      : isBoard
       ? '只解释当前网表片段能证实的供电、信号路径及器件作用。用位号和网络给出依据。涉及范围以外的功能、装配影响和数值请说明还需核对的条件。'
-      : '只分析当前选中的器件或网络。先用一两句通俗的话交代它负责什么、少了会失去什么，再列实际引脚和网名说明依据。结合这条支路说明需要核对的条件。其他电路仅在直接影响当前对象时提及。');
+      : '用高中物理能懂的话讲这颗器件或这根线在这里做什么。举一个输入或电压变化的例子，沿实际接线解释结果。最后列出能在图上找到的引脚和网名。看不出来的部分请说明原因。');
     const area = output[target];
     const { status, result } = area;
     const sent = area.generation;
@@ -615,7 +633,10 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement, setup?:
     const segments = isBoard && snapshot?.pages?.length ? snapshot.pages : [ctx];
     const manuals = (isBoard ? snapshot?.boardManuals : snapshot?.selectedManuals) ?? [];
     const attached = new Set<string>();
-    const parts = segments.map(segment => {
+    // Changing the display alone never bills a new request. Each new request
+    // records the selected audience in its cache key and response heading.
+    const parts = segments.map(original => {
+      const segment:AnalysisContext={...original,audience};
       const refs = new Set(segment.components.map(line => line.split(/[\s\[]/, 1)[0]));
       const materials = manuals.filter(part => !isBoard || !!part.ref && refs.has(part.ref) &&
         (!part.code || !attached.has(part.code))).slice(0, 6);
@@ -624,14 +645,26 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement, setup?:
     });
     const cacheKey = JSON.stringify([target, choices, asked, parts, getSummary]);
     result.replaceChildren();
-    if (!isBoard) showFindings(ctx);
+    if (!isBoard) showFindings(ctx,asked);
+    if(isBoard&&snapshot?.panelPaths?.length){
+      const local=node('article','');
+      local.className='board-paths';
+      local.append(node('strong','沿本图接线核对'));
+      for(const path of snapshot.panelPaths){
+        if(audience!=='engineer')local.append(node('p',path.beginner));
+        if(audience!=='beginner')local.append(node('p',path.engineer));
+      }
+      if(audience!=='engineer')explainTerms(local,local.textContent||'');
+      local.append(node('small','以上由本机按引脚生成。下方保留各模型的独立回答。'));
+      result.append(local);
+    }
     const prior = cache.get(cacheKey);
     function complete(items:LocatedReply[],expected:number,cached=false,failure=''){
       const readable=items.filter(x=>!!x.reply.answer.trim()&&!x.reply.error);
       const errors=items.find(x=>x.reply.error)?.reply.error;
       const reason=failure||errors||'模型没有返回可读内容。';
       if(!readable.length) {
-        const tip='模型调用失败。'+reason;
+        const tip='模型调用失败。'+reason+(isBoard?'':' 图旁的本机讲解仍可使用。');
         status.textContent=tip;
         if(isBoard)markBoard('failed',tip);
         else mark('failed',tip);
@@ -641,6 +674,9 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement, setup?:
         if(readable.length!==expected){
           status.textContent='已收到 '+readable.length+'/'+expected+' 份结果。'+reason;
           markBoard('partial',status.textContent);
+        }else if(readable.some(x=>x.reply.groundStatus==='unverified'||x.reply.warnings?.length)){
+          status.textContent='有回答需要复核。请对照下方提示与图中的引脚。';
+          markBoard('review',status.textContent);
         }else markBoard(cached?'cache':'done');
         return;
       }
@@ -653,7 +689,9 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement, setup?:
       }
       const flagged=readable.filter(x=>x.reply.groundStatus==='unverified'||assemblyReading(x.ctx,x.reply).warnings.length);
       if(flagged.length){
-        mark('review',flagged.map(x=>x.reply.model).join('、')+' 的回答有待核对的内容。请展开详细复核查看依据。',from);
+        short=undefined;
+        const issue=assemblyReading(flagged[0].ctx,flagged[0].reply).warnings[0];
+        mark('review',issue?'保留本机讲解。'+issue:'这次回答的依据还不够。先看本机讲解，展开详细复核可查原文。',from);
         return;
       }
       if(compareChip){
@@ -798,11 +836,19 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement, setup?:
     } else if (context('selected')) queue('selected');
     else status.textContent = '逐项分析已开启。点选原理图上的元件或线路即可。';
   });
-  openSettings();
-  function update(next?: View['analysis'], requestSummary = false) {
+  // A native frame can start on either canvas. Keep the local reader usable
+  // without contacting a saved provider or opening a modal over the PCB.
+  if(native&&setup)enter();
+  else openSettings();
+  function suspend(){
+    if(dialog.open)offline();
+    else {following=false;clearAnswers();}
+  }
+  function update(next?: View['analysis'], requestSummary = false, mode:typeof viewMode='beginner') {
+    viewMode=mode;
     snapshot = next;
     needsSummary = requestSummary;
-    const boardKey = next ? JSON.stringify([next.board, next.pages, next.boardManuals]) : '';
+    const boardKey = next ? JSON.stringify([next.board, next.pages, next.boardManuals,next.panelPaths]) : '';
     const selectionKey = next?.selected ? JSON.stringify([next.selected, next.selectedManuals, needsSummary]) : '';
     const boardChanged=keys.board !== boardKey;
     const selectionChanged=keys.selected !== selectionKey;
@@ -836,7 +882,7 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement, setup?:
     return ()=>{
       if(boardReport.hidden||output.board.generation!==generation)return;
       boardReport.open=true;
-      if(!boardResult.querySelector('.board-answer[open]')){
+      if(!boardResult.querySelector('.board-answer[open],.board-paths')){
         const first=boardResult.querySelector<HTMLDetailsElement>('.board-answer');
         if(first)first.open=true;
       }
@@ -844,5 +890,5 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement, setup?:
       boardReport.scrollIntoView({block:'start'});
     };
   }
-  return { mount, update, boardAction };
+  return { mount, update, boardAction, openSettings, suspend };
 }

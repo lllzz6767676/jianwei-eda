@@ -3,14 +3,15 @@
 const {config,profiles,protocols}=require('../../model/providers.cjs');
 const {official}=require('../../model/deepseek.cjs');
 const {catalogFor}=require('../../model/available.cjs');
+const {targetFor,qwenBase,qwenWorkspace}=require('../../model/current-models.cjs');
 const {execFile}=require('node:child_process');
 const fs=require('node:fs/promises');
 const path=require('node:path');
 const {randomUUID}=require('node:crypto');
 
 const titles={
-  deepseek:'DeepSeek 官方',qwen:'通义千问 · 阿里云百炼',moonshot:'Kimi · 月之暗面',
-  zhipu:'智谱 GLM',doubao:'豆包 · 火山方舟',siliconflow:'硅基流动 · 国内站',
+  siliconflow:'硅基流动 · DeepSeek、千问、智谱、Kimi',deepseek:'DeepSeek 官方',qwen:'通义千问 · 阿里云百炼',moonshot:'Kimi · 月之暗面',
+  zhipu:'智谱 GLM',doubao:'豆包 · 火山方舟',
   custom:'自定义 API 地址',ollama:'Ollama 本机模型',lmstudio:'LM Studio 本机模型',
   llamacpp:'llama.cpp 本机模型',openai:'OpenAI · Responses','openai-chat':'OpenAI · Chat',
   anthropic:'Claude · Anthropic',gemini:'Google Gemini',hunyuan:'腾讯混元',
@@ -18,7 +19,8 @@ const titles={
 };
 const presets=Object.entries(titles).map(([id,name])=>{
   const [protocol,base,env]=profiles[id];
-  return {id,name,protocol,base,local:!env&&id!=='custom'};
+  const target=id==='siliconflow'?undefined:targetFor(id);
+  return {id,name:target?name+' · '+target.name:name,protocol,base,local:!env&&id!=='custom'};
 });
 function settings(input){
   const preset=presets.find(p=>p.id===input?.provider);
@@ -41,7 +43,9 @@ function settings(input){
     if(!['http:','https:'].includes(url.protocol))throw Error('请检查 API 基础地址。');
     base=url.href.replace(/\/+$/,'');
   }else if(!preset.local&&!key)throw Error('请填写所选平台的 API Key。');
-  const result={provider,base,protocol,key};
+  if(provider==='qwen')base=qwenBase(input.workspace);
+  if(key&&base.includes(key))throw Error('地址和密钥请分开填写。');
+  const result={provider,base,protocol,key,...(provider==='qwen'&&input.workspace?{workspace:qwenWorkspace(base)}:{})};
   if(official(result)){
     if(input.deepSeekMode!==undefined&&!['fast','deep'].includes(input.deepSeekMode))throw Error('请选择 DeepSeek 分析模式。');
     result.deepSeekMode=input.deepSeekMode??'fast';
@@ -49,15 +53,16 @@ function settings(input){
   return result;
 }
 const label=s=>({provider:s.provider,name:titles[s.provider],base:s.base,protocol:s.protocol,...(official(s)?{deepSeekMode:s.deepSeekMode??'fast'}:{})});
-function connection(s,transport=fetch){
-  // 'discovery' never enters the choices unless returned by the service.
-  const cfg=config({provider:s.provider,base:s.base,protocol:s.protocol,model:'discovery',deepSeekMode:s.deepSeekMode},
+function connection(s,transport=fetch,currentOnly=true){
+  const target=targetFor(s.provider);
+  const cfg=config({provider:s.provider,base:s.base,protocol:s.protocol,model:target?.id||'discovery',currentOnly,deepSeekMode:s.deepSeekMode},
     {READER_API_KEY:s.key});
   const catalog=catalogFor(cfg,new Map(),[],transport,true);
   return {cfg,catalog};
 }
 function discoveryError(error){
   const m=String(error?.message||'');
+  if(m.startsWith('当前账号未列出'))return m;
   if(/HTTP (401|403)\b/.test(m))return '密钥或权限不匹配。请确认平台选对了，并使用这个平台创建的 API Key。';
   if(/HTTP (404|405)\b/.test(m))return '没有找到模型列表接口。请核对基础地址和接口类型，确认平台允许读取模型列表。';
   if(/HTTP 429\b/.test(m))return '平台暂时限流，请稍后重试。';

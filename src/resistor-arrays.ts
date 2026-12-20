@@ -1,6 +1,7 @@
 import type { CircuitIndex, Component, Endpoint, Net } from './circuit';
 import { connections, groundName, kind, ledPolarity, outputPin, supplyName } from './explanations';
 import { passiveValue } from './calculations';
+import { parallelGroups } from './reading-check';
 
 type Pad = { net: Net; endpoint: Endpoint };
 type Section = { name: string; pins: [string,string]; ends: [Pad | undefined, Pad | undefined] };
@@ -101,19 +102,26 @@ export function arrayObservations(index: CircuitIndex, circuit: ArrayCircuit) {
         loss,verify:'逐节核实上拉电源、地址位、其他并联电阻及剩余通道用途。'};
     }
   }
-  if (!lamp) return {evidence, beginner: '图上分开画的 ' + sections.length + ' 个电阻装在同一颗 ' + pack.ref + ' 里。' + shared,
-    engineer: pack.ref + ' 含 ' + sections.length + ' 节独立电阻，图中有 ' + used.length + ' 节的两端分别接到不同网络。' + shared,
+  const groups=pack.excluded?[]:parallelGroups(used.map(s=>({name:s.name,nets:s.ends.map(p=>p!.net.id)})));
+  const r=passiveValue(pack.value,'R');
+  const parallels=groups.map(group=>{
+    const names=group.map(s=>s.name).join('、');
+    return names+(group.length===2?' 这两节':' 这几节')+'的两端分别接在相同的两根线上，所以它们并联。'+
+      (r&&r>0? '每节 '+r+' Ω，合起来相当于一只 '+Number((r/group.length).toPrecision(5))+' Ω 的电阻。':'');
+  }).join('');
+  const serialUse=serial.length?serial.map(s=>s.name).join('、')+' 接在串口线上，负责传递数据。':'';
+  if (!lamp) return {evidence, beginner: '图上分开画的 ' + sections.length + ' 个电阻装在同一颗 ' + pack.ref + ' 里。' + serialUse + parallels,
+    engineer: pack.ref + ' 含 ' + sections.length + ' 节独立电阻，图中有 ' + used.length + ' 节的两端分别接到不同网络。' + parallels + shared,
     feature: pack.ref + ' 的整颗排阻', loss: shared, verify: '按引脚逐节核对两端的网络、串口和其他仍需保留的用途。'};
   const {part, mode, outer, junction, rail} = lamp;
   const labels = lamp.sections.map(s => s.name).join('、'), railName = netName(rail), outerName = netName(outer.net);
-  const r = passiveValue(pack.value,'R');
   const parallel = lamp.sections.length > 1 ? '并联' : '串在灯支路中';
   const ohms = r && lamp.sections.length > 1 ? '。按每节 ' + r + ' Ω 算，等效 ' + Number((r / lamp.sections.length).toPrecision(5)) + ' Ω' : '';
   const description = mode === 'supply' ? '电源电压足够时，这盏灯会一直亮。' :
     outerName + (ledPolarity(outer.endpoint) === 'K' ? ' 电压足够低时' : ' 电压足够高时') + '，这盏灯才会亮。';
   const loss = '只留空 ' + part.ref + '，这盏灯就不会亮，' + pack.ref + ' 的其他通道仍然接通。';
   evidence.push(part.ref + '.' + junction.endpoint.pin + ' → ' + netName(junction.net) + '；' + part.ref + '.' + outer.endpoint.pin + ' → ' + outerName);
-  return {evidence, beginner: description + loss + (mode === 'shared' ? '它还接在其他器件共用的信号线上，需复核电平和负载。' : '若使用、调试和验收都用不到这个提示，可以只省这盏灯。'),
+  return {evidence, beginner: description + pack.ref+' 里的 '+labels+' 限制流过灯的电流。'+(lamp.sections.length>1?parallels:'') + loss + (mode === 'shared' ? '这根信号线还连着其他器件，要检查灯会不会影响信号。' : ''),
     engineer: pack.ref + ' 的 ' + labels + ' 通道' + parallel + ohms + '。' + railName + ' 经这些电阻连到 ' + part.ref + '.' + junction.endpoint.pin + '，另一脚接 ' + outerName + '。' + description + shared,
     feature: part.ref + (mode === 'supply' ? ' 电源指示' : ' 在 ' + outerName + ' 上的指示'), loss,
     verify: mode === 'shared' ? '灯接在多个器件共用的 ' + outerName + ' 上。核对外部驱动电平、容许电流和接收端波形，再决定改装。' : '确认产品操作、调试和出厂验收是否要看这盏灯。保留共用排阻的其他通路。'};

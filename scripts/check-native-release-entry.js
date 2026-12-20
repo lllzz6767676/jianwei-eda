@@ -43,6 +43,7 @@ const adapter = {
   },
   sys_MessageBus: {
     subscribe(topic, handler) {
+      if (topic.startsWith('jianwei-workspace:')) return { cancel() {} };
       insist(topic === 'schematic-reader:request', '无法识别点读消息主题');
       receive = handler;
       return { cancel() { receive = undefined; } };
@@ -84,6 +85,13 @@ const adapter = {
 const auditedNamespaces = ['sys_FileManager', 'dmt_Project', 'dmt_Schematic', 'dmt_EditorControl', 'sch_SelectControl', 'sch_Primitive',
   'sch_PrimitiveComponent', 'sch_PrimitiveAttribute', 'sch_PrimitiveWire', 'sch_ManufactureData', 'sch_Net', 'sch_Netlist'];
 const guardedEda = { ...Object.fromEntries(auditedNamespaces.map(name => [name, real[name]])), ...adapter };
+if(fixture.verifyAssembly){
+  state.writes=0;
+  guardedEda.sch_PrimitiveComponent={
+    getAll:(...args)=>real.sch_PrimitiveComponent.getAll(...args),
+    delete:()=>{state.writes++;throw Error('装配演示禁止写入');}
+  };
+}
 const denyNetwork = () => { state.networkCalls++; throw new Error('专项测试禁用扩展 HTTP'); };
 const extension = (function (eda, fetch) {
 __NATIVE_PACKAGE_ENTRY__
@@ -140,6 +148,24 @@ try {
   const summary = () => ({ phase, handlers, selected, guide:state.guide, nativeDocumentReady: true,
     extensionNetworkRequests: state.networkCalls, frames: state.frames, messages: state.dialogs });
   if (phase === 'uno') {
+    if(fixture.verifyAssembly){
+      const read=async()=>JSON.stringify(Object.values(JSON.parse(await (await real.sch_ManufactureData.getNetlistFile('review','JLCEDA')).text()).components)
+        .map(c=>JSON.stringify([c.props.Designator,Object.values(c.pinInfoMap||{}).map(p=>[p.number,p.net]).sort()])).sort());
+      const before=await read(),guard=[],cards=[];
+      for(const ref of ['U5','RN4','ON']){
+        const {view}=await select(ref);
+        const {token,options}=view.assemblyReview;
+        const custom=ref==='ON', start=state.views.length;
+        const chosen=custom?['ON','RN4'].map(r=>options.find(p=>p.ref===r).id):undefined;
+        receive({action:'remove',token,scope:custom?'custom':'part',chosen});
+        const message=await until(()=>state.views.slice(start).find(v=>v.notice?.includes('拦截')&&v.notice.includes(custom?'RN4':ref))?.notice,'未拦截 '+ref);
+        await pause();await pause();
+        guard.push({ref,scope:custom?'ON + RN4':ref,message,unchanged:before===await read()});
+        cards.push({ref,plan:view.card.assembly});
+      }
+      insist(!state.writes&&!state.confirmations.length&&guard.every(r=>r.unchanged),'保护未生效');
+      return {...summary(),guard,cards,writes:state.writes,confirmations:state.confirmations.length};
+    }
     if(fixture.verifyStages){
       const u=(await select('U5')).view.card;
       insist(u.lesson?.stage?.compare?.threshold===6.6&&/RN1A.*RN1B.*6\.6 V.*SCK.*RN2A/.test(u.engineer),'双路运放证据不完整 '+u.engineer);

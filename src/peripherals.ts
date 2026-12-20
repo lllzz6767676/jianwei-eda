@@ -187,6 +187,9 @@ export function peripheral(index:CircuitIndex,c:Component,pins:ConnectedPin[]):C
     }
     const sda=pins.find(p=>busPin(label(p))?.line==='SDA'&&/(?:^|[_/])SDA\d*$/i.test(name(p)));
     const scl=pins.find(p=>busPin(label(p))?.line==='SCL'&&/(?:^|[_/])SCL\d*$/i.test(name(p)));
+    if(sda&&scl&&apart(v,g,sda,scl)&&live(sda)&&live(scl)&&/\bMPR_SERIES_PRESSURE_I2C\b/.test(model)&&pin(/^EOC$/))
+      return explain([sda,scl,v,g],'压力传感器','它把压力变化变成数字。主控用 SCL 约定读数的节奏，通过 SDA 读取测量结果。',
+        trace(sda,scl,v,g)+'该器件用于压力测量。','这条测量通路要靠它提供压力数据。','量程和换算方式要查实际型号。');
     if(sda&&scl&&apart(v,g,sda,scl)&&live(sda)&&live(scl)&&busPin(label(sda))?.bus===busPin(label(scl))?.bus&&
       (busPin(label(sda))?.mux||busPin(label(scl))?.mux))return explain([sda,scl,v,g],'带可复用总线脚的控制芯片',
       '它接到了两根通信线。一根传数据，另一根给出读写节奏。',trace(sda,scl)+'引脚支持多种用途。要核对固件和其他总线设备。',
