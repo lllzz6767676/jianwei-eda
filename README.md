@@ -1,4 +1,5 @@
 # 见微
+工具生态赛道 · #嘉立创EDA AI生态热身赛
 
 **[下载 v2.20.1 安装包](https://github.com/lllzz6767676/jianwei-eda/releases/download/v2.20.1/schematic-reader_v2.20.1.eext)**　·　[嘉立创 EDA 扩展广场](https://jlc-ext.com/item/lllzz6767676/schematic-reader)　·　[使用指南](使用指南.md)　·　[本版实测](competition/v2.20.1.md)
 
