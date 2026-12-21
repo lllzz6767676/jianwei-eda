@@ -6,6 +6,45 @@ const {randomUUID} = require('node:crypto');
 const {openDirect, profiles} = require('../model/native-adapter.cjs');
 const {loadCore,readCircuit} = require('../scripts/model.cjs');
 
+test('异常响应按协议提示，不把缺失字段或非正文内容拼成回答',()=>{
+  const {readReply}=require('../model/providers.cjs');
+  assert.throws(()=>readReply('chat',null),/响应格式/);
+  for(const [protocol,body] of [['chat',{choices:[{message:{content:{}}}]}],
+    ['responses',{output:'bad'}],['cohere',{message:{content:[null]}}],['anthropic',{content:[null]}]]){
+    assert.throws(()=>readReply(protocol,body),/没有返回可读取/);
+  }
+  const parts=[null,{thought:true,text:'private'},{text:'正文'}];
+  assert.equal(readReply('gemini',{candidates:[{content:{parts}}]}).text,'正文');
+  assert.equal(readReply('responses',{output:[null,{type:'message',content:[null,{type:'output_text',text:'正文'}]}]}).text,'正文');
+});
+
+test('收到响应头后正文挂起，列表和模型推理仍按原期限结束，恢复后只执行新请求',async()=>{
+  const {catalogFor}=require('../model/available.cjs');
+  const {infer}=require('../model/providers.cjs');
+  const cfg={base:'https://local.invalid/v1',protocol:'chat',profile:'custom',model:'demo',timeout:65};
+  const delayed=[];
+  const stuck=async()=>({ok:true,json:()=>new Promise(r=>delayed.push(r))});
+  let online=false;
+  const catalog=catalogFor(cfg,new Map(),[],async()=>online?Response.json({data:[{id:'demo'}]}):stuck());
+  const result=await Promise.allSettled([
+    catalog.list(),infer(cfg,'test','test',stuck),
+    infer(cfg,'test','test',async()=>({ok:false,status:429,body:{cancel:()=>new Promise(()=>{})}}))
+  ].map(async work=>{
+    let timer;
+    try{return await Promise.race([work,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('请求一直挂起')),600);})]);}
+    finally{clearTimeout(timer);}
+  }));
+  assert.match(result[0].reason?.message,/列表请求超时/);
+  assert.match(result[1].reason?.message,/等待模型超时/);
+  assert.match(result[2].reason?.message,/HTTP 429/);
+  online=true;
+  assert.equal((await catalog.list()).defaultModel,'demo');
+  for(const resume of delayed)resume({data:[{id:'old'}]});
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.throws(()=>catalog.resolve('old'),/模型列表/);
+  assert.equal(catalog.resolve('demo').model,'demo');
+});
+
 test('直连仅接受本次列表中的对话模型，平台切换不读取命令行的凭据',async()=>{
   const key=randomUUID();
   for (const [provider,[protocol,base]] of Object.entries(profiles)) {

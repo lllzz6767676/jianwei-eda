@@ -1,5 +1,20 @@
 import {parseBoard,padWidth,polygonSize,assemblyState,clockRating,type Pad,type Part,type Board} from './model';
 import {type Identity,type Joint,type TargetPin,type Drawing,asDrawing,identical,matchPin} from './pair';
+import {readWithin} from './read-timeout';
+
+export async function readPairDrawing(name:string):Promise<Drawing>{
+  const file=await eda.sch_ManufactureData.getNetlistFile(name,'JLCEDA' as ESYS_NetlistType);
+  if(!file)throw Error('未读到原理图网表，请在 EDA 中检查原理图。');
+  const text=await file.text();
+  try{
+    const raw=JSON.parse(text.replace(/^\uFEFF/,''));
+    if(!raw?.components||typeof raw.components!=='object'||Array.isArray(raw.components))throw SyntaxError();
+    return asDrawing(raw);
+  }catch(e){
+    if(e instanceof SyntaxError||e instanceof TypeError)throw Error('原理图网表格式不完整，请重新打开图页后再试。');
+    throw e;
+  }
+}
 
 export async function component(c:IPCB_PrimitiveComponent):Promise<Part>{
   const props=c.getState_OtherProperty()||{},id=c.getState_PrimitiveId();
@@ -49,13 +64,14 @@ export async function identity(side:'sch'|'pcb'){
 }
 export async function openDoc(id:string){
   const tab=await eda.dmt_EditorControl.openDocument(id);
-  if(!tab||!await eda.dmt_EditorControl.waitForDocumentReady(tab))throw Error('目标图页未就绪，请手动打开后重试。');
+  const reason='目标图页未就绪，请手动打开后重试。';
+  if(!tab||!await readWithin(eda.dmt_EditorControl.waitForDocumentReady(tab,10000),10500,reason))throw Error(reason);
   return tab;
 }
 async function ensure(side:'sch'|'pcb',key:Identity){
   if(!identical((await identity(side)).key,key))throw Error('工程或板组已切换，已停止本次定位。');
 }
-async function boardRead(key:Identity){
+export async function boardRead(key:Identity){
   await ensure('pcb',key);
   const raw=await eda.sys_FileManager.getDocumentSource();
   if(!raw)throw Error('未读到板图。');
@@ -79,7 +95,8 @@ async function boardRead(key:Identity){
 export function witness(d:Drawing,b:Board){
   const order=(rows:unknown[])=>rows.map(x=>JSON.stringify(x)).sort();
   const text=JSON.stringify([order(d.components),order(d.nets.map(n=>[n.id,n.name,order(n.endpoints)])),
-    order(b.parts.map(p=>[p.id,p.uid,p.ref,p.x,p.y,p.angle,p.footprint,order(p.pads)])),order(b.tracks),order(b.vias),order(b.layers),order(b.copperAreas||[])]);
+    order(b.parts.map(p=>[p.id,p.uid,p.ref,p.x,p.y,p.angle,p.footprint,p.layer,p.value,p.model,p.assembly,order(p.pads)])),
+    order(b.tracks),order(b.vias),order(b.layers),order(b.copperAreas||[]),b.outline,order(b.pairs),order(b.widths)]);
   let a=2166136261,b2=5381;
   for(let i=0;i<text.length;i++){
     a=Math.imul(a^text.charCodeAt(i),16777619);b2=Math.imul(33,b2)^text.charCodeAt(i);
@@ -121,10 +138,12 @@ export async function focusPad(pad:Pad,tab:string,key:Identity,valid:()=>boolean
 export async function capturePair(d:Drawing,valid:()=>boolean,expected?:{source:Identity;revision:string;target:TargetPin;time:number}){
   const start=await eda.dmt_Schematic.getCurrentSchematicPageInfo(),{key,title}=await identity('sch');
   if(!start||start.parentSchematicUuid!==key.sch||!valid())throw Error('选区变化，请重读。');
-  if(expected&&(!identical(expected.source,key)||Date.now()-expected.time>120000))throw Error('工程或快照已变化，请重新读取。');
-  const tab=await openDoc(key.pcb);
+  if(expected&&(!identical(expected.source,key)||!Number.isFinite(expected.time)||expected.time>Date.now()+3000||Date.now()-expected.time>120000))
+    throw Error('工程或快照已变化，请重新读取。');
   let restorePage=true;
   try{
+    const tab=await openDoc(key.pcb);
+    if(!valid())throw Error('已取消过期操作。');
     const board=await boardRead(key);
     const joint:Joint={board,source:key,target:(await identity('pcb')).key,revision:witness(d,board),title,origin:'live',time:Date.now()};
     if(!valid())throw Error('已取消过期操作。');
@@ -134,13 +153,16 @@ export async function capturePair(d:Drawing,valid:()=>boolean,expected?:{source:
       if(!link.pad)throw Error(link.reason);
       await ensure('pcb',key);
       if(!valid())throw Error('已取消过期操作。');
-      restorePage=false;
       await focusPad(link.pad,tab,key,valid);
+      restorePage=false;
     }
     return joint;
   }finally{
-    if(restorePage&&valid()&&(await eda.dmt_Pcb.getCurrentPcbInfo())?.uuid===key.pcb){
-      await openDoc(start.uuid);await ensure('sch',key);
+    if(restorePage&&valid()){
+      const active=await eda.dmt_Pcb.getCurrentPcbInfo();
+      if(active?.uuid===key.pcb&&active.parentProjectUuid===key.project&&valid()){
+        await openDoc(start.uuid);await ensure('sch',key);
+      }
     }
   }
 }
@@ -153,11 +175,18 @@ export async function backToSch(board:Board,padId:string,project:string,valid:()
   if(!valid()||witness(empty,board)!==witness(empty,live))throw Error('PCB 已变化，请重新分析并点焊盘。');
   const found:{page:string;primitive:string;x:number;y:number}[]=[];
   let opened='',done=false;
+  async function checkOpened(){
+    const live=await eda.dmt_Schematic.getCurrentSchematicPageInfo();
+    if(!valid()||live?.uuid!==opened||live.parentSchematicUuid!==key.sch)
+      throw Error('图页已切换，取消定位。');
+  }
   try{
     for(const page of pages){
+      if(opened)await checkOpened();
       if(!valid())throw Error('选区已变化。');
-      await openDoc(page.uuid);opened=page.uuid;
+      opened=page.uuid;await openDoc(opened);
       await ensure('sch',key);
+      await checkOpened();
       for(const p of await eda.sch_PrimitiveComponent.getAll()){
         if(p.getState_UniqueId?.()!==part.uid||p.getState_Designator()!==part.ref)continue;
         found.push({page:page.uuid,primitive:p.getState_PrimitiveId(),x:p.getState_X?.(),y:p.getState_Y?.()});
@@ -165,25 +194,20 @@ export async function backToSch(board:Board,padId:string,project:string,valid:()
     }
     if(found.length!==1)throw Error('图页或共封装单元不唯一，请手动核对位号和脚号。');
     const match=found[0];
-    if(opened!==match.page){await openDoc(match.page);opened=match.page;}
-    const file=await eda.sch_ManufactureData.getNetlistFile('pair','JLCEDA' as ESYS_NetlistType);
-    if(!file)throw Error('无法读取原理图网表。');
-    const d=asDrawing(JSON.parse(await file.text()));
+    await checkOpened();
+    if(opened!==match.page){opened=match.page;await openDoc(opened);await checkOpened();}
+    const d=await readPairDrawing('pair');
     const j:Joint={source:key,target:key,title,board:live,revision:witness(d,live),time:Date.now(),origin:'live'};
     const linked=matchPin(d,j,{id:part.uid,pin:pad.num});
     if(!linked.pad)throw Error(linked.reason);
     await ensure('sch',key);
-    const check=async()=>{
-      const current=await eda.dmt_Schematic.getCurrentSchematicPageInfo();
-      if(!valid()||current?.uuid!==match.page||current.parentSchematicUuid!==key.sch)throw Error('选区变化，取消定位。');
-    };
-    await check();
+    await checkOpened();
     await eda.sch_SelectControl.clearSelected();
-    await check();
+    await checkOpened();
     if(!await eda.sch_SelectControl.doSelectPrimitives([match.primitive]))throw Error('原理图元件未选中。');
     for(const delay of [0,40,80,160,320]){
       if(delay)await new Promise(resolve=>setTimeout(resolve,delay));
-      await check();
+      await checkOpened();
       const selected=await eda.sch_SelectControl.getAllSelectedPrimitives_PrimitiveId();
       if(selected.length===1&&selected[0]===match.primitive){done=true;break;}
       if(selected.length)break;
@@ -192,11 +216,17 @@ export async function backToSch(board:Board,padId:string,project:string,valid:()
     // On 4.1.128 fitting one 0402 can exceed 1600%. Keep its branch in view.
     // Unlike the PCB canvas, schematic zoomTo takes a percentage.
     const editor=eda.dmt_EditorControl;
-    await check();
-    if(![match.x,match.y].every(Number.isFinite)||!await editor.zoomTo?.(match.x,match.y,160))
+    await checkOpened();
+    if(![match.x,match.y].every(Number.isFinite)||!await editor.zoomTo?.(match.x,match.y,160)){
+      await checkOpened();
       await editor.zoomToSelectedPrimitives();
+    }
     return {ref:part.ref,pin:pad.num,net:pad.net,page:pages.find(p=>p.uuid===match.page)?.name||match.page,uid:part.uid};
   }finally{
-    if(!done&&valid()&&opened&&(await eda.dmt_Schematic.getCurrentSchematicPageInfo())?.uuid===opened)await openDoc(key.pcb);
+    if(!done&&valid()&&opened){
+      const currentProject=await eda.dmt_Project.getCurrentProjectInfo();
+      const page=await eda.dmt_Schematic.getCurrentSchematicPageInfo();
+      if(currentProject?.uuid===key.project&&page?.uuid===opened&&page.parentSchematicUuid===key.sch&&valid())await openDoc(key.pcb);
+    }
   }
 }

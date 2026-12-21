@@ -10,7 +10,7 @@ export interface PageIdentity { scope:string; page:string }
 export interface BackupLabel { token:string; refs:string[]; created:string; ready:boolean }
 interface RecordData extends PageIdentity {
   source:string; ids:string[]; refs:string[]; created:string; token:string;
-  netlist:string; after?:string;
+  netlist:string; after?:string; afterNetlist?:string;
 }
 interface Entry {type:string; body:Record<string,unknown>}
 function records(text:string) {
@@ -20,7 +20,7 @@ function records(text:string) {
     const pos=line.indexOf('||');
     if (pos<1)throw Error('无法识别图页记录。');
     const header=JSON.parse(line.slice(0,pos)), body=JSON.parse(line.slice(pos+2).replace(/\|$/,''));
-    if(!header.id || !header.type || !body || typeof body!=='object' || result.has(header.id))
+    if(!header.id || !header.type || header.type==='DOCHEAD'|| !body || typeof body!=='object' || result.has(header.id))
       throw Error('图页记录缺少唯一标识，无法安全恢复。');
     result.set(header.id,{type:header.type,body});
   }
@@ -80,13 +80,19 @@ export function netlistProof(snapshot:RemovalSnapshot){
 export class PageBackups {
   constructor(private storage:Storage){}
   private key(p:PageIdentity){return 'jianwei-before-v2-'+encodeURIComponent(JSON.stringify([p.scope,p.page]));}
-  private parse(p:PageIdentity){
-    const raw=this.storage.read(this.key(p));
+  private parse(p:PageIdentity,raw=this.storage.read(this.key(p))){
     if(typeof raw!=='string'||!raw)return;
-    const item:RecordData=JSON.parse(raw);
-    if(!item||item.scope!==p.scope||item.page!==p.page||!item.token||!Array.isArray(item.ids)||!item.ids.length||
-      !Array.isArray(item.refs)||item.refs.length!==item.ids.length||!item.netlist)throw Error('备份损坏或与当前原理图不符。');
-    return item;
+    try{
+      const item:RecordData=JSON.parse(raw);
+      const proof=JSON.parse(item.netlist);
+      const live=new Map(proof[0]);
+      if(item.scope===p.scope&&item.page===p.page&&typeof item.token==='string'&&item.token&&
+        Array.isArray(item.ids)&&item.ids.length&&new Set(item.ids).size===item.ids.length&&
+        Array.isArray(item.refs)&&item.refs.length===item.ids.length&&Array.isArray(proof)&&proof.length===4&&
+        proof.every(Array.isArray)&&item.ids.every((id,i)=>typeof id==='string'&&!!id&&typeof item.refs[i]==='string'&&
+        !!item.refs[i]&&live.get(id)===item.refs[i]))return item;
+    }catch{/* Do not display raw document fragments from corrupt storage. */}
+    throw Error('备份损坏或与当前原理图不符。');
   }
   private async persist(item:RecordData) {
     const key=this.key(item), data=JSON.stringify(item);
@@ -106,12 +112,12 @@ export class PageBackups {
     await this.persist(item);
     return item.token;
   }
-  async seal(p:PageIdentity,token:string,after:string) {
+  async seal(p:PageIdentity,token:string,after:string,verified?:RemovalSnapshot) {
     const item=this.parse(p);
     if(!item||item.token!==token||item.after)throw Error('备份已变更。');
     pageBody(after,p.page);
     if(!unchangedOutsideTargets(item.source,after,item.ids))throw Error('删除期间存在其他图元变化，不能自动恢复。');
-    await this.persist({...item,after});
+    await this.persist({...item,after,afterNetlist:verified&&netlistProof(verified)});
   }
   exportSource(p:PageIdentity,token:string) {
     const item=this.parse(p);
@@ -126,12 +132,16 @@ export class PageBackups {
     inspect:()=>Promise<RemovalSnapshot>;
   }) {
     const raw=this.storage.read(this.key(p));
-    const item=this.parse(p);
+    const item=this.parse(p,raw);
     if(!item?.after || item.token!==token)throw Error('当前图页没有可直接恢复的备份。');
     const after=pageBody(item.after,p.page);
     pageBody(item.source,p.page);
     if(!unchangedOutsideTargets(item.source,item.after,item.ids))throw Error('备份不符合删除清单。');
     const check=async()=>{
+      // The page body does not include other sheets sharing this netlist.
+      // Backups from earlier releases only contain the original proof.
+      if(item.afterNetlist!==undefined&&netlistProof(await host.inspect())!==item.afterNetlist)
+        throw Error('删除后原理图接线已变化，已停止恢复。可导出备份另行核对。');
       const now=await host.read();
       if(this.storage.read(this.key(p))!==raw||pageBody(now,p.page)!==after)
         throw Error('删除后图页已修改，已停止恢复以保留后续编辑。可导出备份另行核对。');

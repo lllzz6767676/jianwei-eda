@@ -1,6 +1,6 @@
 {
   "name": "schematic-reader",
-  "version": "2.20.1",
+  "version": "2.21.2",
   "private": true,
   "license": "MIT",
   "browser": {
@@ -16,6 +16,7 @@
     "check:pair:browser": "node scripts/check-pair-browser.cjs",
     "check:pair:host": "node scripts/check-pair-package.cjs",
     "check:direct": "node scripts/check-direct-browser.cjs",
+    "check:product": "npm run build:stages && npm test && npm --prefix pcb test && npm run check:stages && npm run check:pair:browser && node scripts/check-assembly-browser.cjs && npm --prefix pcb run check:browser && npm run check:direct && node scripts/check-api-helper.cjs && npm run package:marketplace",
     "package:marketplace": "node scripts/package-marketplace.cjs",
     "check:release": "node scripts/release-safety.cjs",
     "check:v190": "node scripts/check-v190.cjs",

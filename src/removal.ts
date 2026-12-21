@@ -177,6 +177,7 @@ export async function confirmRemoval(
   remove: (ids: string[]) => Promise<boolean>,
   existing: () => Promise<RemovalSnapshot | string[]>,
   beforeWrite?: (ids:string[])=>Promise<void>,
+  verified?: (snapshot:RemovalSnapshot)=>void,
 ): Promise<string> {
   const preview = await read();
   if (preview.blocked) return '已拦截删除，已取消整次操作。'+preview.blocked;
@@ -223,6 +224,7 @@ export async function confirmRemoval(
   if (left.length) issues.unshift(left.join('、') + ' 仍在原图');
   if (issues.length) return '删除后复查异常。' + issues.join('。') + '。请先检查原图并按需撤销，暂勿继续删除或同步 PCB。';
   if (Array.isArray(actual)) return '已检查图元清单，尚未核对保留引脚的接线。请先检查网表。';
+  verified?.(actual);
   return (acknowledged ? '已从原理图删除 ' : '已在原图复查，以下元件已移除：') + refs +
     '。已核对其余 ' + actual.components.size + ' 个器件和 ' + actual.pins.size + ' 个已连接引脚，未发现计划外变化。';
 }

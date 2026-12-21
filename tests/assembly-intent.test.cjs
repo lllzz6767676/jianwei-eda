@@ -11,6 +11,29 @@ const planAt = (board, ref) => assemblyPlan(board, board.componentFor('', ref));
 const keep = readIntent({goal:'keep'});
 const omit = readIntent({goal:'omit', noDebug:true, noAcceptance:true});
 
+test('连续重置、保留、重置时，最后一次写入失败仍以本次重置为准',async()=>{
+  let stored,count=0;
+  const store=new AssemblyStore({read:()=>stored,write:async(k,v)=>{
+    if(++count===3)return false;
+    stored=v;
+    return true;
+  }});
+  const plan=planAt(index(source),'R2');
+  const results=await Promise.all([readIntent(),keep,readIntent()].map(intent=>store.put('board',plan,'r2',intent)));
+  assert.deepEqual(results,[true,true,false]);
+  assert.equal(stored.goal,'keep');
+  assert.equal(store.read('board',plan),undefined);
+});
+
+test('装配记录损坏时暂停删除，直到用户重新保存选择',async()=>{
+  let stored='broken-record';
+  const store=new AssemblyStore({read:()=>stored,write:async(k,v)=>{stored=v;return true;}});
+  const plan=planAt(index(source),'R2');
+  assert.match(store.block('board',plan),/暂停/);
+  await store.put('board',plan,'r2',omit);
+  assert.equal(store.block('board',plan),undefined);
+});
+
 test('同一串联支路只登记一次，两种选法改变结论，两项确认可单独撤回', () => {
   for (const [data, ref, led] of [[source,'R2','D1'],[sample,'R14','LED1']]) {
     const board = index(data), p = planAt(board, ref), lamp = planAt(board, led);

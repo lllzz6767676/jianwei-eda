@@ -215,3 +215,161 @@ test('扩展名称、图板菜单与升级标识保持一致',()=>{
   assert.equal(manifest.uuid,'bd507936888e443db324bd5c52dc9af1');
   for(const side of ['sch','pcb'])assert.equal(manifest.headerMenus[side][0].title,'见微');
 });
+
+function healthFixture(t,side='pcb'){
+  const f=fixture(t,side),replies=[];
+  const item={props:{Designator:'R13',Value:'1k'},pinInfoMap:{1:{net:'VCC'}}};
+  eda.sch_ManufactureData={getNetlistFile:async()=>({text:async()=>JSON.stringify({components:{uid:item}})})};
+  const sub=eda.sys_MessageBus.subscribe(bus+'health',r=>replies.push(r));
+  t.after(()=>sub.cancel());
+  async function request(m={action:'inspect'}){
+    const seq='q'+replies.length;
+    f.send(bus+'request',{seq,...m});
+    await until(()=>replies.some(r=>r.seq===seq));
+    return replies.find(r=>r.seq===seq);
+  }
+  return {...f,request,item};
+}
+test('从 PCB 联合体检还原原页，同页定位后点读卡跟随真实焊盘',async t=>{
+  const f=healthFixture(t);
+  await f.app.open('pcb');
+  const {data}=await f.request();
+  assert.equal(data.drawing.components[0].value,'1k');
+  assert.deepEqual(f.opened,['other','pcb']);
+  assert.equal(f.latest(bus).side,'pcb');
+  assert.equal(f.latest(bus).busy,false);
+  const selected=[];
+  Object.assign(eda.pcb_SelectControl,{clearSelected:async()=>true,doSelectPrimitives:async ids=>{selected.push(...ids);return true;}});
+  eda.dmt_EditorControl.zoomTo=async()=>true;
+  f.views.length=0;
+  const response=await f.request({action:'locate',side:'pcb',revision:data.joint.revision,target:{id:'uid',pin:'1'}});
+  assert.match(response.located,/R13\.1/);assert.deepEqual(selected,['a1']);
+  assert.equal(f.latest(pcb).target.pad,'a1');assert.equal(f.listeners.size,4);
+});
+test('从原理图联合体检后还原当前页，改值后拒绝旧报告定位',async t=>{
+  const f=healthFixture(t,'sch');
+  await f.app.open('sch');
+  const {data}=await f.request();
+  assert.deepEqual(f.opened,['pcb','sch']);
+  assert.equal(f.latest(bus).side,'sch');
+  f.item.props.Value='33k';
+  const response=await f.request({action:'locate',side:'pcb',revision:data.joint.revision,target:{id:'uid',pin:'1'}});
+  assert.match(response.error,/已变化/);assert.equal(f.latest(bus).side,'sch');
+  assert.equal(f.latest(bus).busy,false);assert(f.state().schActive);
+});
+test('网表读取失败恢复起始 PCB，手动切换后不抢回页面',async t=>{
+  const f=healthFixture(t);
+  await f.app.open('pcb');
+  eda.sch_ManufactureData.getNetlistFile=async()=>undefined;
+  assert.match((await f.request()).error,/网表/);
+  assert.deepEqual(f.opened,['other','pcb']);
+  eda.sch_ManufactureData.getNetlistFile=async()=>{f.change('home');return;};
+  assert.match((await f.request()).error,/切页/);
+  assert.deepEqual(f.opened,['other','pcb','other']);
+  assert.equal(f.latest(bus).side,undefined);
+  assert.equal(f.latest(bus).busy,false);
+});
+
+test('打开后立即关闭，不会在菜单回执超时后重新弹出窗口',async t=>{
+  const f=fixture(t);
+  await Promise.all([f.app.open('sch'),f.app.close()]);
+  assert.equal(f.frames.length,0);
+  assert.equal(f.state().exists,false);
+  assert.equal(f.listeners.size,0);
+  await f.app.open('sch');
+  assert(f.state().schActive);
+});
+
+test('临时切页后读不到活动文档也能解除忙碌，下一次可继续核对',async t=>{
+  const f=fixture(t);
+  await f.app.open('sch');
+  const api=eda.dmt_SelectControl,read=api.getCurrentDocumentInfo;
+  await f.app.navigate(async()=>{
+    api.getCurrentDocumentInfo=async()=>{api.getCurrentDocumentInfo=read;throw Error('当前页暂不可用');};
+  });
+  assert.equal(f.latest(bus).busy,false);
+  assert.match(f.latest(bus).message,/暂不可用/);
+  await f.app.navigate(async()=>'再次核对成功');
+  assert.equal(f.latest(bus).message,'再次核对成功');
+});
+
+test('联合体检网表挂起后自动释放面板，迟到的网表不能再次切页',async t=>{
+  const f=healthFixture(t,'sch');
+  await f.app.open('sch');
+  const api=eda.sch_ManufactureData,read=api.getNetlistFile;
+  let resume;
+  api.getNetlistFile=()=>new Promise(resolve=>{resume=()=>resolve(read());});
+  const timer=global.setTimeout;
+  t.mock.method(global,'setTimeout',(fn,ms,...args)=>timer(fn,ms>=40000?45:ms,...args));
+  const first=await f.request();
+  assert.match(first.error,/超时/);
+  assert.equal(f.latest(bus).busy,false);
+  api.getNetlistFile=read;
+  assert.ok((await f.request()).data);
+  resume();
+  await delay(50);
+  assert.deepEqual(f.opened,['pcb','sch']);
+  assert.equal(f.latest(bus).busy,false);
+});
+
+test('联合体检兼容带 BOM 的网表，格式错误时提供修复建议',async t=>{
+  const f=healthFixture(t,'sch');
+  await f.app.open('sch');
+  let raw='\uFEFF'+JSON.stringify({components:{uid:f.item}});
+  eda.sch_ManufactureData.getNetlistFile=async()=>({text:async()=>raw});
+  assert.ok((await f.request()).data);
+  raw='{"components":';
+  assert.match((await f.request()).error,/网表.*重新/);
+  assert.equal(f.latest(bus).busy,false);
+});
+
+test('PCB 读取期间连续重试，先前的失败不覆盖排队的最新结果',async t=>{
+  const f=fixture(t,'pcb');
+  await f.app.open('pcb');
+  const source=eda.sys_FileManager.getDocumentSource;
+  let rejectOld,reads=0;
+  eda.sys_FileManager.getDocumentSource=async()=>{
+    if(++reads===1)return new Promise((_,reject)=>{rejectOld=reject;});
+    return source();
+  };
+  f.views.length=0;
+  const refresh=()=>f.send(pcb+'request',{type:'refresh'});
+  refresh();await until(()=>!!rejectOld);
+  for(let n=0;n<25;n++)refresh();
+  rejectOld(Error('旧板已关闭'));
+  await until(()=>f.views.some(v=>v.type==='sync'));
+  assert.equal(reads,2);
+  assert.equal(f.views.filter(v=>v.type==='stale').length,0);
+});
+
+test('PCB 读取超时可以重试，之前的读取完成时不替换新版快照',async t=>{
+  const f=fixture(t,'pcb');
+  const source=eda.sys_FileManager.getDocumentSource,timer=global.setTimeout;
+  let release;
+  eda.sys_FileManager.getDocumentSource=()=>new Promise(r=>{release=()=>r(source());});
+  t.mock.method(global,'setTimeout',(fn,ms,...args)=>timer(fn,ms===30000?40:ms,...args));
+  await f.app.open('pcb');
+  assert.equal(f.latest(pcb).type,'stale');
+  assert.match(f.latest(pcb).text,/超时/);
+  eda.sys_FileManager.getDocumentSource=source;
+  f.send(pcb+'request',{type:'refresh'});
+  await until(()=>f.latest(pcb)?.target?.pad==='a1');
+  const before=f.latest(pcb).token;
+  release();
+  await delay(80);
+  assert.equal(f.latest(pcb).token,before);
+  assert.equal(f.views.filter(v=>v.type==='sync').length,1);
+});
+
+test('反查焊盘遍历多页时手动切页，不继续打开下一页、不操作用户选区',async t=>{
+  const f=fixture(t,'pcb');
+  await f.app.open('pcb');
+  eda.dmt_Schematic.getCurrentSchematicPageInfo=async()=>({
+    uuid:(await eda.dmt_SelectControl.getCurrentDocumentInfo()).uuid,parentSchematicUuid:'drawing'
+  });
+  eda.sch_PrimitiveComponent={getAll:async()=>{f.change('home');return [];}};
+  f.send(pcb+'request',{type:'reverse',token:f.latest(pcb).token,pad:'a1'});
+  await until(()=>!f.latest(bus).busy&&!f.latest(bus).side);
+  assert.deepEqual(f.opened,['other']);
+  assert.match(f.latest(bus).message,/切换/);
+});

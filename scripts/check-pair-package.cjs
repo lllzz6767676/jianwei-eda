@@ -79,11 +79,25 @@ async function test(eda,boot){
   const go=handlers['jianwei-workspace:request'];
   const footprint=sync.board.parts.find(p=>p.uid===target.id&&p.ref==='R13');
   if(!footprint)throw Error('缺少 R13 封装');
+  const scan=async side=>{
+    const seq='health-'+side;
+    go({action:'inspect',seq});
+    const reply=await wait(()=>views.find(v=>v.seq===seq),'联合体检没有完成');
+    if(reply.error||!reply.data)throw Error(reply.error||'联合体检未返回图板');
+    const {joint,drawing}=reply.data;
+    if(joint.source.project!==boot.project||joint.source.pcb!==boot.pcb||!drawing.components.length||!drawing.nets.length)
+      throw Error('体检返回的板组或网表不符');
+    if((await eda.dmt_SelectControl.getCurrentDocumentInfo())?.uuid!==(side==='sch'?boot.page:boot.pcb))
+      throw Error('体检未回到起始文档');
+    return {components:drawing.components.length,nets:drawing.nets.length,revision:joint.revision};
+  };
+  const health=await scan('sch');
   const rounds=10;
   for(let i=1;i<=rounds;i++){
     const start=views.length;
     go({action:'switch',side:'pcb'});
     await wait(()=>views.slice(start).some(v=>v.type==='focus'&&v.target.id===footprint.id),'面板切换未带入 R13');
+    if(i===1&&JSON.stringify(await scan('pcb'))!==JSON.stringify(health))throw Error('两侧体检的图板快照不一致');
     await checkGeometry('第 '+i+' 轮');
     const back=views.length;
     go({action:'switch',side:'sch'});
@@ -96,7 +110,7 @@ async function test(eda,boot){
   if(Object.keys(handlers).length)throw Error('关闭后仍有活动订阅');
   return {frames,staleDenied:true,selected,focus:view.target,result,returned:end.includes(part.getState_PrimitiveId()),
     pageUnchanged:(await eda.dmt_Schematic.getCurrentSchematicPageInfo()).uuid===boot.page,
-    netlistUnchanged:true,tabRoundTrip:true,rounds,geometryUnchanged:true,
+    netlistUnchanged:true,tabRoundTrip:true,rounds,geometryUnchanged:true,health,
     parts:baseline.parts.length,lines:baseline.lines.length};
 }
 async function run(){

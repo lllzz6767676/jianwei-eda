@@ -59,6 +59,13 @@
 .reading:has(.reader-indicator)>:is(h2,h3){display:inline-block;vertical-align:middle}
 .reading .reader-indicator{display:inline-flex;align-items:center;font-size:12px;font-weight:500;line-height:1.55;vertical-align:middle;margin-left:8px;background:var(--base);color:var(--muted);padding:1px 7px;border-radius:var(--radius)}
 .reading .reader-indicator[data-state=thinking]{color:var(--link);background:var(--soft)}
+.reading.ai-reading>.reader-indicator{color:var(--link);background:var(--soft)}
+.reading.ai-reading>p{white-space:pre-line;overflow-wrap:anywhere;line-height:1.7}
+.reading[hidden],.reading>:is(h2,h3)[hidden],.model-copy[hidden],.jw-role[hidden]{display:none!important}
+.reading>:is(h2,h3)[hidden]+.reader-indicator{margin-left:0}
+.reader-practice{margin:6px 0}
+.reader-practice>summary{cursor:pointer;color:var(--link)}
+.ask-answer.reading-shown .model-copy[hidden]+.reading-terms{display:none}
 .reading .reader-indicator[data-state=thinking]::before{content:"";border:2px solid var(--edge);border-top-color:var(--accent);width:8px;height:8px;border-radius:100%;margin-right:5px;animation:jw-thinking 1s linear infinite}
 .reading .reader-indicator:is([data-state=partial],[data-state=failed],[data-state=review]){color:#99420b;background:#fff5eb}
 .reading .reader-feedback,.reading .summary-source{display:block;color:var(--muted);font-size:12px;overflow-wrap:anywhere;margin:4px 0}

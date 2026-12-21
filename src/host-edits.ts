@@ -53,6 +53,7 @@ export async function removeFromPage(p:PageIdentity,active:()=>boolean,selected:
   preview:(c:Capture)=>RemovalPreview,single:boolean){
   const host=guardedPage(p,active);
   let previous='',before:ReturnType<typeof removalSnapshot>,saved='';
+  let verified:ReturnType<typeof removalSnapshot>|undefined;
   const assertSelected=()=>{if(!selected())throw Error('选择已变更，请重新选择要删除的器件。');};
   const read=async()=>{
     const source=await host.read();
@@ -72,9 +73,11 @@ export async function removeFromPage(p:PageIdentity,active:()=>boolean,selected:
     catch(e){throw Error('删除已停止。'+(e instanceof Error?e.message:'无法核实图页备份。'));}
     const current=await host.read();
     assertSelected();
-    if(pageBody(current,p.page)!==pageBody(previous,p.page))throw Error('备份期间图页已修改，未执行删除。');
-  });
+    if(pageBody(current,p.page)!==pageBody(previous,p.page)||backups.exportSource(p,saved)!==previous)
+      throw Error('备份期间图页或备份已修改，未执行删除。');
+  },snapshot=>{verified=snapshot;});
   if(!saved)return notice;
+  if(!verified)return notice+' 删除前的备份仅供导出核对。';
   try{
     // The canvas and exported netlist can settle on different ticks.
     let latest=await host.read();
@@ -82,7 +85,7 @@ export async function removeFromPage(p:PageIdentity,active:()=>boolean,selected:
       if(pageBody(latest,p.page)!==pageBody(previous,p.page))break;
       await new Promise(r=>setTimeout(r,delay)); latest=await host.read();
     }
-    await backups.seal(p,saved,latest);
+    await backups.seal(p,saved,latest,verified);
     return notice+' 已备份本页，可恢复上次删除。';
   } catch {
     return '删除后未能确认图元仅按计划变化。已保留删除前备份，仅供导出。请核对原图，暂勿同步 PCB。'+

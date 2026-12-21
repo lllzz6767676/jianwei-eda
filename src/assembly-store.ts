@@ -11,7 +11,7 @@ interface Storage {
 }
 
 export class AssemblyStore {
-  private pending = new Map<string, SavedAssembly | null>();
+  private pending = new Map<string, {value:SavedAssembly|null}>();
   private writes: Promise<unknown> = Promise.resolve();
   constructor(private storage: Storage) {}
 
@@ -19,18 +19,22 @@ export class AssemblyStore {
     return 'assembly-v1-' + encodeURIComponent(JSON.stringify([scope, group]));
   }
 
+  private latest(scope:string,group:string){
+    const key=this.key(scope,group);
+    const pending=this.pending.get(key);
+    return pending?pending.value:this.storage.read(key);
+  }
+
   read(scope: string, plan: AssemblyPlan): SavedAssembly | undefined {
-    const key = this.key(scope, plan.key);
-    return validAssembly(plan, this.pending.has(key) ? this.pending.get(key) : this.storage.read(key));
+    return validAssembly(plan,this.latest(scope,plan.key));
   }
 
   block(scope:string,plan:AssemblyPlan):string|undefined {
-    const key=this.key(scope,plan.key);
-    const old=this.pending.has(key)?this.pending.get(key):this.storage.read(key);
+    const old=this.latest(scope,plan.key);
     const choice=validAssembly(plan,old);
     if ((plan.role==='bus-pullup'||plan.role==='parallel-port')&&assemblyVerdict(plan,choice).status!=='省装候选')
       return '请在装配取舍中确认替代上拉或保留接口，复核完成前暂停删除。';
-    if (!old || typeof old!=='object') return;
+    if (old==null) return;
     if (!choice) return '接线、规格或功能条件有变化，旧装配决定已暂停。请重新核对并保存。';
     if (choice.goal==='keep'||choice.goal==='review') return plan.parts.map(p=>p.ref).join('、')+' 已标为保留或待复核。请先核对装配选择。';
   }
@@ -38,11 +42,13 @@ export class AssemblyStore {
   put(scope: string, plan: AssemblyPlan, partId: string, intent: AssemblyIntent): Promise<boolean> {
     const key = this.key(scope, plan.key);
     const next = savedAssembly(plan, partId, intent) ?? null;
-    this.pending.set(key, next);
+    // Resets all write null. Identify the operation, not the stored value.
+    const pending={value:next};
+    this.pending.set(key,pending);
     const written = this.writes.then(() => this.storage.write(key, next)).catch(() => false);
     this.writes = written;
     return written.then(ok => {
-      if (ok && this.pending.get(key) === next) this.pending.delete(key);
+      if (ok && this.pending.get(key) === pending) this.pending.delete(key);
       return ok;
     });
   }

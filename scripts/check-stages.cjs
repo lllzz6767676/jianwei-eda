@@ -130,6 +130,7 @@ async function main(){
       window.eda={sys_MessageBus:{subscribe:(topic,cb)=>{
         if(topic==='schematic-reader:view')window.receive=cb;
         if(topic==='jianwei-workspace:view')window.workspace=cb;
+        if(topic==='jianwei-workspace:health')window.health=cb;
         return {cancel(){}};
       },publish:(_,msg)=>window.sent.push(msg)},
         sys_Storage:{getExtensionUserConfig:k=>undefined,setExtensionUserConfig:async()=>true}};
@@ -140,7 +141,14 @@ async function main(){
     const data=amp(),ix=new CircuitIndex(data.components,data.nets);
     const view={card:componentCard(ix,ix.components.get('r2')),mode:'beginner',overview:firstRoutes(ix),analysis:{
       selected:makeAnalysisContext(ix,'component','r2'),board:makeAnalysisContext(ix,'board')}};
-    await e(v=>{window.workspace({side:'sch',document:'p1',busy:false});window.receive(v);},view);
+    await e(()=>{
+      window.workspace({side:'sch',document:'p1',busy:false});
+      window.receive({mode:'beginner',hint:'读取超时',retryRead:true});
+    });
+    await click('.jw-retry');
+    assert.deepEqual(await e(()=>[sent.at(-1).action,document.querySelector('.jw-retry').disabled]),['retry-read',true]);
+    await e(v=>window.receive(v),view);
+    assert(await e(()=>!document.querySelector('.jw-retry')));
     assert(await e(()=>!document.querySelector('dialog[open]')));
     await click('#jw-ai-open');
     await shot('welcome');
@@ -184,6 +192,54 @@ async function main(){
       await fit('dialog[open],dialog[open] .jw-body,dialog[open] .jw-focus,dialog[open] .jw-side');
       await e(()=>document.querySelector('dialog.jw-guide[open]').close());
     }
+    const {d:drawing,j:joint}=require('./pair-fixtures.cjs').paired('stm32');
+    const report={drawing,joint};
+    const reply=async data=>e(data=>window.health({seq:sent.at(-1).seq,data}),data);
+    await click('#jw-health-open');
+    assert.equal(await e(()=>sent.at(-1).action),'inspect');
+    await e(()=>window.health({seq:'old',error:'过期回调'}));
+    assert.doesNotMatch(await txt('#jh-msg'),/过期回调/);
+    await reply(report);
+    assert.match(await txt('#jh-stats'),/51\/51/);
+    for(const width of [396,320,300]){
+      await viewport(width,680);
+      await fit('html,body,#jw-workspace,#jw-health,#jh-filters,#jh-items,.jh-body,.jh-nav');
+    }
+    await click('#jh-text');
+    assert.match(await e(()=>document.querySelector('#jh-paper textarea').value),/USB1\.13/);
+    await click('#jh-text');
+    const search=word=>e(w=>{
+      const input=document.getElementById('jh-query');input.value=w;input.dispatchEvent(new Event('input'));
+    },word);
+    await search('USB1.13');
+    assert.match(await txt('#jh-items'),/同网焊盘/);
+    assert.equal(await e(()=>document.querySelectorAll('#jh-items .jh-nav').length),0);
+    await search('');
+    await click('#jh-again');await reply(report);
+    assert.match(await txt('#jh-delta'),/新增 0.*变化 0.*未再出现 0/);
+    await click('.jh-nav button:last-child');
+    const jump=await e(()=>sent.at(-1));
+    assert.equal(jump.action,'locate');assert.equal(jump.side,'pcb');
+    assert.equal(jump.revision,joint.revision);
+    await e(seq=>window.health({seq,error:'接线已变化'}),jump.seq);
+    assert(await e(()=>document.querySelector('.jh-nav button').disabled));
+    assert(await e(()=>document.querySelector('#jh-text').hidden));
+    const large=structuredClone(report);
+    large.joint.board.warnings.push(...Array.from({length:1200},(_,i)=>'复核测试项 '+i));
+    await click('#jh-again');await reply(large);
+    assert.equal(await e(()=>document.querySelectorAll('#jh-items details').length),50);
+    await click('.jh-more');
+    assert.equal(await e(()=>document.querySelectorAll('#jh-items details').length),100);
+    await search('复核测试项 1199');
+    assert.equal(await e(()=>document.querySelectorAll('#jh-items details').length),1);
+    await click('#jh-text');
+    assert(await e(()=>['复核测试项 1199','USB1.13'].every(s=>document.querySelector('#jh-paper textarea').value.includes(s))));
+    console.log('读取失败可重试，1200 条附加提示分批显示，搜索和报告保留全部结果');
+    await click('#jh-again');
+    await e(()=>window.workspace({side:'pcb',document:'pcb2',busy:false}));
+    await reply(report);
+    assert(await e(()=>document.querySelector('#jw-health').hidden&&!document.querySelector('#jw-pcb').hidden));
+    console.log('联合体检的重复脚号、搜索、报告、复查、定位、跨页旧回调与窄面板通过');
     assert.deepEqual(b.errors,[]);
     console.log('已检查安装包内面板，390 和 320 像素模拟 EDA 消息、搜索脚号及引脚名、空结果和键盘操作通过');
   } finally {await b.close();}

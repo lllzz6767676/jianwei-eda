@@ -91,7 +91,7 @@ async function main({ eda, out, packagePath, expectedSha }) {
         const harness=await fs.readFile(path.join(__dirname,'check-native-release-entry.js'),'utf8');
         const exportProgram=path.join(directory,'export-port.js');
         const viewer=await kit.file('viewer/project.html').async('string');
-        await fs.writeFile(exportProgram,harness
+        await fs.writeFile(exportProgram,require('./native-viewer.cjs').compactHarness(harness)
           .replace('__NATIVE_FIXTURE__',()=>JSON.stringify({projectId,pageId,v2:true}))
           .replace('__NATIVE_VIEWER__',()=>require('./native-viewer.cjs').viewerExpression(viewer))
           .replace('__NATIVE_PHASE__','"export-original"').replace('__NATIVE_PACKAGE_ENTRY__',()=>entry));

@@ -1,6 +1,7 @@
 // A list request never generates tokens. /analyze still has to handle quota
 // and authorization changes between discovery and the actual request.
 const {current,excluded,gateway,targetFor}=require('./current-models.cjs');
+const {readJson,discard}=require('./response.cjs');
 const isChat=(row,id)=>{
   if(!id||typeof id!=='string'||id.length>240||/[\u0000-\u0020\u007f]/.test(id))return false;
   if(row.disabled===true||row.available===false||row.enabled===false||row.active===false||
@@ -31,10 +32,12 @@ async function discover(cfg,transport) {
     try{res=await transport(next,{redirect:'error',signal,headers});}
     catch{throw Error(signal.aborted?'读取云端模型失败，列表请求超时。':'读取云端模型失败，无法连接模型服务。请检查网络和接口地址。');}
     if(!res.ok){
+      discard(res);
       const reason=[401,403].includes(res.status)?'请检查 API 密钥和访问权限。':res.status===429?'请求过于频繁，请稍后重试。':'请确认服务支持读取模型列表。';
       throw Error('读取云端模型失败，HTTP '+res.status+'。'+reason);
     }
-    const json=await res.json().catch(()=>null);
+    const json=await readJson(res,signal).catch(()=>null);
+    if(signal.aborted)throw Error('读取云端模型失败，列表请求超时。');
     const rows=json?.data??json?.models;
     if(!Array.isArray(rows))throw Error('读取云端模型失败，接口没有返回有效列表。');
     for(const row of rows){

@@ -33,6 +33,7 @@ export type Request =
   | { action: 'plan-save'|'plan-delete'; token:string; choices:import('./board-plan').ChoiceInput[] }
   | { action: 'restore'|'backup-file'; token:string }
   | { action: 'ready' }
+  | { action: 'retry-read' }
   | { action: 'catalog-record'; record: import('./catalog').CatalogItem }
   | { action: 'mode'; mode: Mode }
   | { action: 'assembly'; token: string; intent: AssemblyIntent }
@@ -61,6 +62,7 @@ export interface Card {
 }
 
 export interface View {
+  retryRead?:boolean;
   overview?:{key:string;label:string}[];
   invalidateReview?:boolean;
   pairData?:{components:Component[];nets:Net[];key?:string;page:string;title:string;joint?:import('../pcb/src/pair').Joint;

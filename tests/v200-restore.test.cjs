@@ -16,8 +16,31 @@ const setup=async(before=source)=>{
   const token=await b.prepare(p,before,state,['led']);
   let current=after,writes=0;
   const host={read:async()=>current,write:async s=>{writes++;current=s;return true;},inspect:async()=>state,confirm:async()=>true};
-  return {b,token,host,writes:()=>writes,modify:s=>{current=s;}};
+  return {b,token,host,writes:()=>writes,modify:s=>{current=s;},db};
 };
+test('删除后其他页接线发生变化，或在确认期间变化，均停止恢复并保留备份',async()=>{
+  const retained={...state,live:new Map([['r','R1']]),components:new Map([['r','R1']])};
+  for(const when of ['before','during']){
+    const {b,token,host,writes}=await setup();
+    await b.seal(p,token,after,retained);
+    let changed=when==='before';
+    host.inspect=async()=>changed?{...retained,pins:new Map()}:retained;
+    host.confirm=async()=>{changed=true;return true;};
+    await assert.rejects(b.restore(p,token,host),/接线已变化/);
+    assert.equal(writes(),0);
+    assert.equal(b.exportSource(p,token),source);
+  }
+});
+test('损坏的备份清单不能诱发恢复写入',async()=>{
+  const {b,token,host,db,writes}=await setup();
+  await b.seal(p,token,after);
+  const [[key,value]]=db;
+  for(const patch of [{refs:['R99']},{netlist:'not-json'},{ids:['r','led'],refs:['R1','R2']}]){
+    db.set(key,JSON.stringify({...JSON.parse(value),...patch}));
+    await assert.rejects(b.restore(p,token,host),/备份/);
+    assert.equal(writes(),0);
+  }
+});
 test('删除前无法核实图页备份时拒绝写图，清单外的 ID 无法进入备份',async()=>{
   const backup=new PageBackups({read:()=>null,write:async()=>true});
   const fake=async()=>({key:'k',targets:[{id:'led',ref:'LED1'}],expected:state});

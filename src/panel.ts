@@ -140,6 +140,16 @@ function render(view: View): void {
     assemblyCache = undefined;
     activeSelection = undefined;
     selection.replaceChildren(element('p', view.hint, 'empty'));
+    if(view.retryRead){
+      const retry=element('button','重新读取原理图','jw-retry');
+      retry.type='button';
+      retry.onclick=()=>{
+        retry.disabled=true;
+        retry.textContent='正在读取…';
+        send({action:'retry-read'});
+      };
+      selection.append(retry);
+    }
     reviewPanel.mount(selection, 'no-selection');
     return;
   }

@@ -56,7 +56,12 @@ async function main(){
       const out=await b.evaluate(()=>({copy:document.querySelector('#selection .reading p').textContent,feedback:document.querySelector('.reader-feedback')?.textContent,
         columns:document.documentElement.scrollWidth,links:[...document.querySelectorAll('a')].map(a=>a.href),sent:window.sent}));
       assert.deepEqual(out.sent,[['A','U1',true],['B','U1',true]]);
-      assert.equal(out.copy!==before,scenario==='agree',scenario+' '+JSON.stringify(out));
+      if(scenario==='agree'||scenario==='known'){
+        // A verified explanation also replaces the default for a known chip.
+        assert.notEqual(out.copy,before);
+        assert.equal(out.copy,'电容触摸检测，这是回放结果，用于核对两个不同来源。');
+        assert(!out.copy.includes('本机另有接线记录'));
+      }else assert.equal(out.copy,before,scenario+' '+JSON.stringify(out));
       assert(out.columns<=391);
       if(scenario==='known')assert(out.links.includes('https://www.microchip.com/en-us/product/CAP1188'));
       console.log(scenario,out.feedback);

@@ -1,5 +1,6 @@
 const deepseek = require('./deepseek.cjs');
 const latest=require('./current-models.cjs');
+const {readJson,discard}=require('./response.cjs');
 const profiles = {
   ollama:     ['ollama', 'http://127.0.0.1:11434'],
   llamacpp:   ['chat', 'http://127.0.0.1:8080/v1'],
@@ -137,17 +138,20 @@ function requestFor(cfg, instruction, question, omitOption) {
 }
 
 function readReply(protocol, data) {
-  const textBlocks = parts => Array.isArray(parts) ? parts.map(part => typeof part?.text==='string' ? part.text : '').join('') : '';
+  if(!data||typeof data!=='object'||Array.isArray(data))throw Error('模型返回的响应格式有误，请检查接口协议。');
+  const textBlocks = (parts,type='text') => Array.isArray(parts) ? parts
+    .filter(part=>type==='gemini'?!part?.thought:part?.type===type)
+    .map(part=>typeof part?.text==='string'?part.text:'').join('') : '';
   let text;
-  if (protocol === 'anthropic') text = textBlocks(data.content?.filter(part => part.type === 'text'));
-  else if (protocol === 'gemini') text = textBlocks(data.candidates?.[0]?.content?.parts?.filter(part => !part.thought));
-  else if (protocol === 'responses') text = (data.output || []).filter(item => item.type === 'message')
-    .map(item => textBlocks(item.content?.filter(part => part.type === 'output_text'))).join('');
+  if (protocol === 'anthropic') text = textBlocks(data.content);
+  else if (protocol === 'gemini') text = textBlocks(data.candidates?.[0]?.content?.parts,'gemini');
+  else if (protocol === 'responses') text = (Array.isArray(data.output)?data.output:[]).filter(item => item?.type === 'message')
+    .map(item => textBlocks(item.content,'output_text')).join('');
   else if (protocol === 'ollama') text = data.message?.content;
-  else if (protocol === 'cohere') text = textBlocks(data.message?.content?.filter(part => part.type === 'text'));
+  else if (protocol === 'cohere') text = textBlocks(data.message?.content);
   else {
     const content = data.choices?.[0]?.message?.content;
-    text = typeof content === 'string' ? content : textBlocks(content?.filter(part => part.type === 'text'));
+    text = typeof content === 'string' ? content : textBlocks(content);
   }
   // Do not treat a cut-off JSON object as a complete reply, even if it parses.
   const reportedModel = [data.modelVersion, data.model].find(s => typeof s === 'string') || '';
@@ -191,19 +195,19 @@ async function infer(cfg, instruction, question, transport = fetch, omitOption) 
       const failure = new Error(`HTTP ${res.status} · ${hint}`);
       if ([400, 422].includes(res.status) && cfg.profile === 'siliconflow') {
         // Inspect the error in memory. Only an allowlisted option name can reach the application or run record.
-        const data = await res.json().catch(() => ({}));
+        const data = await readJson(res,signal).catch(() => null)??{};
         const message = [data.error?.param, data.error?.message, data.message].filter(x => typeof x === 'string').join(' ');
         if (/not support|unsupported|not (?:allowed|permitted)|invalid|only support|cannot|must be|should be|不支持|无效/i.test(message)) {
           failure.unsupportedOption = ['enable_thinking', 'thinking_budget', 'reasoning_effort', 'response_format', 'temperature', 'max_tokens']
             .find(option => Object.hasOwn(req.body, option) && message.toLowerCase().includes(option));
         }
-      } else await res.body?.cancel();
+      } else discard(res);
       throw failure;
     }
-    data = await res.json();
+    data = await readJson(res,signal);
   } catch (error) {
     if (signal.aborted) throw new Error('等待模型超时。');
-    if (/^HTTP \d{3} · /.test(error.message)) throw error;
+    if (/^HTTP \d{3} · /.test(error?.message)) throw error;
     throw new Error('无法读取模型服务，请检查服务地址、网络和响应格式。');
   }
   // A proxy can reflect authorization data into IDs even on an empty answer.

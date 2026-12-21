@@ -1,4 +1,5 @@
 import {component,backToSch} from './live';
+import {readWithin} from './read-timeout';
 import { parseBoard, Board, Part } from './model';
 import { Study } from './study';
 import { docs, report } from './coach';
@@ -14,7 +15,7 @@ let subscription:{cancel():void}|undefined;
 interface Workspace {
   expert:boolean;
   setMode:(expert:boolean)=>Promise<void>;
-  navigate:(task:()=>Promise<string>)=>Promise<void>;
+  navigate:(task:(valid:()=>boolean)=>Promise<string>)=>Promise<void>;
   part?:{uid:string;ref:string};
 }
 let workspace:Workspace|undefined;
@@ -59,26 +60,37 @@ function sync(s:Snapshot,first:boolean){
   if(net)publish({type:'focus',token:s.token,target:{net}});
   scheduleCursor(s);
 }
-let reading=false,again=false;
+let reading=false,again=false,selectionPending=false;
 export async function refreshPcb(){
   if(!active)return openPcb();
   return refreshBoard();
 }
-export async function refreshBoard(){
+export async function refreshBoard(followSelection=false){
   if(!active)return;
+  if(followSelection)selectionPending=true;
   if(reading){again=true;return;}
+  clearTimeout(timer);
   reading=true;
   const round=epoch;
   try{
     do{
       again=false;
       publish({type:'busy',text:'正在核对板框、焊盘与整板网络…'});
-      const s=await capture(round);
+      let s:Snapshot;
+      try{
+        s=await readWithin(capture(round),30000,'读取 PCB 超时，请检查图页后点「重新分析」。');
+      }catch(e){
+        // A newer refresh may already be queued while the old tab is closing.
+        // Let it run before exposing an error belonging to the previous read.
+        if(active&&round===epoch&&again)continue;
+        throw e;
+      }
       if(active&&round===epoch&&!again){
         const first=!current||current.board.key!==s.board.key||current.project!==s.project;
         sync(s,first);
-        if(first){
-          const from=workspace?.part;
+        if(first||selectionPending){
+          const from=selectionPending?undefined:workspace?.part;
+          selectionPending=false;
           if(workspace)workspace.part=undefined;
           // A plain tab switch never moves the viewport or changes the editor selection.
           const candidates=from?s.board.parts.filter(p=>p.uid===from.uid||p.ref===from.ref):[];
@@ -102,7 +114,7 @@ export async function refreshBoard(){
 }
 function debounce(){
   if(!active)return;
-  if(reading)again=true;
+  if(reading){again=true;return;}
   clearTimeout(timer);timer=setTimeout(()=>void refreshBoard(),280);
 }
 function cancelFollow(keepCursor=false){
@@ -304,8 +316,8 @@ async function request(m:FromPanel){
     cancelFollow();clearTimeout(watch);
     const seq=selectTick,round=epoch;
     try{
-      const reverse=async()=>{
-        const r=await backToSch(s.board,m.pad,s.project,()=>active&&current===s&&seq===selectTick);
+      const reverse=async(running=()=>true)=>{
+        const r=await backToSch(s.board,m.pad,s.project,()=>running()&&active&&current===s&&seq===selectTick);
         return r.page+' · '+r.ref+'.'+r.pin+' → '+r.net+'。已选中元件。';
       };
       if(workspace)await workspace.navigate(reverse);
@@ -328,9 +340,10 @@ async function request(m:FromPanel){
 }
 export function stopBoard(){
   active=false;epoch++;cancelFollow();clearTimeout(timer);clearTimeout(watch);again=false;
-  workspace=undefined;reading=false;reversing=false;
+  workspace=undefined;reading=false;reversing=false;selectionPending=false;
   current=undefined;baseline=undefined;
-  subscription?.cancel();subscription=undefined;
+  try{subscription?.cancel();}catch{/* Editor exiting. */}
+  subscription=undefined;
   for(const id of [mouse,changes,netEvents]){
     try{if(eda.pcb_Event.isEventListenerAlreadyExist(id))eda.pcb_Event.removeEventListener(id);}catch{/* Host is closing. */}
   }
@@ -365,7 +378,9 @@ export function connectBoard(shared?:Workspace,menu?:(m:Extract<FromPanel,{type:
     try{eda.dmt_Event?.addEditorTabEventListener(tabEvent,'all',event=>{if(event==='toggle')tabChanged();});}catch{/* Also verify the page on focus. */}
   }
 }
-export function activate(){expert=eda.sys_Storage.getExtensionUserConfig(modeKey)===true;}
+export function activate(){
+  try{expert=eda.sys_Storage.getExtensionUserConfig(modeKey)===true;}catch{expert=false;}
+}
 // A new menu invocation can have its own module variables in EDA 4.1.
 // Contact the controller that owns the active editor selection.
 function forward(action:'show'|'close'){

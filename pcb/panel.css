@@ -16,6 +16,9 @@ body{margin:0}
 #aiEvidence,#aiReply,#aiMissing{margin-top:7px;padding:7px 9px;font-size:12px;line-height:1.65;white-space:pre-line;background:var(--base);overflow-wrap:anywhere}
 #aiReply{background:#f0f7ff}
 #aiReply p{margin:3px 0}
+#info.ai-ready>:not(.compare,.measurement,.chips,.measure){display:none}
+#work>#aiReply{background:var(--paper,white);font-size:13px;border-left:3px solid var(--accent);padding:5px 8px 7px}
+#work>#aiReply b{color:var(--link)}
 #aiAsk{color:white;background:#087acb}
 #aiAsk:disabled{background:#778da0}
 [hidden]{display:none!important}

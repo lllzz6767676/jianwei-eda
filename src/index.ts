@@ -1,6 +1,7 @@
 import {boardPaths} from './device-path';
 import {firstRoutes} from './board-guide';
 import {capturePair} from '../pcb/src/live';
+import {readWithin} from '../pcb/src/read-timeout';
 import { CircuitIndex, type Net } from './circuit';
 import { PriceBook } from './pricing';
 import { pathImpact } from './path-impact';
@@ -56,11 +57,15 @@ let selectedProduct: ProductIdentity | undefined;
 let priceOptions: { online?: boolean } = {};
 
 export function activate(): void {
-  view = { mode: readMode(eda.sys_Storage.getExtensionUserConfig(MODE_KEY) ?? 'beginner'), hint: instruction };
+  let saved:unknown;
+  try{saved=eda.sys_Storage.getExtensionUserConfig(MODE_KEY);}catch{/* Preferences are optional. */}
+  view = { mode: readMode(saved ?? 'beginner'), hint: instruction };
 }
 
 function publish(update: Partial<View> = {}): void {
+  if ('card' in update) view.retryRead=undefined;
   if ('card' in update && !update.overview) view.overview=undefined;
+  if ('card' in update && !update.card) view.selectionKey=undefined;
   if ('card' in update && update.card?.kind!=='component') view.impact=undefined;
   view = { ...view, ...update };
   eda.sys_MessageBus.publish(VIEW_TOPIC, view);
@@ -99,7 +104,10 @@ async function matchNet(index: CircuitIndex, choice: Extract<Selection, { kind: 
   return index.netFor(choice.label);
 }
 
-async function refreshSelection(): Promise<void> {
+const storageWarning='未能核对装配记录，已暂停装配操作。请检查扩展配置后重新点选。';
+const readTimeout='读取原理图超时，请重新点选。';
+
+async function refreshSelection(coalesce=false): Promise<void> {
   if(!active)return;
   const ticket = ++revision;
   selectedPart=undefined;
@@ -111,94 +119,114 @@ async function refreshSelection(): Promise<void> {
   assemblySelection = undefined;
   view.assemblyReview = undefined;
   view.recovery = undefined;
+  if(view.notice===storageWarning)view.notice=undefined;
+  // Invalidate old actions immediately. Only the last event in a short burst
+  // needs a netlist export and board-wide analysis.
+  if(coalesce){
+    await new Promise(resolve=>setTimeout(resolve,45));
+    if(ticket!==revision||!active)return;
+  }
   try {
-    const page = await eda.dmt_Schematic.getCurrentSchematicPageInfo();
-    if (!active || ticket !== revision) return;
-    if (!page) {
-      publish({ card: undefined, analysis: undefined, hint: '请先打开原理图图页。' });
-      return;
-    }
-    const choice = await readSelection({
-      selected: async () => {
-        if (typeof eda.sch_SelectControl.getAllSelectedPrimitives === 'function') {
-          try { return await eda.sch_SelectControl.getAllSelectedPrimitives(); } catch { /* Try the ID API. */ }
-        }
-        const ids = typeof eda.sch_SelectControl.getAllSelectedPrimitives_PrimitiveId === 'function'
-          ? await eda.sch_SelectControl.getAllSelectedPrimitives_PrimitiveId()
-          : await eda.sch_SelectControl.getSelectedPrimitives_PrimitiveId();
-        const found = await Promise.all(ids.map(id => eda.sch_Primitive.getPrimitiveByPrimitiveId(id)));
-        return found.filter((item): item is ISCH_Primitive => Boolean(item));
-      },
-      get: id => eda.sch_Primitive.getPrimitiveByPrimitiveId(id),
-      attribute: async id => {
-        try {
-          const direct = await eda.sch_PrimitiveAttribute.get(id);
-          if (direct) return direct;
-        } catch { /* Text and attribute representations vary between host versions. */ }
-        return (await eda.sch_PrimitiveAttribute.getAll()).find(item => item.getState_PrimitiveId() === id);
-      },
-      component: async id => (await eda.sch_PrimitiveComponent.getAll()).find(item => item.getState_PrimitiveId() === id),
-    }, page.uuid);
-    if (!active || ticket !== revision) return;
-    const index = await readSchematicNetlist();
-    const net = choice?.kind === 'net' ? await matchNet(index, choice) : undefined;
-    const [current, schematic] = await Promise.all([eda.dmt_Schematic.getCurrentSchematicPageInfo(),
-      eda.dmt_Schematic.getCurrentSchematicInfo?.()]);
-    if (!active || ticket !== revision) return;
-    if (page.uuid !== current?.uuid) {
-      publish({ card: undefined, analysis: undefined, hint: '图页已切换，请在当前图页点选元件或导线。' });
-      return;
-    }
-    if (schematic?.parentProjectUuid && schematic.uuid === page.parentSchematicUuid)
-      view.recovery=recoveryFor({scope:assemblyScope(schematic.parentProjectUuid,schematic.uuid),page:page.uuid});
-    const board = makeAnalysisContext(index, 'board');
-    const boardManuals = boardHandbooks(index);
-    const panelPaths=boardPaths(index);
-    const pages=boardPages(index,board);
-    if (!choice) {
-      publish({ card: undefined, overview:firstRoutes(index), analysis: { board, panelPaths, boardManuals,pages }, hint: instruction });
-      return;
-    }
-    if (choice.kind === 'net') {
-      view.selectionKey = net && JSON.stringify([page.uuid, 'net', net.id]);
-      publish(net ? { card: netCard(index, net), analysis: { selected: makeAnalysisContext(index, 'net', net.id), board, panelPaths, boardManuals,pages,selectedManuals:handbookFor(index,{net}).materials }, hint: undefined }
-        : { card: undefined, analysis: { board, panelPaths, boardManuals,pages }, hint: `当前网表无法唯一定位「${choice.label.name}」的端点。` });
-      return;
-    }
-    const component = index.componentFor(choice.id, choice.ref, page.uuid);
-    if (!component) {
-      publish({ card: undefined, analysis: { board, panelPaths, boardManuals, pages }, hint: `当前网表未找到${choice.ref ? `「${choice.ref}」` : '选中器件'}。` });
-      return;
-    }
-    const identity = product(component);
-    if(component.id&&component.ref&&!component.excluded)selectedPart={uid:component.id,ref:component.ref};
-    const card = componentCard(index, component);
-    if (card.assembly && schematic?.parentProjectUuid && schematic.uuid === page.parentSchematicUuid) {
-      const scope = assemblyScope(schematic.parentProjectUuid, schematic.uuid);
-      card.assembly.recheck=assemblyChoices.block(scope,card.assembly);
-      const token = JSON.stringify([scope, page.uuid, component.id, card.assembly.signature, card.assembly.wiring,card.assembly.recheck]);
-      assemblySelection = { scope, id: component.id, token, page: page.uuid };
-      view.assemblyReview = { token, ref: component.ref, intent: readIntent(assemblyChoices.read(scope, card.assembly)),
-        options:[...index.components.values()].filter(c=>!boardContact(index,c) && (!c.sheetId || c.sheetId===page.uuid)).map(c=>({id:c.id,ref:c.ref})) };
-    }
-    selectedProduct = identity;
-    publish({ card, impact: pathImpact(index,new Set([component.id])), selectionKey: JSON.stringify([page.uuid, 'component', component.id]),
-      analysis: { selected: makeAnalysisContext(index, 'component', component.id, { followConnectedDevices: true }),
-      board, panelPaths, boardManuals, pages, selectedManuals: card.handbook?.materials }, hint: undefined });
-    await refreshPrice(ticket, identity);
+    await readWithin(loadSelection(ticket),20000,readTimeout);
   } catch (error) {
     if (active && ticket === revision) {
-      console.warn('[原理图点读] 读取选择失败', error);
-      publish({ card: undefined, analysis: undefined, hint: '读取原理图失败。请重新打开图页后再点选。' });
+      ++revision;
+      selectedPart=selectedProduct=assemblySelection=view.assemblyReview=undefined;
+      publish({card:undefined,analysis:undefined,retryRead:true,hint:error instanceof Error&&error.message===readTimeout?
+        readTimeout:'读取原理图失败。请确认图页已加载，再重试。'});
     }
   }
+}
+
+async function loadSelection(ticket:number) {
+  const page = await eda.dmt_Schematic.getCurrentSchematicPageInfo();
+  if (!active || ticket !== revision) return;
+  if (!page) {
+    publish({ card: undefined, analysis: undefined, hint: '请先打开原理图图页。' });
+    return;
+  }
+  const choice = await readSelection({
+    selected: async () => {
+      if (typeof eda.sch_SelectControl.getAllSelectedPrimitives === 'function') {
+        try { return await eda.sch_SelectControl.getAllSelectedPrimitives(); } catch { /* Try the ID API. */ }
+      }
+      const ids = typeof eda.sch_SelectControl.getAllSelectedPrimitives_PrimitiveId === 'function'
+        ? await eda.sch_SelectControl.getAllSelectedPrimitives_PrimitiveId()
+        : await eda.sch_SelectControl.getSelectedPrimitives_PrimitiveId();
+      const found = await Promise.all(ids.map(id => eda.sch_Primitive.getPrimitiveByPrimitiveId(id)));
+      return found.filter((item): item is ISCH_Primitive => Boolean(item));
+    },
+    get: id => eda.sch_Primitive.getPrimitiveByPrimitiveId(id),
+    attribute: async id => {
+      try {
+        const direct = await eda.sch_PrimitiveAttribute.get(id);
+        if (direct) return direct;
+      } catch { /* Text and attribute representations vary between host versions. */ }
+      return (await eda.sch_PrimitiveAttribute.getAll()).find(item => item.getState_PrimitiveId() === id);
+    },
+    component: async id => (await eda.sch_PrimitiveComponent.getAll()).find(item => item.getState_PrimitiveId() === id),
+  }, page.uuid);
+  if (!active || ticket !== revision) return;
+  const index = await readSchematicNetlist();
+  if (!active || ticket !== revision) return;
+  const net = choice?.kind === 'net' ? await matchNet(index, choice) : undefined;
+  const [current, schematic] = await Promise.all([eda.dmt_Schematic.getCurrentSchematicPageInfo(),
+    eda.dmt_Schematic.getCurrentSchematicInfo?.()]);
+  if (!active || ticket !== revision) return;
+  if (page.uuid !== current?.uuid||current.parentSchematicUuid!==page.parentSchematicUuid) {
+    publish({ card: undefined, analysis: undefined, hint: '图页已切换，请在当前图页点选元件或导线。' });
+    return;
+  }
+  if (schematic?.parentProjectUuid && schematic.uuid === page.parentSchematicUuid)
+    view.recovery=recoveryFor({scope:assemblyScope(schematic.parentProjectUuid,schematic.uuid),page:page.uuid});
+  const board = makeAnalysisContext(index, 'board');
+  const boardManuals = boardHandbooks(index);
+  const panelPaths=boardPaths(index);
+  const pages=boardPages(index,board);
+  if (!choice) {
+    publish({ card: undefined, overview:firstRoutes(index), analysis: { board, panelPaths, boardManuals,pages }, hint: instruction });
+    return;
+  }
+  if (choice.kind === 'net') {
+    view.selectionKey = net && JSON.stringify([page.uuid, 'net', net.id]);
+    publish(net ? { card: netCard(index, net), analysis: { selected: makeAnalysisContext(index, 'net', net.id), board, panelPaths, boardManuals,pages,selectedManuals:handbookFor(index,{net}).materials }, hint: undefined }
+      : { card: undefined, analysis: { board, panelPaths, boardManuals,pages }, hint: `当前网表无法唯一定位「${choice.label.name}」的端点。` });
+    return;
+  }
+  const component = index.componentFor(choice.id, choice.ref, page.uuid);
+  if (!component) {
+    publish({ card: undefined, analysis: { board, panelPaths, boardManuals, pages }, hint: `当前网表未找到${choice.ref ? `「${choice.ref}」` : '选中器件'}。` });
+    return;
+  }
+  const identity = product(component);
+  if(component.id&&component.ref&&!component.excluded)selectedPart={uid:component.id,ref:component.ref};
+  const card = componentCard(index, component);
+  if (card.assembly && schematic?.parentProjectUuid && schematic.uuid === page.parentSchematicUuid) {
+    const scope = assemblyScope(schematic.parentProjectUuid, schematic.uuid);
+    try{
+      card.assembly.recheck=assemblyChoices.block(scope,card.assembly);
+      const token = JSON.stringify([scope, page.uuid, component.id, card.assembly.signature, card.assembly.wiring,card.assembly.recheck]);
+      view.assemblyReview = { token, ref: component.ref, intent: readIntent(assemblyChoices.read(scope, card.assembly)),
+        options:[...index.components.values()].filter(c=>!boardContact(index,c) && (!c.sheetId || c.sheetId===page.uuid)).map(c=>({id:c.id,ref:c.ref})) };
+      assemblySelection = { scope, id: component.id, token, page: page.uuid };
+    }catch{
+      card.assembly.recheck=view.notice=storageWarning;
+    }
+  }
+  selectedProduct = identity;
+  publish({ card, impact: pathImpact(index,new Set([component.id])), selectionKey: JSON.stringify([page.uuid, 'component', component.id]),
+    analysis: { selected: makeAnalysisContext(index, 'component', component.id, { followConnectedDevices: true }),
+    board, panelPaths, boardManuals, pages, selectedManuals: card.handbook?.materials }, hint: undefined });
+  await refreshPrice(ticket, identity);
 }
 
 async function onRequest(message: Request & { online?: boolean }): Promise<void> {
   if (!active || !message || typeof message !== 'object') return;
   const round=session;
   const present=()=>active&&round===session;
-  if (message.action === 'ready') {
+  if (message.action==='retry-read'){
+    if(view.retryRead)await refreshSelection(true);
+  } else if (message.action === 'ready') {
     priceOptions = { online: message.online };
     publish();
     if (selectedProduct) await refreshPrice(revision, selectedProduct);
@@ -206,8 +234,8 @@ async function onRequest(message: Request & { online?: boolean }): Promise<void>
     if(readingPair){publish({notice:'图板读取中，请稍候。'});return;}
     readingPair=true;
     const ticket=revision;
-    const valid=()=>active&&revision===ticket;
-    try{await workspace.navigate(async()=>{
+    try{await workspace.navigate(async running=>{
+      const valid=()=>running()&&present()&&revision===ticket;
       const page=await eda.dmt_Schematic.getCurrentSchematicPageInfo();
       const sch=await eda.dmt_Schematic.getCurrentSchematicInfo();
       if(!page||!sch||page.parentSchematicUuid!==sch.uuid)throw Error('请先打开原理图。');
@@ -359,7 +387,7 @@ function stopListening(): void {
   ++revision;
   selectedProduct = undefined;
   assemblySelection = undefined;
-  messages?.cancel();
+  try{messages?.cancel();}catch{/* Editor exiting. */}
   messages = undefined;
   for (const id of [selectionListener, changeListener]) {
     try{if (eda.sch_Event.isEventListenerAlreadyExist(id)) eda.sch_Event.removeEventListener(id);}catch{/* Editor exiting. */}
@@ -373,7 +401,7 @@ function connectSchematic(){
   messages = eda.sys_MessageBus.subscribe(REQUEST_TOPIC, request => {
     if(round===session)void onRequest(request).catch(error => console.warn('[原理图点读] 面板操作失败', error));
   });
-  const refresh=()=>{if(round===session)return refreshSelection();};
+  const refresh=()=>{if(round===session)return refreshSelection(true);};
   eda.sch_Event.addMouseEventListener(selectionListener, 'all', refresh);
   try { eda.sch_Event.addPrimitiveEventListener(changeListener, 'all', refresh); } catch { /* Each click reads fresh data. */ }
   publish();

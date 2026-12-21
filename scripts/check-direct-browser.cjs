@@ -82,10 +82,11 @@ async function main(){
             return Response.json({error:'limit'},{status:429});
           }
           if(window.stub==='echo')return Response.json({choices:[{message:{content:testKey}}]});
-          if(window.stub==='long')await new Promise(r=>window.releaseAnswer=r);
           const answer=window.fixtureAnswer||'C7 接在电源与地之间，为芯片提供短时电流，建议保留。';
+          const citations=window.fixtureCitations||['N1','N2'];
+          if(window.stub==='long')await new Promise(r=>window.releaseAnswer=r);
           return Response.json({model:JSON.parse(body).model,choices:[{finish_reason:'stop',
-            message:{content:JSON.stringify({answer,citations:['N1','N2']})}}]});
+            message:{content:JSON.stringify({answer,citations})}}]});
         }},
       };
     }.toString()+')()'});
@@ -140,12 +141,23 @@ async function main(){
     await snap('connected');
     await ev(()=>{window.stub='long';document.querySelector('.reader-start form').requestSubmit();});
     await until(()=>ev(()=>!!window.releaseAnswer && document.querySelector('.reader-indicator')?.dataset.state==='thinking'),'thinking');
+    const read=()=>ev(()=>[...document.querySelectorAll('#selection .reading:not([hidden]) > p')].map(p=>p.textContent));
+    assert.deepEqual(await read(),[view.card.beginner,view.card.engineer]);
     await ev(()=>{window.stub='';releaseAnswer();});
     await until(()=>ev(()=>document.querySelector('.ask-answer').textContent.includes('短时电流')&&calls.length===2),'one reply');
     assert(await ev(()=>calls.slice(1).every(q=>q.method==='POST'&&q.fast&&q.mentionsTarget)
       &&!JSON.stringify([outbox,document.body.innerHTML,localStorage]).includes(testKey)));
     await snap('analysis');
+    const aiText='C7 接在电源与地之间，为芯片提供短时电流，建议保留。';
+    for(const mode of ['both','engineer','beginner','both']){
+      await ev(v=>view(v),{...view,mode});
+      assert.deepEqual(await read(),[aiText]);
+      assert(await ev(()=>document.querySelector('.reader-indicator').textContent==='AI 讲解'&&
+        calls.length===2&&!document.querySelector('.reader-feedback')));
+    }
+    assert.equal(await ev(text=>document.querySelector('#selection').innerText.split(text).length-1,aiText),1);
     await ev(()=>document.querySelector('#ask .review-settings').click());
+    assert.deepEqual(await read(),[view.card.beginner,view.card.engineer]);
     await ev(v=>view(v),{...view,analysis:{...view.analysis,selected:{...view.analysis.selected,target:'C8'}}});
     await new Promise(r=>setTimeout(r,650));
     assert.equal(await ev(()=>calls.length),2);
@@ -180,6 +192,7 @@ async function main(){
     await paste();await click('apiConnect');await waitStatus('ok');
     await ev(()=>{window.stub='echo';document.querySelector('.reader-start form').requestSubmit();});
     await until(()=>ev(()=>document.querySelector('.reader-indicator')?.dataset.state==='failed'),'reject response with key');
+    assert.deepEqual(await read(),[view.card.beginner,view.card.engineer]);
     assert(await ev(()=>!document.body.innerText.includes(testKey)&&calls.length===2));
     await open();
     assert(await ev(()=>calls.length===0&&!localStorage.getItem('jianwei-direct-binding-v1')?.includes(testKey)));
@@ -311,6 +324,37 @@ async function main(){
     await ev(()=>document.querySelector('.reader-start form').requestSubmit());
     await until(()=>ev(()=>document.querySelector('.reader-indicator')?.dataset.state==='done'),'manual recovery');
     assert.equal(await ev(()=>calls.length),4);
+    // Delay an otherwise valid C7 reply. A switch to a network must invalidate
+    // it, even if a mode change arrives while the next answer is still pending.
+    await open();await dual();await paste();await click('apiConnect');await waitStatus('ok');
+    await ev(v=>{view(v);window.stub='long';document.querySelector('.reader-start form').requestSubmit();},{...view,mode:'beginner'});
+    await until(()=>ev(()=>!!window.releaseAnswer),'pending C7');
+    assert.deepEqual(await read(),[view.card.beginner]);
+    const wire={mode:'engineer',card:core.lookupCard(index,'net:3V3'),
+      analysis:{...view.analysis,selected:core.makeAnalysisContext(index,'net','3V3')}};
+    const rail='3V3 是当前选择的供电网络，核对连接到该网络的电源引脚。';
+    await ev((v,text)=>{
+      view(v);window.fixtureAnswer=text;window.fixtureCitations=['N1'];
+      const first=releaseAnswer;window.releaseAnswer=undefined;first();
+    },wire,rail);
+    await until(()=>ev(()=>!!window.releaseAnswer&&calls.length===3),'pending network');
+    assert.deepEqual(await read(),[wire.card.engineer]);
+    assert(!await ev(text=>document.querySelector('#selection').innerText.includes(text),aiText));
+    await ev(v=>{view(v);window.stub='';releaseAnswer();},{...wire,mode:'beginner'});
+    await until(()=>ev(()=>document.querySelector('.reader-indicator')?.dataset.state==='done'),'network reply');
+    assert.deepEqual(await read(),[rail]);
+    await ev(v=>view(v),wire);
+    assert.deepEqual(await read(),[rail]);
+    const emptySelection={mode:'engineer',analysis:{board:view.analysis.board},hint:'点选元件'};
+    await ev((none,v)=>{view(none);view(v);},emptySelection,wire);
+    await until(()=>ev(()=>document.querySelector('.reader-indicator')?.dataset.state==='cache'),'reuse checked answer');
+    assert.deepEqual(await read(),[rail]);
+    assert.equal(await ev(()=>calls.length),3);
+    await ev(v=>{window.fixtureCitations=['N999'];view(v);},{...view,mode:'engineer'});
+    await until(()=>ev(()=>document.querySelector('.reader-indicator')?.dataset.state==='review'),'reject wrong citations');
+    assert.deepEqual(await read(),[view.card.engineer]);
+    assert(!await ev(text=>document.querySelector('#selection').innerText.includes(text),rail));
+    console.log('入门、工程师、双版、切换网络、延迟响应、缓存及错误引用均只显示当前对象的一份讲解。');
     for(const code of [402,403]){
       await open();
       await ev(v=>view({...v,analysis:{...v.analysis,pages:[v.analysis.board,v.analysis.board]}}),view);

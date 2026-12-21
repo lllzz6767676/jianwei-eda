@@ -96,7 +96,7 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement, setup?:
   document.body.append(dialog); dialog.append(root); root.hidden = false;
   let displayed = '';
   let reading: {parent: HTMLElement; card:Card} | undefined;
-  let short: {summary:CardSummary; model:string} | undefined;
+  let answer: {text:string; summary?:CardSummary; audience?:AnalysisContext['audience']} | undefined;
   let needsSummary = false;
   let viewMode:'beginner'|'engineer'|'both'='beginner';
   type Phase='idle'|'waiting'|'thinking'|'done'|'failed'|'partial'|'cache'|'review';
@@ -118,28 +118,52 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement, setup?:
   function paintReading() {
     if (!reading) return;
     const {parent,card} = reading;
-    const sections = parent.querySelectorAll<HTMLElement>('.reading[data-mode]');
-    for (const section of sections) {
+    const sections = [...parent.querySelectorAll<HTMLElement>('.reading[data-mode]')];
+    if(!sections.length)return;
+    // A single answer is shared when the model did not supply two grounded
+    // explanations. A mode change alone must never cause a second request.
+    const ai=!paused&&(phase==='done'||phase==='cache')?answer:undefined;
+    const both=sections.length>1;
+    const split=both&&ai?.summary&&ai.summary.beginner!==ai.summary.engineer;
+    const one=both&&!!ai&&!split;
+    for (const [i,section] of sections.entries()) {
       const mode = section.dataset.mode === 'beginner' ? 'beginner' : 'engineer';
-      section.querySelector('p')!.textContent = short?.summary[mode] ?? card[mode];
-      if(mode==='beginner')explainTerms(section,short?.summary[mode]??card[mode]);
+      section.hidden=one&&i!==0;
+      section.querySelector<HTMLElement>('h2,h3')!.hidden=one;
+      const body=section.querySelector('p')!;
+      const summary=ai?.summary;
+      const text=ai?(summary&&(split||!both&&ai.audience!==mode)?summary[mode]:ai.text):card[mode];
+      body.textContent=section.hidden?'':text;
+      section.classList.toggle('ai-reading',!!ai);
+      if(mode==='beginner')explainTerms(section,body.textContent);
       section.querySelectorAll('.summary-source,.reader-indicator,.reader-feedback,.reader-answer-action').forEach(el=>el.remove());
     }
-    if(!sections.length)return;
+    // Retain the interactive circuit exercise without a second open explanation.
+    const lesson=parent.querySelector<HTMLElement>('.jw-lesson');
+    if(lesson){
+      const box=lesson.closest('details.reader-practice');
+      if(ai&&!box){
+        const fold=node('details','');fold.className='reader-practice';
+        lesson.replaceWith(fold);fold.append(node('summary','查看接线与练习'),lesson);
+      }else if(!ai&&box)box.replaceWith(lesson);
+    }
+    const role=parent.querySelector<HTMLElement>('.jw-role');
+    if(role)role.hidden=!!ai&&card.kind==='component';
+    const last=one?sections[0]:sections[sections.length-1];
     const onBoard=phase==='idle'&&boardPhase!=='idle';
     // A completed overview is not an analysis of the highlighted part.
     const boardOnly=onBoard&&(boardPhase==='done'||boardPhase==='cache');
     const state=paused?'failed':onBoard&&!boardOnly?boardPhase:phase;
     const busy=state==='thinking'||state==='waiting';
-    const label=state==='thinking'?'模型思考中':state==='waiting'?'等待模型':state==='failed'?'分析失败':
+    const label=ai?(state==='cache'?'AI 讲解 · 缓存':'AI 讲解'):state==='thinking'?'AI 分析中':state==='waiting'?'等待 AI':state==='failed'?'分析失败':
       state==='review'?'需复核':state==='partial'?'部分失败':state==='cache'?'已读缓存':state==='done'?'分析完成':'本机讲解';
     const badge=node('small',label);badge.className='reader-indicator';badge.dataset.state=state;
     badge.setAttribute('role','status');
     if(currentModel)badge.title=currentModel;
     sections[0].firstElementChild?.after(badge);
     const note=paused||(boardOnly?'整图回答在上方。当前选区还没有单独分析。':
-      onBoard?'整图分析 · '+boardNote:busy?(short?'主模型已返回，正在等待对照结果。':'先显示本机讲解。')+phaseDetail:phaseDetail);
-    if(note){
+      onBoard?'整图分析 · '+boardNote:busy?'暂显本机讲解，AI 返回后自动替换。':phaseDetail);
+    if(note||ai){
       const line=node('small',note);
       line.className='reader-feedback';line.dataset.state=state;
       const failed=state==='failed'||state==='partial';
@@ -147,7 +171,7 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement, setup?:
       const askTarget=onBoard&&following&&validChoice()&&!busy ? snapshot?.selected?.target : undefined;
       const canRead=!onBoard&&result.querySelector('article')&&!busy&&phase!=='idle'&&phase!=='failed';
       if(askTarget||canRead){
-        const link=node('button',askTarget?'单独分析 '+askTarget:'查看模型回答');
+        const link=node('button',askTarget?'单独分析 '+askTarget:ai?'核对引用':'查看模型回答');
         link.type='button';
         link.className='reader-answer-action '+(askTarget?'ask-selected':'reader-show-answer');
         link.onclick=()=>{
@@ -157,7 +181,7 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement, setup?:
             return;
           }
           details.open=true;
-          for(const raw of result.querySelectorAll<HTMLDetailsElement>('.model-original'))raw.open=true;
+          if(!ai)for(const raw of result.querySelectorAll<HTMLDetailsElement>('.model-original'))raw.open=true;
           result.scrollIntoView({block:'start'});
         };
         badge.after(link);
@@ -179,13 +203,13 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement, setup?:
         action.append(change);
         line.append(action);
       }
-      sections[sections.length-1].append(line);
+      if(note)last.append(line);
     }
-    if (short && sections.length) {
-      const source = node('small','模型简述 · ' + short.model);
-      source.className = 'summary-source';
-      sections[sections.length - 1].append(source);
-    }
+    // Keep the original response on demand, without repeating the active text
+    // when opening the evidence panel.
+    result.classList.toggle('reading-shown',!!ai);
+    for(const copy of result.querySelectorAll<HTMLElement>('.model-copy'))
+      copy.hidden=!!ai&&sections.some(s=>!s.hidden&&s.querySelector('p')?.textContent===copy.textContent);
   }
   function mount(parent: HTMLElement, identity: string, card?: Card) {
     reading = card ? {parent,card} : undefined;
@@ -332,7 +356,7 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement, setup?:
     if (target === 'selected') {
       clearTimeout(debounce);
       retrySelection=undefined;
-      short = undefined;
+      answer = undefined;
       mark('idle');
       showFindings(snapshot?.selected);
     }
@@ -546,7 +570,10 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement, setup?:
       article.append(warning);
     }
     const failedAttempt = reply.attempts?.some(entry => entry.issue);
-    if (!review.status && !warnings.length) article.append(node('p', reply.answer));
+    if (!review.status && !warnings.length) {
+      const copy=node('p',reply.answer);
+      copy.className='model-copy';article.append(copy);
+    }
     const visibleExplanation=review.status||warnings.length ? [review.conclusion,...warnings].join(' ') : reply.answer;
     explainTerms(article,visibleExplanation);
     if (review.status || warnings.length || failedAttempt) {
@@ -610,14 +637,7 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement, setup?:
     const followPart = entryScope()==='board' && !isBoard && ctx.scope==='component' &&
       !ctx.branchEvidence && !ctx.shunt && !ctx.packageSummary && !signalLimit(ctx) && !reading?.card.assembly?.designIssue;
     const getSummary = !isBoard && (needsSummary || compareChip || followPart) && ctx.scope === 'component';
-    if (compareChip) short=undefined;
-    function showSummary(reply: Reply, segment:AnalysisContext) {
-      if (compareChip || !getSummary || reply.error || !reply.answer.trim() || reply.groundStatus !== 'linked') return;
-      const review=assemblyReading(segment,reply);
-      if (review.warnings.length || review.status || reading?.card.assembly?.designIssue) return;
-      const summary = groundedCardSummary(reply.cardSummary,segment,reply.citations);
-      if (summary) { short = {summary,model:reply.model}; paintReading(); }
-    }
+    if(!isBoard)answer=undefined;
     const customQuestion=target===entryScope()?question.value.trim():'';
     const audience=/高中|小白|入门/.test(customQuestion)?'beginner':/工程师/.test(customQuestion)?'engineer':viewMode;
     const asked = customQuestion || (audience==='engineer'?(isBoard
@@ -677,7 +697,14 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement, setup?:
         }else if(readable.some(x=>x.reply.groundStatus==='unverified'||x.reply.warnings?.length)){
           status.textContent='有回答需要复核。请对照下方提示与图中的引脚。';
           markBoard('review',status.textContent);
-        }else markBoard(cached?'cache':'done');
+        }else{
+          const paths=result.querySelector('.board-paths');
+          if(paths){
+            const more=node('details','');
+            paths.replaceWith(more);more.append(node('summary','查看本机接线依据'),paths);
+          }
+          markBoard(cached?'cache':'done');
+        }
         return;
       }
       const from=readable.map(x=>x.reply.model).join('、');
@@ -687,30 +714,36 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement, setup?:
         mark('review',boundary+' 模型原文见详细复核。',from);
         return;
       }
-      const flagged=readable.filter(x=>x.reply.groundStatus==='unverified'||assemblyReading(x.ctx,x.reply).warnings.length);
+      const flagged=readable.filter(({reply,ctx})=>{
+        const review=assemblyReading(ctx,reply);
+        return reply.groundStatus!=='linked'||!reply.citations.length||
+          reply.citations.some(id=>!ctx.nets.some(n=>n.id===id))||review.warnings.length||
+          review.status==='local-review'||review.status==='needs-confirmation';
+      });
       if(flagged.length){
-        short=undefined;
         const issue=assemblyReading(flagged[0].ctx,flagged[0].reply).warnings[0];
         mark('review',issue?'保留本机讲解。'+issue:'这次回答的依据还不够。先看本机讲解，展开详细复核可查原文。',from);
         return;
       }
+      const {reply,ctx:context}=readable[0];
+      let summary=groundedCardSummary(reply.cardSummary,context,reply.citations);
       if(compareChip){
         const votes=items.map(({reply,ctx})=>({model:reply.model,summary:
           reply.groundStatus==='linked' ? groundedCardSummary(reply.cardSummary,ctx,reply.citations) : undefined}));
         const review=reading ? reviewChip(reading.card,votes,needsSummary) : undefined;
         const decision=review?.decision??decideChip(votes);
-        if (review?.summary) short={summary:review.summary,model:from};
         status.textContent=decision.message;
-        mark(decision.status==='agree'?(cached?'cache':'done'):'review',decision.message,from);
-        return;
+        if(decision.status!=='agree'||reading?.card.assembly?.designIssue){
+          mark('review',decision.message,from);
+          return;
+        }
+        summary=votes.find(v=>decision.members.includes(v.model))?.summary;
       }
-      const note=short?(cached?'复用本次会话中相同接线的结果。':''):
-        (getSummary?'模型简述未通过接线核对，保留本机讲解。':'上方为本机讲解。')+from+' 的回答见详细复核。';
-      mark(cached?'cache':'done',note,from);
+      answer={text:reply.answer.trim(),summary,audience:context.audience};
+      mark(cached?'cache':'done','',from);
     }
     if (prior) {
       prior.forEach(r => showReply(r.reply, r.ctx, result));
-      if (prior[0]) showSummary(prior[0].reply,prior[0].ctx);
       status.textContent = '已显示本次会话中相同接线的分析。';
       complete(prior,prior.length,true);
       return;
@@ -726,7 +759,6 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement, setup?:
       const existing=previous?.get(i);
       if(existing){
         replies.push(existing);successes.set(i,existing);
-        if(id===choices[0])showSummary(existing.reply,segment);
         showReply(existing.reply,segment,result);
         continue;
       }
@@ -744,7 +776,6 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement, setup?:
         replies.push(located);
         if(data.answer.trim()&&!data.error)successes.set(i,located);
         else failure=id+' · '+(data.error||'模型没有返回可读内容。');
-        if (id === choices[0]) showSummary(data,segment);
       } catch (error) {
         if (sent !== area.generation) return;
         failure=id+' · '+printable(error);

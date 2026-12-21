@@ -423,3 +423,12 @@ f4048fd688ffda9b96d6f8d15e562bc8906753601b14f8e5ec34e7f9cccf1ecd  build/dist/mar
 6cab18e11c3607013c9acfb098d3177f2d0b097a52f54a418de39ad4998ea7cc  build/dist/v2.20.1/jianwei-learn.html
 7956db0a75b752afb6cf3a930410655a900eac5717d6649e6d919d4654e1895d  build/dist/v2.20.1/jianwei-review-lab.html
 dee4bcc3b00eed96140b1d96370faa6d98756b173d104070892a8f638c21b1e2  build/dist/v2.20.1/jianwei-stages.html
+20d6e03d372e3c1ee9d0eb86b7f788ae5148aaf86a64b09d9ecc47798f0973dd  build/dist/schematic-reader_v2.21.2.eext
+3f9a9f33c30f4b62be433a5e23809d884db93ed1ae4374a5b4169c1355456592  build/dist/marketplace/schematic-reader_v2.21.2.eext
+742d03f82f08f00ae415184706a5a4260ac322d53b4bc4ea6fb31c7b2b7159b9  build/dist/v2.21.2/jianwei-api.zip
+5c0108e8b0923659b776bd2ae0d9d21ed1a286080f66fe0c87c7a0e986e60122  build/dist/v2.21.2/jianwei-assembly-demo.html
+a77af9cd626a9d127a5e1a81390f3d32ef50ea02e2a708abf3a0f028244acb07  build/dist/v2.21.2/jianwei-handbook-demo.html
+744cfd9a33982bc407b2e843e99ce87b225bdb83da06fea27820ae9ccb5097a5  build/dist/v2.21.2/jianwei-learn.html
+f774b8e53520e112d842777b7de55a886fe3227bd57325b9181012f7a904af99  build/dist/v2.21.2/jianwei-review-lab.html
+43f25d3c5df71ee6408b0bda335ab4e30cc97eedf1a51b728cd382ba39b17a27  build/dist/v2.21.2/jianwei-stages.html
+e3f53caff693ea71ea42cfa6be3c705fad6f54a8ad86b2fa53a9559b7b391fbb  build/dist/v2.21.2/jianwei-install.html

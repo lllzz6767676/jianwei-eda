@@ -1,0 +1,144 @@
+{
+  "version": "2.21.2",
+  "automatic": {
+    "main": {
+      "tests": 410,
+      "pass": 410,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "pcb": {
+      "tests": 61,
+      "pass": 61,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    }
+  },
+  "native": [
+    {
+      "source": "sample/cli-converted/stm32",
+      "mode": "HALF_OFFLINE",
+      "version": "4.1.128",
+      "sha256": "f5676c1114b7481c1f07430b7e81b88560c6214fefcb0f6dc5a34254fc7eab81",
+      "frames": [
+        "reader-panel"
+      ],
+      "staleDenied": true,
+      "selected": [
+        "e26e13"
+      ],
+      "focus": {
+        "net": "$1N1790",
+        "pad": "e26e13"
+      },
+      "result": "P1 · R13.1 → $1N1790。已选中元件。",
+      "returned": true,
+      "pageUnchanged": true,
+      "netlistUnchanged": true,
+      "tabRoundTrip": true,
+      "rounds": 10,
+      "geometryUnchanged": true,
+      "health": {
+        "components": 36,
+        "nets": 51,
+        "revision": "d78624a2-87a2c8d6"
+      },
+      "parts": 36,
+      "lines": 721,
+      "priorSessionsPreserved": true,
+      "originalUnchanged": true,
+      "packages": [
+        {
+          "file": "build/dist/marketplace/schematic-reader_v2.21.2.eext",
+          "sha256": "3f9a9f33c30f4b62be433a5e23809d884db93ed1ae4374a5b4169c1355456592"
+        }
+      ],
+      "adapter": "UI, events, storage and bus only. No global installation."
+    },
+    {
+      "source": "output/三相电调-点读副本",
+      "mode": "HALF_OFFLINE",
+      "version": "4.1.128",
+      "sha256": "57f7defd828cae8aa10c79e44654235b8a932188eee51c04b7aedbdf74a223b9",
+      "frames": [
+        "reader-panel"
+      ],
+      "staleDenied": true,
+      "selected": [
+        "90ea1387eb2f0698e13"
+      ],
+      "focus": {
+        "net": "GND",
+        "pad": "90ea1387eb2f0698e13"
+      },
+      "result": "P1 · R13.1 → GND。已选中元件。",
+      "returned": true,
+      "pageUnchanged": true,
+      "netlistUnchanged": true,
+      "tabRoundTrip": true,
+      "rounds": 10,
+      "geometryUnchanged": true,
+      "health": {
+        "components": 61,
+        "nets": 40,
+        "revision": "8715d1e3-c1f2a101"
+      },
+      "parts": 61,
+      "lines": 413,
+      "priorSessionsPreserved": true,
+      "originalUnchanged": true,
+      "packages": [
+        {
+          "file": "build/dist/marketplace/schematic-reader_v2.21.2.eext",
+          "sha256": "3f9a9f33c30f4b62be433a5e23809d884db93ed1ae4374a5b4169c1355456592"
+        }
+      ],
+      "adapter": "UI, events, storage and bus only. No global installation."
+    }
+  ],
+  "installed": {
+    "clientVersion": "4.1.128",
+    "upgradedFrom": "2.21.1",
+    "version": "2.21.2",
+    "enabled": true,
+    "exportedPackageSha256": "3f9a9f33c30f4b62be433a5e23809d884db93ed1ae4374a5b4169c1355456592",
+    "sha256Matches": true,
+    "fixture": "STM32",
+    "mode": "HALF_OFFLINE",
+    "pcbGeometry": {
+      "components": 36,
+      "lines": 721,
+      "vias": 109,
+      "unchanged": true
+    },
+    "health": {
+      "components": 36,
+      "connectedPins": 172,
+      "nets": 51,
+      "recheckChanges": 0
+    },
+    "locatedPad": "J1.20",
+    "backToSchematic": "R13.1",
+    "revisionBaselineMatches": 36,
+    "offlineHtmlBytes": 1128392,
+    "offlineSelection": "R13"
+  },
+  "isolatedNativeEditing": {
+    "source": "STM32",
+    "packageSha256": "3f9a9f33c30f4b62be433a5e23809d884db93ed1ae4374a5b4169c1355456592",
+    "singleDeleteRestored": [
+      "R14"
+    ],
+    "featureDeleteRestored": [
+      "R14",
+      "LED1"
+    ],
+    "restoredComponents": 36,
+    "restoredPins": 175,
+    "revisionDetected": "R14.2",
+    "existingSessionsPreserved": true,
+    "confirmationAdapter": true
+  }
+}

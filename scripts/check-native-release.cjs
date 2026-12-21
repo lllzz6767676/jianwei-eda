@@ -134,7 +134,7 @@ async function check({ eda, packagePath, sha256, out, featureRemoval = false }) 
     }
     for (const phase of phases) {
       const actualProgram = path.join(stage, 'probe-' + phase + '.js');
-      await fs.writeFile(actualProgram, harness
+      await fs.writeFile(actualProgram, require('./native-viewer.cjs').compactHarness(harness)
         .replace('__NATIVE_FIXTURE__', () => JSON.stringify(fixture))
         .replace('__NATIVE_VIEWER__', () => require('./native-viewer.cjs').viewerExpression(viewer))
         .replace('__NATIVE_PHASE__', () => JSON.stringify(phase))

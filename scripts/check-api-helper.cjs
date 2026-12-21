@@ -3,6 +3,7 @@ const fs=require('node:fs/promises');
 const path=require('node:path');
 const {startBrowser,until}=require('./browser-test.cjs');
 const {start}=require(path.resolve(process.argv[2]||'.','windows/api/server.cjs'));
+const model=require(path.resolve(process.argv[2]||'.','model/current-models.cjs')).targetFor('deepseek').id;
 const out=path.resolve('build/host/api-screens');
 async function main(){
   await fs.mkdir(out,{recursive:true});
@@ -15,17 +16,18 @@ async function main(){
         posts++;
         assert.equal(url,'https://api.deepseek.com/chat/completions');
         const body=JSON.parse(opts.body);
+        assert.equal(body.model,model);
         assert.equal(body.thinking.type,'disabled');
         assert.equal(body.max_tokens,1536);
         const answer='C6 的两端接到电源与地，负载电流突变时能帮助稳定电压。';
-        return Response.json({model:'model-one',choices:[{finish_reason:'stop',message:{content:JSON.stringify({answer,citations:['N1','N2']})}}],
+        return Response.json({model,choices:[{finish_reason:'stop',message:{content:JSON.stringify({answer,citations:['N1','N2']})}}],
           usage:{prompt_cache_hit_tokens:2176,prompt_cache_miss_tokens:10895,completion_tokens:768}});
       }
       requests++;
       assert(!opts.body);
       assert(url.startsWith('https://api.deepseek.com/')||url.startsWith('http://127.0.0.1:'));
       if(mode==='deny')return new Response('invalid',{status:401});
-      return Response.json({data:[{id:'model-one'},{id:'model-two'},{id:'disabled',available:false}]});
+      return Response.json({data:[{id:model},{id:'other-model'},{id:'disabled',available:false}]});
     }});
   const b=await startBrowser();
   const e=b.evaluate;
@@ -51,6 +53,9 @@ async function main(){
     assert.equal(await e(()=>document.getElementById('key').type),'password');
     assert.equal(await e(()=>document.getElementById('remember').checked),false);
     assert.equal(requests,0);
+    assert.equal(await e(()=>document.getElementById('provider').value),'siliconflow');
+    assert(!await visible('costMode'));
+    await set('provider','deepseek');
     assert(await visible('costMode'));
     await set('deepSeekMode','deep');
     assert.match(await text('modeHint'),/8,192/);
@@ -70,7 +75,7 @@ async function main(){
     assert.equal(saved,null);assert.equal(pairs,0);assert.equal(await visible('ready'),false);
     mode='ok';await click('connect');
     await until(()=>visible('retry'),'显示重新连接入口');
-    assert.match(await text('ok'),/2 个模型/);
+    assert.match(await text('ok'),/读取到 1 个模型/);
     assert.equal(await e(()=>document.getElementById('key').value),'');
     assert(await fits());
     assert.equal(await e(()=>document.querySelector('#pairCode, #manual, #copy')), null);
@@ -79,7 +84,7 @@ async function main(){
     await until(async()=>/尚无缓存明细/.test(await text('meterBreakdown')),'没有统计时不虚报');
     const core=await require(path.resolve(process.argv[2]||'.','scripts/model.cjs')).loadCore();
     const ctx=core.makeAnalysisContext(core.parseJlcNetlist(await fs.readFile('tests/fixtures/host-netlist.json','utf8')),'component','C6');
-    const body={context:ctx,question:'这颗电容有什么用？',model:'model-one'};
+    const body={context:ctx,question:'这颗电容有什么用？',model};
     const page=new URL(source.address);
     const setup=async(route,payload)=>fetch(page.origin+'/'+route,{method:'POST',
       headers:{Origin:page.origin,Authorization:'Bearer '+page.hash.slice(1),'Content-Type':'application/json'},

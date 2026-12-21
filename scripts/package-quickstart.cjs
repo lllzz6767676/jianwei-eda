@@ -9,7 +9,7 @@ async function main() {
   const installer = await fs.readFile(path.join(root, 'windows/setup.ps1'), 'utf8');
   const version = installer.match(/^\$kitId = '(\d+\.\d+\.\d+)'/m)?.[1];
   if (!version) throw Error('启动器缺少工具包版本');
-  const files = ['package.json','package-lock.json','extension.json','LICENSE','THIRD-PARTY-NOTICES.txt',
+  const files = ['package.json','package-lock.json','extension.json','LICENSE','THIRD-PARTY-NOTICES.txt','model/response.cjs',
     'model/providers.cjs','model/deepseek.cjs','model/deepseek-http.cjs','model/analysis-run.cjs','model/board-focus.cjs','model/reading-style.cjs','model/local-reading.cjs','model/available.cjs','model/bridge.cjs','model/handbooks.cjs','model/cases.json','model/cloud-models.json','model/current-models.cjs','model/siliconflow.json',
     'scripts/model.cjs','scripts/quickstart.cjs','scripts/quickstart-viewer.cjs','scripts/quickstart-pages.cjs','scripts/quickstart.html',
     'build/dist/v'+manifest.version+'/jianwei-assembly-demo.html','build/dist/schematic-reader_v'+manifest.version+'.eext'];

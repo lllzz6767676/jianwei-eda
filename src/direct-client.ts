@@ -66,7 +66,7 @@ export function directClient(input:Account, pause:(reason:string)=>void) {
     const requestRevision=revision;
     const endpoint=new URL(url);
     if(endpoint.origin!==origin||endpoint.username||endpoint.password||
-      abort.signal.aborted||reading?.aborted||options.signal?.aborted)throw Error('连接已停止。');
+      abort.signal.aborted||(options.method!=='POST'&&reading?.aborted)||options.signal?.aborted)throw Error('连接已停止。');
     const method=options.method==='POST'?'POST':'GET';
     const body=typeof options.body==='string'?options.body:undefined;
     if(input.key && (url.includes(input.key)||body?.includes(input.key)))throw Error('请勿将密钥写进问题或链接。');
@@ -93,6 +93,7 @@ export function directClient(input:Account, pause:(reason:string)=>void) {
     get preferenceId(){return input.preferenceId;},
     close(){abort.abort();},
     async list(signal:AbortSignal) {
+      if(signal.aborted||abort.signal.aborted)throw Error('已停止连接。');
       revision++;
       reading=signal;
       try {

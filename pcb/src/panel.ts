@@ -255,7 +255,7 @@ function render(){
         '<small>'+esc(padTip!.metric)+'</small></div>':'';
       text=heading('布线建议',start?net.name:'整网')+link+'<h1>'+esc(how.how)+'</h1>'+
         (padTip?.more?note(padTip.more):'')+line('布局',padTip?.placement||'')+line('避让',how.avoid,'avoid')+line('线宽',how.width);
-      if(expert)text+=line('实测',lengthText(net));
+      if(expert)text+=line('实测',lengthText(net),'measurement');
       if(!start){
         if(n.ends.length>1&&n.ends.length<=6)text+=chips('选焊盘',n.ends.map(pinButton));
         text+=chips('看元件',a.parts.slice(0,5).map(partBtn));
@@ -295,7 +295,7 @@ function render(){
     '<span>'+(native?'点元件看布局，点焊盘看布线':'离线点读 · 仅作布局布线参考')+'</span>'+
     (expert?button('report','导出复核单'):'')+(native?button('refresh','重新分析'):'');
   viewer?.mark({part,net,start,peer,route});
-  refreshReview(board,part,net,start);
+  refreshReview(board,part,net,start,compareId);
 }
 function save(){
   if(!s)return;

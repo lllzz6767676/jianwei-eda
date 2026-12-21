@@ -32,7 +32,8 @@ async function build() {
   // viewer together. Reserve space for the session and page identifiers.
   const [entry, viewer, harness] = await Promise.all(['dist/index.js', 'dist/project-template.html',
     'scripts/check-native-release-entry.js'].map(file=>readFile(path.join(root,file),'utf8')));
-  const size = Buffer.byteLength(entry)+Buffer.byteLength(require('./native-viewer.cjs').viewerExpression(viewer))+Buffer.byteLength(harness);
+  const {viewerExpression,compactHarness}=require('./native-viewer.cjs');
+  const size = Buffer.byteLength(entry)+Buffer.byteLength(viewerExpression(viewer))+Buffer.byteLength(compactHarness(harness));
   if (size + 16384 > 1048576) throw new Error('EDA CLI 组合验收脚本超过体积预算，需缩小扩展入口或查看器。');
   console.log('EDA CLI 验收代码估算 '+size+' 字节，已另预留 16 KiB。');
   const entries = new Map([

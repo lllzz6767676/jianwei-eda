@@ -3,6 +3,9 @@ import { identity, openDoc } from '../pcb/src/live';
 import { identical } from '../pcb/src/pair';
 import { topic as pcbTopic } from '../pcb/src/protocol';
 import { READER_FRAME_ID as frame, type Mode } from './reader';
+import {inspectPair,type HealthRequest,type HealthReply} from './health-host';
+import type {Joint} from '../pcb/src/pair';
+import {readWithin} from '../pcb/src/read-timeout';
 
 const bus = 'jianwei-workspace:';
 const tabs = 'jianwei-workspace-tabs';
@@ -12,7 +15,7 @@ type Command = 'show' | 'close' | 'export';
 type Part = {uid:string;ref:string};
 type Document = {side?:Side; uuid:string; project:string; tab?:string};
 export type PanelState = {side?:Side; busy:boolean; message?:string; document:string};
-type Request = {action:'ready'|'switch';side?:Side} | {action:Command;id:string};
+type Request = {action:'ready'|'switch';side?:Side} | {action:Command;id:string} | HealthRequest;
 type Schematic = {
   connect:()=>void;
   stop:()=>void;
@@ -34,14 +37,15 @@ function same(a:Document|undefined,b:Document){
 // subscribes to canvas events. EDA can evaluate a fresh module for a menu click.
 export function createWorkspace(sch:Schematic){
   let owner:ISYS_MessageBusTask|undefined, doc:Document|undefined;
-  let opening=false, busy=false, serial=0, message:string|undefined;
+  let opening=false, busy=false, serial=0, closes=0, message:string|undefined;
   let debounce:ReturnType<typeof setTimeout>|undefined, poll:ReturnType<typeof setInterval>|undefined;
   let lastPage:Document|undefined, waiting:Document|undefined;
+  let health:Joint|undefined;
 
   async function current(fallback?:Side):Promise<Document>{
     if(!eda.dmt_SelectControl?.getCurrentDocumentInfo)
       return {side:fallback,uuid:'',project:''};
-    const item=await eda.dmt_SelectControl.getCurrentDocumentInfo();
+    const item=await readWithin(eda.dmt_SelectControl.getCurrentDocumentInfo(),5000,'读取当前图页超时，请重新选择图页。');
     return {side:item?.documentType===1?'sch':item?.documentType===3?'pcb':undefined,
       uuid:item?.uuid||'',project:item?.parentProjectUuid||'',tab:item?.tabId};
   }
@@ -60,12 +64,14 @@ export function createWorkspace(sch:Schematic){
     clearTimeout(debounce);
     clearInterval(poll);
     waiting=undefined;
-    owner?.cancel();
+    const subscription=owner;
     owner=undefined;
+    try{subscription?.cancel();}catch{/* The host may have already closed its bus. */}
     try{if(eda.dmt_Event?.isEventListenerAlreadyExist(tabs))eda.dmt_Event.removeEventListener(tabs);}catch{/* Editor exiting. */}
     detach();
     busy=false;
     lastPage=undefined;
+    health=undefined;
     message=undefined;
   }
   async function follow(fallback?:Side,force=false,part?:Part){
@@ -77,10 +83,11 @@ export function createWorkspace(sch:Schematic){
     const changed=!same(doc,next);
     if(!changed&&!force)return;
     if(changed){
+      health=undefined;
       detach();
       if(next.side&&next.tab&&typeof eda.dmt_EditorControl?.waitForDocumentReady==='function'){
         waiting=next;
-        try{await eda.dmt_EditorControl.waitForDocumentReady(next.tab,8000);}catch{/* Reader checks the document again. */}
+        try{await readWithin(eda.dmt_EditorControl.waitForDocumentReady(next.tab,8000),8500,'图页加载超时。');}catch{/* Reader checks the document again. */}
         if(!owner||ticket!==serial||busy)return;
         waiting=undefined;
         const active=await current(fallback);
@@ -136,7 +143,7 @@ export function createWorkspace(sch:Schematic){
 
   // Pair inspection, reverse lookup and export may open several temporary
   // pages. Reconcile only the final active document, also on errors.
-  async function navigate(task:()=>Promise<string|void>,part?:Part){
+  async function navigate(task:(valid:()=>boolean)=>Promise<string|void>,part?:Part,limit=45000){
     if(!owner||busy)return;
     const session=owner;
     busy=true;
@@ -144,12 +151,18 @@ export function createWorkspace(sch:Schematic){
     clearTimeout(debounce);
     message=undefined;
     display();
-    let notice:string|void;
-    try{notice=await task();}catch(e){notice=errorText(e);}
+    let notice:string|void,working=true;
+    const valid=()=>working&&owner===session;
+    try{
+      const work=task(valid);
+      notice=await (limit?readWithin(work,limit,'读取图板超时，请检查当前页后重试。'):work);
+    }catch(e){notice=errorText(e);}
+    finally{working=false;}
     if(owner!==session)return;
     busy=false;
-    await follow(doc?.side,false,part);
-    if(owner!==session)return;
+    try{await follow(doc?.side,false,part);}
+    catch(e){if(owner===session&&!busy)failed(e);return;}
+    if(owner!==session||busy)return;
     message=notice||undefined;
     display();
   }
@@ -157,12 +170,12 @@ export function createWorkspace(sch:Schematic){
     const from=doc;
     if(!from?.side||from.side===side||busy)return;
     const source=from.side;
-    await navigate(async()=>{
+    await navigate(async valid=>{
       const {key,pages}=await identity(source);
       const id=side==='pcb'?key.pcb:
         pages.find(p=>lastPage?.project===key.project&&lastPage.uuid===p.uuid)?.uuid||pages[0]?.uuid;
       if(!id)throw Error('该板组没有可打开的原理图页。');
-      if(!owner||from!==doc||!same(from,await current(source)))throw Error('图页已切换，请重新选择。');
+      if(!same(from,await current(source))||!valid()||from!==doc)throw Error('图页已切换，请重新选择。');
       await openDoc(id);
       if(!identical(key,(await identity(side)).key))throw Error('板组已切换，请核对当前工程。');
     },source==='sch'?sch.part():undefined);
@@ -177,7 +190,7 @@ export function createWorkspace(sch:Schematic){
     if(action==='close'){
       stop();
       await eda.sys_IFrame.closeIFrame(frame);
-    }else if(action==='export')await navigate(sch.exportHtml);
+    }else if(action==='export')await navigate(sch.exportHtml,undefined,0);
     else await follow(fallback??doc?.side,true);
   }
   async function receive(m:Request){
@@ -185,6 +198,38 @@ export function createWorkspace(sch:Schematic){
     if(m.action==='ready'){
       display();
       if(doc?.side==='pcb')eda.sys_MessageBus.publish(pcbTopic+'request',{type:'ready'});
+    }else if(m.action==='inspect'||m.action==='locate'){
+      const session=owner,from=doc;
+      const reply:HealthReply={seq:m.seq};
+      if(busy||!from?.side)reply.error='正在切换图纸，请稍后重试。';
+      else{
+        const side=from.side;
+        await navigate(async running=>{
+          try{
+            if(!same(from,await current()))throw Error('已切换文档，请重新体检。');
+            const valid=()=>running()&&doc===from;
+            if(!valid())return;
+            const result=await inspectPair(side,valid,lastPage?.uuid,health,m.action==='locate'?m:undefined);
+            if(!valid())return;
+            if(typeof result==='string'){
+              // A programmatic selection on the current tab does not fire a mouse event.
+              if(m.action==='locate'&&side===m.side){
+                if(side==='pcb')await refreshBoard(true);
+                else await sch.refresh();
+              }
+              reply.located=result;
+              return result;
+            }
+            reply.data=result;
+            health=result.joint;
+          }catch(error){if(running()){reply.error=errorText(error);health=undefined;}}
+        }).catch(e=>{reply.error=errorText(e);health=undefined;});
+        if(owner===session&&!reply.error&&!reply.data&&!reply.located){
+          health=undefined;
+          reply.error=message||'体检未完成，请重新体检。';
+        }
+      }
+      if(owner===session)eda.sys_MessageBus.publish(bus+'health',reply);
     }else if(m.action==='switch'){
       if(m.side==='sch'||m.side==='pcb')await switchTo(m.side);
     }else if('id' in m){
@@ -206,9 +251,10 @@ export function createWorkspace(sch:Schematic){
   async function open(side:Side){
     if(opening)return;
     opening=true;
+    const before=closes;
     try{
       if(owner&&await show()){await follow(side,true);return;}
-      if(await forward('show'))return;
+      if(await forward('show')||before!==closes)return;
       owner=eda.sys_MessageBus.subscribe(bus+'request',m=>{void receive(m).catch(failed);});
       const session=owner;
       try{
@@ -245,6 +291,7 @@ export function createWorkspace(sch:Schematic){
     }finally{opening=false;}
   }
   async function close(){
+    ++closes;
     if(owner)await command('close');
     else if(!await forward('close'))await eda.sys_IFrame.closeIFrame(frame);
   }

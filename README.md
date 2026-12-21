@@ -1,7 +1,7 @@
 # 见微
 工具生态赛道 · #嘉立创EDA AI生态热身赛
 
-**[下载 v2.20.1 安装包](https://github.com/lllzz6767676/jianwei-eda/releases/download/v2.20.1/schematic-reader_v2.20.1.eext)**　·　[嘉立创 EDA 扩展广场](https://jlc-ext.com/item/lllzz6767676/schematic-reader)　·　[使用指南](使用指南.md)　·　[本版实测](competition/v2.20.1.md)
+**[下载 v2.21.2 安装包](https://github.com/lllzz6767676/jianwei-eda/releases/download/v2.21.2/schematic-reader_v2.21.2.eext)**　·　**[安装与升级图解](INSTALL.md)**　·　[下载离线图解](https://github.com/lllzz6767676/jianwei-eda/releases/download/v2.21.2/jianwei-install.html)　·　[嘉立创 EDA 扩展广场](https://jlc-ext.com/item/lllzz6767676/schematic-reader)　·　[使用指南](使用指南.md)　·　[本版实测](competition/v2.21.2.md)
 
 点一下原理图上的电阻，看看它在电路里起什么作用。再跳到 PCB 上的同一只脚，查看它连到哪里、走线多长、跨了几层。
 
@@ -11,19 +11,19 @@
 2. 点 PCB 上的元件查看布局建议。点焊盘或走线查看同网端点和布线建议。切到工程师版可以核对实际距离、线宽、走线长度和过孔。
 3. 点 **回到原理图** 核对接线。遇到多个候选时，先核对板组、封装、位号和引脚。
 
-![在 STM32 示例板上选中 R13 的 1 号焊盘，查看它与 LED2 的连接](docs/installation/v2201-pcb.png)
+![在 STM32 示例板点选 R13，查看布局建议和焊盘列表](docs/installation/v2212-eda-board.png)
 
-v2.20.1 修复了快速切换标签后面板偶尔停在上一页的问题。[版本说明与文件校验](https://github.com/lllzz6767676/jianwei-eda/releases/tag/v2.20.1)　·　[六页点读练习](https://github.com/lllzz6767676/jianwei-eda/releases/download/v2.20.1/jianwei-stages.html)　·　[图板复核与单脚改接](https://github.com/lllzz6767676/jianwei-eda/releases/download/v2.20.1/jianwei-review-lab.html)
+v2.21.2 新增 **联合体检**。在同一板组核对位号、联网引脚和网络，按位号、网名筛选，再定位到原理图或焊盘。新版还合并了连续点选的重复读取，增加超时重试和恢复前网表复查。[版本说明与文件校验](https://github.com/lllzz6767676/jianwei-eda/releases/tag/v2.21.2)　·　[六页点读练习](https://github.com/lllzz6767676/jianwei-eda/releases/download/v2.21.2/jianwei-stages.html)　·　[图板复核与单脚改接](https://github.com/lllzz6767676/jianwei-eda/releases/download/v2.21.2/jianwei-review-lab.html)
 
 ## 原理图点读
 
 **接手一张陌生原理图，先用「整图导读」看电源树、功能模块和信号路径。点一颗零件，沿真实接线看它和谁配合、为什么放在这里、改变它会怎样。**
 
-同样是 10 kΩ，为什么 R6 能让复位脚保持默认电平，R7 却能让采样值少受尖峰干扰？在[离线教学简图](https://github.com/lllzz6767676/jianwei-eda/releases/download/v2.20.1/jianwei-learn.html)里点开两颗电阻，看看它们各自接到了谁。
+同样是 10 kΩ，为什么 R6 能让复位脚保持默认电平，R7 却能让采样值少受尖峰干扰？在[离线教学简图](https://github.com/lllzz6767676/jianwei-eda/releases/download/v2.21.2/jianwei-learn.html)里点开两颗电阻，看看它们各自接到了谁。
 
-**[下载插件 v2.20.1](https://github.com/lllzz6767676/jianwei-eda/releases/download/v2.20.1/schematic-reader_v2.20.1.eext)**　·　[看图安装](使用指南.md#安装到嘉立创-eda)　·　[免安装试用](https://github.com/lllzz6767676/jianwei-eda/releases/download/v2.20.1/jianwei-learn.html)
+**[下载插件 v2.21.2](https://github.com/lllzz6767676/jianwei-eda/releases/download/v2.21.2/schematic-reader_v2.21.2.eext)**　·　[看图安装](INSTALL.md)　·　[免安装试用](https://github.com/lllzz6767676/jianwei-eda/releases/download/v2.21.2/jianwei-learn.html)
 
-**[粘贴一次 API Key 开启点读](使用指南.md#插件内直连模型)**　·　[Windows 配置助手（可选）](https://github.com/lllzz6767676/jianwei-eda/releases/download/v2.20.1/jianwei-2.20.1.zip)
+**[粘贴一次 API Key 开启点读](使用指南.md#插件内直连模型)**　·　[Windows 配置助手（可选）](https://github.com/lllzz6767676/jianwei-eda/releases/download/v2.21.2/jianwei-2.21.2.zip)
 
 > **在扩展配置中勾选「允许外部交互」**，开启点读，选 **API 直连** 和你使用的平台。粘贴密钥，个人电脑可勾选 **在本机加密记住**，点 **连接并读取模型**。选好模型后点 **开始**。无需另开服务或输入配对码。
 
@@ -41,7 +41,7 @@ v2.20.1 修复了快速切换标签后面板偶尔停在上一页的问题。[�
 
 ## 一颗保险丝不装，哪条供电路径会消失？
 
-打开 [装配取舍示例](https://github.com/lllzz6767676/jianwei-eda/releases/download/v2.20.1/jianwei-assembly-demo.html)，选「仅离线点读」，点 **F1**，展开「留空 F1 会怎样？」，再点「高亮通路」。图上可以看到从 **J1** 经过 **F1** 到 **U1** 的供电路径。换成 **R8**，就能核对芯片和扩展口之间的信号连接。
+打开 [装配取舍示例](https://github.com/lllzz6767676/jianwei-eda/releases/download/v2.21.2/jianwei-assembly-demo.html)，选「仅离线点读」，点 **F1**，展开「留空 F1 会怎样？」，再点「高亮通路」。图上可以看到从 **J1** 经过 **F1** 到 **U1** 的供电路径。换成 **R8**，就能核对芯片和扩展口之间的信号连接。
 
 在「整板取舍 → 功能清单 → 按功能预演」里，填写去掉 F1、保留 U1。见微会在内存里排除所选元件，再按接线寻找其他路径。预演不会更改原图和装配选择。其他路径能否工作，还要核对供电、使能和外部条件。
 
@@ -51,16 +51,20 @@ v2.20.1 修复了快速切换标签后面板偶尔停在上一页的问题。[�
 
 ## 安装与点读
 
+**[首次安装、升级、回退与排错](INSTALL.md)**　·　[下载离线图解](https://github.com/lllzz6767676/jianwei-eda/releases/download/v2.21.2/jianwei-install.html)
+
+在专业版客户端进入 **高级 → 扩展管理器 → 扩展广场**，搜索「见微」，核对发布者 **lllzz6767676** 和版本，点击安装。若广场还没有 2.21.2，按下面四步导入文件。
+
 要在自己的原理图上点读，只需下载 **一个插件文件**。离线点读无需 API 密钥，也不用敲命令。
 
-1. **下载插件。** 保存 [schematic-reader_v2.20.1.eext](https://github.com/lllzz6767676/jianwei-eda/releases/download/v2.20.1/schematic-reader_v2.20.1.eext)，不用解压或双击。
+1. **下载插件。** 保存 [schematic-reader_v2.21.2.eext](https://github.com/lllzz6767676/jianwei-eda/releases/download/v2.21.2/schematic-reader_v2.21.2.eext)，不用解压或双击。
 2. **导入插件。** 打开嘉立创 EDA **专业版**，进入一张原理图。点顶部 **高级 → 扩展管理器 → 左下角「导入」**，选刚下载的文件。
 3. **确认启用。** 在 **已安装** 里选 **见微**。右侧显示 **已启用** 后，关闭扩展管理器。
 4. **开启点读。** 在原理图或 PCB 页选择 **高级 → 见微 → 开启点读**。默认由本机讲解。需要 AI 时，可按[直连步骤](使用指南.md#插件内直连模型)配置模型。
 
-![原理图上的 R13 和见微面板](docs/installation/v2201-schematic.png)
+![原理图上的 R13 和见微面板](docs/installation/v2212-eda-sch.png)
 
-**怎么知道装好了？** 点图上的一颗电阻，再点另一颗。点读窗口里的位号跟着变，就装好了。[找不到菜单或导入按钮？看分步截图](使用指南.md#安装到嘉立创-eda)
+**怎么知道装好了？** 点图上的一颗电阻，再点另一颗。点读窗口里的位号跟着变，就装好了。[找不到菜单或导入按钮？看分步截图](INSTALL.md)
 
 - **入门** 用通俗的话解释作用和少焊的影响。**工程师** 可以核对引脚、网名和计算依据。
 - **发给同事** 时，在同一菜单点 **导出工程点读 HTML**。对方用浏览器就能点读，无需安装插件。
@@ -95,7 +99,7 @@ v2.20.1 修复了快速切换标签后面板偶尔停在上一页的问题。[�
 
 给同事发[这张离线复核单](https://github.com/lllzz6767676/jianwei-eda/releases/download/v2.10.0/jianwei-uno-review.html)就能看明白变化。检查自己的图纸时，打开「整板取舍 → 改版复核」，导入上版的基准、点读 HTML 或 JLCEDA 网表 JSON。对比在本机完成，不需要密钥。[操作与限制](使用指南.md#改版复核) · [五张板的验证结果](competition/v2.1.0.md)
 
-**取消一盏指示灯，做一块板能省多少钱？** 打开[采购示例](https://github.com/lllzz6767676/jianwei-eda/releases/download/v2.20.1/jianwei-handbook-demo.html)，选「仅离线点读 → 整板取舍」。在 R13、LED2 这组选择「接受失去」，确认调试和生产验收也用不到它。做 1 块时还要为另一盏灯买同款料，起购数量没变。切到 100 块，两项用料合计预计少付 **¥6.86**。这次快照中主控库存不够 100 块，所以只列 17 项可比小计。[看报价依据与复算过程](competition/v2.0.0.md)
+**取消一盏指示灯，做一块板能省多少钱？** 打开[采购示例](https://github.com/lllzz6767676/jianwei-eda/releases/download/v2.21.2/jianwei-handbook-demo.html)，选「仅离线点读 → 整板取舍」。在 R13、LED2 这组选择「接受失去」，确认调试和生产验收也用不到它。做 1 块时还要为另一盏灯买同款料，起购数量没变。切到 100 块，两项用料合计预计少付 **¥6.86**。这次快照中主控库存不够 100 块，所以只列 17 项可比小计。[看报价依据与复算过程](competition/v2.0.0.md)
 
 ![整板取舍中两种物料的原需求、方案用量和实际需买数量](docs/installation/board-cost-v231.png)
 
@@ -113,7 +117,7 @@ v2.20.1 修复了快速切换标签后面板偶尔停在上一页的问题。[�
 
 **从旧版升级**　先退出旧助手，解压下面的同版配置助手，再把包内的插件导入 EDA。仓库 `windows/` 下的历史安装文件和旧版 PowerShell 命令仍对应 v1.8.9。
 
-**[下载 API 配置助手（含插件）](https://github.com/lllzz6767676/jianwei-eda/releases/download/v2.20.1/jianwei-2.20.1.zip)**　[跟着截图填](使用指南.md#手动配置-api)　[配置自建服务](使用指南.md#自定义接口地址)
+**[下载 API 配置助手（含插件）](https://github.com/lllzz6767676/jianwei-eda/releases/download/v2.21.2/jianwei-2.21.2.zip)**　[跟着截图填](使用指南.md#手动配置-api)　[配置自建服务](使用指南.md#自定义接口地址)
 
 1. **解压**整个 ZIP。在 EDA 的 **高级 → 扩展管理器 → 已安装 → 见微 → 配置** 勾选 **允许外部交互**。关掉之前的问答服务窗口。
 2. **双击** `双击配置API.cmd`。首次联网安装依赖，等浏览器自动打开。保留命令窗口。
@@ -155,7 +159,7 @@ $p="$env:TEMP\jianwei-setup.ps1"; curl.exe -fsSL https://github.com/lllzz6767676
 
 ## 示例与更多用法
 
-[下载 UNO 双模型示例](https://github.com/lllzz6767676/jianwei-eda/releases/download/v2.13.5/jianwei-uno-demo.html) · [观看操作实录](competition/见微-UNO装配复核.mp4) · [完整使用指南](使用指南.md) · [v2.20.1 发布文件](https://github.com/lllzz6767676/jianwei-eda/releases/tag/v2.20.1)
+[下载 UNO 双模型示例](https://github.com/lllzz6767676/jianwei-eda/releases/download/v2.13.5/jianwei-uno-demo.html) · [观看操作实录](competition/见微-UNO装配复核.mp4) · [完整使用指南](使用指南.md) · [v2.21.2 发布文件](https://github.com/lllzz6767676/jianwei-eda/releases/tag/v2.21.2)
 
 [目标验收表](competition/acceptance.md) · [模型实测记录](competition/compatibility.md)
 
@@ -296,23 +300,22 @@ npm run matrix
 
 ## 开发与验证
 
-[v2.20.1 发布文件](https://github.com/lllzz6767676/jianwei-eda/releases/tag/v2.20.1)中的独立插件和配置助手 ZIP 内的插件，均与提交扩展广场的文件一致。若广场仍显示早期版本，可通过上面的独立插件安装。
+[v2.21.2 发布文件](https://github.com/lllzz6767676/jianwei-eda/releases/tag/v2.21.2)中的独立插件和配置助手 ZIP 内的插件，均与提交扩展广场的文件一致。若广场仍显示早期版本，可通过上面的独立插件安装。
 
 开发和测试需要 Node.js 22.13 或以上和 Git。重建样板测试数据另需 Python 3。
 
-从包含完整提交记录的仓库复跑。测试与云模型记录回放均可离线执行。
+在 Windows 上运行完整回归需安装 Edge、Python 3 和 Playwright。模型通信测试使用模拟服务，不需要提供真实密钥。可用 `python -m pip install playwright` 安装 Python 浏览器测试依赖。
 
 ```powershell
-git clone --branch v2.20.1 https://github.com/lllzz6767676/jianwei-eda.git
+git clone --branch v2.21.2 https://github.com/lllzz6767676/jianwei-eda.git
 cd jianwei-eda
 npm ci
-npm run build
-npm test
-node scripts/package-marketplace.cjs
-node scripts/check-direct-cloud.cjs --replay
-npm run check:v231
+npm --prefix pcb ci
+npm run check:product
 npm run preview
 ```
+
+生成离线安装教程时，先安装 `markdown-it-py`，再执行 `python scripts/build-install-guide.py`。校验版本和 [文件摘要](competition/checksums.txt) 后，运行 `node scripts/package-github.cjs` 生成含图解和广场版扩展的 Windows ZIP。
 
 浏览器打开 [本地样板预览](http://127.0.0.1:4173)，从下拉框选择器件或网络。预览使用由原始工程提取的样板数据。其交互覆盖卡片、三种模式及报价单导入。宿主验证从画布真实选择开始。
 

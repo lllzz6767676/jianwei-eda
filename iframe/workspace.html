@@ -8,9 +8,38 @@
       <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="2" width="16" height="16" rx="2"/><circle cx="7" cy="7" r="1.6"/><circle cx="13" cy="13" r="1.6"/><path d="M7 9v4H2m11-2V7h5"/></svg>
       PCB
     </button>
+    <button type="button" id="jw-health-open" aria-pressed="false" aria-controls="jw-health" title="核对同一板组的原理图和 PCB">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8V3h14v5M3 13v4h14v-4M0 10h5l2-4 4 8 2-4h7"/></svg>
+      联合体检
+    </button>
   </nav>
 </header>
 <p id="jw-status" role="status" hidden></p>
+<section id="jw-health" hidden aria-label="原理图与 PCB 联合体检">
+  <div class="jh-head">
+    <div class="jh-top">
+      <strong>图板联合体检</strong>
+      <button id="jh-text" hidden>查看报告</button>
+      <button id="jh-again" class="jh-action">重新体检</button>
+    </div>
+    <div id="jh-msg" role="status"></div>
+    <div id="jh-info" hidden>
+      <div class="jh-sub" id="jh-meta"></div>
+      <div id="jh-stats"></div>
+      <div id="jh-delta" hidden></div>
+    </div>
+  </div>
+  <div class="jh-head" id="jh-paper" hidden>
+    <textarea rows="9" readonly aria-label="联合体检报告"></textarea>
+    <div class="jh-top"><button id="jh-copy">复制全文</button><span class="jh-sub" role="status"></span></div>
+  </div>
+  <div id="jh-results" hidden>
+    <div id="jh-filters" role="group" aria-label="筛选结果"></div>
+    <input id="jh-query" type="search" placeholder="搜索位号、网络或引脚，如 R14、U2.9" aria-label="搜索体检结果" autocomplete="off">
+    <div id="jh-items"></div>
+    <p class="jh-sub" id="jh-scope"></p>
+  </div>
+</section>
 <div id="jw-pcb" hidden></div>
 <template id="jw-pcb-template">
   <style>/*BOARD_STYLE*/

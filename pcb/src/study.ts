@@ -288,6 +288,7 @@ export class Study {
         };
         const options=n.ends.filter(e=>e.part!==p&&!e.part.assembly&&this.role(e.part)!=='test'&&
           (!dec||!this.senseOutput(e))&&
+          (!dec||this.role(e.part)!=='filter'||!(/^[RC]\d/i.test(e.part.ref)))&&
           (r!=='crystal'||chipLike(this.role(e.part))||this.role(e.part)==='coil')&&
           (!dec||chipLike(this.role(e.part))||this.on(p)&&(this.role(e.part)==='port'||this.outputEnd(e)||this.linkEnd(e))));
         const score=(e:End)=>(dec?0:rank(e)*1e6)+(!this.on(e.part)?1e5:0)

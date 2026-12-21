@@ -8,7 +8,7 @@ export interface Joint {
 export interface TargetPin {id:string;pin:string}
 export interface Contact {componentId:string;pin:string;pinName?:string}
 export interface Drawing {
-  components:{id:string;ref:string;sheetId?:string;excluded?:string}[];
+  components:{id:string;ref:string;sheetId?:string;excluded?:string;value?:string;model?:string}[];
   nets:{id:string;name:string;endpoints:Contact[]}[];
 }
 export interface Linked {
@@ -79,11 +79,13 @@ export function asDrawing(raw:any):Drawing{
     const excluded=['DNP','DNI','Do Not Populate','不贴装'].some(k=>/^(1|yes|true|是|dnp|dni)$/i.test(String(props[k])))||
       /^(DNP|DNI|不贴装|不装配)$/i.test(String(props.Value))||
       ['Add into BOM','BOM','Add to BOM','加入BOM'].some(k=>/^(no|false|0|否)$/i.test(String(props[k])))?'dnp':undefined;
-    components.push({id,ref:String(props.Designator),sheetId:row.sheetId,excluded});
+    components.push({id,ref:String(props.Designator),sheetId:row.sheetId,excluded,
+      value:props.Value?String(props.Value):undefined,model:props['Manufacturer Part']?String(props['Manufacturer Part']):undefined});
     for(const [k,p] of Object.entries<any>(row.pinInfoMap||{})){
       if(!p.net||typeof p.net!=='string')continue;
       const netId=String(p.netId||((p.netScope||'')+p.net));
       const wire=map.get(netId)||{id:netId,name:p.net,endpoints:[] as Contact[]};
+      if(wire.name!==p.net)throw Error('同一网表标识对应不同网名，请核对网络后重新读取。');
       wire.endpoints.push({componentId:id,pin:String(p.number||k),pinName:p.name});
       map.set(netId,wire);
     }
