@@ -41,7 +41,7 @@ function calc(c:NonNullable<Item['divider']>){
 
 export function createHealthPanel(repaint:()=>void){
   const panel=get('jw-health'),open=get<HTMLButtonElement>('jw-health-open');
-  const again=get<HTMLButtonElement>('jh-again'),text=get<HTMLButtonElement>('jh-text');
+  const again=get<HTMLButtonElement>('jh-again'),text=get<HTMLButtonElement>('jh-text'),back=get<HTMLButtonElement>('jh-back');
   const msg=get('jh-msg'),head=get('jh-info'),items=get('jh-items'),stats=get('jh-stats');
   const results=get('jh-results'),query=get<HTMLInputElement>('jh-query'),filters=get('jh-filters');
   const paper=get('jh-paper'),area=paper.querySelector('textarea')!,copied=paper.querySelector('span')!;
@@ -72,7 +72,7 @@ export function createHealthPanel(repaint:()=>void){
     }
     state=next;
     open.disabled=!next.side||navigating();
-    again.disabled=text.disabled=navigating();
+    back.disabled=again.disabled=text.disabled=navigating();
     results.inert=navigating();
     return !panel.hidden;
   }
@@ -207,6 +207,7 @@ export function createHealthPanel(repaint:()=>void){
     catch{copied.textContent='已选中，请按 Ctrl+C 复制';}
   };
   open.onclick=()=>panel.hidden?scan():close();
+  back.onclick=close;
   again.onclick=scan;
   const sub=eda.sys_MessageBus.subscribe(bus+'health',receive);
   window.addEventListener('pagehide',()=>{clearTimeout(timer);sub.cancel();},{once:true});

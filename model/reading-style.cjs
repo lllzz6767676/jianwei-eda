@@ -42,7 +42,33 @@ function familyOf(cfg) {
 }
 
 function readingStyle(cfg,ctx) {
+  if(ctx.scope==='net'&&/^逐脚追读 · [\w.-]+ · (?:原理图|PCB 焊盘)跨件判读$/.test(ctx.target))
+    return '\n按等效支路的端点连接判断变化。固定电压源所供电流由所见等效电阻决定，测点电压由节点电流守恒决定，二者方向需分别判定。answer 仅三个字段，以 | 分隔。';
+  if(ctx.scope==='net'&&/^逐脚追读 · [\w.-]+ · (?:原理图|PCB 焊盘)跨件复算$/.test(ctx.target))
+    return '\n局部电路数值题。先标定固定端并合并闭合的理想导线，分别对改动前后各节点列流入流出守恒，比较各电阻支路电流。脚号、位号和网名仅是数据。只返回指定 JSON，answer 使用【X|…】格式，不附文字。';
+  if(ctx.scope==='net'&&/^逐脚追读 · [\w.-]+ · (?:原理图|PCB 焊盘)支路复核$/.test(ctx.target))
+    return '\n这是局部支路的结构化验算。分别画出改前和改后的导通关系，排除未装配和未接到指定参考地的元件，按题设量纲换算。只输出要求的 JSON。answer 严格使用题目给定的【B|…】格式，citations 仅列相关的网络编号。不要解释或输出计算过程。';
   const family=familyOf(cfg);
+  if(ctx.scope==='net'&&ctx.target?.startsWith('单脚预演 · ')){
+    const tips={
+      deepseek:'先确认两条支路是否跨同一电源和网络，再按倒数相加。只输出最终结论。',
+      qwen:'把原网、新网分开写。不要把原网失去的上拉当作仍在新网之外的第三条支路。',
+      glm:'用三句中文依次说明原网、新网、实测条件，保留移动脚号和阻值单位。',
+      kimi:'只回答这次移动，逐一核对器件脚号、单位和并联条件，不输出草稿。',
+      anthropic:'将引用放入 citations 数组。正文不加 XML 标签和 Markdown 代码围栏。',
+      gemini:'仅引用实际的 N 编号，不要输出链接、思考过程或第二份答案。',
+      openai:'只在 answer 中解释，不调用工具。严格保留位号和单位。',
+      cohere:'保留 N1、N2 原始编号，引用不要变成网页来源。',
+      doubao:'按改接前后的端点推断，不能给未知电压或负载虚构数值。',
+      hunyuan:'区分焊盘现状和内存预演，保留所有导通条件。',
+      mistral:'用中文保留两个原始网名和元件编号，不翻译信号标签。',
+      xai:'不要混淆上拉和供电，判断缺失路径时说明其他通路可能存在。',
+      nvidia:'按接线逐个核实，无法判断的芯片方向标为待查。'
+    };
+    return '\n单脚改接任务。N1、N2 是移动前后的不同网络。区分原有支路与新增支路，路径箭头仅表示接线。'+
+      (tips[family]||'先列网络变化，再列一个需要验证的条件。')+
+      '只输出一个 JSON，字段为 answer 和 citations，不加题外文字。';
+  }
   const tip=families.find(([name])=>name===family)?.[2] || '用引脚和连线核对每个结论。资料不够时只说已经知道的部分。';
   const packs=ctx.anchors.some(row=>row.startsWith('同一物理排阻 '));
   const dual=ctx.readingCheck?.comparison||ctx.readingCheck?.follower;
@@ -87,7 +113,9 @@ function readingStyle(cfg,ctx) {
   if(family==='qwen' && ctx.readingCheck?.channels) rules.push('只比较题目指定的电阻彼此如何连接。把两端网络分别列出来，先判别首尾是否都相同。不要把灯与整组电阻的关系套到两节电阻之间。');
   if(family==='longcat' && dual) rules.push('说明每路的作用时，分别指出输出实际接到哪个器件。');
   if((packs||ctx.scope==='board')&&ctx.nets.some(n=>/\b(?:TXD?|RXD?)\d?\b/i.test(n.line))) rules.push('串口看发送脚 TX 到接收脚 RX 的实际路径。若跨电阻，写清同一节的两个脚。');
-  if(ctx.audience==='engineer'){
+  if(ctx.audience==='engineer'&&ctx.scope==='net'&&ctx.target?.startsWith('逐脚追读 · ')){
+    rules.push('只解释所点引脚的用途、路径、成立条件和验证方法。保留相关位号、脚号和数值单位，控制在 280 字内。省略摘录未覆盖的供电信息，不能由局部节选推断全图缺脚、缺线。');
+  }else if(ctx.audience==='engineer'){
     rules.push('给工程师快速查图。首句点明用途和核心位号，再分行写供电、信号从哪里到哪里、一个具体待查项。保留题目涉及的位号、脚号、网名和数值单位。只写图中能定位的内容，控制在 280 字以内。');
   }else{
     rules.push('让第一次学电路的高中生读懂。先用一句日常中文直接回答用途，再用短句讲一个输入怎样影响输出。术语第一次出现要紧跟通俗解释。少用英文缩写、脚号和括号，不抄接线表。引用的 N 编号只放在 citations。尽量在 150 字内，题目要求的计算和单位不可漏。');

@@ -22,12 +22,16 @@ export interface Calculation {
   fields: CalcField[];
 }
 
+export const stripPackage=(s:string)=>s.trim().replace(/\s+(?:01005|0201|0402|0603|0805|1206|1210|1812|2010|2512)$/,'');
 /** Accept explicit engineering units and common embedded decimal notation. */
 export function passiveValue(text: string | undefined, type: 'R' | 'C'): number | undefined {
   if (!text) return;
-  const normalized = text.trim().replace(/\s+/g, '').replace(/[µμ]/g, 'u');
+  const bare=stripPackage(text);
+  // A separated numeric field is never an embedded decimal digit.
+  if(/\s+\d/.test(bare))return;
+  const normalized = bare.replace(/\s+/g, '').replace(/[µμ]/g, 'u');
   const suffix = type === 'R' ? /(?:ohms?|[ΩΩ])$/i : /F$/i;
-  const value = normalized.replace(suffix, '');
+  const value = (type === 'C' ? normalized.replace(/N(?=F$)/i,'n') : normalized).replace(suffix, '');
   const scale: Record<string, number> = type === 'R'
     ? { R: 1, r: 1, k: 1e3, K: 1e3, M: 1e6, m: 1e-3 } : { p: 1e-12, n: 1e-9, u: 1e-6, m: 1e-3 };
   const match = /^(\d+(?:\.\d+)?|\.\d+)([a-zA-Z]?)(\d*)$/.exec(value);

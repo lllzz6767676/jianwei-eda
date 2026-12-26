@@ -3,7 +3,7 @@ import {BoardView} from './board-view';
 import {refreshReview} from './review-panel';
 import {readPart, readPad, padFace, padLabel, padOrder, side} from './readout';
 import { Study, Net, End, roles, stages, lengthText, Finding } from './study';
-import { references, report, voltageDrop } from './coach';
+import { references, report, voltageDrop, partCount } from './coach';
 import { partTip, netTip } from './tips';
 import { topic, type ToPanel, type FromPanel, type Target } from './protocol';
 import {panelRoot} from './panel-root';
@@ -27,6 +27,11 @@ let lastPart='',lastNet='',token='',expert=false,snapped=false;
 function message(text=''){
   el('message').hidden=!text;el('message').textContent=text;
 }
+// PWM shares fast-edge layout checks with clocks. In the UI, avoid
+// labelling a PWM control signal as a clock solely because of that group.
+function signalLabel(n?:Net){
+  return n?.kind==='时钟'&&/PWM/i.test(n.name)&&!/CL(?:K|OCK)|SCK/i.test(n.name)?'PWM 控制':n?.kind;
+}
 function buildPick(board:Study){
   const options=['<option value="" disabled>选择元件或网络</option>'];
   for(const stage of stages){
@@ -35,7 +40,7 @@ function buildPick(board:Study){
       '<option value="p'+esc(p.id)+'">'+esc(p.ref+' · '+roles[board.role(p)])+'</option>').join('')+'</optgroup>');
   }
   options.push('<optgroup label="网络">'+[...board.nets.values()].map(n=>
-    '<option value="n'+esc(n.name)+'">'+esc(n.name+' · '+n.kind)+'</option>').join('')+'</optgroup>');
+    '<option value="n'+esc(n.name)+'">'+esc(n.name+' · '+signalLabel(n))+'</option>').join('')+'</optgroup>');
   pick.innerHTML=options.join('');
 }
 function initial(b:Study){
@@ -44,6 +49,11 @@ function initial(b:Study){
 }
 const reverse=el<HTMLButtonElement>('reverse');
 let start:End|undefined,compareId:string|undefined,viewer:BoardView|undefined;
+// The combined extension can attach the same local circuit reader as the
+// schematic panel. The independent board-only package has no such dependency.
+type PinView=(board:Board,target:Target,go:(pad:string)=>void,expert:boolean)=>HTMLElement|undefined;
+let pinView:PinView|undefined;
+export function setPinView(render:PinView){pinView=render;}
 function focus(target:Target,scroll=true,compared?:string){
   if(!s)return;
   const pin=target.pad?s.pads.get(target.pad):undefined;
@@ -114,6 +124,7 @@ function install(board:Board,update=false){
   else unavailable('没有可点读的元件或走线。');
 }
 function unavailable(reason:string){
+  panelRoot.getElementById('pad-reading')?.remove();
   refreshReview();
   token='';s=undefined;part=undefined;net=undefined;start=undefined;compareId=undefined;
   reverse.hidden=true;
@@ -170,7 +181,7 @@ function review(open:boolean){
     ];
     return '<div class="stage"><b>'+stage+'</b><p>'+guidance[i]+'</p>'+chips('',items.map(partBtn))+'</div>';
   }).join('');
-  list.innerHTML=heading('整板布局',(b.board.outline?.openPath?'预览范围内 ':'板内 ')+b.placed.size+' 件 · 待定位 '+b.pending.size+' 件')+
+  list.innerHTML=heading('整板布局',(b.board.outline?.openPath?'预览范围内 ':'板内 ')+partCount(b,b.placed)+' · 待定位 '+partCount(b,b.pending))+
     (!b.board.outline?note('未读到闭合板框，暂不能判断位置。'):b.board.outline.openPath?note('板框未闭合，仅按外接范围预览。请核对开槽与缺口。'):!b.board.outline.exact?note('板框有未识别边界，板内数量和间距仅供参考。'):'')+
     (checks.length?heading('建议先检查',checks.length+' 项')+checks.map(({f,i})=>issue(f,i)).join(''):
       note('按下列顺序核对结构与关键回路。投板前仍需运行 DRC。'))+
@@ -196,7 +207,7 @@ function contacts(b:Study,rows:End[],from?:End,to?:End){
   box.innerHTML='<div class="cap">'+title+' <span>'+rows.length+'</span>'+filter+'</div><div class="pinlist"></div>';
   const container=box.querySelector<HTMLElement>('.pinlist')!;
   const entries=rows.map(e=>{
-    const label=padLabel(e),kind=e.pad.net?b.nets.get(e.pad.net)?.kind:'无网络';
+    const label=padLabel(e),kind=e.pad.net?signalLabel(b.nets.get(e.pad.net)):'无网络';
     const text=part?e.pad.net||'无网络':roles[b.role(e.part)]+(e.part.assembly?' · 未列 BOM':'');
     const search=[label,text,e.pad.num,e.part.model,e.pad.net].join(' ').toLowerCase();
     const html='<button class="pin" data-do="'+(from?'compare':'pad')+'" data-key="'+esc(e.pad.id)+'" aria-pressed="'+(to?.pad===e.pad)+'" title="'+esc(label+' · '+text+' · '+padFace(e))+'">'+
@@ -229,7 +240,7 @@ function render(){
     meta=[value||model,part.footprint,side(part),a.position].filter(Boolean).join(' · ');
     const chipsToShow=a.nets.filter(n=>n.kind!=='地'&&!n.name.startsWith('$')).slice(0,2);
     nearNets.push(...(chipsToShow.length?chipsToShow:a.nets.slice(0,2)));
-    text=heading('电路作用')+note(a.what)+heading('布局建议',board.stage(part))+
+    text='<div class="jw-local-role">'+heading('电路作用')+note(a.what)+'</div>'+heading('布局建议',board.stage(part))+
       '<h1>'+esc(a.where)+'</h1>'+(a.measure?'<p class="measure">'+esc(a.measure)+'</p>':'')+
       line('避让',a.avoid,'avoid')+line('走线',a.wire);
     detail=note(a.why)+(expert?note([...new Set([part.model,part.value,part.footprint].filter(Boolean))].join(' · '))+
@@ -242,7 +253,7 @@ function render(){
     const padTip=start&&readPad(board,start,compareId);
     peer=padTip?.peer;route=padTip?.route?.segments;
     name=padTip?.head||net?.name||'';
-    label=(net?net.kind+(snapped?' · 起线参考':'网络'):'无网络');
+    label=(net?signalLabel(net)+(snapped?' · 起线参考':'网络'):'无网络');
     if(start){
       meta=[start.pad.net||'未分配网络',padFace(start),readPart(board,start.part).label].join(' · ');
       if(native)buttonsHere.push(button('locate','定位焊盘'));
@@ -282,6 +293,12 @@ function render(){
   el('meta').hidden=!meta;
   pick.title='切换元件或网络';
   el('info').innerHTML=text;
+  if(pinView){
+    panelRoot.getElementById('pad-reading')?.remove();
+    const node=pinView(board.board,{id:part?.id??start?.part.id,pad:start?.pad.id,net:net?.name},
+      pad=>manual({pad}),expert);
+    if(node){node.id='pad-reading';el('info').before(node);}
+  }
   el('actions').innerHTML=chips(part?'看网络':net?.kind==='晶振'?'另一振荡脚':'配对',nearNets.map(netBtn))+buttons(buttonsHere);
   reverse.hidden=!native||!start?.pad.net||!!start.part.standalone;
   if(start?.pad.net){

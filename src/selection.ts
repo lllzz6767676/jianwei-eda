@@ -1,6 +1,6 @@
 import type { NetLabel } from './circuit';
 
-export type Selection = { kind: 'component'; id: string; ref?: string; sheetId?: string }
+export type Selection = { kind: 'component'; id: string; ref?: string; sheetId?: string; pin?:string }
   | { kind: 'net'; label: NetLabel; primitiveId: string };
 
 interface SelectSource {
@@ -8,6 +8,8 @@ interface SelectSource {
   get(id: string): Promise<ISCH_Primitive | undefined>;
   attribute(id: string): Promise<ISCH_PrimitiveAttribute | undefined>;
   component(id: string): Promise<ISCH_PrimitiveComponent | undefined>;
+  parts?():Promise<ISCH_PrimitiveComponent[]>;
+  current?():boolean;
 }
 
 const attributeScopes = new Map<string, string>([
@@ -55,6 +57,41 @@ async function fromPrimitive(source: SelectSource, primitive: ISCH_Primitive, sh
 
 export async function readSelection(source: SelectSource, sheetId: string): Promise<Selection | undefined> {
   const primitives = await source.selected();
+  // 4.1.128 returns "Pin" in the selection but "ComponentPin" in the
+  // owning part's getAllPins(). A standalone symbol pin has no such owner.
+  const isPin=(p:ISCH_Primitive)=>['Pin','ComponentPin'].includes(p.getState_PrimitiveType());
+  const pins=primitives.filter(isPin);
+  if(pins.length){
+    if(pins.length!==1||primitives.some(p=>!isPin(p)&&p.getState_PrimitiveType()!=='Component'))return;
+    const pin=pins[0] as ISCH_PrimitiveComponentPin;
+    const id=pin.getState_PrimitiveId(),num=pin.getState_PinNumber?.()?.trim();
+    if(!id||!num||pin.getState_NoConnected?.())return;
+    // This API exposes no parent property on a component pin. Find its
+    // actual owner by membership, never by splitting an opaque primitive ID.
+    const parts=primitives.filter(p=>p.getState_PrimitiveType()==='Component') as ISCH_PrimitiveComponent[];
+    if(parts.length>1)return;
+    try{
+      const components=await source.parts?.()??parts;
+      const pool=components.filter(c=>['part','block_symbol'].includes(c.getState_ComponentType()));
+      const hits:ISCH_PrimitiveComponent[]=[];
+      for(let i=0;i<pool.length;i+=8){
+        if(source.current&&!source.current())return;
+        await Promise.all(pool.slice(i,i+8).map(async c=>{
+          const owned=await c.getAllPins();
+          if(!owned)throw Error('无法核对器件所属的引脚。');
+          for(const p of owned)if(p.getState_PrimitiveId()===id){
+            if(p.getState_PinNumber().trim()!==num||p.getState_NoConnected?.())throw Error('脚号或未连接状态冲突。');
+            hits.push(c);
+          }
+        }));
+        if(hits.length>1)return;
+      }
+      if(hits.length!==1||parts.length&&parts[0].getState_PrimitiveId()!==hits[0].getState_PrimitiveId()||
+         source.current&&!source.current())return;
+      const owner=await fromPrimitive(source,hits[0],sheetId);
+      return owner?.kind==='component'?{...owner,pin:num}:undefined;
+    }catch{return;}
+  }
   const explicit = primitives.filter(primitive => primitive.getState_PrimitiveType() === 'Attribute');
   if (explicit.length === 1 && primitives.every(primitive => ['Wire', 'Attribute'].includes(primitive.getState_PrimitiveType()))) {
     const target = await fromPrimitive(source, explicit[0], sheetId);

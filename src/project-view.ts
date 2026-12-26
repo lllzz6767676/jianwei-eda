@@ -1,4 +1,7 @@
 import {boardPaths} from './device-path';
+import {pinWidget,type PinState} from './pin-widget';
+import type {Point,Trace} from './pin-reading';
+import {pinMap} from './pin-map';
 import { explainTerms } from './reading-terms';
 import {roleLine} from './stage-widget';
 import {firstRoutes} from './board-guide';
@@ -40,6 +43,8 @@ const catalog=catalogWidgets(project.catalog, row=>{
 const pages = project.schematics.flatMap(s => s.pages.map(p => ({ schematic: s, page: p })));
 const pagesMenu = get<HTMLSelectElement>('page-picker'), picker = get<HTMLSelectElement>('object-picker');
 const drawing = get('drawing'), selection = get('selection');
+const diagram=element('div');
+drawing.before(diagram);
 const reviewPanel = questionWidget(get('ask'), get('records'));
 let index: CircuitIndex, board: ReturnType<typeof makeAnalysisContext>;
 let boardManuals:ManualPart[]=[];
@@ -91,7 +96,10 @@ function showConnections() {
     row.append(link('net:' + net.id, net.name || net.id, 'net'));
     for (const pin of net.endpoints) {
       const part = index.components.get(pin.componentId);
-      if (part) row.append(link('component:' + part.id, part.ref + '.' + pin.pin + (pin.pinName && pin.pinName !== pin.pin ? ' / ' + pin.pinName : ''), 'end'));
+      if (part){
+        const end=link('component:' + part.id, part.ref + '.' + pin.pin + (pin.pinName && pin.pinName !== pin.pin ? ' / ' + pin.pinName : ''), 'end');
+        end.dataset.pin=pin.pin;end.dataset.net=net.id;row.append(end);
+      }
     }
     list.append(row);
   }
@@ -207,17 +215,43 @@ function locateObject(key:string){
   selection.scrollIntoView({block:'nearest'});
 }
 get('guide-open').addEventListener('click',()=>openGuide(index,mode,undefined,locateObject,reviewPanel.boardAction(index)));
-function requestReview(details=false){
+function requestReview(details=false,point?:Point){
   const {page,schematic:s}=pages[Number(pagesMenu.value)];
-  openReview(index,{mode,key:picker.value,title:s.name,page:page.name,details,joint:s.joint,locate:locateObject,
+  openReview(index,{mode,key:picker.value,title:s.name,page:page.name,details,point,joint:s.joint,locate:locateObject,reviewModels:reviewPanel.reviewModels,
     choices:[...currentChoices().values()].map(c=>c.saved)});
 }
 get('pair-open').addEventListener('click',()=>requestReview());
+let pinState:PinState={stack:[]};
+function markPin(point:Point,path?:Trace){
+  const points=path?[point,...path.via,path.end]:[point];
+  const nets=path?.nets??[point.net];
+  if(art){
+    highlightArt(art,'component:'+point.id,undefined,{parts:points.map(p=>p.id),nets});
+    return;
+  }
+  for(const item of drawing.querySelectorAll<HTMLElement>('[data-key]')){
+    const lit=item.dataset.pin?points.some(p=>item.dataset.key==='component:'+p.id&&item.dataset.pin===p.pin&&item.dataset.net===p.net):
+      nets.some(n=>item.dataset.key==='net:'+n);
+    item.toggleAttribute('data-jp-lit',lit);
+  }
+  const first=drawing.querySelector<HTMLElement>('[data-jp-lit]');
+  if(first){
+    const dy=first.getBoundingClientRect().top-drawing.getBoundingClientRect().top;
+    if(dy<0||dy>drawing.clientHeight-50)drawing.scrollTop+=dy-28;
+  }
+}
 function renderCard(card: Card, references: ProjectReference[]) {
   selection.replaceChildren(element('h2', card.title, 'part-title'));
   if (card.detail) selection.append(element('div', card.detail, 'detail'));
   designWarning(selection,card.assembly);
   selection.append(roleLine(card),reviewActions(requestReview));
+  selection.append(pinWidget(index,picker.value,{state:pinState,expert:mode==='engineer',
+    diagram:art?undefined:(r,visit)=>{
+      const map=pinMap(index,r,visit,path=>markPin(r.at,path));
+      diagram.replaceChildren();
+      if(map)diagram.append(map);
+    },
+    review:point=>requestReview(true,point),models:reviewPanel.reviewModels,mark:markPin}));
   for (const reading of readings) {
     if (mode !== 'both' && mode !== reading.mode) continue;
     const section = element('section', undefined, 'reading');
@@ -258,10 +292,13 @@ function renderCard(card: Card, references: ProjectReference[]) {
   showDetails(sources, '全部端点（' + card.endpoints.length + '）', card.endpoints);
 }
 let lastFocus = '';
-function select() {
+function select(point?:Point) {
+  diagram.replaceChildren();
   const key = picker.value;
   get('guide-open').textContent=mode==='engineer'?'项目速览与整图导读':'整图导读';
   const focus = pagesMenu.value+'|'+key;
+  pinState.stop?.();
+  if(lastFocus!==focus||point)pinState={point,stack:[]};
   const pane = selection.closest('aside');
   if(lastFocus!==focus && pane)pane.scrollTop=0;
   lastFocus=focus;
@@ -278,11 +315,14 @@ function select() {
     selection.replaceChildren(element('p', '这张图还没有可点读的网表对象。'));
     reviewPanel.mount(selection, 'no-selection');
   }
-  if (art) highlightArt(art, key, card?.assembly);
+  if (art) {
+    if(!pinState.point||!point&&!pinState.stack.length)highlightArt(art, key, card?.assembly);
+  }
   else for (const button of drawing.querySelectorAll<HTMLElement>('[data-key]')) button.setAttribute('aria-pressed', String(button.dataset.key === key));
   showRecords((schematic.records ?? []).filter(r => r.key === key || r.key === 'board'));
 }
 function openPage() {
+  pinState.stop?.();pinState={stack:[]};
   calculationCards.clear();
   const { schematic, page } = pages[Number(pagesMenu.value)];
   index = new CircuitIndex(schematic.components, schematic.nets); board = makeAnalysisContext(index, 'board');
@@ -327,7 +367,9 @@ function openPage() {
 drawing.addEventListener('click', event => {
   const target = (event.target as Element).closest<HTMLElement>('[data-key]');
   if (target?.dataset.key) {
-    picker.value = target.dataset.key; select();
+    pinState.stop?.();pinState={stack:[]};
+    picker.value = target.dataset.key;
+    select(target.dataset.pin&&target.dataset.net?{id:picker.value.slice(10),pin:target.dataset.pin,net:target.dataset.net}:undefined);
     if (matchMedia('(max-width: 850px)').matches) picker.scrollIntoView({ block: 'start' });
   }
 });
@@ -345,7 +387,7 @@ get('zoom').addEventListener('click', event => {
   art.style.width = zoom * 100 + '%';
 });
 pagesMenu.addEventListener('change', openPage);
-picker.addEventListener('change', select);
+picker.addEventListener('change', ()=>select());
 if(project.revisionPair){
   const {before,after}=project.revisionPair;
   const original=project.schematics.find(s=>s.id===before),variant=project.schematics.find(s=>s.id===after);

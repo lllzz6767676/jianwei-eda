@@ -23,7 +23,10 @@ function inferPairs(s:Study){
     if(a.pair||!a.ends.length)continue;
     const key=a.name.toUpperCase(),last=key.slice(-1),prefix=key.slice(0,-1);
     const can=canBus.test(key),bare=bareUSB.test(key);
-    if(!(can||bare||sameChannel.test(key)))continue;
+    // A short prefix on a USB segment (for example, behind a series
+    // resistor) is not by itself sufficient to infer a pair.
+    const segmented=!sameChannel.test(key)&&/^[A-Z0-9_]{1,12}D\+$/.test(key);
+    if(!(can||bare||sameChannel.test(key)||segmented))continue;
     // Start only at positive polarity. Never choose arbitrarily between DN and DM.
     const suffixes=can&&last==='H'?['L']:last==='+'?['-']:last==='P'?['N','M']:[];
     const choices=suffixes.flatMap(end=>names.get(prefix+end)||[]);
@@ -31,6 +34,16 @@ function inferPairs(s:Study){
     const b=choices[0];
     if(b.pair||!b.ends.length||![a,b].every(n=>['普通','差分'].includes(n.kind)))continue;
     if(bare&&!a.ends.some(e=>s.role(e.part)==='port'&&usbPort(e.part)&&s.for(e.part).includes(b)))continue;
+    if(segmented){
+      const port=(x:Net,y:Net)=>x.ends.some(e=>active(e)&&s.role(e.part)==='port'&&usbPort(e.part)&&s.for(e.part).includes(y));
+      if(!port(a,b)){
+        const remote=(x:Net)=>x.ends.flatMap(e=>active(e)&&resistor(e.part)?s.for(e.part).filter(t=>t!==x):[]);
+        const plus=remote(a),minus=remote(b);
+        if(plus.length!==1||minus.length!==1||!plus[0].name.endsWith('D+')||
+          plus[0].name.slice(0,-1)+'-'!==minus[0].name||!port(plus[0],minus[0])||
+          !a.ends.some(e=>active(e)&&['mcu','chip'].includes(s.role(e.part))&&s.for(e.part).includes(b)))continue;
+      }
+    }
     if(can&&!a.ends.some(e=>s.for(e.part).includes(b)))continue;
     a.pair=b.name;b.pair=a.name;a.inferredPair=b.inferredPair=true;
     a.kind=b.kind='差分';
@@ -44,7 +57,10 @@ export function identifyCircuits(s:Study){
   for(const n of s.nets.values()){
     // A supply-looking name may actually label an isolated divider midpoint.
     // Require both resistors and a single controller. Never reclassify a shared rail.
-    if(!/^(?:V_?BAT|BATTERY)$/i.test(n.name)||n.ends.length!==3||n.ends.some(e=>!active(e)))continue;
+    const detect=/^(?:V_?)?BAT(?:T|TERY)?[_-](?:DET|SENSE|MON)$/i.test(n.name);
+    if(!detect&&!/^(?:V_?BAT|BATTERY)$/i.test(n.name)||n.ends.some(e=>!active(e))||n.pair)continue;
+    const shunts=detect?n.ends.filter(e=>cap(e.part)&&other(e,n)?.kind==='地'): [];
+    if(n.ends.length-shunts.length!==3)continue;
     const legs=n.ends.filter(e=>resistor(e.part));
     if(legs.length!==2||!connected(n,'mcu'))continue;
     const ends=legs.map(e=>other(e,n));
@@ -97,7 +113,7 @@ export function identifyCircuits(s:Study){
     if(s.role(p)!=='buck')continue;
     for(const n of ns)if(/^(?:SW|LX)[_-]\d+V\d*$/i.test(n.name)&&connected(n,'coil')&&n.kind==='普通')mark(n,'开关节点');
     // Unlabelled nets qualify only with a single direct inductor path to a known rail.
-    const sw=ns.filter(n=>/^\$\d+N\d+$/i.test(n.name)&&n.ends.some(e=>active(e)&&role(e)==='coil'&&other(e,n)?.kind==='供电'));
+    const sw=ns.filter(n=>/^(?:\$\d+N\d+|N\$\d+)$/i.test(n.name)&&n.ends.some(e=>active(e)&&role(e)==='coil'&&other(e,n)?.kind==='供电'));
     if(sw.length===1&&sw[0].kind==='普通'&&!ns.some(n=>n.kind==='开关节点'))mark(sw[0],'开关节点');
     const switches=ns.filter(n=>n.kind==='开关节点'&&connected(n,'coil'));
     if(!switches.length)continue;

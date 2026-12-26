@@ -27,7 +27,7 @@ export function installNativeSetup(form:HTMLFormElement, events:Events) {
     <small class="native-to"></small>
     <label class="native-save"><input name="apiRemember" type="checkbox">在本机加密记住，下次自动连接</label>
     <button name="apiConnect" type="button">连接并读取模型</button>
-    <small>在扩展配置勾选「允许外部交互」。连接时仅读取模型列表。点「开始」后才发送问题和接线，可能产生费用。公用电脑请勿勾选记住。</small>
+    <small>在扩展配置勾选「允许外部交互」。连接时仅读取模型列表。完成设置后自动点读，切换选区和模式可能计费。公用电脑请勿勾选记住。</small>
   </div>
   <div class="native-manage"><span></span><button type="button" name="apiChange">更换连接</button>
     <button type="button" name="apiRestore">重新连接</button><button type="button" name="apiForget">清除本机密钥</button></div>

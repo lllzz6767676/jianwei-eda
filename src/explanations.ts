@@ -146,8 +146,14 @@ export function busPullup(index: CircuitIndex, part: Component, pins = connectio
     const far = pins.find(p => p !== signal)!;
     if (!groundName.test(far.net.name) && (supplyName.test(far.net.name) || chipPin(index,far.net,/^(?:VCCA?|VCCB|VDD|VIO)$/i)))
       return { signal, input, far, rail: far.net };
-    if (far.net.endpoints.length !== 2 || groundName.test(far.net.name)) continue;
-    const bridgePin = far.net.endpoints.find(p => p.componentId !== part.id);
+    if (groundName.test(far.net.name)) continue;
+    // Several lines can share a switched bias supply. A shared rail is
+    // evidence of a possible path, not evidence the jumper is closed.
+    const peers=far.net.endpoints.filter(p=>p.componentId!==part.id);
+    if(peers.length!==1&&!/^(?:[a-z0-9]+[_-])+(?:VCC|VDD)$/i.test(far.net.name))continue;
+    const candidates=peers.filter(e=>kind(index.components.get(e.componentId))!=='resistor');
+    if(candidates.length!==1)continue;
+    const bridgePin = candidates[0];
     const jumper = bridgePin && index.components.get(bridgePin.componentId);
     if (!jumper || jumper.excluded || !/jumper|solder.?bridge|焊桥|跳线/i.test([jumper.model, jumper.description].join(' '))) continue;
     const otherPins = connections(index, jumper);
@@ -391,9 +397,14 @@ export function reviewConnections(index: CircuitIndex, part: Component, pins = c
   if (!closest) return {connected: ref + ' 的引脚在这份网表里都没有连到其他器件。', loss: '',
     check: '请核对这些引脚是否通过其他图页或板外接线参与工作。', limited: true as const};
   const {pin,peer} = closest;
-  return {connected: ref + ' 的 ' + pin.endpoint.pin + ' 脚与' + plainPin(index,peer) + ' 直接相连。',
-    loss: '留空后，' + ref + ' 不再接入 ' + netName(pin.net) + '。', check: '还需确认这个脚在 ' + (part.model || ref) +
-      ' 上负责输入、输出还是供电，才能判断' + partRef(index,peer) + ' 的哪项功能会受影响。', limited:true as const};
+  const tag=ref+'.'+pin.endpoint.pin+(pin.endpoint.pinName&&pin.endpoint.pinName!==pin.endpoint.pin?'（'+pin.endpoint.pinName+'）':'');
+  const signal=netName(pin.net),peerTag=partRef(index,peer)+'.'+peer.pin;
+  const other=pins.find(x=>x.net!==pin.net);
+  const check=!preferred.length?'对照电源树和回流，核实 '+tag+' 的供电域。':
+    pins.length===2&&other?'核对 '+signal+' 与 '+netName(other.net)+' 间的器件特性和其他支路。':
+    '从 '+peerTag+' 核对 '+signal+' 的信号来源，再查 '+tag+' 的脚表。';
+  return {connected:tag+' 与'+plainPin(index,peer)+' 同接 '+signal+'。',
+    loss:'不装 '+ref+' 会移去它在该网上的接点，其他端点间的接线保留。',check,limited:true as const};
 }
 
 function trace(index: CircuitIndex, net: Net, endpoints: Endpoint[]): string {

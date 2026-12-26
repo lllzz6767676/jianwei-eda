@@ -1,7 +1,13 @@
+import {assemblyExclusion} from '../pcb/src/assembly-flags';
+import {importedPassive} from '../pcb/src/imported-label';
+
 export interface Component {
   id: string;
   ref: string;
   model: string;
+  footprint?: string;
+  partLabel?: string;
+  symbolConflict?: string;
   value?: string;
   partNumber?: string;
   description?: string;
@@ -130,26 +136,39 @@ export function firstText(...values: unknown[]): string | undefined {
 }
 
 export function componentMetadata(props: Row): Omit<Component, 'id' | 'ref' | 'sheetId'> {
-  const flag=(v:unknown)=>String(v??'').trim().toLowerCase();
-  const no=(v:unknown)=>['no','false','0','否'].includes(flag(v));
-  const dnp=['dnp','dni','不贴装','不装配'].includes(flag(props.Value))||[props.DNP,props.DNI,props['Do Not Populate'],props['不贴装']].some(v=>['yes','1','true','是','dnp','dni'].includes(flag(v))) ||
-    no(props.Populate) || ['dnp','dni','不贴装','不装配'].includes(flag(props.Assembly));
-  const noBom=[props['Add into BOM'],props['Add to BOM'],props['BOM'],props['加入BOM']].some(no);
+  const excluded=assemblyExclusion(props);
+  const conflict=importConflict(props);
   const supplier = firstText(props.Supplier);
   const supplierCode = firstText(props['LCSC Part #'], props['LCSC Part Number'],
     !supplier || /LCSC|立创/i.test(supplier) ? props['Supplier Part'] : undefined);
   return {
     model: firstText(props['Manufacturer Part'], props['Manufacturer Part Number'], props.model, props.DeviceName, props.Name, props.Value) ?? '',
-    value: firstText(props.Value),
+    ...(firstText(props['Origin Footprint'],props.FootprintName)?{footprint:firstText(props['Origin Footprint'],props.FootprintName)}:{}),
+    ...(props['Origin Footprint']&&firstText(props.Name)?{partLabel:firstText(props.Name)}:{}),
+    ...(conflict?{symbolConflict:conflict}:{}),
+    value: firstText(props.Value)??(!props.Value?importedPassive(firstText(props.Designator)??'',props.Name,props['Origin Footprint']):undefined),
     ...(/(?:^|[_ -])(?:STACKABLE|SHIELD(?:[_ -]HEADERS?)?|VIAS[_ -]ONLY|BOARD[_ -]SOCKET)(?:[_ -]|$)/i.test(
       firstText(props.FootprintName,props['Origin Footprint'])??'')?{boardFootprint:true as const}:{}),
-    ...(dnp ? {excluded:'dnp' as const} : noBom ? {excluded:'no-bom' as const} : {}),
+    ...(excluded ? {excluded} : {}),
     partNumber: supplierCode && /^C[1-9]\d*$/i.test(supplierCode) ? supplierCode.toUpperCase() : undefined,
     description: firstText(props.Description, props['LCSC Part Name'], props.DeviceName, props.FootprintName),
     ...(firstText(props['LCSC Part Name']) && firstText(props.Description) ? { catalogName: firstText(props['LCSC Part Name']) } : {}),
     ...(/^TP(?:\d|_)/i.test(firstText(props.Designator) ?? '') && /^(?:TP|TESTPOINT)[_ -].*NO[_ -]?PASTE/i.test(firstText(props.FootprintName) ?? '') ? {bareTestPad:true as const} : {}),
     productUrl: firstText(props['LCSC URL'], props['Supplier Link'], props['Supplier URL'], props.Datasheet, props.Link),
   };
+}
+
+// A reused library symbol can describe a different IC. Compare complete
+// numeric stems within one family, ignoring suffixes such as package codes.
+function importConflict(props:Row){
+  if(!props['Origin Footprint']||!/^(?:U|IC)\$?\d/i.test(firstText(props.Designator)||''))return;
+  const label=firstText(props['Manufacturer Part'],props['Manufacturer Part Number'],props.Value,props.Name);
+  const stem=label?.match(/^([A-Z]{2,7})(\d{3,})[A-Z\d-]*$/i);
+  if(!stem)return;
+  const parts=(firstText(props.DeviceName)||'').split(/[_\s]+/);
+  const ids=parts.map(s=>s.match(/^([A-Z]{2,7})(\d{3,})[A-Z\d-]*$/i)).filter(m=>m&&m[1].toUpperCase()===stem[1].toUpperCase());
+  if(ids.length===1&&ids[0]![2]!==stem[2])
+    return '器件标注 '+label+' 与库符号 '+ids[0]![0]+' 的型号不同。请按实际料号和封装核对脚号，暂不采用符号脚名判断功能。';
 }
 
 function resistorSections(props: Row, raw: unknown): Component['resistorSections'] {

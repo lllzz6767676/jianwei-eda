@@ -30,6 +30,23 @@ export function coupling(s:Study,n:Net){
 
 // A series part separates two nets. Describe both sides, but keep comparison,
 // selection and length measurement strictly within the clicked net.
+// The generic 'buck' role includes boost converters. Only discuss the input
+// commutation loop for a known step-down family with corroborating connections.
+export function stepDownNode(s:Study,n:Net){
+  if(n.kind!=='开关节点'||n.bridgeSwitch||n.gate)return false;
+  const parts=n.ends.filter(e=>!e.part.assembly);
+  const switches=parts.filter(e=>s.role(e.part)==='buck');
+  const coils=parts.filter(e=>s.role(e.part)==='coil');
+  if(switches.length!==1||coils.length!==1)return false;
+  const ic=switches[0].part;
+  if(!/^(?:XC925[78][AB]|TLV62569|TPS548A20|LM2596|MP1584)/i.test(ic.model))return false;
+  const out=s.for(coils[0].part).find(t=>t!==n);
+  if(out?.kind!=='供电')return false;
+  const ports=s.for(ic);
+  return ports.some(t=>t.kind==='地')&&ports.some(t=>t!==out&&t.kind==='供电'&&
+    t.ends.some(e=>!e.part.assembly&&/^C\d/i.test(e.part.ref)&&e.part.pads.length===2&&
+      s.for(e.part).some(z=>z.kind==='地'&&ports.includes(z))));
+}
 export function series(s:Study,n:Net){
   if(n.kind!=='射频'&&n.kind!=='差分')return;
   const bridges=n.ends.flatMap(e=>{
@@ -108,6 +125,7 @@ export function netContext(s:Study,n:Net){
   }
   if(n.kind==='开关节点'){
     const coil=component(s,n,'coil'),ic=component(s,n,'buck')||component(s,n,'charger');
+    if(ic&&coil&&stepDownNode(s,n))return '按型号和接线推断为降压级。'+endName(ic)+' 到 '+endName(coil)+' 是电压快速切换的支路。另查输入旁路电容、开关器件和功率地之间的高频换流回路。';
     if(ic&&coil&&/^MT3608/i.test(ic.part.model)){
       const diode=n.ends.find(e=>!e.part.assembly&&/^D\d/i.test(e.part.ref)&&e.part.pads.length===2);
       if(diode)return endName(ic)+'、'+endName(coil)+' 和 '+endName(diode)+' 同属升压开关节点。收小开关铜面，核对整流二极管与输出电容的脉冲回路。';

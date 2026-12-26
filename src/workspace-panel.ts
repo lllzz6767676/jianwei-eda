@@ -21,10 +21,15 @@ function display(state:PanelState){
     window.scrollTo(0,0);
   }
   current=state;
+  document.dispatchEvent(new CustomEvent('jw-document',{detail:state}));
   const reviewing=health?.update(state);
   bar.hidden=false;
   schematic.hidden=state.side!=='sch';
   board.hidden=state.side!=='pcb';
+  const guide=document.getElementById('guide-open');
+  if(guide)guide.hidden=state.side!=='sch'||!!reviewing;
+  const menu=document.querySelector<HTMLButtonElement>('#jr-tools');
+  if(menu){menu.disabled=state.busy||!state.side;menu.hidden=!!reviewing;}
   schematic.inert=board.inert=state.busy;
   for(const button of buttons){
     const active=!reviewing&&state.side===button.dataset.side;
@@ -44,8 +49,8 @@ if(typeof eda!=='undefined'){
   const ai=document.createElement('button');
   ai.id='jw-ai-open';
   ai.type='button';
-  ai.textContent='AI 点读';
-  ai.title='设置原理图模型和分析方式';
+  ai.textContent='AI 设置';
+  ai.title='AI 点读设置';
   document.querySelector('.jw-tools-main')!.append(ai);
   for(const button of buttons)button.onclick=()=>{
     health?.close();

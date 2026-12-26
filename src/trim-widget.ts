@@ -34,6 +34,8 @@ export function trimWidget(index:CircuitIndex,plan:BoardPlan,focus:(ref:string)=
     event.preventDefault();clear();
     try{
       const report=previewTrim(index,plan,omit.value,keep.value);
+      const conflicts=report.items.filter(item=>item.status==='keep');
+      if(conflicts.length)out.append(node('p','保留冲突 · '+conflicts.map(item=>item.refs).join('、')+' 已要求保留。以下仅演示强行去掉的后果。','jw-caution'));
       if(report.missing.length)out.append(node('p','未匹配到可核对的功能或位号 · '+report.missing.join('、')+'。请改用图上位号。','jw-caution'));
       if(report.ambiguous.length)out.append(node('p','位号重复 · '+report.ambiguous.join('、')+'。请先区分图页。','jw-caution'));
       if(!report.items.length)return;

@@ -151,6 +151,7 @@ export function openBoard(input:BoardInput,actions:Actions) {
       const v=decision(f);
       row.classList.toggle('jw-chosen',isCandidate(f));
       state.textContent=v.status;
+      if(row.isConnected&&(range.value==='selected'&&!isCandidate(f)||range.value==='review'&&v.status!=='待确认'))renderList();
       reason.textContent=f.blocked||p.omissionReview||(allowed?v.reason:(p.advice||p.verify||v.reason));
       checks.hidden=f.intent.goal!=='omit';
       picks.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.goal===f.intent.goal)));
@@ -234,11 +235,12 @@ export function openBoard(input:BoardInput,actions:Actions) {
     try {
       const f=file.files?.[0];
       if(!f||f.size>5242880)throw Error('请选择不超过 5 MB 的 CSV 或 TSV。');
-      const rows=parseQuoteSheet(await f.text(),{quotedAt:date.value,source:'手动导入'});
+      if(!f.size)throw Error('报价文件为空。');
+      const rows=parseQuoteSheet(new TextDecoder('utf-8',{fatal:true}).decode(await f.arrayBuffer()),{quotedAt:date.value,source:'手动导入'});
       const byCode=new Map(quotes.map(q=>[q.code,q]));
       rows.forEach(r=>byCode.set(r.code,r));quotes=[...byCode.values()];refresh();
       msg.textContent='已读取 '+rows.length+' 个料号，仅本窗口优先使用。';
-    }catch(e){msg.textContent=e instanceof Error?e.message:'无法读取报价。';}
+    }catch(e){msg.textContent=e instanceof TypeError?'请将报价单另存为 UTF-8 CSV 或 TSV 后再导入。':e instanceof Error?e.message:'无法读取报价。';}
   });
   guide.append(el('p','UTF-8 表头可用「商品编号、型号、阶梯数量、单价、起购数量、购买倍数」。选择报价日期和文件。'),date,file,imp);
   const only=el('input'),onlyLabel=el('label');

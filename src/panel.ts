@@ -1,4 +1,8 @@
 import {boardPaths} from './device-path';
+import {enrichCard} from './component-route';
+import {readingDesk} from './reading-desk';
+import {pinWidget,type PinState} from './pin-widget';
+import type {Point} from './pin-reading';
 import { explainTerms } from './reading-terms';
 import {roleLine} from './stage-widget';
 import {openReview,reviewActions} from './review-space';
@@ -24,7 +28,8 @@ import { BoardPlan } from './board-plan';
 import { openBoard } from './board-widget';
 
 const selection = document.querySelector<HTMLElement>('#selection')!;
-const reviewPanel = questionWidget(document.querySelector<HTMLElement>('#ask')!,undefined,installNativeSetup);
+const inEditor=!!document.getElementById('jw-workspace');
+const reviewPanel = questionWidget(document.querySelector<HTMLElement>('#ask')!,undefined,installNativeSetup,inEditor);
 const aiOpen=document.querySelector<HTMLButtonElement>('#jw-ai-open');
 if(aiOpen){
   aiOpen.onclick=reviewPanel.openSettings;
@@ -43,6 +48,9 @@ let send: (request: Request) => void = () => undefined;
 const catalog = catalogWidgets(catalogSnapshot.rows, record => send({ action: 'catalog-record', record }));
 let marketCard: {key:string; sections:ReturnType<typeof catalog.render>} | undefined;
 let activeSelection: string | undefined;
+let pins:{revision:number;mode:string;node:HTMLElement;state:PinState;ix:CircuitIndex;signature:string}|undefined;
+function clearPins(){pins?.state.stop?.();pins?.node.remove();pins=undefined;}
+document.addEventListener('jw-leave-schematic',clearPins);
 let calculationCache: { key: string; widget: HTMLDetailsElement } | undefined;
 let assemblyCache: { token: string; intent: string; options?: string; widget: HTMLElement } | undefined;
 
@@ -68,12 +76,15 @@ function requestGuide(key?:string){
   send({action:'guide',key});
 }
 document.querySelector<HTMLButtonElement>('#guide-open')!.onclick=()=>requestGuide();
-function requestReview(details=false){
+function requestReview(details=false,point?:Point){
   notice.hidden=false;notice.textContent='核对同一板组。将临时打开 PCB 并返回本页…';
-  send({action:'pair',selectionKey:activeSelection,details});
+  send({action:'pair',selectionKey:activeSelection,details,point});
 }
 document.querySelector<HTMLButtonElement>('#pair-open')!.onclick=()=>requestReview();
+export const desk=inEditor?readingDesk({settings:reviewPanel.openSettings,models:reviewPanel.reviewModels,
+  guide:()=>requestGuide(),board:()=>document.getElementById('board-open')!.click(),pair:p=>requestReview(true,p)}):undefined;
 function render(view: View): void {
+  if(desk&&view.mode==='both')view={...view,mode:'beginner'};
   if(view.invalidateReview){
     const review=document.querySelector<HTMLDialogElement>('dialog.jw-trial[data-live][open]');
     if(review){
@@ -85,14 +96,14 @@ function render(view: View): void {
   if(view.pairData){
     notice.hidden=true;
     const data=view.pairData;
-    openReview(new CircuitIndex(data.components,data.nets),{...data,mode:view.mode,
-      reload:()=>requestReview(),jump:expected=>send({action:'pair',expected})});
+    openReview(new CircuitIndex(data.components,data.nets),{...data,mode:view.mode,locationOnly:!!desk,reviewModels:desk?undefined:reviewPanel.reviewModels,
+      reload:()=>requestReview(!!data.details,data.point),jump:expected=>send({action:'pair',expected})});
     return;
   }
   if(view.guideData){
     const {components,nets,key}=view.guideData;
     const index=new CircuitIndex(components,nets);
-    openGuide(index,view.mode,key,undefined,reviewPanel.boardAction(index));
+    openGuide(index,view.mode,key,undefined,desk?undefined:reviewPanel.boardAction(index));
     return;
   }
   const guide=document.querySelector<HTMLButtonElement>('#guide-open')!;
@@ -105,7 +116,7 @@ function render(view: View): void {
     link.onclick=()=>requestGuide(route.key);
     overview.append(link);
   }
-  overview.hidden=!overview.childElementCount;
+  overview.hidden=!!desk||!overview.childElementCount;
   const input=view.planning;
   if(input)openBoard({...input,catalog:[...catalogSnapshot.rows,...input.catalog]},{
     lookup:catalog.lookup,
@@ -133,9 +144,11 @@ function render(view: View): void {
   notice.classList.toggle('review-alert', attention);
   if (attention && !notice.hidden) notice.setAttribute('role','alert');
   else notice.setAttribute('role','status');
-  const card = view.card;
+  let card = view.card;
   reviewPanel.update(view.analysis,card?.needsModelSummary,view.mode);
   if (!card) {
+    desk?.render({key:'empty',view,facts:element('div'),price:element('div')});
+    clearPins();
     calculationCache = undefined;
     assemblyCache = undefined;
     activeSelection = undefined;
@@ -150,7 +163,7 @@ function render(view: View): void {
       };
       selection.append(retry);
     }
-    reviewPanel.mount(selection, 'no-selection');
+    if(!desk)reviewPanel.mount(selection, 'no-selection');
     return;
   }
 
@@ -170,8 +183,23 @@ function render(view: View): void {
   const beginner = view.mode === 'beginner';
   if (card.detail) top.append(element('p', beginner && card.kind === 'net' ? `连着 ${card.endpoints.length} 个引脚` : card.detail, 'sub'));
   article.append(top);
+  const data=view.pinData;
+  const signature=data?JSON.stringify([data.key,data.pin,data.components,data.nets]):'';
+  if(!data||changed||data.revision!==pins?.revision||signature!==pins?.signature)clearPins();
+  if(data){
+    if(!pins||pins.mode!==view.mode){
+      const state:PinState=pins?.state??{stack:[]};
+      const ix=pins?.ix??new CircuitIndex(data.components,data.nets);
+      const node=desk?element('div'):pinWidget(ix,data.key,{state,pin:data.pin,
+        expert:view.mode==='engineer',review:point=>requestReview(true,point),models:reviewPanel.reviewModels});
+      pins={node,state,mode:view.mode,revision:data.revision,ix,signature};
+    }
+    card=enrichCard(pins.ix,data.key,card);
+  }
+  if(!desk){
   designWarning(article,card.assembly);
   article.append(roleLine(card),reviewActions(requestReview));
+  if(data&&pins)article.append(pins.node);
   for (const reading of readings) {
     if (view.mode !== 'both' && view.mode !== reading.mode) continue;
     const section = element('div', undefined, 'reading');
@@ -186,11 +214,13 @@ function render(view: View): void {
     detail.open=oldDetails.has(detail.id);
     article.append(detail);
   }
-  const sources = reviewPanel.mount(article, JSON.stringify([view.mode, view.analysis?.selected, card.title]),card);
+  }
+  const sources = desk?element('div',undefined,'jr-sources'):reviewPanel.mount(article, JSON.stringify([view.mode, view.analysis?.selected, card.title]),card);
+  const pricing=desk?element('div'):article;
   const marketKey=JSON.stringify([card.identity, card.handbook,card.title]);
   if (marketCard?.key!==marketKey) marketCard={key:marketKey,sections:catalog.render(card)};
   sources.append(marketCard.sections.manuals);
-  article.append(marketCard.sections.price);
+  pricing.append(marketCard.sections.price);
   const review = view.assemblyReview;
   if (review && card.assembly) {
     const options = JSON.stringify(review.options);
@@ -202,7 +232,7 @@ function render(view: View): void {
       }, review.ref ? { ref: review.ref,options:review.options, remove: (scope,chosen) => send({ action: 'remove', token: review.token, scope,chosen }) } : undefined);
       assemblyCache = { token: review.token, intent: JSON.stringify(review.intent), options, widget };
     }
-    article.append(assemblyCache.widget);
+    if(!desk)article.append(assemblyCache.widget);
   } else assemblyCache = undefined;
 
   const keyEndpoints = card.mainEndpoints?.length ? card.mainEndpoints : card.endpoints.slice(0, 6);
@@ -254,7 +284,11 @@ function render(view: View): void {
       });
       details.append(link);
     }
-    article.append(details);
+    pricing.append(details);
+  }
+  if(desk){
+    desk.render({ix:pins?.ix,view,key,card,assembly:assemblyCache?.widget,facts:sources,price:pricing});
+    return;
   }
   selection.replaceChildren(article);
   // Start a new selection at the explanation. Keep the reading position for price and mode updates.
@@ -268,14 +302,19 @@ form.addEventListener('submit', async event => {
   const data = new FormData(form);
   const file = data.get('sheet');
   const date = data.get('quotedAt');
-  if (!(file instanceof File) || !file.size || typeof date !== 'string' || !date) return;
+  const report=(msg:string)=>{
+    if(desk?.priceNote(msg))return;
+    notice.textContent=msg;notice.hidden=false;
+  };
+  if (!(file instanceof File) || !file.size) return report('报价文件为空，请选择有内容的 CSV 或 TSV。');
+  if(typeof date !== 'string' || !date)return report('请填写报价日期。');
   try {
     if (file.size > 5_000_000) throw new Error('请选择 5 MB 以内的报价单。');
     const text = new TextDecoder('utf-8', { fatal: true }).decode(await file.arrayBuffer());
+    report('正在核对报价单…');
     send({ action: 'import', text, quotedAt: date, filename: file.name });
   } catch (error) {
-    notice.textContent = error instanceof TypeError ? '请将报价单另存为 UTF-8 CSV 或 TSV 后再导入。' : String(error);
-    notice.hidden = false;
+    report(error instanceof TypeError ? '请将报价单另存为 UTF-8 CSV 或 TSV 后再导入。' : String(error));
   }
 });
 
@@ -313,6 +352,7 @@ async function preview(): Promise<void> {
     const ticket = ++generation;
     const [kind, ...parts] = picker.value.split(':');
     view.selectionKey = picker.value;
+    view.pinData={...fixture,key:picker.value,revision:ticket};
     const id = parts.join(':');
     const component = index.components.get(id);
     const net = index.nets.get(id);
@@ -333,7 +373,7 @@ async function preview(): Promise<void> {
   send = request => {
     if(request.action==='pair'){
       notice.hidden=true;
-      openReview(index,{mode:view.mode,title:'离线预览',key:picker.value,page:'教学图',details:request.details});return;
+      openReview(index,{mode:view.mode,title:'离线预览',key:picker.value,page:'教学图',point:request.point,details:request.details,reviewModels:reviewPanel.reviewModels});return;
     }
     if(request.action==='guide'){openGuide(index,view.mode,request.key,undefined,reviewPanel.boardAction(index));return;}
     if (request.action === 'plan-scan') {

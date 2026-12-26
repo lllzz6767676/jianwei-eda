@@ -131,6 +131,14 @@
 .jw-trial select,.jw-trial input { flex:1 1 95px; border:1px solid var(--line); border-radius:var(--radius); height:30px; width:100%; padding:4px 7px; font:inherit; background:white; color:var(--ink); }
 .jw-trial .jw-highlight { background:var(--soft); border-radius:var(--radius); padding:12px 15px; margin:12px 0; }
 .jw-trial .jw-highlight.changed { background:#fff0db; }
+.jw-trial .jw-impact {margin:12px 0;overflow-wrap:anywhere}
+.jw-trial .jw-impact-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:10px;margin:9px 0}
+.jw-trial .jw-impact-net {border:1px solid var(--line);border-top:3px solid #748ba3;border-radius:var(--radius);background:#fff;padding:8px 12px;min-width:0}
+.jw-trial .jw-impact-net:nth-child(2) {border-top-color:#117b71}
+.jw-trial .jw-impact-net h3 span {display:inline-block;color:#344f68;background:#edf2f7;border-radius:5px;margin-right:8px;padding:1px 6px;font-size:12px}
+.jw-trial .jw-impact-net:nth-child(2) h3 span,.jw-trial .jw-impact-net .jw-assume {color:#075e54;background:#edf9f6}
+.jw-trial .jw-impact-net .jw-assume {padding:6px 9px;border-radius:6px}
+.jw-trial .jw-impact-net details {font-size:13px;margin:7px 0 3px;padding:5px 8px;box-shadow:none}
 .jw-trial h2,.jw-trial h3,.jw-trial p { color:inherit; line-height:1.55; margin:5px 0; font-size:inherit; }
 .jw-trial h2 {font-size:16px;}
 .jw-trial h3 {font-size:14px;}
@@ -212,3 +220,21 @@
 .jw-guide .jw-list button[aria-pressed=true] { border-color:var(--edge); border-left:3px solid var(--accent) }
 .jw-guide .jw-filter { padding:5px 8px; }
 .jw-guide .jw-filter:focus { border-color:var(--accent); outline:0; box-shadow:inset 0 0 0 1px var(--edge) }
+.jw-trial .jw-dc-fields {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:8px 12px;margin:9px 0 14px;}
+.jw-trial .jw-dc-fields label {display:block;overflow-wrap:anywhere;font-size:13px;}
+.jw-trial .jw-dc-fields input,.jw-trial .jw-dc-fields select {display:block;margin-top:4px;}
+.jw-trial .jw-dc-wide {grid-column:1/-1;overflow-wrap:anywhere;}
+.jw-trial #dc-run {background:var(--accent);color:white;}
+.jw-trial #dc-result {overflow-wrap:anywhere;margin-top:8px;}
+.jw-trial #dc-result .jw-impact-grid {grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));}
+
+.jw-trial .jw-junction {border:1px solid var(--line);border-radius:6px;padding:8px 10px;background:var(--subtle)}
+.jw-trial .jw-junction .jw-dc-fields {margin:0;align-items:center}
+.jw-trial .jw-junction span,.jw-trial .jw-junction small {font-size:12px;color:var(--muted)}
+.jw-trial #dc-scan {margin-bottom:12px}
+.jw-trial .jw-dc-plot {background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:12px;margin-top:12px;font-variant-numeric:tabular-nums}
+#dc-result .jw-dc-curve {max-width:620px;margin:8px auto}
+#dc-result .jw-dc-plot svg {width:100%;height:auto;background:#f6f9fc;margin:0;display:block;fill:#415a70;stroke:none;font:12px Arial,sans-serif}
+#dc-result .jw-dc-plot svg text {stroke:none}
+#dc-result .jw-dc-plot input[type=range] {display:block;border:0;margin:0 0 0 calc(18.27% - 8px);padding:0;width:calc(75% + 16px);accent-color:var(--link);cursor:pointer}
+.jw-trial .jw-dc-plot output {display:block;white-space:pre-line;background:var(--subtle);padding:8px 10px;margin:6px 0}

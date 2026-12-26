@@ -11,7 +11,7 @@ const exec = promisify(execFile);
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const sourcePath = 'upstream/Hardware/ProPrj_stm32_2025-12-13.epro';
 
-async function check({ eda, packagePath, sha256, out, featureRemoval = false }) {
+async function check({ eda, packagePath, sha256, out, featureRemoval = false, headless = false }) {
   const phases = featureRemoval ? ['delete-feature'] : ['inspect', 'export-original', 'rewire', 'delete', 'export'];
   const bytes = await fs.readFile(packagePath);
   const packageSha256 = hash(bytes);
@@ -61,11 +61,12 @@ async function check({ eda, packagePath, sha256, out, featureRemoval = false }) 
     'if (!tab || !await eda.dmt_EditorControl.waitForDocumentReady(tab)) throw Error("原理图 P1 未就绪");',
     'return {projectId:item.uuid,pageId:page.uuid,page:page.name,version:eda.sys_Environment.getEditorCurrentVersion()};',
   ].join('\n'));
-  const opened = await cli('open', ...(featureRemoval ? ['--headless', 'true'] : []));
+  const hidden=featureRemoval||headless;
+  const opened = await cli('open', ...(hidden ? ['--headless', 'true'] : []));
   const sessionId = opened.sessionId;
   assert(sessionId && !before.some(row => row.sessionId === sessionId), 'CLI 返回已有会话，停止验收');
   const testSession = (await cli('session', 'list')).find(row => row.sessionId === sessionId);
-  assert(testSession?.origin === 'cli' && Boolean(testSession.headless) === featureRemoval && !testSession.path, '无法确认新会话与其他工程隔离');
+  assert(testSession?.origin === 'cli' && Boolean(testSession.headless) === hidden && !testSession.path, '无法确认新会话与其他工程隔离');
   const invoke = (file, timeout) => cli('invoke', '--session', sessionId, '--code-file', file, '--timeout', String(timeout));
   let result;
   try {
@@ -175,12 +176,18 @@ async function check({ eda, packagePath, sha256, out, featureRemoval = false }) 
     }
   } finally {
     const target = (await cli('session', 'list')).find(row => row.sessionId === sessionId);
-    if (target?.origin === 'cli' && Boolean(target.headless) === featureRemoval && (!target.path || path.resolve(target.path).startsWith(stage + path.sep))) {
+    if (target?.origin === 'cli' && Boolean(target.headless) === hidden && (!target.path || path.resolve(target.path).startsWith(stage + path.sep))) {
       await cli('session', 'close', '--session', sessionId, '--destroy');
     }
     const after = await cli('session', 'list');
     const stillLive = new Set(after.filter(row => row.status === 'alive').map(row => row.sessionId));
-    assert(priorLive.every(row => stillLive.has(row.sessionId)), '已有 EDA 会话发生变化');
+    const missing=priorLive.filter(row=>!stillLive.has(row.sessionId));
+    const audit={before:priorLive.length,after:stillLive.size,missing:missing.length,testSessionClosed:!stillLive.has(sessionId)};
+    await fs.writeFile(path.join(stage,'session-audit.json'),JSON.stringify(audit,null,2)+'\n');
+    if(missing.length||!audit.testSessionClosed){
+      await fs.writeFile(path.join(stage,'native-failed.json'),JSON.stringify({...result,audit},null,2)+'\n');
+    }
+    assert(!missing.length,'已有 EDA 会话发生变化');
     assert(!stillLive.has(sessionId), '本次测试会话未清理');
   }
   const record = path.join(stage, 'native-acceptance.json');
@@ -193,11 +200,11 @@ async function check({ eda, packagePath, sha256, out, featureRemoval = false }) 
 if (require.main === module) {
   const { values } = parseArgs({ options: {
     ...Object.fromEntries(['eda', 'package', 'sha256', 'out'].map(name => [name, { type:'string' }])),
-    'feature-removal': { type: 'boolean' },
+    'feature-removal': { type: 'boolean' }, headless:{type:'boolean'},
   } });
   if (!values.package) throw new Error('用法 node scripts/check-native-release.cjs --package build/dist/扩展.eext [--sha256 摘要] [--eda EDA.exe]');
   check({ eda: values.eda || process.env.READER_EDA || (process.platform === 'win32' ? 'lceda-pro.exe' : 'lceda-pro'),
     packagePath: path.resolve(values.package), sha256: values.sha256, out: path.resolve(values.out || 'build/host/native-release'),
-    featureRemoval: values['feature-removal'] })
+    featureRemoval: values['feature-removal'], headless:values.headless })
     .catch(error => { console.error(error.message); process.exitCode = 1; });
 }

@@ -21,6 +21,7 @@
       <strong>图板联合体检</strong>
       <button id="jh-text" hidden>查看报告</button>
       <button id="jh-again" class="jh-action">重新体检</button>
+      <button id="jh-back">返回点读</button>
     </div>
     <div id="jh-msg" role="status"></div>
     <div id="jh-info" hidden>
@@ -43,6 +44,10 @@
 <div id="jw-pcb" hidden></div>
 <template id="jw-pcb-template">
   <style>/*BOARD_STYLE*/
+    .jr-answer{padding:10px 12px;background:white;margin:6px 0;border:1px solid #d9e3f0;border-radius:8px}
+    .jr-answer p{margin:6px 0 0;font-size:14px;line-height:1.75;white-space:pre-line;overflow-wrap:anywhere}
+    .jr-by{color:#2869b8}.jr-again{margin-left:8px}
+    .jr-answer[hidden],.fm-tip [hidden],.jp-main [hidden],.jw-local-role[hidden]{display:none!important}
     #summary { text-wrap:balance; word-break:keep-all; }
   </style>
   <div class="native"><!--BOARD_PANEL--></div>

@@ -1,6 +1,6 @@
 {
   "name": "schematic-reader",
-  "version": "2.21.2",
+  "version": "2.35.0",
   "private": true,
   "license": "MIT",
   "browser": {
@@ -55,12 +55,15 @@
     "demos": "node scripts/build-demos.cjs",
     "ai": "node scripts/model.cjs",
     "examples": "node scripts/model.cjs examples",
-    "matrix": "node scripts/matrix.cjs"
+    "matrix": "node scripts/matrix.cjs",
+    "check:point": "python -B scripts/check-point-reader.py"
   },
   "devDependencies": {
+    "@gfx/zopfli": "^1.0.15",
     "@jlceda/pro-api-types": "0.4.33",
     "esbuild": "0.28.2",
     "jszip": "3.10.1",
+    "tiny-inflate": "1.0.3",
     "typescript": "5.9.3"
   },
   "dependencies": {

@@ -23,7 +23,7 @@ const stage:Record<Role,number>={hole:0,radio:0,port:1,button:1,mcu:2,chip:2,ldo
 export const chipLike=(role:Role)=>['chip','mcu','ldo','buck','radio','filter','mic','switch','translator','rtc','monitor','charger'].includes(role);
 export const ground=(n:string)=>/^(?:[ADPS]?GND\d*|VSS[A-Z_\d]*|GND[A-Z_]*|0V|地)$/i.test(n);
 export const power=(n:string)=>/^(?:[+-]?\d+(?:[.]\d+)?V(?:\d+)?|(?:[AD]?V(?:CC|DD|IN|OUT|BAT|BUS|SYS|PP|IO|CORE)|VBUS|USB_5V)(?:[_+-].*|\d+)?|[+-]?\d+V\d+_.+)$/i.test(n);
-export const crystal=(n:string)=>/(?:^|[_/])(?:OSC(?:32)?(?:_?IN|_?OUT|[IO]|\d+)|XTAL(?:IN|OUT|\d+)?|XIN|XOUT|HSE_(?:IN|OUT)|LSE_(?:IN|OUT))($|[_/])/i.test(n);
+export const crystal=(n:string)=>/(?:^|[_/])(?:OSC(?:32)?(?:_?IN|_?OUT|[IO]|\d+)|XTAL(?:IN|OUT|\d+)?|X(?:IN|OUT)(?:32K?)?|HSE_(?:IN|OUT)|LSE_(?:IN|OUT))($|[_/])/i.test(n);
 const usbPin=/(?:^|_)USB(?:[_-][A-Z0-9]+)*[_-]?D[PMN+-]$/i;
 const drive=/_(?:EN|ENABLE|CTL|CTRL|DET|FAULT|INT|OK|PG|STAT|KEY|REQ|SLEW|DTR|PWM|DATA|STATE|TX|RX|CS|DC|IO\d+)(?:_|$)/i;
 export const st103=(p:Part)=>/STM32F103C[8B]/i.test(p.model)&&p.pads.length===48;
@@ -64,8 +64,8 @@ function baseRole(p:Part,k:Signal[]):Role{
   if(/^(?:MIC|MK)\d/.test(r)&&/MIC|麦克风|PDM/i.test(t+' '+p.pads.map(a=>a.net).join(' ')))return 'mic';
   if(/^(?:FB|BEAD)\d/.test(r)||/磁珠|FERRITE.?BEAD/i.test(t))return 'bead';
   if(/^U\d|^IC\d/.test(r)){
-    if(/^(?:MP99(?:42|43)|MP9447|TPS548A20|TLV62569|MT3608)/i.test(p.model))return 'buck';
-    if(/^AT32[AF]\d/i.test(p.model))return 'mcu';
+    if(/^(?:MP99(?:42|43)|MP9447|TPS548A20|TLV62569|MT3608|XC925[78](?:[AB]|\b))/i.test(p.model))return 'buck';
+    if(/^(?:AT32[AF]\d|NRF52\d{3})/i.test(p.model))return 'mcu';
     if(/^FD6288/i.test(p.model))return 'chip';
     if(/^(?:IP6559|MP8756|SY8303|TPS54540|TPS61170)/i.test(p.model)||/(?:升降压|降压|升压)(?:型|调节器|转换器|SOC)/i.test(t))return 'buck';
     if(/^TP405[467]/i.test(p.model))return 'charger';

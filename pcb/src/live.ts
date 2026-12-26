@@ -1,6 +1,7 @@
 import {parseBoard,padWidth,polygonSize,assemblyState,clockRating,type Pad,type Part,type Board} from './model';
 import {type Identity,type Joint,type TargetPin,type Drawing,asDrawing,identical,matchPin} from './pair';
 import {readWithin} from './read-timeout';
+import {importedPassive} from './imported-label';
 
 export async function readPairDrawing(name:string):Promise<Drawing>{
   const file=await eda.sch_ManufactureData.getNetlistFile(name,'JLCEDA' as ESYS_NetlistType);
@@ -34,11 +35,14 @@ export async function component(c:IPCB_PrimitiveComponent):Promise<Part>{
       net:a.getState_Net()||'',w:padWidth(shape?.[0]||'',width,h,drill),h,drill,rect:shape?.[0]==='RECT',
       pasteDisabled:typeof paste==='number'&&paste<=-Math.min(width,h)/2};
   });
-  const model=c.getState_ManufacturerId()||c.getState_Component()?.name||'';
-  return {id,uid:c.getState_UniqueId?.(),ref:c.getState_Designator()||id,layer:c.getState_Layer(),angle:c.getState_Rotation(),
+  const ref=c.getState_Designator()||id,origin=props['Origin Footprint'];
+  const name=origin?c.getState_Name?.()?.trim():'';
+  const model=c.getState_ManufacturerId()||c.getState_Component()?.name||
+    (name&&!name.startsWith('=')&&!/^[RC]\d/i.test(ref)?name:'');
+  return {id,uid:c.getState_UniqueId?.(),ref,layer:c.getState_Layer(),angle:c.getState_Rotation(),
     assembly:assemblyState(props,c.getState_AddIntoBom?.()),
     x:c.getState_X(),y:c.getState_Y(),locked:c.getState_PrimitiveLock(),model,ratedHz:clockRating(model,props['LCSC Part Name']),
-    value:String(props.Value||props['LCSC Part Name']||''),footprint:c.getState_Footprint()?.name||'',pads};
+    value:String(props.Value||importedPassive(ref,name,origin)||props['LCSC Part Name']||''),footprint:c.getState_Footprint()?.name||'',pads};
 }
 
 export async function identity(side:'sch'|'pcb'){
@@ -57,6 +61,11 @@ export async function identity(side:'sch'|'pcb'){
       boards[0]={...only,schematic:s};
   }
   const rows=boards.filter(b=>(side==='sch'?b.schematic?.uuid:b.pcb?.uuid)===current.uuid&&b.schematic?.uuid&&b.pcb?.uuid);
+  if(!rows.length&&boards.length===1&&(side==='sch'?only.schematic?.uuid:only.pcb?.uuid)===current.uuid){
+    const counterparts=side==='sch'?await eda.dmt_Pcb?.getAllPcbsInfo?.():await eda.dmt_Schematic?.getAllSchematicsInfo?.();
+    if(Array.isArray(counterparts)&&!counterparts.some(doc=>doc.parentProjectUuid===project.uuid))
+      throw Error(side==='sch'?'当前工程没有 PCB 文档。请在同一板组中加入对应 PCB 后重读。':'当前工程没有原理图。请在同一板组中加入对应原理图后重读。');
+  }
   if(rows.length!==1)throw Error('板组不唯一或缺少对应文档，请先在工程里核对板组。');
   const b=rows[0];
   return {key:{project:project.uuid,sch:b.schematic.uuid,pcb:b.pcb.uuid},title:(project.name||'当前工程')+' / '+b.name,
@@ -221,7 +230,8 @@ export async function backToSch(board:Board,padId:string,project:string,valid:()
       await checkOpened();
       await editor.zoomToSelectedPrimitives();
     }
-    return {ref:part.ref,pin:pad.num,net:pad.net,page:pages.find(p=>p.uuid===match.page)?.name||match.page,uid:part.uid};
+    return {ref:part.ref,pin:pad.num,net:pad.net,page:pages.find(p=>p.uuid===match.page)?.name||match.page,
+      uid:part.uid,pageId:match.page,project:key.project};
   }finally{
     if(!done&&valid()&&opened){
       const currentProject=await eda.dmt_Project.getCurrentProjectInfo();

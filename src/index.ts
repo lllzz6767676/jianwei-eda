@@ -65,7 +65,7 @@ export function activate(): void {
 function publish(update: Partial<View> = {}): void {
   if ('card' in update) view.retryRead=undefined;
   if ('card' in update && !update.overview) view.overview=undefined;
-  if ('card' in update && !update.card) view.selectionKey=undefined;
+  if ('card' in update && !update.card) view.selectionKey=view.pinData=undefined;
   if ('card' in update && update.card?.kind!=='component') view.impact=undefined;
   view = { ...view, ...update };
   eda.sys_MessageBus.publish(VIEW_TOPIC, view);
@@ -107,7 +107,7 @@ async function matchNet(index: CircuitIndex, choice: Extract<Selection, { kind: 
 const storageWarning='未能核对装配记录，已暂停装配操作。请检查扩展配置后重新点选。';
 const readTimeout='读取原理图超时，请重新点选。';
 
-async function refreshSelection(coalesce=false): Promise<void> {
+async function refreshSelection(coalesce=false,returned?:import('../pcb/src/host').ReturnedPin): Promise<void> {
   if(!active)return;
   const ticket = ++revision;
   selectedPart=undefined;
@@ -127,7 +127,7 @@ async function refreshSelection(coalesce=false): Promise<void> {
     if(ticket!==revision||!active)return;
   }
   try {
-    await readWithin(loadSelection(ticket),20000,readTimeout);
+    await readWithin(loadSelection(ticket,returned),20000,readTimeout);
   } catch (error) {
     if (active && ticket === revision) {
       ++revision;
@@ -138,7 +138,7 @@ async function refreshSelection(coalesce=false): Promise<void> {
   }
 }
 
-async function loadSelection(ticket:number) {
+async function loadSelection(ticket:number,returned?:import('../pcb/src/host').ReturnedPin) {
   const page = await eda.dmt_Schematic.getCurrentSchematicPageInfo();
   if (!active || ticket !== revision) return;
   if (!page) {
@@ -165,6 +165,8 @@ async function loadSelection(ticket:number) {
       return (await eda.sch_PrimitiveAttribute.getAll()).find(item => item.getState_PrimitiveId() === id);
     },
     component: async id => (await eda.sch_PrimitiveComponent.getAll()).find(item => item.getState_PrimitiveId() === id),
+    parts:()=>eda.sch_PrimitiveComponent.getAll(),
+    current:()=>active&&ticket===revision,
   }, page.uuid);
   if (!active || ticket !== revision) return;
   const index = await readSchematicNetlist();
@@ -187,9 +189,10 @@ async function loadSelection(ticket:number) {
     publish({ card: undefined, overview:firstRoutes(index), analysis: { board, panelPaths, boardManuals,pages }, hint: instruction });
     return;
   }
+  const pinData={components:[...index.components.values()],nets:[...index.nets.values()],revision:ticket};
   if (choice.kind === 'net') {
     view.selectionKey = net && JSON.stringify([page.uuid, 'net', net.id]);
-    publish(net ? { card: netCard(index, net), analysis: { selected: makeAnalysisContext(index, 'net', net.id), board, panelPaths, boardManuals,pages,selectedManuals:handbookFor(index,{net}).materials }, hint: undefined }
+    publish(net ? { pinData:{...pinData,key:'net:'+net.id},card: netCard(index, net), analysis: { selected: makeAnalysisContext(index, 'net', net.id), board, panelPaths, boardManuals,pages,selectedManuals:handbookFor(index,{net}).materials }, hint: undefined }
       : { card: undefined, analysis: { board, panelPaths, boardManuals,pages }, hint: `当前网表无法唯一定位「${choice.label.name}」的端点。` });
     return;
   }
@@ -199,6 +202,11 @@ async function loadSelection(ticket:number) {
     return;
   }
   const identity = product(component);
+  if(returned&&!choice.pin&&returned.uid===component.id&&returned.ref===component.ref&&
+     page.uuid===returned.pageId&&schematic?.parentProjectUuid===returned.project){
+    const hits=index.netsFor(component.id).filter(n=>n.endpoints.some(e=>e.componentId===component.id&&e.pin===returned.pin));
+    if(hits.length===1&&hits[0].name===returned.net)choice.pin=returned.pin;
+  }
   if(component.id&&component.ref&&!component.excluded)selectedPart={uid:component.id,ref:component.ref};
   const card = componentCard(index, component);
   if (card.assembly && schematic?.parentProjectUuid && schematic.uuid === page.parentSchematicUuid) {
@@ -214,7 +222,7 @@ async function loadSelection(ticket:number) {
     }
   }
   selectedProduct = identity;
-  publish({ card, impact: pathImpact(index,new Set([component.id])), selectionKey: JSON.stringify([page.uuid, 'component', component.id]),
+  publish({ card, pinData:{...pinData,key:'component:'+component.id,pin:choice.pin},impact: pathImpact(index,new Set([component.id])), selectionKey: JSON.stringify([page.uuid, 'component', component.id,...(choice.pin?[choice.pin]:[])]),
     analysis: { selected: makeAnalysisContext(index, 'component', component.id, { followConnectedDevices: true }),
     board, panelPaths, boardManuals, pages, selectedManuals: card.handbook?.materials }, hint: undefined });
   await refreshPrice(ticket, identity);
@@ -247,7 +255,13 @@ async function onRequest(message: Request & { online?: boolean }): Promise<void>
       if(!valid()||(await eda.dmt_Schematic.getCurrentSchematicPageInfo())?.uuid!==page.uuid||
           selected&&!(selected[1]==='net'?index.nets:index.components).has(selected[2]))
         throw Error('图页或对象已变更，请重读。');
-      const data:NonNullable<View['pairData']>={components:[...index.components.values()],nets:[...index.nets.values()],key,
+      const point=message.point;
+      if(point){
+        const on=index.netsFor(point.id).flatMap(n=>n.endpoints.filter(p=>p.componentId===point.id&&p.pin===point.pin).map(()=>n.id));
+        if(!selected||!point.pin||!index.components.has(point.id)||on.length!==1||on[0]!==point.net)
+          throw Error('所选引脚或接线已经变化，请重新点读。');
+      }
+      const data:NonNullable<View['pairData']>={components:[...index.components.values()],nets:[...index.nets.values()],key,point,
         page:page.name,title:sch.name,details:message.details,
         choices:assemblyChoices.collect(assemblyScope(sch.parentProjectUuid,sch.uuid),index)};
       try{data.joint=await capturePair({components:data.components,nets:data.nets},valid,message.expected);}
@@ -408,7 +422,7 @@ function connectSchematic(){
 }
 
 const workspace=createWorkspace({
-  connect:connectSchematic,stop:stopListening,refresh:refreshSelection,exportHtml:saveProjectHtml,
+  connect:connectSchematic,stop:stopListening,refresh:pin=>refreshSelection(false,pin),exportHtml:saveProjectHtml,
   part:()=>selectedPart,mode:()=>view.mode,
   async setMode(mode){
     view.mode=mode;

@@ -1,0 +1,2368 @@
+{
+  "version": "v2.35.0",
+  "packageSHA256": "d4c3b2c0516ea29337f211ecad1ff425a7f402a052d632a6382a9b517789b376",
+  "eda": "4.1.128",
+  "tests": {
+    "core": 477,
+    "pcb": 61
+  },
+  "edaSelection": [
+    {
+      "project": "Haptic",
+      "ref": "R3",
+      "parts": 30,
+      "nets": 16,
+      "when": "2026-12-26T04:38:02.513Z"
+    },
+    {
+      "project": "Haptic",
+      "ref": "R1",
+      "parts": 30,
+      "nets": 16,
+      "when": "2026-12-26T04:38:02.514Z"
+    },
+    {
+      "project": "Haptic",
+      "ref": "U1",
+      "parts": 30,
+      "nets": 16,
+      "when": "2026-12-26T04:38:02.514Z"
+    },
+    {
+      "project": "Touch",
+      "ref": "R5",
+      "parts": 53,
+      "nets": 54,
+      "when": "2026-12-26T04:38:27.111Z"
+    },
+    {
+      "project": "Touch",
+      "ref": "R6",
+      "parts": 53,
+      "nets": 54,
+      "when": "2026-12-26T04:38:27.111Z"
+    },
+    {
+      "project": "Touch",
+      "ref": "T1",
+      "parts": 53,
+      "nets": 54,
+      "when": "2026-12-26T04:38:27.111Z"
+    },
+    {
+      "project": "PiTFT",
+      "ref": "R5",
+      "parts": 60,
+      "nets": 53,
+      "when": "2026-12-26T04:38:45.202Z"
+    },
+    {
+      "project": "PiTFT",
+      "ref": "R6",
+      "parts": 60,
+      "nets": 53,
+      "when": "2026-12-26T04:38:45.202Z"
+    },
+    {
+      "project": "PiTFT",
+      "ref": "Q1",
+      "parts": 60,
+      "nets": 53,
+      "when": "2026-12-26T04:38:45.202Z"
+    }
+  ],
+  "unchangedNetlists": [
+    "Haptic",
+    "Touch",
+    "PiTFT"
+  ],
+  "stm32": [
+    "nativeRead",
+    "nativeSelection",
+    "inspect",
+    "export-original",
+    "rewire",
+    "delete",
+    "export"
+  ],
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+  "endpoint": "https://api.siliconflow.cn/v1",
+  "apiRuns": [
+    {
+      "run": "a1",
+      "accepted": 14,
+      "cases": [
+        {
+          "project": "Haptic",
+          "ref": "R3",
+          "audience": "beginner",
+          "status": 200,
+          "requestDigest": "2e3c7336449f55d0af9322d0f4ed5a1ed65850861db8728e2e7cd6a9e41558a8",
+          "elapsedMs": 876,
+          "accepted": false,
+          "reason": "缺少当前接线依据"
+        },
+        {
+          "project": "Haptic",
+          "ref": "R3",
+          "audience": "engineer",
+          "status": 200,
+          "requestDigest": "dbe13b71de25bde9a7909944a6a23753ba8672fdfacbb10a02b989f00cb3f39d",
+          "elapsedMs": 1452,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Haptic",
+          "ref": "R1",
+          "audience": "beginner",
+          "status": 200,
+          "requestDigest": "8bcd37c96cedf86e9ce4c843c7f89a7705452d95519801f9cfeff4b08b0fafec",
+          "elapsedMs": 1185,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Haptic",
+          "ref": "R1",
+          "audience": "engineer",
+          "status": 200,
+          "requestDigest": "a6b3b5a53cd7f3246a34e3bac55c1930c281532f39df5096267d42979bf61bfa",
+          "elapsedMs": 1326,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Touch",
+          "ref": "R5",
+          "audience": "beginner",
+          "status": 200,
+          "requestDigest": "4ff080338f3c10f934b8ca21c7eac2f4e5332c6e83e8bed446be059c87517b84",
+          "elapsedMs": 1098,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Touch",
+          "ref": "R5",
+          "audience": "engineer",
+          "status": 200,
+          "requestDigest": "3df40ad3af935cb20f3ef4bba1f5b7557a2951ff92d3953de8fe561eb520f1c4",
+          "elapsedMs": 1431,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Touch",
+          "ref": "R6",
+          "audience": "beginner",
+          "status": 200,
+          "requestDigest": "19449e1a7293b274e0dd3b97f88f979c3c9e7f4c857b4e007026dcb284ae5857",
+          "elapsedMs": 1159,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Touch",
+          "ref": "R6",
+          "audience": "engineer",
+          "status": 200,
+          "requestDigest": "1821bb2fe1eb519c4ab4f167f646b17c27f6226fdfea6515c8f4587491263fd1",
+          "elapsedMs": 1439,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "PiTFT",
+          "ref": "R5",
+          "audience": "beginner",
+          "status": 200,
+          "requestDigest": "02b1957129166ba1095d57227b9d17991c1fc469820ecd4e0b0113a8d5c50db5",
+          "elapsedMs": 899,
+          "accepted": false,
+          "reason": "缺少当前接线依据"
+        },
+        {
+          "project": "PiTFT",
+          "ref": "R5",
+          "audience": "engineer",
+          "status": 200,
+          "requestDigest": "2f58cfc5e3d25273dc01df06cb8659861cfc7f1a266a3370b64e3865d7c8bf5c",
+          "elapsedMs": 1363,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "PiTFT",
+          "ref": "R6",
+          "audience": "beginner",
+          "status": 200,
+          "requestDigest": "63004fdc15ca9000eca18c19cdc8ac6527e367d8ba59e4c8904c48124c652c94",
+          "elapsedMs": 1119,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "PiTFT",
+          "ref": "R6",
+          "audience": "engineer",
+          "status": 200,
+          "requestDigest": "4d5f7424a9e8134832858c4e9936f4e35caa38715fd09f684177533765a4d7af",
+          "elapsedMs": 1078,
+          "accepted": false,
+          "reason": "模型返回的结论或引用格式有误。"
+        },
+        {
+          "project": "Haptic",
+          "ref": "U1",
+          "audience": "beginner",
+          "status": 200,
+          "requestDigest": "7d34e9ee8d0f6a929d2a10f3485e3268a3fd18784b3141eb1656e67abb78f2e9",
+          "elapsedMs": 1183,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Haptic",
+          "ref": "U1",
+          "audience": "engineer",
+          "status": 200,
+          "requestDigest": "08c17d038b69235cb4fe8153ae21b18ca0f79af842fb6a8487db110f89e76178",
+          "elapsedMs": 1278,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "PiTFT",
+          "ref": "Q1",
+          "audience": "beginner",
+          "status": 200,
+          "requestDigest": "3a3ac73eb204111daaf2b64473dcfc8cd9770e7c33b023e782c5cefb3f2b2696",
+          "elapsedMs": 1017,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "PiTFT",
+          "ref": "Q1",
+          "audience": "engineer",
+          "status": 200,
+          "requestDigest": "d5689275acccd28e068020ebb510846c275183ada5a77679d46e6d397aa8561d",
+          "elapsedMs": 1247,
+          "accepted": false,
+          "reason": "接线或引用未通过核对"
+        },
+        {
+          "project": "Touch",
+          "ref": "T1",
+          "audience": "beginner",
+          "status": 200,
+          "requestDigest": "d2ee9c33fec767ea02f374182142bfd855303e3d79c489a1013443316cef7460",
+          "elapsedMs": 913,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Touch",
+          "ref": "T1",
+          "audience": "engineer",
+          "status": 200,
+          "requestDigest": "1418c116ecb444828311e6d96e802d424d30bad657bd44ac86ad373bf2c31e61",
+          "elapsedMs": 1238,
+          "accepted": true,
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "run": "a2",
+      "accepted": 16,
+      "cases": [
+        {
+          "project": "Haptic",
+          "ref": "R3",
+          "audience": "beginner",
+          "status": 200,
+          "requestDigest": "e73bdb54f10bcfea601661c19672bf03fd9212ddc8017f0db2715f4560faa509",
+          "elapsedMs": 917,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Haptic",
+          "ref": "R3",
+          "audience": "engineer",
+          "status": 200,
+          "requestDigest": "acb626dc588eb75d04b785d0ed0bb91ee8b308acdaa64df3acfdff9a43f1f565",
+          "elapsedMs": 1331,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Haptic",
+          "ref": "R1",
+          "audience": "beginner",
+          "status": 200,
+          "requestDigest": "a04cd20855d35d2fd043335e1f7a63663270e2321d61792bab0d17eea6bf0612",
+          "elapsedMs": 1581,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Haptic",
+          "ref": "R1",
+          "audience": "engineer",
+          "status": 200,
+          "requestDigest": "90b6ae998274ce2cd736acb68b3367c2b992e28542bcfef888ca6fd870c91739",
+          "elapsedMs": 1780,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Touch",
+          "ref": "R5",
+          "audience": "beginner",
+          "status": 200,
+          "requestDigest": "119cd92d48d9255812c6c69ae71d1943244c7639de448fbf47c885ae8e0f07de",
+          "elapsedMs": 996,
+          "accepted": false,
+          "reason": "栅极和负载路径混淆"
+        },
+        {
+          "project": "Touch",
+          "ref": "R5",
+          "audience": "engineer",
+          "status": 200,
+          "requestDigest": "e6cc218dbf97bd8279bd57ea1fa8c87c7fc6e1eedbb5815d5e1f0e8845e18864",
+          "elapsedMs": 1152,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Touch",
+          "ref": "R6",
+          "audience": "beginner",
+          "status": 200,
+          "requestDigest": "3ef6b65d8317afd7281711dc806cc8240aabc023025e7ac57648da1fe373443d",
+          "elapsedMs": 999,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Touch",
+          "ref": "R6",
+          "audience": "engineer",
+          "status": 200,
+          "requestDigest": "d48665433912f8b6cc9eea647cdb0042d0d6aff2285a8cf478ae7ec1ae7f9b4c",
+          "elapsedMs": 1064,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "PiTFT",
+          "ref": "R5",
+          "audience": "beginner",
+          "status": 200,
+          "requestDigest": "9591a185585b6ed512397494e72697c92491630c332e4b5a518cf733872bbd12",
+          "elapsedMs": 1622,
+          "accepted": false,
+          "reason": "栅极和负载路径混淆"
+        },
+        {
+          "project": "PiTFT",
+          "ref": "R5",
+          "audience": "engineer",
+          "status": 200,
+          "requestDigest": "5e0b0a023ae921294c3530dd1f44ba3c0332f372b7a6d5778dd9406c4feb9de0",
+          "elapsedMs": 1916,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "PiTFT",
+          "ref": "R6",
+          "audience": "beginner",
+          "status": 200,
+          "requestDigest": "38d4636a0ca24192ef44130eb1ba586afcc567f5216e5cbaeb4ae236637106b2",
+          "elapsedMs": 1114,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "PiTFT",
+          "ref": "R6",
+          "audience": "engineer",
+          "status": 200,
+          "requestDigest": "69a8b54ce74873e3c6a620b90820c9e9cfb5973205487f0cbf422b584b0bfcdd",
+          "elapsedMs": 1384,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Haptic",
+          "ref": "U1",
+          "audience": "beginner",
+          "status": 200,
+          "requestDigest": "77ef1428dccb83beb32c297efd69a8575de787614a2032cc54f4cc2b7d28f208",
+          "elapsedMs": 1038,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Haptic",
+          "ref": "U1",
+          "audience": "engineer",
+          "status": 200,
+          "requestDigest": "d87660b0849bf9d27f14d1cf04f293753fff6a0c6452cdfe992127156feade15",
+          "elapsedMs": 1571,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "PiTFT",
+          "ref": "Q1",
+          "audience": "beginner",
+          "status": 200,
+          "requestDigest": "433fb75ed2c388829a669eab09c89c624ffbd9029c681ee81dd8802bf39e4096",
+          "elapsedMs": 896,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "PiTFT",
+          "ref": "Q1",
+          "audience": "engineer",
+          "status": 200,
+          "requestDigest": "aeaea79f7055304d45f8c6bd45aa32c39681d33fa4c52317fc8195c87f053e6b",
+          "elapsedMs": 1305,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Touch",
+          "ref": "T1",
+          "audience": "beginner",
+          "status": 200,
+          "requestDigest": "c63a3143a7e2a0298782a07219c3ab5e1b8303dfbc3b3314eeb1f2092f61d58b",
+          "elapsedMs": 1029,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Touch",
+          "ref": "T1",
+          "audience": "engineer",
+          "status": 200,
+          "requestDigest": "e51a3bea73c306d269189d7c7a8241cb5477e46fec8a25362bd93da95aaaa391",
+          "elapsedMs": 1366,
+          "accepted": true,
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "run": "a3",
+      "accepted": 18,
+      "cases": [
+        {
+          "project": "Haptic",
+          "ref": "R3",
+          "audience": "beginner",
+          "status": 200,
+          "requestDigest": "5030a01b868f1890b13b4f2e709094e0f75bc81a65be878df6537c263bf19764",
+          "elapsedMs": 975,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Haptic",
+          "ref": "R3",
+          "audience": "engineer",
+          "status": 200,
+          "requestDigest": "6dc4ca490a6f9db9c4eecba60844e84bfa52cd99122c14ee6c7fb571f85db057",
+          "elapsedMs": 1970,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Haptic",
+          "ref": "R1",
+          "audience": "beginner",
+          "status": 200,
+          "requestDigest": "5d98bebb83d19397aa169791531cca20c0238efdc0293f8f5247a976dd1169a4",
+          "elapsedMs": 1040,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Haptic",
+          "ref": "R1",
+          "audience": "engineer",
+          "status": 200,
+          "requestDigest": "270e20f788604f4b04643b545e4a75450200e13bfd975aae978b9fb891417afd",
+          "elapsedMs": 1571,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Touch",
+          "ref": "R5",
+          "audience": "beginner",
+          "status": 200,
+          "requestDigest": "96ae21e037c0de3fa27ef98121b6a9cd3fa9e36638e53dc90f63118fe1ada5ea",
+          "elapsedMs": 1349,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Touch",
+          "ref": "R5",
+          "audience": "engineer",
+          "status": 200,
+          "requestDigest": "133e82dfa6e7cda3cff77a3cb4e394dfb8e985f0b139b225c1181628669d8fb5",
+          "elapsedMs": 1000,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Touch",
+          "ref": "R6",
+          "audience": "beginner",
+          "status": 200,
+          "requestDigest": "ca7d111f1ac1c251f6bd48643a9c484fec13be3a9cb12b4b291a069649a45710",
+          "elapsedMs": 1801,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Touch",
+          "ref": "R6",
+          "audience": "engineer",
+          "status": 200,
+          "requestDigest": "450fb4a0b231623697b6f2d0c23ef85b6ef01a1eaf7764eff27d8577df8fa9c6",
+          "elapsedMs": 1162,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "PiTFT",
+          "ref": "R5",
+          "audience": "beginner",
+          "status": 200,
+          "requestDigest": "b923859078af2c94ef6e9acd4978bc702d1439922ecad2b1259e0d1d60cf6a03",
+          "elapsedMs": 960,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "PiTFT",
+          "ref": "R5",
+          "audience": "engineer",
+          "status": 200,
+          "requestDigest": "3172008748e95c264d5b03b308bff751d7040a92f67a08533a141aa1e155201d",
+          "elapsedMs": 1510,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "PiTFT",
+          "ref": "R6",
+          "audience": "beginner",
+          "status": 200,
+          "requestDigest": "858cfe3a4be74eb4f41130e8b3eeb0477cae7b113012fac1792de9fac213a116",
+          "elapsedMs": 934,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "PiTFT",
+          "ref": "R6",
+          "audience": "engineer",
+          "status": 200,
+          "requestDigest": "a94b22ee6f1947ac86181fa7c777f9e68e44222338ab8d50ef3ea1b29faacff1",
+          "elapsedMs": 1271,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Haptic",
+          "ref": "U1",
+          "audience": "beginner",
+          "status": 200,
+          "requestDigest": "2e2e4de32aaabccfb0fa2318b149cb2a1ff724838e2be4d4ff0f13863038ee99",
+          "elapsedMs": 1642,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Haptic",
+          "ref": "U1",
+          "audience": "engineer",
+          "status": 200,
+          "requestDigest": "4fbf5f78de4ab92317d3a1633fb4b248e0e9ed06302a1e324fda1bc1421b4400",
+          "elapsedMs": 1176,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "PiTFT",
+          "ref": "Q1",
+          "audience": "beginner",
+          "status": 200,
+          "requestDigest": "00636155463fe56d67da725d134030ca7aa622f66d6df1ee45bb347cb8a88948",
+          "elapsedMs": 1148,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "PiTFT",
+          "ref": "Q1",
+          "audience": "engineer",
+          "status": 200,
+          "requestDigest": "486ef9d8064dd4687693820496c39a6caec2f05e3266eee161f0879847b89144",
+          "elapsedMs": 1133,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Touch",
+          "ref": "T1",
+          "audience": "beginner",
+          "status": 200,
+          "requestDigest": "75d8c9f88bbe2ae6a34331a6caa3ef1cf0d0ddef2d4b32f35ecfceb8a88d1f28",
+          "elapsedMs": 897,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Touch",
+          "ref": "T1",
+          "audience": "engineer",
+          "status": 200,
+          "requestDigest": "b4c07e8a40b74a3f6a14520c31ea0f8d4b87a1a4334aff14e4f5575b39192acf",
+          "elapsedMs": 1139,
+          "accepted": true,
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "run": "a4",
+      "accepted": 18,
+      "cases": [
+        {
+          "project": "Haptic",
+          "ref": "R3",
+          "audience": "beginner",
+          "status": 200,
+          "requestDigest": "ba100d91d2fb5be108a3db254c032ac65cdb53d2ae64324597dc684c1166fdea",
+          "elapsedMs": 1177,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Haptic",
+          "ref": "R3",
+          "audience": "engineer",
+          "status": 200,
+          "requestDigest": "6d4e581f918c1f2cb7d53fafc4c9f7a053098ea750d2c7a2aa705fc9a4d7eb31",
+          "elapsedMs": 1163,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Haptic",
+          "ref": "R1",
+          "audience": "beginner",
+          "status": 200,
+          "requestDigest": "5d98bebb83d19397aa169791531cca20c0238efdc0293f8f5247a976dd1169a4",
+          "elapsedMs": 968,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Haptic",
+          "ref": "R1",
+          "audience": "engineer",
+          "status": 200,
+          "requestDigest": "270e20f788604f4b04643b545e4a75450200e13bfd975aae978b9fb891417afd",
+          "elapsedMs": 1173,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Touch",
+          "ref": "R5",
+          "audience": "beginner",
+          "status": 200,
+          "requestDigest": "96ae21e037c0de3fa27ef98121b6a9cd3fa9e36638e53dc90f63118fe1ada5ea",
+          "elapsedMs": 994,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Touch",
+          "ref": "R5",
+          "audience": "engineer",
+          "status": 200,
+          "requestDigest": "133e82dfa6e7cda3cff77a3cb4e394dfb8e985f0b139b225c1181628669d8fb5",
+          "elapsedMs": 1227,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Touch",
+          "ref": "R6",
+          "audience": "beginner",
+          "status": 200,
+          "requestDigest": "4b3c9eb3d7d8599fa3f37a71b0fa836022d8f75ad97101b4234136a4a735b56a",
+          "elapsedMs": 937,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Touch",
+          "ref": "R6",
+          "audience": "engineer",
+          "status": 200,
+          "requestDigest": "26119e60aa8d5fc3c76372a71aa5d62a7bc42833efde568d3131b1fd9bf286be",
+          "elapsedMs": 2422,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "PiTFT",
+          "ref": "R5",
+          "audience": "beginner",
+          "status": 200,
+          "requestDigest": "b923859078af2c94ef6e9acd4978bc702d1439922ecad2b1259e0d1d60cf6a03",
+          "elapsedMs": 1079,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "PiTFT",
+          "ref": "R5",
+          "audience": "engineer",
+          "status": 200,
+          "requestDigest": "3172008748e95c264d5b03b308bff751d7040a92f67a08533a141aa1e155201d",
+          "elapsedMs": 1988,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "PiTFT",
+          "ref": "R6",
+          "audience": "beginner",
+          "status": 200,
+          "requestDigest": "90291d6bd9b7cebb1a452ffbdc4a9120b91d06dc85c3e84684deb4812d6bbf95",
+          "elapsedMs": 966,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "PiTFT",
+          "ref": "R6",
+          "audience": "engineer",
+          "status": 200,
+          "requestDigest": "2b6a8c51d158a12bbd9d8d7d22439d549c8de06950a47572ca0c9a89bd2a0d47",
+          "elapsedMs": 1975,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Haptic",
+          "ref": "U1",
+          "audience": "beginner",
+          "status": 200,
+          "requestDigest": "2e2e4de32aaabccfb0fa2318b149cb2a1ff724838e2be4d4ff0f13863038ee99",
+          "elapsedMs": 1375,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Haptic",
+          "ref": "U1",
+          "audience": "engineer",
+          "status": 200,
+          "requestDigest": "4fbf5f78de4ab92317d3a1633fb4b248e0e9ed06302a1e324fda1bc1421b4400",
+          "elapsedMs": 1148,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "PiTFT",
+          "ref": "Q1",
+          "audience": "beginner",
+          "status": 200,
+          "requestDigest": "00636155463fe56d67da725d134030ca7aa622f66d6df1ee45bb347cb8a88948",
+          "elapsedMs": 1097,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "PiTFT",
+          "ref": "Q1",
+          "audience": "engineer",
+          "status": 200,
+          "requestDigest": "486ef9d8064dd4687693820496c39a6caec2f05e3266eee161f0879847b89144",
+          "elapsedMs": 1152,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Touch",
+          "ref": "T1",
+          "audience": "beginner",
+          "status": 200,
+          "requestDigest": "75d8c9f88bbe2ae6a34331a6caa3ef1cf0d0ddef2d4b32f35ecfceb8a88d1f28",
+          "elapsedMs": 997,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Touch",
+          "ref": "T1",
+          "audience": "engineer",
+          "status": 200,
+          "requestDigest": "b4c07e8a40b74a3f6a14520c31ea0f8d4b87a1a4334aff14e4f5575b39192acf",
+          "elapsedMs": 1299,
+          "accepted": true,
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "run": "a5",
+      "accepted": 17,
+      "cases": [
+        {
+          "project": "Haptic",
+          "ref": "R3",
+          "audience": "beginner",
+          "status": 200,
+          "requestDigest": "4ec65410043bc39aa1400f44253ce4ca4ccf026470a40d0e9ee03622051a5e0f",
+          "elapsedMs": 1760,
+          "accepted": false,
+          "reason": "偏置阻抗与标称值矛盾"
+        },
+        {
+          "project": "Haptic",
+          "ref": "R3",
+          "audience": "engineer",
+          "status": 200,
+          "requestDigest": "6d4e581f918c1f2cb7d53fafc4c9f7a053098ea750d2c7a2aa705fc9a4d7eb31",
+          "elapsedMs": 1751,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Haptic",
+          "ref": "R1",
+          "audience": "beginner",
+          "status": 200,
+          "requestDigest": "ea3ea5bcf6056cba5c9b39d39aa2c0b8ea1a67cc2ad9b27ecc1739a45fa9913f",
+          "elapsedMs": 1741,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Haptic",
+          "ref": "R1",
+          "audience": "engineer",
+          "status": 200,
+          "requestDigest": "270e20f788604f4b04643b545e4a75450200e13bfd975aae978b9fb891417afd",
+          "elapsedMs": 1390,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Touch",
+          "ref": "R5",
+          "audience": "beginner",
+          "status": 200,
+          "requestDigest": "12493f4d92d4ce1507f78566866113c8535f49529b209884669a8f498a14e31d",
+          "elapsedMs": 1344,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Touch",
+          "ref": "R5",
+          "audience": "engineer",
+          "status": 200,
+          "requestDigest": "133e82dfa6e7cda3cff77a3cb4e394dfb8e985f0b139b225c1181628669d8fb5",
+          "elapsedMs": 1641,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Touch",
+          "ref": "R6",
+          "audience": "beginner",
+          "status": 200,
+          "requestDigest": "cf7dca18e4fbc9501de5b759970ba0834d1a41881610b7c9c95d6525f543e936",
+          "elapsedMs": 1082,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Touch",
+          "ref": "R6",
+          "audience": "engineer",
+          "status": 200,
+          "requestDigest": "26119e60aa8d5fc3c76372a71aa5d62a7bc42833efde568d3131b1fd9bf286be",
+          "elapsedMs": 1183,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "PiTFT",
+          "ref": "R5",
+          "audience": "beginner",
+          "status": 200,
+          "requestDigest": "2d8b4ed1c3dda21acabcea1e2aa62d23782ce60c695e794041f22563f8490bc6",
+          "elapsedMs": 1001,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "PiTFT",
+          "ref": "R5",
+          "audience": "engineer",
+          "status": 200,
+          "requestDigest": "3172008748e95c264d5b03b308bff751d7040a92f67a08533a141aa1e155201d",
+          "elapsedMs": 1674,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "PiTFT",
+          "ref": "R6",
+          "audience": "beginner",
+          "status": 200,
+          "requestDigest": "7c850d6b2b4accd802e626cef4030293f029a4055474c8439d306c1e54937685",
+          "elapsedMs": 962,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "PiTFT",
+          "ref": "R6",
+          "audience": "engineer",
+          "status": 200,
+          "requestDigest": "2b6a8c51d158a12bbd9d8d7d22439d549c8de06950a47572ca0c9a89bd2a0d47",
+          "elapsedMs": 1639,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Haptic",
+          "ref": "U1",
+          "audience": "beginner",
+          "status": 200,
+          "requestDigest": "ac955af18144308190185f97c9137a1585680eef655c5f1dd56328da585ebb10",
+          "elapsedMs": 978,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Haptic",
+          "ref": "U1",
+          "audience": "engineer",
+          "status": 200,
+          "requestDigest": "4fbf5f78de4ab92317d3a1633fb4b248e0e9ed06302a1e324fda1bc1421b4400",
+          "elapsedMs": 1383,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "PiTFT",
+          "ref": "Q1",
+          "audience": "beginner",
+          "status": 200,
+          "requestDigest": "a92e3925aac644174802ebd2e631bb8d7a1fddf6d7ab6c308628b159848b0b81",
+          "elapsedMs": 1209,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "PiTFT",
+          "ref": "Q1",
+          "audience": "engineer",
+          "status": 200,
+          "requestDigest": "486ef9d8064dd4687693820496c39a6caec2f05e3266eee161f0879847b89144",
+          "elapsedMs": 1826,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Touch",
+          "ref": "T1",
+          "audience": "beginner",
+          "status": 200,
+          "requestDigest": "9b8211639eb8fcf1d7a01db2eb0da58ae4533663d120e2988720a5795a01f679",
+          "elapsedMs": 945,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Touch",
+          "ref": "T1",
+          "audience": "engineer",
+          "status": 200,
+          "requestDigest": "b4c07e8a40b74a3f6a14520c31ea0f8d4b87a1a4334aff14e4f5575b39192acf",
+          "elapsedMs": 1214,
+          "accepted": true,
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "run": "a6",
+      "accepted": 18,
+      "cases": [
+        {
+          "project": "Haptic",
+          "ref": "R3",
+          "audience": "beginner",
+          "status": 200,
+          "requestDigest": "7c204843fc98841e2e6925141e9c2d1a1dbb9a8c21436698e182e795a129acbb",
+          "elapsedMs": 1363,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Haptic",
+          "ref": "R3",
+          "audience": "engineer",
+          "status": 200,
+          "requestDigest": "0572236c231660bea5fd8eff7bccfe37b9f6a656087594da5e95f4c27e2c0482",
+          "elapsedMs": 1272,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Haptic",
+          "ref": "R1",
+          "audience": "beginner",
+          "status": 200,
+          "requestDigest": "05ed6f80e6389d1845cda575e1bd22de1973de5c28143a305288311f6faea06f",
+          "elapsedMs": 1026,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Haptic",
+          "ref": "R1",
+          "audience": "engineer",
+          "status": 200,
+          "requestDigest": "270e20f788604f4b04643b545e4a75450200e13bfd975aae978b9fb891417afd",
+          "elapsedMs": 1126,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Touch",
+          "ref": "R5",
+          "audience": "beginner",
+          "status": 200,
+          "requestDigest": "ca56fe40598e5105088d17733ba429ff8f817454e01c121fe6381ad550f2ae1e",
+          "elapsedMs": 1226,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Touch",
+          "ref": "R5",
+          "audience": "engineer",
+          "status": 200,
+          "requestDigest": "133e82dfa6e7cda3cff77a3cb4e394dfb8e985f0b139b225c1181628669d8fb5",
+          "elapsedMs": 1378,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Touch",
+          "ref": "R6",
+          "audience": "beginner",
+          "status": 200,
+          "requestDigest": "28c435cdff6800384bf97e3da361c825f504722e40d58739b51f6503290b9881",
+          "elapsedMs": 939,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Touch",
+          "ref": "R6",
+          "audience": "engineer",
+          "status": 200,
+          "requestDigest": "e1653a8fd5feebaefc5955ed22e8ddbc6eab70bd33d40a013bc8717cf0517fc3",
+          "elapsedMs": 1019,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "PiTFT",
+          "ref": "R5",
+          "audience": "beginner",
+          "status": 200,
+          "requestDigest": "f9878b13bbd352429903a0bccdd401fc6aed82148ab1f0b4a1b06a315c92e332",
+          "elapsedMs": 1029,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "PiTFT",
+          "ref": "R5",
+          "audience": "engineer",
+          "status": 200,
+          "requestDigest": "3172008748e95c264d5b03b308bff751d7040a92f67a08533a141aa1e155201d",
+          "elapsedMs": 1552,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "PiTFT",
+          "ref": "R6",
+          "audience": "beginner",
+          "status": 200,
+          "requestDigest": "e04639446bd646c3cd8fa2a439a83f9d73ef3322b6052bc2db778d2b042ffa96",
+          "elapsedMs": 855,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "PiTFT",
+          "ref": "R6",
+          "audience": "engineer",
+          "status": 200,
+          "requestDigest": "4aebf66077288f81d3776e40ff83842b257ac14e99304988751b57a4b4ed27b8",
+          "elapsedMs": 1068,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Haptic",
+          "ref": "U1",
+          "audience": "beginner",
+          "status": 200,
+          "requestDigest": "53713baab2080bfab87d9e0a1485a0b134a618978f04fbc5caa2bee1f2880766",
+          "elapsedMs": 1317,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Haptic",
+          "ref": "U1",
+          "audience": "engineer",
+          "status": 200,
+          "requestDigest": "4fbf5f78de4ab92317d3a1633fb4b248e0e9ed06302a1e324fda1bc1421b4400",
+          "elapsedMs": 1242,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "PiTFT",
+          "ref": "Q1",
+          "audience": "beginner",
+          "status": 200,
+          "requestDigest": "200668feedf725d7d64e78a81bfe43bc852ee8bd613ffdbec066cb4af144ed9a",
+          "elapsedMs": 945,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "PiTFT",
+          "ref": "Q1",
+          "audience": "engineer",
+          "status": 200,
+          "requestDigest": "486ef9d8064dd4687693820496c39a6caec2f05e3266eee161f0879847b89144",
+          "elapsedMs": 1236,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Touch",
+          "ref": "T1",
+          "audience": "beginner",
+          "status": 200,
+          "requestDigest": "764703d696c19b86742cf396139fcd98ffe75f8952d7515e077c15d0fc2b957d",
+          "elapsedMs": 927,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Touch",
+          "ref": "T1",
+          "audience": "engineer",
+          "status": 200,
+          "requestDigest": "b4c07e8a40b74a3f6a14520c31ea0f8d4b87a1a4334aff14e4f5575b39192acf",
+          "elapsedMs": 1173,
+          "accepted": true,
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "run": "a7",
+      "accepted": 18,
+      "cases": [
+        {
+          "project": "Haptic",
+          "ref": "R3",
+          "audience": "beginner",
+          "status": 200,
+          "requestDigest": "ab5acf9e28d695ff65e7a8e8e5f7b6f6fe7cf842dd44c95c87dd53540c934686",
+          "elapsedMs": 1356,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Haptic",
+          "ref": "R3",
+          "audience": "engineer",
+          "status": 200,
+          "requestDigest": "0572236c231660bea5fd8eff7bccfe37b9f6a656087594da5e95f4c27e2c0482",
+          "elapsedMs": 1066,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Haptic",
+          "ref": "R1",
+          "audience": "beginner",
+          "status": 200,
+          "requestDigest": "e689c847fab390faa86c6354a93e1354f89e8234222ad6f30f932cb35f82a523",
+          "elapsedMs": 875,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Haptic",
+          "ref": "R1",
+          "audience": "engineer",
+          "status": 200,
+          "requestDigest": "270e20f788604f4b04643b545e4a75450200e13bfd975aae978b9fb891417afd",
+          "elapsedMs": 1353,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Touch",
+          "ref": "R5",
+          "audience": "beginner",
+          "status": 200,
+          "requestDigest": "6b754403da1d77a15fe04ff37bf40fa0e8f515ae6e463d008dc5e555e88b4dca",
+          "elapsedMs": 809,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Touch",
+          "ref": "R5",
+          "audience": "engineer",
+          "status": 200,
+          "requestDigest": "133e82dfa6e7cda3cff77a3cb4e394dfb8e985f0b139b225c1181628669d8fb5",
+          "elapsedMs": 1330,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Touch",
+          "ref": "R6",
+          "audience": "beginner",
+          "status": 200,
+          "requestDigest": "3004cb94546cf55c661ef47330ed9ca6d7f5b0051cee4a1613d97842ec746415",
+          "elapsedMs": 933,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Touch",
+          "ref": "R6",
+          "audience": "engineer",
+          "status": 200,
+          "requestDigest": "e1653a8fd5feebaefc5955ed22e8ddbc6eab70bd33d40a013bc8717cf0517fc3",
+          "elapsedMs": 1145,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "PiTFT",
+          "ref": "R5",
+          "audience": "beginner",
+          "status": 200,
+          "requestDigest": "5f0b15cb17ed5b7dc89e03dfd4a3eea2eb32a62000af647dfb38aa8e4a18adcf",
+          "elapsedMs": 1561,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "PiTFT",
+          "ref": "R5",
+          "audience": "engineer",
+          "status": 200,
+          "requestDigest": "3172008748e95c264d5b03b308bff751d7040a92f67a08533a141aa1e155201d",
+          "elapsedMs": 1605,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "PiTFT",
+          "ref": "R6",
+          "audience": "beginner",
+          "status": 200,
+          "requestDigest": "117a200b016f5772737ada163178f5483f41e701a37d2c8db491fcaa47b18d52",
+          "elapsedMs": 1379,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "PiTFT",
+          "ref": "R6",
+          "audience": "engineer",
+          "status": 200,
+          "requestDigest": "4aebf66077288f81d3776e40ff83842b257ac14e99304988751b57a4b4ed27b8",
+          "elapsedMs": 1129,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Haptic",
+          "ref": "U1",
+          "audience": "beginner",
+          "status": 200,
+          "requestDigest": "edc3b93c6d52b99e0b0caa11701b882c0cd5052f0a27a95fc96f8b3848efcd47",
+          "elapsedMs": 1162,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Haptic",
+          "ref": "U1",
+          "audience": "engineer",
+          "status": 200,
+          "requestDigest": "4fbf5f78de4ab92317d3a1633fb4b248e0e9ed06302a1e324fda1bc1421b4400",
+          "elapsedMs": 1473,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "PiTFT",
+          "ref": "Q1",
+          "audience": "beginner",
+          "status": 200,
+          "requestDigest": "c0376079f9b8f671d584a7db7d24a82160f1c76e4f045e09bfb00666a514475d",
+          "elapsedMs": 1576,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "PiTFT",
+          "ref": "Q1",
+          "audience": "engineer",
+          "status": 200,
+          "requestDigest": "486ef9d8064dd4687693820496c39a6caec2f05e3266eee161f0879847b89144",
+          "elapsedMs": 1122,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Touch",
+          "ref": "T1",
+          "audience": "beginner",
+          "status": 200,
+          "requestDigest": "c4a1ea5a616d74c517297395208fd423bc88220307e7e205a2c03ace669e12fb",
+          "elapsedMs": 876,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Touch",
+          "ref": "T1",
+          "audience": "engineer",
+          "status": 200,
+          "requestDigest": "b4c07e8a40b74a3f6a14520c31ea0f8d4b87a1a4334aff14e4f5575b39192acf",
+          "elapsedMs": 1245,
+          "accepted": true,
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "run": "a8",
+      "accepted": 18,
+      "cases": [
+        {
+          "project": "Haptic",
+          "ref": "R3",
+          "audience": "beginner",
+          "status": 200,
+          "requestDigest": "ab5acf9e28d695ff65e7a8e8e5f7b6f6fe7cf842dd44c95c87dd53540c934686",
+          "elapsedMs": 910,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Haptic",
+          "ref": "R3",
+          "audience": "engineer",
+          "status": 200,
+          "requestDigest": "0572236c231660bea5fd8eff7bccfe37b9f6a656087594da5e95f4c27e2c0482",
+          "elapsedMs": 1124,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Haptic",
+          "ref": "R1",
+          "audience": "beginner",
+          "status": 200,
+          "requestDigest": "d08e18c504ea4c3aa8bff5a59bfaa0724d5e5c190c02a1db11d1da684bc869a6",
+          "elapsedMs": 1069,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Haptic",
+          "ref": "R1",
+          "audience": "engineer",
+          "status": 200,
+          "requestDigest": "31ca3af1b414ebd85def651bef940a6d8384a36b9e007ac0c7b2766ad8a1a055",
+          "elapsedMs": 1003,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Touch",
+          "ref": "R5",
+          "audience": "beginner",
+          "status": 200,
+          "requestDigest": "6b754403da1d77a15fe04ff37bf40fa0e8f515ae6e463d008dc5e555e88b4dca",
+          "elapsedMs": 1073,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Touch",
+          "ref": "R5",
+          "audience": "engineer",
+          "status": 200,
+          "requestDigest": "133e82dfa6e7cda3cff77a3cb4e394dfb8e985f0b139b225c1181628669d8fb5",
+          "elapsedMs": 1118,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Touch",
+          "ref": "R6",
+          "audience": "beginner",
+          "status": 200,
+          "requestDigest": "3004cb94546cf55c661ef47330ed9ca6d7f5b0051cee4a1613d97842ec746415",
+          "elapsedMs": 1257,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Touch",
+          "ref": "R6",
+          "audience": "engineer",
+          "status": 200,
+          "requestDigest": "e1653a8fd5feebaefc5955ed22e8ddbc6eab70bd33d40a013bc8717cf0517fc3",
+          "elapsedMs": 1408,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "PiTFT",
+          "ref": "R5",
+          "audience": "beginner",
+          "status": 200,
+          "requestDigest": "037ba61eca17edd896c00329f2c134f76b220b645b81ab26b639386a6c60cf7d",
+          "elapsedMs": 906,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "PiTFT",
+          "ref": "R5",
+          "audience": "engineer",
+          "status": 200,
+          "requestDigest": "68420132d8334aa5b47ed97f58f08f236e898ed886e06e7714474a6e7d3e7de0",
+          "elapsedMs": 1438,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "PiTFT",
+          "ref": "R6",
+          "audience": "beginner",
+          "status": 200,
+          "requestDigest": "d5d2e9b8b7e09c677762b4c1a458fb266390584fd40652abf0ca6efbebe82f24",
+          "elapsedMs": 849,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "PiTFT",
+          "ref": "R6",
+          "audience": "engineer",
+          "status": 200,
+          "requestDigest": "879d98a52e7ff5960f9c95aaedb1486f39b32de9a83bd2b20950154267019dc5",
+          "elapsedMs": 1248,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Haptic",
+          "ref": "U1",
+          "audience": "beginner",
+          "status": 200,
+          "requestDigest": "edc3b93c6d52b99e0b0caa11701b882c0cd5052f0a27a95fc96f8b3848efcd47",
+          "elapsedMs": 991,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Haptic",
+          "ref": "U1",
+          "audience": "engineer",
+          "status": 200,
+          "requestDigest": "4fbf5f78de4ab92317d3a1633fb4b248e0e9ed06302a1e324fda1bc1421b4400",
+          "elapsedMs": 1754,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "PiTFT",
+          "ref": "Q1",
+          "audience": "beginner",
+          "status": 200,
+          "requestDigest": "402833dd1853052e381775d1d5d662fc2272b7b0a216c6d12588da1fa0329360",
+          "elapsedMs": 1441,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "PiTFT",
+          "ref": "Q1",
+          "audience": "engineer",
+          "status": 200,
+          "requestDigest": "455d69b0e91ce86e3cb997e4b588581aa65774ebe12de5caf030dfaf641d6998",
+          "elapsedMs": 1271,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Touch",
+          "ref": "T1",
+          "audience": "beginner",
+          "status": 200,
+          "requestDigest": "c4a1ea5a616d74c517297395208fd423bc88220307e7e205a2c03ace669e12fb",
+          "elapsedMs": 883,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Touch",
+          "ref": "T1",
+          "audience": "engineer",
+          "status": 200,
+          "requestDigest": "b4c07e8a40b74a3f6a14520c31ea0f8d4b87a1a4334aff14e4f5575b39192acf",
+          "elapsedMs": 1189,
+          "accepted": true,
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "run": "a10",
+      "accepted": 18,
+      "cases": [
+        {
+          "project": "Haptic",
+          "ref": "R3",
+          "audience": "beginner",
+          "status": 200,
+          "requestDigest": "ab5acf9e28d695ff65e7a8e8e5f7b6f6fe7cf842dd44c95c87dd53540c934686",
+          "elapsedMs": 1496,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Haptic",
+          "ref": "R3",
+          "audience": "engineer",
+          "status": 200,
+          "requestDigest": "0572236c231660bea5fd8eff7bccfe37b9f6a656087594da5e95f4c27e2c0482",
+          "elapsedMs": 1408,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Haptic",
+          "ref": "R1",
+          "audience": "beginner",
+          "status": 200,
+          "requestDigest": "d08e18c504ea4c3aa8bff5a59bfaa0724d5e5c190c02a1db11d1da684bc869a6",
+          "elapsedMs": 1604,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Haptic",
+          "ref": "R1",
+          "audience": "engineer",
+          "status": 200,
+          "requestDigest": "31ca3af1b414ebd85def651bef940a6d8384a36b9e007ac0c7b2766ad8a1a055",
+          "elapsedMs": 1604,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Touch",
+          "ref": "R5",
+          "audience": "beginner",
+          "status": 200,
+          "requestDigest": "6b754403da1d77a15fe04ff37bf40fa0e8f515ae6e463d008dc5e555e88b4dca",
+          "elapsedMs": 1026,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Touch",
+          "ref": "R5",
+          "audience": "engineer",
+          "status": 200,
+          "requestDigest": "133e82dfa6e7cda3cff77a3cb4e394dfb8e985f0b139b225c1181628669d8fb5",
+          "elapsedMs": 1404,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Touch",
+          "ref": "R6",
+          "audience": "beginner",
+          "status": 200,
+          "requestDigest": "3004cb94546cf55c661ef47330ed9ca6d7f5b0051cee4a1613d97842ec746415",
+          "elapsedMs": 1041,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Touch",
+          "ref": "R6",
+          "audience": "engineer",
+          "status": 200,
+          "requestDigest": "e1653a8fd5feebaefc5955ed22e8ddbc6eab70bd33d40a013bc8717cf0517fc3",
+          "elapsedMs": 1339,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "PiTFT",
+          "ref": "R5",
+          "audience": "beginner",
+          "status": 200,
+          "requestDigest": "037ba61eca17edd896c00329f2c134f76b220b645b81ab26b639386a6c60cf7d",
+          "elapsedMs": 993,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "PiTFT",
+          "ref": "R5",
+          "audience": "engineer",
+          "status": 200,
+          "requestDigest": "68420132d8334aa5b47ed97f58f08f236e898ed886e06e7714474a6e7d3e7de0",
+          "elapsedMs": 1619,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "PiTFT",
+          "ref": "R6",
+          "audience": "beginner",
+          "status": 200,
+          "requestDigest": "d5d2e9b8b7e09c677762b4c1a458fb266390584fd40652abf0ca6efbebe82f24",
+          "elapsedMs": 1112,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "PiTFT",
+          "ref": "R6",
+          "audience": "engineer",
+          "status": 200,
+          "requestDigest": "879d98a52e7ff5960f9c95aaedb1486f39b32de9a83bd2b20950154267019dc5",
+          "elapsedMs": 1259,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Haptic",
+          "ref": "U1",
+          "audience": "beginner",
+          "status": 200,
+          "requestDigest": "171ecb13804273440f5bf6465636062c5ccd0b19ab8279a444e9282caae51fd5",
+          "elapsedMs": 987,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Haptic",
+          "ref": "U1",
+          "audience": "engineer",
+          "status": 200,
+          "requestDigest": "17b9214f89ae4e46303f16dc3a14bc9a316e8f4761224a5029246879f2d1f716",
+          "elapsedMs": 1289,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "PiTFT",
+          "ref": "Q1",
+          "audience": "beginner",
+          "status": 200,
+          "requestDigest": "402833dd1853052e381775d1d5d662fc2272b7b0a216c6d12588da1fa0329360",
+          "elapsedMs": 894,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "PiTFT",
+          "ref": "Q1",
+          "audience": "engineer",
+          "status": 200,
+          "requestDigest": "455d69b0e91ce86e3cb997e4b588581aa65774ebe12de5caf030dfaf641d6998",
+          "elapsedMs": 984,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Touch",
+          "ref": "T1",
+          "audience": "beginner",
+          "status": 200,
+          "requestDigest": "c4a1ea5a616d74c517297395208fd423bc88220307e7e205a2c03ace669e12fb",
+          "elapsedMs": 1013,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Touch",
+          "ref": "T1",
+          "audience": "engineer",
+          "status": 200,
+          "requestDigest": "b4c07e8a40b74a3f6a14520c31ea0f8d4b87a1a4334aff14e4f5575b39192acf",
+          "elapsedMs": 1116,
+          "accepted": true,
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "run": "a11",
+      "accepted": 17,
+      "cases": [
+        {
+          "project": "Haptic",
+          "ref": "R3",
+          "audience": "beginner",
+          "status": 200,
+          "requestDigest": "bebce9df432ca60392df35b3a11e9b5eafcf9f12132dc92c0b7f84e752542fe9",
+          "elapsedMs": 1687,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Haptic",
+          "ref": "R3",
+          "audience": "engineer",
+          "status": 200,
+          "requestDigest": "d16e248a69ed437bf8f779200f7a774a12a56ff752272d91c25f98c528f602f4",
+          "elapsedMs": 2176,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Haptic",
+          "ref": "R1",
+          "audience": "beginner",
+          "status": 200,
+          "requestDigest": "d08e18c504ea4c3aa8bff5a59bfaa0724d5e5c190c02a1db11d1da684bc869a6",
+          "elapsedMs": 1942,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Haptic",
+          "ref": "R1",
+          "audience": "engineer",
+          "status": 200,
+          "requestDigest": "31ca3af1b414ebd85def651bef940a6d8384a36b9e007ac0c7b2766ad8a1a055",
+          "elapsedMs": 1499,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Touch",
+          "ref": "R5",
+          "audience": "beginner",
+          "status": 200,
+          "requestDigest": "89cef82aef587e26ac26d6308ff81eb2101b44debcb81c5f46fe7486a6139fff",
+          "elapsedMs": 1469,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Touch",
+          "ref": "R5",
+          "audience": "engineer",
+          "status": 200,
+          "requestDigest": "f63e148535de091009130feffe4d7a9e2860ecb1a457d133e3a7d77ed4d66810",
+          "elapsedMs": 1533,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Touch",
+          "ref": "R6",
+          "audience": "beginner",
+          "status": 200,
+          "requestDigest": "e2cab26edf6b4b7fe5b5d4f0d91da9d40ffb4e05b0da1d3d2c5cca01842cdc04",
+          "elapsedMs": 1087,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Touch",
+          "ref": "R6",
+          "audience": "engineer",
+          "status": 200,
+          "requestDigest": "dfb7ae30b481ee31fa2fb6029c6fe1783328f687e04402aa2ebb6e6013b1b976",
+          "elapsedMs": 972,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "PiTFT",
+          "ref": "R5",
+          "audience": "beginner",
+          "status": 200,
+          "requestDigest": "0f1808fcd3711b824f8cc2d4b5d2fb5ee80e636c2a79d6e3839b5f1a6f2c6080",
+          "elapsedMs": 1165,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "PiTFT",
+          "ref": "R5",
+          "audience": "engineer",
+          "status": 200,
+          "requestDigest": "44090ab03425a87d646865fbf54dd7fec5d2ab81451fd568c80cf11e8bb5ba3a",
+          "elapsedMs": 1187,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "PiTFT",
+          "ref": "R6",
+          "audience": "beginner",
+          "status": 200,
+          "requestDigest": "2ed498897eb3538c1144187c800a2ee1ac6c11c872d6716af24eccb13ab25a2e",
+          "elapsedMs": 1433,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "PiTFT",
+          "ref": "R6",
+          "audience": "engineer",
+          "status": 200,
+          "requestDigest": "5bc0c2a80d180a734a5bf4124954271bf24d66244eca1090af50d010b671dae3",
+          "elapsedMs": 1377,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Haptic",
+          "ref": "U1",
+          "audience": "beginner",
+          "status": 200,
+          "requestDigest": "a32d7cdbcdcd4aed2acf0f9fc548be127bd64d6a513c56b69b107535980b6bb0",
+          "elapsedMs": 1265,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Haptic",
+          "ref": "U1",
+          "audience": "engineer",
+          "status": 200,
+          "requestDigest": "ac9d16e8e860740ca06d858c9a26d9dded090cf39ec2c42eb6f774cf721ad525",
+          "elapsedMs": 1457,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "PiTFT",
+          "ref": "Q1",
+          "audience": "beginner",
+          "status": 200,
+          "requestDigest": "f17fe0a35c8439b4995ef147c17232fc0e15b84daf4763da302a13520c17a4c1",
+          "elapsedMs": 1306,
+          "accepted": false,
+          "reason": "控制方向和栅极端点不符"
+        },
+        {
+          "project": "PiTFT",
+          "ref": "Q1",
+          "audience": "engineer",
+          "status": 200,
+          "requestDigest": "237188389f84b58e0473accf130db72a5dcdf86337fb0d138dcb33de8ce40600",
+          "elapsedMs": 1194,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Touch",
+          "ref": "T1",
+          "audience": "beginner",
+          "status": 200,
+          "requestDigest": "c873f44fb13e4d25d5391ee0ed2f32729fe67ba90fee6ada21720148a9d89450",
+          "elapsedMs": 1798,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Touch",
+          "ref": "T1",
+          "audience": "engineer",
+          "status": 200,
+          "requestDigest": "d5fddea644d6f0bee774b0f38f485a75ed0caddff4955180d9c8f1898862ed07",
+          "elapsedMs": 1350,
+          "accepted": true,
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "run": "a12",
+      "accepted": 18,
+      "cases": [
+        {
+          "project": "Haptic",
+          "ref": "R3",
+          "audience": "beginner",
+          "status": 200,
+          "requestDigest": "bebce9df432ca60392df35b3a11e9b5eafcf9f12132dc92c0b7f84e752542fe9",
+          "elapsedMs": 2695,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Haptic",
+          "ref": "R3",
+          "audience": "engineer",
+          "status": 200,
+          "requestDigest": "d16e248a69ed437bf8f779200f7a774a12a56ff752272d91c25f98c528f602f4",
+          "elapsedMs": 1215,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Haptic",
+          "ref": "R1",
+          "audience": "beginner",
+          "status": 200,
+          "requestDigest": "d08e18c504ea4c3aa8bff5a59bfaa0724d5e5c190c02a1db11d1da684bc869a6",
+          "elapsedMs": 1326,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Haptic",
+          "ref": "R1",
+          "audience": "engineer",
+          "status": 200,
+          "requestDigest": "31ca3af1b414ebd85def651bef940a6d8384a36b9e007ac0c7b2766ad8a1a055",
+          "elapsedMs": 1789,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Touch",
+          "ref": "R5",
+          "audience": "beginner",
+          "status": 200,
+          "requestDigest": "89cef82aef587e26ac26d6308ff81eb2101b44debcb81c5f46fe7486a6139fff",
+          "elapsedMs": 1511,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Touch",
+          "ref": "R5",
+          "audience": "engineer",
+          "status": 200,
+          "requestDigest": "f63e148535de091009130feffe4d7a9e2860ecb1a457d133e3a7d77ed4d66810",
+          "elapsedMs": 1711,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Touch",
+          "ref": "R6",
+          "audience": "beginner",
+          "status": 200,
+          "requestDigest": "e2cab26edf6b4b7fe5b5d4f0d91da9d40ffb4e05b0da1d3d2c5cca01842cdc04",
+          "elapsedMs": 996,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Touch",
+          "ref": "R6",
+          "audience": "engineer",
+          "status": 200,
+          "requestDigest": "dfb7ae30b481ee31fa2fb6029c6fe1783328f687e04402aa2ebb6e6013b1b976",
+          "elapsedMs": 1359,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "PiTFT",
+          "ref": "R5",
+          "audience": "beginner",
+          "status": 200,
+          "requestDigest": "0f1808fcd3711b824f8cc2d4b5d2fb5ee80e636c2a79d6e3839b5f1a6f2c6080",
+          "elapsedMs": 943,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "PiTFT",
+          "ref": "R5",
+          "audience": "engineer",
+          "status": 200,
+          "requestDigest": "44090ab03425a87d646865fbf54dd7fec5d2ab81451fd568c80cf11e8bb5ba3a",
+          "elapsedMs": 1213,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "PiTFT",
+          "ref": "R6",
+          "audience": "beginner",
+          "status": 200,
+          "requestDigest": "2ed498897eb3538c1144187c800a2ee1ac6c11c872d6716af24eccb13ab25a2e",
+          "elapsedMs": 1393,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "PiTFT",
+          "ref": "R6",
+          "audience": "engineer",
+          "status": 200,
+          "requestDigest": "5bc0c2a80d180a734a5bf4124954271bf24d66244eca1090af50d010b671dae3",
+          "elapsedMs": 1282,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Haptic",
+          "ref": "U1",
+          "audience": "beginner",
+          "status": 200,
+          "requestDigest": "a32d7cdbcdcd4aed2acf0f9fc548be127bd64d6a513c56b69b107535980b6bb0",
+          "elapsedMs": 3599,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Haptic",
+          "ref": "U1",
+          "audience": "engineer",
+          "status": 200,
+          "requestDigest": "ac9d16e8e860740ca06d858c9a26d9dded090cf39ec2c42eb6f774cf721ad525",
+          "elapsedMs": 1666,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "PiTFT",
+          "ref": "Q1",
+          "audience": "beginner",
+          "status": 200,
+          "requestDigest": "560b02fdbbfbf0067419ef0d106caff70010953a5d5c2baebdf249a64345ebaa",
+          "elapsedMs": 1468,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "PiTFT",
+          "ref": "Q1",
+          "audience": "engineer",
+          "status": 200,
+          "requestDigest": "4fb6ada64c6c41a7cc6bf6991cb050f05cfdc630c53461f941d247f1552d3d90",
+          "elapsedMs": 1712,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Touch",
+          "ref": "T1",
+          "audience": "beginner",
+          "status": 200,
+          "requestDigest": "3d69f3bfca8b2f649cc08c4980e8d2fba8f38d5f69907646dd9a7cb4becc0746",
+          "elapsedMs": 974,
+          "accepted": true,
+          "reason": ""
+        },
+        {
+          "project": "Touch",
+          "ref": "T1",
+          "audience": "engineer",
+          "status": 200,
+          "requestDigest": "1516ccd024dd0576943588739f15772a398348796ec662d4ea19a79d6cce0f83",
+          "elapsedMs": 1033,
+          "accepted": true,
+          "reason": ""
+        }
+      ]
+    }
+  ],
+  "panelSessions": [
+    {
+      "project": "Haptic",
+      "passed": 7,
+      "cases": [
+        {
+          "view": "basic",
+          "requestDigest": "bebce9df432ca60392df35b3a11e9b5eafcf9f12132dc92c0b7f84e752542fe9",
+          "answerDigest": "7f9cfa117d255f1c7bb518fae1b7545fe856f216ae37ff6f5aa9288e25d9302e",
+          "screenshotDigest": "0cf0e65e26e9b251d92bd15648df76ee1a8b3e11973b0d58a35dd438f94a12c8",
+          "response": 200
+        },
+        {
+          "view": "expert",
+          "requestDigest": "d16e248a69ed437bf8f779200f7a774a12a56ff752272d91c25f98c528f602f4",
+          "answerDigest": "b99a59ec57501db0436acb49758da4c0e486c375959a9b2990c687682e614213",
+          "screenshotDigest": "7e30afb0612745633a139ff13339b77b31fccba6ea31fb1f9d974a2a8881dbe5",
+          "response": 200
+        },
+        {
+          "view": "new",
+          "requestDigest": "d08e18c504ea4c3aa8bff5a59bfaa0724d5e5c190c02a1db11d1da684bc869a6",
+          "answerDigest": "5860070b38c45c42bb278369731c0d1ed14be068b6712ae332fc56f7b2f27d5e",
+          "screenshotDigest": "39f4ef4d2c8d67a258b9954b522bfe9d4e8b51821d415b8860611fe0b5caea82",
+          "response": 200
+        },
+        {
+          "view": "complex",
+          "requestDigest": "ac9d16e8e860740ca06d858c9a26d9dded090cf39ec2c42eb6f774cf721ad525",
+          "answerDigest": "2a3ecf7a595209dbe19b5601d9d35202a382d2c3e66aeadc2508fc1cdf410a7b",
+          "screenshotDigest": "fc1829ae97af89880be5dbe8d47de7d1ff5d8834009440a591394db1f3df4af1",
+          "response": 200
+        },
+        {
+          "view": "network",
+          "requestDigest": "61939d696f6cc20973ced8b7378e459ae6e7f3619de2c4d13171c802c473f4e3",
+          "answerDigest": "d054821918a1bc924f1aa0298afafbbb76238cb2d5703b0289aea7755a00e88e",
+          "screenshotDigest": "934d3b67ef8a712add0e7a4211d34d1e33d6d180a5333cbc5718e5a0155fda13",
+          "response": 200
+        },
+        {
+          "view": "pin",
+          "requestDigest": "aa20a3d11fd098744bef2e8aebf6895aedfc945afcb17b3c6841b77526562bd2",
+          "answerDigest": "b8ce5965232419ded8124c9047f369ef5450d93bc9d73643dc68ed6eecfddf7a",
+          "screenshotDigest": "75b07c732b81c3f54c1c4d1f3dbcac71ec9613001298cbca016e62dfea105cdb",
+          "response": 200
+        },
+        {
+          "view": "pin-expert",
+          "requestDigest": "c60f840268473d9ce5cdde4de01eb0a55c38b6cae6a3daa6bc7d3382dee3c070",
+          "answerDigest": "de32133c52b74d0441463ca44bce409eafb9952b7dc64f49dfbf079848bfbb9b",
+          "screenshotDigest": "cb367438e4cc07f12bd17f33cb5b6b720991cdcd9335c96eac94218c4e76aafd",
+          "response": 200
+        }
+      ]
+    },
+    {
+      "project": "Touch",
+      "passed": 7,
+      "cases": [
+        {
+          "view": "basic",
+          "requestDigest": "89cef82aef587e26ac26d6308ff81eb2101b44debcb81c5f46fe7486a6139fff",
+          "answerDigest": "e26b863abfd8551163d84002eb355ddf0691e2d2cfa631c38f39095eb70f7056",
+          "screenshotDigest": "b5a1e385c2ec767108d5454307ba331dacf045b5f3943c7ea8adfa6d7fdf208c",
+          "response": 200
+        },
+        {
+          "view": "expert",
+          "requestDigest": "f63e148535de091009130feffe4d7a9e2860ecb1a457d133e3a7d77ed4d66810",
+          "answerDigest": "7a07cd4e48ce0edef45e9e2cdcd692fc98f7961cb6629f1707b6ace95d10ac21",
+          "screenshotDigest": "6e2e28cb5178ac5a3c58e75d6f29ff7bfd552d060326d7ade6e02993568f7a99",
+          "response": 200
+        },
+        {
+          "view": "new",
+          "requestDigest": "e2cab26edf6b4b7fe5b5d4f0d91da9d40ffb4e05b0da1d3d2c5cca01842cdc04",
+          "answerDigest": "a275cc4479616f8ed9478263ab193663fc109189b40714fc41bed5ef8737d98a",
+          "screenshotDigest": "baf5848df22805b5bade6059d2405cb9fc58114872e83072f9d700f1b48ded3c",
+          "response": 200
+        },
+        {
+          "view": "complex",
+          "requestDigest": "1516ccd024dd0576943588739f15772a398348796ec662d4ea19a79d6cce0f83",
+          "answerDigest": "d42346657eb3a333752a74ae5f1e7527d14a1579a80a01e6b01abdcf1810971a",
+          "screenshotDigest": "1922d14effc859a0ac37c7824191519f905c819f8b27e820def890ac79df3325",
+          "response": 200
+        },
+        {
+          "view": "network",
+          "requestDigest": "ca75145210e6a058e0da4e8359033ef8361f40b6d94959420ebe58ceb114ca6b",
+          "answerDigest": "a064905516b889199e13e271c5b357f38a2702fbe1058acd39e068d65ba28433",
+          "screenshotDigest": "b208458828066e1033ec858fcbe280c37e3f23db608e2f25f42f48607fdfcf82",
+          "response": 200
+        },
+        {
+          "view": "pin",
+          "requestDigest": "589e57edd29a3ade2c6ff84e280beeab1bf2b04adb4435177497acfb02515dce",
+          "answerDigest": "e323090ffa4bbaa2f1761e28eced42b2ad3c1b8d5e840169f720251b355b9c1c",
+          "screenshotDigest": "5eb4398052f837f4e4d01f36a91498ec9c1fd27077db41bdcc463b1d58d3aced",
+          "response": 200
+        },
+        {
+          "view": "pin-expert",
+          "requestDigest": "b507a51bc078caaf50eed71024c020c75d29d3f2042c909594bbf394ce7efd48",
+          "answerDigest": "60b0c0b9da3c34063bc7575ece047c1a116d013ee189cb72110c1c1653e24121",
+          "screenshotDigest": "3df96ebd75dd964c46e6584a747ff30b902c3a509482d3610aca01f4ff63c5c1",
+          "response": 200
+        }
+      ]
+    },
+    {
+      "project": "PiTFT",
+      "passed": 10,
+      "cases": [
+        {
+          "view": "basic",
+          "requestDigest": "0f1808fcd3711b824f8cc2d4b5d2fb5ee80e636c2a79d6e3839b5f1a6f2c6080",
+          "answerDigest": "c164b2e93d4bf9d80b6ea20ac5d477e030f232bc29c29d6d7a831f4c02deaec2",
+          "screenshotDigest": "d86e0d5a6574c73d80bc46d524b28c23ea83a3bb7f532733b93768600e327a7a",
+          "response": 200
+        },
+        {
+          "view": "expert",
+          "requestDigest": "44090ab03425a87d646865fbf54dd7fec5d2ab81451fd568c80cf11e8bb5ba3a",
+          "answerDigest": "76a4e1af797c9e5616b771dd1db21a05e95b42b1b8c7621d2a47b3f840f98f56",
+          "screenshotDigest": "2c09f09dd4a40332b2eb6c3a1ac278e1a64e30161c62c8c95cd31821ef45ae30",
+          "response": 200
+        },
+        {
+          "view": "new",
+          "requestDigest": "2ed498897eb3538c1144187c800a2ee1ac6c11c872d6716af24eccb13ab25a2e",
+          "answerDigest": "2b204359965183ee281f6ea93bf327eb9c7af8bb93f64cab5b27c5a38fb40416",
+          "screenshotDigest": "ba4c35d6fcad5b1aea1615024d9fee2cb8bf425a491bc3d67d1d5b59cab4c8aa",
+          "response": 200
+        },
+        {
+          "view": "complex",
+          "requestDigest": "4fb6ada64c6c41a7cc6bf6991cb050f05cfdc630c53461f941d247f1552d3d90",
+          "answerDigest": "5824d563ab48e2a616ca4d9b5c6a8b375828d6971cf0de87d4b297630a51d9e8",
+          "screenshotDigest": "acf6e5cb72f018c52539aebcc2d4d707db4b2b0660a725ba57fcf6c9e274d1b2",
+          "response": 200
+        },
+        {
+          "view": "network",
+          "requestDigest": "da68fd2f090d533e9fd8d78ad0d8e9906e9c6d3ec3597c9b11d2878ede44a1f5",
+          "answerDigest": "bf16a80c98442ccfa02fc2b591ca87078e28c38bddea277d51d7ae6048e3f150",
+          "screenshotDigest": "0ddd3c6ac5e34f50579c005e086736bbb97ed5d9e5e57b42af7fe4c8a7bc882d",
+          "response": 200
+        },
+        {
+          "view": "pin",
+          "requestDigest": "87ce20b494079ce1538b7268713577ec7ad659dd083a7b95abf221d45374b82e",
+          "answerDigest": "ae346c6b402110cda5e7111cc62dee26cf599d8560a5a13d38ef0e3ed7cb89ec",
+          "screenshotDigest": "5a5242275096e2915056095d0f18df27e21e6351611d6a2a404e443e14d2106d",
+          "response": 200
+        },
+        {
+          "view": "pin-expert",
+          "requestDigest": "7263606b0034002a2948df1f778cb040ee27c366d8cb465545318a31a7945fee",
+          "answerDigest": "dd2714958aee470f3bb6d35299a78dd3180fe4036fd0754085aeee1e960a8560",
+          "screenshotDigest": "6b29452e7fdd402e62a0f3c96c93fd4d57e4c5c62edae73ceca33ed760bed4d4",
+          "response": 200
+        },
+        {
+          "view": "board",
+          "requestDigest": "22a3e71d9163a02478f1458ba31dfb957cf50ee38cfc168fa7a245312f23e766",
+          "answerDigest": "970aa92827266abf6fc1701825c49d38df80852a718199f57a77d40dbd5e9983",
+          "screenshotDigest": "9c7cccd0bfa5421ff9a730a8d9be05c048aef17f9c551893c50c7c6963c25316",
+          "response": 200
+        },
+        {
+          "view": "pad",
+          "requestDigest": "100744e569fcaf175b46e96b4606aff93974284e4edad38ebc17ee317e09a546",
+          "answerDigest": "8ba967c2dea8f666ad6903e570f2f0ec5a4ff611e32889ddfa40ecafb4d374f0",
+          "screenshotDigest": "31d1ba8a7ce7d0444b815b58d0b2ccbe393e2d8ddc9a5b842363e6cc64b8c79d",
+          "response": 200
+        },
+        {
+          "view": "trace",
+          "requestDigest": "6271a2b6ed74f4a5fdbac6775260f80cae278b6742f027081a0e99b717aac968",
+          "answerDigest": "338e9d9ec16227ec818d566ffa2a2d77828bd64c71828a207a19c57a9dc8400b",
+          "screenshotDigest": "c6cc42c9a3f35b9e370409a7bab8929a7cc67e3b79fcc9a2c7280fe293be04e2",
+          "response": 200
+        }
+      ]
+    }
+  ],
+  "issues": [
+    {
+      "run": "ui3",
+      "project": "PiTFT",
+      "failure": "本机讲解 · AI 偏置阻抗与标称值矛盾\n重试",
+      "type": "false rejection of negated wording"
+    },
+    {
+      "run": "ui5",
+      "project": "Haptic",
+      "failure": "本机讲解 · AI 偏置阻抗与标称值矛盾\n重试",
+      "type": "false rejection of negated wording"
+    },
+    {
+      "run": "ui2",
+      "type": "pin page retained a second local explanation"
+    },
+    {
+      "run": "ui6",
+      "type": "pad-only inference claimed MOS pin types"
+    },
+    {
+      "run": "ui10",
+      "type": "unconfirmed PCB direction"
+    },
+    {
+      "run": "ui17",
+      "type": "shunt incorrectly narrated as series"
+    },
+    {
+      "run": "source-tree-without-git",
+      "type": "pinned historical commits unavailable in archive without .git or history bundle",
+      "passed": 473,
+      "failed": 4,
+      "failedCases": [
+        "档案原始报告仅接受对应的历史实现、网表与题集",
+        "第二轮只更换支路网表提示，首轮原文和所有冻结输入仍可独立复算",
+        "仅附加本机复核，原接和改接各发一次，格式错误也不重试",
+        "改线变体仅改变一个真实端点，原图与变体使用同一句问题"
+      ]
+    }
+  ]
+}

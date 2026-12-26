@@ -1,6 +1,7 @@
 import { readingHints } from './reading-check';
 import { explainTerms } from './reading-terms';
 import type { DirectClient } from './direct-client';
+import type {ReviewModels} from './rewire-ai';
 import type { installNativeSetup } from './native-setup';
 import { makeAnalysisContext, type AnalysisContext } from './analysis';
 import { boardPages } from './board-pages';
@@ -52,7 +53,7 @@ function printable(error: unknown): string {
   return '未能连接本机服务。请检查启动窗口；使用 EDA 时请在扩展配置中允许外部交互。';
 }
 
-export function questionWidget(root: HTMLElement, archive?: HTMLElement, setup?:typeof installNativeSetup) {
+export function questionWidget(root: HTMLElement, archive?: HTMLElement, setup?:typeof installNativeSetup, nativeDesk=false) {
   root.innerHTML = `<details class="questions detailed-review" open><summary>开始使用见微</summary>
     <form><div class="jw-offline-open">
       <div><b>先读这张图</b><small>无需密钥。看供电、点元件、查接线。</small></div>
@@ -122,7 +123,8 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement, setup?:
     if(!sections.length)return;
     // A single answer is shared when the model did not supply two grounded
     // explanations. A mode change alone must never cause a second request.
-    const ai=!paused&&(phase==='done'||phase==='cache')?answer:undefined;
+    const available=!paused&&(phase==='done'||phase==='cache')?answer:undefined;
+    const ai=available?.summary||available?.audience===viewMode?available:undefined;
     const both=sections.length>1;
     const split=both&&ai?.summary&&ai.summary.beginner!==ai.summary.engineer;
     const one=both&&!!ai&&!split;
@@ -224,7 +226,12 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement, setup?:
   function enter() {
     clearInterval(sessionWatch);
     if (dialog.open) { dialog.close(); slot.after(root); }
-    heading.textContent = '详细复核';
+    if(nativeDesk){
+      root.hidden=true;
+      document.dispatchEvent(new Event('jw-model-change'));
+      return;
+    }
+    heading.textContent = '接线与引用';
     heading.removeAttribute('tabindex');
     form.hidden = true;
     details.open = false;
@@ -297,7 +304,7 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement, setup?:
   let running = false;
   let listing: AbortController | undefined;
   const context = (target: Scope) => target === 'board' ? snapshot?.board : snapshot?.selected;
-  const entryScope = () => scope.value === 'board' ? 'board' : 'selected';
+  const entryScope = () => !nativeDesk&&scope.value === 'board' ? 'board' : 'selected';
   const picked = () => [primary.value, second.value].filter((v, i, a) => v && a.indexOf(v) === i);
   let wantedPrimary = preferred.primary || '', wantedSecond = preferred.second || '';
   function resetModels(){
@@ -336,7 +343,12 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement, setup?:
       ? ' 两款模型分别计费，整图分段会增加调用次数。' : ' 云端可能计费。';
     if (scope.value==='board' && models.some(m=>picked().includes(m.id)&&!m.local))
       destination.textContent += ' 整图分析可能需要额外推理，等待时间和费用可能增加。';
-    submit.disabled = !validChoice() || (scope.value === 'board' && !ctx);
+    submit.disabled = !validChoice() || (entryScope() === 'board' && !ctx);
+    if(nativeDesk){
+      includeEvidence.parentElement!.hidden=true;
+      scopeNote.textContent='完成设置后，主模型随本项目的选区和阅读模式自动点读。会发送局部位号、型号、参数、脚号与网名。整图导读在本机运行，删减评估另行发送。';
+      destination.textContent=where.length?'模型服务为 '+[...new Set(where)].join('、')+'，可能计费。':'';
+    }
   }
   function showFindings(ctx?: AnalysisContext,question='') {
     const findings = ctx ? [...readingHints(ctx,question),...assemblyReviewFindings(ctx)] : [];
@@ -420,6 +432,7 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement, setup?:
       if(!direct || ready!==direct)return;
       paused=reason;
       following=false;
+      if(nativeDesk)document.dispatchEvent(new CustomEvent('jw-model-change',{detail:reason}));
       clearTimeout(debounce);
       queued.clear();
       ready=undefined;
@@ -465,9 +478,13 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement, setup?:
     if (dialog.open) connect(sessionKey((event as CustomEvent).detail));
   });
   function openSettings() {
-    if (following) { following=false; clearAnswers(); }
+    if (following) {
+      following=false;clearAnswers();
+      if(nativeDesk)document.dispatchEvent(new Event('jw-model-change'));
+    }
     dialog.append(root);
-    heading.textContent = '开始使用见微';
+    heading.textContent = nativeDesk?'AI 点读设置':'开始使用见微';
+    if(nativeDesk)root.hidden=false;
     heading.tabIndex = -1;
     form.hidden = false;
     details.open = true;
@@ -484,6 +501,7 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement, setup?:
     if(listing)clearModels();
     following=false;clearAnswers();enter();
   };
+  if(nativeDesk)document.addEventListener('jw-end-connection',()=>{if(following||dialog.open)offline();});
   offlineButton.addEventListener('click', offline);
   dialog.addEventListener('cancel', event => { event.preventDefault(); offline(); });
 
@@ -708,10 +726,10 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement, setup?:
         return;
       }
       const from=readable.map(x=>x.reply.model).join('、');
-      if(readable.length!==expected){mark('partial','仅收到部分结果。'+reason+' 可展开详细复核。',from);return;}
+      if(readable.length!==expected){mark('partial','仅收到部分结果。'+reason,from);return;}
       const boundary=signalLimit(readable[0].ctx);
       if(boundary){
-        mark('review',boundary+' 模型原文见详细复核。',from);
+        mark('review',boundary+' 请核对引用。',from);
         return;
       }
       const flagged=readable.filter(({reply,ctx})=>{
@@ -722,7 +740,7 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement, setup?:
       });
       if(flagged.length){
         const issue=assemblyReading(flagged[0].ctx,flagged[0].reply).warnings[0];
-        mark('review',issue?'保留本机讲解。'+issue:'这次回答的依据还不够。先看本机讲解，展开详细复核可查原文。',from);
+        mark('review',issue?'保留本机讲解。'+issue:'这次回答的依据还不够，请先看本机讲解。',from);
         return;
       }
       const {reply,ctx:context}=readable[0];
@@ -861,6 +879,7 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement, setup?:
     if (!validChoice()) {connectionNote('尚未读取模型，请先连接。','error');refresh();return;}
     if (!dialog.open || submit.disabled) return;
     savePreference(); clearAnswers(); following = true; enter(); refresh();
+    if(nativeDesk)return;
     if (entryScope() === 'board') {
       status.textContent = '点选元件或连线后，在这里查看对应的模型解释。';
       queue('board');
@@ -869,9 +888,24 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement, setup?:
   });
   // A native frame can start on either canvas. Keep the local reader usable
   // without contacting a saved provider or opening a modal over the PCB.
-  if(native&&setup)enter();
+  if(nativeDesk){
+    dialog.classList.add('jw-ai-settings');
+    dialog.setAttribute('aria-label','AI 点读设置');
+    details.classList.remove('detailed-review');
+    heading.textContent='AI 点读设置';
+    reviewBody.remove();
+    boardReport.remove();
+    scope.value='selected';
+    scope.parentElement!.hidden=question.parentElement!.hidden=true;
+    question.disabled=scope.disabled=true;
+    form.querySelector('.jw-offline-open div')!.textContent='断开后仅显示本机讲解。';
+    offlineButton.textContent='断开并关闭';
+    submit.textContent='完成设置';
+    enter();
+  }else if(native&&setup)enter();
   else openSettings();
   function suspend(){
+    if(nativeDesk&&!dialog.open){clearAnswers();return;}
     if(dialog.open)offline();
     else {following=false;clearAnswers();}
   }
@@ -879,6 +913,11 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement, setup?:
     viewMode=mode;
     snapshot = next;
     needsSummary = requestSummary;
+    if(nativeDesk){
+      const id=JSON.stringify([next?.selected,next?.selectedManuals]);
+      if(keys.selected!==id){keys.selected=id;clearOutput('selected');}
+      refresh();return;
+    }
     const boardKey = next ? JSON.stringify([next.board, next.pages, next.boardManuals,next.panelPaths]) : '';
     const selectionKey = next?.selected ? JSON.stringify([next.selected, next.selectedManuals, needsSummary]) : '';
     const boardChanged=keys.board !== boardKey;
@@ -921,5 +960,23 @@ export function questionWidget(root: HTMLElement, archive?: HTMLElement, setup?:
       boardReport.scrollIntoView({block:'start'});
     };
   }
-  return { mount, update, boardAction, openSettings, suspend };
+  // Capture the same explicit model selection and connection as point reading.
+  const reviewModels:ReviewModels=()=>{
+    if(!following||paused||!validChoice())return [];
+    const client=direct,code=paired,generation=output.selected.generation;
+    return picked().map(id=>{
+      const selected=models.find(m=>m.id===id)!;
+      return {label:selected.label+' · '+selected.service,local:selected.local,
+        async ask(context,question,signal){
+          const current=()=>!signal.aborted&&following&&!paused&&client===direct&&
+            generation===output.selected.generation&&code===paired&&validChoice()&&picked().includes(id);
+          if(!current())throw Error('模型已切换。');
+          const data=client?await client.analyze(id,context,question,false):
+            await post('/analyze',{model:id,context,question,materials:[]},code,signal);
+          if(!current())throw Error('原选区或连接已失效。');
+          return data;
+        }};
+    });
+  };
+  return { mount, update, boardAction, openSettings, suspend, reviewModels };
 }

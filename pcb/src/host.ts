@@ -12,10 +12,12 @@ const modeKey='pcb-expert';
 let active=false, opening=false, expert=false, epoch=0, tick=0, selectTick=0;
 let timer:ReturnType<typeof setTimeout>|undefined,watch:ReturnType<typeof setTimeout>|undefined;
 let subscription:{cancel():void}|undefined;
+export type ReturnedPin=Awaited<ReturnType<typeof backToSch>>;
+export type ReturnFocus={notice:string;point:ReturnedPin};
 interface Workspace {
   expert:boolean;
   setMode:(expert:boolean)=>Promise<void>;
-  navigate:(task:(valid:()=>boolean)=>Promise<string>)=>Promise<void>;
+  navigate:(task:(valid:()=>boolean)=>Promise<ReturnFocus>)=>Promise<void>;
   part?:{uid:string;ref:string};
 }
 let workspace:Workspace|undefined;
@@ -318,10 +320,10 @@ async function request(m:FromPanel){
     try{
       const reverse=async(running=()=>true)=>{
         const r=await backToSch(s.board,m.pad,s.project,()=>running()&&active&&current===s&&seq===selectTick);
-        return r.page+' · '+r.ref+'.'+r.pin+' → '+r.net+'。已选中元件。';
+        return {point:r,notice:r.page+' · '+r.ref+'.'+r.pin+' → '+r.net+'。已选中元件。'};
       };
       if(workspace)await workspace.navigate(reverse);
-      else notify('原理图 '+await reverse()+'在原理图开启见微查看支路。');
+      else notify('原理图 '+(await reverse()).notice+'在原理图开启见微查看支路。');
     }catch(e){if(current===s)notify(reason(e));}
     finally{
       if(round===epoch){

@@ -32,13 +32,14 @@
     <div id="actions"></div>
     <button id="reverse" type="button" hidden>回到原理图</button>
     <details id="aiPanel">
-      <summary>AI 复核 <small>可选 · 仅发送下列摘要</small></summary>
-      <div id="aiMissing" hidden>接线依据不足，先核对原理图与封装。本次不调用模型。</div>
+      <summary>AI 复核 <small>可选 · 模型和密钥设置</small></summary>
+      <div id="aiMissing" hidden>布线复核依据不足，先核对原理图与封装。</div>
       <div id="aiForm">
         <div id="aiEvidence"></div>
         <label>硅基流动模型<select id="aiModel"></select></label>
         <label>本次密钥<input id="aiKey" type="password" autocomplete="off" spellcheck="false" placeholder="API Key · 关闭面板后清除"></label>
-        <small>手动请求可能计费。只发上方分类和接线特征，不发工程文件、位号、网名或坐标。EDA 直连需允许外部交互。</small>
+        <small>手动请求可能计费。「复核当前对象」只发上方分类和接线特征，不发工程文件、位号、网名或坐标。EDA 直连需允许外部交互。</small>
+        <small id="aiPadNote" hidden>逐脚追读中的独立计算共用此设置。点击对应发送按钮后，会发送预览中的位号、网名、标值和手册摘要。</small>
         <div class="buttons"><button type="button" id="aiAsk">复核当前对象</button><button id="aiStop" hidden>停止等待</button><button id="aiClear">清除密钥</button></div>
       </div>
       <div id="aiReply" role="status" hidden></div>

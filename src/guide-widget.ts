@@ -77,8 +77,10 @@ export function openGuide(ix:CircuitIndex,initial:Mode,key?:string,locate?:Open,
   if(showAnalysis)caption.append(button('查看整图模型分析',()=>{dialog.close();showAnalysis();},'jw-open-report'));
   const mode=el('select');
   mode.setAttribute('aria-label','导读讲解深度');
-  mode.append(new Option('入门','beginner'),new Option('工程师','engineer'),new Option('双版','both'));
-  mode.value=initial;
+  const native=document.body.classList.contains('jr-native');
+  mode.append(new Option('入门','beginner'),new Option('工程师','engineer'));
+  if(!native)mode.append(new Option('双版','both'));
+  mode.value=native&&initial==='both'?'beginner':initial;
   bar.append(caption,mode,button('关闭',()=>dialog.close(),'jw-close'));
   dialog.append(bar);
   if(!sections.length){
@@ -113,7 +115,7 @@ export function openGuide(ix:CircuitIndex,initial:Mode,key?:string,locate?:Open,
     if(target===focus)return;
     history.push(focus);inspect(target);
   }
-  let briefOpen=mode.value!=='beginner';
+  let briefOpen=!native&&mode.value!=='beginner';
   function drawBrief(){
     if(mode.value==='beginner'||!brief.chips.length)return;
     const box=el('details','','jw-brief');
@@ -282,7 +284,7 @@ export function openGuide(ix:CircuitIndex,initial:Mode,key?:string,locate?:Open,
     }
   };
   search.title='按 / 搜索，回车打开唯一匹配，Esc 清空搜索';
-  mode.onchange=()=>{briefOpen=mode.value!=='beginner';inspect(focus);};
+  mode.onchange=()=>{briefOpen=!native&&mode.value!=='beginner';inspect(focus);};
   choice.onchange=()=>show(Number(choice.value));
   document.body.append(dialog);dialog.showModal();
   const known=key&&(key.startsWith('component:')?ix.components.has(key.substring(10)):key.startsWith('net:')&&ix.nets.has(key.substring(4)));

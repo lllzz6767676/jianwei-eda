@@ -1,4 +1,5 @@
 import {borderPiece,joinBorders,type BorderPiece} from './outline';
+import {importedPassive} from './imported-label';
 // All internal distances are mil, positive Y is up, angles are degrees CCW.
 export type Point = {x:number; y:number};
 export type Box = {left:number; right:number; top:number; bottom:number};
@@ -296,7 +297,8 @@ export function parseBoard(text:string,name:string,live?:Part[],identity?:string
     // Keep any explicit instance override, even if its local library entry is missing.
     const fp=props?.get('Footprint')??str(d.attrs?.Footprint||info.Footprint);
     const given=props?.get('Name')?.trim()||'';
-    const passive=/^\d+(?:\.\d+)?\s*(?:[pnumkMμµ]?[FHΩ]|[Rr])$/u.test(given)?given:'';
+    const passive=importedPassive(props?.get('Designator')||'',given,props?.get('Origin Footprint')||info['Origin Footprint'])||
+      (/^\d+(?:\.\d+)?\s*(?:[pnumkMμµ]?[FHΩ]|[Rr])$/u.test(given)?given:'');
     const p:Part={id,uid:str(d.attrs?.['Unique ID']),ref:props?.get('Designator')||id,x:d.x,y:d.y,angle:d.angle||0,layer:d.layerId,locked:!!d.locked,
       model:str(info['Manufacturer Part']||d.attrs?.['Manufacturer Part']||device?.title||d.attrs?.DeviceName),
       value:str(props?.get('Value')||d.attrs?.Value||passive||d.attrs?.Comment||info.Value||info['LCSC Part Name']),

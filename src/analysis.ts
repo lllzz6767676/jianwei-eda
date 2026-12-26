@@ -10,6 +10,7 @@ import { signalCheckPrompt, wiringConflicts } from './wiring-review';
 
 import { channelCheck, askedComparison, readingQuestionIssues, validReadingCheck, type ReadingCheck } from './reading-check';
 import { dualProof } from './topology';
+import {unsupportedObservation} from '../pcb/src/unsupported';
 
 export type AnalysisScope = 'component' | 'net' | 'board';
 interface SeriesPair {
@@ -288,7 +289,8 @@ export const readingInstruction=instruction('第一句讲作用，第二句沿�
 
 export function analysisQuery(ctx: AnalysisContext, question: string): string {
   const scope = { component: '元件及相邻支路', net: '网络及相邻支路', board: '整张原理图' }[ctx.scope];
-  return ['范围 ' + scope + '；当前对象 ' + ctx.target, '全图共 ' + ctx.componentCount + ' 个元件、' + ctx.netCount + ' 条网络。' +
+  const countLabel = ctx.scope === 'net' && ctx.target.startsWith('逐脚追读 · ') ? '本次局部摘录含 ' : '全图共 ';
+  return ['范围 ' + scope + '；当前对象 ' + ctx.target, countLabel + ctx.componentCount + ' 个元件、' + ctx.netCount + ' 条网络。' +
     (ctx.truncated ? '此处为节选，未列出的连接不能作为断言依据。' : ''),
     '元件', ctx.components.join(' | '), '电气连接', ...ctx.nets.map(net => net.id + ' ' + net.line),
     ...(ctx.traces.length ? ['按器件整理的两端接线（斜线分隔两个引脚）', ...ctx.traces] : []),
@@ -302,6 +304,8 @@ export function analysisQuery(ctx: AnalysisContext, question: string): string {
 
 export function reviewAnalysis(ctx: AnalysisContext, answer: string, citations: string[], question = ''): string[] {
   const warnings = ctx.shunt ? shuntIssues(ctx.shunt, answer) : [];
+  const unsupported=unsupportedObservation(answer);
+  if(unsupported)warnings.push(unsupported);
   warnings.push(...translatorTextIssues(ctx,answer),...wiringConflicts(ctx,answer));
   for(const issue of readingQuestionIssues(ctx,answer,citations,question)){
     if(issue.includes('请核对接法和阻值')&&warnings.some(w=>w.includes('属于并联')))continue;
@@ -371,11 +375,15 @@ export function readAnalysis(text: string, context: AnalysisContext, wantCardSum
   if (wantCardSummary && Array.isArray(data.citations) && data.citations.length<=100) {
     data.citations=data.citations.map(v=>netReference(v,context)??v);
   }
-  if (typeof data.answer !== 'string' || data.answer.trim().length < 12 || data.answer.length > 8000 ||
+  const structuredPin=context.scope==='net'&&/^逐脚追读 · [\w.-]+ · (?:原理图|PCB 焊盘)跨件(?:判读|复算)$/.test(context.target);
+  const shortDirection=structuredPin&&context.target.endsWith('判读')&&typeof data.answer==='string'&&
+    /^[升降平]\s*[|｜]\s*[升降平]\s*[|｜]\s*[-\w.]+(?:\s*[,，]\s*[-\w.]+)*$/.test(data.answer.trim());
+  if (typeof data.answer !== 'string' || (data.answer.trim().length < 12&&!shortDirection) || data.answer.length > 8000 ||
       !Array.isArray(data.citations) || data.citations.length > 100 || !data.citations.every(id => typeof id === 'string' && /^N\d{1,4}$/.test(id)) ||
       /<\/?(?:think|thinking)\b/i.test(data.answer)) throw new Error('模型返回的结论或引用格式有误。');
   const citations = [...new Set<string>(data.citations)];
-  const valid = citations.length > 0 && citations.every(id => context.nets.some(net => net.id === id));
+  const valid = citations.length > 0 && ((!structuredPin&&!context.target.startsWith('预演整件不装 '))||data.citations.length===citations.length) &&
+    citations.every(id => context.nets.some(net => net.id === id));
   const cardSummary = wantCardSummary && valid && !wiringConflicts(context,data.answer).length &&
     groundedCardSummary(canonicalPins(data.cardSummary,context),context,citations);
   return { answer: data.answer.trim(), citations, groundStatus: valid ? 'linked' : 'unverified',

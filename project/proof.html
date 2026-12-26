@@ -1,0 +1,36 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'">
+<title>见微 · 改线复核</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f5;color:#102f39;font:15px/1.6 "Segoe UI","Microsoft YaHei",sans-serif}
+header{background:#10363b;color:white}header>div,main{max-width:1250px;margin:auto;padding:0 37px}
+header>div,.line,nav,#ask,.tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header>div{min-height:66px;padding-block:12px}header b{font-size:23px;letter-spacing:.08em}header span{color:#b5d7d4}header small{margin-left:auto;color:#b1e8d3}
+button,select,input,.load{font:inherit;font-size:14px;min-width:0;border:1px solid #cbdad8;border-radius:6px;padding:7px 12px;color:#173e47;background:white;cursor:pointer}
+button:hover,.load:hover{background:#e6f2f0}header button{color:white;border-color:#4a7071;background:transparent}header button:hover{background:#2d5a58}
+button[aria-pressed=true],button.repair{background:#0d6659;color:#fff;border-color:#0d6659}
+nav{padding:23px 0 6px}nav button{border:none;background:transparent;padding:7px 15px;color:#46616a}
+h1{font-size:clamp(22px,2.5vw,33px);line-height:1.4;letter-spacing:-.04em;margin:16px 0 5px}
+#intro,#caption,footer,#role{color:#4a6570}#intro{margin:0 0 21px}
+main>section{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:21px;align-items:start}
+article,aside{padding:23px 25px;background:#fff;border:1px solid #d6e1df;border-radius:12px;min-width:0;box-shadow:0 3px 10px #153b3905}
+.line{justify-content:space-between}#project{font-size:13px;font-weight:600;overflow-wrap:anywhere}
+#picker select{width:100%;margin-top:12px;font-weight:600}#drawing svg{display:block;width:100%;height:235px;border-radius:6px;background-color:#f6faf9;background-image:radial-gradient(#d7e5df .9px,transparent 1px);background-size:14px 14px}
+#drawing{margin:12px 0 6px}.hit{cursor:pointer}.hit:hover,.hit:focus{fill:#d36416;stroke:#fcedbf;stroke-width:1px}
+#inspect{margin-top:8px;font-weight:600;font-size:14px;color:#116454;overflow-wrap:anywhere}
+#caption{font-size:12px}#role{font-size:14px;margin:5px 0 12px;overflow-wrap:anywhere}
+.tools{margin:15px 0}#count{margin-right:auto;color:#32665d;font-size:13px}
+#fault{background:#fff6e8;border-color:#ebdabb;color:#844615}#fault.repair{background:#086c5a;color:white}
+#message{color:#90380d;font-weight:bold;margin:7px 0}#ask input{flex:1 1 225px;cursor:text}
+footer{font-size:13px;margin:20px 0 32px;overflow-wrap:anywhere}footer summary{cursor:pointer}#load{width:1px;height:1px;position:absolute;opacity:0}.load:focus-within{outline:2px solid blue}
+@media(max-width:860px){main>section{grid-template-columns:minmax(0,1fr)}article{grid-row:1}header>div,main{padding-inline:14px}article,aside{padding:16px}nav{gap:3px}nav button{padding:6px 8px;font-size:13px}#drawing svg{height:211px}header span{display:none}}
+/*CSS*/</style></head><body>
+<header><div><b>见微</b><span>　/　点读与改线复核</span><small>●　离线 · vVERSION</small><label class="load" title="选择专业版 JSON 网表，或见微导出的原理图和可选 PCB 数据">打开工程 ↑<input id="files" type="file" multiple accept=".json,.netlist" aria-label="原理图点读数据或专业版 JSON 网表，可同时选择 PCB 点读数据"></label><button id="mode"></button></div></header>
+<main><nav id="tabs"></nav><div id="open-error" role="status"></div><h1 id="title"></h1><p id="intro"></p>
+<section><aside><div class="line"><b id="project"></b><div><button id="sch">原理图</button> <button id="pcb">PCB</button></div></div>
+<div id="picker"><button type="button" id="prev" hidden>上一步</button></div><div id="drawing"></div><div id="caption"></div><div id="inspect"></div><p id="role"></p>
+<details><summary>换一个问题 · 单脚换网</summary><form id="ask"><button type="submit">按图复算</button></form></details></aside>
+<article><div id="focus" hidden></div><div id="guide"></div><div id="result"></div></article></section>
+<div class="tools"><span id="count"></span><button id="fault"></button><button id="base">重做本题</button><label class="load">重验记录 ↑<input id="load" type="file" accept=".json"></label></div>
+<div id="message" role="status"></div>
+<footer><details><summary>SparkFun Electronics　·　原图、许可与复验边界</summary><p id="origin"></p>硬件依据 CC BY-SA 4.0 改编为局部图与可交互网表，沿用相同许可。https://creativecommons.org/licenses/by-sa/4.0/　预演只使用内存副本，不构成放行生产的依据。<pre style="white-space:pre-wrap">LICENSE_TEXT</pre></details></footer></main>
+<script type="application/json" id="data">DEMO_DATA</script><script>DEMO_SCRIPT</script></body></html>

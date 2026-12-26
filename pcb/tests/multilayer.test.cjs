@@ -30,6 +30,10 @@ test('独立焊盘保留真实选择 ID，重号、未编号与无网均可点�
   const l=[part('J1',200,['N']),part('R9',410,['N'])],b=parseBoard(raw,'test',l);
   assert.equal(l.length,2);assert.equal(b.parts.length,5);
   const s=new Study(b),i=new RouteIndex(b);
+  const {partCount,report}=require('../build/check/coach');
+  assert.equal(partCount(s),'2 件 + 3 个独立焊盘');
+  assert.equal(partCount(s,new Set(['t1','J1'])),'1 件 + 1 个独立焊盘');
+  assert.match(report(s),/\n2 件 \+ 3 个独立焊盘 · /);
   assert.notEqual(s.parts.get('t1').ref,s.parts.get('t2').ref);
   assert.equal(i.padOf({primitiveId:'t1',primitiveType:'Pad'}),'t1');
   assert.equal(i.padOf({primitiveId:'t1',net:'other'}),undefined);

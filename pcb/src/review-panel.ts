@@ -1,4 +1,4 @@
-import {api,models,profiles,facts,publicFacts,request,validate,type Evidence} from './reviewer';
+import {api,models,profiles,facts,publicFacts,request,validate,TopologyConflict,type Evidence} from './reviewer';
 import type {Study,Net,End} from './study';
 import type {Part} from './model';
 import {panelRoot} from './panel-root';
@@ -45,7 +45,14 @@ export function refreshReview(s?:Study,p?:Part,n?:Net,e?:End,peer?:string){
   data=s?facts(s,p,n,e):[];
   const missing=!s||!!e&&!n||!data.some(f=>f.tags.some(t=>t!=='unknown'));
   get('aiEvidence').textContent=publicFacts(data);
-  get('aiForm').hidden=missing;
+  // Pad inference has separate evidence and an explicit send button. It
+  // can be available even if no geometry review applies to this network.
+  const pad=!!s&&!!panelRoot.getElementById('pad-reading');
+  get('aiForm').hidden=missing&&!pad;
+  ask.hidden=missing;
+  get('aiEvidence').hidden=missing;
+  const note=get('aiPadNote');
+  if(note)note.hidden=!pad;
   get('aiMissing').hidden=!missing;
 }
 function writeLine(title:string,text:string){
@@ -53,7 +60,7 @@ function writeLine(title:string,text:string){
   b.textContent=title+'　';p.append(b,document.createTextNode(text));result.append(p);
 }
 ask.onclick=async()=>{
-  if(active||get('aiForm').hidden||!data.length)return;
+  if(active||ask.hidden||get('aiForm').hidden||!data.length)return;
   showLocal();
   const key=entry.value.trim();
   if(!/^[!-~]{8,400}$/.test(key)){cancel('请输入有效的硅基流动 API Key。');entry.focus();return;}
@@ -78,12 +85,21 @@ ask.onclick=async()=>{
       cancel('模型身份或回答不完整，已保留本地建议。');return;
     }
     let answer;
-    try{answer=validate(text,evidence);}catch{cancel('模型回答未通过证据或格式核对，已保留本地建议。');return;}
+    try{answer=validate(text,evidence);}catch(error){
+      cancel(error instanceof TopologyConflict?'已拦截未经证据支持的判断。'+error.message:'模型回答未通过证据或格式核对，已保留本地建议。');
+      return;
+    }
     result.replaceChildren();
-    writeLine('AI 讲解',answer.check);
-    writeLine('依据',answer.source);
-    writeLine('原因',answer.why);
-    writeLine('复核',answer.verify);
+    writeLine('AI 选择的检查项',answer.check);
+    writeLine('依据 '+answer.evidence,answer.source);
+    writeLine(answer.note?'本地补充':'本地复核方法',answer.procedure);
+    const raw=document.createElement('details'),title=document.createElement('summary');
+    title.textContent='查看模型原话（未逐句验证）';
+    raw.append(title);
+    for(const text of [answer.why,answer.verify]){
+      const line=document.createElement('p');line.textContent=text;raw.append(line);
+    }
+    result.append(raw);
     const source=document.createElement('small');
     source.textContent=models[i][0]+' · 请结合手册和实际工艺复核。';
     result.append(source);

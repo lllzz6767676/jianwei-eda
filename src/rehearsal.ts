@@ -1,4 +1,6 @@
 import {stageChange} from './stage-analysis';
+import {analyzeMove} from './rewire';
+import {netLabel,nominalOhms} from './rewire-graph';
 import {CircuitIndex,type Component,type Net} from './circuit';
 import {componentCard} from './reader';
 import {connections,kind} from './explanations';
@@ -7,7 +9,7 @@ import {compareRevisions,makeRevision} from './revision';
 import {pathImpact} from './path-impact';
 import {passiveValue} from './calculations';
 import {fraction,circuitLesson} from './circuit-lesson';
-import {matchPin,type Joint,type TargetPin,type Drawing} from '../pcb/src/pair';
+import {matchPin,peerNetIssue,type Joint,type TargetPin,type Drawing} from '../pcb/src/pair';
 import {linePath} from '../pcb/src/pcb-path';
 import type {Net as Physical} from '../pcb/src/study';
 import type {SavedAssembly} from './assembly';
@@ -38,7 +40,7 @@ export function variant(ix:CircuitIndex,t:TargetPin,change:Change){
       n===destination?{...n,endpoints:[...n.endpoints,e]}:n));
   }
   const r=passiveValue(change.ohms,'R');
-  if(kind(part)!=='resistor'||part.resistorSections||!r||r>1e12||r<1e-6||r===passiveValue(part.value,'R'))
+  if(kind(part)!=='resistor'||part.resistorSections||!r||r>1e12||r<1e-6||r===nominalOhms(part.value))
     throw Error('仅支持单颗电阻。请输入不同的正阻值，例如 22k 或 470Ω。');
   return new CircuitIndex(items.map(c=>c===part?{...c,value:change.ohms.trim(),partNumber:undefined,
     description:undefined,catalogName:undefined,productUrl:undefined}:c),nets);
@@ -85,29 +87,34 @@ export function rehearse(ix:CircuitIndex,t:TargetPin,change?:Change,j?:Joint,cho
   const context=[...new Set([...pins.map(p=>p.net),...(change?.type==='move'?[ix.nets.get(change.net)!]:[])])];
   const array=!!part.resistorSections||feature?.plan.role==='resistor-array';
   const changed=change?.type==='move'?ix.nets.get(change.net)!:wire;
+  const move=change?.type==='move'?analyzeMove(ix,next,t,wire,changed,
+    new Set(base.selected().flatMap(f=>f.members))):undefined;
   const otherPins=feature?.members.filter(k=>k!==id).flatMap(k=>{
     const a=ix.components.get(k);
     return a?connections(ix,a).map(p=>({id:k,pin:p.endpoint.pin})):[];
   })||[];
+  const layout=drawing(ix);
   const stop=validateBranch(ix,t,j)||
-    (j?otherPins.map(pin=>matchPin(drawing(ix),j,pin).reason).find(Boolean):undefined)||
-    (j&&change?.type==='move'?changed.endpoints.map(e=>matchPin(drawing(ix),j,{id:e.componentId,pin:e.pin}).reason).find(Boolean):undefined);
+    (j?otherPins.map(pin=>matchPin(layout,j,pin).reason).find(Boolean):undefined)||
+    (j&&change?.type==='move'?peerNetIssue(layout,j,changed):undefined);
   const keep=new Set(base.features.filter(f=>f.intent.goal==='keep').flatMap(f=>f.members));
   const impact=change?.type==='omit'?pathImpact(ix,new Set([id]),keep):undefined;
   const target=part.ref+'.'+t.pin;
   const mates=wire.endpoints.filter(e=>e.componentId!==id&&!ix.components.get(e.componentId)?.excluded);
+  const oldName=netLabel(ix,wire);
   const message=change?.type==='value'?part.ref+' · '+(part.value||'阻值未知')+' → '+change.ohms:
-    change?.type==='move'?target+' 从 '+wire.name+' 改接 '+changed.name:
-    change?.type==='omit'?'整颗 '+part.ref+' 不装，'+pins.length+' 个接线端退出电路':target+' 接 '+wire.name;
+    change?.type==='move'?target+' 从 '+oldName+' 改接 '+netLabel(ix,changed):
+    change?.type==='omit'?'整颗 '+part.ref+' 不装，'+pins.length+' 个接线端退出电路':target+' 接 '+oldName;
   const neighbors=[...new Set(context.flatMap(n=>n.endpoints.map(p=>p.componentId)))].filter(k=>k!==id);
-  const shared=context.filter(n=>n.endpoints.length>2).map(n=>n.name+' 共 '+n.endpoints.length+' 个端点');
+  const shared=context.filter(n=>n.endpoints.length>2).map(n=>netLabel(ix,n)+' 共 '+n.endpoints.length+' 个端点');
   const affected=new Set([id,...(feature?.members??[]),...mates.map(m=>m.componentId)]);
   const reviewChanges=review?.opportunities.filter(f=>f.status!=='stable')??[];
-  const stable=review?.opportunities.filter(f=>f.status==='stable'&&!f.refs.includes(part.ref))??[];
+  const stable=review?.opportunities.filter(f=>f.status==='stable'&&!f.refs.includes(part.ref)&&
+    (!move||!neighbors.some(k=>f.refs.includes(ix.components.get(k)?.ref||'?'))))??[];
   const control=stable.map(f=>f.refs.join('、')+' 的既有条件未变').slice(0,3);
   if(!control.length&&review){
     for(const f of base.features){
-      if(!f.members.some(k=>affected.has(k))&&f.plan.role!=='unknown'&&f.plan.role!==feature?.plan.role&&
+      if(!f.members.some(k=>affected.has(k)||move&&neighbors.includes(k))&&f.plan.role!=='unknown'&&f.plan.role!==feature?.plan.role&&
         f.members.every(k=>!!next.components.get(k))&&!review.changes.some(c=>f.plan.parts.some(x=>x.ref===c.ref))){
         control.push(f.refs+' 的直接接线未变，仍需核对共享电源。');break;
       }
@@ -126,7 +133,7 @@ export function rehearse(ix:CircuitIndex,t:TargetPin,change?:Change,j?:Joint,cho
     if(other)control.push(other.ref+' 的引脚与参数未改动，不能由此推断工作状态。');
   }
   const unchanged=pins.filter(p=>change?.type==='value'||change?.type==='move'&&p.endpoint.pin!==t.pin)
-    .map(p=>part.ref+'.'+p.endpoint.pin+' 仍接 '+p.net.name);
+    .map(p=>part.ref+'.'+p.endpoint.pin+' 仍接 '+netLabel(ix,p.net));
   const stage=change&&componentCard(ix,part).lesson?.stage;
   const calls=reviewChanges.map(f=>f.refs.join('、')+' · '+f.reason);
   // A different part can add a load to a feedback junction. Re-evaluate
@@ -159,25 +166,25 @@ export function rehearse(ix:CircuitIndex,t:TargetPin,change?:Change,j?:Joint,cho
   const warning=why||(change?'仅对副本重新判读。原装配结论不适用于本次预演，请复核相关支路。':'')||(array?'同一封装有多个通道。单路不使用也要保留其他通道。':
     available?'确认该功能对产品、调试和验收均无用途，再单独复核装配决定。':'没有充分证据证明可以省装。');
   const changedPeers=change?.type==='move'?tags(ix,changed):[];
-  const destination=change?.type==='move'?changed.name:undefined;
+  const destination=change?.type==='move'?netLabel(ix,changed):undefined;
   const signals=change?.type==='omit'?pins.map(p=>p.net):[wire];
   const peers=signals.flatMap(n=>n.endpoints.filter(e=>e.componentId!==id).map(e=>({
-    id:e.componentId,pin:e.pin,net:n.name,ref:ix.components.get(e.componentId)?.ref||'?'})));
-  const oldR=passiveValue(part.value,'R'),newR=change?.type==='value'&&passiveValue(change.ohms,'R');
+    id:e.componentId,pin:e.pin,net:netLabel(ix,n),ref:ix.components.get(e.componentId)?.ref||'?'})));
+  const oldR=nominalOhms(part.value),newR=change?.type==='value'&&passiveValue(change.ohms,'R');
   const ratio=oldR&&newR?'假设电阻两端电压不变，电流约为原来的 '+(oldR/newR*100).toPrecision(4).replace(/(\.\d*?[1-9])0+$|\.0+$/,'$1')+'%。实际压降需重测。':'';
   const impactNote=stage?stageChange(stage,altered?componentCard(next,altered).lesson?.stage:undefined):'';
   const broken=change?.type==='omit'?current.loss+impactNote+(current.term?'取样回路条件已破坏，停止原分压计算。':''):
-    change?.type==='move'?target+' 断开与 '+(peers.length<=3&&peers.length?peers.map(p=>p.ref+'.'+p.pin).join('、'):wire.name)+' 的原连接。'+impactNote+
+    change?.type==='move'?target+' 断开与 '+(peers.length<=3&&peers.length?peers.map(p=>p.ref+'.'+p.pin).join('、'):oldName)+' 的原连接。'+impactNote+
       (current.term&&!after?.term?'取样回路条件已破坏，停止原分压计算。':'')+
       (current.role!==after?.role?'旧用途需要重判。':'器件名称不变也要核对信号方向和电平。'):
       change?.type==='value'?'接线保持原样。阻值已变，复核原料号、容差和功耗。'+(impactNote||ratio):'';
-  return {message,verdict,warning,stop,available:available&&!change,current,after,shared,control:[...control,...unchanged.slice(0,4)],
+  return {message,verdict,warning,stop,move,available:available&&!change,current,after,shared,control:[...control,...unchanged.slice(0,4)],
     broken,calls,affected:neighbors.map(i=>ix.components.get(i)?.ref).filter(Boolean).slice(0,24),
-    board:j&&!stop?'PCB 当前仍接 '+wire.name+'。'+(destination?'若实施，需复核旧网和 '+destination+' 的布线及间距。':
+    board:j&&!stop?'PCB 当前仍接 '+oldName+'。'+(destination?'若实施，需复核旧网和 '+destination+' 的布线及间距。':
       change?.type==='omit'?'焊盘与铜线仍在板上，检查悬空支路。':'核对封装、走线和实装料号。'):'图板对应未确认，只显示逻辑接线。',
-    evidence:[target,wire.name,...mates.slice(0,3).map(p=>ix.components.get(p.componentId)?.ref+'.'+p.pin)],
+    evidence:[target,oldName,...mates.slice(0,3).map(p=>ix.components.get(p.componentId)?.ref+'.'+p.pin)],
     changedPeers:changedPeers.slice(0,8),peers,paths:impact?.changes.slice(0,8).map(p=>({state:p.state,
       before:p.before.text,after:p.after?.text}))||[],limited:!!impact?.limited,
     saved:base.selected().filter(f=>f.members.includes(id)).map(f=>f.refs),
-    array,protectedChannels:array?pins.map(p=>part.ref+'.'+p.endpoint.pin+' / '+p.net.name):[]};
+    array,protectedChannels:array?pins.map(p=>part.ref+'.'+p.endpoint.pin+' / '+netLabel(ix,p.net)):[]};
 }

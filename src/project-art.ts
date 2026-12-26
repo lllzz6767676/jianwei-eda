@@ -96,7 +96,7 @@ export function schematicArt(page: ProjectPage, index: CircuitIndex): SVGSVGElem
   return svg;
 }
 
-export function highlightArt(svg: SVGSVGElement, key: string, plan?: AssemblyPlan, route?:import('./path-impact').Route) {
+export function highlightArt(svg: SVGSVGElement, key: string, plan?: AssemblyPlan, route?:Pick<import('./path-impact').Route,'parts'|'nets'>) {
   svg.querySelectorAll('.selected-part,.selected-wire,.branch-part,.branch-wire').forEach(node => node.remove());
   const branch = new Set<string>();
   if (route) {

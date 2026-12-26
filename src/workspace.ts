@@ -1,4 +1,4 @@
-import { connectBoard, refreshBoard, stopBoard } from '../pcb/src/host';
+import { connectBoard, refreshBoard, stopBoard,type ReturnedPin,type ReturnFocus } from '../pcb/src/host';
 import { identity, openDoc } from '../pcb/src/live';
 import { identical } from '../pcb/src/pair';
 import { topic as pcbTopic } from '../pcb/src/protocol';
@@ -19,7 +19,7 @@ type Request = {action:'ready'|'switch';side?:Side} | {action:Command;id:string}
 type Schematic = {
   connect:()=>void;
   stop:()=>void;
-  refresh:()=>Promise<void>;
+  refresh:(pin?:ReturnedPin)=>Promise<void>;
   exportHtml:()=>Promise<void>;
   mode:()=>Mode;
   setMode:(mode:Mode)=>Promise<void>;
@@ -74,7 +74,7 @@ export function createWorkspace(sch:Schematic){
     health=undefined;
     message=undefined;
   }
-  async function follow(fallback?:Side,force=false,part?:Part){
+  async function follow(fallback?:Side,force=false,part?:Part,pin?:ReturnedPin){
     if(!owner||busy)return;
     const ticket=++serial;
     const next=await current(fallback);
@@ -111,7 +111,7 @@ export function createWorkspace(sch:Schematic){
       }
     }
     display();
-    if(next.side==='sch')await sch.refresh();
+    if(next.side==='sch')await sch.refresh(pin?.pageId===next.uuid&&pin.project===next.project?pin:undefined);
     if(next.side==='pcb')await refreshBoard();
   }
   function failed(e:unknown){message=errorText(e);display();}
@@ -143,7 +143,7 @@ export function createWorkspace(sch:Schematic){
 
   // Pair inspection, reverse lookup and export may open several temporary
   // pages. Reconcile only the final active document, also on errors.
-  async function navigate(task:(valid:()=>boolean)=>Promise<string|void>,part?:Part,limit=45000){
+  async function navigate(task:(valid:()=>boolean)=>Promise<string|void|ReturnFocus>,part?:Part,limit=45000){
     if(!owner||busy)return;
     const session=owner;
     busy=true;
@@ -151,16 +151,18 @@ export function createWorkspace(sch:Schematic){
     clearTimeout(debounce);
     message=undefined;
     display();
-    let notice:string|void,working=true;
+    let notice:string|void,working=true,pin:ReturnedPin|undefined;
     const valid=()=>working&&owner===session;
     try{
       const work=task(valid);
-      notice=await (limit?readWithin(work,limit,'读取图板超时，请检查当前页后重试。'):work);
+      const result=await (limit?readWithin(work,limit,'读取图板超时，请检查当前页后重试。'):work);
+      if(typeof result==='object'&&result){notice=result.notice;pin=result.point;}
+      else notice=result;
     }catch(e){notice=errorText(e);}
     finally{working=false;}
     if(owner!==session)return;
     busy=false;
-    try{await follow(doc?.side,false,part);}
+    try{await follow(doc?.side,false,part,pin);}
     catch(e){if(owner===session&&!busy)failed(e);return;}
     if(owner!==session||busy)return;
     message=notice||undefined;

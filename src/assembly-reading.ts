@@ -1,5 +1,6 @@
 import type { AnalysisContext } from './analysis';
 import { signalLimit, wiringConflicts } from './wiring-review';
+import {unsupportedObservation} from '../pcb/src/unsupported';
 import { branchConflicts, circuitFindings, presentBranchReview, withCircuitEvidence } from './answer-evidence';
 import { shuntConclusion, shuntIssues } from './passive-evidence';
 import { i2cBusFinding, sharedOutputFinding, translatorTextIssues } from './translator-reference';
@@ -29,6 +30,8 @@ export function assemblyReading(ctx: AnalysisContext, reply: ModelReading) {
   const branch = presentBranchReview(ctx, reply.branchReview, reply.answer);
   const issues = [...(reply.warnings ?? []), ...(branch?.issues ?? branchConflicts(ctx, reply.answer)),
     ...translatorTextIssues(ctx,reply.answer), ...wiringConflicts(ctx,reply.answer)];
+  const observation=unsupportedObservation(reply.answer);
+  if(observation)issues.push(observation);
   const sentences = reply.answer.split(/[。；;！？!?\n]/);
   if (branch?.evidence.topology === 'supply' && branch.evidence.path) {
     const path = branch.evidence.path;

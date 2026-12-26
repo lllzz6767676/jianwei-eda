@@ -8,23 +8,28 @@ const manifest = require('../extension.json');
 const common = { absWorkingDir: root, platform: 'browser', target: 'es2022', bundle: true, format: 'iife' };
 
 async function nativeFrame() {
-  const [reader,controls,board,css] = await Promise.all(
-    ['iframe/index.html','iframe/workspace.html','pcb/index.html','pcb/panel.css'].map(f=>readFile(path.join(root,f),'utf8')));
+  const [reader,controls,board,css,base,proof] = await Promise.all(
+    ['iframe/index.html','iframe/workspace.html','pcb/index.html','pcb/panel.css','iframe/pins.css','iframe/proof.css'].map(f=>readFile(path.join(root,f),'utf8')));
+  const pins=base+'\n'+proof;
   const panel = board.match(/<main id="inspector">[\s\S]*?<\/main>/)?.[0];
   if(!panel||!reader.includes('<!--WORKSPACE-->'))throw Error('缺少图板点读面板。');
-  const header = controls.replace('/*BOARD_STYLE*/',()=>css.replace(':root',':host'))
+  const header = controls.replace('/*BOARD_STYLE*/',()=>css.replace(':root',':host')+'\n'+pins)
     .replace('<!--BOARD_PANEL-->',()=>panel+'<span id="sample" hidden></span>');
-  return reader.replace('<!--WORKSPACE-->',()=>header);
+  return reader.replace('<!--WORKSPACE-->',()=>header)
+    .replace('<link rel="stylesheet" href="/iframe/pins.css">',()=>'<style>'+pins+'</style>');
 }
 
 async function build() {
   if (!/^[0-9a-f]{32}$/.test(manifest.uuid)) throw new Error('扩展 UUID 必须为 32 位小写十六进制字符串。');
   await mkdir(path.join(root, 'dist'), { recursive: true });
+  const worker=await esbuild.build({...common,entryPoints:['src/sheet-worker.js'],define:{'import.meta.url':'location.href'},
+    minify:true,write:false,charset:'utf8',legalComments:'inline'});
   await Promise.all([
     require('./project-template.cjs').template().then(html => writeFile(path.join(root, 'dist/project-template.html'), html)),
     esbuild.build({ ...common, minify: true, charset: 'utf8', entryPoints: ['src/index.ts'], outfile: 'dist/index.js', globalName: 'edaEsbuildExportName' }),
     esbuild.build({ ...common, entryPoints: ['src/panel.ts'], outfile: 'dist/panel.js' }),
-    esbuild.build({ ...common, minify:true, charset:'utf8', entryPoints:['src/native-panel.ts'], outfile:'dist/native-panel.js' }),
+    esbuild.build({ ...common, minify:true, charset:'utf8', entryPoints:['src/native-panel.ts'], outfile:'dist/native-panel.js',
+      define:{__SHEET_WORKER__:JSON.stringify(worker.outputFiles[0].text)} }),
     nativeFrame().then(html=>writeFile(path.join(root,'dist/native-panel.html'),html)),
   ]);
 

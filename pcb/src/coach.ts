@@ -166,9 +166,13 @@ export function changes(before:Study,current:Study){
   for(const title of b)if(!a.has(title))diff.push('新增提示 · '+title);
   return diff;
 }
+export function partCount(s:Study,ids?:Set<string>){
+  const rows=s.steps.filter(p=>!ids||ids.has(p.id)),n=rows.filter(p=>p.standalone).length;
+  return (rows.length-n)+' 件'+(n?' + '+n+' 个独立焊盘':'');
+}
 export function report(s:Study,prev?:Study){
   const {board:b}=s;
-  return ['见微 PCB 点读 · '+b.name,b.parts.length+' 件 · '+s.nets.size+' 个网络 · 板框外或待定位 '+s.pending.size+' 件',
+  return ['见微 PCB 点读 · '+b.name,partCount(s)+' · '+s.nets.size+' 个网络 · 板框外或待定位 '+partCount(s,s.pending),
     '几何初查。未求解回流、阻抗、载流温升或 EMC。投板前需在 EDA 重铺铜、运行 DRC 并核对结构。',...b.warnings,
     '', '待复核',...s.findings.map(f=>'['+f.source+'] '+f.title+'  '+f.detail),
     '', '与本次基线比较',...(prev?changes(prev,s):[]),

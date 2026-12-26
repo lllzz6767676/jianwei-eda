@@ -27,7 +27,7 @@ export function readMode(value: unknown): Mode {
 
 export type Jump={source:import('../pcb/src/pair').Identity;revision:string;target:import('../pcb/src/pair').TargetPin;time:number};
 export type Request =
-  | { action:'pair'; selectionKey?:string;expected?:Jump; details?:boolean }
+  | { action:'pair'; selectionKey?:string;expected?:Jump; details?:boolean; point?:import('./pin-reading').Point }
   | { action: 'guide'; key?: string }
   | { action: 'plan-scan' }
   | { action: 'plan-save'|'plan-delete'; token:string; choices:import('./board-plan').ChoiceInput[] }
@@ -62,10 +62,11 @@ export interface Card {
 }
 
 export interface View {
+  pinData?:{components:Component[];nets:Net[];key:string;pin?:string;revision:number};
   retryRead?:boolean;
   overview?:{key:string;label:string}[];
   invalidateReview?:boolean;
-  pairData?:{components:Component[];nets:Net[];key?:string;page:string;title:string;joint?:import('../pcb/src/pair').Joint;
+  pairData?:{components:Component[];nets:Net[];key?:string;point?:import('./pin-reading').Point;page:string;title:string;joint?:import('../pcb/src/pair').Joint;
     choices?:import('./assembly').SavedAssembly[];error?:string;details?:boolean};
   guideData?: { components:Component[]; nets:Net[]; key?:string };
   impact?: import('./path-impact').PathImpact;
@@ -97,6 +98,12 @@ export function netTitle(index: CircuitIndex, net: Net): string {
 }
 
 export function componentCard(index: CircuitIndex, component: Component): Card {
+  if(component.symbolConflict){
+    const note=component.symbolConflict;
+    const endpoints=index.netsFor(component.id).flatMap(net=>net.endpoints.filter(p=>p.componentId===component.id)
+      .map(p=>component.ref+'.'+p.pin+' → '+(net.name||'未命名网络')));
+    return {kind:'component',title:component.ref+' · 型号待核对',beginner:note,engineer:note,evidence:[note],endpoints};
+  }
   const detail = component.value || component.model;
   const explanation = explainComponent(index, component);
   const array = arrayCircuit(index, component);

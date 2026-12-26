@@ -1,0 +1,42 @@
+/* Shared inline reader in the two viewers and the PCB inspector. */
+.jw-pins{margin:10px 0;min-width:0;line-height:1.6;color:var(--ink,#26313e);font-size:13px;overflow-wrap:anywhere}
+.jw-pins:empty{display:none}
+.jw-pins .jp-active .jp-actions label{display:flex;align-items:center;gap:5px;color:#355b68;font-size:12px}
+.jw-pins .jp-active input[type=number]{width:76px;min-width:0;box-sizing:border-box;font:inherit;color:#183e5f;padding:4px;background:white;border:1px solid #9db8d0;border-radius:4px}
+.jw-pins .jp-active a{color:#175d92;font-size:12px;text-decoration:underline}
+.jw-pins textarea{display:block;box-sizing:border-box;width:100%;padding:6px;font:12px/1.5 Consolas,monospace;color:#183e5f;border:1px solid #9db8d0;margin:6px 0;border-radius:4px}
+.jw-pins .jp-main{margin:0;background:#fff;border:1px solid #c8dbec;border-radius:5px;padding:0 11px 9px;box-shadow:none}
+.jw-pins .jp-main:not([open]){padding-bottom:0}
+.jw-pins .jp-main details{margin:7px 0 0;padding:0;border:0;border-top:1px solid #e0e8f0;background:none;box-shadow:none}
+.jw-pins .jp-main summary{padding:7px 0 4px;margin:0;color:#175d92;cursor:pointer;background:none;line-height:1.6;font-size:13px;font-weight:600}
+.jw-pins details.jp-main>summary{background:#f1f7fd;color:#174b78;padding:8px 11px;margin:0 -11px;border-radius:5px}
+.jw-pins .jp-main p{line-height:1.62;font-size:13px;margin:6px 0 0;color:inherit}
+.jw-pins .jp-main small{display:block;font-size:12px;line-height:1.6;color:#58697b}
+.jw-pins .jp-main .jp-actions{display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin:6px 0}
+.jw-pins .jp-main select{flex:1 1 150px;width:100%;min-width:0;max-width:100%;height:31px;border:1px solid #9db8d0;border-radius:4px;background:white;color:#183e5f;font:inherit;padding:0 5px}
+.jw-pins .jp-main button{width:auto;max-width:100%;min-width:0;height:auto;white-space:normal;overflow-wrap:anywhere;padding:4px 8px;font-size:12px;line-height:1.5;border-radius:4px;background:#fff;border:1px solid #c4d6e7;color:#135e98;cursor:pointer}
+.jw-pins .jp-main .jp-open,.jw-pins .jp-main button:hover{background:#e8f4ff;border-color:#8bbae3}
+.jw-pins .jp-main .jp-lane{margin:7px 0 10px;padding-left:9px;border-left:2px solid #8eb7d5}
+.jw-pins .jp-main .jp-proof{font-size:12px;line-height:1.55;color:#203c59}
+.jw-pins .jp-main .jp-check{border-left:2px solid #2d927f;background:#f1f9f7;color:#185f50;padding:6px 8px;font-size:12px}
+.jw-pins .jp-main .jp-risk{background:#fff4dc;color:#8c5415;padding:5px}
+.jw-pins .jp-main .jp-output{display:grid;gap:5px;margin:6px 0;padding:8px;background:#f3f7fa;font-size:12px;font-variant-numeric:tabular-nums;grid-template-columns:minmax(0,1fr)}
+.jw-pins .jp-preview{white-space:pre-wrap}
+#drawing [data-jp-lit]{outline:2px solid #e7832a;outline-offset:-1px}
+#drawing button[data-jp-lit]{background:#fff1d8;color:#623808}
+.jw-pins .jp-lab{margin-top:9px}
+.jw-pins .jp-lab input{font:inherit;max-width:100%;min-width:0;box-sizing:border-box;padding:5px;background:#fff;color:#173c51;border:1px solid #bbcddd;border-radius:5px}
+.jw-pins .jp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:7px;padding:9px 0}
+.jw-pins .jp-grid label{display:grid;gap:2px;font-size:12px;color:#32526b}
+.jw-pins .jp-grid input,.jw-pins .jp-pdf input{width:100%}
+.jw-pins .jp-lab button{padding:5px 9px;background:#e6f3f7;color:#145662;border:1px solid #abcbd3;border-radius:6px;cursor:pointer;margin:6px 0;font:inherit}
+.jw-pins .jp-lab .jp-table{max-height:365px;overflow:auto;padding-right:6px}
+.jw-pins .jp-lab .jp-plot{margin-top:8px}
+.jw-pins .jp-lab canvas{position:static;display:block;inset:auto;width:100%;height:auto;aspect-ratio:600/216;background:#fff;cursor:auto;touch-action:auto}
+.jw-pins .jp-buck>label{display:flex;align-items:center;justify-content:flex-start;gap:6px}
+.jw-pins .jp-buck>label>input[type=checkbox]{width:auto;flex:0 0 auto}
+.jw-pins .jp-lab :is(.jp-loop,.jp-cross) select{box-sizing:border-box;width:100%;min-width:0;max-width:100%}
+.jw-pins .jp-lab :is(.jp-loop,.jp-cross) small{display:block;line-height:1.55;overflow-wrap:anywhere}
+.jw-pins .jp-lab :is(.jp-loop,.jp-cross) p{line-height:1.55;overflow-wrap:anywhere}
+.jw-pins .jp-lab .jp-loop-result{font-variant-numeric:tabular-nums}
+.jw-pins .jp-lab .jp-cross button{max-width:100%;white-space:normal;margin-right:4px}

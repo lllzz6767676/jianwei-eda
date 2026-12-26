@@ -2,7 +2,7 @@ import type {rehearse} from './rehearsal';
 
 export interface ReportFacts {
   title:string;release:string;time:string;side:string;page:string;anchor:string;position:string;
-  evidence:string[];status:string;result:ReturnType<typeof rehearse>;
+  dc?:string[];evidence:string[];status:string;result:ReturnType<typeof rehearse>;
 }
 // Only reviewed fields are rendered. No project JSON, credentials, URLs,
 // remembered choices, raw IDs, or imported markup travel with this page.
@@ -24,6 +24,13 @@ export function reportHtml(f:ReportFacts){
     '<header><strong>见微 · 单项改动复核　'+safe(f.release)+'</strong><h1>'+safe(r.message)+'</h1>'+
     line(f.title+' · '+f.page)+line(f.side+' · '+f.time)+line(f.anchor)+line(r.verdict)+line('只读历史快照。源图变化后请重新采集，禁止据此直接改板。')+
     '<a href="#proof">看接线依据</a>　<a href="#check">看核对条件</a></header>'+
+    (r.move?'<div id="impact">'+section('改线影响 · 仅预演原理图',[r.board,...r.move.alerts,
+      ...(r.move.limited?['部分路径无法确认，请逐项核对。']:[])])+
+      r.move.sides.map(s=>section(s.role+' · '+s.label+'　网表端点 '+s.before+' → '+s.after,[
+        ...s.findings.map(f=>f.text),s.endpoints.length?'其余网表端点 '+s.endpoints.slice(0,12).join('、')+
+          (s.endpoints.length>12?' 等 '+s.endpoints.length+' 个':''):'',...s.evidence,...s.limits])).join('')+
+      section('还要核对什么',r.move.checks)+'</div>':'')+
+    (f.dc?.length?'<div id="dc">'+section('直流求解 · 仅适用于列出的假设',f.dc)+'</div>':'')+
     '<input id="all" type="radio" name="v" checked><label for="all">对照</label><input id="old" type="radio" name="v"><label for="old">原接法</label><input id="new" type="radio" name="v"><label for="new">预演</label>'+
     '<section>'+version('原接法',r.current)+version('单变量预演',r.after)+'</section>'+
     '<div id="proof">'+section('工程事实与端点',[r.evidence.join(' ↔ '),f.position,...f.evidence,f.status,r.stop||r.board,...r.shared,...r.protectedChannels])+'</div>'+
